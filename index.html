@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoltHub ⚡ Roadmaps — مسارات وكورسات وخطط لكل مجال</title>
+<meta name="description" content="منصة مسارات عربية: مسار خطوة بخطوة لكل مجال، كورسات وشهادات، خطة أسبوعية، أدوات جاهزة، وملاحظات بتتحفظ عندك.">
+<meta name="theme-color" content="#070b0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark">⚡</span>
+      <span class="brand-text">Volt<span>Hub</span></span>
+      <span class="brand-sub">Roadmaps</span>
+    </a>
+
+    <div class="topbar-search">
+      <span class="search-ico" aria-hidden="true">⌕</span>
+      <input id="topSearch" type="search" placeholder="دوّر على خطوة، أداة، أو مجال…" autocomplete="off" aria-label="بحث">
+    </div>
+
+    <nav class="topbar-nav">
+      <a href="#/">الرئيسية</a>
+      <button class="nav-dd-btn" id="navMenuBtn" type="button" aria-expanded="false" aria-controls="navDD">المسارات <span class="caret" aria-hidden="true">▾</span></button>
+      <a href="#/ref">مرجع طبي</a>
+      <a href="#/plan">خطتي</a>
+      <a href="#/about">من أنا</a>
+      <button class="nav-gear" id="navGear" type="button" title="إعدادات المساعد" aria-label="إعدادات المساعد">⚙</button>
+      <button class="nav-burger" id="navBurger" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    </nav>
+
+    <div class="nav-dd" id="navDD" hidden></div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>VoltHub ⚡ Roadmaps</strong>
+      <p>تقدمك وملاحظاتك وخطتك محفوظين على جهازك بس. مفيش سيرفر ومفيش حساب.</p>
+    </div>
+    <p class="footer-note">٦ ملفات · تفتح index.html وخلاص</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="tools.js"></script>
+<script src="ref.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

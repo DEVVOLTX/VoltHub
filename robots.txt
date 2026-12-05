@@ -1,0 +1,6 @@
+# VoltHub
+User-agent: *
+Allow: /
+
+# خريطة الموقع بتتضاف هنا لما يبقى فيه رابط ثابت للموقع:
+# Sitemap: https://<الدومين>/sitemap.xml

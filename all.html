@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كل الأدوات — VoltHub</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1020;color:#e8eefc;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.6}
+  .top{position:sticky;top:0;z-index:5;background:#0b1020;border-bottom:1px solid rgba(255,255,255,.1);padding:12px 16px 10px}
+  .row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .back{font-size:.82rem;opacity:.8;color:inherit;text-decoration:none;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:5px 12px}
+  h1{margin:0;font-size:1.25rem;font-weight:700}
+  .count{font-size:.78rem;opacity:.6}
+  .search{margin:10px 0 8px}
+  .search input{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:inherit}
+  .search input::placeholder{color:rgba(232,238,252,.45)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font:inherit;font-size:.8rem;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;cursor:pointer}
+  .chip.active{background:rgba(91,140,255,.25);border-color:#5b8cff}
+  main{max-width:1000px;margin:0 auto;padding:14px 16px 60px}
+  section.cat{margin:18px 0}
+  .cat-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+  .cat-head h2{margin:0;font-size:1rem}
+  .cat-head span{font-size:.76rem;opacity:.6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  a.card{display:flex;align-items:center;gap:8px;min-height:58px;padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;color:inherit;text-decoration:none;background:rgba(255,255,255,.03)}
+  a.card:active{background:rgba(91,140,255,.18)}
+  a.card .ico{font-size:1.15rem;line-height:1}
+  a.card .nm{font-size:.82rem;font-weight:600}
+  .empty{text-align:center;opacity:.6;padding:40px 0;font-size:.9rem}
+  @media (max-width:420px){
+    main{padding:12px 12px 50px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px}
+    a.card{min-height:54px;padding:8px 10px}
+    a.card .nm{font-size:.78rem}
+    h1{font-size:1.1rem}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row1">
+    <a class="back" href="index.html">→ الرئيسية</a>
+    <h1>كل الأدوات</h1>
+    <span class="count" id="totalCount"></span>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="ابحث عن أداة… مثال: دهب" aria-label="ابحث عن أداة"></div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="sections"></main>
+<div id="empty" class="empty" hidden>مفيش أداة بالاسم ده — جرّب كلمة تانية.</div>
+
+<script src="tools.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  var CATS = [
+    { id: 'student', label: 'طالب' },
+    { id: 'money', label: 'فلوس' },
+    { id: 'work', label: 'شغل' },
+    { id: 'tech', label: 'تقنية' },
+    { id: 'daily', label: 'حياة يومية' },
+    { id: 'fun', label: 'ترفيه' }
+  ];
+  var MAP = {
+    student: ['gpa','schoolquiz','gradecalc','attendance','weighted','studyplan','pomodoro','studytime','examtimer','thanaweya','doom','flashcards','schoolcards','mcq','quiz','vocab','sites','sleepcalc'],
+    money: ['loan','salarynet','salarycalc','savings','goldprice','zakat','elecbill','appliance','invoice','pricing','margin','breakeven','flatbudget','splitbill','walletfee','vat','unitprice','salaryworth','tafqeet','currency','wedding'],
+    work: ['cvmaker','bizcard','formalemail','caption','titles','ideas','projectname','marketing','seomap','docxconv','worktimer','skillsapp','legaldates','wordcount','ohm','stress','concrete'],
+    tech: ['json','qr','regex','color','cssgen','pwgen','pwstrength','uaparse','subnet','cipher','jwt','unixtime','textdiff','jsoncsv','cronexplain','digits','aesenc','keygen','uuidgen','hashes','curl2fetch','gitignore','pxrem','avatarsvg','favicon','bgsvg','sqlgen','mockdata','imgbase64','svgmin','pwastarter','shadowgen','glassneon','blobwave','palette','contrast','gradient','barcode','linkcheck','netspeed','imgzip','wifipass'],
+    daily: ['bmi','calories','water','clincalc','refranges','labs','bodyfat','prayer','tasbih','hijri','fitr','ramadan','eidcard','exposure','flight','fuel','fuelmonth','tripcost','citytime','egunits','gramcup','scaler','sizechart','fabric','outfitpalette','age','tuner','metronome','notes','sportapp','calculator','percentage','converter','datetime'],
+    fun: ['nameglyph','whoquiz','million','lottery','username']
+  };
+
+  var META = (window.VOLTHUB_TOOLS && window.VOLTHUB_TOOLS.meta) || {};
+  var FIELDS = (window.VOLTHUB_DATA && window.VOLTHUB_DATA.fields) || [];
+
+  function fieldOf(id) {
+    for (var i = 0; i < FIELDS.length; i++) {
+      var t = FIELDS[i].tools || [];
+      if (t.indexOf(id) !== -1) return FIELDS[i].id;
+    }
+    return '';
+  }
+
+  function norm(s) {
+    return String(s || '')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/[ؤئ]/g, 'ء')
+      .toLowerCase()
+      .trim();
+  }
+
+  var ALL = [];
+  CATS.forEach(function (c) {
+    (MAP[c.id] || []).forEach(function (id) {
+      var m = META[id] || {};
+      ALL.push({ id: id, cat: c.id, title: m.title || id, icon: m.icon || '•', desc: m.desc || '', nTitle: norm(m.title || id), nDesc: norm(m.desc || '') });
+    });
+  });
+
+  document.getElementById('totalCount').textContent = ALL.length + ' أداة في ' + CATS.length + ' أقسام';
+
+  var chipsEl = document.getElementById('chips');
+  var state = { cat: 'all', q: '' };
+  var chipDefs = [{ id: 'all', label: 'الكل' }].concat(CATS);
+  chipDefs.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (c.id === 'all' ? ' active' : '');
+    b.textContent = c.label;
+    b.dataset.cat = c.id;
+    b.addEventListener('click', function () {
+      state.cat = c.id;
+      chipsEl.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('active', x.dataset.cat === c.id); });
+      render();
+    });
+    chipsEl.appendChild(b);
+  });
+
+  var sectionsEl = document.getElementById('sections');
+  function render() {
+    var q = norm(state.q);
+    var shown = 0;
+    var html = '';
+    CATS.forEach(function (c) {
+      if (state.cat !== 'all' && state.cat !== c.id) return;
+      var items = ALL.filter(function (t) {
+        if (t.cat !== c.id) return false;
+        if (!q) return true;
+        if (t.nTitle.indexOf(q) !== -1) return true;
+        return q.length > 2 && t.nDesc.indexOf(q) !== -1;
+      });
+      if (!items.length) return;
+      shown += items.length;
+      html += '<section class="cat" data-cat="' + c.id + '"><div class="cat-head"><h2>' + c.label + '</h2><span>' + items.length + ' أداة</span></div><div class="grid">';
+      items.forEach(function (t) {
+        var f = fieldOf(t.id);
+        var href = 'index.html#' + (f ? '/f/' + encodeURIComponent(f) + '/tools/' + encodeURIComponent(t.id) : '/');
+        html += '<a class="card" href="' + href + '"><span class="ico">' + t.icon + '</span><span class="nm">' + t.title.replace(/[<>&]/g, '') + '</span></a>';
+      });
+      html += '</div></section>';
+    });
+    sectionsEl.innerHTML = html;
+    document.getElementById('empty').hidden = shown !== 0;
+  }
+
+  document.getElementById('q').addEventListener('input', function (e) {
+    state.q = e.target.value;
+    render();
+  });
+
+  function applyHash() {
+    var h = (location.hash || '').replace(/^#\/?/, '');
+    var ids = chipDefs.map(function (c) { return c.id; });
+    if (!h || ids.indexOf(h) === -1) return;
+    state.cat = h;
+    chipsEl.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('active', x.dataset.cat === h); });
+    render();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', applyHash);
+
+  render();
+  applyHash();
+})();
+</script>
+</body>
+</html>

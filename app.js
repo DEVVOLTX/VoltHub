@@ -1,0 +1,2858 @@
+/* ============================================================
+   VoltHub Roadmaps — app.js
+   الراوتر، الصفحات، البحث، التقدم، والملاحظات.
+   ============================================================ */
+
+(function () {
+  'use strict';
+
+  const D = window.VOLTHUB_DATA;
+  const T = window.VOLTHUB_TOOLS;
+  const app = document.getElementById('app');
+  const K_PROGRESS = 'volthub.roadmaps.progress.v1';
+  const K_NOTES = 'volthub.roadmaps.notes.v1';
+
+  /* ---------- تخزين ---------- */
+  const STORE_TAG = '__volthub';
+  const STORE_V = 2;
+
+  function storeRaw(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  /* بنقرا الشكل الجديد {__volthub:2,data:...} وبنقبل القديم الخام كمان،
+     ولو الملف اتخرب بنرجع للنسخة الاحتياطية قبل ما نرجع للفاضي. */
+  function load(key, fallback) {
+    const raw = storeRaw(key);
+    if (!raw) return fallback;
+    let parsed = null;
+    try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+    if (parsed == null) {
+      const bak = storeRaw(key + '.bak');
+      if (bak) { try { parsed = JSON.parse(bak); } catch (e2) { parsed = null; } }
+    }
+    if (parsed == null) return fallback;
+    let data = parsed;
+    if (parsed && typeof parsed === 'object' && parsed[STORE_TAG] === STORE_V) data = parsed.data;
+    if (data == null) return fallback;
+    if (fallback !== null && fallback !== undefined && typeof data !== typeof fallback) return fallback;
+    return data;
+  }
+
+  function save(key, val) {
+    const prev = storeRaw(key);
+    const body = JSON.stringify({ __volthub: STORE_V, t: Date.now(), data: val });
+    try {
+      if (prev && prev.length < 300000) { try { localStorage.setItem(key + '.bak', prev); } catch (e0) { /* مش مشكلة */ } }
+      localStorage.setItem(key, body);
+      return true;
+    } catch (e) {
+      try { localStorage.setItem(key, body); return true; }
+      catch (e2) { toast('الجهاز مش قادر يحفظ — المساحة اتملّت'); return false; }
+    }
+  }
+  let progress = load(K_PROGRESS, {});
+  let notes = load(K_NOTES, {});
+  const K_FAV = 'volthub.roadmaps.favorites.v1';
+  const K_CHAL = 'volthub.roadmaps.challenges.v1';
+  let favorites = load(K_FAV, []);
+  if (!Array.isArray(favorites)) favorites = [];
+  let challenges = load(K_CHAL, {});
+  if (!challenges || typeof challenges !== 'object' || Array.isArray(challenges)) challenges = {};
+  const K_AI = 'volthub.ai.settings.v1';
+  let aiCfg = load(K_AI, { key: '', model: 'gemini-3.8-flash' });
+
+  /* ---------- مساعدات ---------- */
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const fieldById = (id) => D.fields.find(f => f.id === id);
+  const allSteps = (field) => (field.phases || []).reduce((acc, p) => acc.concat(p.steps), []);
+  const totalSteps = D.fields.reduce((n, f) => n + allSteps(f).length, 0);
+  const totalCourses = D.fields.reduce((n, f) => n + (f.courses || []).length, 0);
+  const totalBooks = D.fields.reduce((n, f) => n + (f.books || []).length, 0);
+
+  function fieldProgress(field) {
+    const steps = allSteps(field);
+    const done = steps.filter(s => progress[field.id] && progress[field.id][s.id]).length;
+    return { done, total: steps.length, pct: steps.length ? Math.round(done / steps.length * 100) : 0 };
+  }
+  function markDone(fieldId, stepId, on) {
+    progress[fieldId] = progress[fieldId] || {};
+    const was = !!(progress[fieldId] && progress[fieldId][stepId]);
+    if (on) progress[fieldId][stepId] = 1; else delete progress[fieldId][stepId];
+    save(K_PROGRESS, progress);
+    if (on !== was) bumpActivity(on ? 1 : -1);
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    let t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    requestAnimationFrame(() => t.classList.add('show'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  /* ---------- التصنيفات ---------- */
+  const CATEGORIES = [
+    { id: 'tech', en: 'Technology', name: 'البرمجة والتقنية', icon: 'code',
+      desc: 'كل حاجة ليها علاقة بالبرمجة: مسارات كاملة، لغات، أمن، شبكات، ذكاء اصطناعي، ومصادر مفتوحة.',
+      fields: ['programming', 'backend', 'apidesign', 'devops', 'cyber', 'networks', 'ai', 'ml', 'ctf', 'vibe', 'seo'] },
+    { id: 'trades', en: 'Trades', name: 'المهن والحرف', icon: 'briefcase',
+      desc: 'مهن وحرف: الهندسة (١٢ تخصص جوه مجال المهندس)، الطب (١٢ تخصص جوه مجال الدكتور)، قانون، طيران، خياطة، زراعة، سباكة، نجارة، تجارة، وظيفة، وتدريب لياقة وتغذية.',
+      fields: ['engineer', 'doctor', 'law', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro'] },
+    { id: 'creative', en: 'Creative', name: 'الإبداع والتصميم', icon: 'palette',
+      desc: 'تصميم وصورة وصوت: جرافيك، تصوير فوتوغرافي وفيديو، موشن، مونتاج، تعديل صور، رسم، 3D، موسيقى، وكتابة وصحافة.',
+      fields: ['graphic', 'photography', 'motion', 'editing', 'photoedit', 'drawing', 'art3d', 'music', 'writing'] },
+    { id: 'study', en: 'Study & Work', name: 'الدراسة والشغل', icon: 'cap',
+      desc: 'منهج البكالوريا مادة مادة، وبيزنس، وتسويق رقمي وريادة أعمال، ولغات، وشغل المكتب.',
+      fields: ['student', 'business', 'marketing', 'languages', 'office'] },
+    { id: 'fun', en: 'Entertainment', name: 'الترفيه والهوايات', icon: 'gamepad',
+      desc: 'ألعاب الفيديو، الأنمي والمانجا والمانهوا، الطبخ، وجيم وتمرين.',
+      fields: ['games', 'anime', 'cooking', 'fitness', 'sport', 'skills'] },
+    { id: 'islam', en: 'Islamic Studies', name: 'الدين الإسلامي', icon: 'book',
+      desc: 'قرآن وحديث وفقه وعقيدة وسيرة، بمصادر معتمدة بس — مجال مستقل بذاته.',
+      fields: ['islam'] }
+  ];
+
+  function fieldsOf(cat) {
+    return (cat.fields || []).map(id => D.fields.find(f => f.id === id)).filter(Boolean);
+  }
+
+  function catOf(fieldId) {
+    for (let i = 0; i < CATEGORIES.length; i++) {
+      if ((CATEGORIES[i].fields || []).indexOf(fieldId) !== -1) return CATEGORIES[i];
+    }
+    return null;
+  }
+
+  /* التخصصات بتتعرف من اللينكات الداخلية: أي مجال فيه خطوة بتشاور على #/f/<id>/ يبقى هو المجال الأم. */
+  function parentFieldOf(fieldId) {
+    const needle = '#/f/' + fieldId + '/';
+    for (let i = 0; i < D.fields.length; i++) {
+      const f = D.fields[i];
+      if (f.id === fieldId) continue;
+      const phases = f.phases || [];
+      for (let a = 0; a < phases.length; a++) {
+        const steps = phases[a].steps || [];
+        for (let b = 0; b < steps.length; b++) {
+          const links = steps[b].links || [];
+          for (let c = 0; c < links.length; c++) {
+            const l = links[c];
+            if (l && typeof l.url === 'string' && l.url.indexOf(needle) === 0) return f;
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  function catCardHTML(cat) {
+    const fs = fieldsOf(cat);
+    const total = fs.reduce((n, f) => n + ((f.phases || []).reduce((m, ph) => m + ph.steps.length, 0)), 0);
+    const done = fs.reduce((n, f) => { const p = fieldProgress(f); return n + p.done; }, 0);
+    const pct = total ? Math.round(done / total * 100) : 0;
+    return `
+      <a class="field-card" href="#/c/${cat.id}">
+        <div class="fc-top">
+          <div class="fc-ico">${svgIcon(cat.icon)}</div>
+          <div>
+            <h3 class="fc-title">${esc(cat.name)}</h3>
+            <div class="fc-en">${esc(cat.en || '')}</div>
+          </div>
+        </div>
+        <p class="fc-desc">${esc(cat.desc)}</p>
+        <div class="fc-bar"><i style="width:${pct}%"></i></div>
+        <div class="fc-foot">
+          <span><b dir="ltr">${fs.length}</b> مجال · <b dir="ltr">${total}</b> خطوة</span>
+          <span class="fc-go">افتح التصنيف ←</span>
+        </div>
+      </a>`;
+  }
+
+  function renderCategory(catId) {
+    const cat = CATEGORIES.find(c => c.id === catId);
+    if (!cat) { renderHome(); return; }
+    const fs = fieldsOf(cat);
+    const live = fs.filter(f => !f.soon);
+    const soon = fs.filter(f => f.soon);
+    app.innerHTML = `
+      <div class="wrap">
+        <a class="back" href="#/">→ كل التصنيفات</a>
+        <div class="sec-head">
+          <h2>${esc(cat.name)}</h2>
+          <p>${esc(cat.desc)} · ${fs.length} مجال</p>
+          <div class="rule"></div>
+        </div>
+        ${live.length ? `<div class="grid">${live.map(cardHTML).join('')}</div>` : ''}
+        ${soon.length ? `<div class="chips">${soon.map(f => `
+            <a class="chip" href="#/f/${f.id}/tools">
+              <span class="chip-ico">${svgIcon(f.icon)}</span><span>${esc(f.name)}</span>
+              <span class="soon">قريبًا</span>
+            </a>`).join('')}</div>` : ''}
+      </div>`;
+  }
+
+  /* ---------- الصفحة الرئيسية ---------- */
+  function renderHome() {
+    const tech = D.fields.filter(f => !f.soon);
+    const rest = D.fields.filter(f => f.soon);
+
+    app.innerHTML = `
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">VoltHub · كل المجالات في مكان واحد</p>
+          <h1>كل مجال. كل خطوة.<br><em>عندك في جيبك.</em></h1>
+          <p class="lede">مسار مرتب بمصادر حقيقية لكل تخصص، كورسات وشهادات مع كل مجال،
+          أدوات وقوالب جاهزة، وملاحظات بتتحفظ على جهازك انت بس. وجوه كل خطوة زرار «اشرحلي» بيجاوبك بالعربي.</p>
+          <div class="hero-search">
+            <span class="search-ico">⌕</span>
+            <input id="heroSearch" type="search" placeholder="دوّر على خطوة أو كورس…" autocomplete="off" aria-label="بحث في الخطوات">
+          </div>
+          <div style="margin-top:14px"><a class="btn" href="all.html">كل الأدوات · ١٣٧ أداة في صفحة واحدة</a></div>
+          <div class="stats">
+            <div class="stat"><b>${tech.length}</b><span>مسارات كاملة</span></div>
+            <div class="stat"><b>${totalSteps}</b><span>خطوة مرتبة</span></div>
+            <div class="stat"><b>${totalCourses}</b><span>كورس وشهادة</span></div>
+            <div class="stat"><b>${totalBooks}</b><span>كتاب ومرجع</span></div>
+            <div class="stat"><b>${D.fields.length}</b><span>مجال</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <div id="planHome"></div>
+        <section id="searchArea" hidden>
+          <div class="sec-head"><h2>نتايج البحث</h2><p id="searchCount"></p><div class="rule"></div></div>
+          <div class="results" id="searchResults"></div>
+        </section>
+
+        <section id="homeBody">
+          <div class="sec-head">
+            <h2>التصنيفات</h2>
+            <p>٦ تصنيفات · كل تصنيف فيه مجالاته · ${D.fields.length} مجال إجمالًا</p>
+            <div class="rule"></div>
+          </div>
+          <div class="grid">
+            ${CATEGORIES.map(catCardHTML).join('')}
+          </div>
+</section>
+      </div>`;
+
+    const hero = document.getElementById('heroSearch');
+    hero.addEventListener('input', () => runSearch(hero.value, hero));
+    hero.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hero.value = ''; runSearch('', hero); } });
+    const top = document.getElementById('topSearch');
+    if (top) top.value = '';
+    renderPlanHome();
+  }
+
+  function svgIcon(name) {
+    const p = (D.icons || {})[name];
+    return p || '';
+  }
+  function videoCard(v) {
+    const url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
+    return `<a class="vid" href="${url}" target="_blank" rel="noopener noreferrer">
+      <span class="vid-thumb"><img loading="lazy" src="https://img.youtube.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off');this.remove()"><span class="vid-play">▶</span></span>
+      <span class="vid-info"><b>${esc(v.title)}</b><small>${esc(v.channel)} · YouTube</small></span></a>`;
+  }
+
+  function cardHTML(f) {
+    const p = fieldProgress(f);
+    const ico = `<div class="fc-ico">${svgIcon(f.icon)}</div>`;
+    return `
+      <a class="field-card" href="#/f/${f.id}/roadmap">
+        <div class="fc-top">
+          ${ico}
+          <div>
+            <h3 class="fc-title">${esc(f.name)}</h3>
+            <div class="fc-en">${esc(f.en)}</div>
+          </div>
+        </div>
+        <p class="fc-desc">${esc(f.tagline)}</p>
+        <div class="fc-bar"><i style="width:${p.pct}%"></i></div>
+        <div class="fc-foot">
+          <span><b dir="ltr">${p.done}/${p.total}</b> خطوة · <b dir="ltr">${p.pct}%</b></span>
+          <span class="fc-go">افتح المسار ←</span>
+        </div>
+      </a>`;
+  }
+
+  /* ---------- البحث ---------- */
+  function searchIndex(q) {
+    const needle = q.trim().toLowerCase();
+    if (needle.length < 2) return null;
+    const hits = [];
+    D.fields.forEach(f => {
+      (f.phases || []).forEach(ph => {
+        ph.steps.forEach(s => {
+          const hay = (s.title + ' ' + s.desc + ' ' + ph.title + ' ' + f.name + ' ' + f.en).toLowerCase();
+          if (hay.indexOf(needle) !== -1) {
+            hits.push({ kind: 'خطوة', field: f, title: s.title, sub: ph.title, href: `#/f/${f.id}/roadmap/${encodeURIComponent(s.id)}`, done: !!(progress[f.id] && progress[f.id][s.id]) });
+          }
+        });
+      });
+      (f.templates || []).forEach(tid => {
+        const tpl = D.templates[tid];
+        if (tpl && (tpl.title + ' ' + tpl.desc).toLowerCase().indexOf(needle) !== -1) {
+          hits.push({ kind: 'قالب', field: f, title: tpl.title, sub: tpl.filename, href: `#/f/${f.id}/templates` });
+        }
+      });
+      (f.courses || []).forEach(c => {
+        if ((c.name + ' ' + c.provider + ' ' + c.note).toLowerCase().indexOf(needle) !== -1) {
+          hits.push({ kind: 'كورس', field: f, title: c.name, sub: c.provider, href: `#/f/${f.id}/courses` });
+        }
+      });
+      (f.books || []).forEach(b => {
+        if ((b.title + ' ' + b.author + ' ' + b.note).toLowerCase().indexOf(needle) !== -1) {
+          hits.push({ kind: 'مرجع', field: f, title: b.title, sub: b.author, href: `#/f/${f.id}/courses` });
+        }
+      });
+      (f.tools || []).forEach(toolId => {
+        const m = T.meta[toolId];
+        if (m && (m.title + ' ' + m.desc).toLowerCase().indexOf(needle) !== -1) {
+          hits.push({ kind: 'أداة', field: f, title: m.title, sub: m.desc, href: `#/f/${f.id}/tools/${encodeURIComponent(toolId)}` });
+        }
+      });
+    });
+    return hits;
+  }
+
+  function runSearch(q, source) {
+    const top = document.getElementById('topSearch');
+    if (top && source !== top) top.value = q;
+    const hero = document.getElementById('heroSearch');
+    if (hero && source !== hero) hero.value = q;
+
+    const area = document.getElementById('searchArea');
+    const body = document.getElementById('homeBody');
+    const box = document.getElementById('searchResults');
+    if (!area) return;
+
+    const hits = searchIndex(q);
+    if (!hits) { area.hidden = true; body.hidden = false; return; }
+
+    area.hidden = false;
+    body.hidden = true;
+    document.getElementById('searchCount').textContent = hits.length ? hits.length + ' نتيجة' : '';
+    box.innerHTML = hits.length ? hits.slice(0, 60).map(h => `
+      <a class="res-item" href="${h.href}">
+        <span class="res-kind">${h.kind}</span>
+        <span class="res-main">
+          <b>${esc(h.title)}</b>
+          <span>${esc(h.sub)}</span>
+        </span>
+        <span class="res-field">${esc(h.field.name)}</span>
+      </a>`).join('')
+      : `<div class="empty">مفيش نتايج لـ «${esc(q)}». جرّب كلمة تانية زي: python، VLAN، أو محوّل.</div>`;
+  }
+
+  /* ---------- صفحة المجال ---------- */
+  function renderField(fieldId, tab, stepId) {
+    const f = fieldById(fieldId);
+    if (!f) { location.hash = '#/'; return; }
+    tab = ['roadmap', 'courses', 'creators', 'tools', 'templates', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    const p = fieldProgress(f);
+    const steps = allSteps(f);
+    const ico = `<div class="fh-ico">${svgIcon(f.icon)}</div>`;
+
+    app.innerHTML = `
+      <div class="wrap">
+        <section class="field-head">
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px">
+            <a class="back" href="#/">→ كل المجالات</a>
+            ${parentFieldOf(f.id) ? `<a class="back" href="#/f/${parentFieldOf(f.id).id}/roadmap">→ رجوع لـ«${esc(parentFieldOf(f.id).name)}»</a>` : (catOf(f.id) ? `<a class="back" href="#/c/${catOf(f.id).id}">→ رجوع لتصنيف ${esc(catOf(f.id).name)}</a>` : '')}
+          </div>
+          <div class="fh-top">
+            ${ico}
+            <div>
+              <h1 class="fh-title">${esc(f.name)}</h1>
+              <p class="fh-sub">${esc(f.tagline)}</p>
+            </div>
+          </div>
+          <div class="fh-meta">
+            ${f.level ? `<span class="meta-pill">المستوى: ${esc(f.level)}</span>` : ''}
+            ${f.duration ? `<span class="meta-pill">المدة: ${esc(f.duration)}</span>` : ''}
+            <span class="meta-pill">خطوات: <b>${steps.length || '—'}</b></span>
+            <span class="meta-pill">قوالب: <b>${(f.templates || []).length}</b></span>
+            <span class="meta-pill">أدوات: <b>${(f.tools || []).length}</b></span>
+            <button class="meta-pill fh-share" type="button" id="sharePlan" style="cursor:pointer;font:inherit;color:inherit;background:transparent">صوّر الخطة PNG</button>
+            <button class="meta-pill" type="button" id="favField" style="cursor:pointer;font:inherit;color:inherit;background:transparent">${favHas('field:' + f.id) ? '★ في المفضلة' : '☆ احفظ المسار'}</button>
+          </div>
+        </section>
+
+        ${steps.length ? `
+        <div class="dock">
+          <span class="dock-num" id="dockNum"><span dir="ltr">${p.done}/${p.total}</span> خطوة · <span dir="ltr">${p.pct}%</span></span>
+          <div class="dock-bar"><i id="dockBar" style="width:${p.pct}%"></i></div>
+          <button class="dock-reset" id="resetBtn">تصفير<span> التقدم</span></button>
+        </div>` : ''}
+
+        <nav class="tabs">
+          <button class="tab ${tab === 'roadmap' ? 'active' : ''}" data-tab="roadmap">
+            <span class="ico">◈</span> المسار ${steps.length ? `<span class="count">${steps.length}</span>` : ''}
+          </button>
+          <button class="tab ${tab === 'courses' ? 'active' : ''}" data-tab="courses">
+            <span class="ico">★</span> كورسات وكتب ${(f.courses || []).length ? `<span class="count">${(f.courses || []).length}</span>` : ''}
+          </button>
+          <button class="tab ${tab === 'creators' ? 'active' : ''}" data-tab="creators">
+            <span class="ico">▶</span> صنّاع المحتوى ${(f.creators || []).length ? `<span class="count">${(f.creators || []).length}</span>` : ''}
+          </button>
+          <button class="tab ${tab === 'tools' ? 'active' : ''}" data-tab="tools">
+            <span class="ico">🧰</span> الأدوات
+          </button>
+          <button class="tab ${tab === 'templates' ? 'active' : ''}" data-tab="templates">
+            <span class="ico">📄</span> ملفات وقوالب
+          </button>
+          <button class="tab ${tab === 'notes' ? 'active' : ''}" data-tab="notes">
+            <span class="ico">✎</span> ملاحظات
+          </button>
+        </nav>
+
+        <div id="tabBody"></div>
+      </div>`;
+
+    document.querySelectorAll('.tab').forEach(b => {
+      b.addEventListener('click', () => { location.hash = `#/f/${f.id}/${b.dataset.tab}`; });
+    });
+
+    const shareBtn = document.getElementById('sharePlan');
+    if (shareBtn) shareBtn.addEventListener('click', () => exportPlanImage(f));
+
+    const favFieldBtn = document.getElementById('favField');
+    if (favFieldBtn) favFieldBtn.addEventListener('click', () => {
+      const on = favToggle({ k: 'field:' + f.id, t: f.name, s: 'مسار · ' + steps.length + ' خطوة', h: '#/f/' + f.id + '/roadmap' });
+      favFieldBtn.textContent = on ? '★ في المفضلة' : '☆ احفظ المسار';
+    });
+
+    const reset = document.getElementById('resetBtn');
+    if (reset) reset.addEventListener('click', () => {
+      if (!confirm('هتمسح كل علامات الخطوات في ' + f.name + '؟')) return;
+      delete progress[f.id];
+      save(K_PROGRESS, progress);
+      toast('اتصفّر تقدم ' + f.name);
+      renderField(f.id, 'roadmap');
+    });
+
+    const body = document.getElementById('tabBody');
+    if (tab === 'roadmap') renderRoadmap(body, f, stepId);
+    else if (tab === 'courses') renderCourses(body, f);
+    else if (tab === 'creators') renderCreators(body, f);
+    else if (tab === 'tools') renderTools(body, f, stepId);
+    else if (tab === 'templates') renderTemplates(body, f);
+    else renderNotes(body, f);
+
+    if (tab === 'roadmap' && stepId) {
+      const target = document.getElementById('step-' + cssId(stepId));
+      if (target) {
+        toggleStep(target, true);
+        setTimeout(() => {
+          target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          target.classList.add('flash');
+          setTimeout(() => target.classList.remove('flash'), 1800);
+        }, 60);
+      }
+    }
+  }
+
+  const cssId = (id) => id.replace(/[^a-zA-Z0-9_-]/g, '-');
+
+  /* ---------- تاب المسار ---------- */
+  /* ---------- قايمة المواد: للمجال اللي فيه مواد كتير (زي الطالب) ---------- */
+  const openSubject = {};
+  /* قايمة المواد المضغوطة بتشتغل للمجال اللي فيه مواد كتير بس (الطالب)،
+     أو لأي مجال في data.js متحط له subjects: true */
+  const groupSubjects = (f) => f.subjects === true || f.id === 'student';
+
+  function subjectProgress(f, ph) {
+    let done = 0;
+    ph.steps.forEach(s => { if (progress[f.id] && progress[f.id][s.id]) done++; });
+    const total = ph.steps.length;
+    return { done, total, pct: total ? Math.round(done * 100 / total) : 0 };
+  }
+
+  function phaseIndexForStep(f, stepId) {
+    if (!stepId) return -1;
+    const ph = f.phases || [];
+    for (let i = 0; i < ph.length; i++) {
+      if (ph[i].steps.some(s => s.id === stepId)) return i;
+    }
+    return -1;
+  }
+
+  function ensureSubjectCSS() {
+    if (document.getElementById('subjectStyles')) return;
+    const st = document.createElement('style');
+    st.id = 'subjectStyles';
+    st.textContent = [
+      '.subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin:14px 0 26px}',
+      '.subject-card{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:14px;border:1px solid rgba(128,128,128,.28);background:rgba(128,128,128,.06);cursor:pointer;text-align:right;font:inherit;color:inherit;transition:transform .15s ease,border-color .15s ease}',
+      '.subject-card:hover{transform:translateY(-2px);border-color:rgba(128,128,128,.55)}',
+      '.subject-card h3{margin:0;font-size:1rem;line-height:1.55;font-weight:700}',
+      '.subject-card .sc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.78rem;opacity:.75}',
+      '.subject-card .sc-bar{height:5px;border-radius:99px;background:rgba(128,128,128,.22);overflow:hidden}',
+      '.subject-card .sc-bar i{display:block;height:100%;border-radius:99px;background:currentColor;opacity:.7}',
+      '.subject-card .sc-open{font-size:.8rem;opacity:.7;display:flex;align-items:center;gap:6px}',
+      '.subject-open-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 16px;flex-wrap:wrap}',
+      '.subject-open-head .so-title{font-size:1.02rem;font-weight:700}',
+      '.subject-back{font:inherit;font-size:.85rem;cursor:pointer;padding:8px 14px;border-radius:99px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit}',
+      '.subject-back:hover{border-color:rgba(128,128,128,.65)}',
+      '@media(max-width:520px){.subject-grid{grid-template-columns:1fr 1fr}.subject-card{padding:12px}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function subjectListHTML(f) {
+    return `<div class="subject-grid">` + f.phases.map((ph, pi) => {
+      const sp = subjectProgress(f, ph);
+      return `
+        <button class="subject-card" type="button" data-subject="${pi}">
+          <h3>${esc(ph.title)}</h3>
+          <span class="sc-meta"><span>${sp.total} خطوة</span><span dir="ltr">${sp.done}/${sp.total} · ${sp.pct}%</span></span>
+          <span class="sc-bar"><i style="width:${sp.pct}%"></i></span>
+          <span class="sc-open">افتح المادة <span aria-hidden="true">‹</span></span>
+        </button>`;
+    }).join('') + `</div>`;
+  }
+
+  function renderSubjectList(root, f, feat) {
+    root.innerHTML = feat + `
+      <p class="phase-note">${f.phases.length} مواد. اختار المادة اللي عايز تذاكرها، وهتفتح لوحدها بخطواتها — مش كل الدروس مرة واحدة.</p>
+      ${subjectListHTML(f)}`;
+    root.querySelectorAll('[data-subject]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openSubject[f.id] = +btn.dataset.subject;
+        renderRoadmap(root, f);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+
+  function renderSubjectOpen(root, f, idx) {
+    const phase = f.phases[idx];
+    const sp = subjectProgress(f, phase);
+    root.innerHTML = `
+      <div class="subject-open-head">
+        <button class="subject-back" type="button" id="subjectBack">→ كل المواد</button>
+        <span class="so-title">${esc(phase.title)}</span>
+        <span class="sc-meta" dir="ltr">${sp.done}/${sp.total} · ${sp.pct}%</span>
+      </div>
+      <section class="phase">
+        ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
+        ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
+        ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
+      </section>`;
+    const back = document.getElementById('subjectBack');
+    if (back) back.addEventListener('click', () => {
+      delete openSubject[f.id];
+      renderRoadmap(root, f);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    wireSteps(root, f);
+  }
+
+  function wireSteps(root, f) {
+    root.querySelectorAll('.chk input').forEach(input => {
+      input.addEventListener('change', () => {
+        const sid = input.dataset.step;
+        const on = input.checked;
+        markDone(f.id, sid, on);
+        const row = input.closest('.step');
+        row.classList.toggle('done', on);
+        updateDock(f);
+      });
+    });
+
+    root.querySelectorAll('.s-head').forEach(head => {
+      head.addEventListener('click', () => toggleStep(head.closest('.step')));
+    });
+
+    root.querySelectorAll('[data-explain]').forEach(btn => {
+      btn.addEventListener('click', () => openAI(f, btn.dataset.explain));
+    });
+  }
+
+  function renderRoadmap(root, f, stepId) {
+    if (!f.phases || !f.phases.length) {
+      root.innerHTML = `
+        <div class="soon-card">
+          <h3>مسار ${esc(f.name)} بيتجهّز</h3>
+          <p>الصفحة شغالة بالكامل: الأدوات والملفات والملاحظات. المسار نفسه هيتضاف
+          خطوة خطوة بمصادر حقيقية، ومش هنحط خطوات من غير مصادر.</p>
+          <div class="soon-list">${(f.outline || []).map(o => `<span>${esc(o)}</span>`).join('')}</div>
+        </div>`;
+      return;
+    }
+
+    const feat = f.featured ? `<div class="featured"><div class="feat-label">أحسن فيديو تبدأ بيه في المجال</div>${videoCard(f.featured)}</div>` : '';
+
+    /* مجال فيه مواد كتير: بنعرض المواد كقايمة مضغوطة، والمادة بتفتح لوحدها */
+    if (groupSubjects(f)) {
+      ensureSubjectCSS();
+      let idx = phaseIndexForStep(f, stepId);
+      if (idx === -1 && typeof openSubject[f.id] === 'number') idx = openSubject[f.id];
+      if (idx >= 0 && idx < f.phases.length) {
+        openSubject[f.id] = idx;
+        renderSubjectOpen(root, f, idx);
+      } else {
+        renderSubjectList(root, f, feat);
+      }
+      return;
+    }
+
+    root.innerHTML = feat + f.phases.map((phase, pi) => `
+      <section class="phase">
+        <div class="phase-head">
+          <span class="phase-num">${pi + 1}</span>
+          <h3>${esc(phase.title)}</h3>
+          <span class="ph-meta">${phase.steps.length} خطوات</span>
+        </div>
+        ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
+        ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
+        ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
+      </section>`).join('');
+
+    wireSteps(root, f);
+  }
+
+  const resCountWord = (n) => n === 1 ? 'مصدر' : n === 2 ? 'مصدرين' : n <= 10 ? 'مصادر' : 'مصدرًا';
+
+  function setStepOpen(step, open) {
+    step.classList.toggle('open', open);
+    const head = step.querySelector('.s-head');
+    const more = step.querySelector('.s-more');
+    if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (more) more.hidden = !open;
+  }
+
+  function toggleStep(step, forceOpen) {
+    const open = forceOpen === true ? true : !step.classList.contains('open');
+    const body = document.getElementById('tabBody');
+    if (body) body.querySelectorAll('.step.open').forEach(st => {
+      if (st !== step) setStepOpen(st, false);
+    });
+    setStepOpen(step, open);
+  }
+
+  function stepHTML(f, s, num) {
+    const done = !!(progress[f.id] && progress[f.id][s.id]);
+    const links = s.links || [];
+    const goLink = links.filter(l => l.url && l.url.charAt(0) === '#')[0] || null;
+    const outLinks = links.filter(l => !(l.url && l.url.charAt(0) === '#'));
+    return `
+      <article class="step ${done ? 'done' : ''}" id="step-${cssId(s.id)}">
+        <label class="chk">
+          <input type="checkbox" data-step="${esc(s.id)}" ${done ? 'checked' : ''} aria-label="تم إنجاز: ${esc(s.title)}">
+          <span class="box"></span>
+        </label>
+        <div class="s-body">
+          <button class="s-head" type="button" aria-expanded="false">
+            <span class="s-num">${num}</span>
+            <span class="s-title">${esc(s.title)}</span>
+            ${outLinks.length ? `<span class="s-count">${outLinks.length} ${resCountWord(outLinks.length)}</span>` : ''}
+            <span class="s-chev" aria-hidden="true">▾</span>
+          </button>
+          ${goLink ? `<a class="res s-go" href="${esc(goLink.url)}" style="display:inline-block;margin:8px 0 4px">${esc(goLink.name)}</a>` : ''}
+          <div class="s-more" hidden>
+            <p class="s-desc">${esc(s.desc)}</p>
+            ${s.video ? videoCard(s.video) : ''}
+            <div class="s-actions">
+              <button class="ai-btn" type="button" data-explain="${esc(s.id)}">✨ اشرحلي</button>
+            </div>
+            <div class="s-meta">
+              ${s.time ? `<span class="pill">⏱ ${esc(s.time)}</span>` : ''}
+              ${outLinks.map(l => `<a class="res" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}</a>`).join('')}
+            </div>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function updateDock(f) {
+    const p = fieldProgress(f);
+    const num = document.getElementById('dockNum');
+    const bar = document.getElementById('dockBar');
+    if (num) num.innerHTML = `<span dir="ltr">${p.done}/${p.total}</span> خطوة · <span dir="ltr">${p.pct}%</span>`;
+    if (bar) bar.style.width = p.pct + '%';
+    if (p.done === p.total && p.total > 0) toast('خلصت مسار ' + f.name + ' كله ⚡');
+  }
+
+  /* ---------- تاب الأدوات ---------- */
+  /* تصنيفات الأدوات: كل أداة ليها تصنيف واحد. التابات بتظهر حسب اللي المجال فيه بس،
+     وأي أداة مش متعرّفة هنا بتقع في «أدوات تانية» عشان متختفيش. */
+  const TOOL_CATS = [
+    { id: 'calc',    label: 'حاسبات',        icon: '🧮' },
+    { id: 'convert', label: 'تحويل ووحدات',  icon: '⇄' },
+    { id: 'code',    label: 'شفرات وبيانات', icon: '🔐' },
+    { id: 'time',    label: 'وقت وتواريخ',   icon: '📅' },
+    { id: 'refs',    label: 'مراجع',         icon: '📋' },
+    { id: 'study',   label: 'تعليم ومراجعة', icon: '🗂️' },
+    { id: 'other',   label: 'أدوات تانية',   icon: '🧰' }
+  ];
+  const TOOL_CAT = {
+    calculator: 'calc', percentage: 'calc', bmi: 'calc', calories: 'calc', water: 'calc', clincalc: 'calc',
+    converter: 'convert', labs: 'convert',
+    cipher: 'code', json: 'code', subnet: 'code',
+    datetime: 'time',
+    refranges: 'refs',
+    flashcards: 'study', quiz: 'study', sites: 'study'
+  };
+  const K_TOOLCAT = 'volthub.tools.cat.v1';
+  let toolCat = load(K_TOOLCAT, {});
+
+  function toolGroups(f) {
+    const ids = (f.tools || []).filter(id => T.meta[id]);
+    const order = {};
+    TOOL_CATS.forEach((c, i) => { order[c.id] = i; });
+    const map = {};
+    ids.forEach(id => {
+      const cid = TOOL_CAT[id] || 'other';
+      (map[cid] = map[cid] || []).push(id);
+    });
+    return Object.keys(map)
+      .sort((a, b) => (order[a] == null ? 98 : order[a]) - (order[b] == null ? 98 : order[b]))
+      .map(cid => {
+        const d = TOOL_CATS.find(c => c.id === cid) || { label: 'أدوات تانية', icon: '🧰' };
+        return { id: cid, label: d.label, icon: d.icon, ids: map[cid] };
+      });
+  }
+
+  function renderTools(root, f, openId) {
+    const groups = toolGroups(f);
+    const total = groups.reduce((n, g) => n + g.ids.length, 0);
+    if (!total) { root.innerHTML = `<div class="empty">مفيش أدوات للمجال ده لسه.</div>`; return; }
+    const withTabs = groups.length > 1;
+    const direct = (openId && T.meta[openId] && groups.some(g => g.ids.indexOf(openId) !== -1)) ? openId : null;
+    let cur = withTabs ? (toolCat[f.id] || 'all') : 'all';
+    if (direct) cur = withTabs ? (TOOL_CAT[direct] || 'other') : 'all';
+    if (cur !== 'all' && !groups.some(g => g.id === cur)) cur = 'all';
+
+    const cardHTML = (id) => {
+      const m = T.meta[id];
+      return `<button type="button" class="tcard" data-open="${id}">
+          <span class="tcard-ico" aria-hidden="true">${m.icon}</span>
+          <span class="tcard-name">${esc(m.title)}</span>
+          <span class="tcard-desc">${esc(m.desc)}</span>
+        </button>`;
+    };
+
+    function showGrid() {
+      const shown = cur === 'all' ? groups : groups.filter(g => g.id === cur);
+      root.innerHTML = `
+        ${withTabs ? `<div class="tcat-row" role="group" aria-label="تصنيفات الأدوات">
+          <button type="button" class="tcat ${cur === 'all' ? 'on' : ''}" aria-pressed="${cur === 'all'}" data-cat="all">
+            <span class="tcat-ico" aria-hidden="true">🧰</span><span>الكل</span><span class="tcat-n">${total}</span>
+          </button>
+          ${groups.map(g => `<button type="button" class="tcat ${cur === g.id ? 'on' : ''}" aria-pressed="${cur === g.id}" data-cat="${g.id}">
+            <span class="tcat-ico" aria-hidden="true">${g.icon}</span><span>${esc(g.label)}</span><span class="tcat-n">${g.ids.length}</span>
+          </button>`).join('')}
+        </div>` : ''}
+        <div class="tcards">${shown.map(g => g.ids.map(cardHTML).join('')).join('')}</div>`;
+
+      root.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+        cur = b.getAttribute('data-cat');
+        toolCat[f.id] = cur;
+        save(K_TOOLCAT, toolCat);
+        showGrid();
+        const row = root.querySelector('.tcat-row');
+        if (row) row.scrollIntoView({ block: 'nearest' });
+      }));
+      root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => showTool(b.getAttribute('data-open'))));
+    }
+
+    function showTool(id) {
+      const m = T.meta[id];
+      const g = groups.find(x => x.ids.indexOf(id) !== -1);
+      const backLabel = (withTabs && cur !== 'all' && g) ? g.label : 'كل الأدوات';
+      root.innerHTML = `
+        <div class="tool-open">
+          <button type="button" class="tool-back" data-back>→ ${esc(backLabel)}</button>
+          <section class="tool" data-tool="${id}">
+            <div class="tool-head">
+              <span class="t-ico">${m.icon}</span>
+              <div><h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p></div>
+              ${favBtnHTML('tool:' + id)}
+            </div>
+            <div class="tool-body"></div>
+          </section>
+        </div>`;
+      root.querySelector('[data-back]').addEventListener('click', () => {
+        showGrid();
+        const row = root.querySelector('.tcat-row');
+        (row || root).scrollIntoView({ block: 'start' });
+      });
+      const favB = root.querySelector('[data-fav]');
+      if (favB) favB.addEventListener('click', () => {
+        const on = favToggle({ k: 'tool:' + id, t: m.title, s: 'أداة · ' + f.name, h: '#/f/' + f.id + '/tools/' + id });
+        favB.classList.toggle('on', on);
+        favB.textContent = on ? '★ في المفضلة' : '☆ احفظ';
+      });
+      T.mount(id, root.querySelector('.tool-body'));
+      root.scrollIntoView({ block: 'start' });
+    }
+    showGrid();
+    if (direct) showTool(direct);
+  }
+
+  /* ---------- تاب القوالب ---------- */
+  function renderTemplates(root, f) {
+    const ids = f.templates || [];
+    if (!ids.length) { root.innerHTML = `<div class="empty">مفيش قوالب للمجال ده لسه.</div>`; return; }
+    root.innerHTML = `<div class="tpl-grid">${ids.map(tid => {
+      const t = D.templates[tid];
+      return `
+        <article class="tpl" data-tpl="${tid}">
+          <span class="tpl-file">${esc(t.filename)}</span>
+          <h3>${esc(t.title)}</h3>
+          <p>${esc(t.desc)}</p>
+          <div class="tpl-actions">
+            <button class="btn" data-act="dl">تحميل</button>
+            <button class="btn ghost" data-act="pv">معاينة</button>
+          </div>
+          <pre class="tpl-preview" hidden>${esc(t.body)}</pre>
+        </article>`;
+    }).join('')}</div>`;
+
+    root.querySelectorAll('.tpl').forEach(card => {
+      const tid = card.dataset.tpl;
+      const t = D.templates[tid];
+      card.querySelector('[data-act="dl"]').addEventListener('click', () => download(t.filename, t.body));
+      card.querySelector('[data-act="pv"]').addEventListener('click', (e) => {
+        const pre = card.querySelector('.tpl-preview');
+        pre.hidden = !pre.hidden;
+        e.target.textContent = pre.hidden ? 'معاينة' : 'إخفاء';
+      });
+    });
+  }
+
+  function download(filename, text) {
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('اتحمّل: ' + filename);
+  }
+
+  /* ---------- تاب الملاحظات ---------- */
+  function renderNotes(root, f) {
+    const val = notes[f.id] || '';
+    const tipList = (f.tips || []);
+    const tipsHTML = tipList.length ? `<div style="border:1px solid rgba(128,128,128,.28);border-radius:14px;padding:14px 16px;margin-bottom:14px;background:rgba(128,128,128,.06)">
+        <h4 style="margin:0 0 8px;font-size:.95rem">نصائح سريعة</h4>
+        <ul style="margin:0;padding-inline-start:18px;font-size:.88rem;line-height:1.9">${tipList.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      </div>` : '';
+    root.innerHTML = `${tipsHTML}
+      <div class="notes-box">
+        <div class="notes-toolbar">
+          <button class="btn ghost" id="noteDl">تحميل .txt</button>
+          <button class="btn ghost" id="noteClr">مسح</button>
+          <span class="notes-state" id="noteState">${val ? 'محفوظ على جهازك' : 'بيتحفظ تلقائي وانت بتكتب'}</span>
+        </div>
+        <textarea id="noteArea" placeholder="اكتب هنا أي حاجة عن ${esc(f.name)}: ملاحظات، أسئلة، لينكات، خطة…">${esc(val)}</textarea>
+      </div>`;
+
+    const area = document.getElementById('noteArea');
+    const state = document.getElementById('noteState');
+    let timer = null;
+    area.addEventListener('input', () => {
+      state.textContent = 'بيتحفظ…';
+      state.classList.remove('saved');
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        notes[f.id] = area.value;
+        save(K_NOTES, notes);
+        state.textContent = 'محفوظ ✓';
+        state.classList.add('saved');
+      }, 400);
+    });
+    document.getElementById('noteDl').addEventListener('click', () => {
+      download(`notes-${f.id}.txt`, area.value || '');
+    });
+    document.getElementById('noteClr').addEventListener('click', () => {
+      if (!confirm('تمسح ملاحظات ' + f.name + '؟')) return;
+      area.value = '';
+      notes[f.id] = '';
+      save(K_NOTES, notes);
+      state.textContent = 'اتمسحت';
+    });
+  }
+
+  /* ---------- تاب صنّاع المحتوى ---------- */
+  function injectCreatorsStyles() {
+    if (document.getElementById('creatorsStyles')) return;
+    const st = document.createElement('style');
+    st.id = 'creatorsStyles';
+    st.textContent = `
+      .cr-note{font-size:.85rem;opacity:.75;margin:4px 0 14px;line-height:1.8}
+      .cr-sec{margin:20px 0 10px;font-size:.98rem;font-weight:700}
+      .cr-sub{margin:14px 0 8px;font-size:.85rem;font-weight:600;opacity:.75}
+      .cr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-bottom:8px}
+      .cr-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border:1px solid rgba(128,128,128,.28);border-radius:14px;background:rgba(128,128,128,.06);cursor:pointer;font:inherit;color:inherit;text-align:center;transition:transform .15s ease,border-color .15s ease}
+      .cr-card:hover{transform:translateY(-2px);border-color:rgba(128,128,128,.55)}
+      .cr-logo{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:none}
+      .cr-initial{font-size:1.55rem;font-weight:700;color:#fff}
+      .cr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .cr-name{font-size:.82rem;font-weight:600;line-height:1.45;word-break:break-word}
+      .cr-plats{font-size:.7rem;opacity:.6}
+      .cr-empty{padding:22px;border:1px dashed rgba(128,128,128,.35);border-radius:14px;font-size:.88rem;opacity:.75;text-align:center}
+      .cr-menu{position:fixed;z-index:90;background:#171d30;border:1px solid rgba(128,128,128,.4);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:180px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+      .cr-menu h4{margin:2px 6px 6px;font-size:.82rem;opacity:.85}
+      .cr-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;border-radius:9px;border:1px solid rgba(128,128,128,.25);background:transparent;color:inherit;font:inherit;font-size:.86rem;cursor:pointer;text-align:right}
+      .cr-menu button:hover{background:rgba(128,128,128,.14)}
+    `;
+    document.head.appendChild(st);
+  }
+
+  const crColor = (name) => {
+    let h = 0;
+    for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+    return `hsl(${h}, 58%, 42%)`;
+  };
+
+  let crMenuEl = null;
+  function closeCrMenu() { if (crMenuEl) { crMenuEl.remove(); crMenuEl = null; } }
+
+  function openCrMenu(c, anchorBtn) {
+    closeCrMenu();
+    const r = anchorBtn.getBoundingClientRect();
+    const m = document.createElement('div');
+    m.className = 'cr-menu';
+    m.innerHTML = `<h4>${esc(c.name)}</h4>` + c.links.map((l, i) =>
+      `<button data-l="${i}"><span>${esc(l.p)}</span><span style="opacity:.5">↗</span></button>`).join('');
+    document.body.appendChild(m);
+    const mw = m.offsetWidth, mh = m.offsetHeight;
+    let left = Math.min(Math.max(8, r.left + r.width / 2 - mw / 2), window.innerWidth - mw - 8);
+    let top = r.bottom + 8;
+    if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 8);
+    m.style.left = left + 'px';
+    m.style.top = top + 'px';
+    m.querySelectorAll('button').forEach(b => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.open(c.links[+b.dataset.l].u, '_blank', 'noopener');
+      closeCrMenu();
+    }));
+    crMenuEl = m;
+    setTimeout(() => {
+      const off = (e) => { if (crMenuEl && !crMenuEl.contains(e.target)) closeCrMenu(); };
+      document.addEventListener('click', off, { once: true });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCrMenu(); }, { once: true });
+    }, 0);
+  }
+
+  function renderCreators(root, f) {
+    injectCreatorsStyles();
+    const list = (f.creators || []);
+    const noPhotos = f.id === 'islam';
+    if (!list.length) {
+      root.innerHTML = `<div class="cr-empty">لسه بنجمع قنوات متأكد منها للمجال ده. أول ما نتحقق من قنوات رسمية مناسبة هتظهر هنا.</div>`;
+      return;
+    }
+    const flat = [];
+    const card = (c) => {
+      const idx = flat.length;
+      flat.push(c);
+      const initial = (c.name || '؟').trim().charAt(0);
+      const img = (!noPhotos && c.logo)
+        ? `<img class="cr-img" src="${esc(c.logo)}" alt="" referrerpolicy="no-referrer" decoding="async" onerror="this.remove()">`
+        : '';
+      const plat = c.links.length > 1 ? `${c.links.length} منصات` : esc(c.links[0].p);
+      return `<button class="cr-card" data-cr="${idx}">
+        <span class="cr-logo" style="background:${crColor(c.name)}"><span class="cr-initial">${esc(initial)}</span>${img}</span>
+        <span class="cr-name">${esc(c.name)}</span>
+        <span class="cr-plats">${plat}</span>
+      </button>`;
+    };
+    const section = (title, items) => {
+      if (!items.length) return '';
+      const secs = [];
+      const grouped = items.some(c => c.sec);
+      let body = '';
+      if (grouped) {
+        const order = [];
+        items.forEach(c => { const k = c.sec || 'أخرى'; if (order.indexOf(k) === -1) order.push(k); });
+        body = order.map(k => {
+          const sub = items.filter(c => (c.sec || 'أخرى') === k);
+          return `${order.length > 1 || items.some(c => c.sec) ? `<div class="cr-sub">${esc(k)}</div>` : ''}<div class="cr-grid">${sub.map(card).join('')}</div>`;
+        }).join('');
+      } else {
+        body = `<div class="cr-grid">${items.map(card).join('')}</div>`;
+      }
+      return `<div class="cr-sec">${esc(title)}</div>${body}`;
+    };
+    const ar = list.filter(c => c.ar), en = list.filter(c => !c.ar);
+    root.innerHTML = `
+      <p class="cr-note">قنوات رسمية اتأكدنا إنها موجودة وبتقدم محتوى في المجال ده. الضغط على اللوجو بيفتح صفحة القناة، ولو ليها أكتر من منصة رسمية بتظهر قايمة تختار منها. القايمة للتعريف بس من غير ترتيب تفضيل.</p>
+      ${section('قنوات عربية', ar)}
+      ${section('قنوات أجنبية', en)}`;
+    root.querySelectorAll('.cr-card').forEach(btn => btn.addEventListener('click', () => {
+      const c = flat[+btn.dataset.cr];
+      if (!c) return;
+      if (c.links.length === 1) { window.open(c.links[0].u, '_blank', 'noopener'); return; }
+      openCrMenu(c, btn);
+    }));
+  }
+
+  /* ---------- تاب الكورسات والكتب ---------- */
+  function priceClass(p) {
+    if (p === 'مجاني') return 'free';
+    if (p === 'مدفوع') return 'paid';
+    return 'part';
+  }
+
+  function renderCourses(root, f) {
+    const cs = f.courses || [];
+    const bs = f.books || [];
+    if (!cs.length && !bs.length) {
+      root.innerHTML = `<div class="empty">مفيش كورسات مضافة للمجال ده لسه.</div>`;
+      return;
+    }
+    const runs = [];
+    cs.forEach(c => {
+      const g = c.group || '';
+      const last = runs[runs.length - 1];
+      if (last && last.group === g) last.items.push(c);
+      else runs.push({ group: g, items: [c] });
+    });
+    const coursesHTML = cs.length ? `
+      <section class="courses-block">
+        <div class="sec-head"><h2>أحسن كورسات وشهادات</h2><p>${cs.length} اختيار · كلهم لينكات متأكدين منها</p><div class="rule"></div></div>
+        ${runs.map(r => `${r.group ? `<div class="sec-head"><h2>${esc(r.group)}</h2><div class="rule"></div></div>` : ''}
+        <div class="course-grid">
+          ${r.items.map(c => `
+            <a class="course" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">
+              <div class="course-top">
+                <span class="course-badge ${priceClass(c.price)}">${esc(c.price)}</span>
+                ${c.cert ? '<span class="course-cert">شهادة</span>' : ''}
+              </div>
+              <h3>${esc(c.name)}</h3>
+              <div class="course-prov">${esc(c.provider)}</div>
+              <p>${esc(c.note)}</p>
+              <span class="course-go">افتح ←</span>
+            </a>`).join('')}
+        </div>`).join('')}
+      </section>` : '';
+
+    const booksHTML = bs.length ? `
+      <section class="books-block">
+        <div class="sec-head"><h2>كتب ومراجع</h2><p>${bs.length} مرجع · أغلبهم مجاني أونلاين</p><div class="rule"></div></div>
+        <div class="book-list">
+          ${bs.map(b => `
+            <article class="book">
+              <div class="book-head">
+                <h3>${esc(b.title)}</h3>
+                <span class="book-author">${esc(b.author)}</span>
+              </div>
+              <p>${esc(b.note)}</p>
+              ${(b.chapters || []).length ? `<ol class="book-chapters">${b.chapters.map(c => `<li>${esc(c)}</li>`).join('')}</ol>` : ''}
+              ${b.url
+                ? `<a class="res" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">افتح المرجع</a>`
+                : `<span class="pill">الملف عندك</span>`}
+            </article>`).join('')}
+        </div>
+      </section>` : '';
+
+    root.innerHTML = coursesHTML + booksHTML;
+  }
+
+  /* ---------- صفحة من أنا ---------- */
+  const CERTS = [
+    { cat: 'PROGRAMMING', date: 'APRIL 2026', title: 'JavaScript Level 1', issuer: 'TOFAS / SPRIX INC. & HIROSHIMA UNIVERSITY' },
+    { cat: 'PROGRAMMING', date: 'JUNE 2026', title: 'JavaScript Level 2', issuer: 'TOFAS / SPRIX INC. & HIROSHIMA UNIVERSITY' },
+    { cat: 'NETWORKING', date: 'MAY 2026', title: 'Networking Basics', issuer: 'CISCO NETWORKING ACADEMY' },
+    { cat: 'LANGUAGE', date: 'JUNE 2026', title: 'EF SET English Certificate', issuer: 'EF EDUCATION FIRST' },
+    { cat: 'SECURITY', date: 'OCTOBER 2026', title: 'Cybersecurity Fundamentals', issuer: 'IBM SKILLSBUILD' },
+    { cat: 'SECURITY', date: 'NOVEMBER 2026', title: 'Certified Cybersecurity Foundations (CORE)', issuer: 'HACKVISER' },
+    { cat: 'EDUCATION', date: 'DECEMBER 2026', title: 'Idea Workshop', issuer: 'TED-ED' }
+  ];
+
+  function renderAbout() {
+    app.innerHTML = `
+      <div class="wrap">
+        <section class="about-hero">
+          <a class="back" href="#/">→ الرئيسية</a>
+          <p class="eyebrow">VoltHub · من أنا</p>
+          <h1 class="about-name">Amr Essam</h1>
+          <p class="about-role">Aspiring Developer · طالب ومطوّر مبتدئ</p>
+          <p class="about-lede">
+            طالب في الثانوية (تانية بكالوريا)، وبتعلم برمجة وأمن وشبكات بنفسي.
+            عملت الموقع ده عشان أرتب اللي بتعلمه، وأخليه في مكان واحد أرجع له بدل ما أضيّع اللينكات.
+          </p>
+          <div class="about-actions">
+            <a class="btn about-btn" href="https://amressam.is-a.dev/" target="_blank" rel="noopener noreferrer">البورتفوليو ↗</a>
+            <a class="btn ghost about-btn" href="https://devvoltx.github.io/DESIGN-HUB/" target="_blank" rel="noopener noreferrer">DevVoltX Design Hub ↗</a>
+            <a class="btn ghost about-btn" href="https://t.me/MoraEditz_official" target="_blank" rel="noopener noreferrer">VOLT ASSETS PIXEL ⚡</a>
+            <a class="btn ghost about-btn" href="#/f/programming/roadmap">شوف المسارات</a>
+          </div>
+          <p class="about-note">مش بخبير. اللي هنا خطوات بتعلمها، ومكتوب كل حاجة بمصدرها.</p>
+        </section>
+
+        <section>
+          <div class="sec-head">
+            <h2>الشهادات</h2>
+            <p>${CERTS.length} شهادة · كل واحدة بجهة إصدارها</p>
+            <div class="rule"></div>
+          </div>
+          <div class="cert-grid">
+            ${CERTS.map(c => `
+              <article class="cert">
+                <div class="cert-top"><span class="cert-cat">${esc(c.cat)}</span><span class="cert-date">${esc(c.date)}</span></div>
+                <h3 class="cert-title">${esc(c.title)}</h3>
+                <div class="cert-issuer">${esc(c.issuer)}</div>
+              </article>`).join('')}
+          </div>
+        </section>
+
+        <section>
+          <div class="sec-head">
+            <h2>بتعلم إيه دلوقتي</h2>
+            <p>بترتيب الأولوية</p>
+            <div class="rule"></div>
+          </div>
+          <div class="chips about-chips">
+            <span class="chip">JavaScript</span>
+            <span class="chip">HTML/CSS</span>
+            <span class="chip">Git/GitHub</span>
+            <span class="chip">أساسيات الشبكات</span>
+            <span class="chip">أساسيات الأمن السيبراني</span>
+            <span class="chip">إنجليزي (EF SET)</span>
+          </div>
+        </section>
+
+        <section>
+          <div class="sec-head">
+            <h2>عن الموقع</h2>
+            <p>٥ ملفات · بدون سيرفر · بدون حساب</p>
+            <div class="rule"></div>
+          </div>
+          <div class="about-cards">
+            <div class="about-card">
+              <h3>تقدمك على جهازك</h3>
+              <p>علامات الخطوات وملاحظاتك بتتحفظ في المتصفح بس (localStorage). مفيش سيرفر بيستقبل حاجة.</p>
+            </div>
+            <div class="about-card">
+              <h3>المصادر مفتوحة</h3>
+              <p>كل خطوة فيها لينك لمصدرها، والفيديوهات متأكدين إنها شغالة قبل ما تتحط.</p>
+            </div>
+            <div class="about-card">
+              <h3>مساعد AI اختياري</h3>
+              <p>زرار ✨ بيفتح مساعد يرشح مسارات وكورسات، وزرار «اشرحلي» بيشرح أي خطوة. المساعد بيشتغل بمفتاح Gemini بتاعك، وبيتحفظ في المتصفح بس.</p>
+            </div>
+          </div>
+        </section>
+      </div>`;
+  }
+
+
+  /* ---------- صفحة الإحصائيات ---------- */
+  function ensureStatsCSS() {
+    if (document.getElementById('statsStyles')) return;
+    const st = document.createElement('style');
+    st.id = 'statsStyles';
+    st.textContent = [
+      '.stats-hero{position:relative;overflow:hidden;padding:30px 26px 26px;border-radius:22px;border:1px solid rgba(128,128,128,.22);background:radial-gradient(130% 150% at 100% 0%,rgba(128,128,128,.17),rgba(128,128,128,.03) 62%)}',
+      '.stats-hero:before{content:"";position:absolute;top:-180px;inset-inline-end:-120px;width:380px;height:380px;border-radius:50%;background:currentColor;opacity:.07;filter:blur(38px);pointer-events:none}',
+      '.stats-hero .sh-title{margin:8px 0 10px;font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.15;font-weight:800;letter-spacing:-.01em}',
+      '.stats-hero .sh-lede{margin:0;max-width:62ch;opacity:.78;font-size:.95rem}',
+      '.stats-live{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 13px;border-radius:99px;border:1px solid rgba(128,128,128,.3);font-size:.78rem;opacity:.85}',
+      '.stats-live i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:stPulse 1.8s ease-in-out infinite}',
+      '@keyframes stPulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}',
+      '.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:12px;margin:22px 0 4px}',
+      '.stat{position:relative;padding:15px 16px 13px;border-radius:16px;border:1px solid rgba(128,128,128,.24);background:linear-gradient(180deg,rgba(128,128,128,.1),rgba(128,128,128,.025));overflow:hidden}',
+      '.stat:after{content:"";position:absolute;top:0;inset-inline-start:0;width:100%;height:2px;background:linear-gradient(90deg,currentColor,transparent);opacity:.35}',
+      '.stat .st-k{display:block;font-size:.78rem;opacity:.7}',
+      '.stat .st-v{display:block;margin:7px 0 2px;text-align:right;font-size:clamp(1.5rem,3.4vw,2.05rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}',
+      '.stat .st-s{display:block;font-size:.72rem;opacity:.58;line-height:1.5}',
+      '.stats-sec{margin:32px 0 0}',
+      '.st-row{display:grid;grid-template-columns:minmax(96px,1.15fr) minmax(90px,2.5fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(128,128,128,.14);font-size:.87rem}',
+      '.st-row:last-child{border-bottom:0}',
+      '.st-row a{color:inherit;text-decoration:none}',
+      '.st-row a:hover{text-decoration:underline}',
+      '.st-bar{height:8px;border-radius:99px;background:rgba(128,128,128,.17);overflow:hidden}',
+      '.st-bar i{display:block;height:100%;width:0;border-radius:99px;background:currentColor;opacity:.5;transition:width .95s cubic-bezier(.22,1,.36,1)}',
+      '.st-num{font-variant-numeric:tabular-nums;opacity:.78;white-space:nowrap;font-size:.8rem}',
+      '.st-mix{display:flex;height:14px;border-radius:99px;overflow:hidden;border:1px solid rgba(128,128,128,.2);margin:16px 0 14px}',
+      '.st-mix i{display:block;height:100%;width:0;transition:width .95s cubic-bezier(.22,1,.36,1)}',
+      '.st-legend{display:flex;flex-wrap:wrap;gap:9px 18px;font-size:.82rem}',
+      '.st-legend span{display:inline-flex;align-items:center;gap:7px;opacity:.86}',
+      '.st-legend b{width:9px;height:9px;border-radius:3px;display:inline-block}',
+      '.st-note{font-size:.8rem;opacity:.62;margin:16px 0 0;line-height:1.7}',
+      '.stats-cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}',
+      '.st-bk{border:1px solid rgba(128,128,128,.22);border-radius:16px;padding:16px 18px;background:rgba(128,128,128,.05)}',
+      '.st-bk-row{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.86rem;opacity:.9}',
+      '.st-bk-row b{font-variant-numeric:tabular-nums}',
+      '.fh-share:hover{border-color:rgba(128,128,128,.65)}',
+      '@media(max-width:520px){.st-row{grid-template-columns:1fr auto;gap:6px 10px}.st-row .st-bar{grid-column:1 / -1;order:3}.stats-hero{padding:24px 18px 22px}}',
+      '@media(prefers-reduced-motion:reduce){.st-bar i,.st-mix i{transition:none}.stats-live i{animation:none}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function statsFmt(n) {
+    try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); }
+  }
+
+  function statsCreators(fields) {
+    const seen = {};
+    let n = 0;
+    fields.forEach(f => {
+      (f.creators || []).forEach(c => {
+        const first = (c.links && c.links[0] && (c.links[0].u || c.links[0].url)) || '';
+        const key = (first || c.name || '').toLowerCase().replace(/\/+$/, '');
+        if (!key || seen[key]) return;
+        seen[key] = 1;
+        n++;
+      });
+    });
+    return n;
+  }
+
+  function animateStats(root) {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vals = [].slice.call(root.querySelectorAll('[data-count]'));
+    vals.forEach(el => {
+      const target = Number(el.dataset.count) || 0;
+      if (reduce) { el.textContent = statsFmt(target); return; }
+      const dur = 850;
+      const t0 = performance.now();
+      const tick = (t) => {
+        const p = Math.min(1, Math.max(0, (t - t0) / dur));
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = statsFmt(Math.round(target * e));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    const bars = [].slice.call(root.querySelectorAll('[data-w]'));
+    requestAnimationFrame(() => {
+      bars.forEach(b => { b.style.width = b.dataset.w; });
+    });
+  }
+
+  function renderStats() {
+    ensureStatsCSS();
+    const fields = D.fields || [];
+    const stepCount = (f) => (f.phases || []).reduce((a, p) => a + ((p.steps || []).length), 0);
+    const sum = (arr) => arr.reduce((a, b) => a + b, 0);
+
+    const nSteps = sum(fields.map(stepCount));
+    const nPhases = sum(fields.map(f => (f.phases || []).length));
+    const nCourses = sum(fields.map(f => (f.courses || []).length));
+    const nBooks = sum(fields.map(f => (f.books || []).length));
+    const nFieldTools = sum(fields.map(f => (f.tools || []).length));
+    const nSiteTools = (T && T.meta) ? Object.keys(T.meta).length : null;
+    const nTemplates = D.templates ? Object.keys(D.templates).length : null;
+    const nCreators = statsCreators(fields);
+
+    const cards = [
+      { k: 'المجالات', v: fields.length, s: 'مسار كامل جوه الموقع' },
+      { k: 'المراحل', v: nPhases, s: 'مرحلة جوه المسارات' },
+      { k: 'الخطوات', v: nSteps, s: 'خطوة بتتأشر لما تخلصها' },
+      { k: 'الكورسات', v: nCourses, s: 'كورس بمصدره' },
+      { k: 'الكتب', v: nBooks, s: 'كتاب ومرجع' },
+      { k: 'أدوات المجالات', v: nFieldTools, s: 'أداة مقترحة جوه المسارات' },
+      { k: 'أدوات الموقع', v: nSiteTools, s: 'أداة بتشتغل في المتصفح' },
+      { k: 'القوالب', v: nTemplates, s: 'قالب جاهز للتحميل' },
+      { k: 'صنّاع المحتوى', v: nCreators, s: 'قناة متأكدين منها' }
+    ].filter(c => c.v != null);
+
+    const catRows = CATEGORIES.map(c => {
+      const fs = fieldsOf(c);
+      return { name: c.name, count: fs.length, steps: sum(fs.map(stepCount)), href: '#/c/' + c.id };
+    }).filter(r => r.count > 0);
+    const maxCat = Math.max.apply(null, catRows.map(r => r.steps).concat([1]));
+
+    const topRows = fields.map(f => ({
+      name: f.name,
+      href: '#/f/' + f.id + '/roadmap',
+      steps: stepCount(f),
+      total: stepCount(f) + (f.courses || []).length + (f.books || []).length + (f.tools || []).length
+    })).sort((a, b) => b.total - a.total || b.steps - a.steps).slice(0, 8);
+    const maxTop = Math.max.apply(null, topRows.map(r => r.total).concat([1]));
+
+    const mix = [
+      { label: 'الخطوات', n: nSteps, color: '#5b8cff' },
+      { label: 'الكورسات', n: nCourses, color: '#22c55e' },
+      { label: 'الكتب', n: nBooks, color: '#f59e0b' },
+      { label: 'أدوات المجالات', n: nFieldTools, color: '#a855f7' }
+    ];
+    const mixTotal = sum(mix.map(m => m.n)) || 1;
+    const bk = progressCounts();
+
+    app.innerHTML = `
+      <div class="wrap">
+        <section class="stats-hero">
+          <a class="back" href="#/">→ الرئيسية</a>
+          <p class="eyebrow">VoltHub · أرقام الموقع</p>
+          <h1 class="sh-title">الموقع بالأرقام</h1>
+          <p class="sh-lede">
+            كل رقم في الصفحة دي بيتحسب من ملفات الموقع نفسها وقت الفتح.
+            مفيش رقم مكتوب بإيد، ولو رقم مش بيتحسب من الداتا مش هيظهر هنا.
+          </p>
+          <span class="stats-live"><i></i> بيتحسب لايف من الداتا</span>
+        </section>
+
+        <div class="stats-grid">
+          ${cards.map(c => `
+            <div class="stat">
+              <span class="st-k">${esc(c.k)}</span>
+              <span class="st-v" dir="ltr" data-count="${c.v}">0</span>
+              <span class="st-s">${esc(c.s)}</span>
+            </div>`).join('')}
+        </div>
+
+        <section class="stats-sec">
+          <div class="sec-head">
+            <h2>المجالات حسب القسم</h2>
+            <p>${catRows.length} أقسام · ${catRows.reduce((a, r) => a + r.count, 0)} مجال مصنّف من ${fields.length}</p>
+            <div class="rule"></div>
+          </div>
+          ${catRows.map(r => `
+            <div class="st-row">
+              <a href="${r.href}">${esc(r.name)}</a>
+              <span class="st-bar"><i data-w="${Math.round(r.steps / maxCat * 100)}%"></i></span>
+              <span class="st-num"><b dir="ltr">${statsFmt(r.count)}</b> مجال · <b dir="ltr">${statsFmt(r.steps)}</b> خطوة</span>
+            </div>`).join('')}
+          <p class="st-note">
+            ${fields.length - catRows.reduce((a, r) => a + r.count, 0)} مجال مش جوه قسم لوحده لأنهم تخصصات جوه مجالات أكبر (زي تخصصات الدكتور والمهندس).
+          </p>
+        </section>
+
+        <section class="stats-sec">
+          <div class="sec-head">
+            <h2>أكبر المجالات محتوى</h2>
+            <p>خطوات + كورسات + كتب + أدوات</p>
+            <div class="rule"></div>
+          </div>
+          ${topRows.map(r => `
+            <div class="st-row">
+              <a href="${r.href}">${esc(r.name)}</a>
+              <span class="st-bar"><i data-w="${Math.round(r.total / maxTop * 100)}%"></i></span>
+              <span class="st-num"><b dir="ltr">${statsFmt(r.total)}</b> محتوى · <b dir="ltr">${statsFmt(r.steps)}</b> خطوة</span>
+            </div>`).join('')}
+        </section>
+
+        <section class="stats-sec">
+          <div class="sec-head">
+            <h2>المحتوى بيتوزع إزاي</h2>
+            <p>نسبة كل نوع من إجمالي المحتوى</p>
+            <div class="rule"></div>
+          </div>
+          <div class="st-mix">
+            ${mix.map(m => `<i style="background:${m.color};width:0" data-w="${Math.max(1, Math.round(m.n / mixTotal * 100))}%"></i>`).join('')}
+          </div>
+          <div class="st-legend">
+            ${mix.map(m => `<span><b style="background:${m.color}"></b>${esc(m.label)} <span class="st-num" dir="ltr">${statsFmt(m.n)} · ${Math.round(m.n / mixTotal * 100)}%</span></span>`).join('')}
+          </div>
+          <p class="st-note">
+            القوالب بتتشارك بين المجالات: ${statsFmt(nTemplates || 0)} قالب مختلف.
+            ${nSiteTools != null ? 'أدوات الموقع (' + statsFmt(nSiteTools) + ') محسوبة لوحدها لأنها مش جوه مسار.' : ''}
+          </p>
+        </section>
+
+        <section class="stats-sec">
+          <div class="sec-head">
+            <h2>نسخة احتياطية من تقدمك</h2>
+            <p>التقدم والملاحظات وخطتك محفوظين على جهازك</p>
+            <div class="rule"></div>
+          </div>
+          <div class="st-bk">
+            <div class="st-bk-row">
+              <span><b dir="ltr">${bk.done}</b> خطوة معلّمة</span>
+              <span><b dir="ltr">${bk.notesCount}</b> ملاحظة</span>
+              <span>${bk.hasPlan ? 'فيه خطة محفوظة' : 'مفيش خطة'}</span>
+            </div>
+            <div class="stats-cta" style="margin:16px 0 0">
+              <button class="btn" id="bkExport" type="button">نزّل نسخة JSON</button>
+              <button class="btn ghost" id="bkImport" type="button">استورد نسخة</button>
+              <input type="file" id="bkFile" accept=".json,application/json" hidden>
+            </div>
+            <p class="st-note">النسخة فيها تقدمك وملاحظاتك وخطتك بس — مش فيها مفتاح المساعد. الاستيراد بيستبدل اللي على الجهاز بعد ما تأكد.</p>
+          </div>
+        </section>
+
+        <div class="stats-cta">
+          <a class="btn" href="#/">اتفرج على المسارات</a>
+          <a class="btn ghost" href="#/plan">خطتي</a>
+        </div>
+      </div>`;
+
+    animateStats(app);
+    wireBackup();
+  }
+
+  /* ============================================================
+     المساعد — Gemini (المفتاح في المتصفح بس)
+     ============================================================ */
+  const AI_KEY_URL = 'https://aistudio.google.com/apikey';
+  const AI_DOCS_URL = 'https://ai.google.dev/gemini-api/docs/api-key';
+  const AI_MODEL_DEFAULT = 'gemini-3.8-flash';
+  const AI_VIDEOS = [
+    { id: 'Uyn-P2nRvDA', title: 'How to Get Your Gemini API Key in 2026', channel: 'Tom Nassr | XRAY' },
+    { id: 'kpCvywyaDA8', title: 'Getting Started with Gemini Pro API | In Arabic', channel: 'Youssef Hosni' }
+  ];
+
+  const AI_SYS = 'انت مساعد بيتكلم مصري بسيط جوه موقع VoltHub لمسارات التعليم. ' +
+    'مهمتك: ترد على سؤال الزائر، وترشحله مجال (مسار) أو خطوات أو كورسات من كتالوج الموقع بس. ' +
+    'الرد قصير: من ٣ لـ ٦ سطور، عملي، من غير مقدمات ولا اعتذار. ' +
+    'لو رشحت مجال اكتب اسمه ولينكه بالشكل #/f/ID/roadmap، ولو رشحت كورسات اكتب #/f/ID/courses. ' +
+    'ممنوع تألف أسعار أو لينكات مش موجودة في الكتالوج. لو السؤال بعيد عن التعلم، رد بسطر واحد وارجّعه للمسارات.';
+
+  let aiPanel = null;
+  let aiHistory = [];
+  let aiCtx = null;
+
+  function saveAI() {
+    save(K_AI, { key: aiCfg.key, model: aiCfg.model });
+  }
+
+  function aiCatalog() {
+    return D.fields.filter(f => !f.soon).map(f => {
+      return '- ' + f.name + ' (id: ' + f.id + ')' +
+        (f.duration ? ' · ' + f.duration : '') +
+        (f.tagline ? ' — ' + f.tagline : '') +
+        ' · كورسات: ' + ((f.courses || []).length) +
+        ' · مسار: #/f/' + f.id + '/roadmap · كورسات: #/f/' + f.id + '/courses';
+    }).join('\n');
+  }
+
+  function aiSystemPrompt() {
+    let p = AI_SYS + '\n\nكتالوج الموقع (المجالات المتاحة):\n' + aiCatalog();
+    if (aiCtx && aiCtx.field) {
+      p += '\n\nالزائر واقف جوه مجال «' + aiCtx.field.name + '» (id: ' + aiCtx.field.id + ')';
+      if (aiCtx.step) p += ' على الخطوة «' + aiCtx.step.title + '»: ' + aiCtx.step.desc;
+      p += '. ركّز على المجال ده لو السؤال عنه، وقوله إنه يقدر يسأل عن أي مجال تاني.';
+    } else {
+      p += '\n\nالزائر مش جوه مجال معين: اسأله عن هدفه أو رشحله مجال على حسب كلامه.';
+    }
+    return p;
+  }
+
+  function linkify(escaped) {
+    return escaped
+      .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
+      .replace(/(#\/f\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+)/g, '<a href="$1">$1</a>');
+  }
+
+  function buildAIPanel() {
+    if (aiPanel) return aiPanel;
+    const el = document.createElement('div');
+    el.className = 'ai-panel';
+    el.hidden = true;
+    el.innerHTML = `
+      <div class="ai-head">
+        <div class="ai-title"><span class="ai-dot" aria-hidden="true"></span><b id="aiTitle">المساعد</b><span class="ai-ctx" id="aiCtxLabel"></span></div>
+        <div class="ai-actions">
+          <button class="ai-mini" id="aiSetBtn" type="button" title="الإعدادات" aria-label="الإعدادات">⚙</button>
+          <button class="ai-mini" id="aiCloseBtn" type="button" title="إغلاق" aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+      <div class="ai-log" id="aiLog" aria-live="polite"></div>
+      <form class="ai-form" id="aiForm">
+        <input id="aiInput" type="text" placeholder="اسأل عن أي مجال أو خطوة…" autocomplete="off">
+        <button class="ai-send" type="submit">ابعت</button>
+      </form>
+      <p class="ai-foot">المفتاح بيتحفظ في المتصفح بس، وبيتبعت لجوجل وخلاص.</p>`;
+    document.body.appendChild(el);
+
+    el.querySelector('#aiCloseBtn').addEventListener('click', () => { el.hidden = true; });
+    el.querySelector('#aiSetBtn').addEventListener('click', openAISettings);
+    el.querySelector('#aiForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = el.querySelector('#aiInput');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      aiSend(q);
+    });
+    aiPanel = el;
+    return el;
+  }
+
+  function aiGreeting() {
+    if (aiCtx && aiCtx.step) {
+      return `<div class="ai-msg bot">
+        <b>${esc(aiCtx.step.title)}</b><br>${esc(aiCtx.step.desc)}<br><br>
+        اسألني أي حاجة: عايز مثال؟ مش فاهم كلمة؟ عايز ترتيب تذاكر بيه؟
+      </div>`;
+    }
+    if (aiCtx && aiCtx.field) {
+      return `<div class="ai-msg bot">
+        <b>مساعد VoltHub</b><br>انت جوه «${esc(aiCtx.field.name)}». اسألني عن خطواته أو كورساته، أو اطلب مني أرشحلك مجال تاني.
+      </div>`;
+    }
+    return `<div class="ai-msg bot">
+      <b>مساعد VoltHub</b><br>اسألني وأنا أرشحلك مجال أو مسار أو كورسات من الموقع.<br>
+      مثال: «عايز أبدأ برمجة من الصفر» · «أفضل كورسات الطبخ» · «أيه الفرق بين الجرافيك والموشن؟»
+    </div>`;
+  }
+
+  function openAIAssistant(field, step) {
+    const el = buildAIPanel();
+    aiCtx = field ? { field: field, step: step || null } : null;
+    aiHistory = [];
+    el.hidden = false;
+    el.querySelector('#aiTitle').textContent = 'المساعد';
+    el.querySelector('#aiCtxLabel').textContent = field ? field.name : '';
+    const log = el.querySelector('#aiLog');
+    log.innerHTML = aiGreeting();
+    const input = el.querySelector('#aiInput');
+    setTimeout(() => input.focus(), 60);
+  }
+
+  function openAI(field, stepId) {
+    const step = allSteps(field).find(s => s.id === stepId);
+    if (!step) return;
+    openAIAssistant(field, step);
+  }
+
+  function buildAIFab() {
+    if (document.querySelector('.ai-fab')) return;
+    const b = document.createElement('button');
+    b.className = 'ai-fab';
+    b.type = 'button';
+    b.title = 'مساعد الموقع';
+    b.setAttribute('aria-label', 'مساعد الموقع');
+    b.textContent = '✨';
+    b.style.cssText = 'position:fixed;inset-inline-start:18px;bottom:18px;z-index:60;width:52px;height:52px;' +
+      'border-radius:50%;border:1px solid rgba(91,140,255,.5);background:rgba(91,140,255,.22);color:inherit;' +
+      'font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)';
+    b.addEventListener('click', () => openAIAssistant());
+    document.body.appendChild(b);
+  }
+
+  function aiErrMsg(status, data) {
+    const detail = data && data.error && data.error.message ? ' — ' + String(data.error.message).slice(0, 140) : '';
+    if (status === 400 || status === 403) return 'المفتاح مش مقبول أو الـ API مش مفعّل على المشروع ده.' + detail;
+    if (status === 404) return 'الموديل «' + (aiCfg.model || '') + '» مش موجود. غيّره من ⚙ (جرّب ' + AI_MODEL_DEFAULT + ').' + detail;
+    if (status === 429) return 'وصلت لحد الاستخدام المجاني دلوقتي. استنى دقيقة وجرّب تاني.' + detail;
+    if (status >= 500) return 'سيرفر جوجل مش رادّ دلوقتي. جرّب بعد شوية.';
+    return 'الطلب مافيش قبلش (كود ' + status + ').' + detail;
+  }
+
+  async function aiFetchModels(key) {
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=' + encodeURIComponent(key);
+    const res = await fetch(url);
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(aiErrMsg(res.status, data));
+    const list = (data && data.models ? data.models : [])
+      .filter(m => (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0)
+      .map(m => String(m.name || '').replace(/^models\//, ''))
+      .filter(Boolean);
+    return list;
+  }
+
+  async function aiSend(text) {
+    const el = buildAIPanel();
+    const log = el.querySelector('#aiLog');
+
+    if (!aiCfg.key) {
+      log.insertAdjacentHTML('beforeend', `<div class="ai-msg err">محتاج تحط مفتاح Gemini الأول من ⚙ فوق. المفتاح بيتحفظ في المتصفح بس.</div>`);
+      openAISettings();
+      return;
+    }
+
+    aiHistory.push({ role: 'user', text: text });
+    log.insertAdjacentHTML('beforeend', `<div class="ai-msg me">${esc(text)}</div>`);
+    const pending = document.createElement('div');
+    pending.className = 'ai-msg bot pending';
+    pending.textContent = 'بيفكر…';
+    log.appendChild(pending);
+    log.scrollTop = log.scrollHeight;
+
+    try {
+      const model = (aiCfg.model || AI_MODEL_DEFAULT).trim();
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/'
+        + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(aiCfg.key);
+      const contents = aiHistory.slice(-8).map(m => ({
+        role: m.role === 'user' ? 'user' : 'model',
+        parts: [{ text: m.text }]
+      }));
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: aiSystemPrompt() }] },
+          contents: contents,
+          generationConfig: { temperature: 0.7, maxOutputTokens: 700 }
+        })
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(aiErrMsg(res.status, data));
+      const cand = data && data.candidates && data.candidates[0];
+      const out = cand && cand.content && cand.content.parts
+        ? cand.content.parts.map(p => p.text || '').join('').trim() : '';
+      pending.remove();
+      if (!out) throw new Error('الرد جه فاضي. جرّب تصيغ السؤال بطريقة تانية.');
+      aiHistory.push({ role: 'model', text: out });
+      log.insertAdjacentHTML('beforeend', `<div class="ai-msg bot">${linkify(esc(out)).replace(/\n/g, '<br>')}</div>`);
+    } catch (e) {
+      pending.remove();
+      const msg = (e && e.name === 'TypeError')
+        ? 'مفيش اتصال بالإنترنت، أو المتصفح منع الطلب.'
+        : (e && e.message ? e.message : 'حصل خطأ مش معروف.');
+      log.insertAdjacentHTML('beforeend', `<div class="ai-msg err">${esc(msg)}</div>`);
+    }
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function openAISettings() {
+    let ov = document.querySelector('.ai-modal');
+    if (ov) { ov.remove(); }
+    ov = document.createElement('div');
+    ov.className = 'ai-modal';
+    ov.innerHTML = `
+      <div class="ai-modal-box" role="dialog" aria-modal="true" aria-label="إعدادات المساعد">
+        <div class="ai-modal-head">
+          <h3>إعدادات المساعد</h3>
+          <button class="ai-mini" type="button" data-close aria-label="إغلاق">✕</button>
+        </div>
+        <p class="ai-hint"><b>إزاي تجيب المفتاح — ٣ خطوات:</b></p>
+        <ol class="ai-hint" style="padding-inline-start:20px;margin:0 0 10px">
+          <li>افتح صفحة إنشاء المفتاح من الزرار اللي تحت، وسجّل دخول بحساب Google.</li>
+          <li>اضغط «Create API key»، واختار مشروع، وانسخ المفتاح اللي هيظهر.</li>
+          <li>ارجع هنا، الصق المفتاح في الخانة اللي تحت، واضغط «حفظ».</li>
+        </ol>
+        <a href="${AI_KEY_URL}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:11px 14px;margin:0 0 12px;border-radius:10px;background:#5b8cff;color:#0b1020;font-weight:700;text-decoration:none">افتح صفحة إنشاء المفتاح ↗</a>
+        <p class="ai-hint">شرح بالفيديو:
+          ${AI_VIDEOS.map(v => `<a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a>`).join(' · ')}
+        </p>
+        <p class="ai-hint">المفتاح بيتحفظ في المتصفح بتاعك بس (localStorage)، ومش بيتبعت لأي مكان غير جوجل. التوثيق الرسمي: <a href="${AI_DOCS_URL}" target="_blank" rel="noopener noreferrer">Gemini API keys</a>.</p>
+        <label class="ai-field">
+          <span>مفتاح Gemini API</span>
+          <input id="aiKeyInp" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="ai-field">
+          <span>الموديل المتاح في حسابك</span>
+          <select id="aiModelSel">
+            <option value="">— اختار موديل من القائمة —</option>
+          </select>
+        </label>
+        <p class="ai-hint">
+          <button class="btn ghost" type="button" data-fetch style="padding:6px 12px">جيب الموديلات المتاحة</button>
+          <span id="aiMStatus" class="ai-hint"></span>
+        </p>
+        <label class="ai-field">
+          <span>أو اكتب اسم الموديل يدوي</span>
+          <input id="aiModelInp" type="text" placeholder="${AI_MODEL_DEFAULT}" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="ai-hint">اسم الموديل لازم يطابق اللي في قائمة جوجل بالظبط (زي ${AI_MODEL_DEFAULT}). لو ظهرلك خطأ 404، اضغط «جيب الموديلات المتاحة» واختار من القائمة.</p>
+        <div class="ai-modal-actions">
+          <button class="btn" type="button" data-save>حفظ</button>
+          <button class="btn ghost" type="button" data-clear>مسح المفتاح</button>
+        </div>
+      </div>`;
+    document.body.appendChild(ov);
+
+    const keyInp = ov.querySelector('#aiKeyInp');
+    const modelInp = ov.querySelector('#aiModelInp');
+    const modelSel = ov.querySelector('#aiModelSel');
+    const mStatus = ov.querySelector('#aiMStatus');
+    keyInp.value = aiCfg.key || '';
+    modelInp.value = aiCfg.model || AI_MODEL_DEFAULT;
+    if (aiCfg.model) {
+      const opt = document.createElement('option');
+      opt.value = aiCfg.model;
+      opt.textContent = aiCfg.model;
+      modelSel.appendChild(opt);
+      modelSel.value = aiCfg.model;
+    }
+    ov.querySelector('[data-fetch]').addEventListener('click', async () => {
+      const k = keyInp.value.trim() || aiCfg.key;
+      if (!k) { mStatus.textContent = 'حط المفتاح الأول.'; return; }
+      mStatus.textContent = 'بيجيب القائمة…';
+      try {
+        const list = await aiFetchModels(k);
+        if (!list.length) { mStatus.textContent = 'مفيش موديلات ظاهرة للمفتاح ده.'; return; }
+        modelSel.innerHTML = '<option value="">— اختار موديل من القائمة —</option>';
+        list.sort().forEach(name => {
+          const opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = name;
+          modelSel.appendChild(opt);
+        });
+        if (list.indexOf(aiCfg.model) >= 0) modelSel.value = aiCfg.model;
+        mStatus.textContent = 'لقيت ' + list.length + ' موديل. اختار واحد.';
+      } catch (e) {
+        mStatus.textContent = (e && e.message) ? e.message : 'مش عارف أجيب القائمة.';
+      }
+    });
+
+    const close = () => ov.remove();
+    ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+    ov.querySelector('[data-close]').addEventListener('click', close);
+    ov.querySelector('[data-save]').addEventListener('click', () => {
+      aiCfg.key = keyInp.value.trim();
+      aiCfg.model = (modelSel.value || modelInp.value.trim() || AI_MODEL_DEFAULT);
+      saveAI();
+      close();
+      toast('اتحفظت إعدادات المساعد');
+    });
+    ov.querySelector('[data-clear]').addEventListener('click', () => {
+      aiCfg.key = '';
+      saveAI();
+      keyInp.value = '';
+      toast('اتمسح المفتاح');
+    });
+    setTimeout(() => keyInp.focus(), 60);
+  }
+
+  /* ---------- مجموعات قائمة المسارات (عمود واحد، ٦ مجموعات) ---------- */
+  const NAV_GROUPS = [
+    { title: 'برمجة وتقنية', items: [
+      { f: 'programming', t: 'البرمجة' }, { f: 'cyber', t: 'الأمن السيبراني' }, { f: 'ai', t: 'الذكاء الاصطناعي' }
+    ] },
+    { title: 'طب وهندسة', items: [
+      { f: 'doctor', t: 'الطب' }, { f: 'engineer', t: 'الهندسة' }, { f: 'eng-petr', t: 'البترول والتعدين' }
+    ] },
+    { title: 'فلوس وشغل', items: [
+      { f: 'employee', t: 'الشغل' }, { f: 'marketing', t: 'التسويق' }, { h: 'all.html#money', i: 'calc', t: 'الفلوس' }
+    ] },
+    { title: 'دراسة', items: [
+      { f: 'student', t: 'مذاكرة' }, { f: 'languages', t: 'اللغات' }, { f: 'skills', t: 'مهارات' }
+    ] },
+    { title: 'حياة يومية', items: [
+      { f: 'fitness', t: 'صحة وتمرين' }, { f: 'cooking', t: 'أكل' },
+      { h: 'all.html#daily', i: 'toolbox', t: 'بيت' }, { h: 'all.html#daily', i: 'globe', t: 'سفر' }
+    ] },
+    { title: 'ترفيه', items: [
+      { f: 'games', t: 'ألعاب' }, { h: 'all.html#fun', i: 'brain', t: 'كويزات' }, { h: 'all.html#fun', i: 'smile', t: 'أدوات مضحكة' }
+    ] }
+  ];
+
+  function ensureNavCSS() {
+    if (document.getElementById('navGroupStyles')) return;
+    const st = document.createElement('style');
+    st.id = 'navGroupStyles';
+    st.textContent = [
+      '.dd-col.dd-fields{display:block;min-width:240px}',
+      '#navDD{max-height:calc(100vh - 72px);overflow-y:auto}',
+      '.dd-groups{padding-inline-end:6px}',
+      '.dd-group+.dd-group{margin-top:20px;padding-top:18px;border-top:1px solid rgba(128,128,128,.18)}',
+      '.dd-col.dd-fields .dd-ghead{font-size:1.05rem;font-weight:800;color:#22c55e;margin:0 0 8px;letter-spacing:-.01em}',
+      '.dd-col.dd-fields .dd-item{padding:7px 8px;gap:8px}',
+      '.dd-col.dd-fields .dd-item b{font-weight:500;font-size:.9rem}',
+      '.dd-col.dd-fields .dd-item:hover{background:rgba(34,197,94,.1)}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  /* ---------- قائمة المسارات في الشريط ---------- */
+  function buildNavMenu() {
+    ensureNavCSS();
+    const dd = document.getElementById('navDD');
+    const btn = document.getElementById('navMenuBtn');
+    if (!dd) return;
+    const box = document.getElementById('navFields') || dd;
+
+    const tech = D.fields.filter(f => !f.soon);
+    box.innerHTML = `
+      <div class="dd-col dd-fields">
+        <div class="dd-head">المسارات الكاملة</div>
+        <div class="dd-groups">
+          ${NAV_GROUPS.map(g => {
+            const rows = g.items.map(it => {
+              if (it.h) {
+                return `<a class="dd-item" href="${esc(it.h)}">
+              <span class="dd-ico">${svgIcon(it.i || '')}</span>
+              <span class="dd-txt"><b>${esc(it.t)}</b></span>
+            </a>`;
+              }
+              const f = D.fields.find(x => x.id === it.f);
+              if (!f) return '';
+              return `<a class="dd-item" href="#/f/${f.id}/roadmap">
+              <span class="dd-ico">${svgIcon(f.icon)}</span>
+              <span class="dd-txt"><b>${esc(it.t)}</b></span>
+            </a>`;
+            }).join('');
+            if (!rows) return '';
+            return `<div class="dd-group"><div class="dd-ghead">${esc(g.title)}</div>${rows}</div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="dd-col dd-pages">
+        <div class="dd-head">صفحات</div>
+        <a class="dd-item" href="#/"><span class="dd-txt"><b>الرئيسية</b><i>كل المجالات</i></span></a>
+        <a class="dd-item" href="all.html"><span class="dd-txt"><b>كل الأدوات</b><i>١٣٧ أداة ببحث وفلاتر</i></span></a>
+        <a class="dd-item" href="#/ref"><span class="dd-txt"><b>مرجع الأمراض والأدوية</b><i>للتعلم بس</i></span></a>
+        <a class="dd-item" href="#/plan"><span class="dd-txt"><b>خطتي</b><i>جدول أسبوعي وتقدمك</i></span></a>
+        <a class="dd-item" href="#/challenges"><span class="dd-txt"><b>التحديات</b><i>تحدي ٧ أيام لكل مجال</i></span></a>
+        <a class="dd-item" href="#/favorites"><span class="dd-txt"><b>المفضلة</b><i>أدوات ومسارات حفظتها</i></span></a>
+        <a class="dd-item" href="#/stats"><span class="dd-txt"><b>إحصائيات</b><i>أرقام الموقع لايف</i></span></a>
+        <button class="dd-item dd-btn" type="button" id="ddInstall"><span class="dd-txt"><b>ثبّت الموقع</b><i>يشتغل بدون نت</i></span></button>
+        <a class="dd-item" href="#/about"><span class="dd-txt"><b>من أنا</b><i>الشهادات والبورتفوليو</i></span></a>
+        <button class="dd-item dd-btn" type="button" id="ddSettings"><span class="dd-txt"><b>إعدادات المساعد</b><i>مفتاح Gemini</i></span></button>
+      </div>`;
+
+    const open = (on) => {
+      dd.hidden = !on;
+      if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    if (btn) btn.addEventListener('click', (e) => { e.stopPropagation(); open(dd.hidden); });
+    const burger = document.getElementById('navBurger');
+    if (burger) burger.addEventListener('click', (e) => { e.stopPropagation(); open(dd.hidden); });
+    const gear = document.getElementById('navGear');
+    if (gear) gear.addEventListener('click', () => openAISettings());
+    document.addEventListener('click', (e) => {
+      if (dd.hidden) return;
+      if (!dd.contains(e.target)) open(false);
+    });
+    dd.querySelectorAll('a').forEach(a => a.addEventListener('click', () => open(false)));
+    const st = dd.querySelector('#ddSettings');
+    if (st) st.addEventListener('click', () => { open(false); openAISettings(); });
+    const inst = dd.querySelector('#ddInstall');
+    if (inst) inst.addEventListener('click', () => { open(false); doInstall(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
+  }
+
+  /* ============================================================
+     خطتي — جدول أسبوعي من تقديرات وقت الخطوات
+     ============================================================ */
+  const K_PLAN = 'volthub.plan.v1';
+  const K_ACT = 'volthub.activity.v1';
+  let plan = load(K_PLAN, null);
+  let activity = load(K_ACT, {});
+
+  const AR_D = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9' };
+  const toLatin = (s) => String(s == null ? '' : s).replace(/[٠-٩]/g, d => AR_D[d]);
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const ymd = (d) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  const parseYmd = (s) => { const p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+  const addDays = (base, n) => { const d = parseYmd(base); d.setDate(d.getDate() + n); return ymd(d); };
+  const dayDiff = (a, b) => Math.round((parseYmd(b) - parseYmd(a)) / 86400000);
+  const DAY_NAMES = ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const DAY_SHORT = ['حد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
+  const fmtDay = (s) => { const d = parseYmd(s); return DAY_NAMES[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1); };
+  const fmtMins = (m) => m >= 60 ? (Math.round(m / 6) / 10) + ' ساعة' : m + ' دقيقة';
+
+  function stepMinutes(time) {
+    const t = toLatin(time || '');
+    if (!t) return 60;
+    if (/مستمر|كل أسبوع|قبل كل|مع كل تحدي|بعد ٣ شهور/.test(t)) return 90;
+    const num = (t.match(/\d+/) || [null])[0];
+    let n = num ? parseInt(num, 10) : 1;
+    if (/يومين/.test(t)) n = 2;
+    else if (/أسبوعين/.test(t)) n = 2;
+    else if (/شهرين/.test(t)) n = 2;
+    if (/أسبوع/.test(t)) return n * 300;
+    if (/شهر/.test(t)) return n * 1200;
+    if (/يوم/.test(t)) return n * 60;
+    return 60;
+  }
+
+  function buildPlan(fieldId, hours, target) {
+    const f = fieldById(fieldId);
+    if (!f) return null;
+    const budget = Math.max(30, Math.round(hours * 60));
+    const today = ymd(new Date());
+    let span = dayDiff(today, target) + 1;
+    if (!isFinite(span) || span < 1) span = 1;
+
+    let items = allSteps(f).map(s => ({ stepId: s.id, title: s.title, minutes: stepMinutes(s.time), phase: s.phaseTitle }));
+    const total = items.reduce((n, i) => n + i.minutes, 0);
+    let squeezed = false;
+    if (total > span * budget) {
+      squeezed = true;
+      const k = (span * budget) / total;
+      items = items.map(i => ({ ...i, minutes: Math.max(10, Math.round(i.minutes * k)) }));
+    }
+
+    const days = [];
+    let cur = { date: today, minutes: 0, steps: [] };
+    items.forEach(it => {
+      if (cur.steps.length && cur.minutes + it.minutes > budget) {
+        days.push(cur);
+        cur = { date: addDays(today, days.length), minutes: 0, steps: [] };
+      }
+      cur.steps.push({ stepId: it.stepId, title: it.title, minutes: it.minutes, phase: it.phase });
+      cur.minutes += it.minutes;
+    });
+    if (cur.steps.length) days.push(cur);
+
+    return {
+      fieldId, hours, target, created: today, budget, squeezed,
+      days, totalSteps: items.length,
+      totalMinutes: items.reduce((n, i) => n + i.minutes, 0)
+    };
+  }
+
+  function bumpActivity(delta) {
+    const t = ymd(new Date());
+    activity[t] = Math.max(0, (activity[t] || 0) + delta);
+    save(K_ACT, activity);
+  }
+
+  function streakCount() {
+    let n = 0;
+    let d = ymd(new Date());
+    if (!activity[d]) d = addDays(d, -1);
+    while (activity[d] > 0) { n++; d = addDays(d, -1); }
+    return n;
+  }
+
+  function last7() {
+    const out = [];
+    const today = ymd(new Date());
+    for (let i = 6; i >= 0; i--) {
+      const d = addDays(today, -i);
+      out.push({ date: d, count: activity[d] || 0 });
+    }
+    return out;
+  }
+
+  function chartHTML() {
+    const days = last7();
+    const max = Math.max(1, ...days.map(d => d.count));
+    return `<div class="chart" role="img" aria-label="عدد الخطوات اللي خلصتها آخر ٧ أيام">
+      ${days.map(d => `
+        <div class="chart-col">
+          <span class="chart-val">${d.count || ''}</span>
+          <div class="chart-bar"><i style="height:${Math.round(d.count / max * 100)}%"></i></div>
+          <span class="chart-day">${DAY_SHORT[parseYmd(d.date).getDay()]}</span>
+        </div>`).join('')}
+    </div>`;
+  }
+
+  function renderPlanHome() {
+    const box = document.getElementById('planHome');
+    if (!box) return;
+
+    if (!plan) {
+      box.innerHTML = `
+        <section class="plan-strip">
+          <div class="ps-txt">
+            <b>خطتي</b>
+            <span>اختار مسار وساعات في اليوم وتاريخ هدف، والموقع يوزّعلك خطواته على الأيام.</span>
+          </div>
+          <a class="btn" href="#/plan">اعمل خطة</a>
+        </section>`;
+      return;
+    }
+
+    const f = fieldById(plan.fieldId);
+    if (!f) { plan = null; save(K_PLAN, null); return; }
+
+    const today = ymd(new Date());
+    let day = plan.days.find(d => d.date === today);
+    let when = 'النهاردة';
+    if (!day) {
+      day = plan.days.find(d => d.date > today);
+      when = day ? 'الجاي · ' + fmtDay(day.date) : '';
+    }
+    const fp = progress[plan.fieldId] || {};
+    const done = day ? day.steps.filter(s => fp[s.stepId]).length : 0;
+
+    box.innerHTML = `
+      <section class="plan-home">
+        <div class="ph-head">
+          <div class="ph-title">
+            <span class="ph-tag">خطتي · ${esc(f.name)}</span>
+            <h2>${day ? when : 'خلص جدول الخطة'}</h2>
+          </div>
+          <div class="ph-side">
+            <div class="streak" title="أيام متتالية فيهم شغل">
+              <b>${streakCount()}</b><span>يوم متتالي</span>
+            </div>
+            <a class="btn ghost ph-link" href="#/plan">الجدول كله ←</a>
+          </div>
+        </div>
+
+        ${day ? `
+          <div class="ph-day">
+            <div class="ph-dayhead">
+              <span>${day.steps.length} مهمة · ${fmtMins(day.minutes)}</span>
+              <span class="ph-prog">${done}/${day.steps.length}</span>
+            </div>
+            <ul class="ph-tasks">
+              ${day.steps.map(s => `
+                <li class="ph-task ${fp[s.stepId] ? 'done' : ''}">
+                  <label class="chk">
+                    <input type="checkbox" data-plan-step="${esc(s.stepId)}" ${fp[s.stepId] ? 'checked' : ''} aria-label="${esc(s.title)}">
+                    <span class="box"></span>
+                  </label>
+                  <a href="#/f/${plan.fieldId}/roadmap/${encodeURIComponent(s.stepId)}">${esc(s.title)}</a>
+                  <span class="ph-mins">${s.minutes} د</span>
+                </li>`).join('')}
+            </ul>
+          </div>` : `
+          <p class="ph-empty">كل أيام الخطة عدّت. اعمل خطة جديدة أو كمّل المسار من مكانه.</p>`}
+
+        <div class="ph-chart">
+          <span class="ph-chart-label">آخر ٧ أيام</span>
+          ${chartHTML()}
+        </div>
+      </section>`;
+
+    box.querySelectorAll('[data-plan-step]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        markDone(plan.fieldId, inp.dataset.planStep, inp.checked);
+        renderPlanHome();
+      });
+    });
+  }
+
+  function renderPlan() {
+    const today = ymd(new Date());
+    const tech = D.fields.filter(f => !f.soon);
+    const cur = plan || { fieldId: tech[0].id, hours: 2, target: addDays(today, 29) };
+
+    let summary = '';
+    if (plan) {
+      const f = fieldById(plan.fieldId);
+      const weeks = [];
+      for (let i = 0; i < plan.days.length; i += 7) weeks.push(plan.days.slice(i, i + 7));
+      const fp = progress[plan.fieldId] || {};
+      const doneAll = plan.days.reduce((n, d) => n + d.steps.filter(s => fp[s.stepId]).length, 0);
+
+      summary = `
+        <section class="plan-sum">
+          <div class="ps-cards">
+            <div class="ps-card"><b>${esc(f ? f.name : '')}</b><span>المسار</span></div>
+            <div class="ps-card"><b>${plan.hours}</b><span>ساعة في اليوم</span></div>
+            <div class="ps-card"><b>${plan.days.length}</b><span>يوم</span></div>
+            <div class="ps-card"><b>${doneAll}/${plan.totalSteps}</b><span>خطوة خلصت</span></div>
+          </div>
+          <p class="ps-note">
+            آخر يوم في الجدول: <b>${fmtDay(plan.days[plan.days.length - 1].date)}</b>
+            ${plan.squeezed ? ' · الوقت اللي حددته أقل من تقدير الخطوات، فالجدول ضاغط شوية. مدّ التاريخ أو زوّد الساعات.' : ''}
+          </p>
+        </section>
+
+        <div class="plan-weeks">
+          ${weeks.map((w, wi) => `
+            <section class="plan-week">
+              <div class="pw-head">
+                <span class="pw-num">الأسبوع ${wi + 1}</span>
+                <span class="pw-range">${fmtDay(w[0].date)} → ${fmtDay(w[w.length - 1].date)}</span>
+                <span class="pw-mins">${fmtMins(w.reduce((n, d) => n + d.minutes, 0))}</span>
+              </div>
+              ${w.map(d => `
+                <div class="pw-day ${d.date === today ? 'is-today' : ''} ${d.date < today ? 'is-past' : ''}">
+                  <div class="pw-date">
+                    <b>${fmtDay(d.date)}</b>
+                    <span>${fmtMins(d.minutes)}</span>
+                  </div>
+                  <ul class="pw-steps">
+                    ${d.steps.map(s => `
+                      <li class="${fp[s.stepId] ? 'done' : ''}">
+                        <label class="chk">
+                          <input type="checkbox" data-plan-step="${esc(s.stepId)}" ${fp[s.stepId] ? 'checked' : ''} aria-label="${esc(s.title)}">
+                          <span class="box"></span>
+                        </label>
+                        <a href="#/f/${plan.fieldId}/roadmap/${encodeURIComponent(s.stepId)}">${esc(s.title)}</a>
+                        <span class="pw-min">${s.minutes} د</span>
+                      </li>`).join('')}
+                  </ul>
+                </div>`).join('')}
+            </section>`).join('')}
+        </div>`;
+    }
+
+    app.innerHTML = `
+      <div class="wrap">
+        <section class="field-head plan-head">
+          <a class="back" href="#/">→ الرئيسية</a>
+          <h1 class="fh-title">خطتي</h1>
+          <p class="fh-sub">اختار مسار وساعات في اليوم وتاريخ هدف، والموقع يوزّع الخطوات على الأيام حسب تقدير وقت كل خطوة.</p>
+        </section>
+
+        <form class="plan-form" id="planForm">
+          <label class="pf-field">
+            <span>المسار</span>
+            <select id="pfField">
+              ${tech.map(f => `<option value="${f.id}" ${f.id === cur.fieldId ? 'selected' : ''}>${esc(f.name)} — ${esc(f.en)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="pf-field">
+            <span>ساعات في اليوم</span>
+            <input id="pfHours" type="number" min="0.5" max="10" step="0.5" value="${cur.hours}">
+          </label>
+          <label class="pf-field">
+            <span>تاريخ الهدف</span>
+            <input id="pfTarget" type="date" value="${cur.target}" min="${today}">
+          </label>
+          <button class="btn" type="submit">${plan ? 'حدّث الخطة' : 'اعمل الخطة'}</button>
+          ${plan ? '<button class="btn ghost" type="button" id="planClear">مسح الخطة</button>' : ''}
+        </form>
+
+        ${summary || `<div class="empty">لسه مفيش خطة. حدد المسار والساعات والتاريخ واضغط «اعمل الخطة».</div>`}
+      </div>`;
+
+    const form = document.getElementById('planForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fid = document.getElementById('pfField').value;
+      const hrs = Math.max(0.5, Math.min(10, parseFloat(document.getElementById('pfHours').value) || 2));
+      const tgt = document.getElementById('pfTarget').value || addDays(today, 29);
+      const next = buildPlan(fid, hrs, tgt);
+      if (!next) { toast('اختار مسار فيه خطوات'); return; }
+      plan = next;
+      save(K_PLAN, plan);
+      toast('اتعملت الخطة · ' + next.days.length + ' يوم');
+      renderPlan();
+    });
+
+    const clr = document.getElementById('planClear');
+    if (clr) clr.addEventListener('click', () => {
+      if (!confirm('تمسح الخطة الحالية؟ التقدم في المسار مش هيتمسح.')) return;
+      plan = null;
+      save(K_PLAN, null);
+      renderPlan();
+    });
+
+    document.querySelectorAll('[data-plan-step]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        markDone(plan.fieldId, inp.dataset.planStep, inp.checked);
+        renderPlan();
+      });
+    });
+  }
+
+
+  /* ============================================================
+     PWA: مانيفست + سيرفس وركر + تثبيت
+     ============================================================ */
+  const SITE_NAME = 'VoltHub';
+  const SITE_DESC = 'مسارات تعلم مرتبة: خطوات، كورسات، كتب، أدوات وقوالب، وكل حاجة بمصدرها.';
+  const OG_IMG = 'og-image.png';
+
+  function ensurePWAHead() {
+    const add = (tag, attrs) => {
+      const el = document.createElement(tag);
+      Object.keys(attrs).forEach(k => el.setAttribute(k, attrs[k]));
+      document.head.appendChild(el);
+      return el;
+    };
+    if (!document.querySelector('link[rel="manifest"]')) add('link', { rel: 'manifest', href: 'manifest.webmanifest' });
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) add('link', { rel: 'apple-touch-icon', sizes: '180x180', href: 'icons/apple-touch-icon.png' });
+    if (!document.querySelector('link[rel="icon"][type="image/png"]')) {
+      add('link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: 'icons/favicon-32.png' });
+      add('link', { rel: 'icon', type: 'image/png', sizes: '16x16', href: 'icons/favicon-16.png' });
+      add('link', { rel: 'shortcut icon', href: 'favicon.ico' });
+    }
+    if (!document.querySelector('meta[name="theme-color"]')) add('meta', { name: 'theme-color', content: '#0b1226' });
+    if (!document.querySelector('meta[name="apple-mobile-web-app-capable"]')) add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
+    if (!document.querySelector('meta[name="apple-mobile-web-app-title"]')) add('meta', { name: 'apple-mobile-web-app-title', content: 'VoltHub' });
+    if (!document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')) add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
+  }
+
+  let installEvent = null;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    installEvent = e;
+  });
+  window.addEventListener('appinstalled', () => {
+    installEvent = null;
+    toast('اتثبّت VoltHub على جهازك');
+  });
+
+  function doInstall() {
+    if (installEvent) {
+      installEvent.prompt();
+      installEvent.userChoice.then(() => { installEvent = null; }).catch(() => { installEvent = null; });
+      return;
+    }
+    const ua = navigator.userAgent || '';
+    const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    toast(ios ? 'من زرار المشاركة في سفاري ← إضافة إلى الشاشة الرئيسية'
+              : 'من قايمة المتصفح ← تثبيت التطبيق');
+  }
+
+  function registerSW() {
+    if (!('serviceWorker' in navigator)) return;
+    const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (location.protocol !== 'https:' && !local) return;
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloading) return;
+      reloading = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js', { scope: './' }).then((reg) => {
+      if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            nw.postMessage({ type: 'SKIP_WAITING' });
+            toast('نزلت نسخة جديدة — الصفحة هتتحدث');
+          }
+        });
+      });
+    }).catch(() => { /* مش مشكلة: الموقع بيفضل شغال بدون أوفلاين */ });
+  }
+
+  /* ============================================================
+     عنوان ووصف كل صفحة (SEO + المشاركة)
+     ============================================================ */
+  function absUrl(rel) {
+    try { return new URL(rel, location.href).href; } catch (e) { return rel; }
+  }
+  function baseUrl() {
+    return location.origin + location.pathname;
+  }
+  function setMetaTag(attr, key, content) {
+    let el = document.head.querySelector('meta[' + attr + '="' + key + '"]');
+    if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+    el.setAttribute('content', content);
+  }
+  function setLinkTag(rel, href) {
+    let el = document.head.querySelector('link[rel="' + rel + '"]');
+    if (!el) { el = document.createElement('link'); el.setAttribute('rel', rel); document.head.appendChild(el); }
+    el.setAttribute('href', href);
+  }
+  function setJsonLd(obj) {
+    let el = document.getElementById('vh-jsonld');
+    if (!el) {
+      el = document.createElement('script');
+      el.type = 'application/ld+json';
+      el.id = 'vh-jsonld';
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify(obj);
+  }
+
+  function applyMetaFor(parts) {
+    const base = baseUrl();
+    const site = { '@type': 'WebSite', name: SITE_NAME, url: base, inLanguage: 'ar' };
+    let title = SITE_NAME + ' — مسارات تعلم لكل المجالات';
+    let desc = SITE_DESC;
+    let ld = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        site,
+        {
+          '@type': 'CollectionPage',
+          name: SITE_NAME,
+          url: base,
+          inLanguage: 'ar',
+          description: SITE_DESC,
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: D.fields.length,
+            itemListElement: D.fields.slice(0, 60).map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.name }))
+          }
+        }
+      ]
+    };
+
+    if (parts[0] === 'f' && parts[1]) {
+      const f = fieldById(parts[1]);
+      if (f) {
+        const st = allSteps(f);
+        const tabs = { roadmap: 'المسار', courses: 'كورسات وكتب', creators: 'صنّاع المحتوى', tools: 'أدوات', templates: 'قوالب', notes: 'ملاحظات' };
+        const tabName = tabs[parts[2]] || 'المسار';
+        title = f.name + ' · ' + tabName + ' — ' + SITE_NAME;
+        desc = (f.tagline ? f.tagline + ' ' : '') + st.length + ' خطوة و' + ((f.courses || []).length + (f.books || []).length) + ' كورس وكتاب و' + (f.tools || []).length + ' أداة في مسار ' + f.name + '.';
+        ld = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            site,
+            {
+              '@type': 'CollectionPage',
+              name: f.name,
+              description: desc,
+              inLanguage: 'ar',
+              isPartOf: site,
+              mainEntity: {
+                '@type': 'ItemList',
+                numberOfItems: st.length,
+                itemListElement: st.slice(0, 50).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.title }))
+              }
+            }
+          ]
+        };
+      }
+    } else if (parts[0] === 'c' && parts[1]) {
+      const cat = CATEGORIES.filter(c => c.id === parts[1])[0];
+      if (cat) {
+        const fs = fieldsOf(cat);
+        title = cat.name + ' — ' + SITE_NAME;
+        desc = cat.desc || SITE_DESC;
+        ld = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            site,
+            {
+              '@type': 'CollectionPage',
+              name: cat.name,
+              description: desc,
+              inLanguage: 'ar',
+              isPartOf: site,
+              mainEntity: {
+                '@type': 'ItemList',
+                numberOfItems: fs.length,
+                itemListElement: fs.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.name }))
+              }
+            }
+          ]
+        };
+      }
+    } else if (parts[0] === 'stats') {
+      title = 'الموقع بالأرقام — ' + SITE_NAME;
+      desc = 'أرقام الموقع بتتحسب لايف من الداتا: المجالات والمراحل والخطوات والكورسات والكتب والأدوات والقوالب.';
+      ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    } else if (parts[0] === 'about') {
+      title = 'من أنا — ' + SITE_NAME;
+      desc = 'الشهادات والبورتفوليو، وطريقة عمل الموقع ومصادره.';
+      ld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    } else if (parts[0] === 'plan') {
+      title = 'خطتي — ' + SITE_NAME;
+      desc = 'جدول أسبوعي بيتعمل من تقديرات وقت خطواتك.';
+      ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    } else if (parts[0] === 'favorites') {
+      title = 'المفضلة — ' + SITE_NAME;
+      desc = 'كل أداة أو مسار حفظته، محفوظ على جهازك.';
+      ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    } else if (parts[0] === 'challenges') {
+      title = 'التحديات — ' + SITE_NAME;
+      desc = 'تحدي ٧ أيام لكل مجال: خطوة كل يوم، وتقدمك محفوظ على جهازك.';
+      ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    } else if (parts[0] === 'ref') {
+      title = 'مرجع الأمراض والأدوية — ' + SITE_NAME;
+      desc = 'مرجع للتعلم بس: أمراض وأدوية بأسمائها التجارية.';
+      ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    }
+
+    document.title = title;
+    setMetaTag('name', 'description', desc);
+    setLinkTag('canonical', base);
+    setMetaTag('property', 'og:site_name', SITE_NAME);
+    setMetaTag('property', 'og:type', 'website');
+    setMetaTag('property', 'og:title', title);
+    setMetaTag('property', 'og:description', desc);
+    setMetaTag('property', 'og:url', base);
+    setMetaTag('property', 'og:image', absUrl(OG_IMG));
+    setMetaTag('property', 'og:locale', 'ar_EG');
+    setMetaTag('name', 'twitter:card', 'summary_large_image');
+    setMetaTag('name', 'twitter:title', title);
+    setMetaTag('name', 'twitter:description', desc);
+    setMetaTag('name', 'twitter:image', absUrl(OG_IMG));
+    setMetaTag('name', 'robots', 'index,follow');
+    setJsonLd(ld);
+  }
+
+  /* ============================================================
+     نسخة احتياطية من التقدم (تصدير واستيراد)
+     ============================================================ */
+  function progressCounts() {
+    let done = 0;
+    Object.keys(progress || {}).forEach(fid => { done += Object.keys(progress[fid] || {}).length; });
+    let notesCount = 0;
+    Object.keys(notes || {}).forEach(k => { if (String(notes[k] || '').trim()) notesCount++; });
+    return { done: done, notesCount: notesCount, hasPlan: !!(plan && plan.fieldId) };
+  }
+
+  function exportBackup() {
+    const payload = {
+      app: SITE_NAME,
+      kind: 'progress-backup',
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      progress: progress || {},
+      notes: notes || {},
+      plan: plan || null
+    };
+    const text = JSON.stringify(payload, null, 2);
+    const blob = new Blob([text], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'volthub-progress-' + ymd(new Date()) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast('اتحمّلت نسخة من تقدمك');
+  }
+
+  function importBackup(file) {
+    const rd = new FileReader();
+    rd.onload = () => {
+      let data = null;
+      try { data = JSON.parse(String(rd.result)); } catch (e) { toast('الملف مش JSON صالح'); return; }
+      if (!data || typeof data !== 'object' || !data.progress || typeof data.progress !== 'object' || Array.isArray(data.progress)) {
+        toast('الملف مش نسخة تقدم من VoltHub');
+        return;
+      }
+      if (!confirm('هيتم استبدال تقدمك وملاحظاتك الحالية بالنسخة اللي في الملف. تكمل؟')) return;
+      progress = data.progress;
+      notes = (data.notes && typeof data.notes === 'object' && !Array.isArray(data.notes)) ? data.notes : {};
+      plan = (data.plan && typeof data.plan === 'object') ? data.plan : null;
+      save(K_PROGRESS, progress);
+      save(K_NOTES, notes);
+      save(K_PLAN, plan);
+      toast('اترجع التقدم من الملف');
+      renderStats();
+    };
+    rd.onerror = () => toast('مش قادر يقرا الملف');
+    rd.readAsText(file);
+  }
+
+  function wireBackup() {
+    const ex = document.getElementById('bkExport');
+    const im = document.getElementById('bkImport');
+    const fi = document.getElementById('bkFile');
+    if (ex) ex.addEventListener('click', exportBackup);
+    if (im && fi) {
+      im.addEventListener('click', () => fi.click());
+      fi.addEventListener('change', () => {
+        const file = fi.files && fi.files[0];
+        if (file) importBackup(file);
+        fi.value = '';
+      });
+    }
+  }
+
+  /* ============================================================
+     صورة الخطة (PNG من غير أي مكتبة خارجية)
+     ============================================================ */
+  const PLAN_FONT = '"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif';
+
+  function roundRect(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, h / 2, w / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+
+  function drawBolt(ctx, x, baseline, size, color) {
+    const s = size / 24;
+    ctx.save();
+    ctx.translate(x, baseline - size * 0.42);
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.moveTo(13, -11);
+    ctx.lineTo(4, 1);
+    ctx.lineTo(11, 1);
+    ctx.lineTo(9, 11);
+    ctx.lineTo(19, -2);
+    ctx.lineTo(12, -2);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPlanCanvas(field) {
+    const W = 1080;
+    const PAD = 64;
+    const maxW = W - PAD * 2;
+    const phases = field.phases || [];
+    const steps = allSteps(field);
+    const doneMap = progress[field.id] || {};
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    function wrap(text, font, width) {
+      ctx.font = font;
+      const words = String(text == null ? '' : text).split(/\s+/).filter(Boolean);
+      const out = [];
+      let cur = '';
+      words.forEach(w => {
+        const t = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(t).width > width && cur) { out.push(cur); cur = w; }
+        else cur = t;
+      });
+      if (cur) out.push(cur);
+      return out.length ? out : [''];
+    }
+
+    const nameFont = '800 58px ' + PLAN_FONT;
+    const tagFont = '400 26px ' + PLAN_FONT;
+    const metaFont = '600 24px ' + PLAN_FONT;
+    const phaseFont = '700 32px ' + PLAN_FONT;
+    const stepFont = '600 27px ' + PLAN_FONT;
+
+    const nameLines = wrap(field.name, nameFont, maxW - 80);
+    const tagLines = field.tagline ? wrap(field.tagline, tagFont, maxW).slice(0, 2) : [];
+    const headH = 150 + nameLines.length * 68 + tagLines.length * 36 + 46;
+
+    let compact = false;
+    let blocks = [];
+    let bodyH = 0;
+
+    const buildBlocks = (isCompact) => {
+      const out = [];
+      phases.forEach((ph, pi) => {
+        out.push({ kind: 'phase', h: isCompact ? 54 : 68, title: ph.title || ('المرحلة ' + (pi + 1)), count: (ph.steps || []).length });
+        (ph.steps || []).forEach((st) => {
+          if (isCompact) {
+            out.push({ kind: 'step', h: 34, lines: wrap(st.title, '600 22px ' + PLAN_FONT, maxW - 140).slice(0, 1), done: !!doneMap[st.id] });
+          } else {
+            out.push({ kind: 'step', h: 26 + wrap(st.title, stepFont, maxW - 96).length * 38 + 14, lines: wrap(st.title, stepFont, maxW - 96), done: !!doneMap[st.id] });
+          }
+        });
+      });
+      return out;
+    };
+
+    blocks = buildBlocks(false);
+    bodyH = blocks.reduce((a, b) => a + b.h, 0);
+    if (headH + bodyH + 140 > 13000) {
+      compact = true;
+      blocks = buildBlocks(true);
+      bodyH = blocks.reduce((a, b) => a + b.h, 0);
+    }
+
+    const H = headH + bodyH + 140;
+    /* الصور الطويلة جداً بنصغّرها شوية عشان الملف ميبقاش تقيل */
+    const scale = H > 7000 ? 0.7 : (H > 5000 ? 0.85 : 1);
+    canvas.width = Math.round(W * scale);
+    canvas.height = Math.round(H * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'alphabetic';
+
+    const bg = ctx.createLinearGradient(0, 0, W * 0.7, H);
+    bg.addColorStop(0, '#0b1226');
+    bg.addColorStop(1, '#17213d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(W * 0.88, 30, 10, W * 0.88, 30, 640);
+    glow.addColorStop(0, 'rgba(122,162,255,.34)');
+    glow.addColorStop(1, 'rgba(122,162,255,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, headH + 300);
+
+    ctx.font = '800 26px ' + PLAN_FONT;
+    ctx.fillStyle = '#8fb2ff';
+    ctx.fillText('VoltHub', W - PAD, 68);
+    const bw = ctx.measureText('VoltHub').width;
+    drawBolt(ctx, W - PAD - bw - 28, 68, 22, '#8fb2ff');
+
+    let y = 150;
+    ctx.fillStyle = '#eef2ff';
+    ctx.font = nameFont;
+    nameLines.forEach(l => { ctx.fillText(l, W - PAD, y); y += 68; });
+    if (tagLines.length) {
+      ctx.fillStyle = 'rgba(238,242,255,.66)';
+      ctx.font = tagFont;
+      tagLines.forEach(l => { ctx.fillText(l, W - PAD, y); y += 36; });
+    }
+    ctx.fillStyle = '#8fb2ff';
+    ctx.font = metaFont;
+    ctx.fillText(steps.length + ' خطوة · ' + phases.length + ' مراحل', W - PAD, y + 24);
+
+    let cy = headH;
+    blocks.forEach(b => {
+      if (b.kind === 'phase') {
+        ctx.fillStyle = 'rgba(122,162,255,.14)';
+        roundRect(ctx, PAD, cy + 10, maxW, b.h - 20, 14);
+        ctx.fill();
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#eef2ff';
+        ctx.font = phaseFont;
+        ctx.fillText(b.title, W - PAD - 22, cy + b.h - 24);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(238,242,255,.55)';
+        ctx.font = '600 21px ' + PLAN_FONT;
+        ctx.fillText(b.count + ' خطوة', PAD + 22, cy + b.h - 24);
+        ctx.textAlign = 'right';
+      } else {
+        ctx.beginPath();
+        ctx.arc(W - PAD - 30, cy + (compact ? 22 : 30), 9, 0, Math.PI * 2);
+        ctx.fillStyle = b.done ? '#4ade80' : 'rgba(238,242,255,.26)';
+        ctx.fill();
+        ctx.fillStyle = 'rgba(238,242,255,.92)';
+        ctx.font = compact ? ('600 22px ' + PLAN_FONT) : stepFont;
+        b.lines.forEach((l, i) => {
+          ctx.fillText(l, W - PAD - 56, cy + (compact ? 30 : 40) + i * (compact ? 26 : 38));
+        });
+      }
+      cy += b.h;
+    });
+
+    const fy = H - 58;
+    ctx.fillStyle = 'rgba(238,242,255,.16)';
+    ctx.fillRect(PAD, fy - 30, maxW, 1);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(238,242,255,.55)';
+    ctx.font = '600 22px ' + PLAN_FONT;
+    ctx.fillText('VoltHub · مسارات تعلم', W - PAD, fy);
+    const doneN = steps.filter(st => doneMap[st.id]).length;
+    if (doneN) {
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(74,222,128,.9)';
+      ctx.fillText(doneN + ' من ' + steps.length + ' خطوة متعلمة', PAD, fy);
+      ctx.textAlign = 'right';
+    }
+    return canvas;
+  }
+
+  function exportPlanImage(field) {
+    if (!allSteps(field).length) { toast('المجال ده لسه من غير خطوات'); return; }
+    const go = () => {
+      let canvas = null;
+      try { canvas = drawPlanCanvas(field); } catch (e) { canvas = null; }
+      if (!canvas) { toast('مش قادر يعمل الصورة'); return; }
+      canvas.toBlob((blob) => {
+        if (!blob) { toast('مش قادر يعمل الصورة'); return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'volthub-' + field.id + '-plan.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        toast('اتحمّلت صورة الخطة');
+      }, 'image/png');
+    };
+    toast('بيجهز الصورة...');
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(go).catch(go);
+    } else {
+      go();
+    }
+  }
+
+  /* ============================================================
+     المفضلة + التحديات (محفوظين على الجهاز بس)
+     ============================================================ */
+  function ensurePageCSS() {
+    if (document.getElementById('favChalStyles')) return;
+    const st = document.createElement('style');
+    st.id = 'favChalStyles';
+    st.textContent = [
+      '.fav-btn{margin-inline-start:auto;font:inherit;font-size:.78rem;padding:5px 11px;border-radius:99px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;cursor:pointer;white-space:nowrap}',
+      '.fav-btn.on{border-color:#22c55e;color:#22c55e}',
+      '.fav-wrap{display:flex;flex-direction:column;gap:8px;align-items:stretch}',
+      '.fav-wrap .btn{text-align:center}',
+      '.fav-wrap .field-card{display:block;border:1px solid rgba(128,128,128,.28);border-radius:16px;padding:14px;background:rgba(128,128,128,.05);color:inherit;text-decoration:none}',
+      '.chal-card{border:1px solid rgba(128,128,128,.28);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(128,128,128,.05)}',
+      '.fav-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}',
+      '.fav-wrap .fc-ico svg,.chal-card .fc-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6}',
+      '.fav-wrap .fc-ico,.chal-card .fc-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(128,128,128,.12);flex:0 0 auto}',
+      '.chal-days{display:flex;gap:6px;flex-wrap:wrap}',
+      '.chal-day{width:36px;height:36px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font:inherit;font-size:.8rem;cursor:pointer}',
+      '.chal-day.on{background:rgba(34,197,94,.22);border-color:#22c55e;color:#eafff1}',
+      '.chal-days .chal-day[disabled]{opacity:.45;cursor:default}',
+      '.chal-empty-note{font-size:.8rem;opacity:.7;margin:0}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  function favHas(k) { return favorites.some(x => x && x.k === k); }
+
+  function favSave() { save(K_FAV, favorites); }
+
+  function favToggle(item) {
+    const i = favorites.findIndex(x => x && x.k === item.k);
+    if (i === -1) { favorites.unshift(item); favSave(); toast('اتحفظ في المفضلة'); return true; }
+    favorites.splice(i, 1); favSave(); toast('اتشال من المفضلة'); return false;
+  }
+
+  function favBtnHTML(k) {
+    const on = favHas(k);
+    return `<button class="fav-btn ${on ? 'on' : ''}" type="button" data-fav="${esc(k)}">${on ? '★ في المفضلة' : '☆ احفظ'}</button>`;
+  }
+
+  function renderFavorites() {
+    ensurePageCSS();
+    const rows = favorites.filter(x => x && x.k && x.t);
+    const cards = rows.map(it => {
+      const isTool = it.k.indexOf('tool:') === 0;
+      const ico = isTool ? (T.meta[it.k.slice(5)] || {}).icon || '🧰' : svgIcon((fieldById(it.k.slice(6)) || {}).icon || '');
+      return `<div class="fav-wrap">
+        <a class="field-card" href="${esc(it.h || '#/')}">
+          <div class="fc-top">
+            <div class="fc-ico">${ico}</div>
+            <div>
+              <h3 class="fc-title">${esc(it.t)}</h3>
+              <div class="fc-en">${esc(it.s || '')}</div>
+            </div>
+          </div>
+          <div class="fc-foot"><span class="fc-go">افتح ←</span></div>
+        </a>
+        <button class="btn ghost" type="button" data-rm="${esc(it.k)}">شيل من المفضلة</button>
+      </div>`;
+    }).join('');
+
+    app.innerHTML = `
+      <div class="wrap">
+        <section class="field-head">
+          <a class="back" href="#/">→ كل المجالات</a>
+          <h1 class="fh-title">المفضلة</h1>
+          <p class="fh-sub">كل أداة أو مسار حفظته، محفوظ على جهازك انت بس.</p>
+        </section>
+        <div class="sec-head">
+          <h2>${rows.length ? rows.length + ' عنصر محفوظ' : 'لسه مفيش حاجة محفوظة'}</h2>
+          <p>${rows.length ? 'تقدر تشيل أي عنصر من هنا في أي وقت.' : 'دوس ☆ احفظ على أي أداة أو مسار وهتلاقيه هنا.'}</p>
+          <div class="rule"></div>
+        </div>
+        ${rows.length ? `<div class="grid">${cards}</div>` : `<div class="empty">افتح أي أداة أو مسار ودوس «☆ احفظ» وهتلاقيه في الصفحة دي.</div>`}
+      </div>`;
+
+    app.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => {
+      const k = b.getAttribute('data-rm');
+      favorites = favorites.filter(x => !(x && x.k === k));
+      favSave();
+      toast('اتشال من المفضلة');
+      renderFavorites();
+    }));
+  }
+
+  function chalSteps(f) { return allSteps(f).slice(0, 7); }
+
+  function renderChallenges() {
+    ensurePageCSS();
+    const fields = D.fields.filter(f => chalSteps(f).length);
+    const started = [];
+    const fresh = [];
+    fields.forEach(f => {
+      const c = challenges[f.id];
+      if (c && Array.isArray(c.days) && c.days.length === 7) started.push(f); else fresh.push(f);
+    });
+    started.sort((a, b) => {
+      const da = (challenges[a.id].days || []).filter(Boolean).length;
+      const db = (challenges[b.id].days || []).filter(Boolean).length;
+      return db - da;
+    });
+    const order = started.concat(fresh);
+
+    const card = (f) => {
+      const steps = chalSteps(f);
+      const c = challenges[f.id];
+      const days = (c && Array.isArray(c.days) && c.days.length === 7) ? c.days : null;
+      const done = days ? days.filter(Boolean).length : 0;
+      const pct = days ? Math.round(done / 7 * 100) : 0;
+      const dayBtns = steps.map((st, i) => {
+        const on = days && days[i];
+        return `<button class="chal-day ${on ? 'on' : ''}" type="button" data-day="${i}" data-field="${esc(f.id)}" title="${esc(st.title)}" ${days ? '' : 'disabled'}>${i + 1}</button>`;
+      }).join('');
+      return `<article class="chal-card">
+        <div class="fc-top">
+          <div class="fc-ico">${svgIcon(f.icon)}</div>
+          <div>
+            <h3 class="fc-title">${esc(f.name)}</h3>
+            <div class="fc-en">تحدي ٧ أيام · خطوة كل يوم</div>
+          </div>
+        </div>
+        <div class="fc-bar"><i style="width:${pct}%"></i></div>
+        <div class="fc-foot"><span><b dir="ltr">${done}/7</b> أيام</span><span class="fc-go">${days ? (done === 7 ? 'خلصت التحدي ✓' : 'شغال') : 'لسه مبدوء'}</span></div>
+        <div class="chal-days">${dayBtns}</div>
+        <div class="fav-actions">
+          ${days ? `<button class="btn ghost" type="button" data-reset="${esc(f.id)}">تصفير</button>` : `<button class="btn" type="button" data-start="${esc(f.id)}">ابدأ التحدي</button>`}
+          <a class="btn ghost" href="#/f/${esc(f.id)}/roadmap">المسار</a>
+        </div>
+      </article>`;
+    };
+
+    app.innerHTML = `
+      <div class="wrap">
+        <section class="field-head">
+          <a class="back" href="#/">→ كل المجالات</a>
+          <h1 class="fh-title">التحديات</h1>
+          <p class="fh-sub">تحدي ٧ أيام لكل مجال: خطوة كل يوم. تقدمك محفوظ على جهازك انت بس.</p>
+        </section>
+        <div class="sec-head">
+          <h2>${started.length ? 'التحديات الجارية' : 'التحديات'}</h2>
+          <p>${order.length} مجال متاح · ${started.length} تحدي بدأته</p>
+          <div class="rule"></div>
+        </div>
+        <div class="grid">${order.map(card).join('')}</div>
+        ${started.length ? `<div class="sec-head" style="margin-top:22px"><h2>لسه مبدوء</h2><p>اختار تحدي وابدأ.</p><div class="rule"></div></div>` : ''}
+      </div>`;
+
+    app.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => {
+      const id = b.getAttribute('data-start');
+      challenges[id] = { start: Date.now(), days: [false, false, false, false, false, false, false] };
+      save(K_CHAL, challenges);
+      toast('بدأ التحدي — خطوة كل يوم');
+      renderChallenges();
+    }));
+    app.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => {
+      const id = b.getAttribute('data-reset');
+      if (!confirm('هتصفّر تحدي «' + (fieldById(id) || {}).name + '»؟')) return;
+      delete challenges[id];
+      save(K_CHAL, challenges);
+      toast('اتصفّر التحدي');
+      renderChallenges();
+    }));
+    app.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => {
+      const id = b.getAttribute('data-field');
+      const i = Number(b.getAttribute('data-day'));
+      const c = challenges[id];
+      if (!c || !Array.isArray(c.days) || !c.days.length) return;
+      c.days[i] = !c.days[i];
+      save(K_CHAL, challenges);
+      renderChallenges();
+    }));
+  }
+
+  /* ---------- الراوتر ---------- */
+  function route() {
+    ensurePageCSS();
+    const raw = location.hash.replace(/^#\/?/, '');
+    const parts = raw.split('/').filter(Boolean);
+    if (parts[0] === 'f' && parts[1]) {
+      renderField(parts[1], parts[2], parts[3] ? decodeURIComponent(parts[3]) : null);
+    } else if (parts[0] === 'ref' && window.VOLTHUB_REF) {
+      window.VOLTHUB_REF.render(app, parts.slice(1));
+    } else if (parts[0] === 'c' && parts[1]) {
+      renderCategory(parts[1]);
+    } else if (parts[0] === 'about') {
+      renderAbout();
+    } else if (parts[0] === 'stats') {
+      renderStats();
+    } else if (parts[0] === 'plan') {
+      renderPlan();
+    } else if (parts[0] === 'favorites') {
+      renderFavorites();
+    } else if (parts[0] === 'challenges') {
+      renderChallenges();
+    } else {
+      renderHome();
+    }
+    applyMetaFor(parts);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  window.addEventListener('hashchange', route);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const top = document.getElementById('topSearch');
+    if (top) {
+      top.addEventListener('input', () => {
+        if (location.hash && location.hash.indexOf('#/f/') === 0) {
+          // من جوه مجال: نروح للرئيسية ونبحث
+          location.hash = '#/';
+          setTimeout(() => {
+            const hero = document.getElementById('heroSearch');
+            if (hero) { hero.value = top.value; runSearch(top.value, hero); hero.focus(); }
+          }, 30);
+        } else {
+          runSearch(top.value, top);
+        }
+      });
+      top.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { top.value = ''; runSearch('', top); }
+      });
+    }
+    ensurePWAHead();
+    registerSW();
+    buildNavMenu();
+    buildAIFab();
+    route();
+  });
+})();

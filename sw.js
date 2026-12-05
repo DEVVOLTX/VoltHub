@@ -1,0 +1,107 @@
+/* ============================================================
+   VoltHub — service worker
+   بيخلي الموقع يشتغل أوفلاين وياخد التحديثات لوحده.
+   لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
+   ============================================================ */
+
+const VERSION = '2026-12-05.3';
+const CACHE = 'volthub-' + VERSION;
+const IMG_CACHE = 'volthub-img-' + VERSION;
+
+const SHELL = [
+  './',
+  './index.html',
+  './all.html',
+  './app.js',
+  './data.js',
+  './tools.js',
+  './student.js',
+  './manifest.webmanifest',
+  './og-image.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    /* كل ملف لوحده: لو واحد مش موجود (زي student.js) الباقي بيكمل */
+    await Promise.all(SHELL.map((url) =>
+      cache.add(new Request(url, { cache: 'reload' })).catch(() => {})
+    ));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter((k) => k.indexOf('volthub-') === 0 && k !== CACHE && k !== IMG_CACHE)
+      .map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  let url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+
+  if (url.origin !== self.location.origin) {
+    /* صور القنوات من يوتيوب: كاش للصور بس، والباقي سيب المتصفح */
+    if (req.destination === 'image') event.respondWith(staleWhileRevalidate(req, IMG_CACHE));
+    return;
+  }
+
+  if (req.mode === 'navigate') {
+    event.respondWith(networkFirst(req));
+    return;
+  }
+
+  /* ملفات PDF والملفات المرفوعة: مبتتخزنش في كاش التطبيق (حجمها كبير ومحتاجينها دايمًا آخر نسخة) */
+  if (url.pathname.indexOf('/files/') !== -1 || /\.pdf$/i.test(url.pathname)) return;
+
+  event.respondWith(staleWhileRevalidate(req, CACHE));
+});
+
+async function networkFirst(req) {
+  const cache = await caches.open(CACHE);
+  try {
+    const res = await fetch(req);
+    if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+    return res;
+  } catch (err) {
+    const hit = (await cache.match(req)) || (await cache.match('./index.html')) || (await cache.match('./'));
+    if (hit) return hit;
+    return new Response(
+      '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>مفيش نت</title>' +
+      '<body style="font-family:system-ui,Tahoma,sans-serif;background:#0b1226;color:#eef2ff;padding:32px">' +
+      '<h1 style="font-size:1.3rem">مفيش اتصال بالنت</h1>' +
+      '<p style="opacity:.75">افتح الموقع مرة واحدة وانت متصل عشان يشتغل بعد كده أوفلاين.</p>' +
+      '</body></html>',
+      { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    );
+  }
+}
+
+async function staleWhileRevalidate(req, cacheName) {
+  const cache = await caches.open(cacheName);
+  const hit = await cache.match(req, { ignoreSearch: true });
+  const network = fetch(req).then((res) => {
+    if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()).catch(() => {});
+    return res;
+  }).catch(() => null);
+  if (hit) return hit;
+  const res = await network;
+  if (res) return res;
+  return new Response('', { status: 504, statusText: 'offline' });
+}
