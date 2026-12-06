@@ -463,6 +463,43 @@
           }
         }
 
+        // نتيجة الاختبار اللي جت مع الطلب. لو أعمدة الاختبار مكانتش متسجلة
+        // وقت الطلب، السيرفر بيحفظها في evidence.exam — فبنقرا الاتنين.
+        function examBlock(r) {
+          var ex = null;
+          if (r.exam_score != null) {
+            ex = { score: r.exam_score, total: r.exam_total, type: r.exam_type };
+          } else if (r.evidence && r.evidence.exam && r.evidence.exam.score != null) {
+            ex = {
+              score: r.evidence.exam.score,
+              total: r.evidence.exam.total,
+              type: r.evidence.exam.type,
+            };
+          }
+          if (!ex || ex.score == null) {
+            return '<div class="note">مفيش نتيجة اختبار على الطلب ده.</div>';
+          }
+          var isField = ex.type === "field";
+          var total = ex.total || (isField ? 15 : 5);
+          var pass = isField ? 11 : 4;
+          var ok = ex.score >= pass;
+          return (
+            '<div class="note">' +
+            (isField ? "اختبار المجال" : "اختبار المرحلة") +
+            ': <b style="color:' +
+            (ok ? "#7cf0b3" : "#ffb3b3") +
+            '">' +
+            esc(ex.score) +
+            " / " +
+            esc(total) +
+            "</b>" +
+            (ok ? " · ناجح" : " · مش ناجح") +
+            " (النجاح " +
+            pass +
+            ")</div>"
+          );
+        }
+
         function evBlock(r) {
           var ev = r.evidence || {};
           var track = ev.track || {};
@@ -546,6 +583,7 @@
           else
             html +=
               '<div class="note">مفيش إيميل — الإرسال متوقف للطلب ده.</div>';
+          html += examBlock(r);
           html += evBlock(r);
 
           if (editing === r.id) {
