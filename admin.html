@@ -844,7 +844,7 @@
             var cv, dataUrl;
             try {
               cv = window.VoltCert.buildStoryCanvas(rec);
-              dataUrl = cv.toDataURL("image/png");
+              dataUrl = cv.toDataURL("image/jpeg", 0.92);
             } catch (err) {
               btn.disabled = false;
               btn.textContent = label;
