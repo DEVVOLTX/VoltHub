@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/verify/:code",
-      "destination": "/verify.html"
+      "destination": "/verify"
     }
   ],
   "headers": [
