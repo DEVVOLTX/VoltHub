@@ -4,6 +4,7 @@
   'use strict';
   var CERTS = {
   "8F2K-91QX": {
+    "demo": true,
     "name": "عمرو عصام",
     "latin": "AMR ESSAM",
     "type": "track",
@@ -13,6 +14,7 @@
     "dateAr": "6 ديسمبر 2026"
   },
   "PY4N-2026": {
+    "demo": true,
     "name": "عمرو عصام",
     "latin": "AMR ESSAM",
     "type": "language",
@@ -22,6 +24,7 @@
     "dateAr": "2 ديسمبر 2026"
   },
   "STG19-7QK2": {
+    "demo": true,
     "name": "عمرو عصام",
     "latin": "AMR ESSAM",
     "type": "stage",
@@ -31,6 +34,7 @@
     "dateAr": "4 ديسمبر 2026"
   },
   "DENT-4MZ8": {
+    "demo": true,
     "name": "عمرو عصام",
     "latin": "AMR ESSAM",
     "type": "field",
@@ -309,7 +313,8 @@
     var c = normalizeCode(code);
     if (!c || !Object.prototype.hasOwnProperty.call(CERTS, c)) return null;
     var rec = CERTS[c];
-    if (!rec) return null;
+    /* بس الأكواد اللي متعلّم عليها demo: true بتتحقق من غير سيرفر. أي كود تاني لازم يتلاقى في Supabase */
+    if (!rec || rec.demo !== true) return null;
     var out = {};
     for (var k in rec) out[k] = rec[k];
     out.id = c;
@@ -343,7 +348,7 @@
     rec.verifyUrl = VERIFY_BASE + c;
     return rec;
   }
-  // بيرجع الشهادة من السيرفر لو الشبكة شغالة، وغير كده من الأكواد المدمجة
+  // بيرجع الشهادة من السيرفر (RPC verify_certificate). الأكواد المدمجة بتتقبل بس لو demo: true
   function lookupAsync(code, cb) {
     var c = normalizeCode(code);
     var fallback = lookup(c);
@@ -356,20 +361,23 @@
       cb(rec || null);
     }
     timer = setTimeout(function () { finish(fallback); }, SB.timeoutMs || 3500);
-    var url = String(SB.url).replace(/\/+$/, '') + '/rest/v1/certificates?select=*&code=eq.' +
-      encodeURIComponent(c) + '&limit=1';
+    var url = String(SB.url).replace(/\/+$/, '') + '/rest/v1/rpc/verify_certificate';
     try {
       fetch(url, {
+        method: 'POST',
         headers: {
           apikey: SB.anonKey,
           Authorization: 'Bearer ' + SB.anonKey,
+          'Content-Type': 'application/json',
           Accept: 'application/json'
         },
+        body: JSON.stringify({ p_code: c }),
         cache: 'no-store'
       }).then(function (r) {
         if (!r.ok) throw new Error('http ' + r.status);
         return r.json();
       }).then(function (rows) {
+        /* مفيش صف = الكود مش موجود (مفيش رجوع للبيانات المدمجة غير للـdemo) */
         if (rows && rows.length) finish(fromRow(rows[0]));
         else finish(fallback);
       }).catch(function () { finish(fallback); });

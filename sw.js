@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-06.13';
+const VERSION = '2026-12-06.15';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -68,6 +68,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  /* الـAPI (حالة الطلب وبيانات الأدمن): مبتتخزنش أبدًا */
+  if (url.pathname.indexOf('/api/') === 0) return;
+
   /* ملفات PDF والملفات المرفوعة: مبتتخزنش في كاش التطبيق (حجمها كبير ومحتاجينها دايمًا آخر نسخة) */
   if (url.pathname.indexOf('/files/') !== -1 || /\.pdf$/i.test(url.pathname)) return;
 
@@ -96,7 +99,8 @@ async function networkFirst(req) {
 
 async function staleWhileRevalidate(req, cacheName) {
   const cache = await caches.open(cacheName);
-  const hit = await cache.match(req, { ignoreSearch: true });
+  /* ignoreSearch للصور بس (نفس الصورة بباراميترات مختلفة) */
+  const hit = await cache.match(req, cacheName === IMG_CACHE ? { ignoreSearch: true } : undefined);
   const network = fetch(req).then((res) => {
     if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()).catch(() => {});
     return res;
