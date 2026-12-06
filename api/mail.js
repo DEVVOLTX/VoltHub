@@ -17,7 +17,7 @@ const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD || '';
 const FROM_NAME = process.env.GMAIL_FROM_NAME || 'VoltHub';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const MAX_IMAGE_B64 = 3.5 * 1024 * 1024; // سقف جسم الطلب على Vercel 4.5MB
+const MAX_IMAGE_B64 = 2 * 1024 * 1024; // الصورة بقت JPEG (~200KB base64)، فـ 2MB هامش كبير وبرضه تحت سقف Vercel 4.5MB
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -71,6 +71,8 @@ module.exports = async function handler(req, res) {
   if (!/^[A-Za-z0-9+/=\s]+$/.test(image.slice(0, 200))) {
     return L.send(res, 400, { ok: false, error: 'image_not_base64' });
   }
+  // نفس البايتس بتتبعت مرتين: نسخة inline بتتعرض جوه الإيميل، ونسخة مرفق عادي للتحميل
+  const imgBuf = Buffer.from(image, 'base64');
 
   const verify_url = L.SITE + '/verify/' + code;
   const subject = 'شهادة إتمام ' + unit_name + ' من VoltHub';
@@ -87,6 +89,7 @@ module.exports = async function handler(req, res) {
     '<p>شهادة إتمام <b>' + escapeHtml(unit_name) + '</b> جاهزة، والصورة مرفقة مع الإيميل ده.</p>' +
     '<p style="font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:right;font-size:15px">' +
     escapeHtml(code) + '</p>' +
+    '<p style="margin:18px 0"><img src="cid:cert@volthub" alt="شهادة إتمام" width="540" style="max-width:100%;height:auto;display:block;border:0;border-radius:14px"></p>' +
     '<p><a href="' + escapeHtml(verify_url) + '" style="color:#0a7d8c">اتأكد من الشهادة من هنا</a><br>' +
     '<span style="font-size:13px;color:#5a7078;direction:ltr;display:inline-block">' + escapeHtml(verify_url) + '</span></p>' +
     '<p style="font-size:13px;color:#5a7078">الملف المرفق صورة الشهادة كاملة، فيها كود QR بيوصل لنفس صفحة التحقق.</p>' +
@@ -112,11 +115,21 @@ module.exports = async function handler(req, res) {
       subject: subject,
       text: text,
       html: html,
-      attachments: [{
-        filename: code + '.png',
-        content: Buffer.from(image, 'base64'),
-        contentType: 'image/png'
-      }]
+      attachments: [
+        {
+          filename: code + '.jpg',
+          content: imgBuf,
+          contentType: 'image/jpeg',
+          contentDisposition: 'attachment'
+        },
+        {
+          filename: code + '.jpg',
+          cid: 'cert@volthub',
+          content: imgBuf,
+          contentType: 'image/jpeg',
+          contentDisposition: 'inline'
+        }
+      ]
     });
 
     // تسجيل وقت الإرسال على الطلب (اختياري، ومش بيوقف الرد لو فشل)
