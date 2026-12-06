@@ -145,7 +145,8 @@ module.exports = async function handler(req, res) {
           contentDisposition: 'attachment'
         },
         {
-          filename: code + '.jpg',
+          // اسم مختلف عن المرفق: نفس الاسم كان بيتكرر وجيميل بيلخبط الصورتين
+          filename: code + '-cert.jpg',
           cid: 'cert@volthub',
           content: imgBuf,
           contentType: 'image/jpeg',
