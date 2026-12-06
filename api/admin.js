@@ -9,6 +9,39 @@ const L = require('./_lib');
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// عدّاد محاولات المفتاح الغلط لكل IP (في الذاكرة: بيتصفّر لما الـinstance يتغيّر، فهو مطب سرعة مش حيطة)
+const BAD_KEY_MAX = 10;
+const BAD_KEY_WINDOW_MS = 60 * 60 * 1000;
+const badKeys = new Map();
+
+function badKeyState(ip) {
+  const now = Date.now();
+  let e = badKeys.get(ip);
+  if (!e || now - e.first > BAD_KEY_WINDOW_MS) { e = { first: now, n: 0 }; badKeys.delete(ip); }
+  return e;
+}
+function badKeyBlocked(ip) {
+  const e = badKeys.get(ip);
+  if (!e) return 0;
+  const left = BAD_KEY_WINDOW_MS - (Date.now() - e.first);
+  if (left <= 0) { badKeys.delete(ip); return 0; }
+  return e.n >= BAD_KEY_MAX ? Math.ceil(left / 1000) : 0;
+}
+function badKeyHit(ip) {
+  const e = badKeyState(ip);
+  e.n += 1;
+  badKeys.set(ip, e);
+  if (badKeys.size > 5000) {
+    const now = Date.now();
+    badKeys.forEach(function (v, k) { if (now - v.first > BAD_KEY_WINDOW_MS) badKeys.delete(k); });
+  }
+}
+
+// سطر لوج واحد لكل تعديل ناجح: وقت، نوع الإجراء، ورقم الطلب (من غير أي أسماء أو إيميلات)
+function audit(action, requestId) {
+  try { console.log(JSON.stringify({ ts: new Date().toISOString(), action: action, request_id: requestId })); } catch (e) {}
+}
+
 async function one(id) {
   const out = await L.sb('certificate_requests?select=*&id=eq.' + encodeURIComponent(id) + '&limit=1');
   if (!out.ok) return { error: 'lookup_failed', status: out.status };
@@ -23,7 +56,16 @@ async function patch(id, fields) {
 
 module.exports = async function handler(req, res) {
   if (!L.configured()) return L.send(res, 503, { ok: false, error: 'server_not_configured' });
-  if (!L.authed(req)) return L.send(res, 401, { ok: false, error: 'unauthorized' });
+  const ip = L.clientIp(req);
+  const wait = badKeyBlocked(ip);
+  if (wait) {
+    res.setHeader('retry-after', String(wait));
+    return L.send(res, 429, { ok: false, error: 'rate_limited', retry_after: wait });
+  }
+  if (!L.authed(req)) {
+    badKeyHit(ip);
+    return L.send(res, 401, { ok: false, error: 'unauthorized' });
+  }
 
   if (req.method === 'GET') {
     const url = new URL(req.url, 'http://x');
@@ -71,6 +113,7 @@ module.exports = async function handler(req, res) {
     if (!Object.keys(fields).length) return L.send(res, 400, { ok: false, error: 'nothing_to_edit' });
     const out = await patch(id, fields);
     if (!out.ok) return L.send(res, 502, { ok: false, error: 'update_failed', status: out.status });
+    audit('edit', id);
     return L.send(res, 200, { ok: true, request: (Array.isArray(out.data) && out.data[0]) || null });
   }
 
@@ -82,6 +125,7 @@ module.exports = async function handler(req, res) {
       reviewed_at: new Date().toISOString()
     });
     if (!out.ok) return L.send(res, 502, { ok: false, error: 'update_failed', status: out.status });
+    audit('reject', id);
     return L.send(res, 200, { ok: true, request: (Array.isArray(out.data) && out.data[0]) || null });
   }
 
@@ -104,6 +148,7 @@ module.exports = async function handler(req, res) {
         detail: issued.error ? String(issued.error.text || '').slice(0, 300) : null
       });
     }
+    audit('approve', id);
     const out = await patch(id, {
       status: 'approved',
       code: issued.code,

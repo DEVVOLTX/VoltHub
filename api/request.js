@@ -12,7 +12,7 @@ const L = require('./_lib');
 
 // حقول الـevidence المسموح بيها. أي حاجة تانية بتتشال.
 const EVIDENCE_KEYS = ['source', 'track', 'stage', 'steps', 'local', 'client', 'note'];
-const MAX_EVIDENCE_BYTES = 8000;
+const MAX_EVIDENCE_BYTES = 4000;
 
 function sanitizeEvidence(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
@@ -31,6 +31,29 @@ function sanitizeEvidence(raw) {
     return { trusted: false, source: out.source, received_at: out.received_at, note: 'evidence_too_large_trimmed' };
   }
   return out;
+}
+
+// نتيجة الاختبار اللي بتيجي مع الطلب. السيرفر مش بيقدر يتأكد من الأسئلة
+// (البنك في المتصفح)، بس بيرفض أي شكل غلط أو نتيجة أقل من النجاح.
+const EXAM_SHAPE = { stage: { total: 5, pass: 4 }, field: { total: 15, pass: 11 } };
+
+function sanitizeExam(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const type = L.clean(raw.type, 12).toLowerCase();
+  const shape = EXAM_SHAPE[type];
+  if (!shape) return null;
+  const total = Number(raw.total);
+  const score = Number(raw.score);
+  if (!isFinite(total) || !isFinite(score)) return null;
+  if (Math.round(total) !== shape.total) return null;
+  if (Math.round(score) < shape.pass || Math.round(score) > shape.total) return null;
+  const at = raw.at && !isNaN(Date.parse(raw.at)) ? new Date(raw.at).toISOString() : new Date().toISOString();
+  return {
+    exam_type: type,
+    exam_score: Math.round(score),
+    exam_total: shape.total,
+    exam_at: at
+  };
 }
 
 module.exports = async function handler(req, res) {
@@ -88,7 +111,14 @@ module.exports = async function handler(req, res) {
     return L.send(res, 429, { ok: false, error: 'queue_full' });
   }
 
-  const row = {
+  // 3.5) الاختبار: لو الطلب جاي من بوابة الاختبار، لازم يكون ناجح
+  let exam = null;
+  if (body.exam !== undefined && body.exam !== null) {
+    exam = sanitizeExam(body.exam);
+    if (!exam) return L.send(res, 400, { ok: false, error: 'exam_not_passed' });
+  }
+
+  const baseRow = {
     holder_name,
     holder_latin,
     unit_name,
@@ -98,10 +128,39 @@ module.exports = async function handler(req, res) {
     status: 'pending'
   };
 
-  const out = await L.sb('certificate_requests', { method: 'POST', body: row });
+  // نتيجة الاختبار اللي الزائر ادّعاها: بتتسجل كـ"غير موثّقة" في الـevidence دايمًا.
+  // السيرفر مش بيقدر يتأكد منها لأن بنك الأسئلة في المتصفح.
+  if (exam) {
+    baseRow.evidence = Object.assign({}, baseRow.evidence, {
+      exam_claim: { type: exam.exam_type, score: exam.exam_score, total: exam.exam_total, at: exam.exam_at, verified: false }
+    });
+  }
+
+  let out = await L.sb('certificate_requests', {
+    method: 'POST',
+    body: exam ? Object.assign({}, baseRow, exam) : baseRow
+  });
+
+  // لو أعمدة الاختبار لسه مش مضافة في قاعدة البيانات، الطلب ما يضيعش:
+  // بنكتبه من غير نتيجة الاختبار، والنتيجة بتفضل في الـevidence للأدمن.
+  let examSaved = !!exam;
+  if (!out.ok && exam && out.status === 400 && /exam_/.test(String(out.text || ''))) {
+    const ev = baseRow.evidence && typeof baseRow.evidence === 'object' ? baseRow.evidence : {};
+    baseRow.evidence = Object.assign({}, ev, {
+      exam: { type: exam.exam_type, score: exam.exam_score, total: exam.exam_total, at: exam.exam_at }
+    });
+    out = await L.sb('certificate_requests', { method: 'POST', body: baseRow });
+    examSaved = false;
+  }
+
   if (!out.ok) {
     return L.send(res, 502, { ok: false, error: 'insert_failed', status: out.status });
   }
   const created = (Array.isArray(out.data) && out.data[0]) || null;
-  return L.send(res, 200, { ok: true, id: created ? created.id : null, status: 'pending' });
+  return L.send(res, 200, {
+    ok: true,
+    id: created ? created.id : null,
+    status: 'pending',
+    exam_saved: examSaved
+  });
 };
