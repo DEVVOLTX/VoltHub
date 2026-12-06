@@ -243,24 +243,45 @@
     const tech = D.fields.filter(f => !f.soon);
     const rest = D.fields.filter(f => f.soon);
 
+    const nFields = D.fields.length;
+    const nPhases = D.fields.reduce((n, f) => n + (f.phases || []).length, 0);
+    const nCert = D.fields.reduce((n, f) => n + (f.courses || []).filter(c => c.cert).length, 0);
+    const nSteps = totalSteps.toLocaleString('en-US');
+
     app.innerHTML = `
       <section class="hero">
-        <div class="wrap">
-          <p class="eyebrow">VoltHub · كل المجالات في مكان واحد</p>
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="wrap hero-wrap">
+          <p class="hero-eyebrow">VoltHub · كل المجالات في مكان واحد</p>
           <h1>كل مجال. كل خطوة.<br><em>عندك في جيبك.</em></h1>
-          <p class="lede">مسار مرتب بمصادر حقيقية لكل تخصص، كورسات وشهادات مع كل مجال،
-          أدوات وقوالب جاهزة، وملاحظات بتتحفظ على جهازك انت بس. وجوه كل خطوة زرار «اشرحلي» بيجاوبك بالعربي.</p>
+          <p class="lede">مسار مرتب بمصادر حقيقية لكل تخصص، كورسات وشهادات مع كل مجال، أدوات وقوالب جاهزة، وملاحظات بتتحفظ على جهازك انت بس.</p>
           <div class="hero-search">
-            <span class="search-ico">⌕</span>
+            <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.6"></circle><path d="M15.6 15.6L20 20"></path></svg></span>
             <input id="heroSearch" type="search" placeholder="دوّر على خطوة أو كورس…" autocomplete="off" aria-label="بحث في الخطوات">
           </div>
-          <div style="margin-top:14px"><a class="btn" href="all.html">كل الأدوات · ١٣٧ أداة في صفحة واحدة</a></div>
-          <div class="stats">
-            <div class="stat"><b>${tech.length}</b><span>مسارات كاملة</span></div>
-            <div class="stat"><b>${totalSteps}</b><span>خطوة مرتبة</span></div>
-            <div class="stat"><b>${totalCourses}</b><span>كورس وشهادة</span></div>
-            <div class="stat"><b>${totalBooks}</b><span>كتاب ومرجع</span></div>
-            <div class="stat"><b>${D.fields.length}</b><span>مجال</span></div>
+          <div class="hero-cta">
+            <a class="btn btn-ghost" href="all.html">شوف الأدوات · ١٣٧ أداة</a>
+            <button class="btn btn-primary" type="button" id="heroPick">اختار مسارك</button>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <span class="hc-stack"></span>
+            <div class="hc-card">
+              <div class="hc-top"><span class="hc-tag">CERTIFICATE</span><span class="hc-id">VH · 2026</span></div>
+              <div class="hc-body">
+                <span class="hc-sub">شهادة إتمام</span>
+                <strong class="hc-title">البرمجة</strong>
+              </div>
+              <div class="hc-foot">
+                <div class="hc-meta-box"><span class="hc-meta">٢٠ خطوة · ٥ مراحل</span><span class="hc-code">VH-2026-0122</span></div>
+                <span class="hc-bolt">⚡</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-nums">
+            <div class="hn-cell"><b dir="ltr">${nFields}</b><span>مجال</span><i>FIELDS</i></div>
+            <div class="hn-cell"><b dir="ltr">${nPhases}</b><span>مسار ومرحلة</span><i>PHASES</i></div>
+            <div class="hn-cell"><b dir="ltr">${nSteps}</b><span>خطوة مرتبة</span><i>STEPS</i></div>
+            <div class="hn-cell"><b class="hn-acc" dir="ltr">${nCert}</b><span>كورس بشهادة</span><i>CERTIFIED COURSES</i></div>
           </div>
         </div>
       </section>
@@ -288,6 +309,12 @@
     const hero = document.getElementById('heroSearch');
     hero.addEventListener('input', () => runSearch(hero.value, hero));
     hero.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hero.value = ''; runSearch('', hero); } });
+    const pick = document.getElementById('heroPick');
+    if (pick) pick.addEventListener('click', () => {
+      const target = document.getElementById('homeBody');
+      if (!target) return;
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 68, behavior: 'smooth' });
+    });
     const top = document.getElementById('topSearch');
     if (top) top.value = '';
     renderPlanHome();
