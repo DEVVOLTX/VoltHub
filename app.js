@@ -61,6 +61,9 @@
   if (!challenges || typeof challenges !== 'object' || Array.isArray(challenges)) challenges = {};
   const K_AI = 'volthub.ai.settings.v1';
   let aiCfg = load(K_AI, { key: '', model: 'gemini-3.8-flash' });
+  const K_RECENT = 'volthub.roadmaps.recent.v1';
+  let recent = load(K_RECENT, []);
+  if (!Array.isArray(recent)) recent = [];
 
   /* ---------- مساعدات ---------- */
   const esc = (s) => String(s == null ? '' : s)
@@ -224,6 +227,7 @@
 
       <div class="wrap">
         <div id="planHome"></div>
+        <div id="recentHome"></div>
         <section id="searchArea" hidden>
           <div class="sec-head"><h2>نتايج البحث</h2><p id="searchCount"></p><div class="rule"></div></div>
           <div class="results" id="searchResults"></div>
@@ -247,6 +251,7 @@
     const top = document.getElementById('topSearch');
     if (top) top.value = '';
     renderPlanHome();
+    renderRecentHome();
   }
 
   function svgIcon(name) {
@@ -438,8 +443,10 @@
     });
 
     const body = document.getElementById('tabBody');
-    if (tab === 'roadmap') renderRoadmap(body, f, stepId);
-    else if (tab === 'courses') renderCourses(body, f);
+    if (tab === 'roadmap') {
+      renderRoadmap(body, f, stepId);
+      if (f.id === 'langs') mountToday(f);
+    } else if (tab === 'courses') renderCourses(body, f);
     else if (tab === 'creators') renderCreators(body, f);
     else if (tab === 'tools') renderTools(body, f, stepId);
     else if (tab === 'templates') renderTemplates(body, f);
@@ -449,6 +456,7 @@
       const target = document.getElementById('step-' + cssId(stepId));
       if (target) {
         toggleStep(target, true);
+        recordOpen(f, stepId);
         setTimeout(() => {
           target.scrollIntoView({ block: 'center', behavior: 'smooth' });
           target.classList.add('flash');
@@ -664,7 +672,14 @@
     });
 
     root.querySelectorAll('.s-head').forEach(head => {
-      head.addEventListener('click', () => toggleStep(head.closest('.step')));
+      head.addEventListener('click', () => {
+        const st = head.closest('.step');
+        toggleStep(st);
+        if (st.classList.contains('open')) {
+          const inp = st.querySelector('.chk input');
+          if (inp && inp.dataset.step) recordOpen(f, inp.dataset.step);
+        }
+      });
     });
 
     root.querySelectorAll('[data-explain]').forEach(btn => {
@@ -708,6 +723,47 @@
     if (f.id === 'langs') { wireLangFilter(root); wireJourney(root); }
   }
 
+  /* ---------- إضافات المرحلة: فيديو + قنوات + أدوات المجال ---------- */
+  function stageExtraHTML(x) {
+    ensureExtraCSS();
+    const v = x.v;
+    const chs = (x.ch || []).map(c => `<a class="fx-chip${c.ar ? ' ar' : ''}" href="${esc(c.u)}" target="_blank" rel="noopener noreferrer">${esc(c.n)}</a>`).join('');
+    const tks = (x.tk || []).map(t => `<a class="fx-chip" href="${esc(t.u)}" target="_blank" rel="noopener noreferrer">${esc(t.n)}</a>`).join('');
+    const vid = v ? `<a class="fx-vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer">
+        <span class="fx-thumb"><img loading="lazy" src="https://img.youtube.com/vi/${esc(v.id)}/hqdefault.jpg" alt=""><span class="fx-play">▶</span></span>
+        <span class="fx-info"><b>${esc(v.title)}</b><small>${esc(v.channel)} · يوتيوب</small></span>
+      </a>` : '';
+    return `<div class="fx">
+      ${vid}
+      ${chs ? `<div class="fx-line"><span class="fx-k">قنوات</span>${chs}</div>` : ''}
+      ${tks ? `<div class="fx-line"><span class="fx-k">أدوات المجال</span>${tks}</div>` : ''}
+    </div>`;
+  }
+
+  function ensureExtraCSS() {
+    if (document.getElementById('extraCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'extraCSS';
+    st.textContent = [
+      '.fx{display:flex;flex-direction:column;gap:8px;margin:10px 2px 12px;padding:10px 11px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--accL,rgba(255,255,255,.09));-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}',
+      '.fx-vid{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;padding:6px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);transition:border-color .2s,background .2s}',
+      '.fx-vid:hover{border-color:var(--accL,rgba(255,255,255,.24));background:rgba(255,255,255,.06)}',
+      '.fx-thumb{position:relative;width:112px;height:63px;border-radius:9px;overflow:hidden;flex-shrink:0;background:#0b1116}',
+      '.fx-thumb img{width:100%;height:100%;object-fit:cover;display:block}',
+      '.fx-play{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#fff;background:rgba(0,0,0,.22)}',
+      '.fx-info{display:flex;flex-direction:column;gap:3px;min-width:0}',
+      '.fx-info b{font-size:13px;line-height:1.45;color:#e9f1f8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+      '.fx-info small{font-size:11px;color:#8b98a6}',
+      '.fx-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}',
+      '.fx-k{font-size:10.5px;color:#8b98a6;min-width:66px}',
+      '.fx-chip{font-size:11.5px;padding:4px 9px;border-radius:9px;text-decoration:none;color:#dfe8f2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:border-color .2s,color .2s}',
+      '.fx-chip:hover{border-color:var(--acc,#7dd3fc);color:#fff}',
+      '.fx-chip.ar{background:var(--accBg,rgba(255,255,255,.08))}',
+      '@media(max-width:520px){.fx-thumb{width:92px;height:52px}.fx-k{min-width:100%}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
   /* ---------- قسم مرحلة واحدة ---------- */
   function phaseHTML(f, phase, pi) {
     return `
@@ -718,6 +774,7 @@
           <span class="ph-meta">${phase.steps.length} خطوات</span>
         </div>
         ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
+        ${(f.extras && f.extras[pi]) ? stageExtraHTML(f.extras[pi]) : ''}
         ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
         ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
       </section>`;
@@ -2158,6 +2215,168 @@
           <span class="chart-day">${DAY_SHORT[parseYmd(d.date).getDay()]}</span>
         </div>`).join('')}
     </div>`;
+  }
+
+  /* ============================================================
+     خطوة النهاردة (جوه المسار) + كمّل من مكانك (على الصفحة الرئيسية)
+     ============================================================ */
+  function recordOpen(f, sid) {
+    if (!f || !sid) return;
+    recent = recent.filter(r => !(r && r.fid === f.id && r.sid === sid));
+    recent.unshift({ fid: f.id, sid: sid, t: Date.now() });
+    if (recent.length > 8) recent = recent.slice(0, 8);
+    save(K_RECENT, recent);
+  }
+
+  function stepColor(f, sid) {
+    const st = allSteps(f).find(x => x.id === sid);
+    return (st && st.color) ? st.color : '';
+  }
+
+  function accVars(color) {
+    if (!color) return '';
+    return ' style="--acc:' + color + ';--accL:' + color + '55;--accBg:' + color + '1f;--accGlow:' + color + 'aa"';
+  }
+
+  function planDayFor(fieldId) {
+    if (!plan || plan.fieldId !== fieldId || !plan.days) return null;
+    const today = ymd(new Date());
+    let day = plan.days.filter(d => d.date === today)[0];
+    let label = 'النهاردة';
+    if (!day) {
+      day = plan.days.filter(d => d.date > today)[0];
+      label = day ? 'الجاي · ' + fmtDay(day.date) : '';
+    }
+    return day ? { day: day, label: label } : null;
+  }
+
+  function todayHTML(f) {
+    if (!plan || plan.fieldId !== f.id) {
+      const other = plan ? fieldById(plan.fieldId) : null;
+      const sub = other
+        ? 'خطتك على «' + esc(other.name) + '» — اعمل خطة للمسار ده كمان'
+        : 'مفيش خطة للمسار ده — اعمل واحدة وحدد ساعاتك في اليوم';
+      return '<a class="td-empty" href="#/plan"><b>خطوة النهاردة</b><span>' + sub + '</span><i>اعمل خطة ←</i></a>';
+    }
+    const pd = planDayFor(f.id);
+    if (!pd) {
+      return '<a class="td-empty" href="#/plan"><b>خطوة النهاردة</b><span>كل أيام الخطة عدّت — اعمل خطة جديدة</span><i>خطة جديدة ←</i></a>';
+    }
+    const day = pd.day;
+    const fp = progress[f.id] || {};
+    const done = day.steps.filter(x => fp[x.stepId]).length;
+    const accent = stepColor(f, day.steps[0].stepId);
+    return '<section class="td-card"' + accVars(accent) + '>' +
+      '<div class="td-head">' +
+        '<span class="td-tag">📅 خطوة النهاردة</span>' +
+        '<span class="td-when">' + esc(pd.label) + '</span>' +
+        '<span class="td-prog"><span class="td-pn" dir="ltr">' + done + '/' + day.steps.length + '</span><span class="td-pm">· ' + esc(fmtMins(day.minutes)) + '</span></span>' +
+        '<a class="td-link" href="#/plan">الجدول كله ←</a>' +
+      '</div>' +
+      '<ul class="td-list">' +
+        day.steps.map(x => '<li class="td-item ' + (fp[x.stepId] ? 'done' : '') + '"' + accVars(stepColor(f, x.stepId) || accent) + '>' +
+          '<label class="chk"><input type="checkbox" data-today-step="' + esc(x.stepId) + '" ' + (fp[x.stepId] ? 'checked' : '') + ' aria-label="' + esc(x.title) + '"><span class="box"></span></label>' +
+          '<span class="td-dot" aria-hidden="true"></span>' +
+          '<a class="td-t" href="#/f/' + f.id + '/roadmap/' + encodeURIComponent(x.stepId) + '">' + esc(x.title) + '</a>' +
+          '<span class="td-mins">' + x.minutes + ' د</span>' +
+        '</li>').join('') +
+      '</ul>' +
+    '</section>';
+  }
+
+  function mountToday(f) {
+    const body = document.getElementById('tabBody');
+    if (!body) return;
+    ensureHomeCardsCSS();
+    const wrap = document.createElement('div');
+    wrap.className = 'td-wrap';
+    wrap.innerHTML = todayHTML(f);
+    body.insertBefore(wrap, body.firstChild);
+    wrap.querySelectorAll('[data-today-step]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        markDone(f.id, inp.dataset.todayStep, inp.checked);
+        const li = inp.closest('.td-item');
+        if (li) li.classList.toggle('done', inp.checked);
+        const all = wrap.querySelectorAll('[data-today-step]');
+        let n = 0;
+        all.forEach(x => { if (x.checked) n++; });
+        const pn = wrap.querySelector('.td-pn');
+        if (pn) pn.textContent = n + '/' + all.length;
+      });
+    });
+  }
+
+  function renderRecentHome() {
+    const box = document.getElementById('recentHome');
+    if (!box) return;
+    const items = [];
+    recent.forEach(r => {
+      if (!r || !r.fid || !r.sid) return;
+      const f = fieldById(r.fid);
+      if (!f) return;
+      const st = allSteps(f).filter(x => x.id === r.sid)[0];
+      if (!st) return;
+      if (items.some(x => x.fid === f.id && x.sid === st.id)) return;
+      items.push({ fid: f.id, sid: st.id, title: st.title, field: f.name, color: st.color || '' });
+    });
+    const show = items.slice(0, 2);
+    if (!show.length) { box.innerHTML = ''; return; }
+    ensureHomeCardsCSS();
+    box.innerHTML = '<section class="rc-card">' +
+      '<div class="rc-head"><span class="rc-title">كمّل من مكانك</span><span class="rc-sub">آخر خطوتين فتحتهم</span></div>' +
+      '<div class="rc-list">' +
+        show.map(it => '<a class="rc-item" href="#/f/' + it.fid + '/roadmap/' + encodeURIComponent(it.sid) + '"' + accVars(it.color) + '>' +
+          '<span class="rc-dot" aria-hidden="true"></span>' +
+          '<span class="rc-txt"><b class="rc-t">' + esc(it.title) + '</b><span class="rc-f">' + esc(it.field) + '</span></span>' +
+          '<span class="rc-go">كمّل ←</span>' +
+        '</a>').join('') +
+      '</div>' +
+    '</section>';
+  }
+
+  function ensureHomeCardsCSS() {
+    if (document.getElementById('homeCardsCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'homeCardsCSS';
+    st.textContent = [
+      /* خطوة النهاردة */
+      '.td-wrap{margin:0 0 16px}',
+      '.td-card{padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid var(--accL,rgba(255,255,255,.09));-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 16px 40px -24px var(--accGlow,transparent)}',
+      '.td-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}',
+      '.td-tag{font-size:13px;font-weight:700;color:#e6eef6;letter-spacing:.1px}',
+      '.td-when{font-size:11px;color:var(--acc,#9fb3c8);background:var(--accBg,rgba(255,255,255,.06));border:1px solid var(--accL,rgba(255,255,255,.12));padding:2px 8px;border-radius:99px}',
+      '.td-prog{margin-inline-start:auto;font-size:11.5px;color:#8b98a6;font-family:var(--font-mono)}',
+      '.td-pm{margin-inline-start:4px}',
+      '.td-link{font-size:11.5px;color:#8b98a6;text-decoration:none}',
+      '.td-link:hover{color:var(--acc,#7dd3fc)}',
+      '.td-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}',
+      '.td-item{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}',
+      '.td-item.done{opacity:.6}',
+      '.td-item.done .td-t{text-decoration:line-through}',
+      '.td-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--acc,#7dd3fc);box-shadow:0 0 8px -1px var(--accGlow,rgba(125,211,252,.6))}',
+      '.td-t{flex:1;min-width:0;font-size:13px;color:#e6eef6;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.td-t:hover{color:#fff}',
+      '.td-mins{font-size:10.5px;color:#8b98a6;font-family:var(--font-mono);flex-shrink:0}',
+      '.td-empty{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 14px;border-radius:14px;text-decoration:none;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);font-size:12.5px;color:#8b98a6;line-height:1.6}',
+      '.td-empty b{color:#dfe8f2;font-size:12.5px}',
+      '.td-empty i{margin-inline-start:auto;font-style:normal;color:var(--accent,#7dd3fc);white-space:nowrap}',
+      '.td-empty:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.05)}',
+      /* كمّل من مكانك */
+      '.rc-card{margin:14px 0 18px;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}',
+      '.rc-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:9px}',
+      '.rc-title{font-size:13px;font-weight:700;color:#e6eef6}',
+      '.rc-sub{font-size:11px;color:#8b98a6}',
+      '.rc-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+      '.rc-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);text-decoration:none;transition:border-color .2s,background .2s,transform .15s}',
+      '.rc-item:hover{border-color:var(--accL,rgba(255,255,255,.24));background:rgba(255,255,255,.07);transform:translateY(-1px)}',
+      '.rc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--acc,#7dd3fc);box-shadow:0 0 9px -1px var(--accGlow,rgba(125,211,252,.6))}',
+      '.rc-txt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}',
+      '.rc-t{font-size:13px;font-weight:600;color:#eef4fa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.rc-f{font-size:10.5px;color:#8b98a6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.rc-go{font-size:11px;color:var(--acc,#7dd3fc);white-space:nowrap;flex-shrink:0}',
+      '@media(max-width:560px){.rc-list{grid-template-columns:1fr}.td-prog{margin-inline-start:0;order:9;width:100%}.td-when{order:1}.td-link{margin-inline-start:auto}}'
+    ].join('\n');
+    document.head.appendChild(st);
   }
 
   function renderPlanHome() {
