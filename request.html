@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>اطلب شهادتك — VoltHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #05080a;
+        color: #e9f5f8;
+        font-family: "Cairo", "Noto Sans Arabic", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        min-height: 100vh;
+        background-image:
+          radial-gradient(
+            700px 500px at 88% -10%,
+            rgba(0, 212, 232, 0.16),
+            transparent 70%
+          ),
+          radial-gradient(
+            600px 500px at 0% 110%,
+            rgba(75, 77, 240, 0.16),
+            transparent 70%
+          );
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 26px 18px 80px;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-family: "Anton", Impact, sans-serif;
+        font-size: 24px;
+        letter-spacing: 2.4px;
+        color: #eafcff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        direction: ltr;
+      }
+      .brand .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #00d4e8;
+        box-shadow: 0 0 16px #00d4e8;
+      }
+      .brand b {
+        color: #00d4e8;
+      }
+      .bar .back {
+        font-size: 13.5px;
+        color: #8ba3ad;
+        text-decoration: none;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 8px 14px;
+        border-radius: 11px;
+      }
+      h1 {
+        font-size: 24px;
+        margin: 0 0 8px;
+      }
+      p.lead {
+        margin: 0 0 20px;
+        font-size: 14px;
+        color: #8ba3ad;
+        line-height: 1.9;
+      }
+      .panel {
+        background: linear-gradient(
+          165deg,
+          rgba(255, 255, 255, 0.07),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(0, 212, 232, 0.22);
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 30px 70px -50px #000;
+      }
+      .panel h2 {
+        margin: 0 0 12px;
+        font-size: 17px;
+      }
+      label {
+        display: block;
+        font-size: 12.5px;
+        color: #9dbcc6;
+        margin: 12px 0 7px;
+      }
+      input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(0, 212, 232, 0.26);
+        border-radius: 12px;
+        color: #eafcff;
+        font-family: "Cairo", sans-serif;
+        font-size: 14px;
+        padding: 11px 13px;
+        outline: none;
+      }
+      input:focus {
+        border-color: rgba(0, 212, 232, 0.7);
+        box-shadow: 0 0 0 3px rgba(0, 212, 232, 0.12);
+      }
+      input.ltr {
+        font-family: "JetBrains Mono", monospace;
+        direction: ltr;
+        unicode-bidi: isolate;
+        letter-spacing: 0.05em;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .row > * {
+        flex: 1 1 220px;
+        min-width: 0;
+      }
+      button {
+        font-family: "Cairo", sans-serif;
+        font-weight: 800;
+        font-size: 14px;
+        border: 0;
+        border-radius: 12px;
+        padding: 11px 18px;
+        cursor: pointer;
+        color: #04161b;
+        background: linear-gradient(135deg, #00d4e8, #39e58c);
+        box-shadow: 0 10px 26px -14px rgba(0, 212, 232, 0.9);
+      }
+      button:hover {
+        filter: brightness(1.06);
+      }
+      button.ghost {
+        background: rgba(255, 255, 255, 0.06);
+        color: #cfe3ea;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: none;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        filter: none;
+      }
+      .unit {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 13px 15px;
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 10px;
+      }
+      .unit .t {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .unit .s {
+        font-size: 12px;
+        color: #7c96a1;
+        margin-top: 3px;
+      }
+      .unit .s b {
+        color: #8fd9e6;
+        font-weight: 700;
+      }
+      .empty {
+        color: #6f8c98;
+        font-size: 13.5px;
+        line-height: 1.9;
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 13px 15px;
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 10px;
+      }
+      .badge {
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 9px;
+        border: 1px solid;
+      }
+      .badge.pending {
+        color: #ffe6a8;
+        border-color: rgba(255, 214, 102, 0.45);
+        background: rgba(255, 214, 102, 0.1);
+      }
+      .badge.approved {
+        color: #c9ffe4;
+        border-color: rgba(57, 229, 140, 0.45);
+        background: rgba(57, 229, 140, 0.12);
+      }
+      .badge.rejected {
+        color: #ffd0d0;
+        border-color: rgba(255, 107, 107, 0.45);
+        background: rgba(255, 107, 107, 0.12);
+      }
+      .link {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        color: #8fd9e6;
+        text-decoration: none;
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+      }
+      .honest {
+        font-size: 11.5px;
+        color: #6f8c98;
+        line-height: 1.9;
+        margin-top: 10px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 26px;
+        transform: translate(-50%, 20px);
+        background: rgba(10, 22, 28, 0.96);
+        border: 1px solid rgba(0, 212, 232, 0.4);
+        color: #eafcff;
+        padding: 12px 18px;
+        border-radius: 13px;
+        font-size: 13.5px;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.25s;
+        max-width: 90vw;
+        text-align: center;
+        z-index: 50;
+      }
+      .toast.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="/"
+          ><span class="dot"></span><span>VOLT<b>HUB</b></span></a
+        >
+        <a class="back" href="/">الموقع</a>
+      </div>
+
+      <h1>اطلب شهادتك</h1>
+      <p class="lead">
+        اختار الوحدة اللي خلّصتها، وابعت طلبك. الشهادة بتتصدر بعد مراجعة، والكود
+        بيظهر هنا وفي صفحة التحقق.
+      </p>
+
+      <div class="panel">
+        <h2>الوحدات اللي خلّصتها</h2>
+        <div id="units"><div class="empty">بنجهّز قايمتك…</div></div>
+      </div>
+
+      <div class="panel">
+        <h2>بيانات الشهادة</h2>
+        <div class="row">
+          <div>
+            <label for="nm">الاسم بالعربي</label
+            ><input id="nm" placeholder="زي ما تحب يظهر على الشهادة" />
+          </div>
+          <div>
+            <label for="lt">الاسم بالحروف اللاتينية (اختياري)</label
+            ><input id="lt" class="ltr" placeholder="AMR ESSAM" />
+          </div>
+        </div>
+        <label for="em"
+          >الإيميل (اختياري — لو حبيت توصلك صورة الشهادة عليه)</label
+        >
+        <input id="em" class="ltr" placeholder="name@example.com" />
+        <div class="honest" id="evidenceNote"></div>
+      </div>
+
+      <div class="panel">
+        <h2>طلباتك</h2>
+        <div id="mine"><div class="empty">مفيش طلبات لسه.</div></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script src="/data.js"></script>
+    <script>
+      (function () {
+        var K_PROGRESS = "volthub.roadmaps.progress.v1";
+        var K_DATES = "volthub.roadmaps.dates.v1";
+        var K_REQS = "volthub.cert.requests.v1";
+        var K_NAME = "volthub.cert.name.v1";
+        var D = window.VOLTHUB_DATA || { fields: [] };
+
+        var el = function (id) {
+          return document.getElementById(id);
+        };
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[c];
+          });
+        }
+        function say(msg) {
+          var t = el("toast");
+          t.textContent = msg;
+          t.classList.add("on");
+          clearTimeout(say._t);
+          say._t = setTimeout(function () {
+            t.classList.remove("on");
+          }, 3600);
+        }
+
+        // نفس الشكل اللي app.js بيحفظه: {__volthub:2, t, data}
+        function load(key, fallback) {
+          var raw = null;
+          try {
+            raw = localStorage.getItem(key);
+          } catch (e) {
+            return { data: fallback, savedAt: null };
+          }
+          if (!raw) return { data: fallback, savedAt: null };
+          var parsed = null;
+          try {
+            parsed = JSON.parse(raw);
+          } catch (e) {
+            parsed = null;
+          }
+          if (parsed == null) return { data: fallback, savedAt: null };
+          var data = parsed,
+            savedAt = null;
+          if (parsed && typeof parsed === "object" && parsed.__volthub === 2) {
+            data = parsed.data;
+            savedAt = parsed.t ? new Date(parsed.t).toISOString() : null;
+          }
+          return { data: data == null ? fallback : data, savedAt: savedAt };
+        }
+
+        var prog = load(K_PROGRESS, {});
+        var progress =
+          prog.data && typeof prog.data === "object" ? prog.data : {};
+        var dRaw = load(K_DATES, {}).data;
+        var studyDates =
+          dRaw && typeof dRaw === "object" && !Array.isArray(dRaw) ? dRaw : {};
+        function unitDates(kind, fieldId, phaseIndex) {
+          // تواريخ حقيقية من الموقع لو موجودة، وnull لو التقدم اتعمل قبل ما الموقع يسجل التواريخ
+          if (kind === "track") {
+            var f = (studyDates.fields || {})[fieldId] || {};
+            return {
+              started_at: f.started_at || null,
+              finished_at: f.finished_at || null,
+            };
+          }
+          var ph =
+            ((studyDates.phases || {})[fieldId] || {})[String(phaseIndex)] ||
+            {};
+          return {
+            started_at: ph.started_at || null,
+            finished_at: ph.finished_at || null,
+          };
+        }
+        var mine = load(K_REQS, []).data;
+        if (!Array.isArray(mine)) mine = [];
+
+        function savedName() {
+          var v = load(K_NAME, {});
+          return v.data && typeof v.data === "object" ? v.data : {};
+        }
+
+        // الوحدات المكتملة: مسار كامل (كل خطوات المجال) أو مرحلة كاملة
+        function candidates() {
+          var out = [];
+          (D.fields || []).forEach(function (f) {
+            var fp = progress[f.id] || {};
+            var phases = f.phases || [];
+            var total = 0,
+              done = 0;
+            var phaseStats = phases.map(function (ph, i) {
+              var t = 0,
+                d = 0;
+              (ph.steps || []).forEach(function (s) {
+                t++;
+                total++;
+                if (fp[s.id]) {
+                  d++;
+                  done++;
+                }
+              });
+              return { index: i, title: ph.title, total: t, done: d };
+            });
+            if (!total || !done) return;
+            if (done === total) {
+              out.push({
+                unit_type: "track",
+                unit_name: f.name,
+                unit_sub:
+                  "المسار كامل · " +
+                  phases.length +
+                  " مراحل · " +
+                  total +
+                  " خطوة",
+                track: {
+                  id: f.id,
+                  title: f.name,
+                  steps_total: total,
+                  steps_done: done,
+                },
+                steps: { total: total, done: done },
+                dates: unitDates("track", f.id),
+              });
+            } else {
+              phaseStats.forEach(function (p) {
+                if (p.total && p.done === p.total) {
+                  out.push({
+                    unit_type: "stage",
+                    unit_name: p.title,
+                    unit_sub:
+                      f.name + " · " + (p.index + 1) + " من " + phases.length,
+                    track: {
+                      id: f.id,
+                      title: f.name,
+                      steps_total: total,
+                      steps_done: done,
+                    },
+                    stage: {
+                      title: p.title,
+                      index: p.index + 1,
+                      steps_total: p.total,
+                      steps_done: p.done,
+                    },
+                    steps: { total: p.total, done: p.done },
+                    dates: unitDates("stage", f.id, p.index),
+                  });
+                }
+              });
+            }
+          });
+          return out;
+        }
+
+        function evidenceFor(c) {
+          // اللي بنقدر نقوله بصدق من غير سيرفر:
+          //  - عدد الخطوات المكتملة من الإجمالي (من localStorage)
+          //  - اسم المسار والمرحلة
+          //  - آخر وقت اتغيّر فيه ملف التقدم (الوقت اللي المتصفح حفظ فيه آخر خطوة)
+          // اللي مش موجود أصلاً ومش هنخترعه: تاريخ أول خطوة، وإجمالي الوقت اللي قعد يذاكر.
+          return {
+            source: "volthub-local-plan",
+            track: c.track || null,
+            stage: c.stage || null,
+            steps: c.steps || null,
+            dates: c.dates || { started_at: null, finished_at: null },
+            local: {
+              last_progress_update: prog.savedAt,
+              first_tick_at: null,
+              time_spent_seconds: null,
+            },
+            client: {
+              ua: navigator.userAgent,
+              tz: (function () {
+                try {
+                  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+                } catch (e) {
+                  return null;
+                }
+              })(),
+              lang: navigator.language || null,
+            },
+            note: "بيانات محلية من جهاز المتعلّم — مش موثقة من سيرفر.",
+          };
+        }
+
+        var list = [];
+
+        function renderUnits() {
+          list = candidates();
+          var box = el("units");
+          if (!list.length) {
+            box.innerHTML =
+              '<div class="empty">لسه مفيش وحدة مكتملة. كمّل خطوات المسار الأول، وبعدها الشهادة هتظهر هنا. ' +
+              "لو خلّصت خطوات على جهاز تاني، التقدم محفوظ على كل جهاز لوحده.</div>";
+            return;
+          }
+          box.innerHTML = list
+            .map(function (c, i) {
+              var typeAr =
+                c.unit_type === "track" ? "شهادة مسار كامل" : "شهادة مرحلة";
+              var when = "";
+              if (c.dates && c.dates.finished_at) {
+                when =
+                  " · خلّصتها " +
+                  new Date(c.dates.finished_at).toLocaleDateString("ar-EG", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  });
+              }
+              return (
+                '<div class="unit"><div><div class="t">' +
+                esc(c.unit_name) +
+                "</div>" +
+                '<div class="s">' +
+                esc(typeAr) +
+                " · <b>" +
+                c.steps.done +
+                " / " +
+                c.steps.total +
+                "</b> خطوة" +
+                esc(when) +
+                "</div></div>" +
+                '<button data-i="' +
+                i +
+                '">اطلب شهادة</button></div>'
+              );
+            })
+            .join("");
+        }
+
+        function renderMine() {
+          var box = el("mine");
+          if (!mine.length) {
+            box.innerHTML = '<div class="empty">مفيش طلبات لسه.</div>';
+            return;
+          }
+          box.innerHTML = mine
+            .map(function (m) {
+              return (
+                '<div class="status" data-id="' +
+                esc(m.id) +
+                '"><div>' +
+                '<div class="t" style="font-size:15px;font-weight:700">' +
+                esc(m.unit_name) +
+                "</div>" +
+                '<div class="s" style="font-size:12px;color:#7c96a1;margin-top:3px">' +
+                esc(m.at ? new Date(m.at).toLocaleDateString("ar-EG") : "") +
+                "</div>" +
+                '<div class="st" style="margin-top:6px"></div></div>' +
+                '<span class="badge pending">بنتحقق…</span></div>'
+              );
+            })
+            .join("");
+          mine.forEach(function (m) {
+            refresh(m.id);
+          });
+        }
+
+        function refresh(id) {
+          fetch("/api/status?id=" + encodeURIComponent(id))
+            .then(function (r) {
+              return r
+                .json()
+                .catch(function () {
+                  return {};
+                })
+                .then(function (j) {
+                  return { ok: r.ok, json: j };
+                });
+            })
+            .then(function (res) {
+              var box = document.querySelector('.status[data-id="' + id + '"]');
+              if (!box) return;
+              var badge = box.querySelector(".badge");
+              var st = box.querySelector(".st");
+              if (!res.ok || !res.json || !res.json.status) {
+                badge.className = "badge rejected";
+                badge.textContent = "مش لاقي الطلب";
+                return;
+              }
+              var s = res.json.status;
+              badge.className = "badge " + s;
+              badge.textContent =
+                s === "pending"
+                  ? "مستني المراجعة"
+                  : s === "approved"
+                    ? "اتوافق عليها"
+                    : "مرفوضة";
+              if (s === "approved" && res.json.code) {
+                st.innerHTML =
+                  '<a class="link" href="/verify/' +
+                  esc(res.json.code) +
+                  '">/verify/' +
+                  esc(res.json.code) +
+                  "</a>";
+              } else if (s === "rejected" && res.json.admin_note) {
+                st.innerHTML =
+                  '<span style="font-size:12px;color:#ffb3b3">' +
+                  esc(res.json.admin_note) +
+                  "</span>";
+              }
+            })
+            .catch(function () {
+              var box = document.querySelector('.status[data-id="' + id + '"]');
+              if (box) {
+                box.querySelector(".badge").textContent = "مش قادر أتحقق";
+              }
+            });
+        }
+
+        function submit(c) {
+          var nm = el("nm").value.trim();
+          if (nm.length < 2) {
+            say("اكتب اسمك زي ما تحب يظهر على الشهادة");
+            el("nm").focus();
+            return;
+          }
+          var payload = {
+            holder_name: nm,
+            holder_latin: el("lt").value.trim(),
+            unit_name: c.unit_name,
+            unit_type: c.unit_type,
+            unit_sub: c.unit_sub,
+            email: el("em").value.trim(),
+            evidence: evidenceFor(c),
+          };
+          if (
+            payload.email &&
+            !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)
+          ) {
+            say("الإيميل مش مظبوط");
+            el("em").focus();
+            return;
+          }
+          return fetch("/api/request", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(payload),
+          })
+            .then(function (r) {
+              return r
+                .json()
+                .catch(function () {
+                  return {};
+                })
+                .then(function (j) {
+                  return { ok: r.ok, status: r.status, json: j };
+                });
+            })
+            .then(function (res) {
+              if (!res.ok || !res.json.ok) {
+                var e = (res.json && res.json.error) || "unknown";
+                if (e === "rate_limited")
+                  say("بعتّ طلبات كتير في وقت قصير — جرّب بعد شوية");
+                else if (e === "queue_full")
+                  say("الطابور مليان دلوقتي — جرّب تاني بعد يوم");
+                else say("الطلب مروحش: " + e);
+                return;
+              }
+              try {
+                localStorage.setItem(
+                  K_NAME,
+                  JSON.stringify({
+                    __volthub: 2,
+                    t: Date.now(),
+                    data: {
+                      name: nm,
+                      latin: el("lt").value.trim(),
+                      email: el("em").value.trim(),
+                    },
+                  }),
+                );
+              } catch (e) {}
+              if (!res.json.duplicate) {
+                mine.unshift({
+                  id: res.json.id,
+                  unit_name: c.unit_name,
+                  unit_type: c.unit_type,
+                  at: new Date().toISOString(),
+                });
+                try {
+                  localStorage.setItem(
+                    K_REQS,
+                    JSON.stringify({ __volthub: 2, t: Date.now(), data: mine }),
+                  );
+                } catch (e) {}
+              }
+              say(
+                res.json.duplicate
+                  ? "الطلب ده مبعوت قبل كده — مستني المراجعة"
+                  : "الطلب وصل، ومستني المراجعة",
+              );
+              renderMine();
+            })
+            .catch(function () {
+              say("مش قادر أوصل للسيرفر");
+            });
+        }
+
+        el("units").addEventListener("click", function (e) {
+          var b = e.target.closest ? e.target.closest("button[data-i]") : null;
+          if (!b) return;
+          var c = list[parseInt(b.getAttribute("data-i"), 10)];
+          if (!c) return;
+          b.disabled = true;
+          b.textContent = "بنبعت…";
+          submit(c).then(function () {
+            b.disabled = false;
+            b.textContent = "اطلب شهادة";
+          });
+        });
+
+        var sn = savedName();
+        if (sn.name) el("nm").value = sn.name;
+        if (sn.latin) el("lt").value = sn.latin;
+        if (sn.email) el("em").value = sn.email;
+
+        el("evidenceNote").innerHTML =
+          "مع الطلب بنبعت اللي الموقع عارفه فعلاً: عدد الخطوات المكتملة من الإجمالي، واسم المسار والمرحلة، " +
+          "وتاريخ أول خطوة وتاريخ الخلاص لو الموقع سجّلهم. التواريخ بتتسجل من يوم ما الخاصية دي اتضافت، " +
+          "فأي خطوات علّمتها قبل كده مالهاش تاريخ ومش بنخترع لها واحد. إجمالي وقت المذاكرة لسه مش متسجل. " +
+          "كل ده جاي من متصفحك، يعني إثبات إنك علّمت على الخطوات — والمراجعة هي اللي بتقرر.";
+
+        renderUnits();
+        renderMine();
+      })();
+    </script>
+  </body>
+</html>

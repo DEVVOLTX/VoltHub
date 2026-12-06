@@ -11,6 +11,7 @@
   const app = document.getElementById('app');
   const K_PROGRESS = 'volthub.roadmaps.progress.v1';
   const K_NOTES = 'volthub.roadmaps.notes.v1';
+  const K_DATES = 'volthub.roadmaps.dates.v1';
 
   /* ---------- تخزين ---------- */
   const STORE_TAG = '__volthub';
@@ -52,6 +53,13 @@
     }
   }
   let progress = load(K_PROGRESS, {});
+  // تواريخ المذاكرة: أول مرة تتعلّم فيها خطوة، وأول وآخر مرة تخلّص فيها وحدة.
+  // متخزنة في مفتاح لوحدها عشان التقدم القديم اللي مالوش تواريخ يفضل زي ما هو.
+  let studyDates = load(K_DATES, {});
+  if (!studyDates || typeof studyDates !== 'object' || Array.isArray(studyDates)) studyDates = {};
+  ['steps', 'fields', 'phases'].forEach(k => {
+    if (!studyDates[k] || typeof studyDates[k] !== 'object' || Array.isArray(studyDates[k])) studyDates[k] = {};
+  });
   let notes = load(K_NOTES, {});
   const K_FAV = 'volthub.roadmaps.favorites.v1';
   const K_CHAL = 'volthub.roadmaps.challenges.v1';
@@ -80,12 +88,44 @@
     const done = steps.filter(s => progress[field.id] && progress[field.id][s.id]).length;
     return { done, total: steps.length, pct: steps.length ? Math.round(done / steps.length * 100) : 0 };
   }
+  // بيسجّل تواريخ حقيقية من ساعة الجهاز. مش بيعيد كتابة تاريخ موجود،
+  // ومش بيخترع تاريخ لتقدم قديم اتعمل قبل الميزة دي — القديم بيفضل null.
+  function recordStudyDates(fieldId, stepId, on) {
+    const f = fieldById(fieldId);
+    const now = new Date().toISOString();
+    const st = studyDates.steps[fieldId] || (studyDates.steps[fieldId] = {});
+    const fu = studyDates.fields[fieldId] || (studyDates.fields[fieldId] = { started_at: null, finished_at: null });
+    if (on) {
+      if (!st[stepId]) st[stepId] = now;
+      if (!fu.started_at) fu.started_at = now;
+    } else {
+      delete st[stepId];
+    }
+    if (f) {
+      const steps = allSteps(f);
+      const doneAll = steps.length > 0 && steps.every(s => progress[fieldId] && progress[fieldId][s.id]);
+      if (doneAll) { if (!fu.finished_at) fu.finished_at = now; }
+      else fu.finished_at = null;
+      const pu = studyDates.phases[fieldId] || (studyDates.phases[fieldId] = {});
+      (f.phases || []).forEach((ph, i) => {
+        const key = String(i);
+        const rec = pu[key] || (pu[key] = { started_at: null, finished_at: null });
+        const touched = (ph.steps || []).filter(s => progress[fieldId] && progress[fieldId][s.id]);
+        if (!touched.length) { rec.started_at = null; rec.finished_at = null; return; }
+        if (!rec.started_at) rec.started_at = now;
+        if (touched.length === (ph.steps || []).length) { if (!rec.finished_at) rec.finished_at = now; }
+        else rec.finished_at = null;
+      });
+    }
+    save(K_DATES, studyDates);
+  }
+
   function markDone(fieldId, stepId, on) {
     progress[fieldId] = progress[fieldId] || {};
     const was = !!(progress[fieldId] && progress[fieldId][stepId]);
     if (on) progress[fieldId][stepId] = 1; else delete progress[fieldId][stepId];
     save(K_PROGRESS, progress);
-    if (on !== was) bumpActivity(on ? 1 : -1);
+    if (on !== was) { recordStudyDates(fieldId, stepId, on); bumpActivity(on ? 1 : -1); }
   }
 
   let toastTimer = null;
@@ -438,6 +478,10 @@
       if (!confirm('هتمسح كل علامات الخطوات في ' + f.name + '؟')) return;
       delete progress[f.id];
       save(K_PROGRESS, progress);
+      delete studyDates.steps[f.id];
+      delete studyDates.fields[f.id];
+      delete studyDates.phases[f.id];
+      save(K_DATES, studyDates);
       toast('اتصفّر تقدم ' + f.name);
       renderField(f.id, 'roadmap');
     });
@@ -2080,6 +2124,7 @@
         <a class="dd-item" href="all.html"><span class="dd-txt"><b>كل الأدوات</b><i>١٣٧ أداة ببحث وفلاتر</i></span></a>
         <a class="dd-item" href="#/ref"><span class="dd-txt"><b>مرجع الأمراض والأدوية</b><i>للتعلم بس</i></span></a>
         <a class="dd-item" href="#/plan"><span class="dd-txt"><b>خطتي</b><i>جدول أسبوعي وتقدمك</i></span></a>
+        <a class="dd-item" href="/request"><span class="dd-txt"><b>اطلب شهادتك</b><i>بعد ما تخلّص مسار أو مرحلة</i></span></a>
         <a class="dd-item" href="#/challenges"><span class="dd-txt"><b>التحديات</b><i>تحدي ٧ أيام لكل مجال</i></span></a>
         <a class="dd-item" href="#/favorites"><span class="dd-txt"><b>المفضلة</b><i>أدوات ومسارات حفظتها</i></span></a>
         <a class="dd-item" href="#/stats"><span class="dd-txt"><b>إحصائيات</b><i>أرقام الموقع لايف</i></span></a>
@@ -2820,7 +2865,8 @@
       exportedAt: new Date().toISOString(),
       progress: progress || {},
       notes: notes || {},
-      plan: plan || null
+      plan: plan || null,
+      studyDates: studyDates || {}
     };
     const text = JSON.stringify(payload, null, 2);
     const blob = new Blob([text], { type: 'application/json' });
@@ -2848,9 +2894,15 @@
       progress = data.progress;
       notes = (data.notes && typeof data.notes === 'object' && !Array.isArray(data.notes)) ? data.notes : {};
       plan = (data.plan && typeof data.plan === 'object') ? data.plan : null;
+      studyDates = (data.studyDates && typeof data.studyDates === 'object' && !Array.isArray(data.studyDates))
+        ? data.studyDates : { steps: {}, fields: {}, phases: {} };
+      ['steps', 'fields', 'phases'].forEach(k => {
+        if (!studyDates[k] || typeof studyDates[k] !== 'object' || Array.isArray(studyDates[k])) studyDates[k] = {};
+      });
       save(K_PROGRESS, progress);
       save(K_NOTES, notes);
       save(K_PLAN, plan);
+      save(K_DATES, studyDates);
       toast('اترجع التقدم من الملف');
       renderStats();
     };

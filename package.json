@@ -1,0 +1,8 @@
+{
+  "name": "volthub",
+  "private": true,
+  "description": "VoltHub — static site + serverless certificate API",
+  "dependencies": {
+    "nodemailer": "^7.0.5"
+  }
+}

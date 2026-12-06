@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>VoltHub — طابور الشهادات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #05080a;
+        color: #e9f5f8;
+        font-family: "Cairo", "Noto Sans Arabic", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        min-height: 100vh;
+        background-image:
+          radial-gradient(
+            700px 500px at 88% -10%,
+            rgba(0, 212, 232, 0.16),
+            transparent 70%
+          ),
+          radial-gradient(
+            600px 500px at 0% 110%,
+            rgba(75, 77, 240, 0.16),
+            transparent 70%
+          );
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 26px 18px 80px;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-family: "Anton", Impact, sans-serif;
+        font-size: 24px;
+        letter-spacing: 2.4px;
+        color: #eafcff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        direction: ltr;
+      }
+      .brand .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #00d4e8;
+        box-shadow: 0 0 16px #00d4e8;
+      }
+      .brand b {
+        color: #00d4e8;
+      }
+      .tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        color: #6f8c98;
+        border: 1px solid rgba(0, 212, 232, 0.25);
+        padding: 6px 10px;
+        border-radius: 9px;
+        direction: ltr;
+      }
+      .panel {
+        background: linear-gradient(
+          165deg,
+          rgba(255, 255, 255, 0.07),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(0, 212, 232, 0.22);
+        border-radius: 20px;
+        padding: 22px 20px;
+        box-shadow: 0 30px 70px -50px #000;
+      }
+      .panel h1 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+      .panel p {
+        margin: 0 0 16px;
+        font-size: 13.5px;
+        color: #8ba3ad;
+        line-height: 1.9;
+      }
+      label {
+        display: block;
+        font-size: 12.5px;
+        color: #9dbcc6;
+        margin: 12px 0 7px;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(0, 212, 232, 0.26);
+        border-radius: 12px;
+        color: #eafcff;
+        font-family: "Cairo", sans-serif;
+        font-size: 14px;
+        padding: 11px 13px;
+        outline: none;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: rgba(0, 212, 232, 0.7);
+        box-shadow: 0 0 0 3px rgba(0, 212, 232, 0.12);
+      }
+      input.ltr {
+        font-family: "JetBrains Mono", monospace;
+        direction: ltr;
+        unicode-bidi: isolate;
+        letter-spacing: 0.06em;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .row > * {
+        flex: 1 1 220px;
+        min-width: 0;
+      }
+      button {
+        font-family: "Cairo", sans-serif;
+        font-weight: 800;
+        font-size: 14px;
+        border: 0;
+        border-radius: 12px;
+        padding: 11px 18px;
+        cursor: pointer;
+        color: #04161b;
+        background: linear-gradient(135deg, #00d4e8, #39e58c);
+        box-shadow: 0 10px 26px -14px rgba(0, 212, 232, 0.9);
+      }
+      button:hover {
+        filter: brightness(1.06);
+      }
+      button.ghost {
+        background: rgba(255, 255, 255, 0.06);
+        color: #cfe3ea;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: none;
+      }
+      button.danger {
+        background: linear-gradient(135deg, #ff7a7a, #ff4d6d);
+        color: #2a0508;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        filter: none;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin: 22px 0 16px;
+        flex-wrap: wrap;
+      }
+      .tabs button {
+        background: rgba(255, 255, 255, 0.05);
+        color: #9dbcc6;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: none;
+        font-weight: 600;
+      }
+      .tabs button.on {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 212, 232, 0.22),
+          rgba(57, 229, 140, 0.16)
+        );
+        color: #eafcff;
+        border-color: rgba(0, 212, 232, 0.5);
+      }
+      .card {
+        background: linear-gradient(
+          165deg,
+          rgba(255, 255, 255, 0.065),
+          rgba(255, 255, 255, 0.018)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 18px;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      .card.pending {
+        border-color: rgba(0, 212, 232, 0.3);
+      }
+      .card.approved {
+        border-color: rgba(57, 229, 140, 0.34);
+      }
+      .card.rejected {
+        border-color: rgba(255, 107, 107, 0.3);
+      }
+      .card .who {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .card .name {
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .card .latin {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.18em;
+        color: #7fa6b3;
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+      .card .unit {
+        font-size: 14.5px;
+        color: #8fd9e6;
+        margin-top: 4px;
+      }
+      .chip {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        padding: 4px 9px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #9dbcc6;
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+      .chip.code {
+        color: #c9ffe4;
+        border-color: rgba(57, 229, 140, 0.4);
+      }
+      .ev {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 8px;
+      }
+      .ev div {
+        background: rgba(0, 0, 0, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 11px;
+        padding: 9px 11px;
+      }
+      .ev span {
+        display: block;
+        font-size: 10.5px;
+        color: #7c96a1;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+      }
+      .ev b {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #dfeef3;
+      }
+      .ev b.mono {
+        font-family: "JetBrains Mono", monospace;
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+      }
+      .note {
+        font-size: 11.5px;
+        color: #6f8c98;
+        margin-top: 10px;
+        line-height: 1.8;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .link {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: #8fd9e6;
+        text-decoration: none;
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+        word-break: break-all;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 26px;
+        transform: translate(-50%, 20px);
+        background: rgba(10, 22, 28, 0.96);
+        border: 1px solid rgba(0, 212, 232, 0.4);
+        color: #eafcff;
+        padding: 12px 18px;
+        border-radius: 13px;
+        font-size: 13.5px;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.25s;
+        max-width: 90vw;
+        text-align: center;
+        z-index: 50;
+      }
+      .toast.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .empty {
+        text-align: center;
+        color: #6f8c98;
+        font-size: 13.5px;
+        padding: 26px 10px;
+      }
+      .err {
+        color: #ff9a9a;
+        font-size: 12.5px;
+        margin-top: 10px;
+        line-height: 1.8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="/"
+          ><span class="dot"></span><span>VOLT<b>HUB</b></span></a
+        >
+        <span class="tag">ADMIN · CERTIFICATES</span>
+      </div>
+
+      <div class="panel" id="gate">
+        <h1>طابور الشهادات</h1>
+        <p>
+          المفتاح بيتحفظ في المتصفح ده بس، وبيتبعت مع كل طلب في هيدر. لو مسحت
+          بيانات المتصفح هتحتاج تلزقه تاني.
+        </p>
+        <label for="keyIn">مفتاح الإدارة (CERT_ISSUE_SECRET)</label>
+        <input
+          id="keyIn"
+          class="ltr"
+          type="password"
+          autocomplete="off"
+          placeholder="المفتاح"
+        />
+        <div class="actions">
+          <button id="saveKey">افتح الطابور</button
+          ><button class="ghost" id="forgetKey" hidden>امسح المفتاح</button>
+        </div>
+        <div class="err" id="gateErr" hidden></div>
+      </div>
+
+      <div id="board" hidden>
+        <div class="tabs">
+          <button data-status="pending" class="on">مستنية المراجعة</button>
+          <button data-status="approved">تمت الموافقة</button>
+          <button data-status="rejected">مرفوضة</button>
+          <button class="ghost" id="reload">تحديث</button>
+          <button class="ghost" id="signout">خروج</button>
+        </div>
+        <div id="list"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script src="/cert.js"></script>
+    <script>
+      (function () {
+        var K = "volthub.admin.key";
+        var key = "";
+        try {
+          key = localStorage.getItem(K) || "";
+        } catch (e) {
+          key = "";
+        }
+        var status = (function () {
+          var h = (location.hash || "").replace("#", "");
+          return ["pending", "approved", "rejected"].indexOf(h) === -1
+            ? "pending"
+            : h;
+        })();
+        var rows = [];
+        var editing = null;
+
+        var el = function (id) {
+          return document.getElementById(id);
+        };
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[c];
+          });
+        }
+        function say(msg) {
+          var t = el("toast");
+          t.textContent = msg;
+          t.classList.add("on");
+          clearTimeout(say._t);
+          say._t = setTimeout(function () {
+            t.classList.remove("on");
+          }, 3200);
+        }
+        function api(path, opts) {
+          opts = opts || {};
+          var headers = { "x-issue-key": key };
+          if (opts.body) headers["content-type"] = "application/json";
+          return fetch(path, {
+            method: opts.method || "GET",
+            headers: headers,
+            body: opts.body ? JSON.stringify(opts.body) : undefined,
+          }).then(function (r) {
+            return r
+              .json()
+              .catch(function () {
+                return {};
+              })
+              .then(function (j) {
+                return { ok: r.ok, status: r.status, json: j };
+              });
+          });
+        }
+
+        function fmtDate(iso) {
+          if (!iso) return "—";
+          var d = new Date(iso);
+          if (isNaN(d)) return "—";
+          try {
+            return d.toLocaleString("ar-EG", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            });
+          } catch (e) {
+            return d.toISOString().slice(0, 16).replace("T", " ");
+          }
+        }
+
+        function evBlock(r) {
+          var ev = r.evidence || {};
+          var track = ev.track || {};
+          var stage = ev.stage || {};
+          var steps = ev.steps || {};
+          var cells = [];
+          if (steps.total != null)
+            cells.push([
+              "خطوات مكتملة",
+              (steps.done || 0) + " / " + steps.total,
+              false,
+            ]);
+          if (track.title) cells.push(["المسار", track.title, false]);
+          if (stage.title) cells.push(["المرحلة", stage.title, false]);
+          var dd = ev.dates || {};
+          if (dd.started_at) cells.push(["بدأ", fmtDate(dd.started_at), false]);
+          if (dd.finished_at)
+            cells.push(["خلّص", fmtDate(dd.finished_at), false]);
+          var last = ev.local && ev.local.last_progress_update;
+          if (last) cells.push(["آخر تحديث للتقدم", fmtDate(last), false]);
+          if (ev.client && ev.client.tz)
+            cells.push(["توقيت الجهاز", ev.client.tz, true]);
+          if (!cells.length)
+            return '<div class="note">الطلب اتبعت من غير بيانات تقدم.</div>';
+          return (
+            '<div class="ev">' +
+            cells
+              .map(function (c) {
+                return (
+                  "<div><span>" +
+                  esc(c[0]) +
+                  "</span><b" +
+                  (c[2] ? ' class="mono"' : "") +
+                  ">" +
+                  esc(c[1]) +
+                  "</b></div>"
+                );
+              })
+              .join("") +
+            "</div>" +
+            '<div class="note">البيانات دي جاية من جهاز المتعلّم (localStorage) — إثبات إنه ضغط على الخطوات، مش إثبات إنه خلّصها فعلاً. مفيش عندنا سيرفر بيتابع التقدم، فالقرار قرارك.</div>'
+          );
+        }
+
+        function card(r) {
+          var cls =
+            r.status === "approved"
+              ? "approved"
+              : r.status === "rejected"
+                ? "rejected"
+                : "pending";
+          var typeAr =
+            { language: "لغة", stage: "مرحلة", track: "مسار", field: "مجال" }[
+              r.unit_type
+            ] || r.unit_type;
+          var html =
+            '<div class="card ' + cls + '" data-id="' + esc(r.id) + '">';
+          html += '<div class="who"><div>';
+          html +=
+            '<div class="name">' +
+            esc(r.holder_name) +
+            (r.holder_latin
+              ? ' <span class="latin">' + esc(r.holder_latin) + "</span>"
+              : "") +
+            "</div>";
+          html +=
+            '<div class="unit">' +
+            esc(r.unit_name) +
+            " · " +
+            esc(typeAr) +
+            "</div>";
+          html += "</div><div>";
+          if (r.code)
+            html += '<span class="chip code">' + esc(r.code) + "</span> ";
+          html += '<span class="chip">' + esc(r.status) + "</span></div></div>";
+          if (r.email)
+            html +=
+              '<div class="note">إيميل: <span class="link">' +
+              esc(r.email) +
+              "</span></div>";
+          else
+            html +=
+              '<div class="note">مفيش إيميل — الإرسال متوقف للطلب ده.</div>';
+          html += evBlock(r);
+
+          if (editing === r.id) {
+            html +=
+              '<div class="row" style="margin-top:14px">' +
+              '<div><label>الاسم</label><input id="e-name" value="' +
+              esc(r.holder_name) +
+              '"></div>' +
+              '<div><label>الاسم باللاتيني</label><input id="e-latin" class="ltr" value="' +
+              esc(r.holder_latin || "") +
+              '"></div>' +
+              '</div><div class="row"><div><label>اسم الوحدة</label><input id="e-unit" value="' +
+              esc(r.unit_name) +
+              '"></div>' +
+              '<div><label>الإيميل</label><input id="e-email" class="ltr" value="' +
+              esc(r.email || "") +
+              '"></div></div>' +
+              '<div class="actions"><button data-act="save-edit">حفظ التعديل</button>' +
+              '<button class="ghost" data-act="cancel-edit">إلغاء</button></div>';
+          } else {
+            html += '<div class="actions">';
+            if (r.status === "pending") {
+              html += '<button data-act="approve">موافقة وإصدار الكود</button>';
+              html += '<button class="ghost" data-act="edit">تعديل</button>';
+              html += '<button class="danger" data-act="reject">رفض</button>';
+            }
+            if (r.status === "approved") {
+              html +=
+                '<a class="link" href="/verify/' +
+                esc(r.code) +
+                '" target="_blank">/verify/' +
+                esc(r.code) +
+                "</a>";
+              html +=
+                '<button data-act="email"' +
+                (r.email ? "" : ' disabled title="مفيش إيميل على الطلب"') +
+                ">أرسل الشهادة على الإيميل</button>";
+              html +=
+                '<button class="ghost" data-act="copy">انسخ الكود</button>';
+            }
+            if (r.status === "rejected" && r.admin_note) {
+              html +=
+                '<span class="note">ملاحظة: ' + esc(r.admin_note) + "</span>";
+            }
+            html += "</div>";
+            if (r.status === "pending") {
+              html +=
+                '<div id="rej-' +
+                esc(r.id) +
+                '" hidden><label>سبب الرفض (اختياري)</label>' +
+                '<input id="rejnote-' +
+                esc(r.id) +
+                '" placeholder="مثال: الخطوات مش مكتملة"></div>';
+            }
+          }
+          html += "</div>";
+          return html;
+        }
+
+        function render() {
+          var box = el("list");
+          if (!rows.length) {
+            box.innerHTML = '<div class="empty">مفيش طلبات في الحالة دي.</div>';
+            return;
+          }
+          box.innerHTML = rows.map(card).join("");
+        }
+
+        function load(silent) {
+          if (!silent)
+            el("list").innerHTML = '<div class="empty">بنجيب الطلبات…</div>';
+          return api("/api/admin?status=" + encodeURIComponent(status))
+            .then(function (r) {
+              if (r.status === 401) {
+                signOut();
+                say("المفتاح غلط أو مش متسجّل في السيرفر.");
+                return;
+              }
+              if (!r.ok) {
+                el("list").innerHTML =
+                  '<div class="empty">' +
+                  esc((r.json && r.json.error) || "مشكلة في السيرفر") +
+                  "</div>";
+                return;
+              }
+              rows = r.json.requests || [];
+              render();
+            })
+            .catch(function () {
+              el("list").innerHTML =
+                '<div class="empty">مش قادر أوصل للسيرفر.</div>';
+            });
+        }
+
+        function signOut() {
+          key = "";
+          try {
+            localStorage.removeItem(K);
+          } catch (e) {}
+          el("board").hidden = true;
+          el("gate").hidden = false;
+          el("forgetKey").hidden = true;
+          el("keyIn").value = "";
+        }
+
+        function open() {
+          el("gate").hidden = true;
+          el("board").hidden = false;
+          el("forgetKey").hidden = false;
+          load(false);
+        }
+
+        el("saveKey").addEventListener("click", function () {
+          var v = el("keyIn").value.trim();
+          if (!v) {
+            el("gateErr").hidden = false;
+            el("gateErr").textContent = "لازم تلزق المفتاح.";
+            return;
+          }
+          key = v;
+          try {
+            localStorage.setItem(K, key);
+          } catch (e) {}
+          el("gateErr").hidden = true;
+          open();
+        });
+        el("forgetKey").addEventListener("click", signOut);
+        el("signout").addEventListener("click", signOut);
+        el("reload").addEventListener("click", function () {
+          load(false);
+        });
+
+        Array.prototype.forEach.call(
+          document.querySelectorAll(".tabs [data-status]"),
+          function (b) {
+            b.addEventListener("click", function () {
+              status = b.getAttribute("data-status");
+              try {
+                history.replaceState(null, "", "#" + status);
+              } catch (e) {}
+              Array.prototype.forEach.call(
+                document.querySelectorAll(".tabs [data-status]"),
+                function (x) {
+                  x.classList.toggle("on", x === b);
+                },
+              );
+              editing = null;
+              load(false);
+            });
+          },
+        );
+
+        function row(id) {
+          for (var i = 0; i < rows.length; i++)
+            if (rows[i].id === id) return rows[i];
+          return null;
+        }
+
+        el("list").addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest("[data-act]") : null;
+          if (!btn) return;
+          var cardEl = btn.closest(".card");
+          if (!cardEl) return;
+          var id = cardEl.getAttribute("data-id");
+          var r = row(id);
+          var act = btn.getAttribute("data-act");
+          if (!r) return;
+
+          if (act === "edit") {
+            editing = id;
+            render();
+            return;
+          }
+          if (act === "cancel-edit") {
+            editing = null;
+            render();
+            return;
+          }
+          if (act === "save-edit") {
+            btn.disabled = true;
+            api("/api/admin", {
+              method: "POST",
+              body: {
+                id: id,
+                action: "edit",
+                holder_name: el("e-name").value.trim(),
+                holder_latin: el("e-latin").value.trim(),
+                unit_name: el("e-unit").value.trim(),
+                email: el("e-email").value.trim(),
+              },
+            }).then(function (res) {
+              btn.disabled = false;
+              if (!res.ok) {
+                say((res.json && res.json.error) || "التعديل فشل");
+                return;
+              }
+              editing = null;
+              say("اتحفظ التعديل");
+              load(true);
+            });
+            return;
+          }
+          if (act === "copy") {
+            try {
+              navigator.clipboard.writeText(r.code);
+              say("اتنسخ الكود");
+            } catch (e) {
+              say(r.code);
+            }
+            return;
+          }
+          if (act === "reject") {
+            var box = document.getElementById("rej-" + id);
+            if (box && box.hidden) {
+              box.hidden = false;
+              return;
+            }
+            var noteEl = document.getElementById("rejnote-" + id);
+            btn.disabled = true;
+            api("/api/admin", {
+              method: "POST",
+              body: {
+                id: id,
+                action: "reject",
+                admin_note: noteEl ? noteEl.value.trim() : "",
+              },
+            }).then(function (res) {
+              btn.disabled = false;
+              if (!res.ok) {
+                say((res.json && res.json.error) || "الرفض فشل");
+                return;
+              }
+              say("اترفض الطلب");
+              load(true);
+            });
+            return;
+          }
+          if (act === "approve") {
+            btn.disabled = true;
+            btn.textContent = "بنصدر…";
+            api("/api/admin", {
+              method: "POST",
+              body: { id: id, action: "approve" },
+            }).then(function (res) {
+              btn.disabled = false;
+              btn.textContent = "موافقة وإصدار الكود";
+              if (!res.ok) {
+                say((res.json && res.json.error) || "الإصدار فشل");
+                if (res.json && res.json.code)
+                  say("الكود اتصدر بس الطلب ما اتحدّثش: " + res.json.code);
+                return;
+              }
+              say("اتصدر الكود " + res.json.code);
+              status = "approved";
+              Array.prototype.forEach.call(
+                document.querySelectorAll(".tabs [data-status]"),
+                function (x) {
+                  x.classList.toggle(
+                    "on",
+                    x.getAttribute("data-status") === "approved",
+                  );
+                },
+              );
+              load(true);
+            });
+            return;
+          }
+          if (act === "email") {
+            if (!r.email) {
+              say("مفيش إيميل على الطلب ده");
+              return;
+            }
+            btn.disabled = true;
+            var label = btn.textContent;
+            btn.textContent = "بنجهّز الصورة…";
+            var rec = {
+              name: r.holder_name,
+              latin: r.holder_latin || "",
+              type: r.unit_type,
+              unit: r.unit_name,
+              sub: r.unit_sub || "",
+              date: window.VoltCert.fmtDate(
+                new Date().toISOString().slice(0, 10),
+              ),
+              id: r.code,
+              typeLabel: "",
+              verifyUrl: location.origin + "/verify/" + r.code,
+            };
+            rec.typeLabel =
+              {
+                language: "شهادة إتمام لغة",
+                stage: "شهادة إتمام مرحلة",
+                track: "شهادة إتمام مسار",
+                field: "شهادة إتمام مجال",
+              }[r.unit_type] || "شهادة إتمام";
+            var cv, dataUrl;
+            try {
+              cv = window.VoltCert.buildStoryCanvas(rec);
+              dataUrl = cv.toDataURL("image/png");
+            } catch (err) {
+              btn.disabled = false;
+              btn.textContent = label;
+              say("مش قادر أجهّز صورة الشهادة");
+              return;
+            }
+            btn.textContent = "بنبعت…";
+            api("/api/mail", {
+              method: "POST",
+              body: {
+                request_id: r.id,
+                to: r.email,
+                holder_name: r.holder_name,
+                unit_name: r.unit_name,
+                code: r.code,
+                image: dataUrl,
+              },
+            })
+              .then(function (res) {
+                btn.disabled = false;
+                btn.textContent = label;
+                if (res.ok) {
+                  say("اتبعتت على " + r.email);
+                  load(true);
+                  return;
+                }
+                if (res.json && res.json.error === "mail_not_configured") {
+                  say(
+                    "الإيميل مش متظبط على السيرفر: " +
+                      (res.json.missing || []).join(", "),
+                  );
+                  return;
+                }
+                say(
+                  "الإرسال فشل: " +
+                    ((res.json && (res.json.provider || res.json.error)) ||
+                      "خطأ غير معروف"),
+                );
+              })
+              .catch(function () {
+                btn.disabled = false;
+                btn.textContent = label;
+                say("مش قادر أوصل للسيرفر");
+              });
+          }
+        });
+
+        Array.prototype.forEach.call(
+          document.querySelectorAll(".tabs [data-status]"),
+          function (x) {
+            x.classList.toggle("on", x.getAttribute("data-status") === status);
+          },
+        );
+        if (key) {
+          el("keyIn").value = key;
+          open();
+        } else {
+          el("gate").hidden = false;
+        }
+      })();
+    </script>
+  </body>
+</html>

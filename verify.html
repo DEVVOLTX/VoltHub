@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>التحقق من شهادة — VoltHub</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;500;600&display=swap");
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #05080a;
+        color: #e9f5f8;
+        font-family: "Cairo", "Noto Sans Arabic", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        min-height: 100vh;
+        background-image:
+          radial-gradient(
+            700px 500px at 88% -10%,
+            rgba(0, 212, 232, 0.16),
+            transparent 70%
+          ),
+          radial-gradient(
+            600px 500px at 0% 110%,
+            rgba(75, 77, 240, 0.16),
+            transparent 70%
+          );
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 26px 18px 70px;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 34px;
+      }
+      .brand {
+        font-family: "Anton", Impact, sans-serif;
+        font-size: 24px;
+        letter-spacing: 2.4px;
+        color: #eafcff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        direction: ltr;
+      }
+      .brand .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #00d4e8;
+        box-shadow: 0 0 16px #00d4e8;
+      }
+      .brand b {
+        color: #00d4e8;
+      }
+      .bar .back {
+        font-size: 13.5px;
+        color: #8ba3ad;
+        text-decoration: none;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 8px 14px;
+        border-radius: 11px;
+      }
+      .bar .back:hover {
+        color: #eafcff;
+        border-color: rgba(0, 212, 232, 0.4);
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 22px;
+        border-radius: 18px;
+        margin-bottom: 22px;
+        background: linear-gradient(
+          160deg,
+          rgba(57, 229, 140, 0.14),
+          rgba(57, 229, 140, 0.04)
+        );
+        border: 1px solid rgba(57, 229, 140, 0.38);
+      }
+      .status .ico {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        background: rgba(57, 229, 140, 0.18);
+        color: #39e58c;
+        flex: 0 0 auto;
+      }
+      .status h1 {
+        margin: 0;
+        font-size: 22px;
+        color: #c9ffe4;
+        font-weight: 800;
+      }
+      .status p {
+        margin: 4px 0 0;
+        font-size: 13.5px;
+        color: #8fbfa8;
+      }
+      .status.bad {
+        background: linear-gradient(
+          160deg,
+          rgba(255, 107, 107, 0.14),
+          rgba(255, 107, 107, 0.04)
+        );
+        border-color: rgba(255, 107, 107, 0.38);
+      }
+      .status.bad .ico {
+        background: rgba(255, 107, 107, 0.18);
+        color: #ff6b6b;
+      }
+      .status.bad h1 {
+        color: #ffd0d0;
+      }
+      .status.bad p {
+        color: #c9a3a3;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+      .meta .cell {
+        flex: 1 1 200px;
+        min-width: 0;
+      }
+      .meta .cell {
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .meta .k {
+        display: block;
+        font-size: 11.5px;
+        color: #7c96a1;
+        letter-spacing: 0.08em;
+        margin-bottom: 6px;
+      }
+      .meta .v {
+        font-size: 16px;
+        color: #e9f5f8;
+        font-weight: 700;
+      }
+      .meta .v.mono {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14.5px;
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+      }
+      .code-ltr {
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .stage {
+        display: flex;
+        justify-content: center;
+      }
+      .vcard-wrap {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
+      }
+      /* certificate styles (same as cert.html) */
+      .vcard {
+        position: relative;
+        width: 1440px;
+        height: 1018px;
+        flex: 0 0 auto;
+        transform-origin: top center;
+        background: #05080a;
+        overflow: hidden;
+        border-radius: 34px;
+      }
+      .glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.5;
+      }
+      .g1 {
+        width: 720px;
+        height: 720px;
+        right: -160px;
+        top: -260px;
+        background: radial-gradient(
+          circle,
+          #00d4e8 0%,
+          rgba(0, 212, 232, 0) 70%
+        );
+      }
+      .g2 {
+        width: 640px;
+        height: 640px;
+        left: -180px;
+        bottom: -240px;
+        background: radial-gradient(
+          circle,
+          #4b4df0 0%,
+          rgba(75, 77, 240, 0) 70%
+        );
+        opacity: 0.42;
+      }
+      .g3 {
+        width: 520px;
+        height: 520px;
+        left: 44%;
+        top: 32%;
+        background: radial-gradient(
+          circle,
+          #f04bad 0%,
+          rgba(240, 75, 173, 0) 70%
+        );
+        opacity: 0.2;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 212, 232, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 212, 232, 0.06) 1px, transparent 1px);
+        background-size: 64px 64px;
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 45%,
+          #000 0%,
+          transparent 78%
+        );
+        mask-image: radial-gradient(
+          circle at 50% 45%,
+          #000 0%,
+          transparent 78%
+        );
+      }
+      .card {
+        position: absolute;
+        inset: 64px;
+        border-radius: 30px;
+        padding: 46px 60px 34px;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(
+          165deg,
+          rgba(255, 255, 255, 0.085),
+          rgba(255, 255, 255, 0.022) 46%,
+          rgba(0, 212, 232, 0.05)
+        );
+        border: 1px solid rgba(0, 212, 232, 0.3);
+        box-shadow:
+          0 40px 90px -40px rgba(0, 0, 0, 0.95),
+          inset 0 1px 0 rgba(255, 255, 255, 0.13),
+          inset 0 0 60px rgba(0, 212, 232, 0.05);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        backdrop-filter: blur(22px) saturate(150%);
+      }
+      .gold {
+        position: absolute;
+        inset: 15px;
+        border-radius: 20px;
+        border: 1px solid rgba(214, 178, 94, 0.3);
+        pointer-events: none;
+        box-shadow: inset 0 0 40px rgba(214, 178, 94, 0.05);
+      }
+      .stamp {
+        position: absolute;
+        left: 50%;
+        top: 66%;
+        transform: translate(-50%, -50%) rotate(-9deg);
+        font-family: "Anton", Impact, sans-serif;
+        font-size: 150px;
+        letter-spacing: 22px;
+        color: rgba(233, 245, 248, 0.013);
+        border: 2px solid rgba(233, 245, 248, 0.011);
+        padding: 4px 30px 0;
+        border-radius: 16px;
+        pointer-events: none;
+        white-space: nowrap;
+        direction: ltr;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        z-index: 1;
+      }
+      .brand2 {
+        font-family: "Anton", Impact, sans-serif;
+        font-size: 27px;
+        letter-spacing: 2.4px;
+        color: #eafcff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        direction: ltr;
+      }
+      .brand2 span {
+        display: inline-block;
+      }
+      .brand2 .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #00d4e8;
+        box-shadow: 0 0 16px #00d4e8;
+      }
+      .brand2 b {
+        color: #00d4e8;
+      }
+      .kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #6f8c98;
+      }
+      .mid {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+        padding-bottom: 6px;
+      }
+      .eyebrow {
+        font-size: 15px;
+        color: #8fd9e6;
+        letter-spacing: 0.16em;
+        margin-bottom: 10px;
+      }
+      .eyebrow::before,
+      .eyebrow::after {
+        content: "";
+        display: inline-block;
+        width: 38px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #00d4e8);
+        vertical-align: middle;
+        margin: 0 14px;
+      }
+      .eyebrow::after {
+        background: linear-gradient(270deg, transparent, #00d4e8);
+      }
+      .vcard h1 {
+        margin: 0;
+        font-size: 74px;
+        line-height: 1.16;
+        font-weight: 900;
+        color: #f2fdff;
+        letter-spacing: -0.5px;
+        text-shadow: 0 0 46px rgba(0, 212, 232, 0.28);
+      }
+      .latin {
+        margin-top: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        letter-spacing: 0.42em;
+        color: #7fa6b3;
+        text-transform: uppercase;
+        direction: ltr;
+      }
+      .unit {
+        margin-top: 24px;
+        font-size: 56px;
+        font-weight: 900;
+        line-height: 1.25;
+        color: #00d4e8;
+        text-shadow: 0 0 34px rgba(0, 212, 232, 0.35);
+      }
+      .csub {
+        margin-top: 10px;
+        font-size: 19px;
+        color: #c6dde4;
+        font-weight: 300;
+      }
+      .dateline {
+        margin-top: 22px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        color: #9dbcc6;
+        direction: rtl;
+      }
+      .dateline .k {
+        font-family: "Cairo", sans-serif;
+        font-size: 13.5px;
+        color: #8ba3ad;
+      }
+      .dateline .v {
+        color: #dfeef3;
+        unicode-bidi: isolate;
+        direction: ltr;
+      }
+      .dateline .sep {
+        color: #4d6673;
+      }
+      .dateline .k {
+        unicode-bidi: isolate;
+      }
+      .dateline::before {
+        content: "";
+        display: inline-block;
+        width: 34px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(0, 212, 232, 0.55)
+        );
+      }
+      .logos {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 26px;
+        padding: 18px 0 14px;
+        border-top: 1px solid rgba(0, 212, 232, 0.13);
+        position: relative;
+        z-index: 1;
+      }
+      .logos svg {
+        width: 27px;
+        height: 27px;
+        fill: rgba(255, 255, 255, 0.42);
+      }
+      .foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        border-top: 1px solid rgba(0, 212, 232, 0.16);
+        padding-top: 14px;
+        position: relative;
+        z-index: 1;
+        direction: ltr;
+      }
+      .foot-l {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.06em;
+        color: #7c96a1;
+        unicode-bidi: isolate;
+      }
+      .foot-c {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.06em;
+        color: #7c96a1;
+      }
+      .foot-c .ltr {
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+      .foot-c .ar {
+        direction: rtl;
+        unicode-bidi: isolate;
+        font-family: "Cairo", sans-serif;
+        letter-spacing: 0;
+        font-size: 12px;
+      }
+      .foot-c .sep {
+        color: #4d6673;
+      }
+      .foot-l {
+        direction: ltr;
+      }
+      .qr {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        margin-top: -6px;
+      }
+      .qrimg {
+        width: 84px;
+        height: 84px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        padding: 4px;
+        box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.9);
+      }
+      .qrimg svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .qr span {
+        font-size: 10.5px;
+        color: #7c96a1;
+      }
+      .badbox {
+        padding: 30px 26px;
+        border-radius: 20px;
+        background: rgba(255, 107, 107, 0.05);
+        border: 1px solid rgba(255, 107, 107, 0.22);
+        text-align: center;
+      }
+      .badbox h2 {
+        margin: 0 0 10px;
+        font-size: 20px;
+        color: #ffd0d0;
+      }
+      .badbox p {
+        margin: 0 auto;
+        max-width: 520px;
+        font-size: 14.5px;
+        color: #c9a3a3;
+        line-height: 1.9;
+      }
+      .badbox .codes {
+        margin-top: 18px;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .badbox .codes a {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        color: #8fd9e6;
+        text-decoration: none;
+        border: 1px solid rgba(0, 212, 232, 0.3);
+        padding: 7px 12px;
+        border-radius: 10px;
+        direction: rtl;
+        unicode-bidi: isolate;
+      }
+      .retry {
+        margin: 20px auto 0;
+        max-width: 560px;
+      }
+      .retry label {
+        display: block;
+        font-size: 12.5px;
+        color: #9dbcc6;
+        margin-bottom: 8px;
+      }
+      .retry form {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .retry input {
+        flex: 1 1 210px;
+        min-width: 0;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(0, 212, 232, 0.28);
+        border-radius: 12px;
+        color: #eafcff;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        letter-spacing: 0.14em;
+        text-align: center;
+        padding: 12px 14px;
+        direction: ltr;
+        unicode-bidi: isolate;
+        outline: none;
+        text-transform: uppercase;
+      }
+      .retry input:focus {
+        border-color: rgba(0, 212, 232, 0.7);
+        box-shadow: 0 0 0 3px rgba(0, 212, 232, 0.13);
+      }
+      .retry input::placeholder {
+        color: #5f7c88;
+        letter-spacing: 0.14em;
+        text-transform: none;
+      }
+      .btn-retry {
+        flex: 0 0 auto;
+        border: 0;
+        cursor: pointer;
+        font-family: "Cairo", sans-serif;
+        font-weight: 800;
+        font-size: 14.5px;
+        color: #04161b;
+        background: linear-gradient(135deg, #00d4e8, #39e58c);
+        padding: 12px 22px;
+        border-radius: 12px;
+        box-shadow: 0 10px 26px -14px rgba(0, 212, 232, 0.9);
+      }
+      .btn-retry:hover {
+        filter: brightness(1.06);
+      }
+      .cta-line {
+        margin-top: 22px;
+        text-align: center;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        font-family: "Cairo", sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+        color: #04161b;
+        background: linear-gradient(135deg, #00d4e8, #39e58c);
+        padding: 13px 24px;
+        border-radius: 13px;
+        box-shadow: 0 14px 34px -16px rgba(0, 212, 232, 0.9);
+      }
+      .cta:hover {
+        filter: brightness(1.06);
+      }
+      .cta-link {
+        display: inline-block;
+        font-size: 13.5px;
+        color: #8fd9e6;
+        text-decoration: none;
+        border-bottom: 1px dashed rgba(143, 217, 230, 0.5);
+        padding-bottom: 2px;
+      }
+      .cta-link:hover {
+        color: #eafcff;
+        border-bottom-color: rgba(234, 252, 255, 0.75);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .hint {
+        margin-top: 26px;
+        text-align: center;
+        font-size: 12.5px;
+        color: #5f7c88;
+      }
+      @media (max-width: 820px) {
+        .meta .cell {
+          flex: 1 1 44%;
+        }
+        .status h1 {
+          font-size: 19px;
+        }
+        .bar {
+          margin-bottom: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="/"
+          ><span class="dot"></span><span>VOLT<b>HUB</b></span></a
+        >
+        <a class="back" href="/">الموقع</a>
+      </div>
+      <div id="status"></div>
+      <div id="meta" class="meta"></div>
+      <div class="stage" id="stage">
+        <div class="vcard-wrap" id="wrap"><div id="cert"></div></div>
+      </div>
+      <div id="bad" class="badbox" hidden></div>
+      <div id="good" class="cta-line" hidden>
+        <a class="cta-link" href="/#/">ابدأ مسارك انت كمان</a>
+      </div>
+      <p class="hint" id="hint">
+        كل شهادة على VoltHub ليها كود فريد — الكود ده هو اللي بيتحقق منه هنا.
+      </p>
+    </div>
+    <script src="/supabase-config.js"></script>
+    <script src="/cert.js"></script>
+    <script>
+      (function () {
+        var statusEl = document.getElementById("status");
+        var metaEl = document.getElementById("meta");
+        var certEl = document.getElementById("cert");
+        var wrap = document.getElementById("wrap");
+        var stage = document.getElementById("stage");
+        var badEl = document.getElementById("bad");
+        var goodEl = document.getElementById("good");
+
+        function esc(t) {
+          return String(t).replace(/[&<>"']/g, function (c) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[c];
+          });
+        }
+
+        function fit() {
+          var card = certEl.querySelector(".vcard");
+          if (!card) return;
+          var s = Math.min(1, wrap.clientWidth / 1440);
+          card.style.transform = "scale(" + s + ")";
+          wrap.style.height = 1018 * s + "px";
+        }
+        window.addEventListener("resize", fit);
+
+        function setUrl(code) {
+          try {
+            history.replaceState(
+              null,
+              "",
+              code ? "/verify/" + code : "/verify",
+            );
+          } catch (e) {}
+        }
+
+        function showBad(code) {
+          document.title = "الكود مش موجود — VoltHub";
+          statusEl.innerHTML =
+            '<div class="status bad"><div class="ico">✕</div><div><h1>الكود مش موجود</h1><p>' +
+            (code
+              ? 'الكود <b class="code-ltr">' +
+                esc(code) +
+                "</b> مش مسجّل في سجل شهادات VoltHub."
+              : "اللينك مش فيه كود شهادة.") +
+            "</p></div></div>";
+          metaEl.style.display = "none";
+          metaEl.innerHTML = "";
+          stage.style.display = "none";
+          certEl.innerHTML = "";
+          goodEl.hidden = true;
+
+          badEl.hidden = false;
+          badEl.innerHTML =
+            "<h2>اتأكد من الكود أو اللينك</h2>" +
+            "<p>لو الكود مكتوب بالإيد، جرّب تنقله زي ما هو من الشهادة بالظبط (حروف كبيرة وأرقام وشرطة). ولو اللينك جاي من حد، اسأله يبعته تاني من الشهادة نفسها.</p>" +
+            '<div class="retry"><form id="retryForm" autocomplete="off" novalidate>' +
+            '<label for="codeInput">اكتب كود الشهادة</label>' +
+            '<input id="codeInput" type="text" dir="ltr" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="PY4N-2026" aria-label="كود الشهادة">' +
+            '<button class="btn-retry" type="submit">جرّب كود تاني</button>' +
+            "</form></div>" +
+            '<div class="cta-line"><a class="cta" href="/#/">ابدأ مسارك انت كمان</a></div>' +
+            '<div class="codes"><a href="/verify/8F2K-91QX">جرّب كود صالح: <span class="code-ltr">8F2K-91QX</span></a></div>';
+
+          var form = document.getElementById("retryForm");
+          var input = document.getElementById("codeInput");
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var v = input.value.trim();
+            if (!v) {
+              input.value = "";
+              input.focus();
+              return;
+            }
+            check(v);
+          });
+          try {
+            input.focus();
+          } catch (e) {}
+        }
+
+        function showGood(rec) {
+          document.title = window.VoltCert.titleOf(rec) + " — VoltHub";
+          statusEl.innerHTML =
+            '<div class="status"><div class="ico">✓</div><div><h1>شهادة صحيحة</h1>' +
+            "<p>الشهادة دي مسجّلة في سجل VoltHub وبياناتها مطابقة للكود.</p></div></div>";
+          metaEl.style.display = "";
+          metaEl.innerHTML =
+            '<div class="cell"><span class="k">الاسم</span><span class="v">' +
+            esc(rec.name) +
+            "</span></div>" +
+            '<div class="cell"><span class="k">الشهادة</span><span class="v">' +
+            esc(rec.unit) +
+            "</span></div>" +
+            '<div class="cell"><span class="k">تاريخ الإتمام</span><span class="v" dir="ltr">' +
+            esc(rec.date) +
+            "</span></div>" +
+            '<div class="cell"><span class="k">رقم الشهادة</span><span class="v mono">' +
+            esc(rec.id) +
+            "</span></div>";
+          stage.style.display = "";
+          certEl.innerHTML = "";
+          window.VoltCert.renderCard(certEl, rec);
+          badEl.hidden = true;
+          badEl.innerHTML = "";
+          goodEl.hidden = false;
+          fit();
+        }
+
+        function check(raw) {
+          var code = window.VoltCert.normalizeCode(raw);
+          setUrl(code);
+          if (!code) {
+            showBad("");
+            return;
+          }
+          if (!statusEl.innerHTML && window.VoltCert.sbReady()) {
+            statusEl.innerHTML =
+              '<div class="status"><div class="ico">⋯</div><div><h1>بنتحقق من الكود…</h1>' +
+              "<p>ثانية واحدة.</p></div></div>";
+          }
+          window.VoltCert.lookupAsync(code, function (rec) {
+            if (rec) {
+              showGood(rec);
+            } else {
+              showBad(code);
+            }
+          });
+        }
+
+        var path = location.pathname.replace(/\/+$/, "");
+        var fromPath = "";
+        var m = path.match(/\/verify\/([^\/]+)$/i);
+        if (m) fromPath = decodeURIComponent(m[1]);
+        var params = new URLSearchParams(location.search);
+        var raw = fromPath || params.get("code") || "";
+
+        check(raw);
+      })();
+    </script>
+  </body>
+</html>

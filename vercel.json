@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/verify/:code", "destination": "/verify.html?code=:code" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/request", "destination": "/request.html" }
+  ]
+}
