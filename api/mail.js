@@ -17,7 +17,10 @@ const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD || '';
 const FROM_NAME = process.env.GMAIL_FROM_NAME || 'VoltHub';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const MAX_IMAGE_B64 = 2 * 1024 * 1024; // الصورة بقت JPEG (~200KB base64)، فـ 2MB هامش كبير وبرضه تحت سقف Vercel 4.5MB
+// الصورة بقت JPEG (~200KB base64)، فـ 2MB هامش كبير وبرضه تحت سقف Vercel 4.5MB
+const MAX_IMAGE_B64 = 2 * 1024 * 1024;
+// QR لوحده PNG صغير جدًا (~13KB)، 512KB هامش واسع
+const MAX_QR_B64 = 512 * 1024;
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -74,6 +77,21 @@ module.exports = async function handler(req, res) {
   // نفس البايتس بتتبعت مرتين: نسخة inline بتتعرض جوه الإيميل، ونسخة مرفق عادي للتحميل
   const imgBuf = Buffer.from(image, 'base64');
 
+  // QR لوحده (اختياري): لو الأدمن بعته بيتبعت كصورة inline تانية بكود مختلف
+  let qr = String(body.qr_image || '');
+  const qcomma = qr.indexOf(',');
+  if (qr.slice(0, 5) === 'data:' && qcomma !== -1) qr = qr.slice(qcomma + 1);
+  let qrBuf = null;
+  if (qr) {
+    if (qr.length > MAX_QR_B64) {
+      return L.send(res, 413, { ok: false, error: 'qr_too_large', bytes: qr.length, max: MAX_QR_B64 });
+    }
+    if (!/^[A-Za-z0-9+/=\s]+$/.test(qr.slice(0, 200))) {
+      return L.send(res, 400, { ok: false, error: 'qr_not_base64' });
+    }
+    qrBuf = Buffer.from(qr, 'base64');
+  }
+
   const verify_url = L.SITE + '/verify/' + code;
   const subject = 'شهادة إتمام ' + unit_name + ' من VoltHub';
   const text =
@@ -90,6 +108,10 @@ module.exports = async function handler(req, res) {
     '<p style="font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:right;font-size:15px">' +
     escapeHtml(code) + '</p>' +
     '<p style="margin:18px 0"><img src="cid:cert@volthub" alt="شهادة إتمام" width="540" style="max-width:100%;height:auto;display:block;border:0;border-radius:14px"></p>' +
+    (qrBuf
+      ? '<p style="margin:22px 0 8px;font-size:14px;color:#12222a;text-align:center">امسح الكود للتحقق</p>' +
+        '<p style="margin:0 0 10px;text-align:center"><img src="cid:qr@volthub" alt="كود QR للتحقق" width="200" style="width:200px;max-width:60%;height:auto;display:inline-block;border:0;border-radius:10px;background:#ffffff"></p>'
+      : '') +
     '<p><a href="' + escapeHtml(verify_url) + '" style="color:#0a7d8c">اتأكد من الشهادة من هنا</a><br>' +
     '<span style="font-size:13px;color:#5a7078;direction:ltr;display:inline-block">' + escapeHtml(verify_url) + '</span></p>' +
     '<p style="font-size:13px;color:#5a7078">الملف المرفق صورة الشهادة كاملة، فيها كود QR بيوصل لنفس صفحة التحقق.</p>' +
@@ -129,7 +151,13 @@ module.exports = async function handler(req, res) {
           contentType: 'image/jpeg',
           contentDisposition: 'inline'
         }
-      ]
+      ].concat(qrBuf ? [{
+        filename: code + '-qr.png',
+        cid: 'qr@volthub',
+        content: qrBuf,
+        contentType: 'image/png',
+        contentDisposition: 'inline'
+      }] : [])
     });
 
     // تسجيل وقت الإرسال على الطلب (اختياري، ومش بيوقف الرد لو فشل)
