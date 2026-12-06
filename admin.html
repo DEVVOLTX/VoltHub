@@ -843,7 +843,7 @@
               }[r.unit_type] || "شهادة إتمام";
             var cv, dataUrl;
             try {
-              cv = window.VoltCert.buildStoryCanvas(rec);
+              cv = window.VoltCert.buildLandscapeCanvas(rec);
               dataUrl = cv.toDataURL("image/jpeg", 0.92);
             } catch (err) {
               btn.disabled = false;

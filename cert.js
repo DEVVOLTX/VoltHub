@@ -572,6 +572,118 @@
     return cv;
   }
 
+  /* ---------- 1920x1200 landscape certificate (بيتبعت في الإيميل) ---------- */
+  function buildLandscapeCanvas(rec) {
+    var W = 1920, H = 1200;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#05080a'); bg.addColorStop(.55, '#061018'); bg.addColorStop(1, '#05080a');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    function glow(x, y, r, color, alpha) {
+      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = alpha; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    }
+    glow(W + 60, -80, 720, '#00d4e8', .50);
+    glow(-120, H + 60, 700, '#4b4df0', .42);
+    glow(W * .5, H * .55, 520, '#f04bad', .14);
+
+    var cardX = 56, cardY = 56, cardW = W - 112, cardH = H - 112, cardB = cardY + cardH;
+    var cx = W / 2;
+
+    ctx.save();
+    var cg = ctx.createLinearGradient(cardX, cardY, cardX, cardB);
+    cg.addColorStop(0, 'rgba(255,255,255,0.085)');
+    cg.addColorStop(.5, 'rgba(255,255,255,0.028)');
+    cg.addColorStop(1, 'rgba(0,212,232,0.06)');
+    roundRect(ctx, cardX, cardY, cardW, cardH, 44);
+    ctx.fillStyle = cg; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(0,212,232,0.32)'; ctx.stroke();
+    roundRect(ctx, cardX + 18, cardY + 18, cardW - 36, cardH - 36, 32);
+    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(214,178,94,0.32)'; ctx.stroke();
+    ctx.restore();
+
+    var mono = '"JetBrains Mono", ui-monospace, monospace';
+    var ar = 'Cairo, sans-serif';
+
+    function text(str, x, y, font, color, opts) {
+      opts = opts || {};
+      ctx.save();
+      ctx.font = font; ctx.fillStyle = color;
+      ctx.textAlign = opts.align || 'center';
+      ctx.direction = opts.dir || 'rtl';
+      if (opts.ls && 'letterSpacing' in ctx) ctx.letterSpacing = opts.ls;
+      if (opts.shadow) { ctx.shadowColor = opts.shadow; ctx.shadowBlur = opts.blur || 40; }
+      ctx.fillText(str, x, y);
+      ctx.restore();
+    }
+
+    /* الصف اللي فوق */
+    text('VOLTHUB', cardX + 76, cardY + 100, '700 44px Anton, Impact, sans-serif', '#eafcff', { align: 'left', dir: 'ltr', ls: '7px' });
+    text('CERTIFICATE', cardX + cardW - 76, cardY + 100, '500 24px ' + mono, '#6f8c98', { align: 'right', dir: 'ltr', ls: '7px' });
+    ctx.save();
+    ctx.strokeStyle = 'rgba(0,212,232,0.16)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cardX + 76, cardY + 148); ctx.lineTo(cardX + cardW - 76, cardY + 148); ctx.stroke();
+    ctx.restore();
+
+    /* النص الأساسي في نص الشهادة */
+    text(rec.typeLabel, cx, cardY + 250, '400 52px ' + ar, '#8fd9e6');
+    text(rec.name, cx, cardY + 400, '900 130px ' + ar, '#f2fdff', { shadow: 'rgba(0,212,232,0.35)', blur: 48 });
+    text(rec.latin, cx, cardY + 470, '500 32px ' + mono, '#7fa6b3', { dir: 'ltr', ls: '14px' });
+    text(rec.unit, cx, cardY + 590, '900 100px ' + ar, '#00d4e8', { shadow: 'rgba(0,212,232,0.4)', blur: 36 });
+    text(rec.sub, cx, cardY + 672, '400 58px ' + ar, '#c6dde4');
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(0,212,232,0.18)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx - 300, cardY + 716); ctx.lineTo(cx + 300, cardY + 716); ctx.stroke();
+    ctx.restore();
+
+    text('تاريخ الإتمام', cx, cardY + 770, '400 44px ' + ar, '#8ba3ad');
+    text(rec.date, cx, cardY + 834, '600 62px ' + mono, '#dfeef3', { dir: 'ltr', ls: '2px' });
+
+    /* صف أيقونات اللغات */
+    var show = LOGO_ORDER.slice(0, 12);
+    var size = 36, gap = 28, totalL = show.length * size + (show.length - 1) * gap;
+    var lx = cx - totalL / 2, ly = cardY + 894;
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.34)';
+    for (var i = 0; i < show.length; i++) {
+      var path = new Path2D(LOGOS[show[i]]);
+      ctx.save();
+      ctx.translate(lx + i * (size + gap), ly);
+      ctx.scale(size / 24, size / 24);
+      ctx.fill(path);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    /* QR تحت على اليمين */
+    var q = qrEncode(rec.verifyUrl);
+    var n = q.size, quiet = 2, totalQ = n + quiet * 2;
+    var qrPx = 240, cell = qrPx / totalQ;
+    var qx = cardX + cardW - 76 - qrPx, qy = cardB - 72 - 46 - qrPx;
+    ctx.save();
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, qx - 14, qy - 14, qrPx + 28, qrPx + 28, 18); ctx.fill();
+    ctx.fillStyle = '#06131a';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.modules[r][c]) {
+      ctx.fillRect(qx + (c + quiet) * cell, qy + (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
+    }
+    ctx.restore();
+    text('امسح للتحقق', qx + qrPx / 2, qy + qrPx + 44, '400 38px ' + ar, '#8ba3ad');
+
+    /* تحت على الشمال */
+    text('volt-hub-tau.vercel.app', cardX + 76, cardB - 98, '400 34px ' + mono, '#7c96a1', { align: 'left', dir: 'ltr', ls: '1px' });
+    text('VOLTHUB · ID ' + rec.id, cardX + 76, cardB - 52, '500 38px ' + mono, '#9dbcc6', { align: 'left', dir: 'ltr', ls: '1px' });
+    text('تم التحقق الإلكتروني', qx - 46, cardB - 52, '400 34px ' + ar, '#7c96a1', { align: 'right' });
+
+    text('شهادة موثّقة على VoltHub · امسح الكود أو افتح اللينك للتأكد', cx, H - 22, '300 32px ' + ar, 'rgba(233,245,248,0.55)');
+    return cv;
+  }
+
   function canvasToBlob(cv) {
     return new Promise(function (resolve, reject) {
       if (cv.toBlob) cv.toBlob(function (b) { b ? resolve(b) : reject(new Error('blob failed')); }, 'image/png');
@@ -633,6 +745,7 @@
     cardHTML: cardHTML,
     renderCard: renderCard,
     buildStoryCanvas: buildStoryCanvas,
+    buildLandscapeCanvas: buildLandscapeCanvas,
     share: share,
     downloadBlob: downloadBlob,
     fileName: fileName
