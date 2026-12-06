@@ -693,6 +693,7 @@
         ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
         ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
         ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
+        ${examSlot(f.id, idx)}
       </section>`;
     const back = document.getElementById('subjectBack');
     if (back) back.addEventListener('click', () => {
@@ -701,6 +702,8 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     wireSteps(root, f);
+    const subjFieldSlot = examFieldSlot(f.id);
+    if (subjFieldSlot) root.insertAdjacentHTML('beforeend', subjFieldSlot);
   }
 
   function wireSteps(root, f) {
@@ -762,6 +765,8 @@
     root.innerHTML = feat + (f.id === 'langs'
       ? journeyHTML(f)
       : f.phases.map((phase, pi) => phaseHTML(f, phase, pi)).join(''));
+    const fieldSlot = examFieldSlot(f.id);
+    if (fieldSlot) root.insertAdjacentHTML('beforeend', fieldSlot);
 
     wireSteps(root, f);
     if (f.id === 'langs') { wireLangFilter(root); wireJourney(root); }
@@ -808,6 +813,12 @@
     document.head.appendChild(st);
   }
 
+  /* ---------- بوابة اختبار المرحلة/المجال (exams.js) ---------- */
+  const examSlot = (fid, pi) => (window.VOLTHUB_EXAMS && window.VOLTHUB_EXAMS.hasStage(fid, pi))
+    ? `<div class="xh-slot" data-xslot="${fid}:${pi}">${window.VOLTHUB_EXAMS.stageHTML(fid, pi)}</div>` : '';
+  const examFieldSlot = (fid) => (window.VOLTHUB_EXAMS && window.VOLTHUB_EXAMS.hasField(fid))
+    ? `<div class="xh-slot" data-xslot="${fid}:f">${window.VOLTHUB_EXAMS.fieldHTML(fid)}</div>` : '';
+
   /* ---------- قسم مرحلة واحدة ---------- */
   function phaseHTML(f, phase, pi) {
     return `
@@ -821,6 +832,7 @@
         ${(f.extras && f.extras[pi]) ? stageExtraHTML(f.extras[pi]) : ''}
         ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
         ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
+        ${examSlot(f.id, pi)}
       </section>`;
   }
 

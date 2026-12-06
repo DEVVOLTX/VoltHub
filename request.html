@@ -317,6 +317,7 @@
     <div class="toast" id="toast"></div>
 
     <script src="/data.js"></script>
+    <script src="/exams.js"></script>
     <script>
       (function () {
         var K_PROGRESS = "volthub.roadmaps.progress.v1";
@@ -514,6 +515,23 @@
 
         var list = [];
 
+        // الاختبار المطلوب قبل الشهادة: المرحلة لوحدها، والمجال للمسار الكامل.
+        // المجالات اللي لسه ملهاش بنك أسئلة بتفضل زي ما هي من غير بوابة.
+        function examGateFor(c) {
+          var X = window.VOLTHUB_EXAMS;
+          if (!X || !c.track || !c.track.id) return null;
+          if (c.unit_type === "track") {
+            if (!X.hasField(c.track.id)) return null;
+            return { field: c.track.id, kind: "field", pi: "f", passed: X.fieldPassed(c.track.id), rep: X.fieldResult(c.track.id) };
+          }
+          if (c.unit_type === "stage" && c.stage) {
+            var pi = c.stage.index - 1;
+            if (!X.hasStage(c.track.id, pi)) return null;
+            return { field: c.track.id, kind: "stage", pi: pi, passed: X.stagePassed(c.track.id, pi), rep: X.stageResult(c.track.id, pi) };
+          }
+          return null;
+        }
+
         function renderUnits() {
           list = candidates();
           var box = el("units");
@@ -537,6 +555,27 @@
                     year: "numeric",
                   });
               }
+              var g = examGateFor(c);
+              var scoreLine = "";
+              if (g && g.passed) {
+                scoreLine =
+                  '<div class="s" style="color:#7cf0b3">✔ الاختبار: ' +
+                  g.rep.best +
+                  " من " +
+                  (g.kind === "field" ? window.VOLTHUB_EXAMS.FIELD_N : window.VOLTHUB_EXAMS.STAGE_N) +
+                  "</div>";
+              } else if (g) {
+                scoreLine =
+                  '<div class="s" style="color:#ffcf8b">' +
+                  (g.kind === "field"
+                    ? "لازم تنجح في اختبار المجال (" + window.VOLTHUB_EXAMS.FIELD_N + " سؤال، النجاح " + window.VOLTHUB_EXAMS.FIELD_PASS + ")"
+                    : "لازم تنجح في اختبار المرحلة (" + window.VOLTHUB_EXAMS.STAGE_N + " أسئلة، النجاح " + window.VOLTHUB_EXAMS.STAGE_PASS + ")") +
+                  (g.rep && g.rep.tries ? " · أعلى نتيجة " + g.rep.best : "") +
+                  "</div>";
+              }
+              var action = !g || g.passed
+                ? '<button data-i="' + i + '">اطلب شهادة</button>'
+                : '<button class="ghost" data-exam-open="' + g.field + ":" + g.pi + '">ابدأ الاختبار</button>';
               return (
                 '<div class="unit"><div><div class="t">' +
                 esc(c.unit_name) +
@@ -549,10 +588,11 @@
                 c.steps.total +
                 "</b> خطوة" +
                 esc(when) +
-                "</div></div>" +
-                '<button data-i="' +
-                i +
-                '">اطلب شهادة</button></div>'
+                "</div>" +
+                scoreLine +
+                "</div>" +
+                action +
+                "</div>"
               );
             })
             .join("");
@@ -645,6 +685,19 @@
             el("nm").focus();
             return;
           }
+          var g = examGateFor(c);
+          if (g && !g.passed) {
+            say("لازم تنجح في الاختبار الأول");
+            return;
+          }
+          var examRep = null;
+          if (g) {
+            examRep = window.VOLTHUB_EXAMS.report(g.field, g.kind, g.pi);
+            if (!examRep || !examRep.passed) {
+              say("لازم تنجح في الاختبار الأول");
+              return;
+            }
+          }
           var payload = {
             holder_name: nm,
             holder_latin: el("lt").value.trim(),
@@ -654,6 +707,7 @@
             email: el("em").value.trim(),
             evidence: evidenceFor(c),
           };
+          if (examRep) payload.exam = examRep;
           if (
             payload.email &&
             !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)
@@ -750,6 +804,12 @@
           "وتاريخ أول خطوة وتاريخ الخلاص لو الموقع سجّلهم. التواريخ بتتسجل من يوم ما الخاصية دي اتضافت، " +
           "فأي خطوات علّمتها قبل كده مالهاش تاريخ ومش بنخترع لها واحد. إجمالي وقت المذاكرة لسه مش متسجل. " +
           "كل ده جاي من متصفحك، يعني إثبات إنك علّمت على الخطوات — والمراجعة هي اللي بتقرر.";
+
+        if (window.VOLTHUB_EXAMS) {
+          window.VOLTHUB_EXAMS.onChange(function () {
+            renderUnits();
+          });
+        }
 
         renderUnits();
         renderMine();

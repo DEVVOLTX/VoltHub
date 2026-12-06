@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-06.12';
+const VERSION = '2026-12-06.13';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -14,6 +14,7 @@ const SHELL = [
   './all.html',
   './app.js',
   './data.js',
+  './exams.js',
   './tools.js',
   './student.js',
   './manifest.webmanifest',
