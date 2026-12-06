@@ -99,7 +99,7 @@
   const CATEGORIES = [
     { id: 'tech', en: 'Technology', name: 'البرمجة والتقنية', icon: 'code',
       desc: 'كل حاجة ليها علاقة بالبرمجة: مسارات كاملة، لغات، أمن، شبكات، ذكاء اصطناعي، ومصادر مفتوحة.',
-      fields: ['programming', 'backend', 'apidesign', 'devops', 'cyber', 'networks', 'ai', 'ml', 'ctf', 'vibe', 'seo'] },
+      fields: ['programming', 'langs', 'backend', 'apidesign', 'devops', 'cyber', 'networks', 'ai', 'ml', 'ctf', 'vibe', 'seo'] },
     { id: 'trades', en: 'Trades', name: 'المهن والحرف', icon: 'briefcase',
       desc: 'مهن وحرف: الهندسة (١٢ تخصص جوه مجال المهندس)، الطب (١٢ تخصص جوه مجال الدكتور)، قانون، طيران، خياطة، زراعة، سباكة، نجارة، تجارة، وظيفة، وتدريب لياقة وتغذية.',
       fields: ['engineer', 'doctor', 'law', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro'] },
@@ -505,6 +505,103 @@
     document.head.appendChild(st);
   }
 
+  /* ستايل صف الكورس والشهادة جوه الخطوة (بيتحقن مرة واحدة بس) */
+  function ensureStepCSS() {
+    if (document.getElementById('stepLCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'stepLCSS';
+    st.textContent = [
+      '.s-lc{display:flex;flex-direction:column;gap:7px;margin:12px 0 2px}',
+      '.s-lc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}',
+      '.s-lc-note{font-size:.84rem;opacity:.72;line-height:1.7}',
+      '.ph-accent{border-color:var(--accL);background:linear-gradient(170deg,var(--accBg),var(--panel-2) 45%,var(--panel))}',
+      '.ph-accent .phase-num{background:var(--accBg);border-color:var(--accL);color:var(--acc)}',
+      '.ph-accent .phase-head{box-shadow:inset 0 2px 0 0 var(--accL)}',
+      '.s-logo{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;background:var(--accBg);border:1px solid var(--accL);transition:width .2s,height .2s}',
+      '.s-logo svg{width:15px;height:15px;display:block;fill:var(--acc)}',
+      '.s-logo .mono{font-family:var(--font-mono);font-size:9px;font-weight:800;letter-spacing:.02em;color:var(--acc);line-height:1}',
+      '.step-hero{position:relative;overflow:hidden}',
+      '.step-hero .s-hero-mark{position:absolute;inset-inline-end:6px;top:2px;width:120px;height:120px;opacity:0;transform:rotate(-8deg);transition:opacity .25s;pointer-events:none}',
+      '.step-hero .s-hero-mark svg{width:100%;height:100%;fill:var(--acc)}',
+      '.step-hero .s-hero-mark.mono-mark{display:grid;place-items:center;font-family:var(--font-mono);font-weight:900;font-size:66px;letter-spacing:-.02em;color:var(--acc)}',
+      '.step-hero.open{padding:16px 14px 18px;border-radius:16px;border:1px solid var(--accL);background:linear-gradient(152deg,var(--accBg2),var(--accBg) 40%,transparent 78%)}',
+      '.step-hero.open .s-hero-mark{opacity:.11}',
+      '.step-hero.open .s-logo{width:38px;height:38px;border-radius:12px}',
+      '.step-hero.open .s-logo svg{width:22px;height:22px}',
+      '.step-hero.open .s-logo .mono{font-size:12px}',
+      '.step-hero.open .s-title{font-size:18px}',
+      '.step-hero.open .s-head{padding-top:0}',
+      '.step-hero.open .s-more{padding-inline-start:0}',
+      /* ===== كروت زجاجية: شفافة + blur، وكل كارت ينور بلون لغته ===== */
+      '.step.s-glass{margin:7px 4px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:background .25s,border-color .25s,box-shadow .25s,transform .2s}',
+      '.step.s-glass + .step.s-glass{border-top:0}',
+      '.step.s-glass .s-head{gap:12px;padding:6px 0}',
+      '.step.s-glass .s-title{font-size:16px;font-weight:700;letter-spacing:.1px}',
+      '.step.s-glass .s-logo{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.07);border-color:var(--accL);box-shadow:0 0 14px -6px var(--accGlow)}',
+      '.step.s-glass .s-logo svg{width:20px;height:20px}',
+      '.step.s-glass .s-logo .mono{font-size:11px;letter-spacing:.04em}',
+      '.step.s-glass .s-num{width:26px;height:26px;font-size:12px}',
+      '.step.s-glass .s-count{font-size:11px}',
+      /* عدد خطوات المرحلة تحت اسمها */
+      '.ph-accent .phase-head{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"num title" "num meta";column-gap:12px;row-gap:1px;align-items:center}',
+      '.ph-accent .phase-head .phase-num{grid-area:num}',
+      '.ph-accent .phase-head h3{grid-area:title;font-size:17px}',
+      '.ph-accent .phase-head .ph-meta{grid-area:meta;margin-inline-start:0;font-size:11.5px;color:var(--acc);opacity:.85}',
+      '.phase.lf-in{animation:lfIn .32s ease both}',
+      /* ===== الرحلة: ابدأ هنا ← اختار تخصصك ← اختار اللغة ===== */
+      '.jn-strip{display:flex;align-items:center;gap:10px;margin:2px 0 18px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow:hidden}',
+      '.jn-node{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;color:var(--muted);white-space:nowrap}',
+      '.jn-node b{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-size:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:var(--text)}',
+      '.jn-node.on{color:var(--text);font-weight:700}',
+      '.jn-node.on b{background:var(--accent);border-color:var(--accent);color:#06131a}',
+      '.jn-line{flex:1;min-width:12px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}',
+      '.jn-band{position:relative;margin:0 0 24px}',
+      '.jn-head{display:flex;gap:12px;align-items:flex-start;margin:0 2px 12px}',
+      '.jn-num{width:36px;height:36px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-family:var(--font-mono);font-size:15px;font-weight:800;background:var(--accent-soft);border:1px solid var(--line-strong);color:var(--accent)}',
+      '.jn-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:.1px}',
+      '.jn-head p{margin:3px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted-2)}',
+      '.jn-spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:9px;margin-bottom:8px}',
+      '.spec-card{position:relative;display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:start;font:inherit;cursor:pointer;padding:12px 13px 11px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%);transition:background .22s,border-color .22s,box-shadow .25s,transform .2s}',
+      '.spec-card .sc-dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px -1px var(--accGlow)}',
+      '.spec-card .sc-t{font-size:14px;font-weight:700;color:var(--text)}',
+      '.spec-card .sc-m{font-size:11px;color:var(--muted-2);font-family:var(--font-mono)}',
+      '.spec-card:hover{transform:translateY(-2px);border-color:var(--accL);background:linear-gradient(150deg,var(--accBg),rgba(255,255,255,.03) 65%);box-shadow:0 16px 38px -18px var(--accGlow)}',
+      '.spec-card.lf-off{display:none!important}',
+      '.phase.flash-stage{animation:stageFlash 1.1s ease}',
+      '@keyframes stageFlash{0%{box-shadow:0 0 0 2px var(--accL)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}',
+      '@media(max-width:560px){.jn-strip{gap:6px;padding:8px 10px;overflow-x:auto}.jn-node{font-size:.72rem}.jn-node b{width:18px;height:18px;font-size:10px}.jn-head h2{font-size:17px}.jn-spec{grid-template-columns:1fr}}',
+      '.step.s-glass:hover{transform:translateY(-1px);border-color:var(--accL);background:linear-gradient(150deg,var(--accBg2),rgba(255,255,255,.03) 62%);box-shadow:0 18px 44px -16px var(--accGlow),0 0 22px -10px var(--accGlow),inset 0 0 0 1px var(--accL),inset 0 1px 0 rgba(255,255,255,.08)}',
+      '.step.s-glass:hover .s-logo{border-color:var(--acc);box-shadow:0 0 16px -4px var(--accGlow)}',
+      '.step.s-glass:hover .s-title{color:#fff}',
+      '.step.s-glass.open{border-color:var(--accL);background:linear-gradient(150deg,var(--accBg),rgba(255,255,255,.025) 68%);box-shadow:0 14px 36px -18px var(--accGlow),inset 0 0 0 1px var(--accL)}',
+      '.step.s-glass.lf-off{display:none!important}',
+      '.s-row{margin:10px 0 2px}',
+      '.s-row-t{display:block;font-size:11px;color:#8b98a6;letter-spacing:.02em;margin:0 2px 6px}',
+      '.s-chs{display:flex;flex-wrap:wrap;gap:6px}',
+      '.s-ch{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;font-size:12px;text-decoration:none;color:#dfe8f2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}',
+      '.s-ch:hover{border-color:var(--acc);color:#fff;background:rgba(255,255,255,.09)}',
+      '.s-ch-f{font-size:9px;padding:1px 5px;border-radius:6px;background:rgba(255,255,255,.12);color:#b9c6d4}',
+      '.s-ch.ar .s-ch-f{background:var(--accBg2);color:#fff}',
+      '.s-kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}',
+      '.s-kit-i{display:flex;flex-direction:column;gap:3px;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}',
+      '.s-kit-k{font-size:10px;color:#8b98a6}',
+      '.s-kit-i .res{font-size:12px}',
+      '@media(max-width:520px){.s-kit{grid-template-columns:1fr 1fr}}',
+      '.step.lf-in{animation:lfIn .3s ease both}',
+      '@keyframes lfIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}',
+      /* ===== فلتر اللغات ===== */
+      '.lang-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:8px 10px;border-radius:99px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
+      '.lf-chip{font:inherit;font-size:.85rem;cursor:pointer;padding:7px 14px;border-radius:99px;border:1px solid transparent;background:transparent;color:var(--muted);transition:background .2s,color .2s,border-color .2s,transform .15s}',
+      '.lf-chip:hover{color:var(--text);background:rgba(255,255,255,.06)}',
+      '.lf-chip:active{transform:scale(.97)}',
+      '.lf-chip.on{color:#06131a;background:var(--accent);border-color:var(--accent);font-weight:700}',
+      '.lf-count{margin-inline-start:auto;padding-inline-end:6px;font-size:11.5px;color:var(--muted-2);font-family:var(--font-mono)}',
+      '.phase.lf-off{display:none!important}',
+      '@media(max-width:560px){.lang-filter{border-radius:18px;gap:6px}.lf-chip{padding:7px 12px;font-size:.8rem}.lf-count{width:100%;margin:2px 0 0;text-align:center}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
   function subjectListHTML(f) {
     return `<div class="subject-grid">` + f.phases.map((ph, pi) => {
       const sp = subjectProgress(f, ph);
@@ -603,8 +700,18 @@
       return;
     }
 
-    root.innerHTML = feat + f.phases.map((phase, pi) => `
-      <section class="phase">
+    root.innerHTML = feat + (f.id === 'langs'
+      ? journeyHTML(f)
+      : f.phases.map((phase, pi) => phaseHTML(f, phase, pi)).join(''));
+
+    wireSteps(root, f);
+    if (f.id === 'langs') { wireLangFilter(root); wireJourney(root); }
+  }
+
+  /* ---------- قسم مرحلة واحدة ---------- */
+  function phaseHTML(f, phase, pi) {
+    return `
+      <section class="phase${phase.accent ? ' ph-accent' : ''}" id="stage-${pi}"${phase.accent ? ` style="--acc:${phase.accent};--accL:${phase.accent}55;--accBg:${phase.accent}1f"` : ''}${(phase.tags && phase.tags.length) ? ` data-ptags="${esc(phase.tags.join(' '))}"` : ''}>
         <div class="phase-head">
           <span class="phase-num">${pi + 1}</span>
           <h3>${esc(phase.title)}</h3>
@@ -613,12 +720,120 @@
         ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
         ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
         ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
-      </section>`).join('');
+      </section>`;
+  }
 
-    wireSteps(root, f);
+  /* ---------- الرحلة: ابدأ هنا ← اختار تخصصك ← اختار اللغة ---------- */
+  function journeyHTML(f) {
+    const intro = f.phases.slice(0, 1);
+    const stages = f.phases.slice(1);
+    const spec = stages.map((ph, i) => {
+      const pi = i + 1;
+      const tags = (ph.tags && ph.tags.length) ? ` data-ptags="${esc(ph.tags.join(' '))}"` : '';
+      const st = ph.accent ? ` style="--acc:${ph.accent};--accL:${ph.accent}55;--accBg:${ph.accent}1f;--accGlow:${ph.accent}aa"` : '';
+      return `<button class="spec-card" type="button" data-goto="${pi}"${tags}${st}>
+        <span class="sc-dot" aria-hidden="true"></span>
+        <span class="sc-t">${esc(ph.title)}</span>
+        <span class="sc-m">${ph.steps.length} ${stepsWord(ph.steps.length)}</span>
+      </button>`;
+    }).join('');
+
+    return `
+      <div class="jn-strip">
+        <span class="jn-node on"><b>1</b> ابدأ هنا</span>
+        <span class="jn-line" aria-hidden="true"></span>
+        <span class="jn-node"><b>2</b> اختار تخصصك</span>
+        <span class="jn-line" aria-hidden="true"></span>
+        <span class="jn-node"><b>3</b> اختار اللغة</span>
+      </div>
+
+      <section class="jn-band">
+        <div class="jn-head"><span class="jn-num">1</span><div>
+          <h2>ابدأ هنا</h2>
+          <p>قبل أي لغة: افهم إيه اللي بتختاره، وإزاي تتعلم أول لغة صح.</p>
+        </div></div>
+        ${intro.map((ph, i) => phaseHTML(f, ph, i)).join('')}
+      </section>
+
+      <section class="jn-band">
+        <div class="jn-head"><span class="jn-num">2</span><div>
+          <h2>اختار تخصصك</h2>
+          <p>اختار المجال اللي يخصك الأول — كل مجال مرحلة بلغاته تحتها.</p>
+        </div></div>
+        <div class="jn-spec">${spec}</div>
+      </section>
+
+      <section class="jn-band">
+        <div class="jn-head"><span class="jn-num">3</span><div>
+          <h2>اختار اللغة</h2>
+          <p>دلوقتي اختار لغتك من المرحلة اللي اخترتها — كل لغة بكورسها وشهادتها.</p>
+        </div></div>
+        ${langFilterHTML(f)}
+        ${stages.map((ph, i) => phaseHTML(f, ph, i + 1)).join('')}
+      </section>`;
+  }
+
+  function wireJourney(root) {
+    root.querySelectorAll('[data-goto]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById('stage-' + btn.dataset.goto);
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.classList.remove('flash-stage');
+        void target.offsetWidth;
+        target.classList.add('flash-stage');
+      });
+    });
+  }
+
+  /* ---------- فلتر اللغات: الكل / للمبتدئين / ويب / موبايل ---------- */
+  function langFilterHTML(f) {
+    const total = f.phases.reduce((n, ph) => n + ph.steps.length, 0);
+    const opts = [['all', 'الكل'], ['beginner', 'للمبتدئين'], ['web', 'ويب'], ['mobile', 'موبايل']];
+    return `<div class="lang-filter" role="group" aria-label="فلتر اللغات">` +
+      opts.map((o, i) => `<button class="lf-chip${i === 0 ? ' on' : ''}" type="button" data-lf="${o[0]}" aria-pressed="${i === 0}">${o[1]}</button>`).join('') +
+      `<span class="lf-count">${total} خطوة</span></div>`;
+  }
+
+  function wireLangFilter(root) {
+    const bar = root.querySelector('.lang-filter');
+    if (!bar) return;
+    const countEl = bar.querySelector('.lf-count');
+    const chips = Array.prototype.slice.call(bar.querySelectorAll('[data-lf]'));
+    chips.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.lf;
+        chips.forEach(b => {
+          const on = b === btn;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        let shown = 0, phases = 0, i = 0;
+        root.querySelectorAll('.spec-card').forEach(card => {
+          const tags = (card.dataset.ptags || '').split(/\s+/).filter(Boolean);
+          card.classList.toggle('lf-off', !(key === 'all' || tags.indexOf(key) !== -1));
+        });
+        root.querySelectorAll('.phase').forEach(ph => {
+          const tags = (ph.dataset.ptags || '').split(/\s+/).filter(Boolean);
+          const match = key === 'all' || tags.indexOf(key) !== -1;
+          ph.classList.toggle('lf-off', !match);
+          ph.classList.remove('lf-in');
+          if (match) {
+            phases++;
+            shown += ph.querySelectorAll('.step').length;
+            void ph.offsetWidth;
+            ph.style.animationDelay = (i++ * 45) + 'ms';
+            ph.classList.add('lf-in');
+          }
+        });
+        const pw = (n) => n === 1 ? 'مرحلة واحدة' : n === 2 ? 'مرحلتين' : n <= 10 ? 'مراحل' : 'مرحلة';
+        if (countEl) countEl.textContent = shown + ' ' + stepsWord(shown) + ' · ' + pw(phases);
+      });
+    });
   }
 
   const resCountWord = (n) => n === 1 ? 'مصدر' : n === 2 ? 'مصدرين' : n <= 10 ? 'مصادر' : 'مصدرًا';
+  const stepsWord = (n) => n === 1 ? 'خطوة' : n === 2 ? 'خطوتين' : n <= 10 ? 'خطوات' : 'خطوة';
 
   function setStepOpen(step, open) {
     step.classList.toggle('open', open);
@@ -638,18 +853,28 @@
   }
 
   function stepHTML(f, s, num) {
+    ensureStepCSS();
     const done = !!(progress[f.id] && progress[f.id][s.id]);
     const links = s.links || [];
     const goLink = links.filter(l => l.url && l.url.charAt(0) === '#')[0] || null;
     const outLinks = links.filter(l => !(l.url && l.url.charAt(0) === '#'));
+    const acc = s.color || '';
+    const accStyle = acc ? ` style="--acc:${acc};--accL:${acc}55;--accBg:${acc}1f;--accBg2:${acc}3d;--accGlow:${acc}aa"` : '';
+    const hero = (s.logo || s.mono) ? ' step-hero s-glass' : '';
+    const tagAttr = (s.tags && s.tags.length) ? ` data-tags="${esc(s.tags.join(' '))}"` : '';
+    const chip = s.logo
+      ? `<span class="s-logo">${s.logo}</span>`
+      : (s.mono ? `<span class="s-logo"><span class="mono">${esc(s.mono)}</span></span>` : '');
     return `
-      <article class="step ${done ? 'done' : ''}" id="step-${cssId(s.id)}">
+      <article class="step ${done ? 'done' : ''}${hero}" id="step-${cssId(s.id)}"${accStyle}${tagAttr}>
+        ${(s.logo || s.mono) ? `<span class="s-hero-mark${s.logo ? '' : ' mono-mark'}" aria-hidden="true">${s.logo || esc(s.mono)}</span>` : ''}
         <label class="chk">
           <input type="checkbox" data-step="${esc(s.id)}" ${done ? 'checked' : ''} aria-label="تم إنجاز: ${esc(s.title)}">
           <span class="box"></span>
         </label>
         <div class="s-body">
           <button class="s-head" type="button" aria-expanded="false">
+            ${chip}
             <span class="s-num">${num}</span>
             <span class="s-title">${esc(s.title)}</span>
             ${outLinks.length ? `<span class="s-count">${outLinks.length} ${resCountWord(outLinks.length)}</span>` : ''}
@@ -658,7 +883,15 @@
           ${goLink ? `<a class="res s-go" href="${esc(goLink.url)}" style="display:inline-block;margin:8px 0 4px">${esc(goLink.name)}</a>` : ''}
           <div class="s-more" hidden>
             <p class="s-desc">${esc(s.desc)}</p>
+            ${(s.course || s.cert) ? `<div class="s-lc">
+              ${s.course ? `<div class="s-lc-row"><span class="pill">🎓 كورس</span><a class="res" href="${esc(s.course.url)}" target="_blank" rel="noopener noreferrer">${esc(s.course.name)}</a></div>` : ''}
+              ${s.cert ? (s.cert.url
+                ? `<div class="s-lc-row"><span class="pill">📜 شهادة</span><a class="res" href="${esc(s.cert.url)}" target="_blank" rel="noopener noreferrer">${esc(s.cert.name)}</a></div>`
+                : `<div class="s-lc-row"><span class="pill">📜 شهادة</span><span class="s-lc-note">${esc(s.cert.note)}</span></div>`) : ''}
+            </div>` : ''}
             ${s.video ? videoCard(s.video) : ''}
+            ${s.yt && s.yt.length ? chansHTML(s.yt) : ''}
+            ${s.kit && s.kit.length ? kitHTML(s.kit) : ''}
             <div class="s-actions">
               <button class="ai-btn" type="button" data-explain="${esc(s.id)}">✨ اشرحلي</button>
             </div>
@@ -669,6 +902,16 @@
           </div>
         </div>
       </article>`;
+  }
+
+  const KIT_LABEL = { ide: '🖥 محرر / IDE', rt: '⚙️ تشغيل / كومبايلر', pkg: '📦 مدير حزم', play: '🌐 تجربة في المتصفح' };
+  function chansHTML(list) {
+    const items = list.map(c => `<a class="s-ch${c.ar ? ' ar' : ''}" href="${esc(c.u)}" target="_blank" rel="noopener noreferrer"><span class="s-ch-f">${c.ar ? 'عربي' : 'EN'}</span>${esc(c.n)}</a>`).join('');
+    return `<div class="s-row"><span class="s-row-t">قنوات تستاهل المتابعة</span><div class="s-chs">${items}</div></div>`;
+  }
+  function kitHTML(list) {
+    const items = list.map(t => `<div class="s-kit-i"><span class="s-kit-k">${esc(KIT_LABEL[t.k] || t.k)}</span><a class="res" href="${esc(t.u)}" target="_blank" rel="noopener noreferrer">${esc(t.n)}</a></div>`).join('');
+    return `<div class="s-row"><span class="s-row-t">أدوات اللغة</span><div class="s-kit">${items}</div></div>`;
   }
 
   function updateDock(f) {
