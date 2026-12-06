@@ -68,12 +68,28 @@ h1{margin:0;font-size:74px;line-height:1.16;font-weight:900;color:#f2fdff;letter
   font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 18px 40px -22px rgba(0,212,232,.8)}
 .share-btn:hover{background:linear-gradient(160deg,rgba(0,212,232,.28),rgba(0,212,232,.1))}
 .share-btn:disabled{opacity:.6;cursor:progress}
+.dl-btn{background:linear-gradient(160deg,#7ff4ff,#00d4e8 55%,#00b6c8);color:#04191d;border-color:transparent;
+  box-shadow:0 18px 40px -22px rgba(0,212,232,.9)}
+.dl-btn:hover{background:linear-gradient(160deg,#9ff8ff,#22e0f2 55%,#00c6d8)}
 .hint{font-size:13px;color:#7c96a1}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(10,20,26,.95);border:1px solid rgba(0,212,232,.35);
   color:#eafcff;padding:12px 20px;border-radius:14px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 .req-link{font-size:13.5px;color:#8fd9e6;text-decoration:none;border-bottom:1px dashed rgba(143,217,230,.5);padding-bottom:2px;white-space:nowrap}
 .req-link:hover{color:#eafcff;border-bottom-color:rgba(234,252,255,.75)}
+/* ---------- طلب الكود لما مفيش كود في اللينك ---------- */
+.ask{max-width:520px;margin:0 auto;text-align:center;padding:28px 20px 32px;border-radius:22px;
+  border:1px solid rgba(0,212,232,.24);background:rgba(13,21,27,.72)}
+.ask[hidden]{display:none}
+.ask h1{margin:0 0 8px;font-size:22px;font-weight:800;color:#eafcff}
+.ask p{margin:0 0 18px;font-size:13.5px;line-height:1.9;color:#8ba3ad}
+.askerr{margin:0 0 14px;font-size:13px;color:#ff8a8a}
+.ask form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0}
+.ask input{flex:1 1 190px;min-width:0;height:52px;padding:0 16px;border-radius:14px;
+  border:1px solid rgba(0,212,232,.35);background:#0a1116;color:#eafcff;
+  font-family:'JetBrains Mono',monospace;font-size:17px;letter-spacing:.08em;text-align:center}
+.ask input:focus{outline:none;border-color:rgba(0,212,232,.75);box-shadow:0 0 0 4px rgba(0,212,232,.12)}
+@media(max-width:900px){.ask{margin:6px;padding:24px 16px 28px}.ask form .share-btn{width:100%}}
 .bare .page{padding:0;gap:0}
 .bare .actions,.bare .hint{display:none}
 @media(max-width:900px){
@@ -84,7 +100,21 @@ h1{margin:0;font-size:74px;line-height:1.16;font-weight:900;color:#f2fdff;letter
 </head>
 <body>
 <div class="page">
+  <div class="ask" id="ask" hidden>
+    <h1>اكتب كود الشهادة</h1>
+    <p>الكود مكتوب في الشهادة نفسها، أو في اللينك اللي وصلك.</p>
+    <p class="askerr" id="askErr" hidden></p>
+    <form id="askForm" autocomplete="off" novalidate>
+      <input id="askInput" type="text" dir="ltr" spellcheck="false" autocapitalize="characters"
+        autocomplete="off" placeholder="PY4N-2026" aria-label="كود الشهادة" />
+      <button class="share-btn dl-btn" type="submit">اعرض الشهادة</button>
+    </form>
+  </div>
   <div class="stage"><div class="vcard-wrap" id="wrap"><div id="cert"></div></div></div>
+  <div class="actions">
+    <button class="share-btn dl-btn" id="downloadBtn" type="button">حمّل الشهادة</button>
+    <span class="hint">صورة الشهادة كاملة · JPEG 1920×1200 · تنفع للحفظ والطباعة</span>
+  </div>
   <div class="actions">
     <button class="share-btn" id="shareBtn" type="button">شارك شهادتك</button>
     <span class="hint">صورة ستوري 1080×1920 جاهزة لواتساب وإنستجرام</span>
@@ -98,19 +128,62 @@ h1{margin:0;font-size:74px;line-height:1.16;font-weight:900;color:#f2fdff;letter
 (function () {
   var params = new URLSearchParams(location.search);
   if (params.get('bare')) document.body.classList.add('bare');
-  var code = params.get('code') || (location.hash || '').replace(/^#/, '') || '8F2K-91QX';
+  var code = params.get('code') || (location.hash || '').replace(/^#/, '');
   var certEl = document.getElementById('cert');
   var wrap = document.getElementById('wrap');
   var toast = document.getElementById('toast');
+  var askEl = document.getElementById('ask');
+  var askErr = document.getElementById('askErr');
+  var stageEl = document.querySelector('.stage');
+  var actionRows = document.querySelectorAll('.actions');
 
-  window.VoltCert.lookupAsync(code, function (rec) {
-    if (!rec) {
-      certEl.innerHTML = '<div style="padding:60px;color:#ff8a8a;font-size:20px">الكود مش موجود</div>';
-      document.title = 'الكود مش موجود — VoltHub';
-      return;
+  function showAsk(msg) {
+    if (stageEl) stageEl.style.display = 'none';
+    Array.prototype.forEach.call(actionRows, function (a) { a.style.display = 'none'; });
+    if (askEl) askEl.hidden = false;
+    if (askErr) {
+      askErr.textContent = msg || '';
+      askErr.hidden = !msg;
     }
-    start(rec);
-  });
+    var inp = document.getElementById('askInput');
+    if (inp) { try { inp.focus(); } catch (e) {} }
+  }
+
+  function hideAsk() {
+    if (askEl) askEl.hidden = true;
+    if (stageEl) stageEl.style.display = '';
+    Array.prototype.forEach.call(actionRows, function (a) { a.style.display = ''; });
+  }
+
+  function load(raw) {
+    var c = window.VoltCert.normalizeCode(raw);
+    if (!c) { showAsk(''); return; }
+    window.VoltCert.lookupAsync(c, function (rec) {
+      if (!rec) {
+        document.title = 'الكود مش موجود — VoltHub';
+        certEl.innerHTML = '';
+        showAsk('الكود ده مش موجود في سجل شهادات VoltHub. اتأكد منه وجرّب تاني.');
+        return;
+      }
+      hideAsk();
+      start(rec);
+    });
+  }
+
+  var askForm = document.getElementById('askForm');
+  if (askForm) {
+    askForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = document.getElementById('askInput').value;
+      var c = window.VoltCert.normalizeCode(v);
+      if (!c) { try { document.getElementById('askInput').focus(); } catch (err) {} return; }
+      try { history.replaceState(null, '', '/cert?code=' + encodeURIComponent(c)); } catch (err) {}
+      load(c);
+    });
+  }
+
+  if (code) load(code);
+  else showAsk('');
 
   function start(rec) {
   window.VoltCert.renderCard(certEl, rec);
@@ -147,6 +220,32 @@ h1{margin:0;font-size:74px;line-height:1.16;font-weight:900;color:#f2fdff;letter
     }).then(function () {
       btn.disabled = false; btn.textContent = label;
     });
+  });
+
+  function dataUrlToBlob(dataUrl) {
+    var parts = String(dataUrl).split(',');
+    var mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+    var bin = atob(parts[1] || '');
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+
+  var dlBtn = document.getElementById('downloadBtn');
+  if (dlBtn) dlBtn.addEventListener('click', function () {
+    dlBtn.disabled = true;
+    var dlLabel = dlBtn.textContent;
+    dlBtn.textContent = 'بنجهّز الشهادة…';
+    try {
+      var lcv = window.VoltCert.buildLandscapeCanvas(rec);
+      var ldata = lcv.toDataURL('image/jpeg', 0.92);
+      var lname = 'volthub-certificate-' + rec.id + '.jpg';
+      window.VoltCert.downloadBlob(dataUrlToBlob(ldata), lname);
+      say('نزّلنا الشهادة — ' + lname);
+    } catch (e) {
+      say('حصلت مشكلة في تجهيز الشهادة');
+    }
+    setTimeout(function () { dlBtn.disabled = false; dlBtn.textContent = dlLabel; }, 900);
   });
   }
 })();

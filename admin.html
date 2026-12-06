@@ -426,7 +426,39 @@
             t.classList.remove("on");
           }, 3200);
         }
-        function api(path, opts) {
+        /* QR لوحده على أبيض: 656×656 = 41 موديول × 16px، فالحواف تطلع حادة */
+        function buildQrCanvas(rec, px) {
+          px = px || 656;
+          return new Promise(function (resolve, reject) {
+            var svg = window.VoltCert.qrSvg(rec.verifyUrl, px, "#000000", "#ffffff");
+            if (!svg) {
+              reject(new Error("qr_unavailable"));
+              return;
+            }
+            var img = new Image();
+            img.onload = function () {
+              var qcv = document.createElement("canvas");
+              qcv.width = px;
+              qcv.height = px;
+              var qctx = qcv.getContext("2d");
+              qctx.fillStyle = "#ffffff";
+              qctx.fillRect(0, 0, px, px);
+              qctx.imageSmoothingEnabled = false;
+              qctx.drawImage(img, 0, 0, px, px);
+              try {
+                resolve(qcv.toDataURL("image/png"));
+              } catch (e) {
+                reject(e);
+              }
+            };
+            img.onerror = function () {
+              reject(new Error("qr_render_failed"));
+            };
+            img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+          });
+        }
+
+  function api(path, opts) {
           opts = opts || {};
           var headers = { "x-issue-key": key };
           if (opts.body) headers["content-type"] = "application/json";
@@ -890,17 +922,22 @@
               return;
             }
             btn.textContent = "بنبعت…";
-            api("/api/mail", {
-              method: "POST",
-              body: {
-                request_id: r.id,
-                to: r.email,
-                holder_name: r.holder_name,
-                unit_name: r.unit_name,
-                code: r.code,
-                image: dataUrl,
-              },
-            })
+            buildQrCanvas(rec, 656)
+              .catch(function () {
+                return null;
+              })
+              .then(function (qrData) {
+                var payload = {
+                  request_id: r.id,
+                  to: r.email,
+                  holder_name: r.holder_name,
+                  unit_name: r.unit_name,
+                  code: r.code,
+                  image: dataUrl,
+                };
+                if (qrData) payload.qr_image = qrData;
+                return api("/api/mail", { method: "POST", body: payload });
+              })
               .then(function (res) {
                 btn.disabled = false;
                 btn.textContent = label;

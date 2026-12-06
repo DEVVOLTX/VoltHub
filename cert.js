@@ -298,6 +298,9 @@
 
 
 
+  /* الأكواد المدمجة دي نماذج للتجربة المحلية بس. الموقع المنشور ميعرضهاش أبدًا،
+     لأن أي كود مش في سجل الشهادات لازم يطلع «مش موجود» مش شهادة. */
+  var ALLOW_DEMO = false;
   var VERIFY_BASE = 'https://volt-hub-tau.vercel.app/verify/';
   var SITE = 'https://volt-hub-tau.vercel.app/';
 
@@ -314,7 +317,7 @@
     if (!c || !Object.prototype.hasOwnProperty.call(CERTS, c)) return null;
     var rec = CERTS[c];
     /* بس الأكواد اللي متعلّم عليها demo: true بتتحقق من غير سيرفر. أي كود تاني لازم يتلاقى في Supabase */
-    if (!rec || rec.demo !== true) return null;
+    if (!rec || rec.demo !== true || !ALLOW_DEMO) return null;
     var out = {};
     for (var k in rec) out[k] = rec[k];
     out.id = c;
@@ -397,7 +400,7 @@
   function qrSvg(text, px, dark, light) {
     var q;
     try { q = qrEncode(text); } catch (e) { return ''; }
-    var n = q.size, quiet = 2, total = n + quiet * 2;
+    var n = q.size, quiet = 4, total = n + quiet * 2;
     var rects = [];
     for (var r = 0; r < n; r++) {
       for (var c = 0; c < n; c++) {
@@ -559,7 +562,7 @@
     ctx.restore();
 
     var q = qrEncode(rec.verifyUrl);
-    var n = q.size, quiet = 2, totalQ = n + quiet * 2;
+    var n = q.size, quiet = 4, totalQ = n + quiet * 2;
     var qrPx = 210, cell = qrPx / totalQ;
     var qx = cardX + cardW - 60 - qrPx, qy = cardB - 104 - qrPx;
     ctx.save();
@@ -670,7 +673,7 @@
 
     /* QR تحت على اليمين */
     var q = qrEncode(rec.verifyUrl);
-    var n = q.size, quiet = 2, totalQ = n + quiet * 2;
+    var n = q.size, quiet = 4, totalQ = n + quiet * 2;
     var qrPx = 240, cell = qrPx / totalQ;
     var qx = cardX + cardW - 76 - qrPx, qy = cardB - 72 - 46 - qrPx;
     ctx.save();

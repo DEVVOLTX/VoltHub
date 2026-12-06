@@ -666,6 +666,38 @@
           margin-bottom: 22px;
         }
       }
+      /* ---------- QR بره الكارت: مقاس حقيقي مش متأثر بتصغير الكارت ---------- */
+      .qrbox {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin: 4px auto 6px;
+        padding: 16px 18px 12px;
+        width: max-content;
+        max-width: 100%;
+        border-radius: 20px;
+        border: 1px solid rgba(0, 212, 232, 0.22);
+        background: rgba(13, 21, 27, 0.72);
+      }
+      .qrbox[hidden] { display: none; }
+      .qrcode {
+        width: 168px;
+        height: 168px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 10px 26px -16px rgba(0, 0, 0, 0.9);
+      }
+      .qrcode svg { width: 168px; height: 168px; display: block; }
+      .qrtxt {
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.75;
+        color: #8ba3ad;
+        text-align: center;
+      }
+      .qrtxt b { color: #8fd9e6; font-weight: 600; }
     </style>
   </head>
   <body>
@@ -680,6 +712,13 @@
       <div id="meta" class="meta"></div>
       <div class="stage" id="stage">
         <div class="vcard-wrap" id="wrap"><div id="cert"></div></div>
+      </div>
+      <div class="qrbox" id="qrbox" hidden>
+        <div class="qrcode" id="qrcode"></div>
+        <p class="qrtxt">
+          امسح الكود بكاميرا الموبايل للتأكد من الشهادة في أي وقت<br />
+          <b>أو افتح اللينك اللي مكتوب في الشهادة</b>
+        </p>
       </div>
       <div id="bad" class="badbox" hidden></div>
       <div id="good" class="cta-line" hidden>
@@ -732,6 +771,23 @@
           } catch (e) {}
         }
 
+        function showQr(rec) {
+          var box = document.getElementById("qrbox");
+          var host = document.getElementById("qrcode");
+          if (!box || !host) return;
+          try {
+            host.innerHTML = window.VoltCert.qrSvg(
+              rec.verifyUrl,
+              168,
+              "#06131a",
+              "#ffffff",
+            );
+            box.hidden = false;
+          } catch (e) {
+            box.hidden = true;
+          }
+        }
+
         function showBad(code) {
           document.title = "الكود مش موجود — VoltHub";
           statusEl.innerHTML =
@@ -747,6 +803,8 @@
           stage.style.display = "none";
           certEl.innerHTML = "";
           goodEl.hidden = true;
+          var qb = document.getElementById("qrbox");
+          if (qb) qb.hidden = true;
 
           badEl.hidden = false;
           badEl.innerHTML =
@@ -757,8 +815,7 @@
             '<input id="codeInput" type="text" dir="ltr" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="PY4N-2026" aria-label="كود الشهادة">' +
             '<button class="btn-retry" type="submit">جرّب كود تاني</button>' +
             "</form></div>" +
-            '<div class="cta-line"><a class="cta" href="/#/">ابدأ مسارك انت كمان</a></div>' +
-            '<div class="codes"><a href="/verify/8F2K-91QX">جرّب كود صالح: <span class="code-ltr">8F2K-91QX</span></a></div>';
+            '<div class="cta-line"><a class="cta" href="/#/">ابدأ مسارك انت كمان</a></div>';
 
           var form = document.getElementById("retryForm");
           var input = document.getElementById("codeInput");
@@ -799,6 +856,7 @@
           stage.style.display = "";
           certEl.innerHTML = "";
           window.VoltCert.renderCard(certEl, rec);
+          showQr(rec);
           badEl.hidden = true;
           badEl.innerHTML = "";
           goodEl.hidden = false;
