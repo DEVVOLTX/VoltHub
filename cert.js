@@ -671,11 +671,14 @@
     }
     ctx.restore();
 
+    /* ===== الفوتر: باند لوحده بمساحة كفاية، كل سطر بعيد عن التاني ===== */
+    var L = cardX + 76, R = cardX + cardW - 76;
+
     /* QR تحت على اليمين */
     var q = qrEncode(rec.verifyUrl);
     var n = q.size, quiet = 4, totalQ = n + quiet * 2;
     var qrPx = 240, cell = qrPx / totalQ;
-    var qx = cardX + cardW - 76 - qrPx, qy = cardB - 72 - 46 - qrPx;
+    var qx = R - qrPx, qy = 714;
     ctx.save();
     ctx.fillStyle = '#ffffff';
     roundRect(ctx, qx - 14, qy - 14, qrPx + 28, qrPx + 28, 18); ctx.fill();
@@ -684,14 +687,18 @@
       ctx.fillRect(qx + (c + quiet) * cell, qy + (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
     }
     ctx.restore();
-    text('امسح للتحقق', qx + qrPx / 2, qy + qrPx + 44, '400 38px ' + ar, '#8ba3ad');
+    text('امسح للتحقق', qx + qrPx / 2, qy - 34, '400 36px ' + ar, '#8ba3ad');
+    text('تم التحقق الإلكتروني', qx - 46, qy + qrPx / 2 + 12, '400 34px ' + ar, '#7c96a1', { align: 'right' });
 
-    /* تحت على الشمال */
-    text('volt-hub-tau.vercel.app', cardX + 76, cardB - 98, '400 34px ' + mono, '#7c96a1', { align: 'left', dir: 'ltr', ls: '1px' });
-    text('VOLTHUB · ID ' + rec.id, cardX + 76, cardB - 52, '500 38px ' + mono, '#9dbcc6', { align: 'left', dir: 'ltr', ls: '1px' });
-    text('تم التحقق الإلكتروني', qx - 46, cardB - 52, '400 34px ' + ar, '#7c96a1', { align: 'right' });
+    /* خط فاصل: بيفصل الفوتر عن باقي الشهادة */
+    ctx.save();
+    ctx.strokeStyle = 'rgba(0,212,232,0.16)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(L, 986); ctx.lineTo(R, 986); ctx.stroke();
+    ctx.restore();
 
-    text('شهادة موثّقة على VoltHub · امسح الكود أو افتح اللينك للتأكد', cx, H - 22, '300 32px ' + ar, 'rgba(233,245,248,0.55)');
+    text('volt-hub-tau.vercel.app', L, 1034, '400 34px ' + mono, '#7c96a1', { align: 'left', dir: 'ltr', ls: '1px' });
+    text('VOLTHUB · ID ' + rec.id, L, 1090, '500 38px ' + mono, '#9dbcc6', { align: 'left', dir: 'ltr', ls: '1px' });
+    text('شهادة موثّقة على VoltHub · امسح الكود أو افتح اللينك للتأكد', R, 1090, '300 30px ' + ar, 'rgba(233,245,248,0.55)', { align: 'right' });
     return cv;
   }
 

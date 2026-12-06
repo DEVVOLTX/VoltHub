@@ -646,6 +646,30 @@
         color: #eafcff;
         border-bottom-color: rgba(234, 252, 255, 0.75);
       }
+      /* ---------- زرار تحميل الشهادة ---------- */
+      .dlrow {
+        margin: 18px auto 0;
+        text-align: center;
+      }
+      .dlrow[hidden] { display: none; }
+      .dlbtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 0;
+        cursor: pointer;
+        font-family: "Cairo", sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+        color: #04161b;
+        background: linear-gradient(135deg, #00d4e8, #39e58c);
+        padding: 13px 26px;
+        border-radius: 13px;
+        box-shadow: 0 14px 34px -16px rgba(0, 212, 232, 0.9);
+      }
+      .dlbtn:hover { filter: brightness(1.06); }
+      .dlbtn:disabled { opacity: 0.75; cursor: default; }
       [hidden] {
         display: none !important;
       }
@@ -720,6 +744,9 @@
           <b>أو افتح اللينك اللي مكتوب في الشهادة</b>
         </p>
       </div>
+      <div class="dlrow" id="dlrow" hidden>
+        <button class="dlbtn" id="downloadBtn" type="button">حمّل الشهادة</button>
+      </div>
       <div id="bad" class="badbox" hidden></div>
       <div id="good" class="cta-line" hidden>
         <a class="cta-link" href="/#/">ابدأ مسارك انت كمان</a>
@@ -739,6 +766,7 @@
         var stage = document.getElementById("stage");
         var badEl = document.getElementById("bad");
         var goodEl = document.getElementById("good");
+        var curRec = null;
 
         function esc(t) {
           return String(t).replace(/[&<>"']/g, function (c) {
@@ -805,6 +833,8 @@
           goodEl.hidden = true;
           var qb = document.getElementById("qrbox");
           if (qb) qb.hidden = true;
+          var dr = document.getElementById("dlrow");
+          if (dr) dr.hidden = true;
 
           badEl.hidden = false;
           badEl.innerHTML =
@@ -835,6 +865,7 @@
         }
 
         function showGood(rec) {
+          curRec = rec;
           document.title = window.VoltCert.titleOf(rec) + " — VoltHub";
           statusEl.innerHTML =
             '<div class="status"><div class="ico">✓</div><div><h1>شهادة صحيحة</h1>' +
@@ -857,6 +888,8 @@
           certEl.innerHTML = "";
           window.VoltCert.renderCard(certEl, rec);
           showQr(rec);
+          var dr = document.getElementById("dlrow");
+          if (dr) dr.hidden = false;
           badEl.hidden = true;
           badEl.innerHTML = "";
           goodEl.hidden = false;
@@ -883,6 +916,39 @@
             }
           });
         }
+
+        /* ---------- تحميل الشهادة (نفس سلوك زرار /cert) ---------- */
+        function dataUrlToBlob(dataUrl) {
+          var parts = String(dataUrl).split(",");
+          var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
+          var bin = atob(parts[1] || "");
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return new Blob([bytes], { type: mime });
+        }
+
+        var dlBtn = document.getElementById("downloadBtn");
+        if (dlBtn) dlBtn.addEventListener("click", function () {
+          if (!curRec) return;
+          dlBtn.disabled = true;
+          var label = dlBtn.textContent;
+          dlBtn.textContent = "بنجهّز الشهادة…";
+          try {
+            var lcv = window.VoltCert.buildLandscapeCanvas(curRec);
+            var lname = "volthub-certificate-" + curRec.id + ".jpg";
+            window.VoltCert.downloadBlob(
+              dataUrlToBlob(lcv.toDataURL("image/jpeg", 0.92)),
+              lname,
+            );
+            dlBtn.textContent = "نزّلنا الشهادة";
+          } catch (e) {
+            dlBtn.textContent = "حصلت مشكلة، جرّب تاني";
+          }
+          setTimeout(function () {
+            dlBtn.disabled = false;
+            dlBtn.textContent = label;
+          }, 1500);
+        });
 
         var path = location.pathname.replace(/\/+$/, "");
         var fromPath = "";
