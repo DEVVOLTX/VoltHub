@@ -1414,7 +1414,7 @@
             <a class="course" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">
               <div class="course-top">
                 <span class="course-badge ${priceClass(c.price)}">${esc(c.price)}</span>
-                ${c.cert ? '<span class="course-cert">شهادة</span>' : ''}
+                ${c.cert === 'وسام' ? '<span class="course-cert" style="color:#e0b341;border-color:rgba(224,179,65,.55);background:rgba(224,179,65,.12)">وسام</span>' : (c.cert ? '<span class="course-cert">شهادة</span>' : '')}
               </div>
               <h3>${esc(c.name)}</h3>
               <div class="course-prov">${esc(c.provider)}</div>

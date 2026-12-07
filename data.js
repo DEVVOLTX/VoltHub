@@ -6036,7 +6036,7 @@ https://api.example.com/v1
   };
 
   /* --- كورسات وشهادات لكل مجال (روابط متأكد منها) --- */
-  const C = (name, provider, url, price, cert, note, group) => ({ name, provider, url, price, cert: !!cert, note, group });
+  const C = (name, provider, url, price, cert, note, group) => ({ name, provider, url, price, cert: (cert === true || cert === false || cert === undefined) ? !!cert : cert, note, group });
   const COURSES = {
     student: [
       C('التاريخ المصري — بكالوريا ٢ (دروس وتقييمات لكل وحدة)', 'Gen Z Study', 'https://www.genzstudi.com/EgyptianBaccalaureate2/EgyptianHistory/taqyeem-khitami-al-wihda-al-ula-lesson', 'راجع الموقع', false, 'دروس مقسمة على وحدات كتاب الوزارة مع تقييم ختامي لكل وحدة.', 'التاريخ'),
@@ -6071,11 +6071,12 @@ https://api.example.com/v1
       C('Creativa — مراكز إبداع مصر الرقمية', 'وزارة الاتصالات', 'https://creativa.gov.eg/', 'راجع الموقع', false, 'مراكز إبداع مصر الرقمية: ورش ومحاضرات وفعاليات تقنية في فروع المحافظات.'),
       C('Route Academy — برامج ودبلومات برمجة', 'Route', 'https://routeeg.com/', 'راجع الموقع', false, 'أكاديمية مصرية ببرامج ودبلومات في البرمجة والتقنية، بفروع في القاهرة والإسكندرية وأونلاين.'),
       C('Instant Courses — برمجة وذكاء اصطناعي', 'Instant', 'https://instanteg.com/', 'راجع الموقع', false, 'أكاديمية مصرية بمسارات في البرمجة وعلوم البيانات والذكاء الاصطناعي من الصفر للاحتراف.'),
+      C('مسار Full-Stack .NET', 'منصة سطر (أكاديمية طويق)', 'https://satr.tuwaiq.edu.sa/path/iIWcLjNxYU/view', 'مجاني', 'وسام', 'مسار مجاني بالعربي: ١١ دورة و١٤ ساعة و٢٧ دقيقة، من HTML وCSS وSQL لـ C# وASP.NET Core MVC وGit. المنصة بتديك وسام على ملفك الشخصي بعد إتمام كل دورة، مش شهادة PDF.'),
     ],
     cyber: [
       C('Introduction to Cybersecurity', 'Cisco Networking Academy', 'https://www.netacad.com/courses/introduction-to-cybersecurity', 'مجاني', true, 'أول كورس رسمي من سيسكو، وبياخد بادج.'),
       C('Networking Basics', 'Cisco Networking Academy', 'https://www.netacad.com/courses/networking-basics', 'مجاني', true, 'كورس مجاني بشهادة من سيسكو — أساس الشبكات وأي مسار أمن سيبراني.'),
-      C('Cybersecurity Fundamentals', 'IBM SkillsBuild', 'https://skillsbuild.org/', 'مجاني', true, 'مسارات مجانية بشهادات رقمية من IBM في الأمن السيبراني.'),
+      C('Cybersecurity Fundamentals', 'IBM SkillsBuild', 'https://skills.yourlearning.ibm.com/activity/PLAN-4FB8400F05FC', 'مجاني', true, 'أساسيات الأمن السيبراني من IBM SkillsBuild، وعليه Digital Credential من IBM. الدخول بحساب IBMid مجاني والكورس مجاني.'),
       C('Certified Cybersecurity Foundations (CORE)', 'Hackviser', 'https://hackviser.com/', 'حسب الصفحة', true, 'معامل تدريب عملية في الأمن السيبراني من الصفر — خطة مجانية وخطة شهرية، والأسعار على الموقع.'),
       C('Pre Security', 'TryHackMe', 'https://tryhackme.com/path/outline/presecurity', 'مجاني جزئيًا', false, 'مسار موجه للمبتدئين، وفيه غرف مجانية كتير.'),
       C('Academy', 'Hack The Box', 'https://academy.hackthebox.com/', 'مجاني جزئيًا', true, 'موديولات عملية، والشهادات بفلوس.'),
@@ -6342,7 +6343,7 @@ https://api.example.com/v1
     C('[تشريح] TeachMeAnatomy', 'TeachMeAnatomy', 'https://teachmeanatomy.info/', 'مجاني جزئيًا', false, 'ملخصات تشريح مكتوبة بالصور، وفيها بنك أسئلة.'),
     C('[تشريح] مكتبة Kenhub', 'Kenhub', 'https://www.kenhub.com/en/library/anatomy', 'مجاني جزئيًا', false, 'مقالات تشريح مرتبة بالأجهزة والمناطق.'),
     C('[فسيولوجي وباثولوجي ومايكرو] Armando Hasudungan', 'Armando Hasudungan (YouTube)', 'https://www.youtube.com/@armandohasudungan', 'مجاني', false, 'رسم بخط اليد يشرح الفسيولوجي والباثولوجي والمايكروبيولوجي والمناعة.'),
-    C('[فسيولوجي وكيمياء حيوية وباثولوجي] Ninja Nerd', 'Ninja Nerd', 'https://www.ninjanerd.org/', 'مجاني', false, 'محاضرات طويلة على السبورة لمعظم المواد الأساسية.'),
+    C('[فسيولوجي وكيمياء حيوية وباثولوجي] Ninja Nerd', 'Ninja Nerd', 'https://www.ninjanerd.org/', 'مجاني جزئيًا', false, 'محاضرات طويلة على السبورة لمعظم المواد الأساسية.'),
     C('[مواد متعددة] Osmosis على يوتيوب', 'Osmosis (YouTube)', 'https://www.youtube.com/@Osmosis', 'مجاني', false, 'فيديوهات قصيرة مصورة للفسيولوجي والباثولوجي والفارما.'),
     C('[باطنة وعناية] MedCram', 'MedCram (YouTube)', 'https://www.youtube.com/@MedCram', 'مجاني', false, 'محاضرات باطنة وتنفس وقلب وعناية مركزة بشرح واضح.'),
     C('[باثولوجي] Pathology Student', 'Pathology Student', 'https://www.pathologystudent.com/', 'مجاني', false, 'شرح مبسط لمفاهيم الباثولوجي.'),
@@ -8922,6 +8923,15 @@ https://api.example.com/v1
    "cert": true,
    "group": "مدفوع · شهادة معتمدة",
    "note": "شهادة مهنية من Google على كورسيرا، باشتراك شهري (الصفحة بتذكر ٤٩ دولار في الشهر بعد تجربة ٧ أيام، والمدة المتوقعة أقل من ٦ شهور) — السعر وقت الفحص ٤ ديسمبر ٢٠٢٦."
+  },
+  {
+   "name": "التسويق عبر شبكات التواصل الاجتماعي",
+   "provider": "HP LIFE",
+   "url": "https://www.life-global.org/ar/course/208",
+   "price": "مجاني",
+   "cert": true,
+   "group": "شهادة مجانية",
+   "note": "أقل من ٦٠ دقيقة وبالعربي، والشهادة بتتاح فور إتمام الدورة."
   }
  ],
  "writing": [
@@ -10820,14 +10830,14 @@ https://api.example.com/v1
   /* --- إضافات منصات الشهادات: TOFAS وTED-Ed --- */
   const PAID_G = {
     'programming': [
-      { name: 'TOFAS — اختبار مهارات بشهادة', provider: 'TOFAS', url: 'https://www.tofas.education/en', price: 'مجاني · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'اختبارات مهارات مجانية بشهادة (برمجة ومكتب) — سجّل وشوف الاختبار المناسب لمستواك (صفحة tofas.education وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
+      { name: 'TOFAS — اختبار مهارات بشهادة', provider: 'TOFAS', url: 'https://www.tofas.education/en', price: 'راجع الموقع', cert: false, group: 'راجع الموقع', note: 'اختبارات مهارات مجانية بشهادة (برمجة ومكتب) — سجّل وشوف الاختبار المناسب لمستواك (صفحة tofas.education وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
     ],
     'student': [
-      { name: 'TED-Ed — دروس مصوّرة مجانية', provider: 'TED-Ed', url: 'https://ed.ted.com/lessons', price: 'مجاني', cert: false, group: 'مدفوع · شهادة معتمدة', note: 'دروس مصوّرة قصيرة مجانية بأسئلة ومصادر إضافية — مفيدة كمراجعة سريعة، من غير شهادة' },
-      { name: 'TOFAS — اختبار مهارات بشهادة', provider: 'TOFAS', url: 'https://www.tofas.education/en', price: 'مجاني · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'اختبارات مهارات مجانية بشهادة (برمجة ومكتب) — سجّل وشوف الاختبار المناسب لمستواك (صفحة tofas.education وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
+      { name: 'TED-Ed — دروس مصوّرة مجانية', provider: 'TED-Ed', url: 'https://ed.ted.com/lessons', price: 'مجاني', cert: false, group: 'راجع الموقع', note: 'دروس مصوّرة قصيرة مجانية بأسئلة ومصادر إضافية — مفيدة كمراجعة سريعة، من غير شهادة' },
+      { name: 'TOFAS — اختبار مهارات بشهادة', provider: 'TOFAS', url: 'https://www.tofas.education/en', price: 'راجع الموقع', cert: false, group: 'راجع الموقع', note: 'اختبارات مهارات مجانية بشهادة (برمجة ومكتب) — سجّل وشوف الاختبار المناسب لمستواك (صفحة tofas.education وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
     ],
     'office': [
-      { name: 'TOFAS — اختبار مهارات بشهادة', provider: 'TOFAS', url: 'https://www.tofas.education/en', price: 'مجاني · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'اختبارات مهارات مجانية بشهادة (برمجة ومكتب) — سجّل وشوف الاختبار المناسب لمستواك (صفحة tofas.education وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
+      { name: 'TOFAS — اختبار مهارات بشهادة', provider: 'TOFAS', url: 'https://www.tofas.education/en', price: 'راجع الموقع', cert: false, group: 'راجع الموقع', note: 'اختبارات مهارات مجانية بشهادة (برمجة ومكتب) — سجّل وشوف الاختبار المناسب لمستواك (صفحة tofas.education وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
     ],
   };
 
@@ -13730,7 +13740,8 @@ https://api.example.com/v1
       { name: 'Tableau — دليل الاستخدام', provider: 'Tableau', url: 'https://help.tableau.com/current/pro/desktop/en-us/default.htm', price: 'مجاني', cert: false, note: 'دليل Tableau الرسمي: من أول اتصال بالبيانات لحد اللوحات.', group: 'مجاني' },
       { name: 'StatQuest with Josh Starmer', provider: 'يوتيوب', url: 'https://www.youtube.com/@statquest', price: 'مجاني', cert: false, note: 'أوضح شرح إحصاء وتعلم آلي بالرسم — لكل مفهوم فيديو قصير.', group: 'مجاني' },
       { name: 'Python for Data Analysis (الكتاب كامل أونلاين)', provider: 'Wes McKinney', url: 'https://wesmckinney.com/book/', price: 'مجاني', cert: false, note: 'كتاب pandas من مؤلف المكتبة نفسها، منشور كامل مجانًا على الموقع.', group: 'مجاني' },
-      { name: 'pandas — 10 minutes to pandas', provider: 'pandas', url: 'https://pandas.pydata.org/docs/user_guide/10min.html', price: 'مجاني', cert: false, note: 'الدليل الرسمي السريع لأساسيات pandas.', group: 'مجاني' }
+      { name: 'pandas — 10 minutes to pandas', provider: 'pandas', url: 'https://pandas.pydata.org/docs/user_guide/10min.html', price: 'مجاني', cert: false, note: 'الدليل الرسمي السريع لأساسيات pandas.', group: 'مجاني' },
+      { name: 'مسار تحليل البيانات', provider: 'منصة سطر (أكاديمية طويق)', url: 'https://satr.tuwaiq.edu.sa/path/GeI4P6aBSK/view', price: 'مجاني', cert: 'وسام', note: 'مسار مجاني بالعربي: ١٦ دورة و٢٦ ساعة و٣٨ دقيقة — Excel وSQL وPython وPower BI. المنصة بتديك وسام على ملفك الشخصي بعد إتمام كل دورة، مش شهادة PDF.', group: 'مجاني' },
     ],
     books: [
       { title: 'Python for Data Analysis', author: 'Wes McKinney', url: 'https://wesmckinney.com/book/', note: 'مرجع pandas الرسمي، منشور كامل مجانًا أونلاين — تنظيف وتحليل ودمج بيانات.', free: true },
@@ -13778,7 +13789,7 @@ https://api.example.com/v1
       { name: 'خمسات — سوق الخدمات العربي', provider: 'Hsoub', url: 'https://khamsat.com/', price: 'مجاني', cert: false, note: 'منصة الخدمات الصغيرة الأشهر عربيًا: ابدأ بخدمة واحدة بسعر ثابت واجمع تقييمات.', group: 'مجاني' },
       { name: 'مستقل — منصة المشاريع العربية', provider: 'Hsoub', url: 'https://mostaql.com/', price: 'مجاني', cert: false, note: 'منصة المشاريع بالمزايدة: عقود أكبر وميزانيات أعلى من خمسات.', group: 'مجاني' },
       { name: 'مدونة مستقل', provider: 'Hsoub', url: 'https://blog.mostaql.com/', price: 'مجاني', cert: false, note: 'مقالات عملية في العمل الحر: التسعير، العروض، إدارة العميل، والتسويق.', group: 'مجاني' },
-      { name: 'أكاديمية حسوب', provider: 'Hsoub', url: 'https://academy.hsoub.com/', price: 'مدفوع', cert: false, note: 'دورات عربية في العمل الحر والتسويق والبرمجة، بأسعار محلية.', group: 'مدفوع' },
+      { name: 'أكاديمية حسوب', provider: 'Hsoub', url: 'https://academy.hsoub.com/', price: 'مجاني جزئيًا', cert: false, note: 'دورات عربية في العمل الحر والتسويق والبرمجة، بأسعار محلية.', group: 'مجاني جزئيًا' },
       { name: 'Freelancers Union — موارد المستقلين', provider: 'Freelancers Union', url: 'https://www.freelancersunion.org/', price: 'مجاني', cert: false, note: 'مرجع أمريكي للعقود والتسعير وحقوق المستقل — القواعد مختلفة عن مصر بس المفاهيم واحدة.', group: 'مجاني' },
       { name: 'Upwork', provider: 'Upwork', url: 'https://www.upwork.com/', price: 'مجاني', cert: false, note: 'أكبر منصة مشاريع عالمية: عقود موثقة ودفع مضمون، ومحتاج بروفايل إنجليزي قوي.', group: 'مجاني' },
       { name: 'Fiverr', provider: 'Fiverr', url: 'https://www.fiverr.com/', price: 'مجاني', cert: false, note: 'بيع خدمة جاهزة بباقات وسعر ثابت — أسرع بداية للعميل الأجنبي.', group: 'مجاني' },
@@ -13890,11 +13901,11 @@ https://api.example.com/v1
       { name: 'n8n Academy — N8N102 Integrations', provider: 'n8n', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N102+2026H2/about', price: 'مجاني · شهادة', cert: true, note: 'التكاملات وربط الخدمات ببعضها، بشهادة إتمام.', group: 'مجاني · شهادة' },
       { name: 'n8n Academy — N8N103 In Practice', provider: 'n8n', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N103+2026H2/about', price: 'مجاني · شهادة', cert: true, note: 'تطبيق عملي على workflows حقيقية، بشهادة إتمام.', group: 'مجاني · شهادة' },
       { name: 'n8n Academy — AI201', provider: 'n8n', url: 'https://learn.n8n.io/courses/course-v1:n8n+AI201+2026/about', price: 'مجاني · شهادة', cert: true, note: 'أتمتة بالذكاء الاصطناعي: وكلاء وLLM جوه الـworkflow.', group: 'مجاني · شهادة' },
-      { name: 'Make Academy', provider: 'Make', url: 'https://academy.make.com/', price: 'مجاني · شهادة', cert: true, note: 'أكاديمية Make الرسمية: من أول سيناريو لحد المسارات المتقدمة، بشهادات.', group: 'مجاني · شهادة' },
+      { name: 'Make Academy', provider: 'Make', url: 'https://academy.make.com/', price: 'مجاني', cert: false, note: 'أكاديمية Make الرسمية: من أول سيناريو لحد المسارات المتقدمة، بشهادات.', group: 'مجاني · شهادة' },
       { name: 'Zapier Academy', provider: 'Zapier', url: 'https://learn.zapier.com/', price: 'مجاني', cert: false, note: 'كورسات Zapier الرسمية القصيرة: Zaps، multi-step، ووكلاء AI.', group: 'مجاني' },
       { name: 'n8n Docs', provider: 'n8n', url: 'https://docs.n8n.io/', price: 'مجاني', cert: false, note: 'التوثيق الرسمي: كل node وكل مفهوم بمثال — المرجع اللي هترجع له كل يوم.', group: 'مجاني' },
       { name: 'n8n — قوالب الـworkflows', provider: 'n8n', url: 'https://n8n.io/workflows/', price: 'مجاني', cert: false, note: 'أكتر من ١٤ ألف قالب workflow من المجتمع: استورد، عدّل، واشتغل.', group: 'مجاني' },
-      { name: 'Webhook.site', provider: 'Webhook.site', url: 'https://webhook.site/', price: 'مجاني', cert: false, note: 'أداة اختبار webhooks: بتديك URL مؤقت وتوريك كل طلب بيوصله — أسرع طريقة تفهم أي تكامل.', group: 'مجاني' },
+      { name: 'Webhook.site', provider: 'Webhook.site', url: 'https://webhook.site/', price: 'مجاني جزئيًا', cert: false, note: 'أداة اختبار webhooks: بتديك URL مؤقت وتوريك كل طلب بيوصله — أسرع طريقة تفهم أي تكامل.', group: 'مجاني' },
       { name: 'Postman', provider: 'Postman', url: 'https://www.postman.com/', price: 'مجاني', cert: false, note: 'اختبار وبناء الـAPI requests قبل ما تحطها في الـworkflow.', group: 'مجاني' },
       { name: 'MDN — HTTP', provider: 'MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP', price: 'مجاني', cert: false, note: 'مرجع HTTP: الطرق والهيدرات والحالات — الأساس اللي كل API مبني عليه.', group: 'مجاني' }
     ],
@@ -13940,7 +13951,7 @@ https://api.example.com/v1
     ] }
     ],
     courses: [
-      { name: 'TED-Ed Educator Talks — Idea Workshop', provider: 'TED-Ed', url: 'https://ed.ted.com/educator_talks', price: 'مجاني · شهادة', cert: true, note: 'ورشة مجانية أونلاين (ساعة) لتحويل فكرة لمحادثة صفية، بشهادة إتمام مجانية.', group: 'مجاني · شهادة' },
+      { name: 'TED-Ed Educator Talks — Idea Workshop', provider: 'TED-Ed', url: 'https://ed.ted.com/educator_talks', price: 'مجاني', cert: false, note: 'ورشة مجانية أونلاين (ساعة) لتحويل فكرة لمحادثة صفية، بشهادة إتمام مجانية.', group: 'مجاني' },
       { name: 'Google for Education — مركز المعلم', provider: 'Google', url: 'https://edu.google.com/intl/ALL_us/teacher-center/', price: 'مجاني', cert: false, note: 'دروس ومسارات رسمية مجانية في Classroom وForms وSheets وأدوات الفصل.', group: 'مجاني' },
       { name: 'Google Certified Educator Level 1', provider: 'Google for Education', url: 'https://edu.google.com/intl/ALL_us/for-educators/certification-programs/product-expertise/educator-level1/', price: 'مدفوع · شهادة', cert: true, note: 'شهادة جوجل الرسمية للمعلم (Level 1) — امتحان مدفوع، والشهادة معترف بيها في المدارس الدولية.', group: 'مدفوع · شهادة معتمدة' },
       { name: 'Google for Education — كل الشهادات', provider: 'Google for Education', url: 'https://edu.google.com/for-educators/certification-programs/product-expertise/', price: 'حسب الشهادة', cert: true, note: 'نظرة على مسارات شهادات جوجل للمعلمين: Level 1 و2 وTrainer وInnovator.', group: 'مدفوع · شهادة معتمدة' },
@@ -14126,6 +14137,54 @@ https://api.example.com/v1
       { name: 'The Hacker News', url: 'https://thehackernews.com/', note: 'أسرع مصدر إخباري أمني — بيغطي الثغرات الكبيرة في نفس يوم ظهورها.' }
     ]
   };
+
+  /* --- أدوات ومصادر مفتوحة المصدر (ديسمبر ٢٠٢٦): جوه مجالاتها، مش في صفحة كل الأدوات --- */
+  (function () {
+    const add = (fieldId, entry) => {
+      const f = FIELDS.find(function (x) { return x.id === fieldId; });
+      if (f) f.courses = (f.courses || []).concat([entry]);
+    };
+    add('editing', C(
+      'autoclip — تقطيع فيديو طويل لكليبات قصيرة',
+      'GitHub · zhouxiaoka',
+      'https://github.com/zhouxiaoka/autoclip',
+      'مجاني · مفتوح المصدر', false,
+      'تطبيق ديسكتوب مفتوح المصدر (MIT) بيقطّع فيديو طويل لكليبات رأسية قصيرة مع كابشن وأغلفة، مكتوب بـPython. يشترط macOS على Apple Silicon أو ويندوز ١٠/١١ — مفيش نسخة لـIntel Mac — ومحتاج مفتاح AI بتاعك أو موديل محلي عبر Ollama أو LM Studio.',
+      'أدوات مفتوحة المصدر'
+    ));
+    add('ai', C(
+      'n8n nod — وكيل شخصي بيشتغل على جهازك',
+      'GitHub · n8n-io',
+      'https://github.com/n8n-io/nod',
+      'مجاني · مفتوح المصدر', false,
+      'تطبيق ديسكتوب مفتوح المصدر (Apache-2.0) من n8n: وكيل AI شخصي على جهازك، بيستخدم متصفحه في تنفيذ المهام وبيسألك قبل أي خطوة. TypeScript. لسه 0.x — بناءات ويندوز ١١ ولينكس معاينة، ومحتاج مفتاح AI أو تسجيل دخول ChatGPT.',
+      'أدوات مفتوحة المصدر'
+    ));
+    add('automation', C(
+      'n8n — أتمتة سير العمل بصريًا',
+      'GitHub · n8n-io',
+      'https://github.com/n8n-io/n8n',
+      'مجاني · مفتوح المصدر', false,
+      'منصة أتمتة سير عمل بصرية بأكتر من ٤٠٠ تكامل، TypeScript. الترخيص fair-code: جيت هب بيصنّفه Other مش ترخيص مفتوح المصدر قياسي، وده اللي لازم تعرفه قبل ما تعتمد عليه في شغل تجاري.',
+      'أدوات مفتوحة المصدر'
+    ));
+    add('graphic', C(
+      'hallmark — سكيل تصميم لأدوات الكود بالـAI',
+      'GitHub · Nutlope',
+      'https://github.com/Nutlope/hallmark',
+      'مجاني · مفتوح المصدر', false,
+      'سكيل تصميم لـClaude Code وCursor وCodex: بيبني صفحات من ٥٠ ثيم وبيرفض علامات تصميم الـAI المعروفة. متقدم — محتاج Node 18+ وأداة كود بالـAI، فخليه بعد الأساسيات.',
+      'متقدم · بعد الأساسيات'
+    ));
+    add('ai', C(
+      'anthropics/skills — مرجع Agent Skills',
+      'GitHub · Anthropic',
+      'https://github.com/anthropics/skills',
+      'مجاني · مفتوح المصدر', false,
+      'مجموعة Anthropic العامة لـAgent Skills مع المواصفة وتمبلت — مرجع متقدم بعد ما تفهم أساسيات الوكلاء. السكيلز الفردية Apache-2.0، ومفيش ملف ترخيص واحد للريبو كله.',
+      'متقدم · بعد الأساسيات'
+    ));
+  })();
 
   window.VOLTHUB_DATA = {
     fields: FIELDS,
