@@ -77,7 +77,7 @@
       'دم في البراز، نزول وزن، إسهال بالليل، أنيميا.'),
     D('التهاب الكبد الفيروسي', 'Viral hepatitis', 'جهاز هضمي / معدية',
       ['تعب', 'غثيان وفقدان شهية', 'اصفرار العين والجلد', 'بول غامق'],
-      'فيروسات A وE (أكل وميه ملوثة) و B وC (دم وسوائل الجسم).',
+      'فيروسات A و E (أكل وميه ملوثة) و B و C (دم وسوائل الجسم).',
       'أي اصفرار أو ارتفاع في إنزيمات الكبد لازم متابعة.',
       'تشوش، نزيف، انتفاخ بطن كبير.'),
     D('الصداع النصفي', 'Migraine', 'أعصاب',
@@ -537,7 +537,7 @@
       'دكتور بعد تشخيص'),
     R('مضادات الحموضة وحمض المعدة', 'Antacids / PPIs / H2 blockers', 'الحموضة والارتجاع وقرحة المعدة.', 'أوميبرازول، إيزوميبرازول، فاموتيدين، أملاح الألمنيوم والماغنسيوم',
       ['صداع', 'إسهال أو إمساك'],
-      ['الاستخدام الطويل من غير متابعة مش مناسب', 'ممكن تقلل امتصاص بعض المعادن وB12', 'أعراض زي صعوبة البلع أو نزول الوزن محتاجة كشف مش مجرد دواء'],
+      ['الاستخدام الطويل من غير متابعة مش مناسب', 'ممكن تقلل امتصاص بعض المعادن و B12', 'أعراض زي صعوبة البلع أو نزول الوزن محتاجة كشف مش مجرد دواء'],
       'الصيدلي والدكتور'),
     R('أدوية الضغط', 'Antihypertensives', 'خفض ضغط الدم المرتفع.', 'مثبطات الإنزيم المحول (ACE)، حاصرات مستقبلات الأنجيوتنسين (ARBs)، حاصرات بيتا، حاصرات قنوات الكالسيوم، مدرات البول',
       ['دوخة', 'كحة جافة (مع ACE)', 'تورم القدمين (مع بعض الأنواع)'],
@@ -1377,7 +1377,7 @@
         ${meds ? `<div class="ref-chips ref-forms" id="refForms"><button type="button" class="${state.form ? '' : 'on'}" data-form="">كل الأشكال</button>${FORM_GROUPS.filter(f => MEDS.some(m => m.forms.indexOf(f) !== -1)).map(f => `<button type="button" class="${state.form === f ? 'on' : ''}" data-form="${esc(f)}">${formIco(f, 'form-ico chipi')}${esc(f)}</button>`).join('')}</div>` : ''}
         ${(dis || meds) ? `<details class="ref-specbox"><summary id="refSpecSum">${meds ? 'المجموعة' : 'التخصص'}: <b>${esc(state.spec || 'الكل')}</b></summary><div class="ref-chips" id="refChips"><button type="button" class="${state.spec ? '' : 'on'}" data-spec="">${meds ? 'كل المجموعات' : 'كل التخصصات'}</button>${specs.map(s => `<button type="button" class="${state.spec === s ? 'on' : ''}" data-spec="${esc(s)}">${esc(s)}</button>`).join('')}</div></details>` : ''}
         <div id="refList" class="ref-list"></div>
-        <p class="ref-foot">مصادر عامة موثوقة للتوسع: <a href="https://medlineplus.gov/" target="_blank" rel="noopener">MedlinePlus</a> · <a href="https://www.nhs.uk/conditions/" target="_blank" rel="noopener">NHS Conditions</a> · <a href="https://www.msdmanuals.com/" target="_blank" rel="noopener">MSD Manual</a>. المحتوى مكتوب بشكل مبسّط، وراجعنا الأدوية المضافة مع MedlinePlus وNHS. والأسماء التجارية المصرية المضافة (لاميفين، أوراكيور، جارامايسين) راجعنا تركيزها على صفحات الشركات المنتجة وصيدليات مصرية.</p>
+        <p class="ref-foot">مصادر عامة موثوقة للتوسع: <a href="https://medlineplus.gov/" target="_blank" rel="noopener">MedlinePlus</a> · <a href="https://www.nhs.uk/conditions/" target="_blank" rel="noopener">NHS Conditions</a> · <a href="https://www.msdmanuals.com/" target="_blank" rel="noopener">MSD Manual</a>. المحتوى مكتوب بشكل مبسّط، وراجعنا الأدوية المضافة مع MedlinePlus و NHS. والأسماء التجارية المصرية المضافة (لاميفين، أوراكيور، جارامايسين) راجعنا تركيزها على صفحات الشركات المنتجة وصيدليات مصرية.</p>
       </section>`;
 
     const out = root.querySelector('#refList');
