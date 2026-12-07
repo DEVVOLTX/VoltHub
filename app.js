@@ -894,7 +894,14 @@
       '.ph-poster{margin:18px 0 10px;padding:12px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}',
       '.php-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}',
       '.php-cap{font-size:.82rem;line-height:1.7;color:var(--muted)}',
-      '.php-frame{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.38);transition:transform .18s ease,box-shadow .18s ease}',
+      '.php-frame{display:block;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#070b0e;min-height:120px;box-shadow:0 10px 28px rgba(0,0,0,.38);transition:transform .18s ease,box-shadow .18s ease}',
+      '.php-frame::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.035) 30%,rgba(0,212,232,.10) 50%,rgba(255,255,255,.035) 70%);background-size:200% 100%;animation:phpShimmer 1.5s linear infinite}',
+      '.php-frame.loaded::before,.php-frame.failed::before{display:none}',
+      '.php-frame.failed{display:grid;place-items:center;min-height:180px}',
+      '.php-frame.failed::after{content:"البوستر مش متاح دلوقتي";font-size:.82rem;color:var(--muted);padding:18px;text-align:center}',
+      '.php-frame img{display:block;width:100%;height:auto;position:relative;z-index:1;opacity:0;transition:opacity .35s ease}',
+      '.php-frame.loaded img{opacity:1}',
+      '@keyframes phpShimmer{from{background-position:200% 0}to{background-position:-200% 0}}',
       '.php-frame:hover,.php-frame:focus-visible{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.5);outline:none}',
       '.php-frame img{display:block;width:100%;height:auto}',
       '.php-foot{margin:9px 2px 0;font-size:.78rem;line-height:1.7;color:var(--muted);opacity:.85}',
@@ -908,11 +915,14 @@
     if (!p || !p.src) return '';
     ensurePosterCSS();
     const dim = (p.w && p.h) ? ` width="${p.w}" height="${p.h}"` : '';
+    const ar = (p.w && p.h) ? ` style="aspect-ratio:${p.w}/${p.h}"` : '';
     return `
         <figure class="ph-poster">
           <div class="php-head"><span class="pill">البوستر الأصلي</span>${p.caption ? `<span class="php-cap">${esc(p.caption)}</span>` : ''}</div>
-          <a class="php-frame" href="${esc(p.src)}" target="_blank" rel="noopener noreferrer" aria-label="افتح البوستر بحجمه الكامل">
-            <img src="${esc(p.src)}" alt="${esc(p.alt || '')}"${dim} loading="lazy" decoding="async">
+          <a class="php-frame" href="${esc(p.src)}" target="_blank" rel="noopener noreferrer" aria-label="افتح البوستر بحجمه الكامل"${ar}>
+            <img src="${esc(p.src)}" alt="${esc(p.alt || '')}"${dim} loading="lazy" decoding="async"
+                 onload="this.parentNode.classList.add('loaded')"
+                 onerror="this.parentNode.classList.add('failed');this.remove()">
           </a>
           ${p.note ? `<figcaption class="php-foot">${esc(p.note)}</figcaption>` : ''}
         </figure>`;
@@ -1792,8 +1802,10 @@
       if (!list || !list.length) return;
       if (!mergeCyberTools(list)) return;
       if (location.hash.indexOf('#/f/cyber') === 0) {
+        /* إعادة رسم الصفحة بعد ما القايمة توصل — من غير ما الصفحة ترجع لفوق */
         const y = window.scrollY;
-        route();
+        const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+        renderField('cyber', parts[2] || 'roadmap', parts[3] ? decodeURIComponent(parts[3]) : null);
         window.scrollTo({ top: y, behavior: 'auto' });
       }
     };
