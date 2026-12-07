@@ -14187,6 +14187,20 @@ https://api.example.com/v1
     ));
   })();
 
+  /* --- SAVIO Studio VO: تعليق صوتي عربي (طرف تالت) — في مجال الصوت/صناعة الأغاني --- */
+  (function () {
+    const f = FIELDS.find(function (x) { return x.id === 'music'; });
+    if (!f) return;
+    f.courses = (f.courses || []).concat([C(
+      'SAVIO Studio VO — تعليق صوتي عربي',
+      'SAVIO Studio (طرف تالت)',
+      'https://savio-vo-studio.ai.studio/',
+      'مفيش دفع ظاهر', false,
+      'منصة تعليق صوتي عربي على Google AI Studio: ١٢ لهجة، وأربع استوديوهات (كتب صوتية، بودكاست، تفريغ نصي، استنساخ صوت)، وسلايدرات للأداء. الدخول بحساب جوجل. مفيش شاشة دفع ظهرت وقت الفحص، لكن ده مش تأكيد إنها مجانية بالكامل — وزر المعاينة فضل «جاري تجهيز المعاينة» وما خلصش، فالتوليد نفسه مش متأكد منه.',
+      'أدوات صوتية'
+    )]);
+  })();
+
   window.VOLTHUB_DATA = {
     fields: FIELDS,
     icons: ICONS,
