@@ -1146,6 +1146,7 @@
             </div>` : ''}
             ${s.parts && s.parts.length ? partsHTML(s.parts) : ''}
             ${s.preview ? previewHTML(s.preview) : ''}
+            ${s.img ? `<figure class="s-stepimg" style="margin:12px 0 0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden;background:rgba(128,128,128,.05)"><img src="${esc(s.img.src)}" alt="${esc(s.img.alt || '')}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">${s.img.caption ? `<figcaption style="padding:8px 12px;font-size:.78rem;opacity:.72;line-height:1.6">${esc(s.img.caption)}</figcaption>` : ''}</figure>` : ''}
             ${s.video ? videoCard(s.video) : ''}
             ${s.yt && s.yt.length ? chansHTML(s.yt) : ''}
             ${s.kit && s.kit.length ? kitHTML(s.kit) : ''}
@@ -1746,96 +1747,116 @@
   }
 
   /* ---------- تاب أخبار وثغرات (مجال الأمن السيبراني) ---------- */
-  /* بيجيب أحدث الثغرات من NVD API لحظة فتح الصفحة (NVD بيسمح بالـCORS)،
-     ولو الفيتش فشل أو الشبكة قطعت بيظهر الاحتياطي المحفوظ في data.js. */
-  function sevColor(s) {
-    if (s === 'CRITICAL') return '#ff4d6d';
-    if (s === 'HIGH') return '#ff9f43';
-    if (s === 'MEDIUM') return '#ffd166';
-    if (s === 'LOW') return '#7bd88f';
-    return 'rgba(128,128,128,.9)';
+  /* القسم بيقرا assets/cyber-news.json أول ما يتفتح — مش من data.js.
+     التحديث بعد كده = رفع ملف الـjson لوحده. الملف مش في precache الـsw
+     عشان التحديث يبان على طول، ولو الـfetch فشل بنجيب آخر نسخة من الكاش. */
+  const NEWS_URL = './assets/cyber-news.json';
+  const NEWS_CACHE = 'vh-news-v1';
+  const NEWS_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const newsDate = (iso) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    const d = parseInt(m[3], 10), mo = NEWS_MONTHS[parseInt(m[2], 10) - 1];
+    return mo ? (d + ' ' + mo + ' ' + m[1]) : String(iso);
+  };
+  /* أي كلمة إنجليزي بين علامتين ` باك تيك بتطلع معزولة LTR جوه النص العربي */
+  function newsFmt(v) {
+    return String(v == null ? '' : v).split('`').map(function (part, i) {
+      return i % 2
+        ? '<span dir="ltr" style="unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;opacity:.95">' + esc(part) + '</span>'
+        : esc(part);
+    }).join('');
   }
-  function vulnCard(v) {
-    const sev = v.sev || '';
+  const NEWS_SEV = { 'عالي': '#ff4d6d', 'متوسط': '#ffd166', 'منخفض': '#7bd88f' };
+  function newsCard(it) {
+    const sev = String(it.severity || '').trim();
+    const color = NEWS_SEV[sev] || 'rgba(128,128,128,.75)';
     const badge = sev
-      ? `<span class="course-badge" style="color:#0b0e14;background:${sevColor(sev)};font-weight:700">${esc(sev)}${v.score ? ' ' + esc(v.score) : ''}</span>`
-      : '<span class="course-badge part">ثغرة</span>';
-    return `
-      <a class="course" href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer">
-        <div class="course-top">${badge}<span class="course-cert">${esc(v.date || '')}</span></div>
-        <h3 dir="ltr" style="text-align:start">${esc(v.id)}</h3>
-        <div class="course-prov" dir="ltr" style="text-align:start">${esc(v.title && v.title.indexOf(v.id) === 0 ? v.title.slice(v.id.length + 3) : (v.title || ''))}</div>
-        <p dir="ltr" style="text-align:start">${esc(v.note || '')}</p>
-        <span class="course-go">افتح في NVD ←</span>
-      </a>`;
+      ? '<span dir="rtl" style="background:' + color + ';color:#0b0e14;font-weight:700;font-size:.72rem;padding:3px 9px;border-radius:999px;white-space:nowrap">' + esc(sev)
+        + (it.score ? ' <span dir="ltr" style="unicode-bidi:isolate;opacity:.85">' + esc(String(it.score)) + '</span>' : '') + '</span>'
+      : '';
+    const line = (label, val) => val
+      ? '<p style="margin:0 0 5px;font-size:.86rem;line-height:1.85;opacity:.92"><b style="opacity:.72;font-weight:600">' + label + ':</b> ' + newsFmt(val) + '</p>'
+      : '';
+    return ''
+      + '<article dir="rtl" style="border:1px solid rgba(128,128,128,.22);border-radius:14px;padding:14px 16px;background:rgba(128,128,128,.05)">'
+      +   '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
+      +     '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + badge
+      +       (it.date ? '<span style="font-size:.72rem;opacity:.65">' + esc(newsDate(it.date)) + '</span>' : '')
+      +       (it.cve ? '<span dir="ltr" style="unicode-bidi:isolate;font-size:.72rem;opacity:.85;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">' + esc(it.cve) + '</span>' : '')
+      +     '</div>'
+      +     (it.product ? '<span style="font-size:.72rem;opacity:.62;text-align:end">' + esc(it.product) + '</span>' : '')
+      +   '</div>'
+      +   '<h3 style="margin:9px 0 7px;font-size:1rem;line-height:1.65">' + newsFmt(it.title) + '</h3>'
+      +   line('إيه المشكلة', it.problem)
+      +   line('مين متأثر', it.affected)
+      +   line('تعمل إيه', it.action)
+      +   (it.source_url ? '<a class="res" style="margin-top:8px;display:inline-block" href="' + esc(it.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.source_name || 'المصدر الرسمي') + ' ←</a>' : '')
+      + '</article>';
   }
   function renderNews(root, f) {
-    const N = D.cyberNews || { static: [], sources: [] };
-    const statics = N.static || [];
-    const sources = N.sources || [];
+    const N = D.cyberNews || {};
+    const fallbackSources = (N.sources || []);
     root.innerHTML = `
       <section class="courses-block">
-        <div class="sec-head"><h2>أحدث الثغرات</h2><p id="newsState">بيتم التحديث من NVD…</p><div class="rule"></div></div>
-        <div class="course-grid" id="newsGrid"></div>
+        <div class="sec-head"><h2>آخر الثغرات والأخبار</h2><p id="newsState">بيتم التحميل…</p><div class="rule"></div></div>
+        <div id="newsGrid" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(440px,1fr))"></div>
       </section>
-      <section class="books-block">
+      <section class="books-block" id="newsSources"></section>`;
+
+    const grid = document.getElementById('newsGrid');
+    const state = document.getElementById('newsState');
+    const srcBox = document.getElementById('newsSources');
+    if (!grid || !state) return;
+
+    const drawSources = (sources) => {
+      if (!srcBox || !sources || !sources.length) return;
+      srcBox.innerHTML = `
         <div class="sec-head"><h2>مصادر تتابع منها</h2><p>${sources.length} مصدر رسمي · بتتفتح من الموقع الرسمي</p><div class="rule"></div></div>
         <div class="book-list">
           ${sources.map(s => `
             <article class="book">
               <div class="book-head"><h3>${esc(s.name)}</h3></div>
-              <p>${esc(s.note)}</p>
+              <p>${esc(s.note || '')}</p>
               <a class="res" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">افتح المصدر</a>
             </article>`).join('')}
-        </div>
-      </section>`;
-
-    const grid = document.getElementById('newsGrid');
-    const state = document.getElementById('newsState');
-    if (!grid || !state) return;
-    const paint = (items, live) => {
-      grid.innerHTML = items.map(vulnCard).join('');
-      state.textContent = live
-        ? 'بيانات NVD لحظية · آخر تحديث ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' · الثغرات اللي اتعدّلت في آخر ٧ أيام'
-        : 'الشبكة مش متاحة دلوقتي — دي قايمة محفوظة من ' + (N.source || 'CISA KEV') + ' بتاريخ ' + (N.asOf || '') + ' · افتح المصادر تحت للمتابعة';
+        </div>`;
     };
-    paint(statics, false);
+    drawSources(fallbackSources);
 
-    const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    const timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
-    const opt = ctl ? { signal: ctl.signal } : {};
-    const base = 'https://services.nvd.nist.gov/rest/json/cves/2.0';
-    const end = new Date();
-    const start = new Date(end.getTime() - 7 * 24 * 3600 * 1000);
-    const iso = d => d.toISOString().replace(/\.\d{3}Z$/, '.000');
-    const win = '&noRejected&lastModStartDate=' + encodeURIComponent(iso(start)) + '&lastModEndDate=' + encodeURIComponent(iso(end));
-    const pick = j => (j.vulnerabilities || []).map(function (x) {
-      const c = x.cve, m = c.metrics || {};
-      let sev = '', score = '';
-      ['cvssMetricV40', 'cvssMetricV31', 'cvssMetricV30', 'cvssMetricV2'].forEach(function (k) {
-        if (!sev && m[k] && m[k][0]) { const dd = m[k][0].cvssData || {}; sev = dd.baseSeverity || ''; score = dd.baseScore || ''; }
-      });
-      const en = (c.descriptions || []).filter(function (dd) { return dd.lang === 'en'; })[0];
-      return { id: c.id, date: (c.published || '').slice(0, 10), sev: sev, score: score, title: '', note: en ? en.value : '' };
-    }).filter(function (v) { return v.note && v.note.indexOf('Rejected') === -1; });
+    const empty = () => {
+      state.textContent = 'التحديث القادم قريب';
+      grid.innerHTML = '<div dir="rtl" style="grid-column:1/-1;border:1px dashed rgba(128,128,128,.35);border-radius:14px;padding:24px 18px;text-align:center">'
+        + '<div style="font-size:.88rem;opacity:.8;line-height:1.9">القسم بيقرا ملف الأخبار أول ما يتفتح — أول ما ينزل تحديث جديد هيظهر هنا لوحده.</div>'
+        + '</div>';
+    };
 
-    fetch(base + '?resultsPerPage=1' + win, opt)
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        const total = j.totalResults || 0;
-        const si = Math.max(0, total - 40);
-        return fetch(base + '?resultsPerPage=40&startIndex=' + si + win, opt).then(function (r) { return r.json(); });
-      })
-      .then(function (j) {
-        clearTimeout(timer);
-        const items = pick(j).reverse().slice(0, 12);
-        if (items.length) paint(items, true);
-        else state.textContent = 'NVD رجّع نتيجة فاضية دلوقتي — دي قايمة محفوظة من ' + (N.source || 'CISA KEV') + ' بتاريخ ' + (N.asOf || '');
-      })
-      .catch(function () {
-        clearTimeout(timer);
-        state.textContent = 'تعذّر التحديث من NVD (شبكة أو حجب) — دي قايمة محفوظة من ' + (N.source || 'CISA KEV') + ' بتاريخ ' + (N.asOf || '') + ' · افتح المصادر تحت للمتابعة';
-      });
+    const paint = (j, fromCache) => {
+      const items = ((j && j.items) || []).filter(it => it && it.title).slice(0, 8);
+      if (!items.length) { empty(); return; }
+      grid.innerHTML = items.map(newsCard).join('');
+      const stamp = j.updated ? newsDate(j.updated) : '';
+      const n = items.length;
+      const word = n === 1 ? 'ثغرة' : n === 2 ? 'ثغرتين' : n <= 10 ? 'ثغرات' : 'ثغرة';
+      state.textContent = (stamp ? 'آخر تحديث ' + stamp + ' · ' : '') + n + ' ' + word
+        + (j.source ? ' · ' + j.source : '') + (fromCache ? ' · من الكاش (مفيش نت)' : '');
+      if (j.sources && j.sources.length) drawSources(j.sources);
+    };
+
+    const fromCache = () => (window.caches
+      ? caches.match(NEWS_URL, { ignoreSearch: true }).then(r => (r ? r.json() : null)).catch(() => null)
+      : Promise.resolve(null));
+    const saveCache = (j) => {
+      try {
+        if (!window.caches) return;
+        caches.open(NEWS_CACHE).then(c => c.put(NEWS_URL, new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json; charset=utf-8' } }))).catch(() => {});
+      } catch (e) {}
+    };
+
+    fetch(NEWS_URL, { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(j => { saveCache(j); paint(j, false); })
+      .catch(() => fromCache().then(j => { if (j) paint(j, true); else empty(); }));
   }
 
   /* ---------- صفحة من أنا ---------- */

@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-07.08';
+const VERSION = '2026-12-07.11';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -44,6 +44,17 @@ const SHELL = [
   './assets/gym-day1-poster.webp',
   './assets/gym-day2-poster.webp',
   './assets/gym-day3-poster.webp',
+  './assets/lab-values-poster.webp',
+  './assets/security/card-01.png',
+  './assets/security/card-02.png',
+  './assets/security/card-03.png',
+  './assets/security/card-04.png',
+  './assets/security/card-05.png',
+  './assets/security/card-06.png',
+  './assets/security/card-07.png',
+  './assets/security/card-08.png',
+  './assets/security/card-09.png',
+  './assets/security/card-10.png',
   './projects/lyrics/index.html',
   './projects/lyrics/style.css',
   './projects/lyrics/script.js',
@@ -98,6 +109,10 @@ self.addEventListener('fetch', (event) => {
 
   /* الـAPI (حالة الطلب وبيانات الأدمن): مبتتخزنش أبدًا */
   if (url.pathname.indexOf('/api/') === 0) return;
+
+  /* ملف أخبار الأمن السيبراني: بيتقرا من الشبكة على طول عشان التحديث يبان
+     من غير نسخة جديدة من الموقع — والكاش الاحتياطي بيديره app.js لوحده */
+  if (url.pathname.indexOf('/assets/cyber-news.json') !== -1) return;
 
   /* ملفات PDF والملفات المرفوعة: مبتتخزنش في كاش التطبيق (حجمها كبير ومحتاجينها دايمًا آخر نسخة) */
   if (url.pathname.indexOf('/files/') !== -1 || /\.pdf$/i.test(url.pathname)) return;
