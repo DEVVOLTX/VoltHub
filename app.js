@@ -1746,6 +1746,69 @@
     root.innerHTML = coursesHTML + booksHTML;
   }
 
+  /* ---------- أدوات الأمن الجديدة (ملف JSON لوحده) ---------- */
+  /* القايمة بتتقرا من assets/cyber-tools.json وبتتضاف لمرحلة «أدوات بتطلع كل يوم»
+     قبل الرسم. التحديث بعد كده = رفع الملف لوحده، من غير ما تلمس data.js.
+     لو الـfetch فشل، المرحلة بتفضل زي ما هي في data.js ومفيش أي أثر للخطأ. */
+  const CTOOLS_URL = './assets/cyber-tools.json';
+  const CTOOLS_CACHE = 'vh-cyber-tools-v1';
+  const CTOOLS_PHASE = 'أدوات بتطلع كل يوم';
+  let ctoolsTried = false;
+
+  function mergeCyberTools(list) {
+    const f = fieldById('cyber');
+    if (!f || !list || !list.length) return false;
+    const pi = (f.phases || []).findIndex(p => p.title === CTOOLS_PHASE);
+    if (pi < 0) return false;
+    const ph = f.phases[pi];
+    ph.steps = ph.steps || [];
+    let added = false;
+    list.forEach(it => {
+      if (!it || !it.title) return;
+      if (ph.steps.some(s => s.title === it.title)) return;
+      const st = {
+        id: 'cyber:tools:' + it.title,
+        title: it.title,
+        desc: it.desc || '',
+        time: it.time || 'أداة',
+        links: (it.links || []).filter(l => l && l.url),
+        fieldId: 'cyber',
+        phaseTitle: ph.title,
+        phaseIndex: pi,
+        order: ph.steps.length
+      };
+      if (it.lines && it.lines.length) st.explain = { lines: it.lines };
+      ph.steps.push(st);
+      added = true;
+    });
+    return added;
+  }
+
+  function loadCyberTools() {
+    if (ctoolsTried) return;
+    ctoolsTried = true;
+    const apply = (json) => {
+      const list = json && (json.tools || json.items);
+      if (!list || !list.length) return;
+      if (!mergeCyberTools(list)) return;
+      if (location.hash.indexOf('#/f/cyber') === 0) {
+        const y = window.scrollY;
+        route();
+        window.scrollTo({ top: y, behavior: 'auto' });
+      }
+    };
+    fetch(CTOOLS_URL, { cache: 'no-store' })
+      .then(r => (r && r.ok ? r.json() : null))
+      .then(json => {
+        if (json) { apply(json); return; }
+        throw new Error('no json');
+      })
+      .catch(() => {
+        if (typeof caches === 'undefined' || !caches.open) return;
+        caches.open(CTOOLS_CACHE).then(c => c.match(CTOOLS_URL)).then(hit => (hit ? hit.json() : null)).then(apply).catch(() => {});
+      });
+  }
+
   /* ---------- تاب أخبار وثغرات (مجال الأمن السيبراني) ---------- */
   /* القسم بيقرا assets/cyber-news.json أول ما يتفتح — مش من data.js.
      التحديث بعد كده = رفع ملف الـjson لوحده. الملف مش في precache الـsw
@@ -4176,6 +4239,7 @@
   }
 
   window.addEventListener('hashchange', route);
+  loadCyberTools();
 
   document.addEventListener('DOMContentLoaded', () => {
     const top = document.getElementById('topSearch');

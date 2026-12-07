@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-07.11';
+const VERSION = '2026-12-07.12';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -113,6 +113,10 @@ self.addEventListener('fetch', (event) => {
   /* ملف أخبار الأمن السيبراني: بيتقرا من الشبكة على طول عشان التحديث يبان
      من غير نسخة جديدة من الموقع — والكاش الاحتياطي بيديره app.js لوحده */
   if (url.pathname.indexOf('/assets/cyber-news.json') !== -1) return;
+
+  /* ملف أدوات الأمن الجديدة: نفس القاعدة — من الشبكة على طول عشان
+     إضافة أداة جديدة تبان من غير نسخة جديدة من الموقع */
+  if (url.pathname.indexOf('/assets/cyber-tools.json') !== -1) return;
 
   /* ملفات PDF والملفات المرفوعة: مبتتخزنش في كاش التطبيق (حجمها كبير ومحتاجينها دايمًا آخر نسخة) */
   if (url.pathname.indexOf('/files/') !== -1 || /\.pdf$/i.test(url.pathname)) return;
