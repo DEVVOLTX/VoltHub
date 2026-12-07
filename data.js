@@ -10197,6 +10197,7 @@ https://api.example.com/v1
         { name: 'OpenStax: Principles of Accounting', provider: 'OpenStax', url: 'https://openstax.org/details/books/principles-accounting', price: 'مجاني', cert: false, note: 'محاسبة من الصفر: قيود ودفاتر وقوائم مالية.' },
         { name: 'SBA — إدارة الأعمال الصغيرة', provider: 'SBA', url: 'https://www.sba.gov', price: 'مجاني', cert: false, note: 'أدلة مجانية في التخطيط والتسعير والتسجيل والسوق.' },
         { name: 'OpenStax: Principles of Management', provider: 'OpenStax', url: 'https://openstax.org/details/books/principles-management', price: 'مجاني', cert: false, note: 'إدارة وتنظيم وخطط نمو.' },
+        { name: 'نموذج تسعير المنتجات (Excel)', provider: 'دفترة (Daftra)', url: 'https://www.daftra.com/templates/%D9%86%D9%85%D9%88%D8%B0%D8%AC-%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA', price: 'مجاني', cert: false, note: 'ملف Excel جاهز لحساب تكلفة المنتج وسعر البيع وهامش الربح — تحميل مجاني من دفترة.' },
       ],
       videos: [
         [0, 0, 'yYX4bvQSqbo', 'ACCOUNTING BASICS: a Guide to (Almost) Everything', 'Accounting Stuff'],
@@ -10613,7 +10614,7 @@ https://api.example.com/v1
       { name: 'Woodworking & Carpentry Masterclass: Beginner To Advanced', provider: 'Udemy', url: 'https://www.udemy.com/course/woodworking-carpentry-masterclass/', price: 'مدفوع · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'شهادة إتمام Udemy · السعر المعروض على صفحة الكورس وقت الفحص $89.99 (٤ ديسمبر ٢٠٢٦) — أسعار Udemy بتتغير بالعروض، فاتأكد من الصفحة قبل الشراء' },
       { name: 'Woodworking for Beginners', provider: 'Udemy', url: 'https://www.udemy.com/course/woodworking-for-beginners/', price: 'مجاني · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'شهادة إتمام Udemy · الكورس مجاني وقت الفحص (٤ ديسمبر ٢٠٢٦) — Udemy بيسيب كورسات مجانية فترة وبيتغير السعر، فاتأكد من الصفحة' },
     ],
-    'merchant': ['pricing', 
+    'merchant': [
       { name: 'Understanding Agribusiness, Value Chains and Consumers', provider: 'edX · AdelaideX', url: 'https://www.edx.org/learn/agribusiness/university-of-adelaide-understanding-agribusiness-value-chains-and-consumers-in-global-food-systems', price: 'مجاني · شهادة مدفوعة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'شهادة edX موثقة بـ$149 · الدراسة مجانية والامتحان المدفوع هو اللي بيطلع الشهادة (سعر صفحة edX وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
       { name: 'Business Foundations (Wharton)', provider: 'Coursera', url: 'https://www.coursera.org/specializations/wharton-business-foundations', price: 'مجاني · شهادة مدفوعة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'شهادة Coursera · مشمول في Coursera Plus بـ$59/شهر، أو اشتراك الكورس من $49 لـ$79/شهر (أسعار صفحة Coursera وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
     ],
