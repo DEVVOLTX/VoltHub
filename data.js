@@ -15646,7 +15646,1011 @@ https://api.example.com/v1
     }
    ]
   }
+ ,
+{
+ "id": "js",
+ "name": "JavaScript",
+ "sub": "ملخص شامل لأهم المفاهيم",
+ "parts": [
+  {
+   "n": 1,
+   "title": "الأساسيات",
+   "take": "المتغيرات وأنواع البيانات والمؤثرات — أساس كل سطر JavaScript",
+   "panels": [
+    {
+     "n": 1,
+     "t": "ما هو JavaScript ؟",
+     "en": "",
+     "blocks": [
+      {
+       "t": "boxes",
+       "items": [
+        {
+         "h": "HTML",
+         "v": "هيكل الصفحة"
+        },
+        {
+         "h": "CSS",
+         "v": "الشكل والتنسيق"
+        },
+        {
+         "h": "JavaScript",
+         "v": "التفاعل والوظائف"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "t": "المتغيرات",
+     "en": "Variables",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "let name = \"Amr\";\nconst age = 17;\nvar city = \"Damanhur\";"
+      },
+      {
+       "t": "lbl",
+       "x": "مثال:"
+      },
+      {
+       "t": "code",
+       "x": "let score = 90;\nscore = 95;"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "t": "أنواع البيانات",
+     "en": "Data Types",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "let name = \"Amr\"; // String\nlet age = 17; // Number\nlet active = true; // Boolean\nlet x = null; // Null\nlet y; // Undefined"
+      },
+      {
+       "t": "lbl",
+       "x": "أيضاً:"
+      },
+      {
+       "t": "code",
+       "x": "let user = { name: \"Amr\" }; // Object\nlet numbers = [1, 2, 3]; // Array"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "t": "المؤثرات",
+     "en": "Operators",
+     "blocks": [
+      {
+       "t": "lbl",
+       "x": "حسابية:"
+      },
+      {
+       "t": "note",
+       "x": "+   -   *   /   %"
+      },
+      {
+       "t": "code",
+       "x": "let x = 10, y = 3;\nconsole.log(x % y); // 1"
+      },
+      {
+       "t": "lbl",
+       "x": "مقارنة:"
+      },
+      {
+       "t": "note",
+       "x": "==   ===   !=   !==\n>   <   >=   <="
+      },
+      {
+       "t": "note",
+       "x": "أفضل استخدام: === و !=="
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "التحكم والدوال",
+   "take": "الشروط تفرّع المسار، والحلقات تكرره، والدوال تجمعه.",
+   "panels": [
+    {
+     "n": 5,
+     "t": "الشروط",
+     "en": "Conditions",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "let age = 18;\nif (age >= 18) {\n console.log(\"Adult\");\n} else {\n console.log(\"Young\");\n}"
+      },
+      {
+       "t": "lbl",
+       "x": "else if:"
+      },
+      {
+       "t": "code",
+       "x": "if (grade >= 90) { ... }\nelse if (grade >= 80) { ... }\nelse { ... }"
+      },
+      {
+       "t": "lbl",
+       "x": "Ternary Operator:"
+      },
+      {
+       "t": "code",
+       "x": "let result = age >= 18 ? \"Adult\" : \"Young\";"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "t": "switch",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "let day = \"Saturday\";\nswitch (day) {\n case \"Saturday\":\n console.log(\"Study\");\n break;\n case \"Sunday\":\n console.log(\"Rest\");\n break;\n default:\n console.log(\"Unknown\");\n}"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "t": "الحلقات",
+     "en": "Loops",
+     "blocks": [
+      {
+       "t": "lbl",
+       "x": "for:"
+      },
+      {
+       "t": "code",
+       "x": "for (let i = 0; i < 5; i++) {\n console.log(i);\n}"
+      },
+      {
+       "t": "lbl",
+       "x": "while:"
+      },
+      {
+       "t": "code",
+       "x": "let i = 0;\nwhile (i < 5) {\n console.log(i);\n i++;\n}"
+      },
+      {
+       "t": "lbl",
+       "x": "do...while:"
+      },
+      {
+       "t": "code",
+       "x": "let i = 0;\ndo { console.log(i); i++; }\nwhile (i < 5);"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "t": "الدوال",
+     "en": "Functions",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "function sayHello() {\n console.log(\"Hello!\");\n}\nsayHello();"
+      },
+      {
+       "t": "lbl",
+       "x": "with parameters:"
+      },
+      {
+       "t": "code",
+       "x": "function add(a, b) {\n return a + b;\n}\nconsole.log(add(5, 3));"
+      },
+      {
+       "t": "lbl",
+       "x": "Arrow Function:"
+      },
+      {
+       "t": "code",
+       "x": "const add = (a, b) => a + b;"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "البيانات و DOM",
+   "take": "المصفوفات والكائنات والنصوص — و DOM يوصلها بالصفحة.",
+   "panels": [
+    {
+     "n": 9,
+     "t": "المصفوفات",
+     "en": "Arrays",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "let fruits = [\"Apple\", \"Banana\", \"Orange\"];\nfruits.push(\"Mango\"); // إضافة\nfruits.pop(); // حذف الأخير\nfruits.shift(); // حذف الأول\nfruits.unshift(\"Kiwi\"); // إضافة في البداية\nconsole.log(fruits.length);"
+      },
+      {
+       "t": "lbl",
+       "x": "map:"
+      },
+      {
+       "t": "code",
+       "x": "let doubled = numbers.map(x => x * 2);"
+      },
+      {
+       "t": "lbl",
+       "x": "filter:"
+      },
+      {
+       "t": "code",
+       "x": "let even = numbers.filter(x => x % 2 === 0);"
+      },
+      {
+       "t": "lbl",
+       "x": "forEach:"
+      },
+      {
+       "t": "code",
+       "x": "numbers.forEach(x => console.log(x));"
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "t": "الكائنات",
+     "en": "Objects",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "const user = {\n name: \"Amr\",\n age: 17,\n country: \"Egypt\"\n};"
+      },
+      {
+       "t": "code",
+       "x": "console.log(user.name);\nconsole.log(user[\"age\"]);"
+      },
+      {
+       "t": "code",
+       "x": "user.age = 18;"
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "t": "السلاسل النصية",
+     "en": "Strings",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "let name = \"Amr Essam\";\nname.length\nname.toUpperCase()\nname.toLowerCase()\nname.includes(\"Amr\")\nname.startsWith(\"A\")\nname.endsWith(\"m\")"
+      },
+      {
+       "t": "lbl",
+       "x": "Template Literals:"
+      },
+      {
+       "t": "code",
+       "x": "console.log(`Hello ${name}`);"
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "t": "DOM",
+     "en": "",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "الـ DOM يسمح لـ JavaScript بالتحكم في عناصر HTML."
+      },
+      {
+       "t": "code",
+       "x": "<h1 id=\"title\">Hello</h1>\ntitle.textContent = \"Hello Amr\";"
+      },
+      {
+       "t": "lbl",
+       "x": "اختيار العناصر:"
+      },
+      {
+       "t": "code",
+       "x": "document.getElementById(\"id\");\ndocument.querySelector(\".class\");\ndocument.querySelector(\"#id\");\ndocument.querySelectorAll(\"p\");"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "التفاعل مع الصفحة",
+   "take": "الأحداث والإدخال هما بداية أي تفاعل حقيقي.",
+   "panels": [
+    {
+     "n": 13,
+     "t": "CSS",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "title.style.color = \"red\";\ntitle.style.fontSize = \"40px\";"
+      },
+      {
+       "t": "lbl",
+       "x": "أو باستخدام Class:"
+      },
+      {
+       "t": "code",
+       "x": "title.classList.add(\"active\");\ntitle.classList.remove(\"active\");\ntitle.classList.toggle(\"active\");"
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "t": "الأحداث",
+     "en": "Events",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "<button id=\"btn\">Click</button>\nconst btn = document.getElementById(\"btn\");\nbtn.addEventListener(\"click\", () => {\n alert(\"Hello!\");\n});"
+      },
+      {
+       "t": "lbl",
+       "x": "أحداث مشهورة:"
+      },
+      {
+       "t": "chips",
+       "items": [
+        "click",
+        "submit",
+        "input",
+        "change",
+        "mouseover",
+        "keydown",
+        "keyup",
+        "load"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "t": "الإدخال",
+     "en": "Input",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "<input id=\"username\">\nconst input = document.getElementById(\"username\");\nconsole.log(input.value);"
+      },
+      {
+       "t": "note",
+       "x": "input.value بيرجع اللي المستخدم كتبه جوه الحقل."
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "t": "JSON",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "const user = { name: \"Amr\", age: 17 };\nconst json = JSON.stringify(user);\nconst object = JSON.parse(json);"
+      },
+      {
+       "t": "note",
+       "x": "JSON.stringify بيحوّل الكائن لنص، و JSON.parse بيرجّع النص كائن تاني."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "التخزين والطلبات",
+   "take": "Local Storage و Fetch و Async/Await — كلام الموقع مع العالم.",
+   "panels": [
+    {
+     "n": 17,
+     "t": "Local Storage",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "localStorage.setItem(\"name\", \"Amr\");\nlocalStorage.getItem(\"name\");\nlocalStorage.removeItem(\"name\");\nlocalStorage.clear();"
+      }
+     ]
+    },
+    {
+     "n": 18,
+     "t": "Async / Await",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "async function getData() {\n const response = await fetch(\"https://api.example.com\");\n const data = await response.json();\n console.log(data);\n}"
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "t": "Fetch API",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "fetch(\"https://example.com/api\")\n .then(res => res.json())\n .then(data => console.log(data))\n .catch(err => console.log(err));"
+      },
+      {
+       "t": "note",
+       "x": "بتشتغل .then لما الطلب ينجح، و .catch لما يحصل خطأ."
+      }
+     ]
+    },
+    {
+     "n": 20,
+     "t": "أهم إضافات ES6",
+     "en": "",
+     "blocks": [
+      {
+       "t": "chips",
+       "items": [
+        "Arrow Functions",
+        "let / const",
+        "Template Literals",
+        "Destructuring",
+        "Spread Operator",
+        "Rest Operator",
+        "Modules",
+        "Classes",
+        "Promises",
+        "async / await"
+       ]
+      },
+      {
+       "t": "lbl",
+       "x": "اختياري / متقدم — Destructuring:"
+      },
+      {
+       "t": "code",
+       "x": "const { name, age } = user;\nconst a = [1, 2, 3];\nconst b = [...a, 4, 5];"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "خطة المذاكرة",
+   "take": "«الممارسة تصنع الفرق .. مش بس المذاكرة»",
+   "panels": [
+    {
+     "n": 21,
+     "t": "الترتيب الأساسي للمذاكرة",
+     "en": "",
+     "blocks": [
+      {
+       "t": "chips",
+       "items": [
+        "1المتغيرات",
+        "2أنواع البيانات",
+        "3المؤثرات",
+        "4الشروط",
+        "5الحلقات",
+        "6الدوال",
+        "7المصفوفات",
+        "8الكائنات",
+        "9DOM",
+        "10الأحداث",
+        "11JSON",
+        "12Local Storage",
+        "13Fetch / API",
+        "14Async / Await",
+        "15ES6+"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "t": "نصيحة مهمة",
+     "en": "",
+     "blocks": [
+      {
+       "t": "chk",
+       "items": [
+        "لا تحفظ الأكواد فقط.",
+        "اكتب الكود بيدك.",
+        "اعمل مشاريع صغيرة."
+       ]
+      },
+      {
+       "t": "lbl",
+       "x": "مثل:"
+      },
+      {
+       "t": "note",
+       "x": "Calculator → To-Do List\nQuiz → Weather App → API Project"
+      }
+     ]
+    }
+   ]
+  }
  ]
+},
+{
+ "id": "python",
+ "name": "Python",
+ "sub": "ملخص شامل لأهم المفاهيم",
+ "parts": [
+  {
+   "n": 1,
+   "title": "الأساسيات",
+   "take": "المتغيرات وأنواع البيانات والعمليات — أساس كل سطر Python",
+   "panels": [
+    {
+     "n": 1,
+     "t": "ما هو Python ؟",
+     "en": "",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Python هي لغة برمجة عالية المستوى تستخدم في مجالات كثيرة مثل: تطوير الويب - تحليل البيانات - الذكاء الاصطناعي - البرمجة العلمية - الأتمتة ... وغيرها."
+      },
+      {
+       "t": "lbl",
+       "x": "مميزاتها:"
+      },
+      {
+       "t": "chk",
+       "items": [
+        "بسيطة وسهلة التعلم",
+        "مرنة وقابلة للتوسع",
+        "مجتمع ضخم ودعم ممتاز"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "Python = Simple + Powerful"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "t": "المتغيرات",
+     "en": "Variables",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "name = \"Amr\"\nage = 17\nis_student = True\npi = 3.14"
+      },
+      {
+       "t": "lbl",
+       "x": "لا نحتاج لتحديد نوع البيانات (لغة ديناميكية)"
+      },
+      {
+       "t": "p",
+       "x": "لا تستخدم كلمات محجوزة\nأسماء المتغيرات يجب أن تكون واضحة ومعبرة"
+      },
+      {
+       "t": "lbl",
+       "x": "مثال:"
+      },
+      {
+       "t": "code",
+       "x": "name = \"Python\""
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "t": "أنواع البيانات",
+     "en": "Data Types",
+     "blocks": [
+      {
+       "t": "table",
+       "rows": [
+        [
+         "int",
+         "أعداد صحيحة — 10"
+        ],
+        [
+         "float",
+         "أعداد عشرية — 3.14"
+        ],
+        [
+         "str",
+         "نصوص — \"Hello\""
+        ],
+        [
+         "bool",
+         "قيم منطقية — True / False"
+        ],
+        [
+         "list",
+         "قائمة — [1, 2, 3]"
+        ],
+        [
+         "tuple",
+         "ثابتة — (1, 2, 3)"
+        ],
+        [
+         "dict",
+         "قاموس — {\"a\": 1}"
+        ],
+        [
+         "set",
+         "مجموعة — {1, 2, 3}"
+        ],
+        [
+         "None",
+         "لا شيء — None"
+        ]
+       ]
+      },
+      {
+       "t": "lbl",
+       "x": "لمعرفة النوع: type()"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "t": "العمليات",
+     "en": "Operators",
+     "blocks": [
+      {
+       "t": "boxes",
+       "items": [
+        {
+         "h": "حسابية",
+         "v": "+ - * / // % **"
+        },
+        {
+         "h": "مقارنة",
+         "v": "== != > < >= <="
+        },
+        {
+         "h": "منطقية",
+         "v": "and or not"
+        },
+        {
+         "h": "إسناد",
+         "v": "= += -= *= /= ..."
+        }
+       ]
+      },
+      {
+       "t": "lbl",
+       "x": "استخدم == للمقارنة وليس ="
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "التحكم والدوال",
+   "take": "الشروط تفرّع المسار، والحلقات تكرره، والدوال تجمعه.",
+   "panels": [
+    {
+     "n": 5,
+     "t": "الشروط",
+     "en": "Conditions",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "age = 18\nif age >= 18:\n print(\"Adult\")\nelif age >= 13:\n print(\"Teenager\")\nelse:\n print(\"Young\")"
+      },
+      {
+       "t": "lbl",
+       "x": "يمكن استخدام"
+      },
+      {
+       "t": "p",
+       "x": "and or not"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "t": "الحلقات",
+     "en": "Loops",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "for i in range(5):\n print(i)"
+      },
+      {
+       "t": "code",
+       "x": "i = 0\nwhile i < 5:\n print(i)\n i += 1"
+      },
+      {
+       "t": "lbl",
+       "x": "# حلقة do...while غير موجودة في بايثون"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "t": "الدوال",
+     "en": "Functions",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "def greet(name):\n return f\"Hello {name}\"\ndef add(a, b):\n return a + b"
+      },
+      {
+       "t": "lbl",
+       "x": "# دالة lambda (اختصار)"
+      },
+      {
+       "t": "code",
+       "x": "add = lambda x, y: x + y"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "t": "القوائم",
+     "en": "Lists",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "fruits = [\"Apple\", \"Banana\", \"Orange\"]"
+      },
+      {
+       "t": "code",
+       "x": "fruits.append(\"Mango\") # إضافة\nfruits.remove(\"Apple\") # حذف\nfruits.pop() # الأخير\nfruits[0] # الوصول لعنصر\nlen(fruits) # الطول"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "البيانات",
+   "take": "القواميس والمجموعات والنصوص — وComprehension تكتبها في سطر.",
+   "panels": [
+    {
+     "n": 9,
+     "t": "القواميس",
+     "en": "Dictionaries",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "user = {\n \"name\": \"Amr\",\n \"age\": 17,\n \"city\": \"Damanhur\"\n}"
+      },
+      {
+       "t": "code",
+       "x": "user[\"name\"] # الوصول\nuser[\"age\"] = 18 # التعديل\nuser.get(\"country\", \"EG\") # آمن"
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "t": "المجموعات",
+     "en": "Sets",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "s = {1, 2, 3, 4}"
+      },
+      {
+       "t": "code",
+       "x": "s.add(5) # إضافة\ns.remove(1) # حذف\ns.union({6, 7}) # اتحاد\ns.intersection({2, 3, 4}) # تقاطع"
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "t": "السلاسل النصية",
+     "en": "Strings",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "text = \"Python\""
+      },
+      {
+       "t": "code",
+       "x": "text.upper() # تحويل لحروف كبيرة\ntext.lower() # صغيرة\ntext.strip() # إزالة الفراغات\ntext.split(\",\") # تقسيم\n\"Hello\" in text # فحص"
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "t": "قوائم التحكم",
+     "en": "Comprehension",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "squares = [x**2 for x in range(5)]"
+      },
+      {
+       "t": "code",
+       "x": "even = [x for x in range(10) if x % 2 == 0]"
+      },
+      {
+       "t": "lbl",
+       "x": "تستخدم لكتابة حلقات بسيطة بشكل مختصر"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "الملفات والمكتبات",
+   "take": "الملفات والاستثناءات والمكتبات — كود بيشتغل بره المثال.",
+   "panels": [
+    {
+     "n": 13,
+     "t": "الملفات",
+     "en": "File Handling",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "with open(\"file.txt\", \"r\") as f:\n content = f.read()"
+      },
+      {
+       "t": "code",
+       "x": "with open(\"file.txt\", \"w\") as f:\n f.write(\"Hello!\")"
+      },
+      {
+       "t": "lbl",
+       "x": "استخدم with دائما لإدارة الملفات"
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "t": "الاستثناءات",
+     "en": "Exceptions",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "try:\n x = 10 / 0\nexcept ZeroDivisionError:\n print(\"لا يمكن القسمة على صفر\")\nelse:\n print(\"تم التنفيذ بنجاح\")\nfinally:\n print(\"تنفيذ دائم\")"
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "t": "Modules",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "import math\nprint(math.sqrt(16)) # 4"
+      },
+      {
+       "t": "code",
+       "x": "from random import randint\nprint(randint(1, 10))"
+      },
+      {
+       "t": "lbl",
+       "x": "يمكن إنشاء ملفات خاصة واستخدامها بـ import"
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "t": "التعامل مع التواريخ",
+     "en": "Datetime",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "from datetime import datetime, timedelta\nnow = datetime.now()\nprint(now)\nfuture = now + timedelta(days=7)\nprint(future)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "التطبيق",
+   "take": "Requests وAI وOOP — من الفكرة للمشروع.",
+   "panels": [
+    {
+     "n": 17,
+     "t": "طلبات HTTP",
+     "en": "Requests",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "import requests\nresponse = requests.get(\"https://api.example.com\")\ndata = response.json()\nprint(data)"
+      },
+      {
+       "t": "lbl",
+       "x": "مكتبة requests للتعامل مع APIs:"
+      }
+     ]
+    },
+    {
+     "n": 18,
+     "t": "الذكاء الاصطناعي",
+     "en": "AI",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "import pandas as pd\ndf = pd.read_csv(\"data.csv\")\nprint(df.head())"
+      },
+      {
+       "t": "lbl",
+       "x": "مكتبات مهمة:"
+      },
+      {
+       "t": "chips",
+       "items": [
+        "pandas",
+        "numpy",
+        "scikit-learn",
+        "matplotlib"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "t": "مقدمة في OOP",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "class Person:\n def __init__(self, name, age):\n self.name = name\n self.age = age\n def greet(self):\n return f\"Hello, I&#x27;m {self.name}\"\np = Person(\"Amr\", 17)\np.greet()"
+      },
+      {
+       "t": "lbl",
+       "x": "مفاهيم : Class - Object - Inheritance"
+      }
+     ]
+    },
+    {
+     "n": 20,
+     "t": "مشاريع بسيطة للتدريب",
+     "en": "",
+     "blocks": [
+      {
+       "t": "chk",
+       "items": [
+        "آلة حاسبة (Calculator)",
+        "قائمة مهام (To-Do List)",
+        "بحث بسيط (Search Engine)",
+        "تحليل بيانات (Data Analysis)",
+        "موقع ويب بسيط (Web App)"
+       ]
+      },
+      {
+       "t": "note",
+       "x": "التطبيق العملي هو مفتاح الإتقان"
+      }
+     ]
+    },
+    {
+     "n": 21,
+     "t": "نصيحة مهمة",
+     "en": "",
+     "blocks": [
+      {
+       "t": "note",
+       "x": "«البرمجة ليست مجرد كتابة كود... بل هي طريقة تفكير»\n— Python"
+      },
+      {
+       "t": "lbl",
+       "x": "أدوات هتشتغل بيها:"
+      },
+      {
+       "t": "chips",
+       "items": [
+        "Pandas",
+        "NumPy",
+        "Django",
+        "Flask",
+        "VS Code"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}]
 };
 
 
