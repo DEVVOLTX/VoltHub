@@ -142,16 +142,16 @@
   const CATEGORIES = [
     { id: 'tech', en: 'Technology', name: 'البرمجة والتقنية', icon: 'code',
       desc: 'كل حاجة ليها علاقة بالبرمجة: مسارات كاملة، لغات، أمن، شبكات، ذكاء اصطناعي، ومصادر مفتوحة.',
-      fields: ['programming', 'langs', 'backend', 'apidesign', 'devops', 'cyber', 'networks', 'ai', 'ml', 'ctf', 'vibe', 'seo'] },
+      fields: ['programming', 'langs', 'backend', 'apidesign', 'devops', 'cyber', 'networks', 'ai', 'ml', 'data', 'automation', 'ctf', 'vibe', 'seo'] },
     { id: 'trades', en: 'Trades', name: 'المهن والحرف', icon: 'briefcase',
       desc: 'مهن وحرف: الهندسة (١٢ تخصص جوه مجال المهندس)، الطب (١٢ تخصص جوه مجال الدكتور)، قانون، طيران، خياطة، زراعة، سباكة، نجارة، تجارة، وظيفة، وتدريب لياقة وتغذية.',
-      fields: ['engineer', 'doctor', 'law', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro'] },
+      fields: ['engineer', 'doctor', 'law', 'teacher', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro'] },
     { id: 'creative', en: 'Creative', name: 'الإبداع والتصميم', icon: 'palette',
       desc: 'تصميم وصورة وصوت: جرافيك، تصوير فوتوغرافي وفيديو، موشن، مونتاج، تعديل صور، رسم، 3D، موسيقى، وكتابة وصحافة.',
-      fields: ['graphic', 'photography', 'motion', 'editing', 'photoedit', 'drawing', 'art3d', 'music', 'writing'] },
+      fields: ['graphic', 'uiux', 'photography', 'motion', 'editing', 'photoedit', 'drawing', 'art3d', 'music', 'writing'] },
     { id: 'study', en: 'Study & Work', name: 'الدراسة والشغل', icon: 'cap',
       desc: 'منهج البكالوريا مادة مادة، وبيزنس، وتسويق رقمي وريادة أعمال، ولغات، وشغل المكتب.',
-      fields: ['student', 'business', 'marketing', 'languages', 'office'] },
+      fields: ['student', 'business', 'marketing', 'freelance', 'softskills', 'languages', 'office'] },
     { id: 'fun', en: 'Entertainment', name: 'الترفيه والهوايات', icon: 'gamepad',
       desc: 'ألعاب الفيديو، الأنمي والمانجا والمانهوا، الطبخ، وجيم وتمرين.',
       fields: ['games', 'anime', 'cooking', 'fitness', 'sport', 'skills'] },
@@ -426,7 +426,7 @@
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
-    tab = ['roadmap', 'courses', 'creators', 'tools', 'templates', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    tab = ['roadmap', 'courses', 'news', 'creators', 'tools', 'templates', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
     const p = fieldProgress(f);
     const steps = allSteps(f);
     const ico = `<div class="fh-ico">${svgIcon(f.icon)}</div>`;
@@ -470,6 +470,9 @@
           <button class="tab ${tab === 'courses' ? 'active' : ''}" data-tab="courses">
             <span class="ico">★</span> كورسات وكتب ${(f.courses || []).length ? `<span class="count">${(f.courses || []).length}</span>` : ''}
           </button>
+          ${f.id === 'cyber' ? `<button class="tab ${tab === 'news' ? 'active' : ''}" data-tab="news">
+            <span class="ico">⚠</span> أخبار وثغرات
+          </button>` : ''}
           <button class="tab ${tab === 'creators' ? 'active' : ''}" data-tab="creators">
             <span class="ico">▶</span> صنّاع المحتوى ${(f.creators || []).length ? `<span class="count">${(f.creators || []).length}</span>` : ''}
           </button>
@@ -518,6 +521,7 @@
       renderRoadmap(body, f, stepId);
       if (f.id === 'langs') mountToday(f);
     } else if (tab === 'courses') renderCourses(body, f);
+    else if (tab === 'news') renderNews(body, f);
     else if (tab === 'creators') renderCreators(body, f);
     else if (tab === 'tools') renderTools(body, f, stepId);
     else if (tab === 'templates') renderTemplates(body, f);
@@ -1440,6 +1444,99 @@
       </section>` : '';
 
     root.innerHTML = coursesHTML + booksHTML;
+  }
+
+  /* ---------- تاب أخبار وثغرات (مجال الأمن السيبراني) ---------- */
+  /* بيجيب أحدث الثغرات من NVD API لحظة فتح الصفحة (NVD بيسمح بالـCORS)،
+     ولو الفيتش فشل أو الشبكة قطعت بيظهر الاحتياطي المحفوظ في data.js. */
+  function sevColor(s) {
+    if (s === 'CRITICAL') return '#ff4d6d';
+    if (s === 'HIGH') return '#ff9f43';
+    if (s === 'MEDIUM') return '#ffd166';
+    if (s === 'LOW') return '#7bd88f';
+    return 'rgba(128,128,128,.9)';
+  }
+  function vulnCard(v) {
+    const sev = v.sev || '';
+    const badge = sev
+      ? `<span class="course-badge" style="color:#0b0e14;background:${sevColor(sev)};font-weight:700">${esc(sev)}${v.score ? ' ' + esc(v.score) : ''}</span>`
+      : '<span class="course-badge part">ثغرة</span>';
+    return `
+      <a class="course" href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer">
+        <div class="course-top">${badge}<span class="course-cert">${esc(v.date || '')}</span></div>
+        <h3 dir="ltr" style="text-align:start">${esc(v.id)}</h3>
+        <div class="course-prov" dir="ltr" style="text-align:start">${esc(v.title && v.title.indexOf(v.id) === 0 ? v.title.slice(v.id.length + 3) : (v.title || ''))}</div>
+        <p dir="ltr" style="text-align:start">${esc(v.note || '')}</p>
+        <span class="course-go">افتح في NVD ←</span>
+      </a>`;
+  }
+  function renderNews(root, f) {
+    const N = D.cyberNews || { static: [], sources: [] };
+    const statics = N.static || [];
+    const sources = N.sources || [];
+    root.innerHTML = `
+      <section class="courses-block">
+        <div class="sec-head"><h2>أحدث الثغرات</h2><p id="newsState">بيتم التحديث من NVD…</p><div class="rule"></div></div>
+        <div class="course-grid" id="newsGrid"></div>
+      </section>
+      <section class="books-block">
+        <div class="sec-head"><h2>مصادر تتابع منها</h2><p>${sources.length} مصدر رسمي · بتتفتح من الموقع الرسمي</p><div class="rule"></div></div>
+        <div class="book-list">
+          ${sources.map(s => `
+            <article class="book">
+              <div class="book-head"><h3>${esc(s.name)}</h3></div>
+              <p>${esc(s.note)}</p>
+              <a class="res" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">افتح المصدر</a>
+            </article>`).join('')}
+        </div>
+      </section>`;
+
+    const grid = document.getElementById('newsGrid');
+    const state = document.getElementById('newsState');
+    if (!grid || !state) return;
+    const paint = (items, live) => {
+      grid.innerHTML = items.map(vulnCard).join('');
+      state.textContent = live
+        ? 'بيانات NVD لحظية · آخر تحديث ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' · الثغرات اللي اتعدّلت في آخر ٧ أيام'
+        : 'الشبكة مش متاحة دلوقتي — دي قايمة محفوظة من ' + (N.source || 'CISA KEV') + ' بتاريخ ' + (N.asOf || '') + ' · افتح المصادر تحت للمتابعة';
+    };
+    paint(statics, false);
+
+    const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    const opt = ctl ? { signal: ctl.signal } : {};
+    const base = 'https://services.nvd.nist.gov/rest/json/cves/2.0';
+    const end = new Date();
+    const start = new Date(end.getTime() - 7 * 24 * 3600 * 1000);
+    const iso = d => d.toISOString().replace(/\.\d{3}Z$/, '.000');
+    const win = '&noRejected&lastModStartDate=' + encodeURIComponent(iso(start)) + '&lastModEndDate=' + encodeURIComponent(iso(end));
+    const pick = j => (j.vulnerabilities || []).map(function (x) {
+      const c = x.cve, m = c.metrics || {};
+      let sev = '', score = '';
+      ['cvssMetricV40', 'cvssMetricV31', 'cvssMetricV30', 'cvssMetricV2'].forEach(function (k) {
+        if (!sev && m[k] && m[k][0]) { const dd = m[k][0].cvssData || {}; sev = dd.baseSeverity || ''; score = dd.baseScore || ''; }
+      });
+      const en = (c.descriptions || []).filter(function (dd) { return dd.lang === 'en'; })[0];
+      return { id: c.id, date: (c.published || '').slice(0, 10), sev: sev, score: score, title: '', note: en ? en.value : '' };
+    }).filter(function (v) { return v.note && v.note.indexOf('Rejected') === -1; });
+
+    fetch(base + '?resultsPerPage=1' + win, opt)
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        const total = j.totalResults || 0;
+        const si = Math.max(0, total - 40);
+        return fetch(base + '?resultsPerPage=40&startIndex=' + si + win, opt).then(function (r) { return r.json(); });
+      })
+      .then(function (j) {
+        clearTimeout(timer);
+        const items = pick(j).reverse().slice(0, 12);
+        if (items.length) paint(items, true);
+        else state.textContent = 'NVD رجّع نتيجة فاضية دلوقتي — دي قايمة محفوظة من ' + (N.source || 'CISA KEV') + ' بتاريخ ' + (N.asOf || '');
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        state.textContent = 'تعذّر التحديث من NVD (شبكة أو حجب) — دي قايمة محفوظة من ' + (N.source || 'CISA KEV') + ' بتاريخ ' + (N.asOf || '') + ' · افتح المصادر تحت للمتابعة';
+      });
   }
 
   /* ---------- صفحة من أنا ---------- */

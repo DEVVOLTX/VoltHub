@@ -6079,7 +6079,7 @@ https://api.example.com/v1
       C('Certified Cybersecurity Foundations (CORE)', 'Hackviser', 'https://hackviser.com/', 'حسب الصفحة', true, 'معامل تدريب عملية في الأمن السيبراني من الصفر — خطة مجانية وخطة شهرية، والأسعار على الموقع.'),
       C('Pre Security', 'TryHackMe', 'https://tryhackme.com/path/outline/presecurity', 'مجاني جزئيًا', false, 'مسار موجه للمبتدئين، وفيه غرف مجانية كتير.'),
       C('Academy', 'Hack The Box', 'https://academy.hackthebox.com/', 'مجاني جزئيًا', true, 'موديولات عملية، والشهادات بفلوس.'),
-      C('Google Cybersecurity', 'Coursera', 'https://www.coursera.org/professional-certificates/google-cybersecurity', 'مدفوع', true, 'شهادة مهنية لبداية الشغل في SOC.'),
+      C('Google Cybersecurity Professional Certificate', 'Coursera', 'https://www.coursera.org/professional-certificates/google-cybersecurity', 'مدفوع · شهادة', true, 'شهادة جوجل للأمن السيبراني: ٨ كورسات من أساسيات الأمن وتحليل التهديدات لـLinux وSQL وPython وأدوات SIEM، بمعامل تدريب. السعر على صفحة Coursera وقت الفحص (ديسمبر ٢٠٢٦).'),
       C('مهارة-تك (Mahara-Tech) — مسارات ITI مجانية بشهادات', 'معهد تكنولوجيا المعلومات (ITI)', 'https://maharatech.gov.eg/', 'مجاني', true, 'منصة معهد تكنولوجيا المعلومات تحت إشراف وزارة الاتصالات: مسارات برمجة وAI وأمن سيبراني، مجانية وشهادة إتمام.'),
       C('Creativa — مراكز إبداع مصر الرقمية', 'وزارة الاتصالات', 'https://creativa.gov.eg/', 'راجع الموقع', false, 'مراكز إبداع مصر الرقمية: ورش ومحاضرات وفعاليات تقنية في فروع المحافظات.'),
     ],
@@ -6097,7 +6097,7 @@ https://api.example.com/v1
       C('Build AI Agents From Scratch — كورس عربي', 'Amr Lotfy (يوتيوب)', 'https://www.youtube.com/playlist?list=PLdYRjtcmHo-E', 'مجاني', false, '٢٠ فيديو بالعربي: بناء AI Agent من الصفر بـ NestJS — حلقة الوكيل، الأدوات والـ Function Calling، الـ Skills والذاكرة، وآخر فيديو عن RAG و MCP و Human-in-the-Loop.'),
     ],
     networks: [
-      C('Networking Basics', 'Cisco Networking Academy', 'https://www.netacad.com/courses/networking-basics', 'مجاني', true, 'البداية الصح، وشهادة مجانية.'),
+      C('Networking Basics', 'Cisco Networking Academy', 'https://www.netacad.com/courses/networking-basics', 'مجاني · شهادة', true, 'مجاني من Cisco Networking Academy بشهادة إتمام — البداية الصح في الشبكات وأول خطوة في مسار CCNA (سعر صفحة netacad وقت الفحص ٤ ديسمبر ٢٠٢٦).'),
       C('CCNA', 'Cisco', 'https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html', 'مدفوع', true, 'أشهر شهادة شبكات. الامتحان بفلوس، والمصادر المجانية كتير.'),
       C('Network+', 'CompTIA', 'https://www.comptia.org/certifications/network', 'مدفوع', true, 'شهادة محايدة عن الشركات، بتفتح شغل IT.'),
       C('Learning Center', 'Cloudflare', 'https://www.cloudflare.com/learning/', 'مجاني', false, 'شرح مجاني ومرتب لكل مفاهيم الشبكة والإنترنت.'),
@@ -10698,11 +10698,9 @@ https://api.example.com/v1
     ],
     'cyber': [
       { name: 'Ethical Hacker', provider: 'Cisco Networking Academy', url: 'https://www.netacad.com/courses/ethical-hacker', price: 'مجاني · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'مجاني من Cisco Networking Academy بشهادة إتمام (سعر صفحة netacad وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
-      { name: 'Google Cybersecurity Professional Certificate', provider: 'Coursera', url: 'https://www.coursera.org/professional-certificates/google-cybersecurity', price: 'مجاني · شهادة مدفوعة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'شهادة Coursera · مشمول في Coursera Plus بـ$59/شهر، أو اشتراك الكورس من $49 لـ$79/شهر (أسعار صفحة Coursera وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
       { name: 'Hackviser — معامل اختبار اختراق عملية', provider: 'Hackviser', url: 'https://hackviser.com/', price: 'مجاني جزئيًا', cert: false, group: 'مدفوع · شهادة معتمدة', note: 'خطة مجانية $0 للأبد وخطة $10/شهر (سعر صفحة Hackviser وقت الفحص ٤ ديسمبر ٢٠٢٦) — معامل تدريب عملية في الأمن السيبراني، مفيش شهادة رسمية' },
     ],
     'networks': [
-      { name: 'Networking Basics', provider: 'Cisco Networking Academy', url: 'https://www.netacad.com/courses/networking-basics', price: 'مجاني · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'مجاني من Cisco Networking Academy بشهادة إتمام (سعر صفحة netacad وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
       { name: 'Cybersecurity Essentials', provider: 'Cisco Networking Academy', url: 'https://www.netacad.com/courses/cybersecurity-essentials', price: 'مجاني · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'مجاني من Cisco Networking Academy بشهادة إتمام (سعر صفحة netacad وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
     ],
     'ai': [
@@ -10838,6 +10836,21 @@ https://api.example.com/v1
     if (!f) return;
     f.courses = (f.courses || []).concat(PAID_G[id]);
   });
+
+  /* --- كليب مرجعي (مش كورس): رأي إيلون ماسك إن الحاجة لمهندسين البرمجيات هتزيد ---
+     بيتحط هنا مش جوه COURSES.programming عشان يبقى آخر كارت في تاب الكورسات،
+     بعد كل الإضافات اللي بتتضاف على مجال البرمجة (AR_SOURCES و PAID_*). */
+  (function () {
+    const f = FIELDS.find(function (x) { return x.id === 'programming'; });
+    if (!f) return;
+    f.courses = (f.courses || []).concat([C(
+      'ليه الحاجة لمهندسين البرمجيات هتزيد — إيلون ماسك (كليب ٩٥ ثانية)',
+      'X — @XFreeze',
+      'https://x.com/XFreeze/status/2128722929915756622',
+      'مجاني', false,
+      'ماسك: الأدوات بقت أقوى فالحاجة لمهندسين فاهمين تزيد مش تقل. رأي مش كورس.'
+    )]);
+  })();
   /* --- مجال مهني جديد: مدرب لياقة وأخصائي تغذية (منفصل عن جيم وتمرين) --- */
   (function () {
     const fit = FIELDS.find(function (x) { return x.id === 'fitness'; });
@@ -13592,11 +13605,533 @@ https://api.example.com/v1
         tk: [{ n: "Cisco Packet Tracer", u: "https://www.netacad.com/courses/packet-tracer" }, { n: "GNS3", u: "https://www.gns3.com/" }, { n: "Wireshark", u: "https://www.wireshark.org/" }, { n: "Cisco NetAcad", u: "https://www.netacad.com/" }] }
     }
   };
+
+
+  /* ============================================================
+     ١٠٠) مجالات جديدة (ديسمبر ٢٠٢٦)
+     واجهات وتجربة المستخدم · تحليل البيانات · الفريلانس · المهارات الناعمة
+     كل مجال هنا كامل من الأول: مراحل وخطوات وكورسات وكتب وصانعي محتوى.
+     بيتبني بنفس شكل باقي المجالات (pro + EXTRA_FIELDS) بس في مكان واحد
+     عشان يبقى مقروء، وبيتضاف على FIELDS قبل ما VOLTHUB_DATA يتقفل.
+     ============================================================ */
+  function NEWFIELD(o) {
+    o.soon = false;
+    o.phases = (o.phases || []).map(function (ph, pi) {
+      return {
+        title: ph.title,
+        note: ph.note,
+        steps: (ph.steps || []).map(function (st, si) {
+          return {
+            title: st.title, desc: st.desc, time: st.time, links: st.links,
+            id: o.id + ':' + pi + ':' + si, fieldId: o.id,
+            phaseTitle: ph.title, phaseIndex: pi, order: pi * 100 + si
+          };
+        })
+      };
+    });
+    FIELDS.push(o);
+    return o;
+  }
+
+  NEWFIELD({
+    id: 'uiux',
+    name: 'واجهات وتجربة المستخدم',
+    en: 'UI/UX Design',
+    icon: 'wand',
+    tagline: 'من مبادئ التصميم وأبحاث المستخدم لحد Figma والـ prototypes والـ design system واختبار الاستخدام — بمشروع بورتفوليو في الآخر.',
+    level: 'من الصفر — لتصميم المنتجات والواجهات',
+    duration: '٤ مراحل · ١٣ خطوة',
+    tools: ['palette', 'contrast', 'gradient', 'color', 'pxrem', 'avatarsvg', 'shadowgen'],
+    templates: ['project-plan', 'cv', 'meeting-notes'],
+    outline: ['مبادئ التصميم وأبحاث المستخدم', 'Figma والواجهات', 'Prototype وdesign system', 'اختبار الاستخدام والبورتفوليو'],
+    phases: [
+    { title: 'مبادئ التصميم وأبحاث المستخدم', note: 'قبل ما تفتح Figma: تعرف لمين بتصمم، وإيه المشكلة اللي بتتحل. أغلب التصميم الوحش مش مشكلة أدوات، هو مشكلة إن محدش سأل المستخدم.', steps: [
+      { title: 'مبادئ التصميم: التباين والتسلسل والمسافات', desc: 'أربع حاجات بتفرق أكتر من أي برنامج: التباين (اللي مهم يبان الأول)، التسلسل البصري (حجم ووزن ولون)، المحاذاة (كل حاجة ليها خط)، والقرب (الحاجات المترابطة تبقى جنب بعض). المسافات تبقى بمقياس ثابت (٤ أو ٨ بكسل) عشان الصفحة تبقى متنفسة مش مكدسة.', time: 'أسبوعين', links: [{ name: 'Laws of UX — قوانين تجربة المستخدم', url: 'https://lawsofux.com/' }, { name: 'Refactoring UI — مبادئ التصميم للمبرمجين', url: 'https://www.refactoringui.com/' }] },
+      { title: 'أبحاث المستخدم: المقابلات والملاحظة', desc: '٥ مقابلات كفاية تطلعلك أغلب المشاكل. اسأل عن آخر مرة عمل فيها الحاجة دي فعليًا (مش «إيه رأيك في التصميم»)، وسجّل الكلام مش تفسيرك له. بعدها لمّ الملاحظات المتكررة في مجموعات — التكرار هو اللي بيقولك إيه المشكلة الحقيقية.', time: 'أسبوعين', links: [{ name: 'Nielsen Norman Group — مقالات أبحاث المستخدم', url: 'https://www.nngroup.com/articles/' }, { name: 'Interaction Design Foundation — أساسيات UX', url: 'https://www.interaction-design.org/courses' }] },
+      { title: 'الشخصية ورحلة المستخدم', desc: 'الشخصية (Persona) بتتبني من البحث مش من الخيال: هدف، عوائق، وسلوك. وخريطة الرحلة بتكتب فيها كل خطوة بيعملها المستخدم من أول ما يفتح لحد ما يخلص، وتعلّم على نقط الألم — دي اللي هتشتفل عليها في التصميم.', time: 'أسبوع', links: [{ name: 'Nielsen Norman Group — الشخصيات ورحلة المستخدم', url: 'https://www.nngroup.com/articles/' }, { name: 'Interaction Design Foundation — دليل UX', url: 'https://www.interaction-design.org/courses' }] }
+    ] },
+    { title: 'الواجهات في Figma', note: 'الأداة اللي هتقعد عليها كل يوم. اتعلمها صح من الأول عشان متبقاش بتعمل كل حاجة بالإيد.', steps: [
+      { title: 'Figma من الأساس: الفريمز والـ Auto layout', desc: 'الفريم (Frame) بدل اللوحة، والـ Auto layout هو اللي بيخلي التصميم يتمدد ويتقلص زي الكود بدل ما تحرك كل عنصر بإيدك. الستايلات (ألوان وخطوط) بتعرّفها مرة وتستخدمها في كل الشاشات.', time: 'أسبوعين', links: [{ name: 'Figma — مركز المساعدة والدروس', url: 'https://help.figma.com/hc/en-us' }, { name: 'Figma — مكتبة الموارد والشروحات', url: 'https://www.figma.com/resource-library/' }] },
+      { title: 'المكونات والـ Variants', desc: 'المكوّن (Component) بتعمله مرة وتستخدمه في كل مكان، ولما تعدله بيتعدل في الكل. الـ Variants بتخلي الزرار الواحد بحالاته (عادي، Hover، معطّل، كبير وصغير) مكوّن واحد بدل خمس نسخ متفرقة.', time: 'أسبوعين', links: [{ name: 'Figma — مركز المساعدة: المكونات', url: 'https://help.figma.com/hc/en-us' }] },
+      { title: 'التصميم المتجاوب والشبكة', desc: 'صمّم على مقاسات حقيقية: ٣٦٠ موبايل، ٧٦٨ تابلت، ١٢٨٠ لابتوب. منطقة الضغط في الموبايل ٤٤-٤٨ بكسل على الأقل، والنص مش أقل من ١٦ بكسل. اختبر أي شاشة على أضيق عرض قبل ما تسلّم.', time: 'أسبوع', links: [{ name: 'Material Design 3 — تخطيطات ومقاسات', url: 'https://m3.material.io/' }, { name: 'Apple Human Interface Guidelines', url: 'https://developer.apple.com/design/human-interface-guidelines' }] }
+    ] },
+    { title: 'Prototype وdesign system', note: 'من الشاشات الثابتة لمنتج بيتحرك: تربط الشاشات، وتعرّف نظام تصميم يخلي أي حد يبني بعدك.', steps: [
+      { title: 'Prototype تفاعلي', desc: 'اربط الشاشات بالضغطات (Prototype → On click)، وحدد الانتقالات والتحريك. الحاجة اللي بتختبر بيها هي المسار الكامل لمهمة واحدة (مثلًا: تسجيل طلب)، مش كل شاشة لوحدها.', time: 'أسبوع', links: [{ name: 'Figma — Prototyping', url: 'https://help.figma.com/hc/en-us' }] },
+      { title: 'Design system: ألوان وخطوط ومكونات', desc: 'نظام التصميم = توكنز (ألوان، مسافات، خطوط) + مكونات + قواعد استخدام مكتوبة. الفايدة إن الشغل الجديد يطلع متسق من غير نقاش كل مرة، والفريق كله بيتكلم بنفس اللغة.', time: 'أسبوعين', links: [{ name: 'DesignSystems.com — أنظمة التصميم', url: 'https://www.designsystems.com/' }, { name: 'Material Design 3 — نظام جوجل كمثال', url: 'https://m3.material.io/' }] },
+      { title: 'إمكانية الوصول (Accessibility)', desc: 'تباين النص ٤.٥:١ على الأقل، وكل حاجة تشتغل بالكيبورد، وكل صورة ليها وصف، والفورم فيه Label حقيقي مش Placeholder بس. دي مش رفاهية: بتخلي المنتج ينفع لناس أكتر وقانونيًا مطلوبة في أسواق كتير.', time: 'أسبوع', links: [{ name: 'W3C — معايير WCAG', url: 'https://www.w3.org/WAI/standards-guidelines/wcag/' }, { name: 'Apple Human Interface Guidelines — الوصول', url: 'https://developer.apple.com/design/human-interface-guidelines' }] }
+    ] },
+    { title: 'اختبار الاستخدام والبورتفوليو', note: 'التصميم مبيخلصش لما يبقى حلو، بيخلص لما حد يجربه ويعرف يستخدمه.', steps: [
+      { title: 'اختبار الاستخدام بـ٥ أشخاص', desc: 'ادّي المستخدم مهمة (مش رأي)، واطلب منه يتكلم وهو بيعملها، واسكت. سجّل فين اتهزّ وفين وقف. ٥ أشخاص بيكشفوا أغلب المشاكل الكبيرة، ومحتاج تكرر التصميم مش تزود عدد الناس.', time: 'أسبوع', links: [{ name: 'Nielsen Norman Group — اختبار الاستخدام', url: 'https://www.nngroup.com/articles/' }, { name: 'Nielsen Norman Group — تدريب UX', url: 'https://www.nngroup.com/training/' }] },
+      { title: 'التعديل على أساس النتائج', desc: 'رتّب المشاكل بالخطورة (بتمنع المهمة؟ بتغلب المستخدم؟ شكل بس؟)، وصلّح الأخطر الأول. وثّق قبل وبعد — ده اللي بيقنع العميل، واللي بيملى البورتفوليو.', time: 'أسبوع', links: [{ name: 'Nielsen Norman Group — أولويات إصلاح المشاكل', url: 'https://www.nngroup.com/articles/' }] },
+      { title: 'مشروع: حالتين في بورتفوليو', desc: 'حالتين كاملين أحسن من ١٠ صور. كل حالة: المشكلة، البحث اللي عملته، أول فكرة، الاختبار، التعديل، والنتيجة. حط الملف على Figma Community أو موقع بسيط، وحط اللينك في الـCV.', time: 'شهر', links: [{ name: 'Interaction Design Foundation — بناء البورتفوليو', url: 'https://www.interaction-design.org/courses' }, { name: 'Figma — النشر والمشاركة', url: 'https://help.figma.com/hc/en-us' }] }
+    ] }
+    ],
+    courses: [
+      { name: 'Google UX Design Professional Certificate', provider: 'Coursera', url: 'https://www.coursera.org/professional-certificates/google-ux-design', price: 'مدفوع · شهادة', cert: true, note: 'المسار الرسمي من جوجل: ٧ كورسات من البحث لحد الـprototype والبورتفوليو، بشهادة. الاشتراك الشهري على صفحة Coursera وقت الفحص (ديسمبر ٢٠٢٦)، وفيه تقديم مساعدة مالية.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'كورس Ui - UX | من الصفر باللغة العربية', provider: 'يوتيوب — مينا بولس فؤاد', url: 'https://www.youtube.com/playlist?list=PLmQ0KfqeaHAuud_Aav-94nfToArf6Uh4K', price: 'مجاني', cert: false, note: 'كورس عربي مجاني كامل: من الصفر للمبتدئين في تصميم الواجهات وتجربة المستخدم.', group: 'مجاني · عربي' },
+      { name: 'Interaction Design Foundation — كورسات UX', provider: 'IxDF', url: 'https://www.interaction-design.org/courses', price: 'مدفوع · شهادة', cert: true, note: 'أكبر مكتبة كورسات UX بشهادات، بعضها مجاني للأعضاء المسجلين والاشتراك الشهري بيدي كل الكورسات.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Nielsen Norman Group — تدريب UX مباشر', provider: 'NN/g', url: 'https://www.nngroup.com/training/', price: 'مدفوع', cert: false, note: 'كورسات UX من أشهر مرجع في المجال، أونلاين مباشر أو مسجّل. غالي، لكن مرجعي.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Figma Learn — مركز المساعدة والدروس', provider: 'Figma', url: 'https://help.figma.com/hc/en-us', price: 'مجاني', cert: false, note: 'الدروس الرسمية للأداة اللي هتشتغل بيها: Auto layout، المكونات، الـprototype.', group: 'مجاني' },
+      { name: 'Figma — مكتبة الموارد', provider: 'Figma', url: 'https://www.figma.com/resource-library/', price: 'مجاني', cert: false, note: 'مقالات وشروحات وقوالب جاهزة من فريق Figma نفسه.', group: 'مجاني' },
+      { name: 'Laws of UX', provider: 'Jon Yablonski', url: 'https://lawsofux.com/', price: 'مجاني', cert: false, note: 'قوانين تجربة المستخدم (Fitts، Hick، Miller…) بشرح قصير وأمثلة — مرجع سريع وقت التصميم.', group: 'مجاني' },
+      { name: 'Material Design 3', provider: 'Google', url: 'https://m3.material.io/', price: 'مجاني', cert: false, note: 'نظام تصميم جوجل: مكونات ومقاسات وقواعد، مرجع عملي للواجهات.', group: 'مجاني' },
+      { name: 'Human Interface Guidelines', provider: 'Apple', url: 'https://developer.apple.com/design/human-interface-guidelines', price: 'مجاني', cert: false, note: 'قواعد آبل لتصميم تطبيقات iOS — لازمة لو بتصمم موبايل.', group: 'مجاني' },
+      { name: 'DesignSystems.com', provider: 'DesignSystems', url: 'https://www.designsystems.com/', price: 'مجاني', cert: false, note: 'مقالات ودراسات حالة عن بناء أنظمة التصميم داخل الفرق.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'Don\'t Make Me Think', author: 'Steve Krug', url: 'https://sensible.com/dont-make-me-think/', note: 'الكتاب الكلاسيكي في سهولة الاستخدام: قواعد عملية بسيطة تقراها في يوم وتطبقها على طول.', free: true },
+      { title: 'The Design of Everyday Things', author: 'Don Norman', url: 'https://www.basicbooks.com/titles/don-norman/the-design-of-everyday-things/9780465050659/', note: 'أساس التفكير في التصميم: ليه الأبواب والحاجات اليومية بتغلّط الناس، وإزاي التصميم الصح بيشرح نفسه.', free: false },
+      { title: 'Refactoring UI', author: 'Adam Wathan & Steve Schoger', url: 'https://www.refactoringui.com/', note: 'تصميم عملي للمبرمجين: إزاي تخلي شغلك يبان احترافي بالتباين والمسافات والظلال. مدفوع، وفيه نماذج مجانية على الموقع.', free: false }
+    ],
+    creators: [
+      { name: 'Adel Gabr', ar: true, logo: 'https://yt3.googleusercontent.com/2G--GXz9ZpP3CEy-YMDCcs1KT3HQjOBFna2m0nW_1onT5hZMHBdHe1F1-YN91zNeVVWwMbkEVw=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/channel/UCLdPJIacSJbpGVb4E26GL0A' }], sec: 'UI/UX وFigma' },
+      { name: 'ahmad madhoun', ar: true, logo: 'https://yt3.googleusercontent.com/Eq-ToCRjwIZdq-Lc6Y8YY-QaRwq3clrm8ptOf8kkQuzEcq--8KK4KPintfBUZyzDMMFEytm1yw=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/@madhoundes' }], sec: 'تصميم واجهات وتجربة مستخدم' }
+    ]
+  });
+
+  NEWFIELD({
+    id: 'data',
+    name: 'تحليل البيانات',
+    en: 'Data Analysis',
+    icon: 'chart',
+    tagline: 'من Excel وSQL لبايثون والإحصاء وPower BI — وتنتهي ببورتفوليو مشاريع بيتبني عليه شغل.',
+    level: 'من الصفر — للشغل والتحليل',
+    duration: '٤ مراحل · ١٣ خطوة',
+    tools: ['percentage', 'calculator', 'converter', 'json', 'jsoncsv', 'unixtime'],
+    templates: ['dataset-card', 'project-plan', 'cv'],
+    outline: ['Excel أساس التحليل', 'SQL لسحب البيانات', 'Python والإحصاء', 'لوحات المعلومات والبورتفوليو'],
+    phases: [
+    { title: 'Excel أساس التحليل', note: '٧٠٪ من شغل التحليل في الشركات بيبدأ من شيت. لو عرفت Excel كويس، بتفرق عن اللي بيعرف يفتحه بس.', steps: [
+      { title: 'الدوال اللي بتعمل شغل حقيقي', desc: 'SUMIFS وCOUNTIFS وXLOOKUP (بدل VLOOKUP) هي اللي بتحول الشيت من جدول لأداة إجابة. اتعلم الفرق بين المرجع النسبي والمطلق، وإزاي تعمل عمود محسوب يشتغل مع النسخ.', time: 'أسبوعين', links: [{ name: 'Microsoft Learn — تدريب Excel مجاني', url: 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi' }, { name: 'Kaggle Learn — أساسيات', url: 'https://www.kaggle.com/learn' }] },
+      { title: 'الجداول المحورية (PivotTable)', desc: 'المحوري هو أسرع إجابة على «إجمالي كام لكل شهر/فرع/منتج». اسحب الحقول للصفوف والقيم والتصفية، واعمل Pivot Chart — وده أغلب تقارير الشغل الشهرية.', time: 'أسبوع', links: [{ name: 'Microsoft Learn — Power BI وExcel', url: 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi' }] },
+      { title: 'تنظيف البيانات وPower Query', desc: 'البيانات الحقيقية بتيجي فيها صفوف فاضية وتواريخ بصيغ مختلفة وأسماء متكررة بحروف مختلفة. Power Query بيسجّل خطوات التنظيف ويعيدها على أي ملف جديد — بدل ما تعيد الشغل بإيدك كل مرة.', time: 'أسبوعين', links: [{ name: 'Microsoft Learn — Power Query', url: 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi' }, { name: 'pandas — تنظيف البيانات', url: 'https://pandas.pydata.org/docs/user_guide/10min.html' }] }
+    ] },
+    { title: 'SQL لسحب البيانات', note: 'في أي شركة، البيانات مش في ملف على الديسكتوب — هي في قاعدة بيانات. SQL هي اللغة اللي تسأل بيها.', steps: [
+      { title: 'SELECT وWHERE وORDER BY', desc: 'أساس الاستعلام: اختار الأعمدة، صفّي الصفوف بشرط، ورتّب النتيجة. اتعلم NULL (مش صفر ومش نص فاضي) عشان متتفاجئش بأرقام ناقصة.', time: 'أسبوع', links: [{ name: 'SQLBolt — شرح تفاعلي من الصفر', url: 'https://sqlbolt.com/' }, { name: 'Kaggle — Intro to SQL', url: 'https://www.kaggle.com/learn/intro-to-sql' }] },
+      { title: 'JOIN وGROUP BY', desc: 'أغلب الأسئلة الحقيقية محتاجة تجمع جدولين (عملاء + طلبات) وتلخّص بمجموعة (إجمالي لكل عميل). JOIN وGROUP BY وHAVING هما ٨٠٪ من شغل التحليل بـSQL.', time: 'أسبوعين', links: [{ name: 'Mode — شرح SQL تفاعلي', url: 'https://mode.com/sql-tutorial/' }, { name: 'SQLBolt — الدروس التفاعلية', url: 'https://sqlbolt.com/' }] },
+      { title: 'Window functions', desc: 'ROW_NUMBER وRANK وLAG وSUM OVER بتخليك تحسب ترتيب كل صف جوه مجموعته وتقارن بالصف اللي قبله — من غير ما تخرج البيانات لـExcel. دي اللي بتفرق في الانترفيو.', time: 'أسبوعين', links: [{ name: 'Mode — الشرح التفاعلي (متقدم)', url: 'https://mode.com/sql-tutorial/' }] }
+    ] },
+    { title: 'Python للتحليل', note: 'لما البيانات تبقى كبيرة أو متكررة، بايثون بتوفر ساعات — وبتخلي التحليل قابل للتكرار بسطر أوامر.', steps: [
+      { title: 'pandas: DataFrame والقراءة', desc: 'read_csv وhead وinfo وdescribe هما أول ٤ أوامر في أي تحليل. افهم الفرق بين Series وDataFrame، وإزاي تختار صفوف وأعمدة بشروط.', time: 'أسبوعين', links: [{ name: '10 minutes to pandas — الدليل الرسمي', url: 'https://pandas.pydata.org/docs/user_guide/10min.html' }, { name: 'Kaggle Learn — Pandas', url: 'https://www.kaggle.com/learn/pandas' }] },
+      { title: 'تنظيف وتحليل استكشافي (EDA)', desc: 'القيم الناقصة، المكرر، الأنواع الغلط، والقيم الشاذة. بعد التنظيف: توزيعات ومتوسطات وارتباطات — بس اسأل سؤال قبل كل رسمة، مش ترسم عشان ترسم.', time: 'شهر', links: [{ name: 'Kaggle Learn — Data Visualization', url: 'https://www.kaggle.com/learn/data-visualization' }, { name: 'Python for Data Analysis — الكتاب كامل أونلاين', url: 'https://wesmckinney.com/book/' }] }
+    ] },
+    { title: 'الإحصاء ولوحات المعلومات', note: 'الأرقام لوحدها مش إجابة. الإحصاء بيقولك الفرق حقيقي ولا صدفة، واللوحة بتخلي القرار يتاخد من نظرة.', steps: [
+      { title: 'الإحصاء اللي بتحتاجه فعلًا', desc: 'المتوسط مقابل الوسيط (والقيم الشاذة اللي بتلخبط المتوسط)، الانحراف المعياري، التوزيع الطبيعي، والفرق بين الارتباط والسببية. StatQuest بيشرحها بالرسم خطوة بخطوة.', time: 'شهر', links: [{ name: 'StatQuest — إحصاء بالرسم', url: 'https://www.youtube.com/@statquest' }] },
+      { title: 'Power BI أو Tableau', desc: 'اختار واحدة بس: Power BI أرخص وأشهر في مصر، Tableau أقوى في التصورات المعقدة. المهم: مصدر بيانات، موديل بسيط، و٣ لوحات بتجاوب على ٣ أسئلة إدارية.', time: 'شهر', links: [{ name: 'Microsoft Learn — تدريب Power BI', url: 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi' }, { name: 'Tableau — دليل الاستخدام', url: 'https://help.tableau.com/current/pro/desktop/en-us/default.htm' }] },
+      { title: 'مشروع: بورتفوليو من ٣ مشاريع', desc: 'اختار بيانات حقيقية مفتوحة، نضّفها، حلّل، واعرض النتيجة في لوحة، واكتب في README السؤال والنتيجة والقرار المقترح. ده اللي بيتقري في الـCV مش عدد الكورسات.', time: 'شهر', links: [{ name: 'Kaggle — بيانات ومشاريع', url: 'https://www.kaggle.com/learn' }, { name: 'storytelling with data — عرض النتائج', url: 'https://www.storytellingwithdata.com/books' }] }
+    ] }
+    ],
+    courses: [
+      { name: 'Google Data Analytics Professional Certificate', provider: 'Coursera', url: 'https://www.coursera.org/professional-certificates/google-data-analytics', price: 'مدفوع · شهادة', cert: true, note: 'المسار الرسمي: ٨ كورسات من Excel وSQL لـTableau وR، بمشروع حالة في الآخر. الاشتراك الشهري على صفحة Coursera وقت الفحص (ديسمبر ٢٠٢٦)، وفيه مساعدة مالية.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Kaggle Learn', provider: 'Kaggle', url: 'https://www.kaggle.com/learn', price: 'مجاني', cert: false, note: 'كورسات قصيرة عملية في Pandas وSQL والتصور — كل درس بتمرين في المتصفح، وبيانات جاهزة.', group: 'مجاني' },
+      { name: 'SQLBolt', provider: 'SQLBolt', url: 'https://sqlbolt.com/', price: 'مجاني', cert: false, note: 'شرح SQL تفاعلي من الصفر: كل درس بتكتب الاستعلام وتشوف النتيجة.', group: 'مجاني' },
+      { name: 'Mode — شرح SQL تفاعلي', provider: 'Mode (ThoughtSpot)', url: 'https://mode.com/sql-tutorial/', price: 'مجاني', cert: false, note: 'شرح SQL متقدم بأمثلة بيانات حقيقية، مفيد للـJOIN والـwindow functions.', group: 'مجاني' },
+      { name: 'Microsoft Learn — تدريب Power BI', provider: 'Microsoft', url: 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi', price: 'مجاني', cert: false, note: 'مسارات رسمية مجانية لـPower BI من مايكروسوفت.', group: 'مجاني' },
+      { name: 'Tableau — دليل الاستخدام', provider: 'Tableau', url: 'https://help.tableau.com/current/pro/desktop/en-us/default.htm', price: 'مجاني', cert: false, note: 'دليل Tableau الرسمي: من أول اتصال بالبيانات لحد اللوحات.', group: 'مجاني' },
+      { name: 'StatQuest with Josh Starmer', provider: 'يوتيوب', url: 'https://www.youtube.com/@statquest', price: 'مجاني', cert: false, note: 'أوضح شرح إحصاء وتعلم آلي بالرسم — لكل مفهوم فيديو قصير.', group: 'مجاني' },
+      { name: 'Python for Data Analysis (الكتاب كامل أونلاين)', provider: 'Wes McKinney', url: 'https://wesmckinney.com/book/', price: 'مجاني', cert: false, note: 'كتاب pandas من مؤلف المكتبة نفسها، منشور كامل مجانًا على الموقع.', group: 'مجاني' },
+      { name: 'pandas — 10 minutes to pandas', provider: 'pandas', url: 'https://pandas.pydata.org/docs/user_guide/10min.html', price: 'مجاني', cert: false, note: 'الدليل الرسمي السريع لأساسيات pandas.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'Python for Data Analysis', author: 'Wes McKinney', url: 'https://wesmckinney.com/book/', note: 'مرجع pandas الرسمي، منشور كامل مجانًا أونلاين — تنظيف وتحليل ودمج بيانات.', free: true },
+      { title: 'storytelling with data', author: 'Cole Nussbaumer Knaflic', url: 'https://www.storytellingwithdata.com/books', note: 'إزاي تعرض الأرقام بشكل يخلي القرار يتاخد: اختيار الرسمة، تبسيطها، وتحديد الرسالة.', free: false }
+    ],
+    creators: [
+      { name: 'مدرسة تحليل البيانات', ar: true, logo: 'https://yt3.googleusercontent.com/5UuFVqQ9nf4E3MaXUDY7_F-p76Y_ngRF1iIOnLIOMpJvhy00ktho3AKh1WtD9mEQ1tkwEyUt=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Omar.shaaban88' }], sec: 'تحليل بيانات وPower BI' },
+      { name: 'Data With Abdullah', ar: true, logo: 'https://yt3.googleusercontent.com/Zfrv_NlKKvQ6gh5S6xad5cXRBmixZ_O0piMmGJBdWVV4PxEiKLzcK6akaGNJgI7R4JpX7AbV3A=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/channel/UCkziAcHSsP6xWyYwV_5wynA' }], sec: 'تحليل بيانات وPower BI' }
+    ]
+  });
+
+  NEWFIELD({
+    id: 'freelance',
+    name: 'الفريلانس',
+    en: 'Freelancing',
+    icon: 'globe',
+    tagline: 'من اختيار الخدمة وتسعيرها للمنصات والعرض والعقد وإدارة العميل — والفلوس والضرايب في مصر.',
+    level: 'من الصفر — للشغل الحر',
+    duration: '٤ مراحل · ١٢ خطوة',
+    tools: ['invoice', 'pricing', 'vat', 'currency', 'salarynet', 'unitprice'],
+    templates: ['invoice', 'project-plan', 'cv'],
+    outline: ['تحديد الخدمة والسعر', 'المنصات', 'العرض والعقد', 'إدارة العملاء والفلوس'],
+    phases: [
+    { title: 'تحديد الخدمة والسعر', note: 'الفريلانسر اللي بيقول «أعمل أي حاجة» مش بيتشرى. اختار خدمة واحدة يعرف يبيعها بجملة.', steps: [
+      { title: 'اختار خدمة واحدة قابلة للبيع', desc: 'اكتب جملة واحدة: «بساعد [مين] في [إيه] عشان [نتيجة]». لو مش قادر تكتبها، يبقى لسه بتختار. اختار حاجة عندك فيها شغل تشتغل عليه ٣ مرات على الأقل، وابدأ بقطاع واحد.', time: 'أسبوع', links: [{ name: 'مدونة مستقل — دليل البداية', url: 'https://blog.mostaql.com/' }, { name: 'Freelancers Union — موارد المستقلين', url: 'https://www.freelancersunion.org/' }] },
+      { title: 'التسعير: بالساعة ولا بالمشروع', desc: 'بالمشروع أحسن للعميل ولقبضك، بس محتاج تعرف وقتك. احسب: سعرك المستهدف في الشهر ÷ ساعات الشغل الفعلية = حدك الأدنى في الساعة، وبعدها سعّر المشروع بالساعات المتوقعة × معامل مخاطرة ١.٣.', time: 'أسبوعين', links: [{ name: 'Freelancers Union — التسعير', url: 'https://www.freelancersunion.org/' }, { name: 'مدونة مستقل — تسعير الخدمات', url: 'https://blog.mostaql.com/' }] },
+      { title: 'الباقة والعرض المكتوب', desc: 'باقة واضحة (٣ مستويات مثلًا) بتخلي العميل يختار بدل ما يفاصل. وكل عرض مكتوب فيه: إيه اللي داخل، إيه اللي بره، عدد المراجعات، ومدة التسليم — ده اللي بيمنع ٨٠٪ من المشاكل.', time: 'أسبوع', links: [{ name: 'مدونة مستقل — كتابة العرض', url: 'https://blog.mostaql.com/' }] }
+    ] },
+    { title: 'المنصات', note: 'المنصة بتجيب العميل، بس سمعتك عليها هي رأس مالك. ابدأ بواحدة وخلّص فيها ٥ شغلانات قبل ما تفتح تانية.', steps: [
+      { title: 'المنصات العربية: خمسات ومستقل', desc: 'خمسات للخدمات الصغيرة بسعر ثابت (بيع سريع وتقييمات)، ومستقل للمشاريع بالمزايدة (عقود أكبر). الاتنين بيفيدوا المبتدئ العربي لأنه مش محتاج بنك أجنبي ولا إنجليزي قوي.', time: 'أسبوعين', links: [{ name: 'خمسات — أكبر سوق عربي للخدمات', url: 'https://khamsat.com/' }, { name: 'مستقل — منصة المشاريع العربية', url: 'https://mostaql.com/' }, { name: 'مدونة مستقل — نصائح المنصة', url: 'https://blog.mostaql.com/' }] },
+      { title: 'المنصات العالمية: Upwork وFiverr', desc: 'Upwork للمشاريع بالساعة أو بالمشروع مع عقود موثقة، وFiverr لبيع خدمة جاهزة بباقات. الاتنين محتاجين بروفايل إنجليزي قوي وأول ٣ تقييمات بتاخد وقت — فمتسيبش المنصة العربية قبل ما تثبت فيها.', time: 'شهر', links: [{ name: 'Upwork', url: 'https://www.upwork.com/' }, { name: 'Fiverr', url: 'https://www.fiverr.com/' }] },
+      { title: 'البروفايل اللي بيبيع', desc: 'صورة واضحة، عنوان فيه الخدمة مش اسمك، وصف بأرقام ونتايج، و٣ نماذج شغل حقيقية (ولو مفيش عميل، اعمل ٣ مشاريع وهمية بجودة عالية). الرد في أقل من ساعة بيفرق في الترتيب.', time: 'أسبوع', links: [{ name: 'Freelancers Union — بناء البروفايل', url: 'https://www.freelancersunion.org/' }, { name: 'أكاديمية حسوب — مهارات العمل الحر', url: 'https://academy.hsoub.com/' }] }
+    ] },
+    { title: 'العرض والعقد', note: 'العرض بيرد على سؤال العميل: ليه أنت؟ والعقد بيحمي الاتنين من سوء الفهم.', steps: [
+      { title: 'العرض (Proposal) اللي بيتقرأ', desc: 'أول سطرين عن مشكلة العميل مش عنك. بعدها: فهمك للمشكلة، خطتك بخطوات، مدة، سعر، وسؤال واحد يفتح محادثة. متبعتش عرض واحد لـ٢٠ عميل — خصّصه.', time: 'أسبوعين', links: [{ name: 'مدونة مستقل — العروض', url: 'https://blog.mostaql.com/' }, { name: 'Freelancers Union — التعاقد', url: 'https://www.freelancersunion.org/' }] },
+      { title: 'العقد والنطاق والمراجعات', desc: 'عقد بسيط فيه: الأطراف، النطاق بالتفصيل، المدة، السعر وطريقة الدفع (مقدم ٣٠-٥٠٪)، عدد المراجعات، ملكية الشغل بعد آخر دفعة، وسرية لو محتاج. أي طلب بره النطاق = أمر تغيير بسعر.', time: 'أسبوع', links: [{ name: 'Freelancers Union — نماذج وقواعد العقد', url: 'https://www.freelancersunion.org/' }] }
+    ] },
+    { title: 'إدارة العملاء والفلوس', note: 'الشغل الحلو مش كفاية لو التسليم والفلوس بايظين.', steps: [
+      { title: 'إدارة العميل من أول يوم', desc: 'رسالة ترحيب فيها: الخطوات، اللي محتاجه من العميل، ومواعيد التحديث. تحديث أسبوعي قصير بيمنع «إنت فين؟». وسلّم على مراحل صغيرة بدل تسليم واحد في الآخر.', time: 'أسبوعين', links: [{ name: 'مدونة مستقل — إدارة العميل', url: 'https://blog.mostaql.com/' }, { name: 'Freelancers Union — التعامل مع العملاء', url: 'https://www.freelancersunion.org/' }] },
+      { title: 'التحصيل: Payoneer وWise', desc: 'للعملاء الأجانب: Payoneer أو Wise بيستقبلوا التحويل ويسحبوا على حسابك المصري بالجنيه. InstaPay للتحويلات المحلية. اكتب طريقة الدفع في العرض من الأول، وخد مقدم قبل ما تبدأ.', time: 'أسبوع', links: [{ name: 'Payoneer', url: 'https://www.payoneer.com/' }, { name: 'Wise', url: 'https://wise.com/' }] },
+      { title: 'الضرايب والتأمينات في مصر', desc: 'الدخل من الفريلانس نشاط بيخضع لضريبة الدخل، ومحتاج بطاقة ضريبية وتسجيل في منظومة الفاتورة الإلكترونية لما يبقى عندك نشاط منتظم. الأرقام والنسب بتتغير، فاتأكد من مصلحة الضرائب أو محاسب قبل ما تسجل — متعتمدش على كلام جروبات.', time: 'أسبوعين', links: [{ name: 'مصلحة الضرائب المصرية', url: 'https://www.eta.gov.eg/' }, { name: 'منظومة الفاتورة الإلكترونية', url: 'https://invoicing.eta.gov.eg/' }, { name: 'الهيئة القومية للتأمين الاجتماعي', url: 'https://www.nosi.gov.eg/' }] }
+    ] }
+    ],
+    courses: [
+      { name: 'خمسات — سوق الخدمات العربي', provider: 'Hsoub', url: 'https://khamsat.com/', price: 'مجاني', cert: false, note: 'منصة الخدمات الصغيرة الأشهر عربيًا: ابدأ بخدمة واحدة بسعر ثابت واجمع تقييمات.', group: 'مجاني' },
+      { name: 'مستقل — منصة المشاريع العربية', provider: 'Hsoub', url: 'https://mostaql.com/', price: 'مجاني', cert: false, note: 'منصة المشاريع بالمزايدة: عقود أكبر وميزانيات أعلى من خمسات.', group: 'مجاني' },
+      { name: 'مدونة مستقل', provider: 'Hsoub', url: 'https://blog.mostaql.com/', price: 'مجاني', cert: false, note: 'مقالات عملية في العمل الحر: التسعير، العروض، إدارة العميل، والتسويق.', group: 'مجاني' },
+      { name: 'أكاديمية حسوب', provider: 'Hsoub', url: 'https://academy.hsoub.com/', price: 'مدفوع', cert: false, note: 'دورات عربية في العمل الحر والتسويق والبرمجة، بأسعار محلية.', group: 'مدفوع' },
+      { name: 'Freelancers Union — موارد المستقلين', provider: 'Freelancers Union', url: 'https://www.freelancersunion.org/', price: 'مجاني', cert: false, note: 'مرجع أمريكي للعقود والتسعير وحقوق المستقل — القواعد مختلفة عن مصر بس المفاهيم واحدة.', group: 'مجاني' },
+      { name: 'Upwork', provider: 'Upwork', url: 'https://www.upwork.com/', price: 'مجاني', cert: false, note: 'أكبر منصة مشاريع عالمية: عقود موثقة ودفع مضمون، ومحتاج بروفايل إنجليزي قوي.', group: 'مجاني' },
+      { name: 'Fiverr', provider: 'Fiverr', url: 'https://www.fiverr.com/', price: 'مجاني', cert: false, note: 'بيع خدمة جاهزة بباقات وسعر ثابت — أسرع بداية للعميل الأجنبي.', group: 'مجاني' },
+      { name: 'مصلحة الضرائب المصرية', provider: 'مصلحة الضرائب المصرية', url: 'https://www.eta.gov.eg/', price: 'مجاني', cert: false, note: 'المصدر الرسمي لضرايب الدخل والتسجيل والبطاقة الضريبية — راجع قبل أي التزام.', group: 'مجاني' },
+      { name: 'منظومة الفاتورة الإلكترونية', provider: 'مصلحة الضرائب المصرية', url: 'https://invoicing.eta.gov.eg/', price: 'مجاني', cert: false, note: 'التسجيل وإصدار الفواتير الإلكترونية للنشاط.', group: 'مجاني' }
+    ],
+    books: [
+
+    ],
+    creators: [
+      { name: 'Fadl | فضل', ar: true, logo: 'https://yt3.googleusercontent.com/cWpychZViagKoIO15AORGmMDn-Z72P5do4dyE1LRHQpi9t1IPEfMKD78hdafYKdT6JvI85ca=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/@iamfadlabdelaziz' }], sec: 'العمل الحر وUpwork' }
+    ]
+  });
+
+  NEWFIELD({
+    id: 'softskills',
+    name: 'المهارات الناعمة',
+    en: 'Soft Skills',
+    icon: 'smile',
+    tagline: 'التواصل والعرض وإدارة الوقت والتفكير النقدي والعمل الجماعي والتفاوض — المهارات اللي بتفرق في الشغل أكتر من أي أداة.',
+    level: 'من الصفر — لأي مجال',
+    duration: '٥ مراحل · ١٢ خطوة',
+    tools: ['pomodoro', 'studytime', 'examtimer', 'calculator'],
+    templates: ['study-plan', 'weekly-report', 'cv'],
+    outline: ['التواصل والاستماع', 'العرض والتقديم', 'إدارة الوقت والتركيز', 'التفكير النقدي', 'العمل الجماعي والتفاوض'],
+    phases: [
+    { title: 'التواصل والاستماع', note: 'أغلب مشاكل الشغل مش مشاكل تقنية — هي سوء فهم. والاستماع أصعب من الكلام.', steps: [
+      { title: 'الاستماع الفعّال', desc: 'اسمع عشان تفهم مش عشان ترد. اسأل سؤال توضيحي، وأعد صياغة اللي سمعته قبل ما تجاوب («يعني اللي محتاجه كذا، صح؟»). ده بيوفر نص المحادثات اللي بتتكرر.', time: 'أسبوعين', links: [{ name: 'Coursera — Communication Skills (Wharton)', url: 'https://www.coursera.org/learn/wharton-communication-skills' }] },
+      { title: 'الكلام المكتوب: إيميل ورسالة قصيرة', desc: 'اكتب الغرض في أول سطر، والطلب واضح، واللي محتاجه من الشخص محدد بموعد. الرسالة الطويلة اللي مفيهاش طلب بتتقرا ومحدش بيرد عليها.', time: 'أسبوع', links: [{ name: 'Coursera — Communication Skills (Wharton)', url: 'https://www.coursera.org/learn/wharton-communication-skills' }, { name: 'LinkedIn Learning — مهارات التواصل', url: 'https://www.linkedin.com/learning/' }] },
+      { title: 'التواصل في الخلاف', desc: 'وقت الخلاف: اتكلم عن الفعل مش عن الشخص («التسليم اتأخر يومين» مش «إنت مهمل»)، وافصل النتيجة عن النية، واقترح حل قبل ما تحكم.', time: 'أسبوع', links: [{ name: 'Crucial Conversations — موارد الكتاب', url: 'https://cruciallearning.com/crucial-conversations-book/' }] }
+    ] },
+    { title: 'العرض والتقديم', note: 'كل ما تتقدم لوظيفة أو تعرض شغل، هتقف قدام ناس. دي مهارة بتتعلم مش موهبة.', steps: [
+      { title: 'بناء العرض: فكرة واحدة لكل شريحة', desc: 'شريحة = فكرة. ابدأ بالمشكلة والنتيجة، وبعدها التفاصيل. ١٠ شرائح للعرض اللي مدته ١٠ دقايق، والكلام في شرحك مش مكتوب على الشاشة.', time: 'أسبوعين', links: [{ name: 'Coursera — Dynamic Public Speaking', url: 'https://www.coursera.org/specializations/public-speaking' }, { name: 'edX — كورسات التحدث أمام الجمهور', url: 'https://www.edx.org/learn/public-speaking' }] },
+      { title: 'التدريب والصوت ولغة الجسد', desc: 'اتكلم بصوت مسموع ٣ مرات على الأقل قبل العرض، وسجّل نفسك مرة. الوقفة والتنفس أسرع تحسين ممكن. الإيماء بالتناسب مش بالمبالغة، والتواصل البصري ٣ ثواني لكل شخص.', time: 'أسبوعين', links: [{ name: 'Coursera — Dynamic Public Speaking', url: 'https://www.coursera.org/specializations/public-speaking' }] }
+    ] },
+    { title: 'إدارة الوقت والتركيز', note: 'الوقت مش بيتزود، بس التركيز هو اللي بيتسرق. اللي بيحمي تركيزه بيكسب.', steps: [
+      { title: 'الأولويات: إيه المهم فعلًا', desc: 'اكتب ٣ مهام بس لليوم، واحدة منهم هي «لو متعملتش، اليوم خسر». الباقي بيستنى. وقول «لأ» على حاجة واحدة كل يوم، وده هيفرق أكتر من أي تطبيق.', time: 'أسبوع', links: [{ name: 'Learning How to Learn — Coursera', url: 'https://www.coursera.org/learn/learning-how-to-learn' }, { name: 'Deep Work — Cal Newport', url: 'https://calnewport.com/books/deep-work/' }] },
+      { title: 'التركيز العميق والجلسات', desc: '٩٠ دقيقة شغل من غير موبايل بتساوي ٤ ساعات مشتتة. حدد وقت، سكّر الإشعارات، واكتب في ورقة أي فكرة تقاطعك عشان ترجعلها بعدين.', time: 'أسبوعين', links: [{ name: 'Deep Work — Cal Newport', url: 'https://calnewport.com/books/deep-work/' }, { name: 'Learning How to Learn — Coursera', url: 'https://www.coursera.org/learn/learning-how-to-learn' }] }
+    ] },
+    { title: 'التفكير النقدي وحل المشكلات', note: 'السؤال الصح بيوفر نص الشغل. واللي بيسأل «إزاي عرفت؟» بيبان أذكى من اللي عنده إجابة سريعة.', steps: [
+      { title: 'تفكيك المشكلة', desc: 'اكتب المشكلة بجملة واحدة، وبعدها قسّمها لأجزاء صغيرة، واسأل عن كل جزء: ده عرض ولا سبب؟ (الحرارة مش سبب، هي عرض). حل السبب مش العرض.', time: 'أسبوعين', links: [{ name: 'Coursera — Critical Thinking Skills', url: 'https://www.coursera.org/learn/critical-thinking-skills' }] },
+      { title: 'تقييم المعلومات والتحيّزات', desc: 'قبل ما تصدّق رقم أو خبر: مين اللي قاله، إمتى، وإيه مصلحته؟ وافترض إنك ممكن تكون غلط — ابحث عن الدليل اللي يخالفك مش اللي يوافقك.', time: 'أسبوع', links: [{ name: 'Coursera — Critical Thinking Skills', url: 'https://www.coursera.org/learn/critical-thinking-skills' }] }
+    ] },
+    { title: 'العمل الجماعي والتفاوض', note: 'الشغل بيتم مع ناس، والقيمة بتتقسم بالكلام مش بالشطارة لوحدها.', steps: [
+      { title: 'الشغل في فريق', desc: 'اتفق على الأدوار والمواعيد من الأول، واكتب القرارات في مكان واحد الكل يشوفه. في الخلاف: خليك على المشكلة مش على الشخص، واقترح حلين قبل ما تقول رأيك.', time: 'أسبوعين', links: [{ name: 'Coursera — Teamwork Skills', url: 'https://www.coursera.org/learn/teamwork-skills-effective-communication' }] },
+      { title: 'التفاوض: مصلحة مش موقف', desc: 'قبل أي تفاوض اكتب: إيه اللي عايزه، إيه بديلك لو فشل (BATNA)، وإيه اللي الطرف التاني محتاجه فعلًا. فاوض على المصلحة مش على الرقم، وابدأ بطلب له مبرر مش رقم عشوائي.', time: 'أسبوعين', links: [{ name: 'Coursera — Successful Negotiation (Michigan)', url: 'https://www.coursera.org/learn/negotiation-skills' }, { name: 'Harvard PON — التفاوض', url: 'https://www.pon.harvard.edu/' }] }
+    ] }
+    ],
+    courses: [
+      { name: 'Communication Skills: Speak Clearly and Listen Better', provider: 'Coursera — Wharton', url: 'https://www.coursera.org/learn/wharton-communication-skills', price: 'مدفوع · شهادة', cert: true, note: 'كورس وارتون في التواصل والاستماع والإقناع، بشهادة. الاشتراك على صفحة Coursera وقت الفحص (ديسمبر ٢٠٢٦).', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Dynamic Public Speaking', provider: 'Coursera — University of Washington', url: 'https://www.coursera.org/specializations/public-speaking', price: 'مدفوع · شهادة', cert: true, note: 'تخصص كامل في التحدث أمام الجمهور: بناء العرض، الصوت، والإلقاء.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Learning How to Learn', provider: 'Coursera — McMaster', url: 'https://www.coursera.org/learn/learning-how-to-learn', price: 'مدفوع · شهادة', cert: true, note: 'أشهر كورس في مهارات التعلم والتركيز والذاكرة — أساس إدارة وقتك ومذاكرتك.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Critical Thinking Skills for University Success', provider: 'Coursera — University of Sydney', url: 'https://www.coursera.org/learn/critical-thinking-skills', price: 'مدفوع · شهادة', cert: true, note: 'تفكيك الحجج وتقييم الأدلة والتحيّزات — بتمارين عملية.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Teamwork Skills: Communicating Effectively in Groups', provider: 'Coursera — University of Colorado Boulder', url: 'https://www.coursera.org/learn/teamwork-skills-effective-communication', price: 'مدفوع · شهادة', cert: true, note: 'التواصل داخل الفريق، إدارة الخلاف، والقرار الجماعي.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Successful Negotiation: Essential Strategies and Skills', provider: 'Coursera — University of Michigan', url: 'https://www.coursera.org/learn/negotiation-skills', price: 'مدفوع · شهادة', cert: true, note: 'التفاوض من الصفر: BATNA، المصالح، والعقود — بشهادة.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'LinkedIn Learning — مهارات العمل', provider: 'LinkedIn', url: 'https://www.linkedin.com/learning/', price: 'مدفوع · شهادة', cert: true, note: 'مكتبة كورسات قصيرة في التواصل والوقت والقيادة، بشهادات تتحط على LinkedIn. فيه شهر تجربة مجاني.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'edX — كورسات التحدث أمام الجمهور', provider: 'edX', url: 'https://www.edx.org/learn/public-speaking', price: 'مجاني · شهادة مدفوعة', cert: false, note: 'كورسات عرض وتقديم من جامعات، معظمها بيتفرج عليه مجانًا والشهادة بفلوس.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'Crucial Conversations', author: 'Kerry Patterson et al.', url: 'https://cruciallearning.com/crucial-conversations-book/', note: 'إزاي تفتح محادثة صعبة من غير ما العلاقة تتكسر: الحقائق، المشاعر، والنتيجة.', free: false },
+      { title: 'Getting to Yes', author: 'Roger Fisher & William Ury', url: 'https://www.pon.harvard.edu/', note: 'أساس التفاوض على المصالح: فصل الناس عن المشكلة، والبدائل (BATNA) — من برنامج التفاوض في هارفارد.', free: false },
+      { title: 'Deep Work', author: 'Cal Newport', url: 'https://calnewport.com/books/deep-work/', note: 'إزاي تحمي التركيز العميق في عالم مليان إشعارات — الأساس العملي لإدارة وقتك.', free: false }
+    ],
+    creators: [
+
+    ]
+  });
+
+  NEWFIELD({
+    id: 'automation',
+    name: 'الأتمتة',
+    en: 'Automation',
+    icon: 'gear',
+    tagline: 'خلّي الموقع والبريد والشيتات والـCRM يشتغلوا لوحدهم: n8n وMake وZapier، وwebhooks وAPIs، وتصميم workflow بيشتغل وبيتصلح.',
+    level: 'من الصفر — للشغل والشركات الصغيرة',
+    duration: '٤ مراحل · ١٢ خطوة',
+    tools: ['json', 'jsoncsv', 'unixtime', 'cronexplain', 'regex'],
+    templates: ['api-spec', 'project-plan', 'meeting-notes'],
+    outline: ['أساسيات الأتمتة', 'n8n من الصفر', 'Make وZapier', 'Webhooks وAPIs', 'مشاريع'],
+    phases: [
+    { title: 'أساسيات الأتمتة', note: 'قبل ما تفتح أي أداة: تعرف إيه اللي يستاهل يتأتمت وإيه اللي لازم يفضل بإيد بني آدم.', steps: [
+      { title: 'إيه اللي يتأتمت فعلًا', desc: 'القاعدة: أي حاجة متكررة وليها خطوات ثابتة ومدخلات واضحة (ملف، إيميل، فورم) هي مرشح للأتمتة. الحاجة اللي محتاجة حكم إنساني كل مرة (رد على عميل غضبان، قرار مالي) بتتأتمت جزئيًا بس — تسهيل مش استبدال.', time: 'أسبوع', links: [{ name: 'n8n Docs — أساسيات الأتمتة', url: 'https://docs.n8n.io/workflows/' }, { name: 'n8n — قوالب جاهزة', url: 'https://n8n.io/workflows/' }] },
+      { title: 'تشريح أي workflow', desc: 'كل أتمتة ٣ أجزاء: Trigger (اللي بيبدأ الشغل)، Actions (الخطوات)، وشروط/تفريعات (لو كذا اعمل كذا). أي workflow من غير معالجة أخطاء هيفضل يقف عند أول رسالة غلط.', time: 'أسبوع', links: [{ name: 'n8n Docs — مفاهيم الـworkflow', url: 'https://docs.n8n.io/workflows/' }] },
+      { title: 'التخطيط على ورق الأول', desc: 'ارسم الـworkflow قبل ما تبنيه: المدخل، الخطوات، المخرج، وإيه اللي يحصل لو خطوة فشلت. ٥ دقايق رسم بيوفروا ساعة تصليح.', time: 'يومين', links: [{ name: 'n8n Docs — أفضل الممارسات', url: 'https://docs.n8n.io/workflows/' }] }
+    ] },
+    { title: 'n8n من الصفر', note: 'n8n أقوى اختيار دلوقتي: مفتوح المصدر، بتستضيفه بنفسك، وبيسعّره بالـworkflow مش بالـtask.', steps: [
+      { title: 'أول workflow في n8n', desc: 'ابدأ من قالب أو من الصفر: Node للـtrigger وNode للـaction، ووصّل بينهم. جرّب على بياناتك أو على webhook تجريبي، وشوف الـexecution log لكل خطوة.', time: 'أسبوع', links: [{ name: 'n8n Academy — QS101 Quickstart', url: 'https://learn.n8n.io/courses/course-v1:n8n+QS101+2026H2/about' }, { name: 'n8n Docs', url: 'https://docs.n8n.io/' }] },
+      { title: 'الـNodes والـExpressions', desc: 'كل Node بيدخل بيانات JSON وبيطلع JSON. الـExpression ({{ }}) هي اللي بتخليك تسحب قيمة من خطوة قبلها وتعدّلها — دي أهم مهارة في الأداة كلها.', time: 'أسبوعين', links: [{ name: 'n8n Academy — N8N101 Essentials', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N101+2026H2/about' }, { name: 'n8n Docs — البيانات والـexpressions', url: 'https://docs.n8n.io/' }] },
+      { title: 'التكاملات ومعالجة الأخطاء', desc: 'n8n بيكلم أكتر من ١٠٠٠ خدمة (Google Sheets، Gmail، Slack، Notion، قواعد بيانات). ضيف Error Trigger + Retry، وخلّي فيه خطوة إشعار لما أي execution تفشل.', time: 'أسبوعين', links: [{ name: 'n8n Academy — N8N102 Integrations', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N102+2026H2/about' }, { name: 'n8n Academy — N8N103 In Practice', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N103+2026H2/about' }] }
+    ] },
+    { title: 'Make وZapier', note: 'مش لازم تختار أداة واحدة: Zapier أسهل بداية، Make أرخص ومرن، n8n أقوى وأرخص على المدى الطويل لو بتستضيفه.', steps: [
+      { title: 'Zapier: أسرع بداية', desc: 'Zap = Trigger + Action، والـMulti-step Zaps بتضيف خطوات وشروط. أسهل أداة للمبتدئ، بس التكلفة بتزيد بسرعة مع عدد الـtasks.', time: 'أسبوع', links: [{ name: 'Zapier Academy', url: 'https://learn.zapier.com/' }, { name: 'Zapier', url: 'https://zapier.com/' }] },
+      { title: 'Make: سيناريوهات متعددة الخطوات', desc: 'الـScenario في Make بيشتغل بموديولات وبيانات بتمر بينهم، وفيه Router للتفريع وIterator للقوائم — أقرب لتفكير برمجي من Zapier وبسعر أقل في الاستخدام المتوسط.', time: 'أسبوعين', links: [{ name: 'Make Academy', url: 'https://academy.make.com/' }] },
+      { title: 'مقارنة وتكلفة', desc: 'احسب احتياجك بالعمليات في الشهر: Zapier غالي مع الحجم الكبير، Make أرخص، وn8n المجاني ذاتي الاستضافة أرخصهم لو عندك سيرفر. اختبر workflow واحد في أداتين قبل ما تقرر.', time: 'أسبوع', links: [{ name: 'Make Academy — المسارات', url: 'https://academy.make.com/' }, { name: 'n8n Docs', url: 'https://docs.n8n.io/' }] }
+    ] },
+    { title: 'Webhooks وAPIs', note: 'الأتمتة الحقيقية بتبدأ لما تفهم إن كل حاجة تقريبًا ليها API، والـwebhook هو الباب اللي الخدمات بتخبط عليه.', steps: [
+      { title: 'HTTP وJSON من الأساس', desc: 'GET بيقرا، POST بيبعت، PUT/PATCH بيعدّل، DELETE بيمسح. الـJSON هو شكل البيانات، والـstatus code بيقولك النتيجة (200 تمام، 400 طلب غلط، 401 مش متصادق، 500 مشكلة عند السيرفر).', time: 'أسبوع', links: [{ name: 'MDN — HTTP', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP' }, { name: 'Postman', url: 'https://www.postman.com/' }] },
+      { title: 'Webhook عملي', desc: 'الـwebhook = URL بيستقبل POST لما يحصل حدث. جرّب بـWebhook.site: خد اللينك، حطه في الخدمة، وشوف الـpayload بيوصلك لحظة بلحظة — ده أسرع طريقة تفهم بيها أي تكامل.', time: 'أسبوع', links: [{ name: 'Webhook.site — اختبار webhooks', url: 'https://webhook.site/' }] },
+      { title: 'المصادقة والتعامل مع الأخطاء', desc: 'API key في الهيدر، أو OAuth لو بتشتغل باسم مستخدم. ودايمًا: مهلة (timeout)، إعادة محاولة، وتسجيل للردود الفاشلة — من غيرهم الأتمتة هتقع في نص الليل ومش هتعرف ليه.', time: 'أسبوعين', links: [{ name: 'Postman — اختبار APIs', url: 'https://www.postman.com/' }, { name: 'MDN — HTTP', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP' }] }
+    ] },
+    { title: 'مشاريع أتمتة', note: 'الأتمتة بتتعلم بالبناء. مشروعين كفاية يخلوا عندك حاجة تعرضها.', steps: [
+      { title: 'مشروع ١: فورم → شيت → إيميل', desc: 'فورم (Google Forms) بيدخل صف في Google Sheets، وبعدها إيميل ترحيب للعميل + إشعار لك على واتساب/سلاك. ده أول workflow بيشتغل فعلًا وبتستخدمه كل يوم.', time: 'أسبوعين', links: [{ name: 'n8n — قوالب جاهزة', url: 'https://n8n.io/workflows/' }] },
+      { title: 'مشروع ٢: متابعة تلقائية', desc: 'اقرا الطلبات اللي عدى عليها ٣ أيام من غير رد، ابعت تذكير، وسجّل الحالة. ده اللي بيوفر فلوس فعلية في أي شغل — متابعة مش نسيان.', time: 'شهر', links: [{ name: 'n8n Academy — N8N103 In Practice', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N103+2026H2/about' }, { name: 'n8n Docs — معالجة الأخطاء', url: 'https://docs.n8n.io/' }] }
+    ] }
+    ],
+    courses: [
+      { name: 'n8n Academy — QS101 Quickstart', provider: 'n8n', url: 'https://learn.n8n.io/courses/course-v1:n8n+QS101+2026H2/about', price: 'مجاني · شهادة', cert: true, note: 'أول كورس في أكاديمية n8n الرسمية: أول workflow من الصفر، بشهادة إتمام وبادج Accredible قابل للتحقق.', group: 'مجاني · شهادة' },
+      { name: 'n8n Academy — N8N101 Essentials', provider: 'n8n', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N101+2026H2/about', price: 'مجاني · شهادة', cert: true, note: 'الأساسيات: البيانات والـexpressions والـnodes، بشهادة إتمام.', group: 'مجاني · شهادة' },
+      { name: 'n8n Academy — N8N102 Integrations', provider: 'n8n', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N102+2026H2/about', price: 'مجاني · شهادة', cert: true, note: 'التكاملات وربط الخدمات ببعضها، بشهادة إتمام.', group: 'مجاني · شهادة' },
+      { name: 'n8n Academy — N8N103 In Practice', provider: 'n8n', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N103+2026H2/about', price: 'مجاني · شهادة', cert: true, note: 'تطبيق عملي على workflows حقيقية، بشهادة إتمام.', group: 'مجاني · شهادة' },
+      { name: 'n8n Academy — AI201', provider: 'n8n', url: 'https://learn.n8n.io/courses/course-v1:n8n+AI201+2026/about', price: 'مجاني · شهادة', cert: true, note: 'أتمتة بالذكاء الاصطناعي: وكلاء وLLM جوه الـworkflow.', group: 'مجاني · شهادة' },
+      { name: 'Make Academy', provider: 'Make', url: 'https://academy.make.com/', price: 'مجاني · شهادة', cert: true, note: 'أكاديمية Make الرسمية: من أول سيناريو لحد المسارات المتقدمة، بشهادات.', group: 'مجاني · شهادة' },
+      { name: 'Zapier Academy', provider: 'Zapier', url: 'https://learn.zapier.com/', price: 'مجاني', cert: false, note: 'كورسات Zapier الرسمية القصيرة: Zaps، multi-step، ووكلاء AI.', group: 'مجاني' },
+      { name: 'n8n Docs', provider: 'n8n', url: 'https://docs.n8n.io/', price: 'مجاني', cert: false, note: 'التوثيق الرسمي: كل node وكل مفهوم بمثال — المرجع اللي هترجع له كل يوم.', group: 'مجاني' },
+      { name: 'n8n — قوالب الـworkflows', provider: 'n8n', url: 'https://n8n.io/workflows/', price: 'مجاني', cert: false, note: 'أكتر من ١٤ ألف قالب workflow من المجتمع: استورد، عدّل، واشتغل.', group: 'مجاني' },
+      { name: 'Webhook.site', provider: 'Webhook.site', url: 'https://webhook.site/', price: 'مجاني', cert: false, note: 'أداة اختبار webhooks: بتديك URL مؤقت وتوريك كل طلب بيوصله — أسرع طريقة تفهم أي تكامل.', group: 'مجاني' },
+      { name: 'Postman', provider: 'Postman', url: 'https://www.postman.com/', price: 'مجاني', cert: false, note: 'اختبار وبناء الـAPI requests قبل ما تحطها في الـworkflow.', group: 'مجاني' },
+      { name: 'MDN — HTTP', provider: 'MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP', price: 'مجاني', cert: false, note: 'مرجع HTTP: الطرق والهيدرات والحالات — الأساس اللي كل API مبني عليه.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'Automate the Boring Stuff with Python', author: 'Al Sweigart', url: 'https://automatetheboringstuff.com/', note: 'أتمتة المهام المكتبية ببايثون (ملفات، إكسل، بريد) — الكتاب كامل مجانًا أونلاين، ومكمل ممتاز لـn8n في الحاجات اللي مش ليها node.', free: true }
+    ],
+    creators: [
+
+    ]
+  });
+
+  NEWFIELD({
+    id: 'teacher',
+    name: 'المعلم',
+    en: 'Teaching',
+    icon: 'book',
+    tagline: 'أساسيات التدريس وإدارة الفصل وتخطيط الدرس والتقييم، وأدوات جوجل ومايكروسوفت للمعلمين، والتطوير المهني.',
+    level: 'من الصفر — للمعلم والمدرب',
+    duration: '٤ مراحل · ١٢ خطوة',
+    tools: ['quiz', 'flashcards', 'mcq', 'gradecalc', 'attendance', 'pomodoro'],
+    templates: ['study-plan', 'weekly-report', 'meeting-notes'],
+    outline: ['أساسيات التدريس وإدارة الفصل', 'تخطيط الدرس والتقييم', 'أدوات رقمية للمعلم', 'التطوير المهني'],
+    phases: [
+    { title: 'أساسيات التدريس وإدارة الفصل', note: 'التدريس مش شرح بس: إدارة ووقت وعلاقة. الفصل اللي فيه نظام بياخد نص مجهود الفصل اللي فيه فوضى.', steps: [
+      { title: 'إدارة الفصل: الروتين والقواعد', desc: 'القواعد ٤-٥ بس، مكتوبة بصيغة إيجابية، وبتتطبق بثبات من أول يوم. الروتين (بداية الحصة، توزيع الأوراق، الخروج) هو اللي بيوفر الوقت — متبدأش شرح قبل ما الروتين يبقى عادة.', time: 'أسبوعين', links: [{ name: 'Edutopia — إدارة الفصل', url: 'https://www.edutopia.org/' }, { name: 'Coursera — Foundations of Teaching for Learning', url: 'https://www.coursera.org/learn/teaching' }] },
+      { title: 'الشرح اللي بيوصل', desc: 'ابدأ بسؤال يربط الدرس بحياتهم، واشرح بمثال محسوس قبل التعريف، وقف كل ١٠ دقايق وتأكد إنهم معاك بسؤال سريع. الشرح الطويل من غير توقف بيوصل لنص الفصل بس.', time: 'أسبوعين', links: [{ name: 'Coursera — Foundations of Teaching for Learning', url: 'https://www.coursera.org/learn/teaching' }, { name: 'Edutopia — طرق الشرح', url: 'https://www.edutopia.org/' }] },
+      { title: 'الفروق بين الطلبة', desc: 'في نفس الفصل: طالب بيقرا ببطء، وطالب زهقان، وطالب مش فاهم اللغة. الحل مش شرح أبطأ للكل — أنشطة بمستويات مختلفة ونفس الهدف، ومجموعات بتتغير.', time: 'أسبوعين', links: [{ name: 'Common Sense Education — التعلم المتمايز', url: 'https://www.commonsense.org/education' }, { name: 'Edutopia — التعلم المتمايز', url: 'https://www.edutopia.org/' }] }
+    ] },
+    { title: 'تخطيط الدرس والتقييم', note: 'الدرس المكتوب بيوفر وقت التصحيح وبيخليك تعرف إنت وصلت ولا لأ.', steps: [
+      { title: 'خطة الدرس: هدف قابل للقياس', desc: 'الهدف يبدأ بفعل: «الطالب يقدر يشرح/يحسب/يقارن» مش «يتعرف على». واكتب هدف واحد لكل حصة — لو عندك ٣ أهداف في ٤٥ دقيقة، مفيش هدف اتحقق.', time: 'أسبوع', links: [{ name: 'Coursera — Foundations of Teaching for Learning', url: 'https://www.coursera.org/learn/teaching' }, { name: 'Understanding by Design — ASCD', url: 'https://www.ascd.org/books/understanding-by-design-expanded-2nd-edition' }] },
+      { title: 'التقييم: قبل وأثناء وبعد', desc: 'تقييم قبلي (إيه اللي يعرفوه)، تكويني أثناء الحصة (سؤال/تمرين سريع)، وختامي. التقييم التكويني هو اللي بيغير خطة الحصة في نفس اليوم.', time: 'أسبوعين', links: [{ name: 'Edutopia — التقييم التكويني', url: 'https://www.edutopia.org/' }, { name: 'Coursera — Foundations of Teaching for Learning', url: 'https://www.coursera.org/learn/teaching' }] },
+      { title: 'تصحيح بيعلّم مش بيحكم', desc: 'رد مكتوب: نقطة صح، نقطة تحتاج تعديل، وخطوة واحدة يعملها. الدرجة لوحدها مش بتعلّم؛ التعليق القصير المحدد هو اللي بيعلّم.', time: 'أسبوع', links: [{ name: 'Teach Like a Champion', url: 'https://www.teachlikeachampion.org/' }] }
+    ] },
+    { title: 'أدوات رقمية للمعلم', note: 'الأدوات مش بديل للتدريس — بس بتوفر ساعات في التحضير والتصحيح والمتابعة.', steps: [
+      { title: 'Google for Education', desc: 'Classroom للتوزيع والتسليم، Forms للاختبارات بتصحيح تلقائي، Sheets لمتابعة الدرجات، Slides للعرض. كله مجاني بحساب مدرسة أو حساب شخصي بحدود.', time: 'أسبوعين', links: [{ name: 'Google for Education — مركز المعلم', url: 'https://edu.google.com/intl/ALL_us/teacher-center/' }, { name: 'Google for Education', url: 'https://edu.google.com/' }] },
+      { title: 'Microsoft Educator Center', desc: 'Learn Educator Center فيه مسارات تدريب مجانية لـTeams وOneNote وForms، وشهادات Microsoft Educator (MIE) بعد المسارات.', time: 'أسبوعين', links: [{ name: 'Microsoft Learn Educator Center', url: 'https://learn.microsoft.com/en-us/training/educator-center/' }, { name: 'Microsoft Elevate for Educators (MIE)', url: 'https://learn.microsoft.com/en-us/training/educator-center/programs/mie/' }] },
+      { title: 'أدوات الفصل التفاعلي', desc: 'اختبارات سريعة (Kahoot/Quizizz)، بطاقات مراجعة، وسبورات تفاعلية. القاعدة: أداة واحدة كل حصة بحد أقصى، وليها هدف في الخطة مش تسلية.', time: 'أسبوع', links: [{ name: 'Common Sense Education — أدوات معتمدة', url: 'https://www.commonsense.org/education' }] }
+    ] },
+    { title: 'التطوير المهني', note: 'المعلم اللي بيتعلم بيعلّم أحسن. ودي حاجة بتتحسب في الترقية والملف المهني.', steps: [
+      { title: 'شهادات معتمدة: جوجل ومايكروسوفت', desc: 'Google Certified Educator Level 1 و2 امتحان مدفوع بشهادة رسمية، وMicrosoft Educator (MIE) مسار مجاني بشهادات. الاتنين بيتحطوا في الـCV وبيفرقوا في مدارس اللغات والدولي.', time: 'شهر', links: [{ name: 'Google — شهادات المعلمين', url: 'https://edu.google.com/for-educators/certification-programs/product-expertise/' }, { name: 'Google Certified Educator L1', url: 'https://edu.google.com/intl/ALL_us/for-educators/certification-programs/product-expertise/educator-level1/' }, { name: 'Microsoft Elevate for Educators', url: 'https://learn.microsoft.com/en-us/training/educator-center/programs/mie/' }] },
+      { title: 'TED-Ed Idea Workshop', desc: 'ورشة مجانية أونلاين مدتها ساعة من TED-Ed بتحوّل فكرة لمحادثة صفية: اختيار الفكرة، بناء الأسئلة، وتنفيذها. بشهادة إتمام مجانية.', time: 'ساعة', links: [{ name: 'TED-Ed Educator Talks — Idea Workshop', url: 'https://ed.ted.com/educator_talks' }] },
+      { title: 'مجتمع ومصادر مستمرة', desc: 'Edutopia وCommon Sense Education بينشروا استراتيجيات مجربة أسبوعيًا — تابع واحد منهم وطبّق فكرة كل أسبوع، أحسن من كورس كبير مرة في السنة.', time: 'مستمر', links: [{ name: 'Edutopia', url: 'https://www.edutopia.org/' }, { name: 'Common Sense Education', url: 'https://www.commonsense.org/education' }] }
+    ] }
+    ],
+    courses: [
+      { name: 'TED-Ed Educator Talks — Idea Workshop', provider: 'TED-Ed', url: 'https://ed.ted.com/educator_talks', price: 'مجاني · شهادة', cert: true, note: 'ورشة مجانية أونلاين (ساعة) لتحويل فكرة لمحادثة صفية، بشهادة إتمام مجانية.', group: 'مجاني · شهادة' },
+      { name: 'Google for Education — مركز المعلم', provider: 'Google', url: 'https://edu.google.com/intl/ALL_us/teacher-center/', price: 'مجاني', cert: false, note: 'دروس ومسارات رسمية مجانية في Classroom وForms وSheets وأدوات الفصل.', group: 'مجاني' },
+      { name: 'Google Certified Educator Level 1', provider: 'Google for Education', url: 'https://edu.google.com/intl/ALL_us/for-educators/certification-programs/product-expertise/educator-level1/', price: 'مدفوع · شهادة', cert: true, note: 'شهادة جوجل الرسمية للمعلم (Level 1) — امتحان مدفوع، والشهادة معترف بيها في المدارس الدولية.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Google for Education — كل الشهادات', provider: 'Google for Education', url: 'https://edu.google.com/for-educators/certification-programs/product-expertise/', price: 'حسب الشهادة', cert: true, note: 'نظرة على مسارات شهادات جوجل للمعلمين: Level 1 و2 وTrainer وInnovator.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Microsoft Learn Educator Center', provider: 'Microsoft', url: 'https://learn.microsoft.com/en-us/training/educator-center/', price: 'مجاني', cert: false, note: 'مسارات تدريب مجانية للمعلمين في Teams وOneNote وأدوات مايكروسوفت التعليمية.', group: 'مجاني' },
+      { name: 'Microsoft Elevate for Educators (MIE)', provider: 'Microsoft', url: 'https://learn.microsoft.com/en-us/training/educator-center/programs/mie/', price: 'مجاني · شهادة', cert: true, note: 'برنامج Microsoft Educator: مسارات وشهادات مجانية للمعلمين.', group: 'مجاني · شهادة' },
+      { name: 'Foundations of Teaching for Learning: Introduction', provider: 'Coursera — Commonwealth Education Trust', url: 'https://www.coursera.org/learn/teaching', price: 'مدفوع · شهادة', cert: true, note: 'كورس تمهيدي في أساسيات التدريس والتقييم وإدارة الفصل، بشهادة.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Edutopia', provider: 'George Lucas Educational Foundation', url: 'https://www.edutopia.org/', price: 'مجاني', cert: false, note: 'استراتيجيات تدريس مجربة من فصول حقيقية — مقالات وفيديوهات قصيرة.', group: 'مجاني' },
+      { name: 'Common Sense Education', provider: 'Common Sense', url: 'https://www.commonsense.org/education', price: 'مجاني', cert: false, note: 'أدوات وخطط دروس ومراجعات لتطبيقات الفصل، وحماية الخصوصية الرقمية للطلبة.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'Teach Like a Champion 3.0', author: 'Doug Lemov', url: 'https://www.teachlikeachampion.org/', note: '٦٣ تقنية محددة للفصل: إدارة الوقت، السؤال، والتحقق من الفهم — كل تقنية بخطوات تنفذها بكرة الصبح.', free: false },
+      { title: 'Understanding by Design', author: 'Grant Wiggins & Jay McTighe', url: 'https://www.ascd.org/books/understanding-by-design-expanded-2nd-edition', note: 'ابدأ من النتيجة المطلوبة والتقييم، وبعدها خطط الدرس — عكس الطريقة المعتادة، وده اللي بيخلي التخطيط دقيق.', free: false }
+    ],
+    creators: [
+
+    ]
+  });
+
+  NEWFIELD({
+    id: 'prompt',
+    name: 'هندسة البرومبت',
+    en: 'Prompt Engineering',
+    icon: 'brain',
+    tagline: 'إزاي تكتب تعليمات الموديل يفهمها: الهياكل والأمثلة والـchain-of-thought وRAG والتقييم — وبرومبتات الصور والفيديو.',
+    level: 'من الصفر — للـAI والشغل',
+    duration: '٥ مراحل · ١٣ خطوة',
+    tools: ['json', 'jsoncsv', 'wordcount', 'textdiff', 'regex', 'ideas'],
+    templates: ['context-doc', 'project-plan', 'api-spec'],
+    outline: ['إزاي الموديل بيقرا', 'الصياغة والهياكل', 'few-shot وchain-of-thought', 'RAG وcontext engineering', 'التقييم', 'برومبتات الصور'],
+    phases: [
+    { title: 'إزاي الموديل بيقرا', note: 'الموديل مش بيفهم نيتك، هو بيكمّل النص اللي إنت كتبته. كل كلمة في البرومبت بتغيّر المخرج، والغموض بيرجع غموض.', steps: [
+      { title: 'الـtokens ونافذة السياق', desc: 'الموديل بيقرا النص كـtokens مش كلمات، ونافذة السياق هي أقصى طول بيشوفه في المرة الواحدة (تعليمات + مستندات + المحادثة + الرد). كل ما تحط محتوى أكتر، كل ما قلّ تركيزه على المهمة — فاختصر وحط المهم في الأول أو الآخر.', time: 'أسبوع', links: [{ name: 'OpenAI — دليل هندسة البرومبت', url: 'https://platform.openai.com/docs/guides/prompt-engineering' }, { name: 'Anthropic — نظرة عامة على هندسة البرومبت', url: 'https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview' }] },
+      { title: 'الأخطاء الشائعة', desc: '٤ أخطاء بتعمل ٨٠٪ من النتايج الوحشة: طلب ٣ مهام في برومبت واحد، مفيش صيغة مخرج محددة، أمثلة سيئة، والاعتماد على الموديل في حاجة المفروض تديله هي البيانات. صلّحهم وانت هتحس بالفرق في نفس اليوم.', time: 'أسبوع', links: [{ name: 'Prompting Guide — الأخطاء والأنماط', url: 'https://www.promptingguide.ai/' }, { name: 'Learn Prompting', url: 'https://learnprompting.org/' }] }
+    ] },
+    { title: 'الصياغة والهياكل', note: 'البرومبت الجيد شبه brief لموظف جديد: دور، مهمة، قيود، ومخرج محدد.', steps: [
+      { title: 'الدور والقيود وصيغة المخرج', desc: 'اكتب: (١) الدور: «إنت محرر تقني»، (٢) المهمة بفعل واضح، (٣) القيود: الطول واللغة وما يجب تجنبه، (٤) صيغة المخرج: جدول، JSON، أو ٥ نقاط. القيود هي اللي بتخلي النتيجة قابلة للاستخدام بدل نص عام.', time: 'أسبوعين', links: [{ name: 'OpenAI — دليل البرومبت', url: 'https://platform.openai.com/docs/guides/prompt-engineering' }, { name: 'Google — استراتيجيات تصميم البرومبت', url: 'https://ai.google.dev/gemini-api/docs/prompting-strategies' }] },
+      { title: 'الفصل بالعلامات (Delimiters)', desc: 'حط التعليمات في جزء والبيانات في جزء مفصول بعلامات واضحة (### أو ``` أو <doc>). ده بيمنع الموديل إنه يخلط تعليماتك بمحتوى المستند — وده أهم حاجة أمنيًا لما المحتوى جاي من مستخدم.', time: 'أسبوع', links: [{ name: 'Anthropic — هندسة البرومبت', url: 'https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview' }] }
+    ] },
+    { title: 'few-shot وchain-of-thought', note: 'أقوى تحسينين مجانيين: وّرِ الموديل أمثلة، وخليه يفكر قبل ما يجيب الإجابة.', steps: [
+      { title: 'أمثلة قليلة (Few-shot)', desc: '٢ لـ٥ أمثلة بجودة عالية أحسن من ٢٠ مثال متوسط. كل مثال: مدخل + المخرج المطلوب بالظبط بنفس الصيغة. الأمثلة هي اللي بتعرّف الأسلوب والحدود أكتر من أي وصف.', time: 'أسبوعين', links: [{ name: 'Prompting Guide — Few-shot', url: 'https://www.promptingguide.ai/' }, { name: 'OpenAI Cookbook — أمثلة عملية', url: 'https://cookbook.openai.com/' }] },
+      { title: 'التفكير خطوة بخطوة', desc: 'للمسائل الحسابية والمنطقية: اطلب منه يكتب الخطوات الأول وبعدها الإجابة. ده بيرفع الدقة بشكل واضح، بس بيطوّل الرد — فاستخدمه في المهام اللي بتغلط فيها كتير مش في كل حاجة.', time: 'أسبوع', links: [{ name: 'Prompting Guide — Chain-of-Thought', url: 'https://www.promptingguide.ai/' }, { name: 'Learn Prompting — التفكير المتسلسل', url: 'https://learnprompting.org/' }] },
+      { title: 'مخرج منظم (JSON) للتطبيقات', desc: 'لو البرومبت جوه كود، اطلب JSON بمخطط محدد (schema) وقاله: متضيفش أي كلام بره الـJSON. ودايمًا اعمل parse بحماية (try/catch) وتحقق من الحقول — الموديل مش compiler.', time: 'أسبوعين', links: [{ name: 'OpenAI — المخرجات المنظمة', url: 'https://platform.openai.com/docs/guides/text' }, { name: 'OpenAI Cookbook', url: 'https://cookbook.openai.com/' }] }
+    ] },
+    { title: 'RAG وcontext engineering', note: 'أغلب «الموديل مش عارف حاجة» مش مشكلة موديل — مشكلة إن المعلومة مش في السياق.', steps: [
+      { title: 'RAG: إزاي بيشتغل', desc: 'RAG = تدوّر في مستنداتك (بحث دلالي بالـembeddings)، تسحب أنسب الأجزاء، وتحطها في البرومبت قبل السؤال. النتيجة إن الموديل يجاوب من محتواك إنت مش من تدريبه.', time: 'شهر', links: [{ name: 'OpenAI Cookbook — RAG', url: 'https://cookbook.openai.com/' }, { name: 'Anthropic — السياق الطويل', url: 'https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview' }] },
+      { title: 'التقطيع والاسترجاع', desc: 'قطّع المستند لمقاطع صغيرة مترابطة (فقرة أو قسم) بتراكب بسيط، واختبر الاسترجاع قبل ما تلوم الموديل. واطلب منه دايمًا يذكر المصدر، ويقول «مش موجود في المستندات» لو المعلومة مش موجودة.', time: 'أسبوعين', links: [{ name: 'Prompting Guide — RAG', url: 'https://www.promptingguide.ai/' }, { name: 'OpenAI Cookbook', url: 'https://cookbook.openai.com/' }] },
+      { title: 'RAG ولا تدريب؟', desc: 'RAG للمعلومات اللي بتتغير (سياسة، أسعار، منتجات)، والتدريب/الـfine-tune للأسلوب والشكل والتصنيف. ابدأ دايمًا بـRAG + برومبت كويس — أرخص وأسرع في التعديل.', time: 'أسبوع', links: [{ name: 'Anthropic — متى تستخدم إيه', url: 'https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview' }] }
+    ] },
+    { title: 'التقييم والاختبار', note: 'البرومبت اللي مش متقاس مش بيتحسّن — إنت بتغيّر الكلام وبتتمنى.', steps: [
+      { title: 'مجموعة اختبار (Eval set)', desc: 'جهّز ٢٠-٥٠ حالة حقيقية بمدخل ومخرج صح متوقع، وشغّل عليها كل نسخة برومبت. الرقم اللي بيطلع (كام حالة صح من كام) هو اللي يقولك النسخة الجديدة أحسن ولا لأ.', time: 'أسبوعين', links: [{ name: 'OpenAI — التقييم والقياس', url: 'https://platform.openai.com/docs/guides/prompt-engineering' }, { name: 'OpenAI Cookbook — تقييم', url: 'https://cookbook.openai.com/' }] },
+      { title: 'الاختبار والانحدار (Regression)', desc: 'كل تغيير في البرومبت أو الموديل بيتطلب إعادة تشغيل الـeval. احتفظ بنسخ البرومبت في ملف وبتاريخ — لما النتيجة تسوء، تعرف ترجع لآخر نسخة شغالة.', time: 'أسبوع', links: [{ name: 'Learn Prompting — التقييم', url: 'https://learnprompting.org/' }] }
+    ] },
+    { title: 'برومبتات الصور والفيديو', note: 'الموديلات البصرية بتفهم وصف مشهد، مش أوامر. الوصف الدقيق بيفرق أكتر من الكلمات الكبيرة.', steps: [
+      { title: 'برومبت الصورة: المشهد والكاميرا والإضاءة', desc: 'اكتب بالترتيب: الموضوع، المكان والزمن، زاوية الكاميرا والعدسة، الإضاءة، والستايل. «صورة لمنتج على ترابيزة خشب، إضاءة نافذة جانبية ناعمة، عدسة ٥٠مم، خلفية ضبابية» بتطلع نتيجة أدق بكتير من «صورة منتج حلوة».', time: 'أسبوعين', links: [{ name: 'Google — توليد الصور (Gemini)', url: 'https://ai.google.dev/gemini-api/docs/image-generation' }, { name: 'OpenAI Cookbook — الصور', url: 'https://cookbook.openai.com/' }] },
+      { title: 'الاتساق والفيديو', desc: 'للفيديو: وصف الحركة والانتقال والمدة، مش وصف لقطة واحدة. وخلّي نفس وصف الشخصية والستايل ثابت في كل المشاهد عشان الاتساق — أي تغيير في الوصف بيغيّر الشكل.', time: 'أسبوعين', links: [{ name: 'Google — توليد الصور والفيديو', url: 'https://ai.google.dev/gemini-api/docs/image-generation' }] }
+    ] }
+    ],
+    courses: [
+      { name: 'OpenAI — Prompt engineering guide', provider: 'OpenAI', url: 'https://platform.openai.com/docs/guides/prompt-engineering', price: 'مجاني', cert: false, note: 'الدليل الرسمي من OpenAI: أنماط البرومبت، التعليمات، والأخطاء الشائعة — المرجع الأول.', group: 'مجاني' },
+      { name: 'OpenAI Cookbook', provider: 'OpenAI', url: 'https://cookbook.openai.com/', price: 'مجاني', cert: false, note: 'أمثلة كود جاهزة: RAG، مخرجات منظمة، تقييم، وأدوات — كلها قابلة للتشغيل.', group: 'مجاني' },
+      { name: 'Anthropic — Prompt engineering overview', provider: 'Anthropic', url: 'https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview', price: 'مجاني', cert: false, note: 'دليل Anthropic الرسمي لهندسة البرومبت والسياق، بأمثلة عملية لكل نمط.', group: 'مجاني' },
+      { name: 'Google — Prompt design strategies', provider: 'Google (Gemini)', url: 'https://ai.google.dev/gemini-api/docs/prompting-strategies', price: 'مجاني', cert: false, note: 'استراتيجيات تصميم البرومبت لموديلات Gemini، مع مقارنات قبل وبعد.', group: 'مجاني' },
+      { name: 'Prompt Engineering Guide', provider: 'DAIR.AI', url: 'https://www.promptingguide.ai/', price: 'مجاني', cert: false, note: 'مرجع مجاني شامل لكل التقنيات (few-shot، CoT، RAG) بأمثلة ووراق بحثية.', group: 'مجاني' },
+      { name: 'Learn Prompting', provider: 'Learn Prompting', url: 'https://learnprompting.org/', price: 'مجاني', cert: false, note: 'كورس مجاني من الصفر للاحتراف، بتمارين وتقييمات.', group: 'مجاني' },
+      { name: 'ChatGPT Prompt Engineering for Developers', provider: 'DeepLearning.AI', url: 'https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/', price: 'مجاني', cert: false, note: 'كورس قصير مجاني من DeepLearning.AI وOpenAI — أساسيات البرومبت للمطورين.', group: 'مجاني' },
+      { name: 'Building Systems with the ChatGPT API', provider: 'DeepLearning.AI', url: 'https://www.deeplearning.ai/short-courses/building-systems-with-chatgpt/', price: 'مجاني', cert: false, note: 'بناء نظام كامل على الـAPI: سلاسل، تقييم، ومراجعة مخرجات.', group: 'مجاني' },
+      { name: 'LangChain for LLM Application Development', provider: 'DeepLearning.AI', url: 'https://www.deeplearning.ai/short-courses/langchain-for-llm-application-development/', price: 'مجاني', cert: false, note: 'استخدام LangChain لبناء تطبيقات فيها RAG وأدوات وذاكرة.', group: 'مجاني' },
+      { name: 'Gemini — توليد الصور', provider: 'Google', url: 'https://ai.google.dev/gemini-api/docs/image-generation', price: 'مجاني', cert: false, note: 'دليل توليد الصور رسميًا: البرومبت والستايل والتحكم في المخرج.', group: 'مجاني' }
+    ],
+    books: [
+
+    ],
+    creators: [
+
+    ]
+  });
+
+
+  /* --- مكتبة أمثلة برومبتات الصور في مجال هندسة البرومبت ---
+     النص الإنجليزي لكل برومبت منقول حرفيًا من الصور اللي عمرو بعتها (مش صياغة تانية). */
+  (function () {
+    const f = FIELDS.find(function (x) { return x.id === 'prompt'; });
+    if (!f) return;
+    const pi = f.phases.length;
+    const steps = [
+      { title: 'مشهد واقعي + شخصيات 3D (بيت الهوبيت والدببة)', desc: 'بيطلع: صورة نهارية واقعية لنفس المشهد، الشخص اللي في النص وشه اتغيّر لوشك إنت (USER_FACE)، وواقف بين دبين مجسمين بنفس زاوية الكاميرا. ليه شغال: بيسمّي المرجع (image_7.png) للكاميرا والبيئة، وبيوصف الأوتفيت من صورة تانية، وبيحدد مكان كل شخصية بالنسبة للشخصية الرئيسية (شمال/يمين) — ده اللي بيمنع الصورة من إنها تعيد ترتيب المشهد. البرومبت زي ما هو: A natural, daylight full-body photograph based on image_7.png, where the central young man is replaced with USER_FACE, now looking toward the right side of the camera while wearing dark sunglasses under his forward-facing black baseball cap. His hands are relaxed, with one loosely in his pocket (not covering his face as before), and he is wearing the outfit from image_8.png consisting of an oversized white crewneck sweatshirt with an embossed white skeleton ribcage pattern, a black belt with an ornate silver buckle, extremely baggy light-wash blue jeans covered in white flower and vertical line patterns, with layered silver and beaded chains on his hip, and chunky white low-top sneakers. He is standing casually in the exact same position between the two bear characters from image_7.png: to his left, the realistic anthropomorphic Ice Bear wearing a backward white cap, black puffer jacket, and baggy jeans; to his right, the realistic anthropomorphic Grizzly Bear wearing a backward black cap, black jacket, and dark baggy cargo jeans. The three are positioned in the outdoor forest setting in front of the turf-roofed earth house with its round blue door and basketball hoop, with everything capturing the exact camera angle, natural daylight, and environment of image_7.png, except the central man has his hands down, is wearing dark sunglasses, and is looking off towards the right.', time: 'مثال', links: [{ name: 'Gemini — توليد الصور', url: 'https://ai.google.dev/gemini-api/docs/image-generation' }] },
+      { title: 'شخصية واقعية + كرتون 2D في مشهد غروب', desc: 'بيطلع: مشهد ساحلي وقت الغروب فيه شخص حقيقي (أنت) وبجانبه شخصيتين كرتون 2D. ليه شغال: بيحافظ على التكوين الأصلي ("while keeping the original composition")، وبيوصف تعبير كل شخصية كرتونية وأوتفيتها بالتفصيل (bored expression، arms crossed، purple and black outfit) — التعبير واللبس هما اللي بيمنعوا الشخصيات من إنها تطلع generic. البرومبت زي ما هو: A photograph at sunset on a coastal viewpoint with three figures, blending a real-world person and 2D animated characters in the scene based on image_0.png, with the central young man in image_0.png wearing the outfit from image_1.png instead of his original attire: a red flat cap, dark sunglasses, a white and red racing-style varsity jacket covered in graphic patches, slogans, "HONMME", "Racing", and "18", a white undershirt with a metallic belt, baggy, distressed light-wash blue jeans with frayed rips and panels, and chunky red and white sneakers; he has his hands in his pockets, standing on the rocky, grassy vantage point facing slightly to the side to see the coast while keeping the original composition; to his left, the 2D cartoon Beast Boy with green skin, a black and magenta suit, and a bored expression; to his right, the 2D cartoon Raven with dark hair, a gem on her forehead, and a grumpy expression with her arms crossed in her purple and black outfit; they are on a grassy, rocky cliffside with a rustic wooden fence behind them, overlooking a vast ocean under a golden sunset sky, with the massive T-shaped Titana Tower made of glass on the distant rocky cliffs to the right, and a city skyline far in the background, captured in the warm natural light of the golden hour with lush coastal vegetation and palm leaves framing the view.', time: 'مثال', links: [{ name: 'Gemini — توليد الصور', url: 'https://ai.google.dev/gemini-api/docs/image-generation' }] },
+      { title: 'مشهد أنيمي + مكان الوش (USER_FACE)', desc: 'بيطلع: صورة كاملة عند شجرة Adventure Time مع فين وجيك. ليه شغال: أقصر مثال هنا، وبيفصل الوش بـ"(face replaced with USER_FACE)" جوه قوسين عشان الموديل يتعامل مع الوش كعنصر بديل مش كجزء من الوصف، وبيختم بتثبيت الإطار والإضاءة ("maintaining the exact framing and lighting of image_5.png"). البرومبت زي ما هو: A full-body photograph based on image_5.png in front of Adventure Time\'s Tree Fort featuring three figures: in the center, a man (face replaced with USER_FACE) wearing dark sunglasses, looking toward the right side of the camera, dressed in the outfit from image_6.png (black cap, blue and white motocross jersey with number 77, oversized dark baggy denim cargo pants, and white sneakers); on his left, animated Finn the Human making a peace sign in his blue hoodie; on his right, animated Jake the Dog in yellow streetwear with arms crossed; all set on a grassy field before the giant Treehouse under a bright blue sky, maintaining the exact framing and lighting of image_5.png.', time: 'مثال', links: [{ name: 'Gemini — توليد الصور', url: 'https://ai.google.dev/gemini-api/docs/image-generation' }] },
+      { title: 'مشهد سينمائي + شخصية 3D بتعبير', desc: 'بيطلع: لقطة سينمائية كاملة قدام معبد صيني وقت العصر، مع تاي لونج. ليه شغال: بيبدأ بكلمة الستايل (cinematic full-shot)، وبيوصف الأوتفيت بالقطع والألوان والباتشات، وبيوصف تعبير الشخصية التانية (confident expression، folded arms) ووضعية ذيلها، وبيقفل بالإضاءة الطبيعية — التفاصيل دي هي اللي بتخلي النتيجة ثابتة لما تعيد التوليد. البرومبت زي ما هو: A cinematic full-shot photograph based on image_3.png, depicting the exact same scene at the base of a majestic traditional Chinese temple nestled in forested mountains during golden hour, with the young man\'s face replaced by USER_FACE while wearing the outfit from image_4.png: a red and white varsity jacket featuring a red body, white sleeves, large white "M" and "A" patches on the chest, and red-and-white striped ribbed trim, worn over a plain white t-shirt with a silver chain necklace, relaxed white pants with a silver metal chain hanging from the left hip belt loop, and clean white low-top sneakers; standing next to the bulky 3D-animated snow leopard Tai Lung, who has folded arms, a confident expression, and wears loose purple denim pants with a studded belt and his long tail resting on the stone ground; set on the stone paved courtyard in front of a wide stone staircase flanked by guardian lion statues, illuminated by warm, natural late-afternoon sunlight.', time: 'مثال', links: [{ name: 'Gemini — توليد الصور', url: 'https://ai.google.dev/gemini-api/docs/image-generation' }] }
+    ];
+    f.phases.push({
+      title: 'أمثلة جاهزة لبرومبتات الصور',
+      note: 'أربع برومبتات حقيقية بنفس الفكرة: مرجع للكاميرا والإضاءة، وUSER_FACE بدل الوش، ووصف دقيق للشخصيات التانية. انسخ النص الإنجليزي زي ما هو وبدّل أسماء الصور بأسماء صورك.',
+      steps: steps.map(function (st, si) {
+        return {
+          title: st.title, desc: st.desc, time: st.time, links: st.links,
+          id: 'prompt:' + pi + ':' + si, fieldId: 'prompt',
+          phaseTitle: 'أمثلة جاهزة لبرومبتات الصور', phaseIndex: pi, order: pi * 100 + si
+        };
+      })
+    });
+    f.duration = '٧ مراحل · ١٨ خطوة';
+  })();
+
+  /* --- كليب/كورس عربي مجاني في مجال الأمن السيبراني: Cyber Security Crash Course ---
+     بلاي ليست فيها ٦ فيديوهات (٣ محاضرات + حل أسئلة + تلخيص) من قناة Information Technology. */
+  (function () {
+    const f = FIELDS.find(function (x) { return x.id === 'cyber'; });
+    if (!f) return;
+    f.courses = (f.courses || []).concat([C(
+      'Cyber Security Crash Course — Eng-Mohamed Baioumy (عربي)',
+      'يوتيوب — Information Technology',
+      'https://www.youtube.com/playlist?list=PLLlr6jKKdyK31rHcvCI-oafO6D7hG2Ot4',
+      'مجاني', false,
+      'كورس عربي مجاني في ٦ فيديوهات: ٣ محاضرات (١:٤٣ و١:٣٦ و١:٥٤) + فيديو أسئلة + تلخيص — من الصفر.',
+      'مجاني · عربي'
+    )]);
+    f.creators = (f.creators || []).concat([CR(
+      'Information Technology — Eng-Mohamed Baioumy', 1,
+      'https://yt3.googleusercontent.com/nT8hfFT_oZsbz2Z7HkO7rrZWUmljU2DKRr_4H_-LcPU9fmw8AS-qecdFjchUvEiJDVARzzxb=s128-c-k-c0x00ffffff-no-rj',
+      [{ p: 'يوتيوب', u: 'https://www.youtube.com/@FREE4ARAB1' }],
+      'أمن سيبراني'
+    )]);
+  })();
+
+  /* --- HP LIFE: كورس AI for Beginners مجاني بشهادة إتمام في مجال الذكاء الاصطناعي ---
+     اللينك الرسمي: life-global.org/course/391-ai-for-beginners (اتأكد منه ٧ ديسمبر ٢٠٢٦). */
+  (function () {
+    const f = FIELDS.find(function (x) { return x.id === 'ai'; });
+    if (!f) return;
+    f.courses = (f.courses || []).concat([C(
+      'AI for Beginners — HP LIFE',
+      'HP LIFE (HP Foundation)',
+      'https://www.life-global.org/course/391-ai-for-beginners',
+      'مجاني · شهادة', true,
+      'كورس مجاني من مؤسسة HP في حدود ساعة: يعني إيه AI، وتعلم الآلة، والـGenerative AI، والنماذج اللغوية الكبيرة، وتأثيرها على الشغل والتعليم. بشهادة إتمام مجانية.',
+      'مجاني · شهادة'
+    )]);
+  })();
+  /* --- Canva Design School: كورسات مجانية بشهادة رقمية في مجال الجرافيك ---
+     الشهادة رقمية وبادج قابل للمشاركة، من غير اعتماد خارجي — فمتتحسبش شهادة معتمدة. */
+  (function () {
+    const f = FIELDS.find(function (x) { return x.id === 'graphic'; });
+    if (!f) return;
+    f.courses = (f.courses || []).concat([C(
+      'Canva Design School — كورسات مجانية بشهادة',
+      'Canva',
+      'https://www.canva.com/design-school/courses/',
+      'مجاني · شهادة', true,
+      'كورسات مجانية من Canva: Canva essentials (ساعة تقريبًا، ١٠ دروس واختبار قصير للشهادة)، وComponents: Build Once, Use Everywhere، وGraphic design basics وغيرها. الشهادة رقمية ببادج قابل للمشاركة من غير تاريخ انتهاء، بس مش اعتماد خارجي من جهة تعليمية.',
+      'مجاني · شهادة'
+    )]);
+  })();
+
   FIELDS.forEach(function (f) { if (FIELD_EXTRAS[f.id]) f.extras = FIELD_EXTRAS[f.id]; });
+
+  /* ============================================================
+     قسم أخبار وثغرات الأمن السيبراني
+     الطريقة: الصفحة بتحاول تجيب أحدث الثغرات من NVD API لحظة الفتح
+     (NVD بيسمح بالـCORS من أي دومين)، ولو الشبكة أو الـfetch فشل
+     بتظهر القايمة المحفوظة دي — بيانات حقيقية من كتالوج CISA KEV
+     بتاريخ '2026-12-04'، مش أمثلة مكتوبة بالإيد.
+     ============================================================ */
+  const CYBER_NEWS = {
+    asOf: '2026-12-04',
+    source: 'CISA KEV',
+    static: [
+      { id: 'CVE-2026-80326', date: '2026-12-04', title: 'CVE-2026-80326 — Ping Identity PingIDM', note: 'Ping Identity PingIDM Improper Preservation of Permissions Vulnerability' },
+      { id: 'CVE-2026-80325', date: '2026-12-04', title: 'CVE-2026-80325 — Ping Identity PingIDM', note: 'Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability' },
+      { id: 'CVE-2026-139934', date: '2026-12-04', title: 'CVE-2026-139934 — Microsoft Azure API Management (APIM)', note: 'Microsoft Azure API Management Incorrect Authorization Vulnerability' },
+      { id: 'CVE-2026-87887', date: '2026-12-03', title: 'CVE-2026-87887 — Acronis Acronis Backup', note: 'Acronis Acronis Backup Incorrect Authorization Vulnerability' },
+      { id: 'CVE-2026-61500', date: '2026-11-30', title: 'CVE-2026-61500 — Rejetto HTTP File Server (HFS)', note: 'Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability' },
+      { id: 'CVE-2026-125160', date: '2026-11-30', title: 'CVE-2026-125160 — TYPO3 TYPO3 CMS', note: 'TYPO3 CMS Information Disclosure Vulnerability' },
+      { id: 'CVE-2026-136716', date: '2026-11-27', title: 'CVE-2026-136716 — Drupal Core', note: 'Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability' },
+      { id: 'CVE-2026-129243', date: '2026-11-27', title: 'CVE-2026-129243 — OSGeo GeoServer', note: 'OSGeo GeoServer Incorrect Authorization Vulnerability' },
+      { id: 'CVE-2026-120705', date: '2026-11-27', title: 'CVE-2026-120705 — OSGeo GeoServer', note: 'OSGeo GeoServer XML Injection Vulnerability' },
+      { id: 'CVE-2026-133469', date: '2026-11-25', title: 'CVE-2026-133469 — Vates Xen Orchestra', note: 'Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability' }
+    ],
+    sources: [
+      { name: 'CISA KEV — الثغرات المستغلة فعليًا', url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog', note: 'كتالوج وكالة الأمن السيبراني الأمريكية للثغرات اللي اتأكد إنها بتتستغل في الهجوم فعلًا — أهم قايمة تتابعها.' },
+      { name: 'NVD — قاعدة الثغرات الوطنية', url: 'https://nvd.nist.gov/', note: 'المرجع الرسمي لكل CVE بدرجة خطورتها (CVSS) وتفاصيلها التقنية.' },
+      { name: 'CVE.org', url: 'https://www.cve.org/', note: 'الجهة اللي بتمنح أرقام CVE لكل ثغرة معروفة.' },
+      { name: 'The Hacker News', url: 'https://thehackernews.com/', note: 'أسرع مصدر إخباري أمني — بيغطي الثغرات الكبيرة في نفس يوم ظهورها.' }
+    ]
+  };
+
   window.VOLTHUB_DATA = {
     fields: FIELDS,
     icons: ICONS,
     templates: TEMPLATES,
+    cyberNews: CYBER_NEWS,
     techIds: ['programming', 'cyber', 'ai', 'networks', 'vibe', 'ml', 'ctf', 'backend', 'apidesign', 'devops', 'seo', 'doctor'],
     version: 2
   };
