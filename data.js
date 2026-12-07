@@ -14187,9 +14187,9 @@ https://api.example.com/v1
     ));
   })();
 
-  /* --- SAVIO Studio VO: تعليق صوتي عربي (طرف تالت) — في مجال الصوت/صناعة الأغاني --- */
+  /* --- SAVIO Studio VO: تعليق صوتي عربي (طرف تالت) — في المونتاج، جوه أدوات صوتية --- */
   (function () {
-    const f = FIELDS.find(function (x) { return x.id === 'music'; });
+    const f = FIELDS.find(function (x) { return x.id === 'editing'; });
     if (!f) return;
     f.courses = (f.courses || []).concat([C(
       'SAVIO Studio VO — تعليق صوتي عربي',
