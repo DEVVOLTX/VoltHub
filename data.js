@@ -6094,6 +6094,7 @@ https://api.example.com/v1
       C('GDG Cairo — مجتمع مطورين جوجل', 'Google Developer Groups', 'https://gdg.community.dev/gdg-cairo/', 'راجع الموقع', false, 'فصل GDG القاهرة: فعاليات ولقاءات وورش من مجتمع مطورين جوجل، والتسجيل على صفحة الفصل.'),
       C('Creativa — مراكز إبداع مصر الرقمية', 'وزارة الاتصالات', 'https://creativa.gov.eg/', 'راجع الموقع', false, 'مراكز إبداع مصر الرقمية: ورش ومحاضرات وفعاليات تقنية في فروع المحافظات.'),
       C('Instant Courses — برمجة وذكاء اصطناعي', 'Instant', 'https://instanteg.com/', 'راجع الموقع', false, 'أكاديمية مصرية بمسارات في البرمجة وعلوم البيانات والذكاء الاصطناعي من الصفر للاحتراف.'),
+      C('Build AI Agents From Scratch — كورس عربي', 'Amr Lotfy (يوتيوب)', 'https://www.youtube.com/playlist?list=PLdYRjtcmHo-E', 'مجاني', false, '٢٠ فيديو بالعربي: بناء AI Agent من الصفر بـ NestJS — حلقة الوكيل، الأدوات والـ Function Calling، الـ Skills والذاكرة، وآخر فيديو عن RAG و MCP و Human-in-the-Loop.'),
     ],
     networks: [
       C('Networking Basics', 'Cisco Networking Academy', 'https://www.netacad.com/courses/networking-basics', 'مجاني', true, 'البداية الصح، وشهادة مجانية.'),
@@ -11684,6 +11685,7 @@ https://api.example.com/v1
       CR('sentdex', 0, 'https://yt3.googleusercontent.com/ytc/AIdro_mWT-3HaBiihhDy3TGYNqjZt-OP8PivU_lMUjdhwntZ2LM=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@sentdex' }]),
       CR('فهم للذكاء الاصطناعي | Fihm AI', 1, 'https://yt3.googleusercontent.com/Zo0r8IMmC-RRLBLX0JGFV9ZqyBhbz50G4kltfAAj147znVLh3P4IdEiOyMZxDw4ilsksM4Fb3A=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@fihmai' }], 'شرح الذكاء الاصطناعي'),
       CR('Infology', 1, 'https://yt3.googleusercontent.com/ytc/AIdro_nRziAZkYjywKrq2wM64hnaOff88aX2gY15IbqZoPQlwng=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Infology1' }], 'أدوات الذكاء الاصطناعي'),
+      CR('Amr Lotfy', 1, 'https://yt3.googleusercontent.com/ciHoroUylDtGw1e8BfRIYNoBVWNW-GOtkI7UbUrgWyCOFtSEPF48YEQiNjyR4u9m8qA5H-j2mQ=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@AmrLotfyTech' }], 'بناء وكلاء AI'),
     ],
     networks: [
       CR('Ahmed Osman Networking Academy', 1, 'https://yt3.googleusercontent.com/7jXpBuFJpBzcbw5aik8OZfjy8lyZ8jFuMqbRoEbJVP7rrTJPIe6vtoTWTOIr5p2UiISoukFluA=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/channel/UCG9DaPW_ebvUaM46hOEATyg' }]),
@@ -13474,7 +13476,7 @@ https://api.example.com/v1
         ch: [{ n: "Sharafestien - شرفشتــاين (Sharafestien)", u: "https://www.youtube.com/@Sharafestien", ar: true }],
         tk: [{ n: "Google Colab", u: "https://colab.research.google.com/" }, { n: "Hugging Face", u: "https://huggingface.co/" }, { n: "Kaggle", u: "https://www.kaggle.com/" }, { n: "PyTorch", u: "https://pytorch.org/" }] },
       3: { v: { id: "gZv5hFW3OF8", title: "كورس هندسة التلقين | Prompt Engineering MasterClass", channel: "Python Arabic Community" },
-        ch: [{ n: "Python Arabic Community", u: "https://www.youtube.com/@PythonArab", ar: true }],
+        ch: [{ n: "Python Arabic Community", u: "https://www.youtube.com/@PythonArab", ar: true }, { n: "Amr Lotfy", u: "https://www.youtube.com/@AmrLotfyTech", ar: true }],
         tk: [{ n: "Google Colab", u: "https://colab.research.google.com/" }, { n: "Hugging Face", u: "https://huggingface.co/" }, { n: "Kaggle", u: "https://www.kaggle.com/" }, { n: "PyTorch", u: "https://pytorch.org/" }] },
       4: { v: { id: "E4l91XKQSgw", title: "How to Build a Local AI Agent With Python (Ollama, LangChain & RAG)", channel: "Tech With Tim" },
         ch: [{ n: "Tech With Tim", u: "https://www.youtube.com/@TechWithTim", ar: false }],
