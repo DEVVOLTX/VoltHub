@@ -14201,7 +14201,1456 @@ https://api.example.com/v1
     )]);
   })();
 
+  /* --- شرح جوه الخطوة: جمل بسيطة + مثال عملي، والمصادر تفضل «تتعمق من هنا» --- */
+  (function () {
+    const EX = {
+      'cyber:0:0': {
+        lines: [
+          'كل جهاز على الشبكة ليه عنوان IP، والاسم اللي بتكتبه (زي example.com) بيتحوّل لعنوان رقمي عن طريق DNS.',
+          'الاتصال نفسه بيتم ببروتوكول: TCP بيضمن إن كل البيانات توصل بالترتيب، وUDP أسرع بس من غير ضمان وصول.',
+          'كل خدمة قاعدها على بورت معيّن: 443 لـ HTTPS، 22 لـ SSH، 53 لـ DNS. العنوان + البورت هو اللي بيحدد هتكلم مين.',
+          'الراوتر بيوصّل شبكات ببعض، والسويتش بيوصّل أجهزة جوه نفس الشبكة. الاتنين مختلفين في الشغل.',
+          'البيانات بتتقسم باكيتات، وكل باكيت شايل عنوان المصدر والوجهة — وده اللي بيخلي تحليل الترافيك ممكن أصلًا.'
+        ],
+        ex: { label: 'مثال', code: 'ping -c 3 8.8.8.8\ndig example.com\ncurl -I https://example.com', note: 'الأول بيختبر الوصول للإنترنت، والتاني بيسأل DNS عن عنوان الاسم، والتالت بيقرا هيدر الرد الجاي من بورت 443.' }
+      },
+      'cyber:0:1': {
+        lines: [
+          'في لينكس كل حاجة تقريبًا ملف: إعدادات النظام في /etc، اللوجات في /var/log، وحتى الأجهزة في /dev.',
+          'الأوامر اللي هتستخدمها كل يوم قليلة: ls للعرض، cd للتنقل، cat للقراءة، grep للبحث، وman بيفتح دليل أي أمر.',
+          'الصلاحيات rwx بتتحدد لكل ملف: مين يقرا، مين يكتب، ومين ينفّذ. وroot بيعدّي كل الصلاحيات.',
+          'الـpipe | بياخد خرج أمر ويدخّله لأمر تاني، فتقدر تجيب نتيجة من آلاف السطور في سطر واحد.',
+          'لو مش فاكر أمر، man و --help هما أسرع مرجع، وأدق من أي فيديو.'
+        ],
+        ex: { label: 'مثال', code: 'whoami\nls -l /etc/passwd\ngrep -i "failed" /var/log/auth.log | tail -n 5\nchmod 600 notes.txt' }
+      },
+      'cyber:0:2': {
+        lines: [
+          'Bandit من OverTheWire: مستويات متسلسلة بتتعلم فيها أوامر لينكس بالتطبيق مش بالمشاهدة.',
+          'مفيش واجهة خالص — كله SSH وشل. أول مستوى هو bandit0 وكلمة سرّه bandit0.',
+          'كل مستوى بيديك كلمة سر المستوى اللي بعده، والطريق إنك تقرا الملفات وتفهم الصلاحيات وتستخدم man.',
+          'الهدف مش السرعة: اللي بتحله بإيدك هو اللي هيفضل معاك في الشغل الحقيقي.'
+        ],
+        ex: { label: 'مثال', code: 'ssh -p 2220 \\\n  bandit0@bandit.labs.overthewire.org', note: 'كلمة سر أول مستوى هي bandit0، وخد بالك البورت 2220 مش 22.' }
+      },
+      'cyber:0:3': {
+        lines: [
+          'لما تلاقي نفسك بتعمل نفس الخطوات كل يوم، الحل مش إنك تبقى أسرع — الحل سكربت بيشتغل لوحده.',
+          'بايثون فيها مكتبات جاهزة لكل حاجة تقريبًا: socket للشبكة، subprocess لتشغيل أوامر النظام، requests للويب، وpathlib للملفات.',
+          'أي سكربت بيتعامل مع شبكة لازم يكون فيه timeout، وإلا هيفضل مستني رد مش جاي.',
+          'السكربت اللي بيعتمد عليه بيتعامل مع الأخطاء: يجرّب، ولو فشل يسجّل الخطأ ويكمّل بدل ما يقف.',
+          'ابدأ صغير: سكربت بيرد على سؤال واحد، وبعدها زوّد خطوة خطوة.'
+        ],
+        ex: { label: 'مثال', code: 'import socket\n\ndef port_open(host, port):\n    s = socket.socket()\n    s.settimeout(1)\n    try:\n        return s.connect_ex((host, port)) == 0\n    finally:\n        s.close()\n\nprint(port_open("example.com", 443))' }
+      }
+    };
+    FIELDS.forEach(function (f) {
+      (f.phases || []).forEach(function (ph) {
+        ph.steps.forEach(function (st) { if (EX[st.id]) st.explain = EX[st.id]; });
+      });
+    });
+  })();
+
+  /* --- الملخصات: نفس محتوى الكروت، بس نص حقيقي جوه الموقع --- */
+  const SUMMARIES = {
+ "langs": [
+{
+ "id": "c",
+ "name": "C",
+ "sub": "ملخص شامل لأهم المفاهيم",
+ "parts": [
+  {
+   "n": 1,
+   "title": "الأساسيات",
+   "take": "`C` — السرعة + التحكم + الأداء العالي، وده اللي بيخليها أساس كل حاجة.",
+   "panels": [
+    {
+     "n": 1,
+     "t": "ما هي لغة C ؟",
+     "en": "",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "C هي لغة برمجة قوية وسريعة، تستخدم في تطوير أنظمة التشغيل، البرامج، الألعاب، والمشاريع الكبيرة. تُعتبر من أقدم وأهم لغات البرمجة."
+      },
+      {
+       "t": "flow",
+       "nodes": [
+        {
+         "cap": "C",
+         "sub": "(Language)"
+        },
+        {
+         "cap": "System",
+         "sub": "Programming"
+        },
+        {
+         "cap": "Embedded",
+         "sub": "Systems"
+        }
+       ]
+      },
+      {
+       "t": "bar",
+       "text": "C السرعة + التحكم + الأداء العالي"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "t": "بنية البرنامج",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "#include <stdio.h>",
+         "مكتبات التضمين"
+        ],
+        [
+         "int main()",
+         "الدالة الرئيسية"
+        ],
+        [
+         "printf()",
+         "إخراج النص"
+        ],
+        [
+         "return 0;",
+         "إنهاء البرنامج"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "t": "المتغيرات وأنواع البيانات",
+     "en": "",
+     "blocks": [
+      {
+       "t": "lbl",
+       "x": "أنواع البيانات الأساسية:"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "int",
+         "أعداد صحيحة"
+        ],
+        [
+         "float",
+         "أعداد عشرية (دقة 6)"
+        ],
+        [
+         "double",
+         "أعداد عشرية (دقة أعلى)"
+        ],
+        [
+         "char",
+         "حرف واحد"
+        ],
+        [
+         "void",
+         "لا يوجد قيمة"
+        ]
+       ]
+      },
+      {
+       "t": "lbl",
+       "x": "مثال:"
+      },
+      {
+       "t": "code",
+       "x": "int age = 17;\nfloat pi = 3.14;\nchar grade = 'A';"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "t": "الثوابت",
+     "en": "Constants",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "لا تتغير قيمتها أثناء تنفيذ البرنامج."
+      },
+      {
+       "t": "lbl",
+       "x": "مثال:"
+      },
+      {
+       "t": "code",
+       "x": "const int MAX = 100;\nconst float PI = 3.14159;"
+      },
+      {
+       "t": "lbl",
+       "x": "أنواع الثوابت:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`const int` → ثبت عدد صحيح",
+        "`const float` → عشري",
+        "`const char` → حرف",
+        "`const double` → دقة أعلى"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "التحكم في المسار",
+   "take": "`مسار البرنامج` بيتحكم فيه أربع أدوات: المؤثرات، الشروط، الحلقات، والدوال.",
+   "panels": [
+    {
+     "n": 5,
+     "t": "المؤثرات",
+     "en": "Operators",
+     "blocks": [
+      {
+       "t": "boxes",
+       "items": [
+        {
+         "h": "حسابية",
+         "v": "+  -  *  /  %"
+        },
+        {
+         "h": "مقارنة",
+         "v": "==  !=  >  <  >=  <="
+        },
+        {
+         "h": "منطقية",
+         "v": "&&  ||  !"
+        },
+        {
+         "h": "إسناد",
+         "v": "=  +=  -=  *=  /=  %="
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "t": "الشروط",
+     "en": "Conditional Statements",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "if (age >= 18) {\n    printf(\"Adult\\n\");\n} else if (age >= 13) {\n    printf(\"Teenager\\n\");\n} else {\n    printf(\"Child\\n\");\n}"
+      },
+      {
+       "t": "lbl",
+       "x": "المعامل الثلاثي (Ternary):"
+      },
+      {
+       "t": "code",
+       "x": "int status = (age >= 18) ? 1 : 0;"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "t": "الحلقات",
+     "en": "Loops",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "for (int i = 0; i < 5; i++) {\n    printf(\"%d \", i);\n}\n\nwhile (i < 5) {\n    printf(\"%d \", i);\n    i++;\n}\n\ndo {\n    printf(\"%d \", i);\n    i++;\n} while (i < 5);"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "t": "الدوال",
+     "en": "Functions",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "int add(int a, int b) {\n    return a + b;\n}\n\nvoid printMessage() {\n    printf(\"Hello!\\n\");\n}\n\n// دالة مع معاملات\nint multiply(int a, int b) {\n    return a * b;\n}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "البيانات والذاكرة",
+   "take": "`البيانات` في C بتتعامل بالمصفوفات والمؤشرات والذاكرة الديناميكية والهياكل.",
+   "panels": [
+    {
+     "n": 9,
+     "t": "المصفوفات",
+     "en": "Arrays",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "int numbers[5] = {1, 2, 3, 4, 5};\nprintf(\"%d\", numbers[0]);"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "الوصول للعناصر باستخدام الفهرس",
+        "الطول: `sizeof(array)` / الطول:",
+        "تمرير المصفوفات للدوال"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "t": "المؤشرات",
+     "en": "Pointers",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "int num = 10;\nint *ptr = &num;\nprintf(\"%d\", *ptr);"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`&` : عنوان المتغير",
+        "`*` : الوصول للقيمة",
+        "مهم جدًا في الدوال والمصفوفات"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "t": "المصفوفات الديناميكية",
+     "en": "Dynamic Memory",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "int *arr = (int*)malloc(5 * sizeof(int));\nif (arr == NULL) {\n    printf(\"Memory allocation failed\\n\");\n    return 1;\n}\nfree(arr);"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "استخدم `malloc()` و `free()`",
+        "تأكد من فحص `NULL`"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "t": "الهيكلة",
+     "en": "Struct",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "struct Student {\n    char name[50];\n    int age;\n    float grade;\n};\n\nstruct Student s = {\"Amr\", 17, 95.5};"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "استخدم لعمل أنواع بيانات مخصصة"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "الملفات والنصائح",
+   "take": "«البرمجة ليست فقط كتابة الشفرة.. بل هي طريقة تفكير وحل المشكلات.» — Dennis Ritchie",
+   "panels": [
+    {
+     "n": 13,
+     "t": "الملفات",
+     "en": "File Handling",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "FILE *fp;\nfp = fopen(\"test.txt\", \"r\");\nif (fp != NULL) {\n    char buffer[100];\n    fgets(buffer, 100, fp);\n    fclose(fp);\n}"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "الوضعيات: `r` (قراءة) `w` (كتابة) `a` (إضافة) `rb` (ثنائي)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "t": "المدخلات والمخرجات",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "scanf(\"%d\", &age);\nprintf(\"Name: %s\\n\", name);"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "printf()",
+         "إخراج نص"
+        ],
+        [
+         "scanf()",
+         "إدخال من المستخدم"
+        ],
+        [
+         "getchar()",
+         "قراءة حرف واحد"
+        ],
+        [
+         "gets()",
+         "قراءة سطر (قديم)"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "t": "الدوال المضمنة",
+     "en": "String.h",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "#include <string.h>"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "strlen()",
+         "طول السلسلة"
+        ],
+        [
+         "strcpy()",
+         "نسخ السلسلة"
+        ],
+        [
+         "strcat()",
+         "دمج السلاسل"
+        ],
+        [
+         "strcmp()",
+         "مقارنة السلاسل"
+        ],
+        [
+         "strchr()",
+         "البحث عن حرف"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "t": "هيكلية البرنامج",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    // كود البرنامج\n    return 0;\n}"
+      },
+      {
+       "t": "chk",
+       "items": [
+        "التضمين",
+        "المتغيرات",
+        "الإدخال/الإخراج",
+        "المعالجة",
+        "الإنهاء"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 17,
+     "t": "نصائح مهمة",
+     "en": "",
+     "blocks": [
+      {
+       "t": "chk",
+       "items": [
+        "استخدم أسماء متغيرات واضحة.",
+        "استخدم المسافات والتنسيق.",
+        "تجنب الأرقام السحرية (magic numbers).",
+        "تحقق من الأخطاء (مثل NULL).",
+        "استخدم التعليقات لتوضيح الكود.",
+        "اكتب كودًا بسيطًا وسهل الفهم."
+       ]
+      }
+     ]
+    },
+    {
+     "n": "★",
+     "t": "ابدأ بمشاريع صغيرة",
+     "en": "",
+     "blocks": [
+      {
+       "t": "lbl",
+       "x": "مثل:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Calculator",
+        "To-Do List",
+        "Student Management",
+        "File Organizer"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+},
+{
+ "id": "html",
+ "name": "HTML",
+ "sub": "ملخص شامل لأهم المفاهيم",
+ "parts": [
+  {
+   "n": 1,
+   "title": "الأساسيات",
+   "take": "«HTML is not just code... It's the structure of the web.»",
+   "panels": [
+    {
+     "n": 1,
+     "t": "ما هو HTML ؟",
+     "en": "",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "HTML هي لغة ترميز تستخدم لإنشاء هيكل صفحات الويب، وتحديد محتواها. تعتمد على عناصر (Tags) لتكوين العناصر المختلفة داخل الصفحة."
+      },
+      {
+       "t": "chips",
+       "items": [
+        "HTML (Structure)",
+        "CSS (Style)",
+        "JavaScript (Behavior)"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "t": "هيكل الصفحة الأساسية",
+     "en": "Basic Structure",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "<!DOCTYPE html>\n<html lang=\"ar\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>My Page</title>\n  </head>\n  <body>\n    <h1>Hello World</h1>\n  </body>\n</html>"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`<!DOCTYPE html>` : تعريف نوع الوثيقة",
+        "`<html>` : العنصر الرئيسي للصفحة",
+        "`<head>` : معلومات الصفحة (اللغة + الترميز)",
+        "`<body>` : محتوى الصفحة الظاهر للمستخدم"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "t": "أهم العناصر",
+     "en": "Tags",
+     "blocks": [
+      {
+       "t": "table",
+       "rows": [
+        [
+         "<h1>",
+         "العناوين (من h1 إلى h6)"
+        ],
+        [
+         "<p>",
+         "فقرة نصية"
+        ],
+        [
+         "<a>",
+         "رابط"
+        ],
+        [
+         "<img>",
+         "صورة"
+        ],
+        [
+         "<div>",
+         "حاوية عامة"
+        ],
+        [
+         "<span>",
+         "نص داخلي"
+        ],
+        [
+         "<ul>",
+         "قائمة غير مرتبة"
+        ],
+        [
+         "<ol>",
+         "قائمة مرتبة"
+        ],
+        [
+         "<li>",
+         "عنصر في القائمة"
+        ],
+        [
+         "<br>",
+         "سطر جديد"
+        ],
+        [
+         "<hr>",
+         "خط فاصل"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "t": "السمات",
+     "en": "Attributes",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "السمات تُستخدم لتخصيص العناصر."
+      },
+      {
+       "t": "code",
+       "x": "<a href=\"https://google.com\" target=\"_blank\">رابط</a>"
+      },
+      {
+       "t": "lbl",
+       "x": "أشهر السمات:"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "id",
+         "اسم فريد للعناصر"
+        ],
+        [
+         "class",
+         "لتنسيق العناصر (مع CSS)"
+        ],
+        [
+         "href",
+         "رابط"
+        ],
+        [
+         "src",
+         "مسار ملف (صورة، فيديو...)"
+        ],
+        [
+         "alt",
+         "نص بديل للصورة"
+        ],
+        [
+         "title",
+         "تلميح عند الوقوف على العنصر"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "النصوص والوسائط والنماذج",
+   "take": "`كود بسيط` ... يصنع فرق كبير.",
+   "panels": [
+    {
+     "n": 5,
+     "t": "النصوص والتنسيق",
+     "en": "Text & Formatting",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "<h1>عنوان رئيسي</h1>\n<h2>عنوان فرعي</h2>\n<p>هذا نص عادي</p>\n<br>              (سطر جديد)\n<strong>مهم</strong>\n<em>مائل</em>\n<u>تحته خط</u>\n<mark>محدد</mark>\n<small>صغير</small>\n<del>محذوف</del>\n<ins>مضاف</ins>"
+      },
+      {
+       "t": "lbl",
+       "x": "تنسيقات شائعة:"
+      },
+      {
+       "t": "chips",
+       "items": [
+        "font-family",
+        "font-size",
+        "color",
+        "background-color",
+        "text-align",
+        "text-decoration",
+        "display",
+        "margin / padding",
+        "border"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "t": "الصور والفيديو والصوت",
+     "en": "",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "صورة:\n<img src=\"image.jpg\" alt=\"وصف الصورة\">\n\nفيديو:\n<video controls width=\"500\">\n  <source src=\"video.mp4\" type=\"video/mp4\">\n</video>\n\nصوت:\n<audio controls>\n  <source src=\"audio.mp3\" type=\"audio/mpeg\">\n</audio>"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "t": "القوائم والجداول",
+     "en": "Lists & Tables",
+     "blocks": [
+      {
+       "t": "lbl",
+       "x": "قائمة غير مرتبة:"
+      },
+      {
+       "t": "code",
+       "x": "<ul>\n  <li>عنصر 1</li>\n  <li>عنصر 2</li>\n  <li>عنصر 3</li>\n</ul>"
+      },
+      {
+       "t": "lbl",
+       "x": "جدول:"
+      },
+      {
+       "t": "code",
+       "x": "<table>\n  <tr><th>اسم</th></tr>\n  <tr><td>أحمد</td></tr>\n  <tr><td>علي</td></tr>\n</table>"
+      },
+      {
+       "t": "lbl",
+       "x": "نماذج (Forms):"
+      },
+      {
+       "t": "code",
+       "x": "<form>\n  <input type=\"text\"\n   placeholder=\"الاسم\">\n  <button type=\"submit\">إرسال\n  </button>\n</form>"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "t": "النماذج والمدخلات",
+     "en": "Forms & Inputs",
+     "blocks": [
+      {
+       "t": "lbl",
+       "x": "أنواع المدخلات:"
+      },
+      {
+       "t": "table",
+       "rows": [
+        [
+         "text",
+         "نص"
+        ],
+        [
+         "password",
+         "كلمة مرور"
+        ],
+        [
+         "email",
+         "بريد إلكتروني"
+        ],
+        [
+         "number",
+         "أرقام"
+        ],
+        [
+         "checkbox",
+         "اختيار متعدد"
+        ],
+        [
+         "radio",
+         "اختيار واحد"
+        ],
+        [
+         "date",
+         "تاريخ"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "الروابط والممارسات",
+   "take": "تذكر دائمًا: `HTML = هيكل` · CSS = شكل · JavaScript = تفاعل.",
+   "panels": [
+    {
+     "n": 9,
+     "t": "الروابط والقوائم الجانبية",
+     "en": "Links & Nav",
+     "blocks": [
+      {
+       "t": "lbl",
+       "x": "`target=\"_blank\"`  رابط لفتح تبويب جديد:"
+      },
+      {
+       "t": "code",
+       "x": "<a href=\"https://github.com\" target=\"_blank\">\n  GitHub\n</a>\n\n<nav>\n  <ul>\n    <li><a href=\"#\">الرئيسية</a></li>\n    <li><a href=\"#\">من نحن</a></li>\n  </ul>\n</nav>"
+      },
+      {
+       "t": "note",
+       "x": "يمكن استخدام CSS لتنسيقها بشكل أفضل."
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "t": "الرموز الخاصة",
+     "en": "Entities",
+     "blocks": [
+      {
+       "t": "table",
+       "rows": [
+        [
+         "&lt;",
+         "أصغر من"
+        ],
+        [
+         "&gt;",
+         "أكبر من"
+        ],
+        [
+         "&copy;",
+         "علامة حقوق الطبع"
+        ],
+        [
+         "&reg;",
+         "علامة مسجلة"
+        ],
+        [
+         "&quot;",
+         "علامة اقتباس مزدوج"
+        ],
+        [
+         "&apos;",
+         "علامة اقتباس مفرد"
+        ]
+       ]
+      },
+      {
+       "t": "code",
+       "x": "<p> © 2025 </p>"
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "t": "أفضل الممارسات",
+     "en": "Best Practices",
+     "blocks": [
+      {
+       "t": "chk",
+       "items": [
+        "استخدم العناصر الدلالية (Semantic Tags).",
+        "اكتب كود مرتب وواضح.",
+        "استخدم الـ ID مرة واحدة في الصفحة.",
+        "استخدم الـ class للتنسيق.",
+        "أضف نص بديل للصور.",
+        "تأكد من التوافق مع جميع المتصفحات.",
+        "استخدم أدوات المطورين (DevTools)."
+       ]
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "t": "مثال متكامل",
+     "en": "Full Example",
+     "blocks": [
+      {
+       "t": "code",
+       "x": "<!DOCTYPE html>\n<html lang=\"ar\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>My Website</title>\n  </head>\n  <body>\n    <header>\n      <h1>Welcome</h1>\n      <p>هذا مثال بسيط لصفحة ويب</p>\n    </header>\n    <main>\n      <img src=\"image.jpg\" alt=\"صورة توضيحية\" width=\"300\">\n      <a href=\"https://github.com\" target=\"_blank\">GitHub</a>\n    </main>\n  </body>\n</html>"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+},
+  {
+   "id": "css",
+   "name": "CSS",
+   "sub": "ملخص شامل لأهم المفاهيم",
+   "parts": [
+    {
+     "n": 1,
+     "title": "الأساسيات",
+     "take": "`HTML` → هيكل · `CSS` → تصميم · JS → تفاعل",
+     "panels": [
+      {
+       "n": 1,
+       "t": "ما هو CSS ؟",
+       "en": "",
+       "blocks": [
+        {
+         "t": "p",
+         "x": "CSS هي لغة تصميم تستخدم لتنسيق وتجميل صفحات الويب. وهي تعمل مع HTML لتحديد شكل العناصر ومظهرها."
+        },
+        {
+         "t": "chips",
+         "items": [
+          "HTML (Structure)",
+          "CSS (Style)",
+          "JavaScript (Behavior)"
+         ]
+        },
+        {
+         "t": "bar",
+         "items": [
+          {
+           "x": "HTML",
+           "c": "#a78bfa"
+          },
+          {
+           "x": "..."
+          },
+          {
+           "x": "CSS",
+           "c": "#22d3ee"
+          },
+          {
+           "x": "يزين"
+          },
+          {
+           "x": "..."
+          },
+          {
+           "x": "JS",
+           "c": "#fbbf24"
+          },
+          {
+           "x": "يحرّك"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "t": "طرق ربط ملف CSS",
+       "en": "",
+       "blocks": [
+        {
+         "t": "lbl",
+         "x": "1. ملف خارجي (الأفضل):"
+        },
+        {
+         "t": "code",
+         "x": "<link rel=\"stylesheet\" href=\"style.css\">"
+        },
+        {
+         "t": "lbl",
+         "x": "2. داخل الصفحة:"
+        },
+        {
+         "t": "code",
+         "x": "<style>\n  body { color: red; }\n</style>"
+        },
+        {
+         "t": "lbl",
+         "x": "3. مضمّن (Inline) - لا يُنصح به:"
+        },
+        {
+         "t": "code",
+         "x": "<p style=\"color: red;\">Text</p>"
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "t": "صيغة القواعد",
+       "en": "",
+       "blocks": [
+        {
+         "t": "code",
+         "x": "selector {\n  property: value;\n  property: value;\n}"
+        },
+        {
+         "t": "lbl",
+         "x": "مثال:"
+        },
+        {
+         "t": "code",
+         "x": "h1 {\n  color: blue;\n  font-size: 24px;\n  margin: 10px;\n}"
+        },
+        {
+         "t": "ul",
+         "items": [
+          "الـ `selector` يحدد العنصر",
+          "الخصائص والقيم"
+         ]
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "t": "أنواع المحددات",
+       "en": "Selectors",
+       "blocks": [
+        {
+         "t": "table",
+         "rows": [
+          [
+           "h1",
+           "عنصر"
+          ],
+          [
+           ".box",
+           "class"
+          ],
+          [
+           "#header",
+           "id"
+          ],
+          [
+           "h1, p",
+           "المجموعة"
+          ],
+          [
+           "div > p",
+           "الابن المباشر"
+          ],
+          [
+           "h1 + p",
+           "أخ العنصر"
+          ],
+          [
+           "h1 ~ p",
+           "العام"
+          ],
+          [
+           "[type=\"text\"]",
+           "Attribute"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "الشكل والتنسيق",
+     "take": "الألوان والخطوط والنصوص و `Box Model` — شكل العنصر كله من هنا.",
+     "panels": [
+      {
+       "n": 5,
+       "t": "الألوان",
+       "en": "",
+       "blocks": [
+        {
+         "t": "table",
+         "rows": [
+          [
+           "color: red;",
+           "أسماء الألوان"
+          ],
+          [
+           "color: #ff0000;",
+           "القيم الست عشرية"
+          ],
+          [
+           "color: rgb(255, 0, 0);",
+           "RGB"
+          ],
+          [
+           "color: rgba(255, 0, 0, 0.5);",
+           "RGBA (شفافية)"
+          ],
+          [
+           "color: hsl(0, 100%, 50%);",
+           "HSL"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "n": 6,
+       "t": "الخطوط",
+       "en": "Fonts",
+       "blocks": [
+        {
+         "t": "code",
+         "x": "body {\n  font-family: 'Arial', sans-serif;\n  font-size: 16px;\n  font-weight: 400;\n  font-style: normal;\n  line-height: 1.5;\n}"
+        },
+        {
+         "t": "lbl",
+         "x": "أهم القيم:"
+        },
+        {
+         "t": "chips",
+         "items": [
+          "normal",
+          "bold",
+          "italic",
+          "oblique"
+         ]
+        },
+        {
+         "t": "note",
+         "x": "`font-family:` `'Tajawal', sans-serif`"
+        }
+       ]
+      },
+      {
+       "n": 7,
+       "t": "النصوص",
+       "en": "Text",
+       "blocks": [
+        {
+         "t": "code",
+         "x": "h1 {\n  text-align: center;\n  text-transform: uppercase;\n  text-decoration: underline;\n  text-shadow: 2px 2px 5px #000;\n}"
+        },
+        {
+         "t": "lbl",
+         "x": "أهم الخصائص:"
+        },
+        {
+         "t": "chips",
+         "items": [
+          "text-align",
+          "text-transform",
+          "text-decoration",
+          "text-shadow",
+          "letter-spacing",
+          "word-spacing"
+         ]
+        },
+        {
+         "t": "note",
+         "x": "يتحكم في محاذاة النص وتنسيقه."
+        }
+       ]
+      },
+      {
+       "n": 8,
+       "t": "صندوق العنصر",
+       "en": "Box Model",
+       "blocks": [
+        {
+         "t": "boxmodel"
+        },
+        {
+         "t": "code",
+         "x": "div {\n  margin: 20px;\n  border: 2px solid #fff;\n  padding: 15px;\n  width: 200px;\n  height: 100px;\n}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "التخطيط والتأثيرات",
+     "take": "`Flex` = ترتيب · `Grid` = شبكة.",
+     "panels": [
+      {
+       "n": 9,
+       "t": "التخطيط",
+       "en": "Layout",
+       "blocks": [
+        {
+         "t": "lbl",
+         "x": "display:"
+        },
+        {
+         "t": "chips",
+         "items": [
+          "block",
+          "inline",
+          "inline-block",
+          "flex",
+          "grid",
+          "none"
+         ]
+        },
+        {
+         "t": "lbl",
+         "x": "position:"
+        },
+        {
+         "t": "chips",
+         "items": [
+          "static",
+          "relative",
+          "absolute",
+          "fixed",
+          "sticky"
+         ]
+        },
+        {
+         "t": "note",
+         "x": "`Flex` = ترتيب · `Grid` = شبكة"
+        }
+       ]
+      },
+      {
+       "n": 10,
+       "t": "Flexbox",
+       "en": "",
+       "blocks": [
+        {
+         "t": "code",
+         "x": ".container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 10px;\n}"
+        },
+        {
+         "t": "lbl",
+         "x": "أهم الخصائص:"
+        },
+        {
+         "t": "chips",
+         "items": [
+          "justify-content",
+          "align-items",
+          "flex-direction",
+          "flex-wrap",
+          "gap"
+         ]
+        }
+       ]
+      },
+      {
+       "n": 11,
+       "t": "Grid",
+       "en": "",
+       "blocks": [
+        {
+         "t": "code",
+         "x": ".container {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 10px;\n}"
+        },
+        {
+         "t": "lbl",
+         "x": "أهم الخصائص:"
+        },
+        {
+         "t": "chips",
+         "items": [
+          "grid-template-columns",
+          "grid-template-rows",
+          "gap",
+          "justify-items",
+          "align-items"
+         ]
+        }
+       ]
+      },
+      {
+       "n": 12,
+       "t": "التأثيرات",
+       "en": "Effects",
+       "blocks": [
+        {
+         "t": "code",
+         "x": ".box {\n  box-shadow: 0 4px 10px rgba(0, 0, 0, .3);\n  text-shadow: 0 2px 4px #000;\n  border-radius: 10px;\n  transition: all 0.3s ease;\n  transform: scale(1.05);\n}"
+        },
+        {
+         "t": "lbl",
+         "x": "أشهر التأثيرات:"
+        },
+        {
+         "t": "chips",
+         "items": [
+          "box-shadow",
+          "text-shadow",
+          "border-radius",
+          "transition",
+          "transform",
+          "opacity"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "الخلفيات والحركة",
+     "take": "الخلفيات والتدرجات والتحكم في العناصر — اللمسة الأخيرة على التصميم.",
+     "panels": [
+      {
+       "n": 13,
+       "t": "الخلفيات",
+       "en": "Background",
+       "blocks": [
+        {
+         "t": "code",
+         "x": "body {\n  background-color: #0a0a0f;\n  background-image: url('img.jpg');\n  background-repeat: no-repeat;\n  background-size: cover;\n  background-position: center;\n}"
+        },
+        {
+         "t": "lbl",
+         "x": "أهم القيم:"
+        },
+        {
+         "t": "chips",
+         "items": [
+          "no-repeat",
+          "repeat-x",
+          "repeat-y",
+          "cover",
+          "contain"
+         ]
+        }
+       ]
+      },
+      {
+       "n": 14,
+       "t": "التدرجات اللونية",
+       "en": "Gradients",
+       "blocks": [
+        {
+         "t": "code",
+         "x": "background: linear-gradient(\n  to right,\n  #00d4ff,\n  #7c5cbf\n);"
+        },
+        {
+         "t": "lbl",
+         "x": "الاتجاهات:"
+        },
+        {
+         "t": "chips",
+         "items": [
+          "to right",
+          "to left",
+          "to top",
+          "to bottom",
+          "45deg",
+          "90deg",
+          "180deg"
+         ]
+        }
+       ]
+      },
+      {
+       "n": 15,
+       "t": "التحكم في العناصر",
+       "en": "Pseudo",
+       "blocks": [
+        {
+         "t": "code",
+         "x": "a:hover { color: #00d4ff; }\ninput:focus { border-color: #7c5cbf; }\nli:first-child { color: red; }\nli:last-child { color: blue; }\np::before { content: '→'; }\np::after { content: '✓'; }"
+        },
+        {
+         "t": "lbl",
+         "x": "الأنواع الشائعة:"
+        },
+        {
+         "t": "chips",
+         "items": [
+          ":hover",
+          ":active",
+          ":focus",
+          ":first-child",
+          ":last-child",
+          ":nth-child(n)",
+          "::before",
+          "::after"
+         ]
+        }
+       ]
+      },
+      {
+       "n": 16,
+       "t": "الوظائف المتقدمة",
+       "en": "",
+       "blocks": [
+        {
+         "t": "code",
+         "x": "@media (max-width: 768px) {\n  body { font-size: 14px; }\n}\n\n@keyframes slide {\n  from { transform: translateX(0); }\n  to { transform: translateX(100%); }\n}"
+        },
+        {
+         "t": "note",
+         "x": "Responsive (الاستعلامات الإعلامية) + `Animation`."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "الوحدات والنصائح",
+     "take": "«Good Design Starts With Clean Code» — و `CSS makes your web alive`",
+     "panels": [
+      {
+       "n": 17,
+       "t": "أهم الوحدات",
+       "en": "Units",
+       "blocks": [
+        {
+         "t": "chips",
+         "items": [
+          "px",
+          "rem",
+          "em",
+          "%",
+          "vw",
+          "vh"
+         ]
+        }
+       ]
+      },
+      {
+       "n": 18,
+       "t": "نصائح مهمة",
+       "en": "",
+       "blocks": [
+        {
+         "t": "chk",
+         "items": [
+          "استخدم أسماء واضحة للمحددات.",
+          "حافظ على ترتيب الكود.",
+          "استخدم تعليقات عند الحاجة.",
+          "تأكد من توافق التصميم مع جميع الشاشات."
+         ]
+        }
+       ]
+      },
+      {
+       "n": 19,
+       "t": "مشروع صغير للتدريب",
+       "en": "",
+       "blocks": [
+        {
+         "t": "chk",
+         "items": [
+          "صفحة شخصية (Portfolio).",
+          "موقع بسيط (Landing Page).",
+          "قائمة مهام (To-Do List).",
+          "موقع إخباري (News Site)."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+
   window.VOLTHUB_DATA = {
+    summaries: SUMMARIES,
     fields: FIELDS,
     icons: ICONS,
     templates: TEMPLATES,

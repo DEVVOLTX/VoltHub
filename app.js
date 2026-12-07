@@ -426,7 +426,7 @@
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
-    tab = ['roadmap', 'courses', 'news', 'creators', 'tools', 'templates', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    tab = ['roadmap', 'courses', 'summary', 'news', 'creators', 'tools', 'templates', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
     const p = fieldProgress(f);
     const steps = allSteps(f);
     const ico = `<div class="fh-ico">${svgIcon(f.icon)}</div>`;
@@ -472,6 +472,9 @@
           </button>
           ${f.id === 'cyber' ? `<button class="tab ${tab === 'news' ? 'active' : ''}" data-tab="news">
             <span class="ico">⚠</span> أخبار وثغرات
+          </button>` : ''}
+          ${((D.summaries || {})[f.id] || []).length ? `<button class="tab ${tab === 'summary' ? 'active' : ''}" data-tab="summary">
+            <span class="ico">▤</span> الملخصات <span class="count">${(D.summaries[f.id] || []).length}</span>
           </button>` : ''}
           <button class="tab ${tab === 'creators' ? 'active' : ''}" data-tab="creators">
             <span class="ico">▶</span> صنّاع المحتوى ${(f.creators || []).length ? `<span class="count">${(f.creators || []).length}</span>` : ''}
@@ -521,6 +524,7 @@
       renderRoadmap(body, f, stepId);
       if (f.id === 'langs') mountToday(f);
     } else if (tab === 'courses') renderCourses(body, f);
+    else if (tab === 'summary') renderSummaries(body, f, stepId);
     else if (tab === 'news') renderNews(body, f);
     else if (tab === 'creators') renderCreators(body, f);
     else if (tab === 'tools') renderTools(body, f, stepId);
@@ -597,6 +601,17 @@
       '.s-lc{display:flex;flex-direction:column;gap:7px;margin:12px 0 2px}',
       '.s-lc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}',
       '.s-lc-note{font-size:.84rem;opacity:.72;line-height:1.7}',
+      '.sx{display:flex;flex-direction:column;gap:9px;margin:12px 0 4px;padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}',
+      '.sx-h{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:.02em}',
+      '.sx p{margin:0;font-size:.9rem;line-height:1.95;color:var(--text)}',
+      '.sx-ex{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:2px}',
+      '.sx-ex>.pill{align-self:flex-start}',
+      '.sx-note{margin:0;font-size:.83rem;line-height:1.85;color:var(--muted)}',
+      '.sx-ex .sx-code,.sx-ex .sx-scn{align-self:stretch;width:100%;box-sizing:border-box}',
+      '.sx-code{margin:0;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.38);font-family:var(--font-mono);font-size:12px;line-height:1.75;color:#dbe7f3;overflow-x:auto;white-space:pre-wrap;overflow-wrap:normal;direction:ltr;text-align:left;unicode-bidi:plaintext}',
+      '.sx-scn{margin:0;font-size:.9rem;line-height:1.9;color:var(--text);padding:11px 12px;border-radius:11px;border:1px dashed var(--line);background:rgba(0,0,0,.18)}',
+      '.s-meta-k{font-size:.78rem;color:var(--muted);margin-inline-end:2px}',
+      '@media(max-width:520px){.sx{padding:11px}.sx-code{font-size:11px}}',
       '.ph-accent{border-color:var(--accL);background:linear-gradient(170deg,var(--accBg),var(--panel-2) 45%,var(--panel))}',
       '.ph-accent .phase-num{background:var(--accBg);border-color:var(--accL);color:var(--acc)}',
       '.ph-accent .phase-head{box-shadow:inset 0 2px 0 0 var(--accL)}',
@@ -996,6 +1011,21 @@
     setStepOpen(step, open);
   }
 
+  function explainHTML(ex) {
+    if (!ex) return '';
+    const lines = (ex.lines || []).filter(Boolean);
+    const e = ex.ex || {};
+    const body = e.code
+      ? `<pre class="sx-code"><code>${esc(e.code)}</code></pre>`
+      : (e.text ? `<p class="sx-scn">${esc(e.text)}</p>` : '');
+    return `
+            <section class="sx">
+              <div class="sx-h"><span class="pill">شرح</span></div>
+              ${lines.map(l => `<p>${esc(l)}</p>`).join('')}
+              ${body ? `<div class="sx-ex"><span class="pill">${esc(e.label || 'مثال')}</span>${body}${e.note ? `<p class="sx-note">${esc(e.note)}</p>` : ''}</div>` : ''}
+            </section>`;
+  }
+
   function stepHTML(f, s, num) {
     ensureStepCSS();
     const done = !!(progress[f.id] && progress[f.id][s.id]);
@@ -1027,6 +1057,7 @@
           ${goLink ? `<a class="res s-go" href="${esc(goLink.url)}" style="display:inline-block;margin:8px 0 4px">${esc(goLink.name)}</a>` : ''}
           <div class="s-more" hidden>
             <p class="s-desc">${esc(s.desc)}</p>
+            ${explainHTML(s.explain)}
             ${(s.course || s.cert) ? `<div class="s-lc">
               ${s.course ? `<div class="s-lc-row"><span class="pill">🎓 كورس</span><a class="res" href="${esc(s.course.url)}" target="_blank" rel="noopener noreferrer">${esc(s.course.name)}</a></div>` : ''}
               ${s.cert ? (s.cert.url
@@ -1041,6 +1072,7 @@
             </div>
             <div class="s-meta">
               ${s.time ? `<span class="pill">⏱ ${esc(s.time)}</span>` : ''}
+              ${(s.explain && outLinks.length) ? `<span class="s-meta-k">تتعمق من هنا</span>` : ''}
               ${outLinks.map(l => `<a class="res" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}</a>`).join('')}
             </div>
           </div>
@@ -1389,6 +1421,189 @@
     if (p === 'مجاني') return 'free';
     if (p === 'مدفوع') return 'paid';
     return 'part';
+  }
+
+  /* ---------- الملخصات (محتوى الكروت كنص حقيقي) ---------- */
+  function ensureSumCSS() {
+    if (document.getElementById('sumCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'sumCSS';
+    st.textContent = [
+      '.sum-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 10px}',
+      '.sum-langs{display:flex;gap:8px;flex-wrap:wrap}',
+      '.sum-lang{padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:inherit;font-size:.86rem;cursor:pointer;text-decoration:none;display:inline-block}',
+      '.sum-lang.on{border-color:var(--line-strong);color:var(--accent);background:var(--accent-soft)}',
+      '.sum-intro{font-size:.88rem;color:var(--muted);line-height:1.85;margin:0 0 18px}',
+      '.sum-part{margin:0 0 26px}',
+      '.sum-part-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line)}',
+      '.sum-part-n{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);letter-spacing:.08em;border:1px solid var(--line-strong);border-radius:6px;padding:2px 7px}',
+      '.sum-part-t{margin:0;font-size:1.02rem;font-weight:800}',
+      '.sum-grid{display:grid;gap:13px;grid-template-columns:1fr}',
+      '@media(min-width:820px){.sum-grid{grid-template-columns:1fr 1fr;align-items:start}}',
+      '.sum-p{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 15px;display:flex;flex-direction:column;gap:10px}',
+      '.sum-cols{display:none}',
+      '.sum-col{display:flex;flex-direction:column;gap:13px}',
+      '.sum-stack{display:flex;flex-direction:column;gap:13px}',
+      '@media(min-width:820px){.sum-cols{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:start}.sum-stack{display:none}}',
+      '.sum-flow{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;direction:ltr;padding:2px 0}',
+      '.sum-node{border:1px solid var(--line-strong);border-radius:10px;padding:7px 11px;text-align:center;background:rgba(0,212,232,.06)}',
+      '.sum-node .cap{display:block;font-weight:800;font-size:.84rem;color:var(--text)}',
+      '.sum-node .sub{display:block;font-family:var(--font-mono);font-size:9.5px;color:var(--muted)}',
+      '.sum-arrow{color:var(--accent);font-size:.95rem;line-height:1}',
+      '.sum-boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+      '.sum-box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.02)}',
+      '.sum-box .h{font-size:.77rem;color:var(--muted);font-weight:700;margin-bottom:5px}',
+      '.sum-box .v{font-family:var(--font-mono);font-size:11.5px;color:#cfe0ec;direction:ltr;text-align:left;line-height:1.75;unicode-bidi:plaintext}',
+      '.sum-p-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap}',
+      '.sum-p-n{width:25px;height:25px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--font-mono);font-size:11.5px;font-weight:700}',
+      '.sum-p-t{margin:0;font-size:.96rem;font-weight:800;line-height:1.5}',
+      '.sum-p-en{font-family:var(--font-mono);font-size:10.5px;color:var(--muted-2);letter-spacing:.04em}',
+      '.sum-p>p{margin:0;font-size:.89rem;line-height:1.95;color:var(--text)}',
+      '.sum-lbl{font-size:.81rem;color:var(--muted);font-weight:700;margin-top:1px}',
+      '.sum-p>p.sum-note{font-size:.82rem;color:var(--muted);line-height:1.85}',
+      '.sum-inl{font-family:var(--font-mono);font-size:.82em;padding:1px 5px;border-radius:5px;background:rgba(0,212,232,.10);color:var(--accent-2);direction:ltr;unicode-bidi:isolate;display:inline-block}',
+      '.sum-code{border:1px solid var(--line);border-radius:11px;background:rgba(0,0,0,.42);overflow:hidden}',
+      '.sum-code pre{margin:0;padding:11px 12px;overflow-x:auto;font-family:var(--font-mono);font-size:11.5px;line-height:1.85;color:#dbe7f3;direction:ltr;text-align:left;white-space:pre}',
+      '.sum-code-bar{display:flex;justify-content:flex-end;align-items:center;padding:5px 7px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}',
+      '.sum-copy{padding:3px 9px;border-radius:7px;border:1px solid var(--line);background:rgba(7,11,14,.9);color:var(--muted);font:inherit;font-size:10.5px;cursor:pointer;line-height:1.5}',
+      '.sum-copy.on{color:var(--ok);border-color:rgba(57,229,140,.5)}',
+      '.sum-chips{display:flex;flex-wrap:wrap;gap:6px}',
+      '.sum-chip{font-family:var(--font-mono);font-size:11px;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#cfe0ec;direction:ltr;unicode-bidi:isolate}',
+      '.sum-ul{margin:0;padding-inline-start:17px;display:flex;flex-direction:column;gap:5px}',
+      '.sum-ul li{font-size:.86rem;line-height:1.85;color:var(--text)}',
+      '.sum-chk{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}',
+      '.sum-chk li{font-size:.87rem;line-height:1.8;color:var(--text);display:flex;gap:8px;align-items:flex-start}',
+      '.sum-chk li:before{content:"✓";color:var(--ok);font-weight:800;flex:0 0 auto;line-height:1.8}',
+      '.sum-tbl{width:100%;border-collapse:collapse;font-size:.85rem}',
+      '.sum-tbl td{padding:6px 0;border-bottom:1px solid rgba(0,212,232,.08);vertical-align:middle}',
+      '.sum-tbl tr:last-child td{border-bottom:0}',
+      '.sum-tbl td:first-child{font-family:var(--font-mono);font-size:11px;color:var(--accent-2);direction:ltr;text-align:left;width:54%;padding-inline-end:8px}',
+      '.sum-tbl td:last-child{color:var(--muted);text-align:end}',
+      '.sum-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:.8rem;color:var(--muted);padding:9px 11px;border-radius:10px;border:1px dashed var(--line);background:rgba(0,0,0,.18)}',
+      '.sum-bar b{font-family:var(--font-mono);font-size:.85rem}',
+      '.sum-take{margin:11px 0 0;font-size:.82rem;color:var(--muted);line-height:1.8}',
+      '.sum-bm{display:flex;flex-direction:column;gap:5px;border:1px dashed var(--line-strong);border-radius:10px;padding:8px;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);direction:ltr;text-align:center}',
+      '.sum-bm-b{border:2px solid var(--accent);border-radius:8px;padding:7px;display:flex;flex-direction:column;gap:5px}',
+      '.sum-bm-p{background:rgba(0,212,232,.16);border-radius:6px;padding:7px;display:flex;flex-direction:column;gap:5px;color:#eaf9ff}',
+      '.sum-bm-c{background:var(--accent-2);color:#04121a;border-radius:5px;padding:6px;font-weight:700}',
+      '.sum-empty{padding:26px 0;text-align:center;color:var(--muted);font-size:.9rem}',
+      '.sum-lcards{display:grid;gap:12px;grid-template-columns:1fr;margin-top:4px}',
+      '@media(min-width:700px){.sum-lcards{grid-template-columns:1fr 1fr 1fr}}',
+      '.sum-lcard{display:flex;flex-direction:column;gap:7px;padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-decoration:none;color:inherit;transition:border-color .18s,transform .18s}',
+      '.sum-lcard:hover{border-color:var(--line-strong);transform:translateY(-2px)}',
+      '.sum-lc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}',
+      '.sum-lc-n{font-family:var(--font-dis);font-size:1.5rem;letter-spacing:.5px;color:var(--accent-2)}',
+      '.sum-lc-meta{font-size:.76rem;color:var(--muted-2);font-variant-numeric:tabular-nums}',
+      '.sum-lc-sub{margin:0;font-size:.85rem;color:var(--muted);line-height:1.7}',
+      '.sum-lc-go{margin-top:2px;font-size:.8rem;color:var(--accent)}',
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  function sumInline(x) {
+    return esc(x).replace(/`([^`]+)`/g, '<code class="sum-inl">$1</code>');
+  }
+
+  function sumBlockHTML(b) {
+    if (b.t === 'p') return `<p>${sumInline(b.x)}</p>`;
+    if (b.t === 'lbl') return `<div class="sum-lbl">${sumInline(b.x)}</div>`;
+    if (b.t === 'note') return `<p class="sum-note">${sumInline(b.x)}</p>`;
+    if (b.t === 'code') return `<div class="sum-code"><div class="sum-code-bar"><button class="sum-copy" type="button">نسخ</button></div><pre><code>${esc(b.x)}</code></pre></div>`;
+    if (b.t === 'ul') return `<ul class="sum-ul">${b.items.map(i => `<li>${sumInline(i)}</li>`).join('')}</ul>`;
+    if (b.t === 'chk') return `<ul class="sum-chk">${b.items.map(i => `<li>${sumInline(i)}</li>`).join('')}</ul>`;
+    if (b.t === 'chips') return `<div class="sum-chips">${b.items.map(i => `<span class="sum-chip">${esc(i)}</span>`).join('')}</div>`;
+    if (b.t === 'table') return `<table class="sum-tbl">${b.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${sumInline(r[1])}</td></tr>`).join('')}</table>`;
+    if (b.t === 'bar') return `<div class="sum-bar">${b.text ? `<span>${esc(b.text)}</span>` : (b.items || []).map(i => i.c ? `<b style="color:${i.c}">${esc(i.x)}</b>` : `<span>${esc(i.x)}</span>`).join('')}</div>`;
+    if (b.t === 'flow') return `<div class="sum-flow">${b.nodes.map((n, i) => `${i ? '<span class="sum-arrow">→</span>' : ''}<div class="sum-node"><span class="cap">${esc(n.cap)}</span>${n.sub ? `<span class="sub">${esc(n.sub)}</span>` : ''}</div>`).join('')}</div>`;
+    if (b.t === 'boxes') return `<div class="sum-boxes">${b.items.map(i => `<div class="sum-box"><div class="h">${esc(i.h)}</div><div class="v">${esc(i.v)}</div></div>`).join('')}</div>`;
+    if (b.t === 'boxmodel') return `<div class="sum-bm"><span>margin</span><div class="sum-bm-b"><span>border</span><div class="sum-bm-p"><span>padding</span><div class="sum-bm-c">content</div></div></div></div>`;
+    return '';
+  }
+
+  function sumWeight(p) {
+    let w = 70;
+    (p.blocks || []).forEach(b => {
+      if (b.t === 'code') w += 30 + (String(b.x).split('\n').length * 19);
+      else if (b.t === 'table') w += 12 + (b.rows.length * 26);
+      else if (b.t === 'chips') w += 20 + (b.items.length * 10);
+      else if (b.t === 'boxes') w += 60;
+      else if (b.t === 'flow') w += 60;
+      else if (b.t === 'boxmodel') w += 110;
+      else if (b.t === 'ul' || b.t === 'chk') w += 14 + (b.items.length * 26);
+      else if (b.t === 'bar') w += 40;
+      else w += 46;
+    });
+    return w;
+  }
+
+  function sumColumns(panels) {
+    const cols = [[], []];
+    const h = [0, 0];
+    panels.forEach(p => {
+      const i = h[0] <= h[1] ? 0 : 1;
+      cols[i].push(p);
+      h[i] += sumWeight(p);
+    });
+    return cols;
+  }
+
+  function sumPanelHTML(p) {
+    return `<article class="sum-p">
+      <div class="sum-p-h"><span class="sum-p-n">${p.n}</span><h4 class="sum-p-t">${esc(p.t)}</h4>${p.en ? `<span class="sum-p-en">${esc(p.en)}</span>` : ''}</div>
+      ${(p.blocks || []).map(sumBlockHTML).join('')}
+    </article>`;
+  }
+
+  function renderSummaries(body, f, sumId) {
+    ensureSumCSS();
+    const list = (D.summaries || {})[f.id] || [];
+    if (!list.length) { body.innerHTML = '<div class="sum-empty">مفيش ملخصات في المجال ده لسه.</div>'; return; }
+    if (!sumId && list.length > 1) {
+      body.innerHTML = `<p class="sum-intro">ملخصات اللغات اللي في المجال ده — كل واحدة نص حقيقي جوه الموقع، مقسومة أجزاء ولوحات، والكود بيتنسخ بضغطة.</p>
+        <div class="sum-lcards">${list.map(s => {
+          const nP = s.parts.reduce((n, p) => n + p.panels.length, 0);
+          return `<a class="sum-lcard" href="#/f/${f.id}/summary/${esc(s.id)}">
+            <div class="sum-lc-top"><span class="sum-lc-n">${esc(s.name)}</span><span class="sum-lc-meta">${s.parts.length} أجزاء · ${nP} لوحة</span></div>
+            <p class="sum-lc-sub">${esc(s.sub)}</p>
+            <span class="sum-lc-go">افتح الملخص ←</span>
+          </a>`;
+        }).join('')}</div>`;
+      return;
+    }
+    const cur = list.find(s => s.id === sumId) || list[0];
+    const nPanels = cur.parts.reduce((n, p) => n + p.panels.length, 0);
+
+    body.innerHTML = `
+      ${list.length > 1 ? `<div class="sum-head"><div class="sum-langs"><a class="sum-lang" href="#/f/${f.id}/summary">← كل الملخصات</a>${list.map(s => `<a class="sum-lang ${s.id === cur.id ? 'on' : ''}" href="#/f/${f.id}/summary/${esc(s.id)}">${esc(s.name)}</a>`).join('')}</div></div>` : ''}
+      <p class="sum-intro">${esc(cur.name)} — ${esc(cur.sub)}. ${cur.parts.length} أجزاء و${nPanels} لوحة، كلها نص حقيقي جوه الموقع، والكود بيتنسخ بضغطة.</p>
+      ${cur.parts.map(part => `
+        <section class="sum-part">
+          <div class="sum-part-h">
+            <span class="sum-part-n">الجزء ${part.n}</span>
+            <h3 class="sum-part-t">${esc(part.title)}</h3>
+            <span class="meta-pill">${part.panels.length} لوحات</span>
+          </div>
+          <div class="sum-cols">${sumColumns(part.panels).map(col => `<div class="sum-col">${col.map(sumPanelHTML).join('')}</div>`).join('')}</div>
+          <div class="sum-stack">${part.panels.map(sumPanelHTML).join('')}</div>
+          ${part.take ? `<p class="sum-take">${sumInline(part.take)}</p>` : ''}
+        </section>`).join('')}`;
+
+    body.querySelectorAll('.sum-copy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pre = btn.closest('.sum-code').querySelector('pre');
+        const txt = pre ? pre.innerText : '';
+        const done = () => { btn.textContent = 'اتنسخ ✓'; btn.classList.add('on'); setTimeout(() => { btn.textContent = 'نسخ'; btn.classList.remove('on'); }, 1500); };
+        const fb = () => {
+          const ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) { toast('مش قادر أنسخ'); }
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb);
+        else fb();
+      });
+    });
   }
 
   function renderCourses(root, f) {
