@@ -1,0 +1,176 @@
+{
+  "_note": "ملف أخبار قسم الأمن السيبراني. عدّل أو استبدل الملف ده بس من غير ما تلمس data.js — القسم بيقراه أول ما يتفتح. أي كلمة إنجليزي بين علامتين ` باك تيك بتتعرض معزولة LTR جوه النص العربي. الترتيب: الأحدث فوق.",
+  "_schema": {
+    "updated": "تاريخ آخر تحديث للقائمة (YYYY-MM-DD)",
+    "source": "اسم المصدر الأساسي اللي جاية منه العناصر",
+    "items": "مصفوفة العناصر — من 1 لـ 20 عنصر، والصفحة بتعرض أول 8",
+    "items[].date": "تاريخ إضافة الثغرة أو نشر الخبر (YYYY-MM-DD)",
+    "items[].severity": "عالي | متوسط | منخفض (بتتحدد من درجة CVSS: 7+ عالي، 4-6.9 متوسط، أقل من 4 منخفض)",
+    "items[].score": "درجة CVSS من المصدر الرسمي، أو null لو مش متاحة",
+    "items[].cve": "رقم CVE أو معرّف الخبر، وبيتعرض LTR",
+    "items[].product": "اسم المنتج أو الشركة بالإنجليزي زي ما هو من المصدر",
+    "items[].title": "عنوان عربي قصير (سطر واحد)",
+    "items[].problem": "سطر «إيه المشكلة»",
+    "items[].affected": "سطر «مين متأثر»",
+    "items[].action": "سطر «تعمل إيه»",
+    "items[].source_name": "اسم المصدر الرسمي اللي بيتعرض على اللينك",
+    "items[].source_url": "لينك المصدر الرسمي (advisory البائع أو NVD)",
+    "sources": "مصادر ثابتة بتتعرض تحت القائمة (اختياري — لو مش موجودة بيستخدم اللي في data.js)"
+  },
+  "updated": "2026-12-07",
+  "source": "CISA KEV",
+  "items": [
+    {
+      "date": "2026-12-04",
+      "severity": "عالي",
+      "score": 9.3,
+      "cve": "CVE-2026-80326",
+      "product": "Ping Identity PingIDM",
+      "title": "ثغرة صلاحيات في PingIDM بتخلي مستخدم محدود يوصل لصلاحيات أعلى",
+      "problem": "مستخدم عنده صلاحيات قليلة يقدر، عن طريق نسخ الـmanaged objects، يتخطى ضوابط الوصول على مستوى الحقول ويوصل لصلاحيات أعلى أو تحكم مش مصرّح بيه في التطبيق.",
+      "affected": "أي نسخة PingIDM متأثرة ومتاحة على الشبكة، وأي بيئة فيها مستخدمين بدرجات صلاحيات مختلفة على نفس الـmanaged objects.",
+      "action": "طبّق تحديث البائع (SECADV202607) قبل المهلة الموصى بها 7 ديسمبر 2026، وبعد التحديث راجع صلاحيات الحقول على الـmanaged objects.",
+      "source_name": "Ping Identity — SECADV202607",
+      "source_url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+    },
+    {
+      "date": "2026-12-04",
+      "severity": "عالي",
+      "score": 9.3,
+      "cve": "CVE-2026-80325",
+      "product": "Ping Identity PingIDM",
+      "title": "تنفيذ سكربت على سيرفر الـIDM من مستخدم مسجّل دخول",
+      "problem": "تفويض غلط على مورد حرج بيخلي أي مستخدم مسجّل دخول يستخدم فاليديشن الـpolicy objects إنه ينفّذ سكربتات على سيرفر الـIDM نفسه.",
+      "affected": "سيرفرات PingIDM اللي فيها حسابات مسجّلة ومفتوحة على الشبكة.",
+      "action": "طبّق تحديث البائع قبل 7 ديسمبر 2026، وراجع الـpolicy objects واللوجات بحثًا عن تنفيذ مش متوقع.",
+      "source_name": "Ping Identity — SECADV202607",
+      "source_url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+    },
+    {
+      "date": "2026-12-04",
+      "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2026-139934",
+      "product": "Microsoft Azure API Management (APIM Classic)",
+      "title": "مهاجم من غير تسجيل دخول بينفّذ عمليات إدارية على APIM Classic",
+      "problem": "تفويض غلط بيسمح لمهاجم عن بعد مش مسجّل دخول إنه يبعت طلبات مصمّمة لنسخ APIM Classic ويعمل عمليات إدارية مش مصرّح بيها، منها عمليات إدارة الأسرار.",
+      "affected": "نسخ Azure API Management Classic المتاحة على الإنترنت.",
+      "action": "طبّق إرشادات مايكروسوفت فورًا، واقفل الوصول العام لأي نسخة Classic مش محتاجة، وراجع عمليات إدارة الأسرار واللوجات.",
+      "source_name": "Microsoft — MSRC Update Guide",
+      "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+    },
+    {
+      "date": "2026-12-03",
+      "severity": "عالي",
+      "score": 7.5,
+      "cve": "CVE-2026-87887",
+      "product": "Acronis Backup — إضافة cPanel/WHM و Plesk",
+      "title": "كشف معلومات حساسة من إضافة Acronis Backup على سيرفرات الاستضافة",
+      "problem": "تفويض غلط في إضافة Acronis Backup لـcPanel & WHM وإضافة Plesk بيسمح بالكشف عن معلومات حساسة.",
+      "affected": "سيرفرات استضافة مثبّت عليها إضافة Acronis Backup لـcPanel/WHM أو إضافة Plesk.",
+      "action": "حدّث الإضافة من Acronis قبل 17 ديسمبر 2026، وراجع لوجات الوصول للنسخ الاحتياطي.",
+      "source_name": "Acronis — SEC-12645",
+      "source_url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+    },
+    {
+      "date": "2026-11-30",
+      "severity": "عالي",
+      "score": 9.3,
+      "cve": "CVE-2026-61500",
+      "product": "Rejetto HTTP File Server (HFS)",
+      "title": "تزوير كوكي أدمن وتنفيذ كود على HFS من غير تسجيل دخول",
+      "problem": "مفتاح توقيع كوكي الجلسة بيتولّد من قيم متوقعة، فمهاجم مش مسجّل دخول يقدر يستخرجه من ردود تسجيل الدخول، ويزوّر كوكي أدمن، وينفّذ كود عبر إعداد server_code.",
+      "affected": "سيرفرات Rejetto HFS المتاحة على الإنترنت.",
+      "action": "حدّث HFS لإصدار 3.2.1 أو أحدث، أو اقفله عن الإنترنت لحد ما تحدّث، وراجع إعداد server_code، واعتبرها كل الجلسات القديمة مسروقة.",
+      "source_name": "Rejetto — إصدار HFS 3.2.1",
+      "source_url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+    },
+    {
+      "date": "2026-11-30",
+      "severity": "متوسط",
+      "score": 6.3,
+      "cve": "CVE-2026-125160",
+      "product": "TYPO3 CMS",
+      "title": "رسائل خطأ في TYPO3 بتكشف مسار الرفع وتفتح باب XSS",
+      "problem": "رسالة خطأ فيها معلومات حساسة بتكشف مسار تخزين المرفوعات وتخلي المهاجم يعرف الرابط العام لملف هو اللي رفعه، وده ممكن يوصّل لتنفيذ سكربت في إعدادات معينة.",
+      "affected": "مواقع TYPO3 اللي بتسمح برفع ملفات من المستخدمين.",
+      "action": "حدّث TYPO3 قبل 14 ديسمبر 2026، واقفل عرض تفاصيل الأخطاء، وراجع الملفات المرفوعة مؤخرًا.",
+      "source_name": "TYPO3 — core-sa-2026-029",
+      "source_url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"
+    },
+    {
+      "date": "2026-11-27",
+      "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2026-136716",
+      "product": "Drupal Core",
+      "title": "الـinstaller المكشوف في Drupal بيسمح بالسيطرة على الموقع",
+      "problem": "فحص ناقص للحالات غير العادية بيخلي مهاجم مش مسجّل دخول يسيطر على الموقع من خلال الـinstaller المكشوف، لو الموقع في حالة تنصيب ناقصة أو غير معتادة.",
+      "affected": "مواقع Drupal اللي لسه فيها الـinstaller متاح أو التنصيب فيها ما اكتملش.",
+      "action": "حدّث Drupal فورًا، وامنع الوصول لملف التنصيب، وتأكد إن التنصيب مكتمل ومقفول.",
+      "source_name": "Drupal — SA-CORE-2026-019",
+      "source_url": "https://www.drupal.org/sa-core-2026-019"
+    },
+    {
+      "date": "2026-11-27",
+      "severity": "عالي",
+      "score": 8.8,
+      "cve": "CVE-2026-129243",
+      "product": "OSGeo GeoServer",
+      "title": "تخطي فحص الأدوار في GeoServer من غير تسجيل دخول",
+      "problem": "تفويض غلط بيخلي مهاجم مش مسجّل دخول يتخطى فحص الأدوار على مستوى الخدمة وينفّذ عمليات محمية بالفحص ده، وبتتسلسل مع ثغرات تانية في نفس السيرفر للوصول لتنفيذ كود عن بعد.",
+      "affected": "نسخ GeoServer المتاحة على الإنترنت، خصوصًا اللي فيها خدمات WFS شغالة.",
+      "action": "حدّث GeoServer فورًا، واقفل الوصول العام لمسارات الخدمات الإدارية، وراجع اللوجات.",
+      "source_name": "GeoServer — GHSA-rv5g-g2r9-58rj",
+      "source_url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj"
+    },
+    {
+      "date": "2026-11-27",
+      "severity": "عالي",
+      "score": 8.6,
+      "cve": "CVE-2026-120705",
+      "product": "OSGeo GeoServer",
+      "title": "XML injection في GeoServer بيقرا ملفات السيرفر",
+      "problem": "حقن XML في stored query اسمه WFS 2.0 GetFeatureById (عن طريق باراميتر ID) بيخلي السيرفر يقرا ملفات نصية محلية متاحة لعملية GeoServer أو يجيب روابط يحددها المهاجم.",
+      "affected": "نفس نسخ GeoServer المتاحة على الإنترنت اللي فيها خدمة WFS 2.0 مفعّلة.",
+      "action": "طبّق تحديث GeoServer، وراجع الـstored queries، وامنع خروج السيرفر لروابط خارجية مش محتاجة.",
+      "source_name": "GeoServer — GHSA-39mw-5chv-jh47",
+      "source_url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47"
+    },
+    {
+      "date": "2026-11-25",
+      "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2026-133469",
+      "product": "Vates Xen Orchestra",
+      "title": "توكن مصادقة فاضي بيدخل أدمن على Xen Orchestra",
+      "problem": "توكن مصادقة فيه JSON object فاضي بيتخطى المصادقة ويسمح بأكشنات بصلاحيات أدمن من غير تسجيل دخول.",
+      "affected": "نسخ Vates Xen Orchestra المتاحة على الإنترنت.",
+      "action": "حدّث Xen Orchestra فورًا، وراجع الجلسات والحسابات الإدارية، واقفل الوصول العام للوحة.",
+      "source_name": "Vates — SA-2026-062",
+      "source_url": "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "CISA KEV — الثغرات المستغلة فعليًا",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "note": "كتالوج وكالة الأمن السيبراني الأمريكية للثغرات اللي اتأكد إنها بتتستغل في الهجوم فعلًا — أهم قايمة تتابعها."
+    },
+    {
+      "name": "NVD — قاعدة الثغرات الوطنية",
+      "url": "https://nvd.nist.gov/",
+      "note": "المرجع الرسمي لكل CVE بدرجة خطورتها (CVSS) وتفاصيلها التقنية."
+    },
+    {
+      "name": "CVE.org",
+      "url": "https://www.cve.org/",
+      "note": "الجهة اللي بتمنح أرقام CVE لكل ثغرة معروفة."
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/",
+      "note": "أسرع مصدر إخباري أمني — بيغطي الثغرات الكبيرة في نفس يوم ظهورها."
+    }
+  ]
+}
