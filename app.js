@@ -3701,10 +3701,21 @@
       '.fav-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}',
       '.fav-wrap .fc-ico svg,.chal-card .fc-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6}',
       '.fav-wrap .fc-ico,.chal-card .fc-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(128,128,128,.12);flex:0 0 auto}',
-      '.chal-days{display:flex;gap:6px;flex-wrap:wrap}',
-      '.chal-day{width:36px;height:36px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font:inherit;font-size:.8rem;cursor:pointer}',
+      '.chal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}',
+      '.chal-day{height:44px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;line-height:1}',
+      '.chal-day-n{font-size:.8rem;font-weight:700}',
+      '.chal-day-p{font-family:var(--font-mono);font-size:.66rem;opacity:.8}',
       '.chal-day.on{background:rgba(34,197,94,.22);border-color:#22c55e;color:#eafff1}',
+      '.chal-day.on .chal-day-p{opacity:1}',
       '.chal-days .chal-day[disabled]{opacity:.45;cursor:default}',
+      '.chal-card .fc-foot{flex-wrap:wrap;gap:4px 10px}',
+      '.chal-badge{display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto;align-self:flex-start;padding:3px 8px;border-radius:99px;border:1px solid rgba(0,212,232,.5);background:rgba(0,212,232,.12);color:#6cf3ff;font-size:.64rem;white-space:nowrap}',
+      '.chal-badge svg{width:11px;height:11px;fill:currentColor;stroke:none;display:block}',
+      '@media (max-width:380px){.chal-badge{padding:2px 7px;gap:3px;font-size:.58rem}.chal-badge svg{width:10px;height:10px}}',
+      '.chal-badge b{font-family:var(--font-mono);font-weight:700}',
+      '.chal-sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}',
+      '.chal-sum span{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid rgba(0,212,232,.22);background:rgba(0,212,232,.08);color:var(--muted);font-size:12.5px}',
+      '.chal-sum b{font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--accent)}',
       '.chal-empty-note{font-size:.8rem;opacity:.7;margin:0}'
     ].join('');
     document.head.appendChild(st);
@@ -3772,14 +3783,35 @@
 
   function chalSteps(f) { return allSteps(f).slice(0, 7); }
 
+  /* نقط أيام التحدي السبعة: يوم 1 = 10 لحد يوم 7 = 100.
+     النقط مش متخزنة — بتتحسب من نفس أيام التقدم المحفوظة (K_CHAL). */
+  const CHAL_PTS = [10, 20, 30, 40, 60, 80, 100];
+  const CHAL_MAX = CHAL_PTS.reduce((a, b) => a + b, 0);
+
+  function chalDaysOf(f) {
+    const c = challenges[f.id];
+    return (c && Array.isArray(c.days) && c.days.length === 7) ? c.days : null;
+  }
+
+  function chalPoints(days) {
+    if (!days) return 0;
+    return days.reduce((n, on, i) => n + (on ? (CHAL_PTS[i] || 0) : 0), 0);
+  }
+
   function renderChallenges() {
     ensurePageCSS();
     const fields = D.fields.filter(f => chalSteps(f).length);
     const started = [];
     const fresh = [];
+    let allPts = 0;
+    let doneFields = 0;
     fields.forEach(f => {
       const c = challenges[f.id];
-      if (c && Array.isArray(c.days) && c.days.length === 7) started.push(f); else fresh.push(f);
+      if (c && Array.isArray(c.days) && c.days.length === 7) {
+        started.push(f);
+        allPts += chalPoints(c.days);
+        if (c.days.filter(Boolean).length === 7) doneFields += 1;
+      } else fresh.push(f);
     });
     started.sort((a, b) => {
       const da = (challenges[a.id].days || []).filter(Boolean).length;
@@ -3790,13 +3822,14 @@
 
     const card = (f) => {
       const steps = chalSteps(f);
-      const c = challenges[f.id];
-      const days = (c && Array.isArray(c.days) && c.days.length === 7) ? c.days : null;
+      const days = chalDaysOf(f);
       const done = days ? days.filter(Boolean).length : 0;
+      const pts = chalPoints(days);
+      const won = done === 7;
       const pct = days ? Math.round(done / 7 * 100) : 0;
       const dayBtns = steps.map((st, i) => {
         const on = days && days[i];
-        return `<button class="chal-day ${on ? 'on' : ''}" type="button" data-day="${i}" data-field="${esc(f.id)}" title="${esc(st.title)}" ${days ? '' : 'disabled'}>${i + 1}</button>`;
+        return `<button class="chal-day ${on ? 'on' : ''}" type="button" data-day="${i}" data-field="${esc(f.id)}" title="${esc(st.title)} · ${CHAL_PTS[i]} نقطة" ${days ? '' : 'disabled'}><span class="chal-day-n">${i + 1}</span><span class="chal-day-p" dir="ltr">${CHAL_PTS[i]}</span></button>`;
       }).join('');
       return `<article class="chal-card">
         <div class="fc-top">
@@ -3805,9 +3838,10 @@
             <h3 class="fc-title">${esc(f.name)}</h3>
             <div class="fc-en">تحدي ٧ أيام · خطوة كل يوم</div>
           </div>
+          ${won ? `<span class="chal-badge" title="مجال مكتمل 7/7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><b dir="ltr">7/7</b></span>` : ''}
         </div>
         <div class="fc-bar"><i style="width:${pct}%"></i></div>
-        <div class="fc-foot"><span><b dir="ltr">${done}/7</b> أيام</span><span class="fc-go">${days ? (done === 7 ? 'خلصت التحدي ✓' : 'شغال') : 'لسه مبدوء'}</span></div>
+        <div class="fc-foot"><span><b dir="ltr">${done}/7</b> أيام · <b dir="ltr">${pts}/${CHAL_MAX}</b> نقطة</span><span class="fc-go">${days ? (won ? 'خلصت التحدي ✓' : 'شغال') : 'لسه مبدوء'}</span></div>
         <div class="chal-days">${dayBtns}</div>
         <div class="fav-actions">
           ${days ? `<button class="btn ghost" type="button" data-reset="${esc(f.id)}">تصفير</button>` : `<button class="btn" type="button" data-start="${esc(f.id)}">ابدأ التحدي</button>`}
@@ -3822,6 +3856,10 @@
           <a class="back" href="#/">→ كل المجالات</a>
           <h1 class="fh-title">التحديات</h1>
           <p class="fh-sub">تحدي ٧ أيام لكل مجال: خطوة كل يوم. تقدمك محفوظ على جهازك انت بس.</p>
+          <div class="chal-sum">
+            <span><b dir="ltr">${allPts}</b> نقطة</span>
+            <span><b dir="ltr">${doneFields}</b> مجال مكتمل</span>
+          </div>
         </section>
         <div class="sec-head">
           <h2>${started.length ? 'التحديات الجارية' : 'التحديات'}</h2>
