@@ -17333,13 +17333,13 @@ window.VOLTHUB_DATA.quickRefs = {
 (function () {
   var D = window.VOLTHUB_DATA;
   var defs = [
-    { field: 'softskills', phase: 'الذكاء العاطفي', src: 'assets/ei-poster.webp', w: 1000, h: 1000,
-      alt: 'بوستر الذكاء العاطفي: 10 مهارات مرتبة من اعرف مشاعرك لحد كن متزنا',
-      caption: 'البوستر اللي المرحلة دي اتبنت منه — 10 مهارات في دايرة واحدة.',
+    { field: 'softskills', phase: 'الذكاء العاطفي', src: 'assets/ei-poster.webp', w: 1600, h: 1383,
+      alt: 'إنفوجرافيك VoltHub: الذكاء العاطفي: 10 مهارات',
+      caption: 'الذكاء العاطفي: 10 مهارات — 10 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
-    { field: 'networks', phase: 'مكونات السويتش', src: 'assets/switch-poster.webp', w: 864, h: 1821,
-      alt: 'بوستر مكونات السويتش: 10 مكونات ووظائفها، وتحتها مسار الفريم جوه السويتش',
-      caption: 'البوستر الأصلي: المكونات العشرة، وتحتهم مسار الفريم جوه السويتش.',
+    { field: 'networks', phase: 'مكونات السويتش', src: 'assets/switch-poster.webp', w: 1600, h: 1437,
+      alt: 'إنفوجرافيك VoltHub: جوّه السويتش: كل مكوّن ووظيفته',
+      caption: 'جوّه السويتش: كل مكوّن ووظيفته — 11 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' }
   ];
   defs.forEach(function (d) {
@@ -17374,10 +17374,10 @@ window.VOLTHUB_DATA.quickRefs = {
   ];
   f.phases.push({
     title: T,
-    note: 'مرحلة عملية: تبني فورم لوجين كامل بـ HTML و CSS من غير أي مكتبة، وكل خطوة فيها الكود اللي تكتبه.',
-    poster: { src: 'assets/login-poster.webp', w: 900, h: 900,
-      alt: 'بوستر Modern Login Form: كود HTML و CSS لفورم لوجين، وجنبه الشكل النهائي',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه: الكود على الشمال والشكل النهائي على اليمين.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: فورم لوجين بـ HTML و CSS.',
+    poster: { src: 'assets/login-poster.webp', w: 1600, h: 1338,
+    alt: 'إنفوجرافيك VoltHub: فورم لوجين بـ HTML و CSS',
+    caption: 'فورم لوجين بـ HTML و CSS — 6 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: items.map(function (it, si) {
       var st = { title: it[0], desc: it[1], time: it[2], links: [], id: 'programming:' + pi + ':' + si, fieldId: 'programming', phaseTitle: T, phaseIndex: pi, order: si };
@@ -17418,10 +17418,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   var phase = {
     title: T,
-    note: 'أول مرحلة في المجال: كل مصطلحات الشبكة اللي هتحتاجها بعد كده، من غير حفظ.',
-    poster: { src: 'assets/networking-basics.webp', w: 1000, h: 1500,
-      alt: 'بوستر أساسيات الشبكات للمبتدئين: تعريف الشبكة وأنواعها ومكوناتها والبروتوكولات',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أساسيات الشبكات للمبتدئين.',
+    poster: { src: 'assets/networking-basics.webp', w: 1600, h: 2013,
+    alt: 'إنفوجرافيك VoltHub: أساسيات الشبكات للمبتدئين',
+    caption: 'أساسيات الشبكات للمبتدئين — 15 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   };
@@ -17489,10 +17489,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.splice(pi, 0, {
     title: T,
-    note: 'nmap بالتفصيل: أنواع المسح، اللي بتكشفه، وإزاي تقرا النتيجة — على شبكتك أو بتصريح.',
-    poster: { src: 'assets/nmap-poster.webp', w: 1079, h: 703,
-      alt: 'بوستر إزاي nmap بتشتغل: أنواع المسح وما الذي يكشفه nmap',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: Nmap: مسح الشبكة صح.',
+    poster: { src: 'assets/nmap-poster.webp', w: 1600, h: 1736,
+    alt: 'إنفوجرافيك VoltHub: Nmap: مسح الشبكة صح',
+    caption: 'Nmap: مسح الشبكة صح — 12 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -17570,10 +17570,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.splice(pi, 0, {
     title: T,
-    note: 'المكونات الثمانية اللي أي شبكة مبنية منها، من الـ ISP لحد أنظمة المراقبة.',
-    poster: { src: 'assets/net-infra-poster.webp', w: 1080, h: 1080,
-      alt: 'بوستر مكونات البنية التحتية للشبكات: ISP وراوتر وسويتش وفايروول ونقاط وصول وسيرفرات وكابلات وأنظمة مراقبة',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: البنية التحتية للشبكات.',
+    poster: { src: 'assets/net-infra-poster.webp', w: 1600, h: 969,
+    alt: 'إنفوجرافيك VoltHub: البنية التحتية للشبكات',
+    caption: 'البنية التحتية للشبكات — 8 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -17866,10 +17866,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «الشطرنج في دقيقة»: قواعد الحركة وعدد القطع، منقول زي ما هو. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/chess-poster.webp', w: 816, h: 1500,
-      alt: 'إنفوجرافيك عربي: الشطرنج في دقيقة — حركة القطع وعددها',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: الشطرنج في دقيقة.',
+    poster: { src: 'assets/chess-poster.webp', w: 1600, h: 1034,
+    alt: 'إنفوجرافيك VoltHub: الشطرنج في دقيقة',
+    caption: 'الشطرنج في دقيقة — 6 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -17955,10 +17955,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «قواعد الشطرنج»: الغرض، الإعداد، حركة وقيمة كل قطعة، التبييت، الأكل بالمرور، الكش مات، وطرق التعادل. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/chess-rules-poster.webp', w: 736, h: 1036,
-      alt: 'إنفوجرافيك عربي: قواعد الشطرنج — القطع وحركتها وقيمتها',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: قواعد الشطرنج كاملة.',
+    poster: { src: 'assets/chess-rules-poster.webp', w: 1600, h: 1568,
+    alt: 'إنفوجرافيك VoltHub: قواعد الشطرنج كاملة',
+    caption: 'قواعد الشطرنج كاملة — 12 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -17996,10 +17996,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «خريطة الهجمات السيبرانية»: 8 أنواع هجوم، كل نوع بتعريفه وسطر حماية عملي. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/cyber-attacks-poster.webp', w: 736, h: 920,
-      alt: 'إنفوجرافيك عربي: خريطة الهجمات السيبرانية — أنواع الهجمات',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أنواع الهجمات السيبرانية.',
+    poster: { src: 'assets/cyber-attacks-poster.webp', w: 1600, h: 1407,
+    alt: 'إنفوجرافيك VoltHub: أنواع الهجمات السيبرانية',
+    caption: 'أنواع الهجمات السيبرانية — 8 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18053,10 +18053,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «61 أداة للمطورين»: 16 فئة، وكل خطوة فيها الأدوات اللي في الفئة وبتتستخدم في إيه. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/dev-tools-poster.webp', w: 736, h: 1143,
-      alt: 'إنفوجرافيك عربي: 61 أداة للمطورين لتحسين أدائك كمبرمج',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أدوات المطور.',
+    poster: { src: 'assets/dev-tools-poster.webp', w: 1600, h: 1328,
+    alt: 'إنفوجرافيك VoltHub: أدوات المطور',
+    caption: 'أدوات المطور — 16 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18092,10 +18092,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «أوامر لينكس المهمة»: 7 مجموعات، وكل خطوة فيها الأوامر ومعناها في سطر. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/linux-cmds-poster.webp', w: 1013, h: 1134,
-      alt: 'إنفوجرافيك إنجليزي: Important Linux Commands — مجموعات الأوامر',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أوامر لينكس اللي بتستخدمها كل يوم.',
+    poster: { src: 'assets/linux-cmds-poster.webp', w: 1600, h: 1847,
+    alt: 'إنفوجرافيك VoltHub: أوامر لينكس اللي بتستخدمها كل يوم',
+    caption: 'أوامر لينكس اللي بتستخدمها كل يوم — 7 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18129,10 +18129,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «صلاة الجنازة»: الأربع تكبيرات وإيه اللي بيتقال في كل واحدة. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/janazah-poster.webp', w: 1080, h: 727,
-      alt: 'إنفوجرافيك عربي: صلاة الجنازة — التكبيرات الأربع',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: صلاة الجنازة خطوة بخطوة.',
+    poster: { src: 'assets/janazah-poster.webp', w: 1600, h: 974,
+    alt: 'إنفوجرافيك VoltHub: صلاة الجنازة خطوة بخطوة',
+    caption: 'صلاة الجنازة خطوة بخطوة — 6 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18170,10 +18170,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «SQL Query Logical Order»: الترتيب اللي الكمبيوتر بينفّذ بيه الاستعلام (FROM و JOIN ثم ON ثم WHERE ثم GROUP BY ثم HAVING ثم SELECT ثم ORDER BY ثم LIMIT)، والفرق بينه وبين الترتيب اللي بتكتب بيه. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/sql-order-poster.webp', w: 1080, h: 1268,
-      alt: 'إنفوجرافيك إنجليزي: SQL Query Logical Order — ترتيب تنفيذ الاستعلام',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: SQL: ترتيب التنفيذ الحقيقي.',
+    poster: { src: 'assets/sql-order-poster.webp', w: 1600, h: 1437,
+    alt: 'إنفوجرافيك VoltHub: SQL: ترتيب التنفيذ الحقيقي',
+    caption: 'SQL: ترتيب التنفيذ الحقيقي — 8 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18207,10 +18207,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «Diagrams as Code»: ست أدوات بترسم المخططات بالكود، وكل خطوة فيها الأداة واستخدامها ولغة الكتابة. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/diagrams-code-poster.webp', w: 1050, h: 1280,
-      alt: 'إنفوجرافيك إنجليزي: Diagrams as Code — أدوات رسم المخططات بالكود',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: مخططات بالكود بدل الماوس.',
+    poster: { src: 'assets/diagrams-code-poster.webp', w: 1600, h: 1226,
+    alt: 'إنفوجرافيك VoltHub: مخططات بالكود بدل الماوس',
+    caption: 'مخططات بالكود بدل الماوس — 6 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18244,10 +18244,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «Skills Required for Different Sectors»: اللغات المطلوبة في 6 مجالات، وكل لغة بتتستخدم في إيه. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/sector-skills-poster.webp', w: 1024, h: 1536,
-      alt: 'إنفوجرافيك إنجليزي: Skills Required for Different Sectors — لغات كل مجال',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: اللغة اللي تحتاجها في كل مجال.',
+    poster: { src: 'assets/sector-skills-poster.webp', w: 1600, h: 1424,
+    alt: 'إنفوجرافيك VoltHub: اللغة اللي تحتاجها في كل مجال',
+    caption: 'اللغة اللي تحتاجها في كل مجال — 6 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18281,10 +18281,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «خريطة الصلاة»: الشروط والأركان والواجبات والمبطلات والسنن والمكروهات. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/salah-map-poster.webp', w: 948, h: 1249,
-      alt: 'إنفوجرافيك عربي: خريطة الصلاة — الشروط والأركان والواجبات والمبطلات',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: خريطة الصلاة.',
+    poster: { src: 'assets/salah-map-poster.webp', w: 1600, h: 1211,
+    alt: 'إنفوجرافيك VoltHub: خريطة الصلاة',
+    caption: 'خريطة الصلاة — 6 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18314,10 +18314,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «كيف تؤدي صلاة الخسوف؟»: الحكم، عدد الركعات، وطريقة الصلاة. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/khusuf-poster.webp', w: 767, h: 900,
-      alt: 'إنفوجرافيك عربي: كيف تؤدي صلاة الخسوف — الركعتان وطريقة الصلاة',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: صلاة الخسوف.',
+    poster: { src: 'assets/khusuf-poster.webp', w: 1600, h: 893,
+    alt: 'إنفوجرافيك VoltHub: صلاة الخسوف',
+    caption: 'صلاة الخسوف — 4 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18351,10 +18351,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك «Tier list GPU Nvidia»: كروت انفيديا من 20XX لـ 50XX والتيتان، مقسّمة على 5 مستويات. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/gpu-tier-poster.webp', w: 1080, h: 1080,
-      alt: 'إنفوجرافيك إنجليزي: Tier list GPU Nvidia — مستويات كروت الشاشة',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: كروت الشاشة: تير ليست.',
+    poster: { src: 'assets/gpu-tier-poster.webp', w: 1600, h: 1368,
+    alt: 'إنفوجرافيك VoltHub: كروت الشاشة: تير ليست',
+    caption: 'كروت الشاشة: تير ليست — 6 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18462,10 +18462,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'مخطط Honeypot: المهاجم داخل من الإنترنت، فخ بره جنب الفايروول، وشبكة داخلية فيها Mail و DNS و Web وسيرفرات وفخ تاني جوه. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/honeypot-poster.webp', w: 1080, h: 609,
-      alt: 'مخطط إنجليزي: Honeypot — Attacker من الإنترنت، Firewall، Honeypot بره وجوه الشبكة الداخلية',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: Honeypot: الفخ اللي بيكشف المهاجم.',
+    poster: { src: 'assets/honeypot-poster.webp', w: 1600, h: 991,
+    alt: 'إنفوجرافيك VoltHub: Honeypot: الفخ اللي بيكشف المهاجم',
+    caption: 'Honeypot: الفخ اللي بيكشف المهاجم — 4 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18617,10 +18617,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'مصادر تعلم الأمن السيبراني: قنوات يوتيوب ومواقع وتطبيقات ومنصات تدريب عملي، مع تصحيح أسماء زي TryHackMe وw3schools.com. البوستر الأصلي تحت الخطوات.',
-    poster: { src: 'assets/cyber-sources-poster.webp', w: 1080, h: 1198,
-      alt: 'بوستر إنجليزي: مصادر تعلم الأمن السيبراني — يوتيوب، مواقع، تطبيقات، منصات',
-      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: مصادر تتعلم منها الأمن السيبراني.',
+    poster: { src: 'assets/cyber-sources-poster.webp', w: 1600, h: 1509,
+    alt: 'إنفوجرافيك VoltHub: مصادر تتعلم منها الأمن السيبراني',
+    caption: 'مصادر تتعلم منها الأمن السيبراني — 5 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18684,6 +18684,7 @@ window.VOLTHUB_DATA.quickRefs = {
     {
       t: 'برنامج 3 أيام — اليوم الأول: صدر + ظهر',
       poster: 'assets/gym-day1-poster.webp',
+      w: 1600, h: 1543,
       alt: 'بوستر تمرين: اليوم الأول صدر + ظهر — 7 تمارين',
       ex: [
         ['Chest Press — ضغط الصدر', 'الصدر (Pectorals)', '3-4 × 8-12', 'اقعد وضهرك ملزوق في المسند، ادفع الاتجاه لقدام من غير ما تقفل الكوع بعنف.'],
@@ -18698,6 +18699,7 @@ window.VOLTHUB_DATA.quickRefs = {
     {
       t: 'برنامج 3 أيام — اليوم التاني: أكتاف + ذراعين',
       poster: 'assets/gym-day2-poster.webp',
+      w: 1600, h: 1512,
       alt: 'بوستر تمرين: اليوم التاني أكتاف + ذراعين — 7 تمارين',
       ex: [
         ['Shoulder Press — ضغط الكتف', 'الكتف الأمامي', '4 × 8-12', 'البار بينزل لحد الذقن والكوع تحت البار، متقوّسش ضهرك لتحت.'],
@@ -18712,6 +18714,7 @@ window.VOLTHUB_DATA.quickRefs = {
     {
       t: 'برنامج 3 أيام — اليوم التالت: أرجل',
       poster: 'assets/gym-day3-poster.webp',
+      w: 1600, h: 1543,
       alt: 'بوستر تمرين: اليوم التالت أرجل — 7 تمارين',
       ex: [
         ['Squat — سكوات', 'الفخذ الأمامي والمقعدة', '4 × 8-10', 'البار على أعلى الضهر، الركبة في اتجاه صوابع رجلك، انزل لحد ما الفخذ يوازي الأرض تقريبًا.'],
@@ -18737,9 +18740,9 @@ window.VOLTHUB_DATA.quickRefs = {
     f.phases.push({
       title: d.t,
       note: 'الراحة بين المجموعات 60-90 ثانية. سخّن 5-10 دقايق قبل ما تبدأ، وابدأ بأوزان تقدر تتحكم فيها. البرنامج للتعلم والتمرين الآمن، مش بديل عن مدرب أو طبيب — ولو عندك إصابة أو حالة صحية استشير دكتور قبل ما تبدأ.',
-      poster: { src: d.poster, w: 1080, h: 1352,
+      poster: { src: d.poster, w: d.w, h: d.h,
         alt: d.alt,
-        caption: 'البوستر الأصلي لليوم ' + (di === 0 ? 'الأول' : di === 1 ? 'التاني' : 'التالت') + '.',
+        caption: 'إنفوجرافيك VoltHub لليوم ' + (di === 0 ? 'الأول' : di === 1 ? 'التاني' : 'التالت') + ' — 7 تمارين بالمجموعات والتكرارات.',
         note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
       steps: steps
     });
@@ -18788,10 +18791,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: '19 تحليل مخبري بالقيم المرجعية والوحدات الصحيحة، مصدرها جدول القيم المرجعية المعتمد. البوستر الأصلي تحت الخطوات كمرجع بصري بس — وفيه أخطاء في الوحدات اتصلحت فوق.',
-    poster: { src: 'assets/lab-values-poster.webp', w: 1080, h: 1762,
-      alt: 'بوستر عربي: النسب الطبيعية لأغلب التحاليل المخبرية — 19 تحليل',
-      caption: 'البوستر الأصلي. تنبيه: الوحدات فيه مكتوبة % وده غلط، اعتمد على الجدول فوق.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: التحاليل المخبرية: القيم الطبيعية.',
+    poster: { src: 'assets/lab-values-poster.webp', w: 1600, h: 2213,
+    alt: 'إنفوجرافيك VoltHub: التحاليل المخبرية: القيم الطبيعية',
+    caption: 'التحاليل المخبرية: القيم الطبيعية — 19 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
