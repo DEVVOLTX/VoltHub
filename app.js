@@ -3722,6 +3722,7 @@
             <span class="pb-pill"><b dir="ltr">${secs.length}</b> أقسام</span>
             <span class="pb-pill"><b dir="ltr">${nFields}</b> مجال من مجالات الموقع</span>
           </div>
+          <a class="btn pb-pdf" href="50-tasks.pdf" download="50-tasks.pdf" target="_blank" rel="noopener">⬇ حمّل القائمة PDF</a>
         </section>
 
         <section class="pb-intro">
@@ -3776,6 +3777,7 @@
     const st = document.createElement('style');
     st.id = 'playbookStyles';
     st.textContent = [
+      '.pb-pdf{display:inline-flex;align-items:center;gap:7px;margin-top:14px;text-decoration:none}',
       '.pb-wrap{max-width:1180px}',
       '.pb-cover{position:relative;overflow:hidden;padding:26px 26px 22px;border-radius:22px;border:1px solid var(--line-strong);background:radial-gradient(130% 150% at 100% 0%,rgba(0,212,232,.16),rgba(0,212,232,.02) 62%),linear-gradient(180deg,var(--panel),var(--bg-2))}',
       '.pb-cover .eyebrow{margin:10px 0 6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}',
