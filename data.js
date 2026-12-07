@@ -14288,7 +14288,7 @@ https://api.example.com/v1
         ex: {
           label: 'مثال',
           code: 'sudo tcpdump -i any -n port 53 -c 20\nsudo tcpdump -i eth0 -w cap.pcap\nwireshark cap.pcap',
-          note: 'ابدأ بـ DNS: هتشوف الأسماء المطلوبة من غير ما تحتاج تفك تشفير.'
+          note: 'ابدأ بـ DNS: هتشوف الأسماء المطلوبة من غير ما تحتاج تفك تشفير.',
         }
       },
       'cyber:2:0': {
@@ -14342,7 +14342,7 @@ https://api.example.com/v1
       'cyber:3:0': {
         lines: [
           'Nmap بيجاوب على تلات أسئلة: إيه الأجهزة الشغالة، وإيه البورتات المفتوحة، وإيه الخدمة وإصدارها على كل بورت.',
-          'ابدأ بـ sn- لمعرفة الأجهزة، وبعدين sV- على الجهاز اللي يهمك. الفحص الخفي sS- محتاج صلاحيات root.',
+          'ابدأ بفحص الأجهزة الشغالة الأول، وبعدين افحص الخدمات والإصدارات على الجهاز اللي يهمك. الفحص الخفي محتاج صلاحيات root.',
           'التعداد قبل أي خطوة تانية: من غير ما تعرف إيه الموجود، مفيش خطة.',
         ],
         ex: {
@@ -14433,6 +14433,246 @@ https://api.example.com/v1
           label: 'قبل أي اختبار',
           code: '# 1 written authorization from the owner\n# 2 scope: hosts, domains, time window\n# 3 emergency contact\n# 4 data confidentiality clause',
           note: 'التقرير جزء من الشغل: إيه اللي لقيته، إيه خطورته، وإزاي يتصلح.'
+        }
+      },
+      'programming:0:0': {
+        lines: [
+          'لما بتكتب رابط: المتصفح بيسأل DNS عن عنوان IP للسيرفر، وبيبعت طلب HTTP على بورت 443، والسيرفر بيرد بالصفحة.',
+          'المتصفح بيبني شجرة الصفحة (DOM) من HTML، بيطبّق الـ CSS، وبيشغّل الـ JS. الرسم بيحصل بعد كده.',
+          'الموقع في الآخر ملفات بتتبعت من سيرفر لمتصفح. فهم السلسلة دي بيخليك تلاقي أي مشكلة أسرع.',
+        ],
+        ex: {
+          label: 'شوفها بنفسك',
+          code: 'curl -v https://example.com\nnslookup example.com\ncurl -s https://example.com | head -20',
+          note: 'الأول بيعرض الطلب والرد بالهيدرز، والتاني بيسأل DNS، والتالت بيجيب أول 20 سطر HTML.'
+        }
+      },
+      'programming:0:1': {
+        lines: [
+          'CS50x منهج كامل من هارفارد من الصفر: تفكير حسابي، C، خوارزميات، بايثون، SQL، وويب.',
+          'المحاضرات إنجليزي وفيها ترجمة، والشغل الحقيقي في problem sets مش في المشاهدة.',
+          'امشي بالترتيب، ومتحلّش مشكلة بمشاهدة الحل. لو علقت ارجع للمحاضرة الأول.',
+        ],
+        ex: {
+          label: 'ترتيب المنهج',
+          code: 'cs50.harvard.edu/x\n# 0 Scratch\n# 1-5 C and algorithms\n# 6 Python\n# 7 SQL\n# 8 HTML CSS JS\n# 9 Flask',
+          note: 'لازم تخلص مشروع نهائي واحد على الأقل، مش محاضرات بس.'
+        }
+      },
+      'programming:0:2': {
+        lines: [
+          'Git بيسجل نسخ من مشروعك، فترجع لأي نسخة وتشتغل على فرع من غير ما تخرب الأساسي.',
+          'أربع أوامر بتغطي أغلب اليوم: status، add، commit، push. والفرع الجديد بـ checkout -b.',
+          'اعمل commit صغير ومفهوم كل ما تخلص حاجة، مش commit واحد ضخم في آخر اليوم.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: 'git init\ngit status\ngit add .\ngit commit -m "add nav bar"\ngit checkout -b feature/login',
+          note: 'لو الـ commit لسه ما اتبعتش، git commit --amend بيصلّح الرسالة أو يضيف ملف نسيته.'
+        }
+      },
+      'programming:0:3': {
+        lines: [
+          'المسارات الأساسية: فرونت إند، باك إند، فول ستاك، موبايل، وداتا.',
+          'اختار حسب اللي بتحب تشتغل فيه: شكل وتفاعل، ولا منطق وبيانات.',
+          'الأساسيات واحدة في كل المسارات (HTML/CSS/JS وGit)، والتفرّع بييجي بعد كده.',
+        ],
+        ex: {
+          label: 'الخريطة',
+          code: 'frontend: HTML CSS JS -> React\nbackend: Node or Python -> API + database\nmobile: Flutter or Kotlin\ndata: Python + SQL',
+          note: 'خلّص مشروع واحد في المسار اللي تختاره قبل ما تجرب التاني.'
+        }
+      },
+      'programming:1:0': {
+        lines: [
+          'استخدم العنصر اللي معناه هو المطلوب: header وnav وmain وsection وarticle وfooter بدل div في كل حاجة.',
+          'الفورم بـ form وlabel وinput، والـ label مربوط بالحقل بـ for وid عشان الضغط على النص يفعّله.',
+          'الصور محتاجة alt يوصف اللي فيها، والعناوين بالترتيب h1 ثم h2 من غير قفز.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: '<header><nav><a href="/">Home</a></nav></header>\n<main><h1>Title</h1><img src="a.jpg" alt="chart of sales"></main>\n<label for="email">Email</label><input id="email" type="email">',
+          note: 'الـ alt والـ label أول حاجة بتتكسر في أي موقع، وبيأثروا على الوصولية والـ SEO.'
+        }
+      },
+      'programming:1:1': {
+        lines: [
+          'كل عنصر صندوق: content ثم padding ثم border ثم margin. وbox-sizing: border-box بيخلي العرض شامل الـ padding والـ border.',
+          'Flexbox لاتجاه واحد (صف أو عمود)، وGrid لشبكة صفوف وأعمدة مع بعض.',
+          'الوحدات: rem للخط، fr أو % للعرض، وvh/vw بحذر لأن الموبايل بيتعامل معاها غير الديسكتوب.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: '* { box-sizing: border-box; }\n.row { display: flex; gap: 12px; align-items: center; }\n.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }',
+          note: 'لو التصميم مكسور، افتح DevTools وشوف الـ box model للعنصر قبل أي حاجة.'
+        }
+      },
+      'programming:1:2': {
+        lines: [
+          'التلات صفحات: بورتفوليو شخصي، لاندينج لمنتج، وصفحة من تصميم جاهز تعيد بناءها بنفسك.',
+          'الهدف إنك تكتب HTML وCSS من دماغك من غير نسخ، وتظبط المسافات والأحجام.',
+          'كل صفحة ترفعها على GitHub Pages أو Netlify ويكون عندك لينك شغال.',
+        ],
+        ex: {
+          label: 'الشكل',
+          code: 'project-1/index.html + style.css\nproject-2/index.html + style.css\nproject-3/index.html + style.css\ngit push -> Pages -> live link',
+          note: 'صفحة واحدة متظبطة أحسن من خمسة نصّ نص.'
+        }
+      },
+      'programming:1:3': {
+        lines: [
+          'ابدأ بالموبايل: الستايل الأساسي للشاشة الصغيرة، وبعدين وسّع بـ media query.',
+          'النقاط الشائعة 640px و768px و1024px. اختار min-width أو max-width وامشي عليها.',
+          'الصور max-width: 100% وheight: auto، والجداول العريضة ليها تمرير أفقي مش خط أصغر.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: 'img { max-width: 100%; height: auto; }\n@media (min-width: 768px) { .row { display: flex; } }',
+          note: 'اختبر بعرض 360px و768px و1280px قبل ما تعتبر الصفحة خلصت.'
+        }
+      },
+      'programming:2:0': {
+        lines: [
+          'الأساسيات: let وconst، الدوال والسهمية، المصفوفات والكائنات، الـ closures، والـ async.',
+          'افهم الفرق بين == و===، وبين let وvar، وإن الكائنات بتتشاور مش بتتنسخ.',
+          'أي طلب شبكة بيرجع promise، فلازم await أو then. الـ async مش رفاهية.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: 'const nums = [1,2,3];\nconst dbl = nums.map(n => n * 2);\nconst user = { name: \'Amr\' };\nconst copy = { ...user };\nasync function load() { const r = await fetch(\'/api\'); return r.json(); }',
+          note: 'console.log مش عيب. نص الأخطاء بتتحل بسطرين طباعة.'
+        }
+      },
+      'programming:2:1': {
+        lines: [
+          'اختار العناصر بـ querySelector، وغيّر النص بـ textContent، وبدّل الشكل بالكلاس مش بالستايل المباشر.',
+          'الأحداث بـ addEventListener، ولو العناصر بتتولد بعدين اربط الحدث على الأب (event delegation).',
+          'أي نص جاي من المستخدم يتعرض بـ textContent، مش innerHTML.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: 'const btn = document.querySelector(\'#save\');\nbtn.addEventListener(\'click\', () => { out.textContent = input.value; });\nlist.addEventListener(\'click\', e => { if (e.target.matches(\'li\')) e.target.remove(); });',
+          note: 'innerHTML مع نص المستخدم = ثغرة XSS في صفحتك.'
+        }
+      },
+      'programming:2:2': {
+        lines: [
+          'خمس أدوات: تودو، حاسبة، مؤقت، بحث في قائمة، ومدير مصاريف. كلهم بـ localStorage.',
+          'المهم إن كل أداة تشتغل كاملة: إضافة وتعديل وحذف، والبيانات تفضل بعد إعادة تحميل الصفحة.',
+          'خزّن بـ JSON.stringify واقرا بـ JSON.parse، واتعامل مع أول مرة (قيمة فاضية).',
+        ],
+        ex: {
+          label: 'مثال',
+          code: 'localStorage.setItem(\'todos\', JSON.stringify(items));\nconst items = JSON.parse(localStorage.getItem(\'todos\') || \'[]\');',
+          note: 'localStorage في المتصفح ده بس، ومفيش مشاركة بين الأجهزة.'
+        }
+      },
+      'programming:2:3': {
+        lines: [
+          'مسألة أو اتنين كل يوم كفاية. الهدف تفكير مش كمية.',
+          'اقرا المسألة واكتب الحل بإيدك، وبعدين شوف حل تاني عشان تشوف أسلوب مختلف.',
+          'لو علقت أكتر من نص ساعة، اقرا الحل وافهمه، وبعدين اكتبه من دماغك تاني.',
+        ],
+        ex: {
+          label: 'من أين تبدأ',
+          code: 'arrays -> hashing -> two pointers -> sliding window\ncodewars 8kyu -> 7kyu',
+          note: 'حفظ الحلول مش هيفيدك. اللي بيفيدك إنك تشوف النمط وتكرره.'
+        }
+      },
+      'programming:3:0': {
+        lines: [
+          'المكوّن دالة بترجع JSX، والحالة بـ useState، وإعادة الرسم بتحصل لما الحالة تتغير.',
+          'الـ props بتيجي من الأب، والـ state جوه المكوّن. متعدّلش الـ props.',
+          'useEffect للحاجات الجانبية زي fetch والمؤقتات، والـ key في القوايم عشان React يعرف العنصر.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: 'function Counter() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>{n}</button>;\n}\nitems.map(i => <li key={i.id}>{i.name}</li>)',
+          note: 'الـ key مش تفصيلة شكلية: لو غلط، القوايم بتتصرف بشكل غريب.'
+        }
+      },
+      'programming:3:1': {
+        lines: [
+          'Tailwind كلاسات جاهزة في الـ HTML بدل ما تكتب CSS جديد لكل عنصر.',
+          'الترتيب: المسافات (p وm)، الألوان، الحجم، وحالات hover وfocus وmd: للشاشات.',
+          'لما الكلاس يطول، اعمل مكوّن أو استخدم @apply بدل تكرار 20 كلاس.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: '<div class="flex items-center gap-3 rounded-xl p-4 hover:bg-slate-800 md:p-6">\n  <span class="text-sm text-slate-400">Total</span>\n</div>',
+          note: 'لو الكلاس بقى سطرين، ده مكوّن مش ديف.'
+        }
+      },
+      'programming:3:2': {
+        lines: [
+          'TypeScript بيضيف أنواع لجافاسكريبت، والأخطاء بتظهر وقت الكتابة مش وقت التشغيل.',
+          'الأنواع الأساسية: string وnumber وboolean وarray، وinterface لشكل الكائن.',
+          'مش لازم تعمل نوع لكل حاجة: سيب TypeScript يستنتج، واكتب الأنواع عند الحدود زي بارامترات الدوال وردود الـ API.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: 'type User = { id: number; name: string };\nfunction greet(u: User): string { return `hi ${u.name}`; }\nconst n: number = 5;',
+          note: 'strict: true في tsconfig بيوفر عليك أخطاء كتير بعدين.'
+        }
+      },
+      'programming:3:3': {
+        lines: [
+          'Node بيشغّل جافاسكريبت على السيرفر، وExpress بيعمل راوتس: app.get وapp.post.',
+          'الـ API بيرجع JSON والفرونت بينادي عليه بـ fetch. لو المنفذين مختلفين محتاج CORS.',
+          'متحطّش مفاتيح سرية في الكود، خدها من environment variables.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: 'const express = require(\'express\');\nconst app = express();\napp.use(express.json());\napp.get(\'/api/hello\', (req, res) => res.json({ ok: true }));\napp.listen(3000);',
+          note: 'اختبر الـ API بـ curl قبل ما تربطه بالفرونت.'
+        }
+      },
+      'programming:4:0': {
+        lines: [
+          'SELECT بيجيب أعمدة، WHERE بيصفّي، ORDER BY بيرتب، LIMIT بيحدد العدد.',
+          'JOIN بيربط جدولين بمفتاح. inner join بيرجع المطابق بس، وleft join بيرجع كل صفوف الجدول الأول.',
+          'الفهارس على أعمدة البحث بتسرّع القراءة، ومبتسرّعش الكتابة.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: 'SELECT u.name, count(p.id) AS posts\nFROM users u LEFT JOIN posts p ON p.user_id = u.id\nWHERE u.active = true\nGROUP BY u.name ORDER BY posts DESC LIMIT 10;',
+          note: 'جرّب على بيانات تجريبية، ومتعملش UPDATE أو DELETE من غير WHERE.'
+        }
+      },
+      'programming:4:1': {
+        lines: [
+          'MongoDB بيخزن مستندات JSON مرنة، وده مفيد لما شكل البيانات بيتغير بسرعة أو بيتقري مع بعضه.',
+          'استخدمه لما العلاقات قليلة. لو عندك علاقات كتير وتقارير، SQL أنضف.',
+          'المرونة مش بديل عن التحقق: محتاج شكل واضح وقواعد على مستوى التطبيق.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: 'db.users.insertOne({ name: \'Amr\', tags: [\'dev\'] });\ndb.users.find({ tags: \'dev\' });\ndb.users.updateOne({ name: \'Amr\' }, { $set: { active: true } });',
+          note: 'قبل ما تختار، اكتب الاستعلامات اللي هتحتاجها. لو فيها JOIN كتير، يبقى SQL.'
+        }
+      },
+      'programming:4:2': {
+        lines: [
+          'Docker بيحزم المشروع مع البيئة اللي بيشتغل فيها، فبيشتغل بنفس الشكل على أي جهاز.',
+          'الـ Dockerfile بيوصف الصورة: صورة أساس، نسخ الملفات، تثبيت الحزم، وأمر التشغيل.',
+          'للنشر المجاني: Netlify أو Vercel للفرونت، وRender أو Railway للباك إند.',
+        ],
+        ex: {
+          label: 'مثال',
+          code: 'FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nCMD ["node", "server.js"]\ndocker build -t myapp . && docker run -p 3000:3000 myapp',
+          note: 'الفرونت الاستاتيك بيتبني بأمر build، والباك إند محتاج قاعدة بيانات منفصلة.'
+        }
+      },
+      'programming:4:3': {
+        lines: [
+          'مشروع كامل: تسجيل مستخدمين، قاعدة بيانات، صلاحيات، وواجهة مربوطة بالـ API.',
+          'اكتب README فيه المشروع بيعمل إيه، إزاي يتشغل، وصور من الشاشات.',
+          'انشره بلينك شغال، وحط الكود على GitHub واللينك في البورتفوليو.',
+        ],
+        ex: {
+          label: 'شكل الـ README',
+          code: 'README.md\n  what it does\n  stack\n  how to run\n  screenshots\n  live link\ngit tag v1.0 && git push --tags',
+          note: 'مشروع واحد منشور وشغال أحسن من عشرة على جهازك.'
         }
       },
 };
