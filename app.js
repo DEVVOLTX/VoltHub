@@ -2477,6 +2477,7 @@
         <a class="dd-item" href="#/plan"><span class="dd-txt"><b>خطتي</b><i>جدول أسبوعي وتقدمك</i></span></a>
         <a class="dd-item" href="/request"><span class="dd-txt"><b>اطلب شهادتك</b><i>بعد ما تخلّص مسار أو مرحلة</i></span></a>
         <a class="dd-item" href="#/challenges"><span class="dd-txt"><b>التحديات</b><i>تحدي ٧ أيام لكل مجال</i></span></a>
+        <a class="dd-item" href="#/playbook"><span class="dd-txt"><b>٥٠ حاجة تعملها</b><i>من المسار لشغل فعلي</i></span></a>
         <a class="dd-item" href="#/favorites"><span class="dd-txt"><b>المفضلة</b><i>أدوات ومسارات حفظتها</i></span></a>
         <a class="dd-item" href="#/stats"><span class="dd-txt"><b>إحصائيات</b><i>أرقام الموقع لايف</i></span></a>
         <button class="dd-item dd-btn" type="button" id="ddInstall"><span class="dd-txt"><b>ثبّت الموقع</b><i>يشتغل بدون نت</i></span></button>
@@ -3173,6 +3174,10 @@
       title = 'التحديات — ' + SITE_NAME;
       desc = 'تحدي ٧ أيام لكل مجال: خطوة كل يوم، وتقدمك محفوظ على جهازك.';
       ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    } else if (parts[0] === 'playbook') {
+      title = '٥٠ حاجة تقدر تعملها بعد ما تتعلم — ' + SITE_NAME;
+      desc = 'خمسين مهمة عملية، كل واحدة مربوطة بمجال في VoltHub والخطوة اللي بتوصلك ليها.';
+      ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
     } else if (parts[0] === 'ref') {
       title = 'مرجع الأمراض والأدوية — ' + SITE_NAME;
       desc = 'مرجع للتعلم بس: أمراض وأدوية بأسمائها التجارية.';
@@ -3665,6 +3670,160 @@
     }));
   }
 
+
+  /* ============================================================
+     ٥٠ حاجة تقدر تعملها — صفحة القائمة
+     ============================================================ */
+  function playbookSections() {
+    const pb = D.playbook;
+    if (!pb) return [];
+    let n = 0;
+    return (pb.sections || []).map(sec => ({
+      id: sec.id,
+      title: sec.title,
+      note: sec.note || '',
+      rows: (sec.tasks || []).map(t => {
+        n += 1;
+        const f = fieldById(t.f);
+        const step = f ? allSteps(f).filter(s => s.id === t.s)[0] : null;
+        return {
+          n: n,
+          t: t.t,
+          field: f ? f.name : '',
+          step: step ? step.title : '',
+          href: f ? '#/f/' + f.id + '/roadmap/' + encodeURIComponent(t.s) : '#/'
+        };
+      })
+    }));
+  }
+
+  function renderPlaybook() {
+    ensurePlaybookCSS();
+    const pb = D.playbook;
+    if (!pb) { app.innerHTML = '<div class="wrap"><div class="empty">الصفحة دي لسه مش موجودة.</div></div>'; return; }
+    const secs = playbookSections();
+    const total = secs.reduce((a, s) => a + s.rows.length, 0);
+    const fieldSet = {};
+    secs.forEach(s => s.rows.forEach(r => { fieldSet[r.field] = 1; }));
+    const nFields = Object.keys(fieldSet).length;
+
+    app.innerHTML = `
+      <div class="wrap pb-wrap">
+        <section class="pb-cover">
+          <a class="back" href="#/">→ الرئيسية</a>
+          <p class="eyebrow">VoltHub · قائمة المهام</p>
+          <div class="pb-cover-top">
+            <h1 class="pb-title">${esc(pb.title)}</h1>
+            <span class="pb-big" dir="ltr" aria-hidden="true">${total}</span>
+          </div>
+          <p class="pb-lede">${esc(pb.lede)}</p>
+          <div class="pb-meta">
+            <span class="pb-pill"><b dir="ltr">${total}</b> مهمة</span>
+            <span class="pb-pill"><b dir="ltr">${secs.length}</b> أقسام</span>
+            <span class="pb-pill"><b dir="ltr">${nFields}</b> مجال من مجالات الموقع</span>
+          </div>
+        </section>
+
+        <section class="pb-intro">
+          ${(pb.intro || []).map(p => `<p>${esc(p)}</p>`).join('')}
+        </section>
+
+        <div class="pb-layout">
+          <nav class="pb-toc" aria-label="أقسام القائمة">
+            ${secs.map(s => `<a href="#pb-${esc(s.id)}"><span>${esc(s.title)}</span><b dir="ltr">${s.rows.length}</b></a>`).join('')}
+          </nav>
+
+          <div class="pb-main">
+            <div class="pb-flow">
+              ${secs.map(s => `
+                <section class="pb-sec" id="pb-${esc(s.id)}">
+                  <div class="pb-sec-head">
+                    <h2>${esc(s.title)}</h2>
+                    <span class="pb-sec-note">${esc(s.note)}</span>
+                    <span class="pb-sec-count" dir="ltr">${s.rows.length}</span>
+                  </div>
+                  <ol class="pb-list">
+                    ${s.rows.map(r => `
+                      <li class="pb-row">
+                        <span class="pb-n" dir="ltr">${String(r.n).padStart(2, '0')}</span>
+                        <div class="pb-rbody">
+                          <p class="pb-t">${esc(r.t)}</p>
+                          <a class="pb-link" href="${r.href}">
+                            <span class="pb-field">${esc(r.field)}</span>
+                            <span class="pb-sep">·</span>
+                            <span class="pb-step">${esc(r.step)}</span>
+                          </a>
+                        </div>
+                      </li>`).join('')}
+                  </ol>
+                </section>`).join('')}
+            </div>
+
+            <section class="pb-close">
+              <h2>${esc(pb.closing.title)}</h2>
+              <ul>${(pb.closing.body || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+              <p class="pb-note">${esc(pb.closing.note)}</p>
+            </section>
+
+            <p class="pb-credit">${esc(pb.credit)}</p>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function ensurePlaybookCSS() {
+    if (document.getElementById('playbookStyles')) return;
+    const st = document.createElement('style');
+    st.id = 'playbookStyles';
+    st.textContent = [
+      '.pb-wrap{max-width:1180px}',
+      '.pb-cover{position:relative;overflow:hidden;padding:26px 26px 22px;border-radius:22px;border:1px solid var(--line-strong);background:radial-gradient(130% 150% at 100% 0%,rgba(0,212,232,.16),rgba(0,212,232,.02) 62%),linear-gradient(180deg,var(--panel),var(--bg-2))}',
+      '.pb-cover .eyebrow{margin:10px 0 6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}',
+      '.pb-cover-top{display:flex;align-items:flex-start;gap:18px}',
+      '.pb-title{margin:0;font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.3;font-weight:900;letter-spacing:-.01em;max-width:26ch}',
+      '.pb-big{margin-inline-start:auto;font-family:var(--font-dis);font-size:clamp(3.4rem,8vw,5.6rem);line-height:.82;color:var(--accent);opacity:.22;letter-spacing:-.02em}',
+      '.pb-lede{margin:14px 0 0;max-width:62ch;color:var(--muted);font-size:.95rem}',
+      '.pb-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}',
+      '.pb-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(0,212,232,.05);font-size:.8rem;color:var(--muted)}',
+      '.pb-pill b{color:var(--accent);font-family:var(--font-mono);font-size:.9rem}',
+      '.pb-intro{margin:20px 0 0;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}',
+      '.pb-intro p{margin:0 0 8px;font-size:.93rem;color:var(--muted);max-width:78ch}',
+      '.pb-intro p:last-child{margin:0}',
+      '.pb-layout{display:flex;flex-direction:column;gap:16px;margin:18px 0 0}',
+      '.pb-toc{display:flex;flex-wrap:wrap;gap:8px;order:-1}',
+      '.pb-toc a{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel-2);font-size:.82rem;color:var(--text);transition:border-color .15s,color .15s}',
+      '.pb-toc a:hover{border-color:var(--line-strong);color:var(--accent-2)}',
+      '.pb-toc b{font-family:var(--font-mono);font-size:.76rem;color:var(--accent);opacity:.85}',
+      '.pb-main{min-width:0}',
+      '.pb-flow{display:flex;flex-direction:column;gap:14px}',
+      '.pb-sec{border-radius:18px;border:1px solid var(--line);background:var(--panel);padding:14px 16px 6px;scroll-margin-top:14px}',
+      '.pb-sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}',
+      '.pb-sec-head h2{margin:0;font-size:1.02rem;font-weight:800;letter-spacing:-.01em}',
+      '.pb-sec-note{font-size:.76rem;color:var(--muted-2)}',
+      '.pb-sec-count{margin-inline-start:auto;font-family:var(--font-mono);font-size:.78rem;color:var(--accent);opacity:.8}',
+      '.pb-list{list-style:none;margin:0;padding:0}',
+      '.pb-row{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid rgba(0,212,232,.07)}',
+      '.pb-row:last-child{border-bottom:0}',
+      '.pb-n{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);opacity:.75;padding-top:3px;font-variant-numeric:tabular-nums}',
+      '.pb-rbody{min-width:0}',
+      '.pb-t{margin:0;font-size:.92rem;line-height:1.65;color:var(--text)}',
+      '.pb-link{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px;font-size:.74rem;color:var(--muted);text-decoration:none}',
+      '.pb-link:hover .pb-field{color:var(--accent);text-decoration:underline}',
+      '.pb-field{color:var(--accent-2);opacity:.85}',
+      '.pb-sep{opacity:.4}',
+      '.pb-step{color:var(--muted-2)}',
+      '.pb-close{margin:16px 0 0;padding:18px 20px;border-radius:18px;border:1px solid var(--line-strong);background:linear-gradient(180deg,rgba(0,212,232,.07),transparent)}',
+      '.pb-close h2{margin:0 0 10px;font-size:1rem;font-weight:800}',
+      '.pb-close ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:.88rem}',
+      '.pb-close li{margin:0 0 6px}',
+      '.pb-note{margin:12px 0 0;font-size:.8rem;color:var(--muted-2)}',
+      '.pb-credit{margin:20px 0 6px;text-align:center;font-family:var(--font-mono);font-size:.76rem;letter-spacing:.06em;color:var(--muted-2)}',
+      '@media (min-width:1080px){.pb-layout{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:22px;align-items:start}.pb-toc{order:0;grid-column:2;grid-row:1;flex-direction:column;gap:6px;position:sticky;top:14px;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}.pb-main{grid-column:1;grid-row:1;max-width:900px}.pb-toc a{width:100%;justify-content:space-between;border-radius:9px;border-color:transparent;background:transparent;padding:7px 10px}.pb-toc a:hover{background:rgba(0,212,232,.07)}}',
+      '@media (max-width:520px){.pb-cover{padding:20px 16px 18px}.pb-cover-top{gap:10px}.pb-title{font-size:1.35rem}.pb-big{font-size:3rem}.pb-sec{padding:12px 12px 4px}.pb-row{grid-template-columns:24px 1fr;gap:8px;padding:10px 0}.pb-t{font-size:.88rem}.pb-close{padding:14px 16px}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
   /* ---------- الراوتر ---------- */
   function route() {
     ensurePageCSS();
@@ -3686,6 +3845,8 @@
       renderFavorites();
     } else if (parts[0] === 'challenges') {
       renderChallenges();
+    } else if (parts[0] === 'playbook') {
+      renderPlaybook();
     } else {
       renderHome();
     }
