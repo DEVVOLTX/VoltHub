@@ -53,6 +53,26 @@
     }
   }
   let progress = load(K_PROGRESS, {});
+  /* ترحيل أرقام خطوات الأمن السيبراني بعد إصلاح تكرار الأرقام بين المرحلة 3 و4.
+     المرحلة 4 بقت cyber:4:x (بتاخد نسخة من تقدم cyber:3:x القديم)،
+     والمرحلة 5 بقت cyber:5:x (بتاخد نسخة من تقدم cyber:4:x القديم). بيحصل مرة واحدة. */
+  try {
+    const MK = 'volthub.migr.cyber-renumber.v1';
+    if (!localStorage.getItem(MK)) {
+      const cp = progress && progress.cyber;
+      if (cp && typeof cp === 'object') {
+        Object.keys(cp).forEach((k) => {
+          const m = /^cyber:(\d+):(\d+)$/.exec(k);
+          if (!m) return;
+          const pi = +m[1], si = +m[2];
+          if (pi === 4) { const nk = 'cyber:5:' + si; if (!cp[nk]) cp[nk] = cp[k]; }
+          if (pi === 3 && si < 4) { const nk = 'cyber:4:' + si; if (!cp[nk]) cp[nk] = cp[k]; }
+        });
+        save(K_PROGRESS, progress);
+      }
+      localStorage.setItem(MK, '1');
+    }
+  } catch (e) {}
   // تواريخ المذاكرة: أول مرة تتعلّم فيها خطوة، وأول وآخر مرة تخلّص فيها وحدة.
   // متخزنة في مفتاح لوحدها عشان التقدم القديم اللي مالوش تواريخ يفضل زي ما هو.
   let studyDates = load(K_DATES, {});
@@ -847,7 +867,7 @@
       '.fx-thumb img{width:100%;height:100%;object-fit:cover;display:block}',
       '.fx-play{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#fff;background:rgba(0,0,0,.22)}',
       '.fx-info{display:flex;flex-direction:column;gap:3px;min-width:0}',
-      '.fx-info b{font-size:13px;line-height:1.45;color:#e9f1f8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+      '.fx-info b{font-size:13px;line-height:1.45;color:#e9f1f8;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}',
       '.fx-info small{font-size:11px;color:#8b98a6}',
       '.fx-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}',
       '.fx-k{font-size:10.5px;color:#8b98a6;min-width:66px}',
@@ -866,6 +886,38 @@
     ? `<div class="xh-slot" data-xslot="${fid}:f">${window.VOLTHUB_EXAMS.fieldHTML(fid)}</div>` : '';
 
   /* ---------- قسم مرحلة واحدة ---------- */
+  function ensurePosterCSS() {
+    if (document.getElementById('phPosterCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'phPosterCSS';
+    st.textContent = [
+      '.ph-poster{margin:18px 0 10px;padding:12px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}',
+      '.php-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}',
+      '.php-cap{font-size:.82rem;line-height:1.7;color:var(--muted)}',
+      '.php-frame{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.38);transition:transform .18s ease,box-shadow .18s ease}',
+      '.php-frame:hover,.php-frame:focus-visible{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.5);outline:none}',
+      '.php-frame img{display:block;width:100%;height:auto}',
+      '.php-foot{margin:9px 2px 0;font-size:.78rem;line-height:1.7;color:var(--muted);opacity:.85}',
+      '@media(max-width:640px){.ph-poster{padding:9px;border-radius:15px;margin:14px 0 8px}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function posterHTML(phase) {
+    const p = phase && phase.poster;
+    if (!p || !p.src) return '';
+    ensurePosterCSS();
+    const dim = (p.w && p.h) ? ` width="${p.w}" height="${p.h}"` : '';
+    return `
+        <figure class="ph-poster">
+          <div class="php-head"><span class="pill">البوستر الأصلي</span>${p.caption ? `<span class="php-cap">${esc(p.caption)}</span>` : ''}</div>
+          <a class="php-frame" href="${esc(p.src)}" target="_blank" rel="noopener noreferrer" aria-label="افتح البوستر بحجمه الكامل">
+            <img src="${esc(p.src)}" alt="${esc(p.alt || '')}"${dim} loading="lazy" decoding="async">
+          </a>
+          ${p.note ? `<figcaption class="php-foot">${esc(p.note)}</figcaption>` : ''}
+        </figure>`;
+  }
+
   function phaseHTML(f, phase, pi) {
     return `
       <section class="phase${phase.accent ? ' ph-accent' : ''}" id="stage-${pi}"${phase.accent ? ` style="--acc:${phase.accent};--accL:${phase.accent}55;--accBg:${phase.accent}1f"` : ''}${(phase.tags && phase.tags.length) ? ` data-ptags="${esc(phase.tags.join(' '))}"` : ''}>
@@ -878,6 +930,7 @@
         ${(f.extras && f.extras[pi]) ? stageExtraHTML(f.extras[pi]) : ''}
         ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
         ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
+        ${posterHTML(phase)}
         ${examSlot(f.id, pi)}
       </section>`;
   }
@@ -1026,6 +1079,33 @@
             </section>`;
   }
 
+  /* __parts: أجزاء الكود كل جزء جنبه شرحه */
+  function partsHTML(list) {
+    if (!list || !list.length) return '';
+    var items = list.map(function (pt, i) {
+      return '<div class="s-part" style="margin:12px 0;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.035)">' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">' +
+          '<span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;color:#0a1020;background:#22d3ee;border-radius:7px;padding:2px 7px">' + (i + 1) + '</span>' +
+          '<b style="font-size:14.5px">' + esc(pt.title) + '</b>' +
+        '</div>' +
+        '<pre dir="ltr" style="margin:0 0 8px;padding:10px 12px;border-radius:10px;background:rgba(4,10,22,.75);border:1px solid rgba(255,255,255,.09);overflow:auto"><code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;color:#cfe6ff">' + esc(pt.code) + '</code></pre>' +
+        '<p style="margin:0;font-size:13px;line-height:1.8;opacity:.85">' + esc(pt.note) + '</p>' +
+      '</div>';
+    }).join('');
+    return '<div class="s-parts">' + items + '</div>';
+  }
+
+  /* __preview: فيديو معاينة محلي لمشروع */
+  function previewHTML(p) {
+    return `<div class="s-preview" style="margin:12px 0;padding:10px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04)">
+      <video controls playsinline preload="metadata" ${p.poster ? `poster="${esc(p.poster)}"` : ''} ${p.w ? `width="${p.w}" height="${p.h}"` : ''} style="display:block;width:100%;max-width:${p.max || 360}px;margin:0 auto;border-radius:12px;background:#000">
+        <source src="${esc(p.src)}" type="video/mp4">
+        متصفحك مش بيدعم تشغيل الفيديو.
+      </video>
+      <p style="margin:8px 4px 2px;font-size:13px;opacity:.75;text-align:center">${esc(p.caption || 'معاينة تشغيل المشروع')}</p>
+    </div>`;
+  }
+
   function stepHTML(f, s, num) {
     ensureStepCSS();
     const done = !!(progress[f.id] && progress[f.id][s.id]);
@@ -1064,6 +1144,8 @@
                 ? `<div class="s-lc-row"><span class="pill">📜 شهادة</span><a class="res" href="${esc(s.cert.url)}" target="_blank" rel="noopener noreferrer">${esc(s.cert.name)}</a></div>`
                 : `<div class="s-lc-row"><span class="pill">📜 شهادة</span><span class="s-lc-note">${esc(s.cert.note)}</span></div>`) : ''}
             </div>` : ''}
+            ${s.parts && s.parts.length ? partsHTML(s.parts) : ''}
+            ${s.preview ? previewHTML(s.preview) : ''}
             ${s.video ? videoCard(s.video) : ''}
             ${s.yt && s.yt.length ? chansHTML(s.yt) : ''}
             ${s.kit && s.kit.length ? kitHTML(s.kit) : ''}
@@ -1318,6 +1400,7 @@
       .cr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
       .cr-name{font-size:.82rem;font-weight:600;line-height:1.45;word-break:break-word}
       .cr-plats{font-size:.7rem;opacity:.6}
+      .cr-desc{font-size:.72rem;opacity:.72;line-height:1.5;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
       .cr-empty{padding:22px;border:1px dashed rgba(128,128,128,.35);border-radius:14px;font-size:.88rem;opacity:.75;text-align:center}
       .cr-menu{position:fixed;z-index:90;background:#171d30;border:1px solid rgba(128,128,128,.4);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:180px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
       .cr-menu h4{margin:2px 6px 6px;font-size:.82rem;opacity:.85}
@@ -1384,6 +1467,7 @@
         <span class="cr-logo" style="background:${crColor(c.name)}"><span class="cr-initial">${esc(initial)}</span>${img}</span>
         <span class="cr-name">${esc(c.name)}</span>
         <span class="cr-plats">${plat}</span>
+        ${c.desc ? `<span class="cr-desc">${esc(c.desc)}</span>` : ''}
       </button>`;
     };
     const section = (title, items) => {
@@ -2477,6 +2561,7 @@
         <a class="dd-item" href="#/plan"><span class="dd-txt"><b>خطتي</b><i>جدول أسبوعي وتقدمك</i></span></a>
         <a class="dd-item" href="/request"><span class="dd-txt"><b>اطلب شهادتك</b><i>بعد ما تخلّص مسار أو مرحلة</i></span></a>
         <a class="dd-item" href="#/challenges"><span class="dd-txt"><b>التحديات</b><i>تحدي ٧ أيام لكل مجال</i></span></a>
+        <a class="dd-item" href="#/quickrefs"><span class="dd-txt"><b>مراجع سريعة</b><i>اختصارات ومفاتيح BIOS</i></span></a>
         <a class="dd-item" href="#/playbook"><span class="dd-txt"><b>٥٠ حاجة تعملها</b><i>من المسار لشغل فعلي</i></span></a>
         <a class="dd-item" href="#/favorites"><span class="dd-txt"><b>المفضلة</b><i>أدوات ومسارات حفظتها</i></span></a>
         <a class="dd-item" href="#/stats"><span class="dd-txt"><b>إحصائيات</b><i>أرقام الموقع لايف</i></span></a>
@@ -3178,6 +3263,13 @@
       title = '٥٠ حاجة تقدر تعملها بعد ما تتعلم — ' + SITE_NAME;
       desc = 'خمسين مهمة عملية، كل واحدة مربوطة بمجال في VoltHub والخطوة اللي بتوصلك ليها.';
       ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    } else if (parts[0] === 'memes') {
+      title = 'ميمز المبرمجين — ' + SITE_NAME;
+      desc = 'سبع ميمز من عالم البرمجة بتعليق عربي، والصورة الكاملة بضغطة.';
+    } else if (parts[0] === 'quickrefs') {
+      title = 'مراجع سريعة: اختصارات ويندوز ومفاتيح BIOS — ' + SITE_NAME;
+      desc = 'جداول مرجعية قابلة للبحث والنسخ: ٥٠ اختصار ويندوز، ومفاتيح Boot Menu و BIOS لكل براند.';
+      ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
     } else if (parts[0] === 'ref') {
       title = 'مرجع الأمراض والأدوية — ' + SITE_NAME;
       desc = 'مرجع للتعلم بس: أمراض وأدوية بأسمائها التجارية.';
@@ -3827,6 +3919,208 @@
   }
 
   /* ---------- الراوتر ---------- */
+
+  function ensureQuickCSS() {
+    if (document.getElementById('quickCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'quickCSS';
+    st.textContent = [
+      '.qr-wrap{padding-bottom:40px}',
+      '.qr-hero{position:relative;border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px;margin:10px 0 18px;overflow:hidden;background:radial-gradient(120% 140% at 85% -20%,rgba(0,212,232,.16),rgba(0,212,232,0) 60%),linear-gradient(180deg,rgba(10,17,22,.96),rgba(7,11,14,.96))}',
+      '.qr-hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(120% 100% at 70% 0%,#000,transparent 70%);pointer-events:none}',
+      '.qr-title{position:relative;margin:6px 0 8px;font-size:clamp(1.6rem,4.4vw,2.3rem);font-weight:900;letter-spacing:-.4px}',
+      '.qr-title span{color:var(--accent)}',
+      '.qr-lede{position:relative;margin:0 0 14px;color:var(--muted);font-size:.92rem;line-height:1.95;max-width:70ch}',
+      '.qr-stats{position:relative;display:flex;gap:8px;flex-wrap:wrap}',
+      '.qr-pill{border:1px solid var(--line-strong);background:rgba(0,212,232,.06);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.8rem;display:inline-flex;gap:7px;align-items:center}',
+      '.qr-pill b{color:var(--accent);font-family:var(--font-mono);font-size:.86rem}',
+      '.qr-searchwrap{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;background:rgba(7,11,14,.92);backdrop-filter:blur(10px);padding:10px 13px;margin:0 0 16px}',
+      '.qr-ico{color:var(--accent);font-size:1.05rem;line-height:1}',
+      '.qr-searchwrap input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:.92rem}',
+      '.qr-searchwrap input::placeholder{color:var(--muted-2)}',
+      '.qr-count{font-family:var(--font-mono);font-size:11px;color:var(--muted);white-space:nowrap}',
+      '.qr-card{border:1px solid var(--line);border-radius:18px;background:var(--panel);margin:0 0 18px;overflow:hidden}',
+      '.qr-chead{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:15px 16px 13px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(0,212,232,.07),rgba(0,212,232,0))}',
+      '.qr-badge{width:30px;height:30px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--font-mono);font-size:12.5px;font-weight:700;border:1px solid var(--line-strong)}',
+      '.qr-ctitle{margin:0;font-size:1rem;font-weight:800;line-height:1.5}',
+      '.qr-csub{margin:2px 0 0;font-size:.8rem;color:var(--muted);line-height:1.7}',
+      '.qr-cnum{margin-inline-start:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--accent);border:1px solid var(--line-strong);border-radius:6px;padding:2px 7px}',
+      '.qr-scroll{overflow-x:auto}',
+      '.qr-table{width:100%;border-collapse:collapse;min-width:520px}',
+      '.qr-table thead th{text-align:start;font-size:.74rem;letter-spacing:.04em;color:var(--muted);font-weight:700;padding:10px 14px;background:#0a1116;border-bottom:1px solid var(--line-strong)}',
+      '.qr-table td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.05);font-size:.87rem;color:var(--text);vertical-align:middle}',
+      '.qr-table tr:last-child td{border-bottom:0}',
+      '.qr-table tbody tr:hover td{background:rgba(0,212,232,.045)}',
+      '.qr-table tr.hide{display:none}',
+      '.qr-k{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;padding:4px 9px;border-radius:8px;border:1px solid var(--line-strong);border-bottom-width:2px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:#dbe7f3;direction:ltr;unicode-bidi:isolate;cursor:pointer;white-space:nowrap}',
+      '.qr-k:hover{border-color:var(--accent);color:var(--accent-2)}',
+      '.qr-k.on{color:var(--ok);border-color:rgba(57,229,140,.55)}',
+      '.qr-brand{display:flex;align-items:center;gap:9px;font-weight:800}',
+      '.qr-brand i{width:24px;height:24px;flex:0 0 auto;border-radius:7px;display:grid;place-items:center;background:rgba(0,212,232,.10);color:var(--accent);font-style:normal;font-family:var(--font-mono);font-size:11px;border:1px solid var(--line)}',
+      '.qr-empty{padding:16px;color:var(--muted);font-size:.86rem;text-align:center}',
+      '.qr-foot{margin:4px 0 0;color:var(--muted);font-size:.8rem;line-height:1.9}',
+      '.qr-foot a{color:var(--accent-2)}',
+      '@media(max-width:560px){.qr-table td,.qr-table thead th{padding:8px 10px}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function qrKeyChip(txt) {
+    return `<span class="qr-k" data-copy="${esc(txt)}" role="button" tabindex="0" title="دوس للنسخ">${esc(txt)}</span>`;
+  }
+
+  function renderQuickRefs() {
+    ensureQuickCSS();
+    const q = D.quickRefs;
+    if (!q) { app.innerHTML = '<div class="wrap"><div class="empty">القسم ده لسه مش موجود.</div></div>'; return; }
+    const total = q.refs.reduce((a, r) => a + r.rows.length, 0);
+    const cards = q.refs.map((r, ri) => {
+      const head = `<div class="qr-chead"><span class="qr-badge">${ri + 1}</span>
+        <div><h2 class="qr-ctitle">${esc(r.title)}</h2><p class="qr-csub">${esc(r.sub || '')}</p></div>
+        <span class="qr-cnum">${r.rows.length}</span></div>
+        ${r.cmd ? `<div class="qr-cmd" dir="ltr" style="margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;overflow:auto"><code style="color:inherit;background:none">${esc(r.cmd)}</code></div>` : ''}`;
+      let rows;
+      if (r.kind === 'brands') {
+        rows = r.rows.map(row => `<tr data-q="${esc((row.join(' ') + ' ' + row[0]).toLowerCase())}">
+          <td><span class="qr-brand"><i>${esc(row[0].slice(0, 1))}</i>${esc(row[0])}</span></td>
+          <td>${qrKeyChip(row[1])}</td>
+          <td>${qrKeyChip(row[2])}</td></tr>`).join('');
+      } else {
+        rows = r.rows.map(row => `<tr data-q="${esc((row[0] + ' ' + row[1]).toLowerCase())}">
+          <td>${qrKeyChip(row[0])}</td><td>${esc(row[1])}</td></tr>`).join('');
+      }
+      return `<section class="qr-card" data-card="${esc(r.id)}">${head}
+        <div class="qr-scroll"><table class="qr-table">
+          <thead><tr>${r.cols.map((c, i) => `<th${i === 0 ? ' style="width:34%"' : ''}>${esc(c)}</th>`).join('')}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>
+        <div class="qr-empty" hidden>مفيش صف مطابق للبحث في الجدول ده.</div>
+        ${r.poster ? `<figure class="qr-poster" style="margin:14px 0 0;padding:0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden;background:rgba(128,128,128,.05)">
+          <img src="${esc(r.poster.src)}" alt="${esc(r.poster.alt || '')}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+          ${r.poster.caption ? `<figcaption style="padding:8px 12px;font-size:.78rem;opacity:.72;line-height:1.6">${esc(r.poster.caption)}</figcaption>` : ''}
+        </figure>` : ''}
+      </section>`;
+    }).join('');
+
+    app.innerHTML = `<div class="wrap qr-wrap">
+      <a class="back" href="#/">→ الرئيسية</a>
+      <section class="qr-hero">
+        <p class="eyebrow">VoltHub · ${esc(q.section)}</p>
+        <h1 class="qr-title">مراجع <span>سريعة</span></h1>
+        <p class="qr-lede">${esc(q.intro)}</p>
+        <div class="qr-stats">
+          <span class="qr-pill"><b dir="ltr">${q.refs.length}</b> مراجع</span>
+          <span class="qr-pill"><b dir="ltr">${total}</b> صف</span>
+          <span class="qr-pill">نص حقيقي · قابل للبحث والنسخ</span>
+        </div>
+      </section>
+      <div class="qr-searchwrap">
+        <span class="qr-ico" aria-hidden="true">⌕</span>
+        <input id="qrSearch" type="search" placeholder="ابحث: Ctrl، F12، Dell، تصوير، شاشة…" autocomplete="off" aria-label="بحث في المراجع السريعة">
+        <span class="qr-count" id="qrCount">${total} صف</span>
+      </div>
+      ${cards}
+      <p class="qr-foot">دوس على أي مفتاح في الجدول ينسخه. الجداول دي مرجع للتعلم والاستخدام الشخصي، ولو جهازك مختلف في المفتاح جرّب التاني قبل ما تفترض إنه مش شغال. · <a href="${esc(q.credit || 'https://www.instagram.com/3amourr_09')}" target="_blank" rel="noopener noreferrer">انستجرام</a></p>
+    </div>`;
+
+    const inp = document.getElementById('qrSearch');
+    const cnt = document.getElementById('qrCount');
+    const filter = () => {
+      const v = (inp.value || '').trim().toLowerCase();
+      let shown = 0;
+      app.querySelectorAll('.qr-card').forEach(card => {
+        let c = 0;
+        card.querySelectorAll('tbody tr').forEach(tr => {
+          const hit = !v || (tr.dataset.q || '').indexOf(v) >= 0;
+          tr.classList.toggle('hide', !hit);
+          if (hit) c++;
+        });
+        shown += c;
+        const em = card.querySelector('.qr-empty');
+        if (em) em.hidden = c !== 0;
+      });
+      cnt.textContent = v ? `${shown} نتيجة` : `${total} صف`;
+    };
+    if (inp) inp.addEventListener('input', filter);
+    app.addEventListener('click', (e) => {
+      const k = e.target.closest('.qr-k');
+      if (!k) return;
+      const txt = k.dataset.copy || k.textContent;
+      const done = () => { k.classList.add('on'); const t = k.textContent; k.textContent = 'تم النسخ'; setTimeout(() => { k.classList.remove('on'); k.textContent = t; }, 900); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(done);
+      else done();
+    });
+    app.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('qr-k')) { e.preventDefault(); e.target.click(); }
+    });
+  }
+
+  /* ---------- ميمز المبرمجين ---------- */
+  function ensureMemesCSS() {
+    if (document.getElementById('memesCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'memesCSS';
+    st.textContent = [
+      '.mm-wrap{padding-bottom:60px}',
+      '.mm-hero{margin:18px 0 22px}',
+      '.mm-title{font-size:1.9rem;font-weight:800;margin:6px 0 8px}',
+      '.mm-lede{color:var(--muted);line-height:1.9;max-width:62ch}',
+      '.mm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}',
+      '.mm-card{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.03);display:flex;flex-direction:column;cursor:zoom-in;transition:transform .18s ease,box-shadow .18s ease}',
+      '.mm-card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.45)}',
+      '.mm-shot{display:block;width:100%;height:320px;object-fit:cover;object-position:center top;background:#0b1220}',
+      '.mm-body{padding:11px 13px 14px}',
+      '.mm-tag{display:inline-block;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-bottom:7px;direction:ltr}',
+      '.mm-cap{font-size:.9rem;line-height:1.8;margin:0}',
+      '.mm-lb{position:fixed;inset:0;z-index:9999;background:rgba(4,8,16,.93);display:flex;align-items:center;justify-content:center;padding:18px;cursor:zoom-out}',
+      '.mm-lb img{max-width:min(96vw,760px);max-height:88vh;width:auto;height:auto;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.6)}',
+      '.mm-lb-cap{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);max-width:min(92vw,720px);text-align:center;font-size:.86rem;line-height:1.7;color:#dbe6f5}',
+      '.mm-lb-x{position:absolute;top:14px;left:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer}',
+      '@media(max-width:640px){.mm-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}.mm-shot{height:210px}.mm-title{font-size:1.5rem}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function renderMemes() {
+    ensureMemesCSS();
+    const m = D.memes;
+    if (!m) { app.innerHTML = '<div class="wrap"><div class="empty">القسم ده لسه مش موجود.</div></div>'; return; }
+    const cards = m.items.map((it, i) => `
+      <figure class="mm-card" data-mi="${i}" tabindex="0" role="button" aria-label="افتح الميم بحجمه الكامل">
+        <img class="mm-shot" src="${esc(it.src)}" width="${it.w}" height="${it.h}" alt="${esc(it.title || '')}" loading="lazy" decoding="async">
+        <figcaption class="mm-body">
+          ${it.tag ? `<span class="mm-tag">${esc(it.tag)}</span>` : ''}
+          <p class="mm-cap">${esc(it.caption)}</p>
+        </figcaption>
+      </figure>`).join('');
+    app.innerHTML = `<div class="wrap mm-wrap">
+      <a class="back" href="#/">→ الرئيسية</a>
+      <section class="mm-hero">
+        <p class="eyebrow">VoltHub · ${esc(m.section)}</p>
+        <h1 class="mm-title">${esc(m.section)}</h1>
+        <p class="mm-lede">${esc(m.intro)}</p>
+      </section>
+      <div class="mm-grid">${cards}</div>
+    </div>`;
+    const open = (i) => {
+      const it = m.items[i]; if (!it) return;
+      const lb = document.createElement('div');
+      lb.className = 'mm-lb';
+      lb.innerHTML = `<button class="mm-lb-x" type="button">إغلاق ✕</button>
+        <img src="${esc(it.src)}" width="${it.w}" height="${it.h}" alt="${esc(it.title || '')}">
+        ${it.caption ? `<div class="mm-lb-cap">${esc(it.caption)}</div>` : ''}`;
+      const onKey = (e) => { if (e.key === 'Escape') close(); };
+      const close = () => { lb.remove(); document.removeEventListener('keydown', onKey); };
+      lb.addEventListener('click', close);
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(lb);
+    };
+    app.querySelectorAll('.mm-card').forEach(c => {
+      c.addEventListener('click', () => open(Number(c.dataset.mi)));
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(Number(c.dataset.mi)); } });
+    });
+  }
+
   function route() {
     ensurePageCSS();
     const raw = location.hash.replace(/^#\/?/, '');
@@ -3849,6 +4143,10 @@
       renderChallenges();
     } else if (parts[0] === 'playbook') {
       renderPlaybook();
+    } else if (parts[0] === 'memes') {
+      renderMemes();
+    } else if (parts[0] === 'quickrefs') {
+      renderQuickRefs();
     } else {
       renderHome();
     }
@@ -3877,6 +4175,17 @@
         if (e.key === 'Escape') { top.value = ''; runSearch('', top); }
       });
     }
+    (function addQuickNav() {
+      const nav = document.querySelector('.topbar-nav');
+      if (!nav || document.getElementById('navQR')) return;
+      const a = document.createElement('a');
+      a.id = 'navQR'; a.href = '#/quickrefs'; a.textContent = 'مراجع سريعة';
+      const plan = nav.querySelector('a[href="#/plan"]');
+      nav.insertBefore(a, plan || null);
+      const am = document.createElement('a');
+      am.id = 'navMemes'; am.href = '#/memes'; am.textContent = 'ميمز المبرمجين';
+      nav.insertBefore(am, plan || null);
+    })();
     ensurePWAHead();
     registerSW();
     buildNavMenu();

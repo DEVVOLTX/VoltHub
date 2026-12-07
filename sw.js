@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-06.38';
+const VERSION = '2026-12-07.08';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -19,6 +19,34 @@ const SHELL = [
   './student.js',
   './manifest.webmanifest',
   './og-image.png',
+  './assets/ei-poster.webp',
+  './assets/switch-poster.webp',
+  './assets/login-poster.webp',
+  './assets/networking-basics.webp',
+  './assets/nmap-poster.webp',
+  './assets/net-infra-poster.webp',
+  './assets/chess-poster.webp',
+  './assets/chess-rules-poster.webp',
+  './assets/cyber-attacks-poster.webp',
+  './assets/dev-tools-poster.webp',
+  './assets/linux-cmds-poster.webp',
+  './assets/janazah-poster.webp',
+  './assets/sql-order-poster.webp',
+  './assets/diagrams-code-poster.webp',
+  './assets/sector-skills-poster.webp',
+  './assets/salah-map-poster.webp',
+  './assets/khusuf-poster.webp',
+  './assets/gpu-tier-poster.webp',
+  './assets/excel-shortcuts-poster.webp',
+  './assets/run-commands-poster.webp',
+  './assets/honeypot-poster.webp',
+  './assets/cyber-sources-poster.webp',
+  './assets/gym-day1-poster.webp',
+  './assets/gym-day2-poster.webp',
+  './assets/gym-day3-poster.webp',
+  './projects/lyrics/index.html',
+  './projects/lyrics/style.css',
+  './projects/lyrics/script.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'

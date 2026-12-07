@@ -11169,12 +11169,12 @@ https://api.example.com/v1
     "cyber|2|1": ["FINIYfXTszQ", "أخطر ثغرة في تاريخ الويب: SQL Injection", "حذيفه المشهداني ", 4],
     "cyber|2|2": ["TncROwc3jdU", "شرح Burp Suite للمبتدئين في 15 دقيقة فقط", "NetSpark", 4],
     "cyber|2|3": ["sqiLDi_rZG8", "شرح تحدي #17 whitepages | picoCTF Forensics Walkthrough", "Dhype7", 2],
-    "cyber|3|0": ["a9a3-s8vipU", "تعلم أساسيات Nmap في أقل من 15 دقيقة!", "تيك سيكيورد", 2],
-    "cyber|3|1": ["qjqiPF0QBJ0", "تعلم Kali Linux من الصفر | كل ما تحتاجه لدخول عالم Cyber Security", "Security Jordan", 4],
-    "cyber|3|2": ["Kb2hvSQwx_w", "مش تحت الخمسة ||| إخترق الصندوق - HackTheBox", "Dr. Maamoun - د. مأمون", 2],
-    "cyber|4|0": ["uwsOIq4D1UI", "شرح MITRE ATT@CK الي كنت منزلة على لينكدإن مبسط اكتر ومختصر", "MajinSec", 6],
-    "cyber|4|1": ["PQZ4hDEoy9I", "مين أقوى في الأمن السيبراني؟ 🔥 الفرق بين Blue Team و Red Team و GRC!", "‏MyrTech | ميرتك", 4],
-    "cyber|4|2": ["xHAMEF7-inQ", "Public Key Infrastructure - CompTIA Security+ Sy0-701 - 1.4", "Professor Messer", 2],
+    "cyber|4|0": ["a9a3-s8vipU", "تعلم أساسيات Nmap في أقل من 15 دقيقة!", "تيك سيكيورد", 2],
+    "cyber|4|1": ["qjqiPF0QBJ0", "تعلم Kali Linux من الصفر | كل ما تحتاجه لدخول عالم Cyber Security", "Security Jordan", 4],
+    "cyber|4|2": ["Kb2hvSQwx_w", "مش تحت الخمسة ||| إخترق الصندوق - HackTheBox", "Dr. Maamoun - د. مأمون", 2],
+    "cyber|5|0": ["uwsOIq4D1UI", "شرح MITRE ATT@CK الي كنت منزلة على لينكدإن مبسط اكتر ومختصر", "MajinSec", 6],
+    "cyber|5|1": ["PQZ4hDEoy9I", "مين أقوى في الأمن السيبراني؟ 🔥 الفرق بين Blue Team و Red Team و GRC!", "‏MyrTech | ميرتك", 4],
+    "cyber|5|2": ["xHAMEF7-inQ", "Public Key Infrastructure - CompTIA Security+ Sy0-701 - 1.4", "Professor Messer", 2],
     "devops|0|1": ["bWjMarIhELU", "Linux System Management | Managing Users, Groups, Permissions | Package Management Using yum", "SRTechOps", 2],
     "devops|0|2": ["Ba65frCLQ-Y", "كورس Bash Scripting كامل للـ DevOps من الصفر للاحتراف (عربي)", "Ahmed Elfakharany", 4],
     "devops|1|1": ["A31bxOyj5mk", "OSI Layers - ملخص ايه اللى بيحصل من وراك لما بتفتح موقع انترنت", "Metwally Labs", 2],
@@ -11397,17 +11397,17 @@ https://api.example.com/v1
     "networks|0|1": ["MfNheIcKCmM", "شرح ال TCP/IP بالتفصيل والفرق بينه و بين OSI Model", "IT Dose", 6],
     "networks|0|2": ["5c4-O4zPfvs", "CCNA الدرس الثاني | الأجهزة وأنواع الشبكات والكابلات والبورتات بالعربي", "Fawzy Tech", 2],
     "networks|0|3": ["zjmHvjHscz0", "مقدمة في Cisco Packet Tracer  وبناء شبكة", "IT Dose", 4],
-    "networks|1|0": ["LCTZ1kJvC70", "شرح ال subnetting خطوة بخطوة - ازاي تقسم الشبكة ذي المحترفين- جزء ١", "IT Dose", 2],
-    "networks|1|1": ["nSFqzh-KU0E", "شرح Network Address Translation (NAT) | شرح عملي Static, Dynamic, PAT (Overloading) | الجزء الثاني", "MrALSHABIB", 2],
-    "networks|1|2": ["mdEM1FFRPng", "22- CompTIA Network+ | IPv6 شرح بروتوكول", "Sameh Ramadan Tech", 2],
-    "networks|2|0": ["Axvfpa3zjr4", "VLAN e TRUNK (Part1) أجي تفهم مزياااااان", "LKHIR F SHARE 🇲🇦", 4],
-    "networks|2|1": ["pl_8vmWV9pw", "أبسط شرح للراوتنج Routing | الفرق بين Static Routing و Dynamic Routing", "IT Dose", 4],
-    "networks|2|2": ["7n5ZrDwqNcU", "شرح تفصيلي لل OSPF - أهم بروتوكول في الشبكات", "IT Dose", 2],
-    "networks|2|3": ["cmIE0nmLBEU", "شبكات شرح خدمات HTTP/DNS/DHCP على محاكي Cisco", "عباس مضر عباس", 4],
-    "networks|3|0": ["q7SNYQSDnWo", "شرح موضوع port security أو حماية المنافذ", "سايبر خليل | Cyber Khalil", 4],
-    "networks|3|3": ["3xgrM0ft6ig", "شرح Wireshark عملي | فهم حركة البيانات داخل الشبكات", "STY IT", 3],
-    "networks|4|0": ["xvvYc7vMJ6I", "مقدمة احترافية لتعلم الشبكات من الصفر | Network+ N10-009", "UCYBERS", 2],
-    "networks|4|1": ["6QgVj0Y2eD8", "شرح بالعربى ملخص كورس CCNA - مفاتيح الحياة", "مفاتيح الحياة", 2],
+    "networks|2|0": ["LCTZ1kJvC70", "شرح ال subnetting خطوة بخطوة - ازاي تقسم الشبكة ذي المحترفين- جزء ١", "IT Dose", 2],
+    "networks|2|1": ["nSFqzh-KU0E", "شرح Network Address Translation (NAT) | شرح عملي Static, Dynamic, PAT (Overloading) | الجزء الثاني", "MrALSHABIB", 2],
+    "networks|2|2": ["mdEM1FFRPng", "22- CompTIA Network+ | IPv6 شرح بروتوكول", "Sameh Ramadan Tech", 2],
+    "networks|3|0": ["Axvfpa3zjr4", "VLAN e TRUNK (Part1) أجي تفهم مزياااااان", "LKHIR F SHARE 🇲🇦", 4],
+    "networks|3|1": ["pl_8vmWV9pw", "أبسط شرح للراوتنج Routing | الفرق بين Static Routing و Dynamic Routing", "IT Dose", 4],
+    "networks|3|2": ["7n5ZrDwqNcU", "شرح تفصيلي لل OSPF - أهم بروتوكول في الشبكات", "IT Dose", 2],
+    "networks|3|3": ["cmIE0nmLBEU", "شبكات شرح خدمات HTTP/DNS/DHCP على محاكي Cisco", "عباس مضر عباس", 4],
+    "networks|4|0": ["q7SNYQSDnWo", "شرح موضوع port security أو حماية المنافذ", "سايبر خليل | Cyber Khalil", 4],
+    "networks|4|3": ["3xgrM0ft6ig", "شرح Wireshark عملي | فهم حركة البيانات داخل الشبكات", "STY IT", 3],
+    "networks|5|0": ["xvvYc7vMJ6I", "مقدمة احترافية لتعلم الشبكات من الصفر | Network+ N10-009", "UCYBERS", 2],
+    "networks|5|1": ["6QgVj0Y2eD8", "شرح بالعربى ملخص كورس CCNA - مفاتيح الحياة", "مفاتيح الحياة", 2],
     "office|1|0": ["dxq8lPcmwyk", "شرح برنامج وورد كاامل بكل سهولة - How to use Word 2023", "جيل تكس - Geel Techs", 2],
     "office|1|1": ["93kWwM76QY8", "طريقة ادارة المصادر\"المراجع \" في برنامج وورد Word", "غادة بنت مساعد", 3],
     "office|2|0": ["urlG0Hr4frk", "Google Sheets -  دليلك لتعلم جوجل شيت من البداية للإحتراف", "Nology - نولوجي", 4],
@@ -17201,4 +17201,1617 @@ https://api.example.com/v1
     techIds: ['programming', 'cyber', 'ai', 'networks', 'vibe', 'ml', 'ctf', 'backend', 'apidesign', 'devops', 'seo', 'doctor'],
     version: 2
   };
+})();
+
+/* ===== مراجع سريعة (Quick references) ===== */
+window.VOLTHUB_DATA.quickRefs = {
+  section: 'مراجع سريعة',
+  intro: 'جداول مرجعية تفتحها وقت الحاجة: اختصارات ويندوز، ومفاتيح الدخول على Boot Menu و BIOS/UEFI لكل براند. نص حقيقي — ابحث فيه، وانسخ منه.',
+  credit: 'https://www.instagram.com/3amourr_09',
+  refs: [
+    { id: 'windows-shortcuts', kind: 'keys', title: 'أهم ٥٠ اختصار باستخدام زر Windows', sub: 'اختصارات النظام الأساسية اللي بتوفر وقت كل يوم.', cols: ['الاختصار', 'وظيفته'], rows: [["Win + D", "إظهار أو إخفاء سطح المكتب"], ["Win + E", "فتح مستكشف الملفات"], ["Win + I", "فتح الإعدادات"], ["Win + L", "قفل الكمبيوتر"], ["Win + R", "فتح نافذة Run"], ["Win + S", "فتح البحث في Windows"], ["Win + A", "فتح لوحة الإعدادات السريعة"], ["Win + X", "فتح قائمة الأدوات السريعة"], ["Win + Tab", "عرض النوافذ وأسطح المكتب"], ["Win + V", "فتح سجل الحافظة"], ["Win + .", "فتح لوحة الرموز التعبيرية"], ["Win + ;", "فتح لوحة الرموز التعبيرية"], ["Win + Shift + S", "تصوير جزء محدد من الشاشة"], ["Win + PrtScn", "التقاط صورة كاملة للشاشة"], ["Win + G", "فتح Xbox Game Bar"], ["Win + P", "اختيار طريقة عرض الشاشة"], ["Win + K", "الاتصال بشاشة أو جهاز لاسلكي"], ["Win + N", "فتح مركز الإشعارات والتقويم"], ["Win + W", "فتح Widgets"], ["Win + Q", "فتح البحث"], ["Win + H", "الكتابة بالصوت Voice Typing"], ["Win + Space", "تغيير لغة لوحة المفاتيح"], ["Win + Ctrl + Space", "العودة إلى الإدخال السابق"], ["Win + ←", "تثبيت النافذة يسار الشاشة"], ["Win + →", "تثبيت النافذة يمين الشاشة"], ["Win + ↑", "تكبير النافذة"], ["Win + ↓", "تصغير النافذة"], ["Win + Home", "تصغير جميع النوافذ ما عدا الحالية"], ["Win + Shift + ←", "نقل النافذة إلى الشاشة اليسرى"], ["Win + Shift + →", "نقل النافذة إلى الشاشة اليمنى"], ["Win + Ctrl + D", "إنشاء سطح مكتب افتراضي جديد"], ["Win + Ctrl + ←", "الانتقال إلى سطح المكتب السابق"], ["Win + Ctrl + →", "الانتقال إلى سطح المكتب التالي"], ["Win + Ctrl + F4", "إغلاق سطح المكتب الافتراضي الحالي"], ["Win + 1", "فتح التطبيق رقم 1 من شريط المهام"], ["Win + 2", "فتح التطبيق رقم 2 من شريط المهام"], ["Win + 3", "فتح التطبيق رقم 3 من شريط المهام"], ["Win + 4", "فتح التطبيق رقم 4 من شريط المهام"], ["Win + 5", "فتح التطبيق رقم 5 من شريط المهام"], ["Win + 6", "فتح التطبيق رقم 6 من شريط المهام"], ["Win + 7", "فتح التطبيق رقم 7 من شريط المهام"], ["Win + 8", "فتح التطبيق رقم 8 من شريط المهام"], ["Win + 9", "فتح التطبيق رقم 9 من شريط المهام"], ["Win + T", "التنقل بين التطبيقات على شريط المهام"], ["Win + B", "الانتقال إلى منطقة الإشعارات"], ["Win + M", "تصغير جميع النوافذ"], ["Win + Shift + M", "استعادة النوافذ المصغرة"], ["Win + U", "فتح إعدادات Accessibility"], ["Win + Pause", "فتح صفحة معلومات النظام"], ["Win + Ctrl + Enter", "تشغيل الراوي Narrator"]] },
+    { id: 'win-winsat', kind: 'keys', title: 'تقييم أداء ويندوز — الأمر والدرجات', sub: 'الأمر بيرجع درجة تقييم لكل مكوّن: المعالج، والرام، والجرافيك، والهارد. الدرجات بتطلع من ١ لـ ٩.٩، والتقييم النهائي بيبقى على أضعف مكوّن.', cmd: 'get-ciminstance win32_winsat', cols: ['الدرجة', 'التقييم'], rows: [["4.0 – 5.9", "MODERATE"], ["6.0 – 7.4", "GOOD"], ["7.5 – 8.9", "HIGH PERFORMANCE"], ["9.0 – 9.9", "EXCELLENT"]] },
+    { id: 'boot-bios-keys', kind: 'brands', title: 'مفاتيح Boot Menu و BIOS / UEFI حسب البراند', sub: 'اضغط المفتاح أول ما الجهاز يبدأ التشغيل، قبل ما يفتح ويندوز.', cols: ['البراند', 'Boot Menu', 'BIOS / UEFI'], rows: [["Dell", "F12", "F2"], ["HP", "Esc ثم F9", "Esc ثم F10"], ["Lenovo", "F12 أو زرار Novo", "F1 أو F2 أو زرار Novo"], ["Lenovo ThinkPad", "F12", "F1"], ["Acer", "F12 (لازم تفعّلها من الـ BIOS الأول)", "F2"], ["ASUS", "Esc", "F2"], ["Samsung", "F10 (أو Esc في بعض الموديلات)", "F2"], ["Microsoft Surface", "اضغط مطوّل على Volume Down مع زرار الباور", "اضغط مطوّل على Volume Up + Power"], ["MSI", "F11", "Del"], ["Gigabyte", "F12", "Del"], ["Toshiba", "F12", "F2 أو Esc"], ["Sony VAIO", "F11", "F2"], ["Fujitsu", "F12", "F2"], ["Huawei", "F12", "F2"], ["Xiaomi", "F12", "F2"]] }
+  ]
+};
+
+/* ===== الذكاء العاطفي: ١٠ مهارات جوه مجال المهارات الناعمة ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'softskills'; })[0];
+  if (!f || f.__eiAdded) return;
+  f.__eiAdded = true;
+  var items = [
+    ['اعرف مشاعرك', 'قبل ما تتصرف، سمّي اللي حاسس بيه بكلمة محددة: متضايق؟ محرج؟ قلقان؟ تسمية الإحساس بدقة بتقلل شدته وبتخليك تختار رد فعل واعي بدل رد تلقائي.', 'أسبوع'],
+    ['تحكم في ردود أفعالك', 'لما تحس إنك هترد بسرعة، خد ٦ ثواني قبل أي كلمة. ولو الموقف كبير، قول «هرجع لك بعد شوية» بدل رد هتندم عليه.', 'أسبوعين'],
+    ['استمع أكثر', 'اسمع لحد ما الشخص يخلص، وبعدين لخّص اللي فهمته بكلامك: «يعني انت قصدك…». متجهزش نص الكلام للرد.', 'أسبوع'],
+    ['ضع نفسك مكان الآخرين', 'قبل ما تحكم، اسأل نفسك: لو كنت مكانه ومعايا نفس المعلومات والضغط، كنت هعمل إيه؟ ده فهم مش تبرير.', 'أسبوع'],
+    ['اختر كلماتك بعناية', 'نفس المعنى بيلبس ألفاظ مختلفة. استبدل «انت غلط» بـ«أنا شايف إن فيه طريقة تانية»، وابدأ بالنية مش بالحكم.', 'أسبوع'],
+    ['تقبل النقد', 'افصل بين النقد وبين قيمتك. اسأل عن المثال المحدد، واشكر اللي قدامك، وبعدين قرر: آخد بإيه وأسيب إيه.', 'أسبوعين'],
+    ['اعرف متى تصمت', 'مش كل سؤال محتاج رد فوري، ومش كل جدال محتاج تكسبه. الصمت في الوقت الصح بيحمي العلاقة وبيوفر طاقة.', 'أسبوع'],
+    ['احترم مشاعر الآخرين', 'مش لازم توافق على إحساس حد عشان تحترمه. جملة «فاهم إن ده ضايقك» بتحل مواقف أكتر من أي تفسير أو دفاع.', 'أسبوع'],
+    ['تعلم من أخطائك', 'بعد أي موقف وحش، اكتب ٣ سطور: إيه اللي حصل، وإيه اللي كان في إيدي، وإيه اللي هعمله المرة الجاية.', 'مستمر'],
+    ['كن متزنا', 'التوازن مش برود. معناها إنك تعبّر عن اللي جواك من غير ما تخسر نفسك أو تخسر الناس. راجع نفسك مرة كل أسبوع.', 'مستمر']
+  ];
+  var pi = f.phases.length;
+  var phase = {
+    title: 'الذكاء العاطفي — ١٠ مهارات',
+    note: 'الذكاء العاطفي مش هدية بتتولد بيها، مهارات بتتبني بالتمرين. كل خطوة هنا تمرين صغير تعمله في يومك العادي.',
+    steps: items.map(function (it, si) {
+      return {
+        title: it[0], desc: it[1], time: it[2], links: [],
+        id: 'softskills:' + pi + ':' + si, fieldId: 'softskills',
+        phaseTitle: 'الذكاء العاطفي — ١٠ مهارات', phaseIndex: pi, order: si
+      };
+    })
+  };
+  f.phases.push(phase);
+})();
+
+/* ===== مكونات السويتش: درس مرجعي جوه مجال الشبكات ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'networks'; })[0];
+  if (!f || f.__swAdded) return;
+  f.__swAdded = true;
+  var T = 'مكونات السويتش وأهم وظائف كل مكون';
+  var items = [
+    ['منافذ الإيثرنت (Ethernet Ports)', 'المنافذ اللي بيتم توصيل الأجهزة بها. الأنواع: RJ-45 للكابل النحاسي، وSFP وSFP+ وSFP28 وQSFP+ للألياف والسرعات الأعلى.'],
+    ['جدول عناوين الـ MAC (MAC Address Table / CAM)', 'جدول بيخزن عناوين الـ MAC ويربطها بالمنفذ المقابل لها، فالسويتش يعرف يبعت الفريم من أنهي منفذ من غير ما يسأل كل المنافذ.'],
+    ['شريحة التبديل (Switching ASIC)', 'المعالج الرئيسي المسؤول عن عمليات الـ Switching بسرعة عالية: MAC Lookup، Forwarding، VLAN، ACL، QoS.'],
+    ['الذاكرة المؤقتة (Buffer Memory)', 'مساحة تخزين مؤقتة للـ Frames وقت ازدحام الشبكة، عشان الفريمات متضيعش لو المنفذ مشغول لحظة.'],
+    ['المعالج (CPU)', 'يعالج أوامر الإدارة والتكوين، ويشغّل نظام التشغيل، ويدير الجهاز نفسه.'],
+    ['الرام (RAM)', 'بتخزن البيانات المؤقتة: العمليات الشغالة، ومعلومات الراوتنج، والـ Buffers. بتروح مع إعادة التشغيل.'],
+    ['الفلاش والتخزين (Flash / Storage)', 'يخزن الملفات المهمة اللي بتفضل بعد إعادة التشغيل: نظام التشغيل والفيرموير، وملفات التكوين، وملفات الإقلاع.'],
+    ['مصدر الطاقة (Power Supply / PSU)', 'توفير الطاقة لكل مكونات الجهاز، وفي بعض الأجهزة فيه وحدة طاقة احتياطية تشتغل لو الأساسية وقعت.'],
+    ['نظام التبريد (Cooling System)', 'مراوح وأنظمة تبريد للحفاظ على درجة حرارة الجهاز في المعدل الآمن.'],
+    ['منافذ الإدارة (Management Ports)', 'منافذ الإدارة: Console للوصول المباشر، وManagement Ethernet للإدارة عن طريق الشبكة، وUSB للنسخ والتحديث.'],
+    ['مسار العمل: الفريم جوه السويتش', 'الفريم بيوصل من منفذ، فالسويتش بيقرا الـ Source MAC ويتعلمه، وبعدين يبحث عن الـ Destination MAC في جدول CAM، ويحدد منفذ الخروج المناسب، ويبعت الفريم للمنفذ المطلوب.']
+  ];
+  var pi = f.phases.length;
+  f.phases.push({
+    title: T,
+    note: 'مرجع سريع: كل مكون ووظيفته في سطرين، وبعده مسار الشغل الحقيقي للفريم جوه السويتش. اقراه قبل أي لاب سويتشنج.',
+    steps: items.map(function (it, si) {
+      return { title: it[0], desc: it[1], time: 'مرجع', links: [], id: 'networks:' + pi + ':' + si, fieldId: 'networks', phaseTitle: T, phaseIndex: pi, order: si };
+    })
+  });
+})();
+
+/* ===== Telnet / Cisco: درس مرجعي جوه مرحلة «السويتشنج والراوتينج» ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'networks'; })[0];
+  if (!f || f.__telnetAdded) return;
+  f.__telnetAdded = true;
+  var pi = -1;
+  (f.phases || []).forEach(function (p, i) { if (pi < 0 && p.title && p.title.indexOf('السويتشنج') !== -1) pi = i; });
+  if (pi < 0) pi = 2;
+  var ph = f.phases[pi];
+  if (!ph.steps) ph.steps = [];
+  var base = ph.steps.length;
+  var T = ph.title;
+  var items = [
+    ['توصيل كابل الكونسول (Connect Console Cable)',
+      'طرف RJ-45 الأزرق المسطح في منفذ Console بالراوتر، وطرف USB في اللابتوب. ده الطريق الوحيد للدخول الأول، قبل ما يكون للجهاز عنوان IP أصلًا.', null],
+    ['معرفة منفذ COM (Check COM Port)',
+      'افتح Device Manager وروح على قسم Ports (COM & LPT)، وشوف الجهاز أخد رقم منفذ إيه زي COM3. الرقم ده هو اللي هتكتبه في برنامج الطرفية.', null],
+    ['فتح PuTTY بوضع Serial (PuTTY Serial)',
+      'اختار نوع الاتصال Serial، واكتب رقم المنفذ في خانة Serial line، وتأكد إن Speed = 9600، وبعدين اضغط Open. ظهور شاشة الـ CLI معناه إن الكابل شغال.', null],
+    ['إعداد IP للراوتر (Configure Router IP)',
+      'من شاشة الأوامر: كلمة سر للحماية، وعنوان IP لمنفذ GigabitEthernet0/0، وتفعيل المنفذ بـ no shutdown.',
+      { label: 'الأوامر بالترتيب', code: 'enable\nconfigure terminal\nenable secret class\ninterface GigabitEthernet0/0\nip address 192.168.1.1 255.255.255.0\nno shutdown' }],
+    ['تفعيل خطوط Telnet (Configure Line VTY)',
+      'من غير خطوط VTY مفيش دخول عبر الشبكة. فعّل 5 جلسات (من 0 لـ 4)، وحدد كلمة السر، واسمح بـ telnet.',
+      { label: 'الأوامر', code: 'line vty 0 4\npassword cisco\nlogin\ntransport input telnet\nend' }],
+    ['حفظ الإعدادات (Save Configuration)',
+      'أي إعداد مش محفوظ بيروح مع إعادة التشغيل. الأمر ده بينقل التكوين من الـ RAM للـ NVRAM.',
+      { label: 'الأمر', code: 'write memory' }],
+    ['توصيل كابل الشبكة (Connect Ethernet Cable)',
+      'بعد الحفظ افصل كابل الكونسول، ووصّل كابل شبكة عادي (Ethernet / RJ-45) بين منفذ اللابتوب ومنفذ GigabitEthernet0/0 في الراوتر.', null],
+    ['ضبط IP ثابت للابتوب (Set Laptop Static IP)',
+      'من إعدادات كارت الشبكة (IPv4 Properties) اختار Use the following IP address، وحط عنوان من نفس نطاق الراوتر: 192.168.1.2 و Subnet mask 255.255.255.0.', null],
+    ['اختبار الاتصال (Test Ping)',
+      'من الـ CMD اعمل ping للراوتر. لو رجع Reply from 192.168.1.1 يبقى الاتصال سليم وجاهز لـ Telnet.',
+      { label: 'الأمر', code: 'ping 192.168.1.1' }],
+    ['فتح PuTTY بوضع Telnet (PuTTY Telnet)',
+      'اختار نوع الاتصال Telnet، واكتب 192.168.1.1 في خانة Host Name، والبورت 23، وبعدين Open.', null],
+    ['إدخال كلمة المرور (Enter Password)',
+      'اكتب كلمة السر اللي حددتها في خطوة VTY. الحروف مش بتظهر على الشاشة، وده طبيعي كإجراء أمني، اضغط Enter بعدها.', null],
+    ['نجاح الدخول للراوتر (Login Success)',
+      'لما تظهر علامة Router> يبقى انت جوه عبر الشبكة. اكتب enable وكلمة سر الوضع المميز للتحكم الكامل في الراوتر عن بُعد.', null]
+  ];
+  items.forEach(function (it, si) {
+    var i = base + si;
+    var st = { title: it[0], desc: it[1], time: 'مرجع', links: [], id: 'networks:' + pi + ':' + i, fieldId: 'networks', phaseTitle: T, phaseIndex: pi, order: i };
+    if (it[2]) st.explain = { lines: [], ex: { label: it[2].label, code: it[2].code } };
+    ph.steps.push(st);
+  });
+})();
+
+/* ===== بوسترات المراحل الأصلية: صور في آخر المرحلة تحت الخطوات ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var defs = [
+    { field: 'softskills', phase: 'الذكاء العاطفي', src: 'assets/ei-poster.webp', w: 1000, h: 1000,
+      alt: 'بوستر الذكاء العاطفي: 10 مهارات مرتبة من اعرف مشاعرك لحد كن متزنا',
+      caption: 'البوستر اللي المرحلة دي اتبنت منه — 10 مهارات في دايرة واحدة.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    { field: 'networks', phase: 'مكونات السويتش', src: 'assets/switch-poster.webp', w: 864, h: 1821,
+      alt: 'بوستر مكونات السويتش: 10 مكونات ووظائفها، وتحتها مسار الفريم جوه السويتش',
+      caption: 'البوستر الأصلي: المكونات العشرة، وتحتهم مسار الفريم جوه السويتش.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' }
+  ];
+  defs.forEach(function (d) {
+    var f = (D.fields || []).filter(function (x) { return x.id === d.field; })[0];
+    if (!f) return;
+    var ph = (f.phases || []).filter(function (p) { return p.title && p.title.indexOf(d.phase) !== -1; })[0];
+    if (!ph) return;
+    ph.poster = { src: d.src, w: d.w, h: d.h, alt: d.alt, caption: d.caption, note: d.note };
+  });
+})();
+
+/* ===== فورم لوجين حديث بـ HTML و CSS: مرحلة جوه مجال البرمجة ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'programming'; })[0];
+  if (!f || f.__loginAdded) return;
+  f.__loginAdded = true;
+  var T = 'فورم لوجين حديث بـ HTML و CSS';
+  var pi = f.phases.length;
+  var HTML1 = '<div class="login-container">\n  <div class="login-box">\n    <div class="login-header">\n      <div class="icon">\n        <i class="fas fa-lock"></i>\n      </div>\n      <h2>Welcome Back</h2>\n      <p>Login to your account</p>\n    </div>';
+  var HTML2 = '    <form>\n      <div class="input-group">\n        <i class="fas fa-envelope"></i>\n        <input type="email" placeholder="Email address" required>\n      </div>\n      <div class="input-group">\n        <i class="fas fa-lock"></i>\n        <input type="password" placeholder="Password" required>\n      </div>';
+  var HTML3 = '      <div class="options">\n        <label class="remember">\n          <input type="checkbox"> Remember me\n        </label>\n        <a href="#" class="forgot">Forgot password?</a>\n      </div>\n      <button type="submit" class="login-btn">Login</button>';
+  var HTML4 = '      <div class="divider"><span>or continue with</span></div>\n      <div class="social-login">\n        <button type="button" class="google">\n          <i class="fab fa-google"></i> Google\n        </button>\n        <button type="button" class="github">\n          <i class="fab fa-github"></i> GitHub\n        </button>\n      </div>\n      <p class="register">Don\'t have an account? <a href="#">Sign up</a></p>\n    </form>\n  </div>\n</div>';
+  var CSS1 = '.login-box {\n  background: #fff;\n  padding: 2.5rem 2rem;\n  border-radius: 16px;\n  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);\n  width: 100%;\n  max-width: 420px;\n  text-align: center;\n}';
+  var items = [
+    ['هيكل الصفحة (Login Container)', 'الغلاف الخارجي بيوسّط الكارت في الشاشة، وجواه صندوق الفورم. القاعدة: غلاف بياخد الشاشة كلها، وصندوق واحد بس هو اللي فيه الحقول.', 'ساعة', { label: 'HTML', code: HTML1 }, null],
+    ['حقول الإيميل والباسورد (Input Group)', 'كل حقل جواه أيقونة + input. الحقلين لازم يكونوا required، ونوع الباسورد password عشان الحروف تظهر نجوم.', 'ساعة', { label: 'HTML', code: HTML2 }, null],
+    ['خيارات الفورم والزرار (Options + Button)', 'صف فيه «افتكرني» و«نسيت الباسورد»، وتحته زرار Login من نوع submit. الزرار ده اللي بيبعت الفورم.', 'نص ساعة', { label: 'HTML', code: HTML3 }, null],
+    ['الفاصل والسوشيال (Divider + Social)', 'فاصل مكتوب عليه «or continue with»، وبعده زرارين جوجل وجيت هاب. خليهم type="button" عشان ما يبعتوش الفورم بالغلط.', 'نص ساعة', { label: 'HTML', code: HTML4 }, null],
+    ['تنسيق الكارت (CSS Key Styles)', 'كارت أبيض بحواف 16px، padding 2.5rem فوق وتحت و2rem يمين وشمال، ظل ناعم 0 20px 40px، وأقصى عرض 420px عشان يفضل مرتب على الشاشات الكبيرة.', 'ساعة', { label: 'CSS', code: CSS1 }, null],
+    ['الخطوات اللي بعد كده', 'كمّل: أيقونات Font Awesome، تنسيق الـ input-group بحيث الأيقونة تبقى جوه الحقل، hover على الزرار، وmedia query تحت 480px تخلي الـ padding أصغر.', 'ساعتين', null, null]
+  ];
+  f.phases.push({
+    title: T,
+    note: 'مرحلة عملية: تبني فورم لوجين كامل بـ HTML و CSS من غير أي مكتبة، وكل خطوة فيها الكود اللي تكتبه.',
+    poster: { src: 'assets/login-poster.webp', w: 900, h: 900,
+      alt: 'بوستر Modern Login Form: كود HTML و CSS لفورم لوجين، وجنبه الشكل النهائي',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه: الكود على الشمال والشكل النهائي على اليمين.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: items.map(function (it, si) {
+      var st = { title: it[0], desc: it[1], time: it[2], links: [], id: 'programming:' + pi + ':' + si, fieldId: 'programming', phaseTitle: T, phaseIndex: pi, order: si };
+      if (it[3]) st.explain = { lines: [], ex: { label: it[3].label, code: it[3].code } };
+      return st;
+    })
+  });
+})();
+
+/* ===== الشبكات: مرحلة «أساسيات الشبكات للمبتدئين» تتفتح أول المجال ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'networks'; })[0];
+  if (!f || f.__netBasics) return;
+  f.__netBasics = true;
+  var T = 'أساسيات الشبكات Networking للمبتدئين';
+  var items = [
+    ['إيه هي الشبكة (What is a Network)', 'مجموعة أجهزة متوصلة ببعضها بتبادل البيانات والملفات والطابعات والاتصال بالإنترنت. لما تبعت صورة من تليفونك لصاحبك، انت أصلًا بتستخدم شبكة.'],
+    ['ليه بنستخدم الشبكة (Why Networks)', 'مشاركة الملفات والأجهزة والإنترنت، الشغل الجماعي، الإيميل والرسايل، تشغيل المواقع والتطبيقات، والألعاب الجماعية.'],
+    ['أنواع الشبكات (LAN / MAN / WAN)', 'LAN شبكة محلية صغيرة (بيت، مدرسة، شركة). MAN مدينة كاملة. WAN واسعة بتغطي دول، والإنترنت أكبر مثال عليها.'],
+    ['مكونات الشبكة (Client / Server / Router / Switch / Access Point / Cable)', 'الـ Client بيطلب، الـ Server بيقدّم، الراوتر بيربط الشبكات ببعضها، السويتش بيربط الأجهزة جوه الشبكة، الأكسس بوينت بيدي Wi-Fi، والكابل هو الناقل.'],
+    ['عنوان الـ IP (Private vs Public)', 'كل جهاز في الشبكة ليه عنوان IP. الـ Private جوه شبكتك المحلية (زي 192.168.1.10)، والـ Public هو اللي الإنترنت بيشوفك بيه (زي 8.8.8.8).'],
+    ['الـ DNS', 'دفتر تليفونات الإنترنت: بيحوّل الاسم اللي بتكتبه (google.com) لعنوان IP اللي الأجهزة بتفهمه.'],
+    ['الـ Packet', 'الملف الكبير بيتقسم لأجزاء صغيرة اسمها Packets، كل جزء بيسافر لوحده وبيتجمّع تاني عند الوصول.'],
+    ['الـ Port', 'باب جوه الجهاز بيدخل منه نوع معين من الخدمات: 80 للـ HTTP، 443 للـ HTTPS، 21 للـ FTP، 22 للـ SSH، 25 للـ SMTP.'],
+    ['البروتوكول (Protocol)', 'مجموعة قواعد بتحدد إزاي الأجهزة تتكلم. أشهرها HTTP و HTTPS و FTP و SMTP و SSH.'],
+    ['موديل OSI (7 Layers)', 'إطار بيفسّر الشبكة في 7 طبقات من Physical و Data Link و Network و Transport لحد Session و Presentation و Application.'],
+    ['TCP ضد UDP', 'TCP موثوق وبيرتّب البايتات وبيعيد اللي ضاع (تصفح، إيميل). UDP أسرع من غير تأكيد (بث مباشر، ألعاب).'],
+    ['الفايروول (Firewall)', 'جدار بيفلتر اللي داخل واللي خارج الشبكة: يسمح بالاتصالات المصرح بيها ويحظر المشبوهة.'],
+    ['Wi-Fi ولا Ethernet', 'الواي فاي سلكي مش موجود ومرن بس أبطأ ومتأثر بالحيطان. الإيثرنت أسرع وأثبت وأأمن، ومحتاج كابل.'],
+    ['مثال كامل: من google.com لحد الصفحة', 'المتصفح يسأل الـ DNS عن عنوان الموقع، يفتح اتصال TCP بالبورت 443، يبعت طلب HTTPS، السيرفر يرد بالصفحة في شكل Packets، والمتصفح يجمّعها ويعرضها.'],
+    ['المصطلحات اللي لازم تعرفها', 'Network, Internet, Router, Switch, Server, Client, IP Address, DNS, Packet, Port, TCP, UDP, Firewall, LAN, WAN — دي أقل حصيلة مصطلحات تبدأ بيها.']
+  ];
+  var pi = 6;
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [], id: 'networks:' + pi + ':' + si,
+      fieldId: 'networks', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  var phase = {
+    title: T,
+    note: 'أول مرحلة في المجال: كل مصطلحات الشبكة اللي هتحتاجها بعد كده، من غير حفظ.',
+    poster: { src: 'assets/networking-basics.webp', w: 1000, h: 1500,
+      alt: 'بوستر أساسيات الشبكات للمبتدئين: تعريف الشبكة وأنواعها ومكوناتها والبروتوكولات',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  };
+  /* نقل extras واختبارات المراحل مع أصحابها بعد ما المرحلة الجديدة تاخد المكان الأول */
+  var ex = f.extras || {};
+  var moved = {};
+  Object.keys(ex).forEach(function (k) { moved[String(Number(k) + 1)] = ex[k]; });
+  f.extras = moved;
+  f.phases.unshift(phase);
+  f.phases.forEach(function (ph, i) {
+    (ph.steps || []).forEach(function (st) { st.phaseIndex = i; st.phaseTitle = ph.title; });
+  });
+})();
+
+/* ===== الأمن السيبراني: مرحلة «مسح الشبكات واكتشاف الخدمات» (nmap) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__cyberScan) return;
+  f.__cyberScan = true;
+  var T = 'مسح الشبكات واكتشاف الخدمات';
+  var LK = { ref: { name: 'Nmap — الدليل المرجعي', url: 'https://nmap.org/book/man.html' }, book: { name: 'Nmap Network Scanning — الكتاب الرسمي', url: 'https://nmap.org/book/' } };
+  var items = [
+    ['إيه هي Nmap وليه بتتستخدم (What is Nmap)',
+     'أداة مفتوحة المصدر اسمها Network Mapper، بتشتغل من التيرمنال وبتسأل الشبكة ثلاثة أسئلة: مين الأجهزة الموجودة، أنهي بورتات مفتوحة عليها، وإيه الخدمات وإصداراتها. دي أداة استطلاع (Recon) مش أداة اختراق في حد ذاتها — بتجهّز المعلومة اللي أي خطوة بعدها بتعتمد عليها.',
+     [LK.ref, LK.book]],
+    ['القانون والتصريح قبل أي أمر',
+     'افحص شبكتك أو شبكة معاك تصريح مكتوب من صاحبها. الفحص من غير تصريح ممكن يتحسب محاولة دخول غير مصرح بيها، حتى لو الأمر نفسه «قراءة». في الشغل: التصريح بيكون في نطاق مكتوب (Scope) وبتلتزم بيه حرفيًا.',
+     [LK.book]],
+    ['أساسيات الاستهداف (Targeting)',
+     'الهدف ممكن يكون IP واحد (192.168.1.10)، شبكة كاملة بـ CIDR (192.168.1.0/24)، رينج (192.168.1.1-50)، أو اسم دومين. ابدأ دايمًا بأصغر نطاق يكفي — المسح الواسع بطيء وممكن يوقع خدمات.',
+     [LK.ref]],
+    ['مسح الأجهزة الحية: Ping Scan (-sn)',
+     'بيكشف الأجهزة الشغالة بس من غير ما يفحص أي بورت: nmap -sn 192.168.1.0/24. أسرع أمر في الأداة وأول خطوة في أي فحص — تعرف تكمل على مين.',
+     [LK.ref]],
+    ['مسح TCP Connect (-sT)',
+     'بيكمل الـ 3-way handshake كامل مع كل بورت، فبيشتغل بأي مستخدم عادي من غير صلاحيات. عيبه إنه أبطأ وأسهل في الاكتشاف عند الحماية، لأنه اتصال حقيقي مكتمل.',
+     [LK.ref]],
+    ['مسح SYN الخفي (-sS)',
+     'بيبعت SYN ويسيب الاتصال نصه (half-open) من غير ما يكمّل: أسرع وأخفى نسبيًا من -sT، ومحتاج صلاحيات root. ده المسح الافتراضي اللي أغلب الناس بتستخدمه في المعمل.',
+     [LK.ref]],
+    ['مسح UDP (-sU)',
+     'بطيء وصعب لأن UDP مش بيفتح اتصال أصلًا، فالأداة بتستنى الرد أو عدمه. بس هو الوحيد اللي بيكشف خدمات زي DNS (53) و DHCP (67/68) و SNMP (161).',
+     [LK.ref]],
+    ['كشف الخدمة والإصدار (-sV)',
+     'مش بس البورت مفتوح: -sV بيسأل الخدمة نفسها ويقولك اسمها وإصدارها (Apache 2.4.x، OpenSSH 8.x). الإصدار هو اللي بيحدد الثغرة، فمن غيره الفحص نص معلومة.',
+     [LK.ref]],
+    ['قراءة النتيجة: open / closed / filtered',
+     'open معناها خدمة بتسمع على البورت. closed معناها الجهاز رد إن مفيش خدمة. filtered معناها فايروول بيمنع الرد فمش عارفين — ودي اللي بتقولك إن فيه حماية في السكة.',
+     [LK.book]],
+    ['مثال عملي على شبكة البيت',
+     'الأمر الأول: nmap -sn 192.168.1.0/24 تكشف الأجهزة. بعدها nmap -sS -sV -T4 192.168.1.0/24 على الأجهزة اللي عايزها، وتقرا النتيجة سطر سطر: البورت، الخدمة، الإصدار. في الآخر تكتب ملاحظة قصيرة: أنهي جهاز، أنهي خدمات، وإيه اللي مفتوح ومش لازم يبقى مفتوح.',
+     [LK.ref]],
+    ['أدوات مكمّلة والسرعة (-T و -p-)',
+     'masscan و RustScan أسرع بكتير في النطاقات الكبيرة. في nmap نفسها: -T0 لـ -T5 للتوقيت (T4 مناسب للشغل العادي)، و -p- يفحص كل الـ 65535 بورت وبطيء جدًا — ابدأ بالـ 1000 الأشهر ووسّع لو محتاج.',
+     [LK.ref]],
+    ['بعد nmap: الخطوة اللي بعدها',
+     'اللي بعد المسح: تحويل النتيجة لثغرات بـ Nessus أو OpenVAS، وتجربة الاستغلال في معمل (Metasploit أو HackTheBox) مش على شبكة حقيقية. وسجّل كل أمر شغّلته — التقرير اللي فيه الأوامر والنتيجة هو اللي بيثبت شغلك.',
+     [LK.book]]
+  ];
+  var pi = 3;
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: it[2] || [],
+      id: 'cyber:' + pi + ':' + si, fieldId: 'cyber', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.splice(pi, 0, {
+    title: T,
+    note: 'nmap بالتفصيل: أنواع المسح، اللي بتكشفه، وإزاي تقرا النتيجة — على شبكتك أو بتصريح.',
+    poster: { src: 'assets/nmap-poster.webp', w: 1079, h: 703,
+      alt: 'بوستر إزاي nmap بتشتغل: أنواع المسح وما الذي يكشفه nmap',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+  f.phases.forEach(function (ph, i) {
+    (ph.steps || []).forEach(function (st) { st.phaseIndex = i; st.phaseTitle = ph.title; });
+  });
+})();
+
+/* ===== الأتمتة: مرحلة «كورسات عربي لأتمتة n8n» بعد مرحلة n8n من الصفر ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'automation'; })[0];
+  if (!f || f.__n8nAr) return;
+  f.__n8nAr = true;
+  var T = 'كورسات عربي لأتمتة n8n';
+  var items = [
+    ['خطة المشاهدة قبل ما تبدأ', 'متبدأش من أول فيديو وخلاص: اتفرج على مقدمة قصيرة الأول (Karim Nabil — 26:56) عشان تفهم الأداة، بعدها امشي على كورس كامل واحد من الأول للآخر، وبعدها ارجع للفيديوهات القصيرة للمواضيع اللي محتاجها. القاعدة: كورس واحد كامل أحسن من عشر فيديوهات نصّها.', '١٠ دقايق'],
+    ['كورس n8n الكامل — Mohamed Salah', 'تعلم الأتمتة من الصفر للاحتراف في 5 ساعات: بناء workflows من أول node لحد مشروع شغال. ده الكورس الأساسي اللي تمشي عليه لو هتختار واحد بس. المصدر: يوتيوب — Mohamed Salah. المدة: 5:12:23.', '5:12:23', [{ name: 'يوتيوب — كورس n8n الكامل (Mohamed Salah)', url: 'https://www.youtube.com/watch?v=0mBxbBfRUxc' }]],
+    ['N8N FULL COURSE 10 Hours (Build & Sell AI Automation, No code)', 'كورس عشرة ساعات من الصفر للاحتراف، وبيتكلّم عن بيع الأتمتة كخدمة كمان — مناسب لو هدفك تقدم الأتمتة لشركات. المصدر: يوتيوب — الذكاء الاصطناعي بالدارجة (Ai bdarija). المدة: 10:55:06.', '10:55:06', [{ name: 'يوتيوب — N8N FULL COURSE 10 Hours (الدارجة)', url: 'https://www.youtube.com/watch?v=EwfCLtjscTE' }]],
+    ['مقدمة قصيرة: مقدمة للمبتدئين للأتمتة بالذكاء الاصطناعي في n8n — ePreneurs حسام الدين حسن', 'مدخل قصير للأتمتة بالذكاء الاصطناعي جوه n8n: إزاي تربط موديل ذكاء اصطناعي بـ workflow. مناسبة كبداية سريعة قبل ما تدخل في الكورسات الطويلة أو في الوكلاء (AI Agents). المصدر: يوتيوب — ePreneurs حسام الدين حسن. المدة: 29:02.', '29:02', [{ name: 'يوتيوب — مقدمة للمبتدئين للأتمتة بالذكاء الاصطناعي في n8n (ePreneurs)', url: 'https://www.youtube.com/watch?v=xqpqGb047SU' }]],
+    ['n8n with Karim — المقدمة', 'مقدمة قصيرة وسريعة عن الأداة: إيه هي، واجهتها، وأول فكرة عن الـ nodes. دي اللي تبدأ بيها لو لسه مشوفتش n8n قبل كده. المصدر: يوتيوب — Karim Nabil. المدة: 26:56.', '26:56'],
+    ['كراش كورس الأوتوميشن n8n — دروس أونلاين', 'شرح عربي مرتب للأداة خطوة خطوة، من الإعداد لأول workflow شغال — ساعة ونص مركّزة. المصدر: يوتيوب — دروس أونلاين. المدة: 1:33:07.', '1:33:07', [{ name: 'يوتيوب — كراش كورس الأوتوميشن n8n (دروس أونلاين)', url: 'https://www.youtube.com/watch?v=3ntNY3sL4SI' }]],
+    ['أداة n8n الخرافية', 'فيديو قصير عن قدرات n8n في الأتمتة: أمثلة سريعة بتوريك الأداة بتعمل إيه في الواقع. مناسب كإلهام لمشاريع. المصدر: يوتيوب. المدة: 22:49.', '22:49']
+  ];
+  var pi = 2;
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: it[2], links: it[3] || [],
+      id: 'automation:' + pi + ':' + si, fieldId: 'automation', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.splice(pi, 0, {
+    title: T,
+    note: 'كورسات عربي مجانية لأتمتة n8n، كل خطوة فيديو بمصدره ومدته — اتفرج بالترتيب اللي في الخطوة الأولى.',
+    steps: steps
+  });
+  f.phases.forEach(function (ph, i) {
+    (ph.steps || []).forEach(function (st) { st.phaseIndex = i; st.phaseTitle = ph.title; });
+  });
+})();
+
+/* ===== الشبكات: مرحلة «البنية التحتية للشبكات» بعد مرحلة المبتدئين ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'networks'; })[0];
+  if (!f || f.__netInfra) return;
+  f.__netInfra = true;
+  var T = 'البنية التحتية للشبكات';
+  var items = [
+    ['إيه معنى البنية التحتية للشبكة (Network Infrastructure)',
+     'كل الأجهزة والوصلات اللي بين جهازك والإنترنت: من الكابل اللي في الحياط لحد السيرفرات في الشركة. هي 8 مكونات بتشتغل مع بعض، ولو واحد فيهم ضعيف الشبكة كلها بتتعب.'],
+    ['مزود خدمة الإنترنت (ISP)',
+     'الشركة اللي بتوصلك بالإنترنت (WE، Vodafone، Orange مثلًا). هي اللي بتديك خط (ألياف أو VDSL) وبتديك عنوان IP عام. أول مكون في السلسلة، ولو الخط نفسه ضعيف مفيش راوتر في الدنيا هيصلحه.'],
+    ['أجهزة التوجيه (Router)',
+     'بيربط شبكتك بالشبكة اللي بعدها، وبيوزّع عناوين IP جوه الشبكة بـ DHCP، وبيعمل NAT عشان كل الأجهزة تخرج بعنوان عام واحد. في البيت بيكون راوتر واحد، وفي الشركات ممكن يكون Router على الحدود + أجهزة توجيه داخلية.'],
+    ['المحولات (Switches)',
+     'بتربط الأجهزة داخل نفس الشبكة المحلية، وبتوجّه البيانات بعنوان الـ MAC. السويتش الذكي (Managed) بيفصل الشبكة لـ VLANs وبيحدد سرعة كل منفذ، وده اللي بيفرق بين شبكة شركة وشبكة بيت.'],
+    ['جدار الحماية (Firewall)',
+     'بيقف على الحدود بين شبكتك والإنترنت، وبيفلتر الاتصالات بقواعد: يسمح باللي محتاجه ويحظر الباقي. بيحمي من برّه، وبيمنع الأجهزة الداخلية من الاتصال بأي حاجة بره من غير إذن.'],
+    ['نقاط الوصول (Access Points)',
+     'هي اللي بتطلع شبكة الواي فاي. الـ AP بيتوصل بالسويتش بكابل وبيبث الـ SSID. تغطيته بتتحدد بالمكان وعدد الأجهزة، وفي المساحات الكبيرة بيتوزّع أكتر من AP على نفس الشبكة.'],
+    ['الخوادم (Servers)',
+     'أجهزة بتقدّم خدمات للشبكة كلها: DHCP بيوزّع العناوين، DNS بيحوّل الأسماء، Active Directory بيدير المستخدمين والصلاحيات، وسيرفرات الملفات والتطبيقات. في البيت غالبًا مش موجودة، وفي الشركة هي قلب الشبكة.'],
+    ['الكابلات والبنية الفيزيائية (Cabling)',
+     'الكابل هو اللي بيشيل كل حاجة: Cat5e أو Cat6 للسرعة العادية، ألياف بصرية للمسافات الطويلة والسرعة العالية، و RJ45 للطرف. الترتيب النضيف في باتش بانل وتسمية كل كابل هي اللي بتخلي الصيانة ممكنة.'],
+    ['أنظمة المراقبة والإدارة (Monitoring Systems)',
+     'برامج بتتابع الشبكة على طول: مين واقع، الباندويدث وصل لكام، وأنهي جهاز بيرفض يرد. بتشتغل بـ SNMP وسجلات (Logs) وتنبيهات. من غيرها هتعرف إن فيه مشكلة بس لما حد يشتكي.'],
+    ['ترتيب فعلي لشبكة صغيرة',
+     'الترتيب من برّه لجوّه: ISP → الراوتر (الحدود) → الفايروول → السويتش → (السيرفرات + نقاط الوصول + أجهزة المستخدمين). كل ما تنزل في السلسلة، كل ما الحاجة بتخص شبكتك أكتر.'],
+    ['أخطاء شائعة في التمديد',
+     'كابلات مرمية من غير تسمية، مفيش باتش بانل، كل حاجة على سويتش واحد (نقطة فشل واحدة)، وواي فاي مغطي بمكان غلط. الأخطاء دي مش بتوقف الشبكة النهاردة، بس بتخلي أي عطل ياخد ساعات بدل دقايق.']
+  ];
+  var pi = 1;
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'networks:' + pi + ':' + si, fieldId: 'networks', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.splice(pi, 0, {
+    title: T,
+    note: 'المكونات الثمانية اللي أي شبكة مبنية منها، من الـ ISP لحد أنظمة المراقبة.',
+    poster: { src: 'assets/net-infra-poster.webp', w: 1080, h: 1080,
+      alt: 'بوستر مكونات البنية التحتية للشبكات: ISP وراوتر وسويتش وفايروول ونقاط وصول وسيرفرات وكابلات وأنظمة مراقبة',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+  f.phases.forEach(function (ph, i) {
+    (ph.steps || []).forEach(function (st) { st.phaseIndex = i; st.phaseTitle = ph.title; });
+  });
+})();
+
+/* ===== قسم «ميمز المبرمجين» ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  if (D.memes) return;
+  D.memes = {
+    section: 'ميمز المبرمجين',
+    intro: 'سبع ميمز من عالم البرمجة، كل واحد وراه حقيقة بتتقال بضحكة. دوس على أي صورة تشوفها بحجمها الكامل.',
+    items: [
+      { src: 'assets/memes/m1.jpg', w: 1122, h: 1401, tag: 'Python · Arch', title: 'HelloWorld("print")',
+        caption: 'بايثون بيكتب print("Hello World") في سطر. آرتش بيقولك ابدأ من الأول — لدرجة إن الـ Hello World بيتكتب بالمقلوب.' },
+      { src: 'assets/memes/m2.jpg', w: 1122, h: 1401, tag: 'Java · Docker', title: 'When it works on my machine',
+        caption: '«شغال على جهازي» — الجملة اللي بتوصل الفريق كله قبل ما الدوكر يظبط الموضوع.' },
+      { src: 'assets/memes/m3.jpg', w: 1122, h: 1401, tag: 'C++ · Rust', title: 'fixed the bug without knowing why',
+        caption: 'أصلحت الباج ومش عارف إزاي — والأخطر إنك مش عايز تعرف، عشان ممكن يرجع.' },
+      { src: 'assets/memes/m4.jpg', w: 1122, h: 1401, tag: 'Bash · Kali', title: 'sudo gives me confidence',
+        caption: 'sudo بيديك ثقة — ونفس sudo ممكن يخليك تعيد تنصيب النظام في نفس اليوم.' },
+      { src: 'assets/memes/m5.jpg', w: 1122, h: 1401, tag: 'PyTorch · TensorFlow', title: 'When the model trains on the first try',
+        caption: 'الموديل اتدرب من أول مرة — لحظة بتحصل مرة واحدة في السنة، وبعدها تشك في الكود.' },
+      { src: 'assets/memes/m6.jpg', w: 1122, h: 1401, tag: 'JavaScript · Node.js', title: 'console.log fixed it somehow',
+        caption: 'console.log ظبطها — محدش عارف إزاي، ومحدش هيسأل. أهم أداة تصحيح في جافاسكريبت.' },
+      { src: 'assets/memes/m7.jpg', w: 735, h: 968, tag: 'Run · Administrator · sudo', title: 'Run / Run as Administrator / sudo',
+        caption: 'sudo مش أمر، ده وضع الساموراي.' }
+    ]
+  };
+})();
+
+/* ===== التسويق: مرحلة «المنتجات الرقمية» ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'marketing'; })[0];
+  if (!f || f.__digitalProducts) return;
+  f.__digitalProducts = true;
+  var T = 'المنتجات الرقمية';
+  var items = [
+    ['إيه هو المنتج الرقمي وليه مربح', 'المنتج الرقمي هو أي حاجة بتتباع وتتسلّم من غير شحن ولا مخزون: كتاب PDF، كورس، قالب، بريسيت، أداة صغيرة. بتعمله مرة وتبيعه مئات المرات، وتكلفة النسخة الإضافية صفر — وده الفرق الأساسي عن أي منتج مادي.'],
+    ['الجزء ١ — إمبريطورية من 0 دولار لـ 1 (7:20)', 'أول جزء في الكورس: إزاي تبدأ من الصفر بمنتج بسيط بدل ما تستنى فكرة كبيرة. المصدر: كورس «المنتجات الرقمية 2025» لصانع محتوى مغربي على فيسبوك/إنستجرام. المدة: 7:20.'],
+    ['الجزء ٢ — إمبريطورية من 0 دولار لـ 1 (21:19)', 'تكملة الجزء الأول بتفصيل أكتر: اختيار المنتج، تجهيزه، وأول خطوات البيع. المصدر: نفس الكورس. المدة: 21:19.'],
+    ['الجزء ٣ — توصل لـ 10 آلاف دولار شهريًا فأول عا… (9:35)', 'المرحلة اللي بعد أول مبيعة: إزاي تكبّر الأرقام. المصدر: نفس الكورس. المدة: 9:35.'],
+    ['الجزء ٤ — الكورس أفضل استغ… (9:26)', 'آخر جزء: إزاي تستغل الكورس نفسه كمنتج رقمي تبيعه. المصدر: نفس الكورس. المدة: 9:26.']
+  ];
+  var pi = f.phases.length;
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: si === 0 ? 'مرجع' : 'فيديو',
+      links: [], id: 'marketing:' + pi + ':' + si, fieldId: 'marketing', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'كورس «المنتجات الرقمية 2025» بأجزائه الأربعة: من أول منتج لخطة تكبير الأرقام — المصدر فيسبوك/إنستجرام، واللينكات لسه مش متأكد منها.',
+    steps: steps
+  });
+  f.phases.forEach(function (ph, i) {
+    (ph.steps || []).forEach(function (st) { st.phaseIndex = i; st.phaseTitle = ph.title; });
+  });
+})();
+
+/* ===== الذكاء الاصطناعي: مرحلة «برومبتات جاهزة للصور» ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'ai'; })[0];
+  if (!f || f.__aiPrompts) return;
+  f.__aiPrompts = true;
+  var T = 'برومبتات جاهزة للصور';
+  var pi = f.phases.length;
+  var steps = [
+    { title: 'برومبت صورتك الشخصية ومهنتك (Collectible / Diorama)',
+      desc: 'برومبت واحد بيحوّل صورتك الشخصية لصورة Collectible / Diorama احترافية، من غير أي شرح أو خبرة. الخطوات الأربع: ١) انسخ البرومبت كامل. ٢) ارفعه على ChatGPT. ٣) ارفع صورتك الشخصية معاه. ٤) اكتب PROFESSION وبعدها مهنتك، والباقي يتغير لوحده — مثال: PROFESSION: Dentist، أو PROFESSION: Lifestyle Influencer. المميزات: مبيحتاجش شرح، مبيحتاجش خبرة، بيعمل مع أي مهنة، بيحافظ على الهوية 100%، وبيطلع نتيجة Collectible / Diorama احترافية. البرومبت النصي نفسه لسه موصلنيش — هيتحط هنا أول ما يوصل.',
+      time: 'مرجع', links: [],
+      id: 'ai:' + pi + ':0', fieldId: 'ai', phaseTitle: T, phaseIndex: pi, order: 0 },
+    { title: 'إزاي تكتب PROFESSION صح', desc: 'اكتب المهنة بصيغة الاسم المهني بالإنجليزي وبأكبر قدر من التحديد: Dentist، Lifestyle Influencer، Mechanical Engineer، Pastry Chef. كل ما تكون المهنة أوضح، كل ما التفاصيل اللي في الصورة (الأدوات، اللبس، البيئة) تطلع أنسب. لو النتيجة عامة، ضيّق المهنة أو ضيف تخصصك في سطر واحد بعدها.',
+      time: 'مرجع', links: [],
+      id: 'ai:' + pi + ':1', fieldId: 'ai', phaseTitle: T, phaseIndex: pi, order: 1 }
+  ];
+  f.phases.push({
+    title: T,
+    note: 'برومبتات جاهزة للصور — كل برومبت خطوة مستقلة بخطواتها ومميزاتها، والنسخ من النص مباشرة.',
+    steps: steps
+  });
+  f.phases.forEach(function (ph, i) {
+    (ph.steps || []).forEach(function (st) { st.phaseIndex = i; st.phaseTitle = ph.title; });
+  });
+})();
+
+/* ===== الذكاء الاصطناعي: مرحلة «أدوات الموشن» ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'ai'; })[0];
+  if (!f || f.__aiMotion) return;
+  f.__aiMotion = true;
+  var T = 'أدوات الموشن';
+  var pi = f.phases.length;
+  var steps = [
+    { title: 'Hera — موشن بالذكاء الاصطناعي',
+      desc: 'أداة موشن بالذكاء الاصطناعي: بتحط صورة، وتكتب في المربع «Make an animation for this image»، وبتطلع أنيميشن للصورة. في الواجهة قوالب جاهزة بأربع أنواع: Infographics، Text animations، Social media، و Ads، وفيها كمان اختيار «No brand style» وزر إعدادات (أدوات التعديل) وزر إرسال. اللي فوق ده هو اللي ظاهر في الواجهة بس — مفيش تفاصيل تسعير أو مميزات تانية متأكد منها.',
+      time: 'مرجع', links: [],
+      id: 'ai:' + pi + ':0', fieldId: 'ai', phaseTitle: T, phaseIndex: pi, order: 0 }
+  ];
+  f.phases.push({
+    title: T,
+    note: 'أدوات موشن بالذكاء الاصطناعي: تحط صورة وتطلب أنيميشن، مع قوالب جاهزة.',
+    steps: steps
+  });
+  f.phases.forEach(function (ph, i) {
+    (ph.steps || []).forEach(function (st) { st.phaseIndex = i; st.phaseTitle = ph.title; });
+  });
+})();
+
+/* ===== الذكاء الاصطناعي: إضافة TinEye و Sora لمرحلة «أدوات الموشن» ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'ai'; })[0];
+  if (!f || f.__aiTools2) return;
+  f.__aiTools2 = true;
+  var ph = null, pi = -1;
+  f.phases.forEach(function (p, i) { if (p.title === 'أدوات الموشن') { ph = p; pi = i; } });
+  if (!ph) return;
+  var add = [
+    ['Sora — توليد فيديو من OpenAI',
+     'مولّد فيديو من OpenAI: بتكتب الوصف (أو تحط صورة) وبيطلع فيديو. من أدوات الموشن اللي بتوفر وقت في عمل مشاهد قصيرة بدل التصوير.'],
+    ['TinEye — بحث عكسي عن الصور',
+     'بحث عكسي عن الصور: بتحط صورة وهو بيجيبلك مصادرها والنسخ التانية منها، ونسخ بجودة أعلى. مفيد لما تلاقي صورة وعايز تعرف أصلها أو النسخة الأصلية منها.']
+  ];
+  add.forEach(function (it, k) {
+    ph.steps.push({ title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'ai:' + pi + ':' + (ph.steps.length), fieldId: 'ai', phaseTitle: ph.title,
+      phaseIndex: pi, order: ph.steps.length });
+  });
+})();
+
+/* ===== الأمن السيبراني: MrLimbo (أحمد عطية) — صانع محتوى + لينكات مساراته ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__limbo) return;
+  f.__limbo = true;
+  var LOGO = 'https://yt3.googleusercontent.com/4NJWYS_M-rMSkSTdESQiySM5ALKzRciYWS3T1CUgI2vzHO9uIemD7L5H-x4HtRXzSrg-J715sA=s128-c-k-c0x00ffffff-no-rj';
+  var PL = {
+    oscp: 'https://www.youtube.com/playlist?list=PL5dZpxpUkHPOeYRHNLOCapZssjgwG6lVr',
+    malware: 'https://www.youtube.com/playlist?list=PL5dZpxpUkHPMg_6bYlLR2bVltK01h5ysz',
+    siem: 'https://www.youtube.com/playlist?list=PL5dZpxpUkHPNEb-7SnihBoOEJavoD6DX6',
+    dfir: 'https://www.youtube.com/playlist?list=PL5dZpxpUkHPOmM128GAUR4gGGC2U2m0oj',
+    honeypot: 'https://www.youtube.com/playlist?list=PL5dZpxpUkHPOACo9htUkzoBk8Tuc-u142'
+  };
+  if (!f.creators) f.creators = [];
+  var exists = f.creators.some(function (c) { return c && /limbo/i.test(c.name || ''); });
+  if (!exists) {
+    f.creators.unshift({
+      name: 'MrLimbo | Cybersecurity & Ethical Hacking',
+      ar: true,
+      logo: LOGO,
+      sec: 'أمن سيبراني واختراق أخلاقي بالعربي — كورس OSCP+ كامل، تحليل برمجيات خبيثة وهندسة عكسية، SIEM و SOC، تحليل جنائي رقمي، وحكايات اختراقات حقيقية.',
+      links: [
+        { p: 'يوتيوب', u: 'https://www.youtube.com/@limbo0x01' },
+        { p: 'OSCP+ 2026 بالعربي', u: PL.oscp },
+        { p: 'Malware & Reverse Engineering', u: PL.malware },
+        { p: 'SIEM & SOC', u: PL.siem },
+        { p: 'Digital Forensics & IR', u: PL.dfir }
+      ]
+    });
+  }
+  var add = {
+    'الاختراق في معمل': {
+      'HackTheBox Academy': [{ name: 'MrLimbo — OSCP+ 2026 بالعربي (58 فيديو)', url: PL.oscp }],
+      'Nmap وتعداد الشبكة': [{ name: 'MrLimbo — Honeypot | Catching Hackers', url: PL.honeypot }]
+    },
+    'الدفاع والشهادة': {
+      'MITRE ATT&CK': [{ name: 'MrLimbo — Malware Analysis & Reverse Engineering', url: PL.malware }],
+      'Blue Team و SIEM': [
+        { name: 'MrLimbo — SIEM & SOC | Detecting Hackers', url: PL.siem },
+        { name: 'MrLimbo — Digital Forensics & Incident Response', url: PL.dfir }
+      ]
+    }
+  };
+  f.phases.forEach(function (ph) {
+    var m = add[ph.title];
+    if (!m) return;
+    (ph.steps || []).forEach(function (st) {
+      var links = m[st.title];
+      if (!links) return;
+      st.links = (st.links || []).concat(links);
+    });
+  });
+})();
+
+/* ===== التصميم: «حيل Canva» + «أدوات النشر» ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'uiux'; })[0];
+  if (!f || f.__canva) return;
+  f.__canva = true;
+  function pushPhase(title, note, items) {
+    var pi = f.phases.length;
+    var steps = items.map(function (it, si) {
+      return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+        id: 'uiux:' + pi + ':' + si, fieldId: 'uiux', phaseTitle: title, phaseIndex: pi, order: si };
+    });
+    f.phases.push({ title: title, note: note, steps: steps });
+  }
+  pushPhase('حيل Canva', 'حيل جوه Canva ظاهرة في الصور — كل خطوة أداة أو إفكت بالوصف اللي في الصورة بس.', [
+    ['بحث multi outfit جوه Canva', 'اكتب في مربع البحث جوه Canva: multi outfit — النتيجة بترجّع إفكتين: Multi Outfit TryOn و Multi-View Photo. (ده اللي ظاهر في الصورة وقت التصوير؛ لو مش لاقيهم عندك يبقى اتغيروا في نسخة Canva اللي عندك.)'],
+    ['Multi Outfit TryOn و Multi-View Photo', 'إفكتين بيطلعوا من نفس البحث: Multi Outfit TryOn (تجريب أكتر من لبسة) و Multi-View Photo (أكتر من زاوية لنفس الصورة).'],
+    ['قسم Made for video — موسيقى بالذكاء الاصطناعي', 'جوه قسم Made for video فيه «Make royalty-free soundtracks with AI» ومعاها AI Music (Custom audio)، وفيه أنواع موسيقى جاهزة: Jazz و Pop و Groovy و Lo-fi.'],
+    ['Image Recolor من قسم Trending', 'في قسم Trending فيه «Try a new color palette with Image Recolor» — تغيير بالِت ألوان الصورة.']
+  ]);
+  pushPhase('أدوات النشر', 'أدوات بتحوّل الشغل المنشور لحاجة تفاعلية.', [
+    ['Heyzine — تحويل PDF لعرض تفاعلي', 'موقع بيحوّل ملفات PDF لعرض تفاعلي، وفيه اختيار «تأثير الصفحة»: مجلة، كتاب، الألبوم، دفتر ملاحظات، شريط تمرير، بطاقات، تغطية الدفتر، صفحة واحدة — وكل تأثير بيغيّر شكل تقليب الصفحات. الوصف من الواجهة اللي في الصورة بس، من غير أسعار.']
+  ]);
+  f.phases.forEach(function (ph, i) {
+    (ph.steps || []).forEach(function (st) { st.phaseIndex = i; st.phaseTitle = ph.title; });
+  });
+})();
+
+/* ===== الذكاء الاصطناعي: مرحلة «أدوات ثلاثية الأبعاد» ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'ai'; })[0];
+  if (!f || f.__ai3d) return;
+  f.__ai3d = true;
+  var T = 'أدوات ثلاثية الأبعاد';
+  var pi = f.phases.length;
+  f.phases.push({
+    title: T,
+    note: 'أدوات بتتحكم في زاوية الكاميرا وتوليد الصور ثلاثية الأبعاد.',
+    steps: [
+      { title: '3D Camera Control على HuggingFace',
+        desc: 'أداة على HuggingFace للتحكم في كاميرا الصورة: سلايدر Rotate Right ↔ Left (من -90 لـ 90)، وسلايدر Move Forward ↔ Close-Up (من 0 لـ 1)، وسلايدر Vertical: Bird\'s-eye ↔ Worm\'s-eye (من -1 لـ 1)، وخيار Wide-Angle Lens. تحتهم زرار Reset وزرار Generate، وفي الآخر Output Image بتطلع الصورة بعد التعديل. اسم الـ Space نفسه على HuggingFace مش متأكد منه، فمكتوب بالاسم الوصفي.',
+        time: 'مرجع', links: [], id: 'ai:' + pi + ':0', fieldId: 'ai', phaseTitle: T, phaseIndex: pi, order: 0 }
+    ]
+  });
+  f.phases.forEach(function (ph, i) {
+    (ph.steps || []).forEach(function (st) { st.phaseIndex = i; st.phaseTitle = ph.title; });
+  });
+})();
+
+/* ===== الذكاء الاصطناعي: برومبت nano banana pro (منتج رمضان) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'ai'; })[0];
+  if (!f || f.__nbPro) return;
+  f.__nbPro = true;
+  var ph = null, pi = -1;
+  f.phases.forEach(function (p, i) { if (p.title === 'برومبتات جاهزة للصور') { ph = p; pi = i; } });
+  if (!ph) return;
+  var code = "USING NANO BANANA PRO CREATE A HYPER-REALISTIC 4K STUDIO PRODUCT PHOTOGRAPH IN 9:16 VERTICAL ASPECT RATIO. THE ATTACHED PRODUCT MUST BE RECREATED EXACTLY AS IT APPEARS IN THE REFERENCE IMAGE PROVIDED BY THE USER, WITH IDENTICAL SHAPE, PROPORTIONS, MATERIALS, COLORS AND PHYSICAL DETAILS - NO REDESIGN, NO STYLIZATION. THE PRODUCT MUST LOOK 100% IDENTICAL TO THE UPLOADED ITEM. SCENE COMPOSITION: THE PRODUCT IS PERFECTLY CENTERED IN THE LOWER THIRD OF THE FRAME, PLACED ON A SMOOTH GLOSSY REFLECTIVE SURFACE. THE CAMERA IS STRAIGHT-ON AT EYE-LEVEL WITH PERFECTLY SYMMETRICAL ALIGNMENT. LARGE NEGATIVE SPACE FILLS THE UPPER PORTION OF THE FRAME. BACKGROUND & LIGHTING: DEEP CINEMATIC VIOLET AND INDIGO GRADIENT BACKGROUND, DARKER AT THE EDGES AND SOFTLY GLOWING BEHIND THE PRODUCT. A SUBTLE HALO GLOW RADIATES FROM BEHIND THE PRODUCT. AT THE TOP CENTER OF THE FRAME, INCLUDE A REALISTIC LUMINOUS CRESCENT MOON. THE CRESCENT IS BRIGHT WHITE WITH SOFT NATURAL TEXTURE, SMOOTH EDGES, ELEGANT GLOW, NOT CARTOONISH. IT EMITS A GENTLE VERTICAL BEAM OF COOL DIFFUSED MOONLIGHT THAT FADES SOFTLY DOWNWARD TOWARD THE PRODUCT. BETWEEN THE CRESCENT MOON AND THE PRODUCT, CENTERED IN THE FRAME, ADD ELEGANT ARABIC CALLIGRAPHY TEXT THAT READS: \"رمضان كريم\". THE CALLIGRAPHY MUST BE PURE WHITE, SOFTLY GLOWING, REFINED AND FLOWING (NOT BOLD, NOT BLOCK FONT). IT SHOULD APPEAR SLIGHTLY ILLUMINATED BY THE MOONLIGHT, SUSPENDED IN THE AIR WITH A SUBTLE SOFT GLOW AND NATURAL LIGHT INTERACTION, BLENDING HARMONIOUSLY WITH THE PURPLE ATMOSPHERE. COLOR ATMOSPHERE: DOMINANT TONES ARE DEEP PURPLE, INDIGO, AND SOFT VIOLET. THE PRODUCT RECEIVES A SUBTLE COOL RIM LIGHT FROM BEHIND AND A FAINT WARM GLOW FROM BELOW FOR DEPTH AND CONTRAST. THE REFLECTIVE SURFACE CAPTURES A SOFT PURPLE REFLECTION AND GENTLE BLOOM AROUND THE BASE OF THE PRODUCT. SHADOWS: SOFT DIFFUSED STUDIO SHADOWS DIRECTLY UNDER THE PRODUCT. SURFACE: MINIMAL GLOSSY STUDIO FLOOR WITH SOFT REALISTIC REFLECTION AND LIGHT BLOOM. FOCUS & CAMERA: ULTRA SHARP FOCUS ON THE PRODUCT, REALIS-";
+  ph.steps.push({
+    title: 'برومبت nano banana pro — صورة منتج استوديو 4K (رمضان كريم)',
+    desc: 'برومبت جاهز لصورة منتج استوديو: المنتج بيتعاد زي ما هو بالحرف من الصورة المرجعية من غير أي redesign، في التلت التحتاني من الفريم على سطح لامع، ومساحة سلبية كبيرة فوق، وخلفية بنفسجي وإنديجو متدرجة، وهلال مضيء في أعلى الفريم، وخط عربي «رمضان كريم» بين الهلال والمنتج بلون أبيض متوهج، وإضاءة وانعكاسات وظلال ناعمة. نسبة 9:16. النص الإنجليزي الكامل تحت — منقول من الصورة حرفيًا، وآخر كلمة فيه مقطوعة في الصورة (REALIS-) فسايبها زي ما هي.',
+    time: 'مرجع', links: [],
+    id: 'ai:' + pi + ':' + ph.steps.length, fieldId: 'ai', phaseTitle: ph.title, phaseIndex: pi, order: ph.steps.length,
+    explain: { lines: [], ex: { label: 'البرومبت (انسخه زي ما هو)', code: code } }
+  });
+})();
+
+/* ===== الشطرنج في دقيقة (قسم المهارات) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'skills'; })[0];
+  if (!f || f.__chess) return;
+  f.__chess = true;
+  var T = 'الشطرنج في دقيقة';
+  var pi = f.phases.length;
+  var items = [
+    ['المقدمة (Intro)',
+      'الشطرنج لعبة عرفت منذ القرن السادس الميلادي، وذلك بحسب موقع «The Chess World»، وهي تلعب على رقعة مكونة من 64 مربعًا، حيث تحتوي الرقعة على 8 صفوف يرمز لها بأرقام من 1 إلى 8، و8 أعمدة يرمز لها بالحروف من a إلى h، ويلعب أحد الأثنين بالقطع البيضاء والآخر بالسوداء، ويبدأ اللاعب صاحب القطع البيضاء، ويمتلك كل لاعب عند بدء اللعب 16 قطعة مكونة من:'],
+    ['عدد القطع (Setup)',
+      'كل لاعب عنده 16 قطعة في البداية: ملك واحد، وزير واحد (ملكة واحدة)، فيلين، حصانين، قلعتين، و8 جنود. وتعد الملكة (الوزير) اقوى القطع، ويعد الجندي اضعف القطع.'],
+    ['الملك (King)',
+      'يتحرك في جميع الاتجاهات، ولكن لمربع واحد فقط.'],
+    ['الوزير (Queen)',
+      'يتحرك في جميع الاتجاهات، مما يمنحه تحكمًا كبيرًا على الرقعة.'],
+    ['الفيل (Bishop)',
+      'يتحرك قطريا في الاتجاهات كافة.'],
+    ['الحصان (Knight)',
+      'حركة الحصان تشبه حرف L، حيث يتحرك 3 مربعات دون حساب المربع الذي يقف به (مربعان في الاتجاه نفسه، ومربع في اتجاه مختلف).'],
+    ['الرخ (Rook)',
+      'تتحرك بطريقة عامودية او افقية.'],
+    ['الجندي (Pawn)',
+      'يتحرك حركة واحدة للأمام في اي اتجاه، ولكنه لا يستطيع الحركة الى الخلف.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'skills:' + pi + ':' + si, fieldId: 'skills', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «الشطرنج في دقيقة»: قواعد الحركة وعدد القطع، منقول زي ما هو. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/chess-poster.webp', w: 816, h: 1500,
+      alt: 'إنفوجرافيك عربي: الشطرنج في دقيقة — حركة القطع وعددها',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مشروع: صفحة كلمات بأنيميشن (من كود المستخدم AMR ESSAM) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'programming'; })[0];
+  if (!f || f.__lyricsProject) return;
+  f.__lyricsProject = true;
+  var pi = 1;
+  var ph = f.phases[pi];
+  if (!ph || !ph.steps) return;
+  var si = ph.steps.length;
+  ph.steps.push({
+    title: 'مشروع: صفحة كلمات بأنيميشن (كودك)',
+    desc: 'المشروع ده من كتابة AMR ESSAM بنفسه: صفحة بتكتب الكلمات حرف حرف، وإيموجي بتطلع لفوق كل ٧٠٠ مللي ثانية وتتشال بعد ٧ ثواني، واسم بتأثير Glitch بيتغيّر كل ٢٨٠٠ مللي ثانية، وخلفية نيون radial-gradient وشاشة نص monospace. الكود اتقسّم لثلاث ملفات: index.html و style.css و script.js. مصفوفة الكلمات فاضية بشكل مقصود — نفس عدد السطور وكل سطر نص فاضي، جاهزة إنه يحط كلامه.',
+    time: 'مشروع',
+    links: [{ name: 'افتح المشروع', url: 'projects/lyrics/index.html' }],
+    parts: [
+      { title: 'الاسم والـ Glitch', code: 'setInterval(() => {\n  nameTag.style.textShadow = "2px 0 red, -2px 0 cyan";\n  setTimeout(() => {\n    nameTag.style.textShadow = "0 0 12px #b84dff, 0 0 25px #7a00ff";\n  }, 200);\n}, 2800);', note: 'كل ٢٨٠٠ مللي ثانية الاسم بياخد ظل أحمر وسماوي لمدة ٢٠٠ مللي، وبعدها بيرجع للظل البنفسجي. ده اللي بيعمل إحساس الـ Glitch.' },
+      { title: 'الخلفية', code: 'document.body.style.background = "radial-gradient(circle, #0b0015, #000000)";\ndocument.body.style.overflow = "hidden";', note: 'خلفية نيون دايرية من بنفسجي غامق للأسود، ومن غير سكرول عشان الصفحة تبقى شاشة واحدة.' },
+      { title: 'شاشة النص', code: 'screen.style.color = "#00bfff";\nscreen.style.fontFamily = "monospace";\nscreen.style.fontSize = "40px";\nscreen.style.fontWeight = "bold";\nscreen.style.textAlign = "center";\nscreen.style.position = "fixed";', note: 'عنصر الشاشة بيتعمل بالكود ويتحط فوق الصفحة: لون أزرق نيون، خط monospace، ٤٠ بكسل، وتمركز في النص.' },
+      { title: 'مصفوفة الكلمات', code: 'const lyrics = [\n  "", "", "", "", "", "",\n  "", "", "", "", "", ""\n];', note: 'المصفوفة موجودة بنفس عدد السطور بس كل عنصر نص فاضي "" — ده مقصود عشان المشروع يبقى كود من غير كلمات. حط كلامك بين علامتي التنصيص وهيشتغل زي ما هو.' },
+      { title: 'الكتابة حرف حرف', code: 'const BASE_SPEED = 120;\nconst LINE_DELAY = 1500;\nlet TYPE_SPEED = BASE_SPEED;\nif (lyrics[line].length > 15) TYPE_SPEED = 160;\n\nfunction typeChar() {\n  if (char < lyrics[line].length) {\n    screen.textContent += lyrics[line][char];\n    char++;\n    setTimeout(typeChar, TYPE_SPEED);\n  } else {\n    line++;\n    if (line >= lyrics.length) return;\n    setTimeout(typeSong, LINE_DELAY);\n  }\n}', note: 'كل حرف بيتضاف بعد ١٢٠ مللي، والجملة الأطول من ١٥ حرف سرعتها ١٦٠ (أبطأ)، وبين كل سطر والتاني ١٥٠٠ مللي. لو السطور فاضية الدالة بتعدّي عليها من غير أي خطأ وبتقف عند آخر سطر.' },
+      { title: 'إيموجي الخلفية', code: 'setInterval(spawnEmoji, 700);\n\nfunction spawnEmoji() {\n  const e = document.createElement("div");\n  e.textContent = emojis[Math.floor(Math.random() * emojis.length)];\n  e.style.transition = "transform 7s linear, opacity 7s";\n  setTimeout(() => {\n    e.style.transform = "translateY(-110vh)";\n    e.style.opacity = "0";\n  }, 100);\n  setTimeout(() => { e.remove(); }, 7000);\n}', note: 'إيموجي جديدة كل ٧٠٠ مللي، بتطلع لفوق في ٧ ثواني وبتتشال بعد ٧ ثواني — عشان الصفحة تفضل خفيفة.' }
+    ],
+    explain: {
+      lines: [
+        'الكتابة حرف حرف: كل حرف بيتضاف للنص وبعدها setTimeout بسرعة السطر. السطر الطويل (أكتر من ١٥ حرف) سرعته ١٦٠ بدل ١٢٠.',
+        'كل سطر بيبدأ من نفس المكان: الشاشة بتتفضّى قبل ما السطر الجديد يبدأ، وبعد آخر سطر الكتابة بتقف.',
+        'الإيموجي: عنصر جديد كل ٧٠٠ مللي، بينزل من تحت الشاشة وبيطلع لفوق بـ transition ٧ ثواني، وبيتشال بعد ٧ ثواني.',
+        'الاسم: كل ٢٨٠٠ مللي بينزل ظل أحمر/سماوي لمدة ٢٠٠ مللي ويرجع للبنفسجي.'
+      ],
+      ex: {
+        label: 'قلب الكتابة (script.js)',
+        code: 'function typeChar() {\n  if (char < lyrics[line].length) {\n    screen.textContent += lyrics[line][char];\n    char++;\n    setTimeout(typeChar, TYPE_SPEED);\n  } else {\n    line++;\n    if (line >= lyrics.length) return;\n    setTimeout(typeSong, LINE_DELAY);\n  }\n}'
+      }
+    },
+    id: 'programming:' + pi + ':' + si,
+    fieldId: 'programming', phaseTitle: ph.title, phaseIndex: pi, order: si
+  });
+})();
+
+/* ===== مرحلة: قواعد الشطرنج (إنفوجرافيك) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'skills'; })[0];
+  if (!f || f.__chessRules) return;
+  f.__chessRules = true;
+  var T = 'قواعد الشطرنج';
+  var pi = f.phases.length;
+  var items = [
+    ['الغرض من اللعبة',
+      'الهدف إنك تحط ملك الخصم في تهديد مباشر ما يقدرش يهرب منه. اللي يعمل ده الأول يكسب المباراة.'],
+    ['الرقعة والإعداد',
+      'الرقعة 64 مربع (8 صفوف × 8 أعمدة)، الصفوف بأرقام من 1 لـ 8 والأعمدة بحروف من a لـ h. كل لاعب بيبدأ بـ16 قطعة: ملك، ملكة، فيلين، حصانين، قلعتين، و8 جنود. الملكة بتتحط على المربع اللي من لونها، والأبيض بيبدأ أول.'],
+    ['الجندي (Pawn)',
+      'قيمته نقطة واحدة، وهو أضعف قطعة. بيتحرك خطوة واحدة للأمام، وأول نقلة ليه ممكن خطوتين. بيضرب قطعة الخصم بشكل قطري قدامه، وعمره ما بيرجع لورا.'],
+    ['الحصان (Knight)',
+      'قيمته 3 نقاط. حركته على شكل حرف L: مربعين في اتجاه، ومربع في اتجاه تاني. أهم ميزة فيه إنه بيقفز فوق أي قطعة في طريقه.'],
+    ['الفيل (Bishop)',
+      'قيمته 3 نقاط. بيتحرك قطريا لأي عدد من المربعات الفاضية، وبيفضل طول اللعبة على نفس لون المربعات اللي بدأ عليها.'],
+    ['القلعة (Rook)',
+      'قيمتها 5 نقاط. بتتحرك أفقي أو عمودي لأي عدد من المربعات الفاضية.'],
+    ['الملكة (Queen)',
+      'قيمتها 9 نقاط، وهي أقوى قطعة على الرقعة. بتتحرك أفقي وعمودي وقطري لأي عدد من المربعات الفاضية.'],
+    ['الملك (King)',
+      'أهم قطعة في اللعبة. بيتحرك في أي اتجاه لكن مربع واحد بس في النقلة. لو ملكك اتأسر تبقى خسرت، عشان كده لازم تحميه.'],
+    ['التبييت (Castling)',
+      'نقلة واحدة بتحرك الملك والقلعة مع بعض: الملك بيتحرك مربعين ناحية القلعة، والقلعة بتعدّي عليه وتقف على المربع اللي جنبه. شروطها: مفيش قطع بين الملك والقلعة، والملك والقلعة ما اتحركوش قبل كده، والملك مش تحت كش ومش بيعدّي على مربع تحت هجوم.'],
+    ['الأكل بالمرور (En passant)',
+      'لو جندي الخصم عدّى مربعين في أول نقلة ليه ووقف جنب جنديك، تقدر تأكله كأنه عدّى مربع واحد بس. لازم تنفّذها في النقلة اللي بعدها على طول، وإلا الحق بيروح.'],
+    ['كش وكش مات (Check / Checkmate)',
+      'الكش: ملكك تحت هجوم. الكش مات: ملكك تحت هجوم ومفيش أي نقلة تنقذه، وساعتها اللعبة بتخلص.'],
+    ['التعادل (Draw)',
+      'خمس طرق للتعادل: 1) اتفاق الطرفين. 2) الجمود (Stalemate): اللاعب اللي عليه الدور مش عنده أي نقلة قانونية وملكه مش تحت كش. 3) تكرار نفس الوضعية 3 مرات. 4) قاعدة الخمسين نقلة من غير أكل ولا حركة جندي. 5) القطع غير الكافية (زي ملك ضد ملك).']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'skills:' + pi + ':' + si, fieldId: 'skills', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «قواعد الشطرنج»: الغرض، الإعداد، حركة وقيمة كل قطعة، التبييت، الأكل بالمرور، الكش مات، وطرق التعادل. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/chess-rules-poster.webp', w: 736, h: 1036,
+      alt: 'إنفوجرافيك عربي: قواعد الشطرنج — القطع وحركتها وقيمتها',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مرحلة: أنواع الهجمات السيبرانية (إنفوجرافيك) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__cyberAttacks) return;
+  f.__cyberAttacks = true;
+  var T = 'أنواع الهجمات السيبرانية';
+  var pi = f.phases.length;
+  var items = [
+    ['التصيد الاحتيالي (Phishing)',
+      'محاولة خداع المستخدم برسائل أو مواقع مزيفة، عشان يسلّم بيانات حساسة زي كلمات المرور أو معلومات البطاقة البنكية. الحماية: راجع المرسل قبل أي لينك، ومتكتبش بياناتك من لينك جالك في رسالة.'],
+    ['الهندسة الاجتماعية (Social Engineering)',
+      'التلاعب بالعامل البشري نفسه: المهاجم بيكسب ثقة الشخص ويدّعي إنه جهة موثوقة، عشان يوصل لصلاحيات مش من حقه. الحماية: أي طلب صلاحيات أو بيانات يتحقق منه من قناة تانية، مش من نفس الرسالة.'],
+    ['البرمجيات الخبيثة (Malware)',
+      'برامج ضارة بتشمل الفيروسات وأحصنة طروادة والديدان، وبتتستخدم للتجسس أو التخريب أو سرقة البيانات. الحماية: نزّل البرامج من مصدرها الرسمي، وخلي نظام التشغيل والبرامج محدّثين.'],
+    ['برامج الفدية (Ransomware)',
+      'الهجوم بيعتمد على تشفير ملفات الضحية وابتزازه ماليًا مقابل إعادة الوصول ليها. الحماية: نسخة احتياطية منفصلة عن الجهاز، ومتفتحش مرفقات مش متوقعة.'],
+    ['هجمات الحرمان من الخدمة (DDoS)',
+      'إغراق الخوادم أو الشبكات بعدد هائل من الطلبات، عشان الخدمة تتعطّل أو الموقع يقف عن العمل. الحماية: طبقة حماية على مستوى الشبكة زي أنظمة تصفية الترافيك وخدمات الحماية السحابية.'],
+    ['الهجمات على تطبيقات الويب (Web Attack)',
+      'استغلال ثغرات في تطبيقات الويب زي SQL Injection أو XSS، لاختراق الموقع وسرقة البيانات. الحماية: التحقق من كل مدخلات المستخدم، وتحديث المكتبات، واختبار التطبيق بانتظام.'],
+    ['استغلال الثغرات الأمنية (Exploits)',
+      'استهداف ثغرات في أنظمة أو برامج مش محدّثة، لاختراقها والسيطرة عليها. الحماية: تحديث الأنظمة أول ما التحديث ينزل، ومتابعة نشرات الثغرات.'],
+    ['الهجمات السحابية (Cloud Attack)',
+      'استغلال أخطاء الإعداد أو ضعف الضوابط الأمنية في بنية الحوسبة السحابية، للوصول لبيانات وخدمات مش المفروض تتفتح. الحماية: مراجعة إعدادات الصلاحيات والتخزين، وتفعيل المصادقة متعددة العوامل.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'cyber:' + pi + ':' + si, fieldId: 'cyber', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «خريطة الهجمات السيبرانية»: 8 أنواع هجوم، كل نوع بتعريفه وسطر حماية عملي. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/cyber-attacks-poster.webp', w: 736, h: 920,
+      alt: 'إنفوجرافيك عربي: خريطة الهجمات السيبرانية — أنواع الهجمات',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مرحلة: أدوات المطور (إنفوجرافيك 61 أداة) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'programming'; })[0];
+  if (!f || f.__devTools) return;
+  f.__devTools = true;
+  var T = 'أدوات المطور';
+  var pi = f.phases.length;
+  var items = [
+    ['اختبار التحمل (Load Testing)',
+      'بتستخدمه عشان تعرف السيرفر بيستحمل كام مستخدم قبل ما يقع: JMeter و Gatling و SoapUI و Locust. بتولّد مستخدمين وهميين وتقيس زمن الرد تحت ضغط.'],
+    ['تحليل الكود (Code Analysis)',
+      'بتفحص جودة الكود ومشاكله قبل الـ review: SonarQube و CheckStyle و CodeClimate و PMD. بتطلعلك كود مكرر، تعقيد زيادة، وثغرات محتملة.'],
+    ['اختبار الـ API (API Testing)',
+      'بتجرّب الـ endpoints من غير واجهة: Postman و Testfully و Insomnia و Karate. بتبعت الطلبات وتشوف الردود وتكتب اختبارات عليها.'],
+    ['نماذج التصميم (Prototyping)',
+      'بتصمّم الواجهة وتجرّبها قبل ما يتكتب كود: Figma و Adobe XD و Sketch و Zeplin. التصميم بيوصل للمطوّر بمقاسات ومسافات محددة.'],
+    ['الأمان (Security)',
+      'أدوات فحص واختبار أمني: Wireshark لتحليل الترافيك، Nmap لمسح الشبكة والبورتات، Nessus لفحص الثغرات، Metasploit لاختبار الاختراق. تُستخدم على أنظمة تملكها أو مأذون لك باختبارها.'],
+    ['التحكم عن بعد (Remote Desktop)',
+      'بتوصل لجهاز تاني من مكانك: AnyDesk و Splashtop و RemotePC و Remmina. مفيدة للسيرفرات وللدعم الفني.'],
+    ['إدارة قواعد البيانات (Database Management)',
+      'برامج بتفتح القاعدة وتشتغل عليها من غير ما تكتب أوامر: DBeaver و Azure Data Studio و Robo3T و Navicat. DBeaver و Navicat بيشتغلوا مع أكتر من نوع، و Robo3T لـ MongoDB.'],
+    ['حماية الكود (Obfuscation)',
+      'أدوات بتصعّب قراءة الكود بعد البناء: ProGuard و JScrambler و Dotfuscator و DexGuard. بتغيّر أسماء المتغيرات والدوال عشان التطبيق ما يتفككش بسهولة.'],
+    ['عرض البيانات (Data Visualization)',
+      'بتحوّل الداتا لداشبورد وتقارير: Power BI و Tableau و Sisense و Looker. بتوصل بالقاعدة وتبني منها رسومات وفلترة.'],
+    ['الترجمة (Localization)',
+      'بتدير ملفات لغات التطبيق والترجمة مع الفريق: Transifex و Crowdin و POEditor و Phrase. بتطلع ملفات جاهزة لكل لغة.'],
+    ['المتاجر الإلكترونية (E-Commerce)',
+      'منصات متاجر جاهزة على الويب: WooCommerce (إضافة على ووردبريس) و PrestaShop و Magento و NopCommerce.'],
+    ['سيرفر وهمي للـ API (API Mock)',
+      'بيديك سيرفر وهمي يرد على الطلبات قبل ما الباك إند يخلص: WireMock و MockServer و JSON Server و FakeRest. بيخلي الواجهة تشتغل من غير انتظار.'],
+    ['الاختبار المستمر (Continuous Testing)',
+      'تشغيل الاختبارات تلقائي مع كل تعديل: Selenium و BrowserStack و Cypress و Scrapy. Selenium و Cypress لاختبار الويب، BrowserStack لتشغيل الاختبار على أجهزة ومتصفحات حقيقية، و Scrapy أداة كشط بيانات (مذكورة في البوستر معاهم).'],
+    ['شات بوت (ChatBot)',
+      'بناء بوت محادثة وتدريبه: Rasa و Botium و Wit.ai و DeepPavlov. Rasa و DeepPavlov مفتوحين المصدر، و Wit.ai خدمة من Meta.'],
+    ['VPN وبروكسي (VPN & Proxy)',
+      'تأمين الاتصال أو تغيير مساره: OpenVPN و ShadowSocks و V2Ray و Tor. OpenVPN للتشفير، و Tor لتصفح مجهول، و V2Ray و ShadowSocks أدوات بروكسي.'],
+    ['عملاء الـ API (API Clients)',
+      'أوامر وبرامج بتبعت طلبات HTTP من التيرمنال أو الكود: cURL و HTTPie و Wget و Rest-Assured. cURL و Wget موجودين في أغلب الأنظمة، و Rest-Assured مكتبة اختبار للـ API في Java.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'programming:' + pi + ':' + si, fieldId: 'programming', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «61 أداة للمطورين»: 16 فئة، وكل خطوة فيها الأدوات اللي في الفئة وبتتستخدم في إيه. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/dev-tools-poster.webp', w: 736, h: 1143,
+      alt: 'إنفوجرافيك عربي: 61 أداة للمطورين لتحسين أدائك كمبرمج',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مرحلة: أوامر لينكس (إنفوجرافيك) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__linuxCmds) return;
+  f.__linuxCmds = true;
+  var T = 'أوامر لينكس';
+  var pi = f.phases.length;
+  var items = [
+    ['الملفات والمجلدات (File & Directory)',
+      'ls بيسرد الملفات، pwd بيطبع مسارك الحالي، cd بيتنقّل بين المجلدات، mkdir بينشئ مجلد، touch بينشئ ملف فاضي أو بيحدّث توقيته، cp بينسخ، mv بينقل أو بيعيد تسمية، rm بيحذف. البوستر مكتوب فيه mdir، والأقرب إنها rmdir اللي بتحذف مجلد فاضي.'],
+    ['عرض وتحرير الملفات (File Viewing & Editing)',
+      'cat بيطبع محتوى ملف صغير، less و more بيتصفّحوا ملف طويل صفحة صفحة، nano و vim و gedit محرّرات نصوص: nano و vim جوه التيرمنال، و gedit بواجهة رسومية.'],
+    ['إدارة العمليات (Process Management)',
+      'ps بيعرض العمليات الشغالة، top و htop مراقبة حية للعمليات واستهلاك المعالج والذاكرة، kill بيوقف عملية بالـ PID، killall بيوقف بالاسم، pstree بيرسم شجرة العمليات.'],
+    ['معلومات النظام (System Information)',
+      'uname معلومات النظام والكيرنل، df المساحة على الأقراص، du حجم المجلدات، free الذاكرة، lscpu تفاصيل المعالج، lshw قايمة العتاد، و lsb/k المقصود بيها lsb_release لإصدار التوزيعة.'],
+    ['المستخدمين والمجموعات (User & Group)',
+      'passwd بتغيّر كلمة السر، useradd و userdel لإضافة وحذف مستخدم، usermod لتعديل بيانات مستخدم، groupadd و groupdel للمجموعات، groups بتعرض مجموعات المستخدم، و id بيعرض الـ uid والـ gid بتوعه.'],
+    ['الشبكة (Network Configuration & Monitoring)',
+      'ifconfig (مكتوبة في البوستر #config) بتعرض إعدادات الشبكة، والبديل الحديث ip، ping بيختبر الوصول، netstat و ss بيعرضوا الاتصالات والبورتات، traceroute بيرسم مسار الحزم، ssh اتصال بسيرفر، و scp (مكتوبة ssc) بتنقل ملفات عبر SSH.'],
+    ['إدارة الحزم (Package Management)',
+      'apt-get و apt لدبيان وأوبونتو، yum و dnf لريد هات وفيدورا، rpm و dpkg لإدارة الحزم على مستوى أوطى، snap للحزم المعزولة، و ryper في البوستر المقصود بيها zypper بتاعة openSUSE.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'cyber:' + pi + ':' + si, fieldId: 'cyber', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «أوامر لينكس المهمة»: 7 مجموعات، وكل خطوة فيها الأوامر ومعناها في سطر. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/linux-cmds-poster.webp', w: 1013, h: 1134,
+      alt: 'إنفوجرافيك إنجليزي: Important Linux Commands — مجموعات الأوامر',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مرحلة: صلاة الجنازة ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'islam'; })[0];
+  if (!f || f.__janazah) return;
+  f.__janazah = true;
+  var T = 'صلاة الجنازة';
+  var pi = f.phases.length;
+  var items = [
+    ['تعريف الصلاة',
+      'صلاة الجنازة هي صلاة تتكون من أربع تكبيرات، بدون ركوع أو سجود.'],
+    ['التكبير الأول',
+      'بعد تكبيرة الإحرام تُقرأ سورة الفاتحة.'],
+    ['التكبير الثاني',
+      'تُقرأ الصلاة الإبراهيمية (اللهم صل على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم...).'],
+    ['التكبير الثالث',
+      'الدعاء للمسلمين: «اللهم اغفر لحينا وميتنا وشاهدنا وغائبنا وصغيرنا وكبيرنا وذكرنا وأنثانا، اللهم من أحييته منا فأحيه على الإسلام، ومن توفيته منا فتوفه على الإيمان».'],
+    ['التكبير الرابع',
+      'الدعاء للميت.'],
+    ['التسليم',
+      'بعد التكبير الرابع تأتي التسليمة، وبكده تخلص الصلاة. (التسليم مش مذكور في البوستر، وهو ثابت في صفة الصلاة.)']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'islam:' + pi + ':' + si, fieldId: 'islam', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «صلاة الجنازة»: الأربع تكبيرات وإيه اللي بيتقال في كل واحدة. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/janazah-poster.webp', w: 1080, h: 727,
+      alt: 'إنفوجرافيك عربي: صلاة الجنازة — التكبيرات الأربع',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مرحلة: ترتيب تنفيذ استعلام SQL ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'programming'; })[0];
+  if (!f || f.__sqlOrder) return;
+  f.__sqlOrder = true;
+  var T = 'ترتيب تنفيذ استعلام SQL';
+  var pi = f.phases.length;
+  var items = [
+    ['FROM و JOIN',
+      'الكمبيوتر بيبدأ بجيب الجداول ويضمّها. الفرق: أنت بتكتب SELECT في أول السطر، لكن التنفيذ بيبدأ من الجداول نفسها.'],
+    ['ON',
+      'شرط الربط بين الجدولين (زي t1.column_a = t2.column_a) بيتنفّذ مع الـ JOIN، قبل أي فلترة. الفرق: بتكتبه بعد JOIN في السطر، وبيتنفّذ في نفس مرحلتها.'],
+    ['WHERE',
+      'بيفلتر الصفوف قبل التجميع، وبينفّذ بعد ما الجداول تتضم. الفرق: مكتوب في وسط الاستعلام، لكنه من أوائل الخطوات تنفيذًا.'],
+    ['GROUP BY',
+      'بيجمّع الصفوف في مجموعات على أساس عمود. الفرق: بيحصل بعد الفلترة، فالفلترة بتقلّل عدد الصفوف اللي هتتجمّع.'],
+    ['HAVING',
+      'بيفلتر المجموعات بعد التجميع، مش الصفوف. الفرق: WHERE بتشتغل على الصفوف، و HAVING على ناتج GROUP BY، عشان كده HAVING بتقدر تستخدم دوال تجميع زي COUNT.'],
+    ['SELECT',
+      'اختيار الأعمدة وتنفيذ الدوال (COUNT و SUM وغيرها) وبناء الناتج. الفرق: هي أول كلمة بتكتبها، لكنها بتتنفّذ بعد الفلترة والتجميع.'],
+    ['ORDER BY',
+      'ترتيب النتيجة النهائية تصاعدي أو تنازلي. الفرق: بيشتغل على الناتج اللي طلع من SELECT، فبتقدر ترتّب باسم العمود أو بالـ alias.'],
+    ['LIMIT',
+      'تحديد عدد الصفوف اللي ترجع. الفرق: آخر خطوة، وبتتنفّذ بعد الترتيب، عشان كده LIMIT من غير ORDER BY بيرجّع صفوف مش مضمون ترتيبها.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'programming:' + pi + ':' + si, fieldId: 'programming', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «SQL Query Logical Order»: الترتيب اللي الكمبيوتر بينفّذ بيه الاستعلام (FROM و JOIN ثم ON ثم WHERE ثم GROUP BY ثم HAVING ثم SELECT ثم ORDER BY ثم LIMIT)، والفرق بينه وبين الترتيب اللي بتكتب بيه. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/sql-order-poster.webp', w: 1080, h: 1268,
+      alt: 'إنفوجرافيك إنجليزي: SQL Query Logical Order — ترتيب تنفيذ الاستعلام',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مرحلة: أدوات رسم المخططات بالكود ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'programming'; })[0];
+  if (!f || f.__diagramsCode) return;
+  f.__diagramsCode = true;
+  var T = 'أدوات رسم المخططات بالكود';
+  var pi = f.phases.length;
+  var items = [
+    ['Diagrams (بايثون)',
+      'مكتبة بايثون بترسم مخططات البنية التحتية بالكود. الاستخدام: تكتب الكود في ملف بايثون وتشغّله فيطلعلك صورة PNG. اللغة: Python.'],
+    ['Mermaid (نص جوه markdown)',
+      'بتكتب المخطط كنص جوه ملف markdown أو README، و GitHub و Notion بيرسموه تلقائي. اللغة: صيغة Mermaid النصية (flowchart و sequence و class...).'],
+    ['Markmap (خريطة ذهنية من markdown)',
+      'بتحوّل ملف markdown لعناصر تفاعلية على شكل خريطة ذهنية، بالعناوين والمستويات. اللغة: Markdown عادي.'],
+    ['محررات ASCII',
+      'رسم المخططات بحروف وأسهم من الكيبورد جوه أي محرر نصوص أو تعليق كود. اللغة: نص ASCII بس، من غير أي أداة.'],
+    ['PlantUML (UML و AWS)',
+      'بتكتب وصف المخطط بجمل بسيطة وتطلع UML أو مخططات سحابية جاهزة لمكتبات AWS و Azure. اللغة: صيغة PlantUML النصية.'],
+    ['Go-Diagrams (Go)',
+      'مكتبة Go بترسم مخططات البنية والخدمات بالكود، ومفيدة لو فريقك بيشتغل بـ Go. اللغة: Go.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'programming:' + pi + ':' + si, fieldId: 'programming', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «Diagrams as Code»: ست أدوات بترسم المخططات بالكود، وكل خطوة فيها الأداة واستخدامها ولغة الكتابة. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/diagrams-code-poster.webp', w: 1050, h: 1280,
+      alt: 'إنفوجرافيك إنجليزي: Diagrams as Code — أدوات رسم المخططات بالكود',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مرحلة: اللغات المطلوبة في كل مجال ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'skills'; })[0];
+  if (!f || f.__sectorSkills) return;
+  f.__sectorSkills = true;
+  var T = 'اللغات المطلوبة في كل مجال';
+  var pi = f.phases.length;
+  var items = [
+    ['مهندس برمجيات (Software Engineer)',
+      'C++: للأداء العالي والأنظمة. Java: للأنظمة الكبيرة وخدمات الويب. Python: للسكربتات والأتمتة. JavaScript: للواجهات والويب.'],
+    ['تطوير الويب (Web Dev)',
+      'HTML: هيكل الصفحة. CSS: التنسيق والشكل. JavaScript: التفاعل في المتصفح. Python: للباك إند (زي Django و Flask).'],
+    ['تطبيقات الموبايل (App Dev)',
+      'Java: لتطبيقات أندرويد. Kotlin: اللغة الرسمية الحديثة لأندرويد. Swift: لتطبيقات iOS. React Native: كود واحد لأندرويد و iOS بـ JavaScript.'],
+    ['تطوير الألعاب (Game Dev)',
+      'C++: محركات الألعاب والأداء. C#: السكربتات في Unity. Java: ألعاب أندرويد. Unreal: محرك ألعاب بيستخدم C++ و Blueprints.'],
+    ['الذكاء الاصطناعي وعلوم البيانات (AI/ML & Data Science)',
+      'Python: المكتبات الأساسية زي NumPy و Pandas. Java: أنظمة البيانات الكبيرة. Julia: حسابات عددية سريعة. Haskell: أساس وظيفي بيساعد تفهم المنطق.'],
+    ['الأمن السيبراني (Cyber Security)',
+      'Linux: نظام التشغيل اللي بتشتغل عليه الأدوات. Networking: فهم الشبكات ضروري للتحليل والدفاع. Social: الهندسة الاجتماعية والتوعية. C++: لفهم البرامج والثغرات على مستوى أوطى.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'skills:' + pi + ':' + si, fieldId: 'skills', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «Skills Required for Different Sectors»: اللغات المطلوبة في 6 مجالات، وكل لغة بتتستخدم في إيه. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/sector-skills-poster.webp', w: 1024, h: 1536,
+      alt: 'إنفوجرافيك إنجليزي: Skills Required for Different Sectors — لغات كل مجال',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مرحلة: خريطة الصلاة ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'islam'; })[0];
+  if (!f || f.__salahMap) return;
+  f.__salahMap = true;
+  var T = 'خريطة الصلاة';
+  var pi = f.phases.length;
+  var items = [
+    ['شروط الصلاة (9)',
+      'الإسلام، العقل، التمييز، الطهارة من النجاسة، الطهارة من الحدث، دخول الوقت، ستر العورة، استقبال القبلة، النية.'],
+    ['أركان الصلاة (14)',
+      'القيام مع القدرة، تكبيرة الإحرام، قراءة الفاتحة، الركوع، الرفع والاعتدال بعد الركوع، السجود على سبع أعضاء، الرفع من السجود، الجلسة بين السجدتين، الطمأنينة في الأركان، الترتيب والموالاة، التشهد الأخير، الصلاة على النبي والصلوات الإبراهيمية، الجلوس للتشهد الأخير، التسليمتان.'],
+    ['واجبات الصلاة (8)',
+      'جميع التكبيرات عدا تكبيرة الإحرام فهي ركن، قول «سمع الله لمن حمده»، قول «ربنا ولك الحمد»، «سبحان ربي العظيم» في الركوع، «سبحان ربي الأعلى» في السجود، «رب اغفر لي» بين السجدتين، التشهد الأول، الجلوس للتشهد الأول.'],
+    ['مبطلات الصلاة (7)',
+      'الكلام العمد مع الذكر والعلم، الضحك، الأكل والشرب، انكشاف العورة عمدًا، الانحراف عن القبلة كثيرًا، العبث المتوالي، انتقاض الطهارة.'],
+    ['سنن الصلاة',
+      'دعاء الاستفتاح، وقراءة سورة بعد الفاتحة، وقول «سبحان ربي العظيم» ثلاثًا في الركوع، و«سبحان ربي الأعلى» ثلاثًا في السجود، والدعاء بعد التشهد.'],
+    ['مكروهات الصلاة',
+      'كثرة الالتفات، ورفع البصر إلى السماء، وافتراش الذراعين في السجود، والدخول في الصلاة مع مدافعة البول أو الغائط أو النوم، وحضور طعام يشتهيه. (البوستر مطبوع فيه كلام غير واضح في السطر ده، فدي قراءة قريبة من المكتوب.)']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'islam:' + pi + ':' + si, fieldId: 'islam', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «خريطة الصلاة»: الشروط والأركان والواجبات والمبطلات والسنن والمكروهات. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/salah-map-poster.webp', w: 948, h: 1249,
+      alt: 'إنفوجرافيك عربي: خريطة الصلاة — الشروط والأركان والواجبات والمبطلات',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مرحلة: صلاة الخسوف ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'islam'; })[0];
+  if (!f || f.__khusuf) return;
+  f.__khusuf = true;
+  var T = 'صلاة الخسوف';
+  var pi = f.phases.length;
+  var items = [
+    ['حكمها',
+      'سنة نبوية.'],
+    ['عدد ركعاتها',
+      'ركعتان، في كل ركعة قيامان وركوعان وسجودان.'],
+    ['طريقة الصلاة — الركعة الأولى',
+      '1) تكبيرة الإحرام وقراءة الفاتحة وسورة طويلة. 2) الركوع والتسبيح. 3) القيام «سمع الله لمن حمده» و«ربنا ولك الحمد» ثم قراءة الفاتحة وسورة طويلة غير الأولى. 4) الركوع مرة أخرى والتسبيح. 5) القيام «سمع الله لمن حمده» و«ربنا ولك الحمد». 6) السجدة الأولى. 7) الجلوس بين السجدتين. 8) السجدة الثانية. 9) القيام للركعة الثانية.'],
+    ['الركعة الثانية',
+      'نفس الركعة الأولى مع اختلاف السور، وفي الآخر الجلوس للتشهد والسلام.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'islam:' + pi + ':' + si, fieldId: 'islam', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «كيف تؤدي صلاة الخسوف؟»: الحكم، عدد الركعات، وطريقة الصلاة. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/khusuf-poster.webp', w: 767, h: 900,
+      alt: 'إنفوجرافيك عربي: كيف تؤدي صلاة الخسوف — الركعتان وطريقة الصلاة',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مرحلة: كروت الشاشة — تير ليست ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'skills'; })[0];
+  if (!f || f.__gpuTier) return;
+  f.__gpuTier = true;
+  var T = 'كروت الشاشة: تير ليست';
+  var pi = f.phases.length;
+  var items = [
+    ['إزاي تقرا التير ليست',
+      'المستويات نسبية جوه كل جيل، مش مقارنة مباشرة بين الأجيال: مثال، 4060 واقف في مستوى أقل من 2080 في البوستر، مع إن أداءه أعلى منها. و«Not buy» معناها سعر مبالغ فيه أو كارت قديم، مش إن الكارت سيئ.'],
+    ['RTX 20XX',
+      'Not buy: 2060. Bad: 2060S و 2070S. Normal: 2070 و 2080 و 2080S. Good: 2080Ti.'],
+    ['RTX 30XX',
+      'Not buy: 3050. Bad: 3060 و 3060Ti. Good: 3070 و 3070Ti. Top: 3080 و 3080Ti و 3090 و 3090Ti.'],
+    ['RTX 40XX',
+      'Bad: 4060. Normal: 4060Ti و 4070. Good: 4070S و 4070Ti و 4070Ti S و 4080. Top: 4080S و 4090.'],
+    ['RTX 50XX',
+      'Bad: 5050. Normal: 5060 و 5060Ti. Good: 5070 و 5070Ti و 5080. Top: 5090.'],
+    ['TITAN RTX',
+      'Not buy: TITAN RTX.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'skills:' + pi + ':' + si, fieldId: 'skills', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'إنفوجرافيك «Tier list GPU Nvidia»: كروت انفيديا من 20XX لـ 50XX والتيتان، مقسّمة على 5 مستويات. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/gpu-tier-poster.webp', w: 1080, h: 1080,
+      alt: 'إنفوجرافيك إنجليزي: Tier list GPU Nvidia — مستويات كروت الشاشة',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== مراجع سريعة: اختصارات Excel ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var q = D.quickRefs;
+  if (!q || !q.refs || q.__excel) return;
+  q.__excel = true;
+  var C = ['الاختصار', 'وظيفته'];
+  var cards = [
+    ['excel-edit', 'اختصارات Excel — التحرير', 'الأربع عمليات الأساسية على الخلايا.', [
+      ['Ctrl + C', 'نسخ'], ['Ctrl + X', 'قص'], ['Ctrl + V', 'لصق'],
+      ['Ctrl + Z', 'تراجع'], ['Ctrl + Y', 'إعادة آخر إجراء']]],
+    ['excel-move', 'اختصارات Excel — التحرير والتنقل', 'الحركة جوه الشيت من غير ما تسكرول بالماوس.', [
+      ['Ctrl + الأسهم', 'الانتقال لأبعد خلية ممتلئة في الاتجاه'],
+      ['Ctrl + Home', 'الانتقال لأول خلية (A1)'],
+      ['Ctrl + End', 'الانتقال لآخر خلية مستخدمة'],
+      ['Page Up / Page Down', 'التحرك صفحة لأعلى أو لأسفل'],
+      ['Alt + Page Up / Page Down', 'التحرك صفحة يمين أو يسار']]],
+    ['excel-select', 'اختصارات Excel — التحديد', 'تحديد نطاقات كبيرة في ثانية.', [
+      ['Ctrl + Shift + الأسهم', 'تحديد حتى آخر خلية ممتلئة في الاتجاه'],
+      ['Shift + Space', 'تحديد صف كامل'],
+      ['Ctrl + Space', 'تحديد عمود كامل'],
+      ['Ctrl + A', 'تحديد الجدول الحالي أو الورقة كلها'],
+      ['Ctrl + Shift + L', 'تشغيل / إلغاء الفلتر']]],
+    ['excel-format', 'اختصارات Excel — التنسيق والعرض', 'تنسيق سريع من غير ما تفتح القوائم.', [
+      ['Ctrl + B', 'تنسيق غامق (Bold)'],
+      ['Ctrl + I', 'تنسيق مائل (Italic)'],
+      ['Ctrl + U', 'خط تحت النص (Underline)'],
+      ['Ctrl + 1', 'فتح إعدادات تنسيق الخلايا'],
+      ['Alt + Enter', 'إدخال سطر جديد داخل نفس الخلية']]]
+  ];
+  var refs = cards.map(function (c) {
+    return { id: c[0], kind: 'keys', title: c[1], sub: c[2], cols: C, rows: c[3] };
+  });
+  var at = q.refs.findIndex(function (r) { return r.id === 'windows-shortcuts'; });
+  if (at < 0) at = q.refs.length - 1;
+  q.refs.splice.apply(q.refs, [at + 1, 0].concat(refs));
+})();
+
+/* ===== مراجع سريعة: أوامر Run ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var q = D.quickRefs;
+  if (!q || !q.refs || q.__runcmds) return;
+  q.__runcmds = true;
+  var ref = {
+    id: 'run-commands',
+    kind: 'keys',
+    title: 'أوامر Run',
+    sub: 'أوامر تكتبها في نافذة Run (Win + R). صحّحنا شرح البوستر: debug مش لعرض كارت الشاشة، وmsiexec مش معلومات عن ويندوز، وcliconfg خاصة بشبكة SQL Server. شيلنا icwscript وimgstart وTips.txt لأنهم مش أوامر ويندوز قياسية.',
+    cols: ['الأمر', 'اللي بيعمله'],
+    rows: [
+      ['dxdiag', 'تقرير كامل بمواصفات الجهاز وكارت الشاشة والصوت (DirectX Diagnostic)'],
+      ['cleanmgr', 'أداة تنظيف القرص: تمسح ملفات مش محتاجها وتفضّي مساحة'],
+      ['%temp%', 'بيفتح مجلد الملفات المؤقتة — هو مش بيمسح، أنت بتمسح اللي جواه'],
+      ['regedit', 'محرر الريجستري — تعديله محتاج صلاحيات أدمن وخطر لو مش عارف بتعمل إيه'],
+      ['calc', 'الآلة الحاسبة'],
+      ['msconfig', 'إعدادات بدء التشغيل: تتحكم في البرامج والخدمات اللي بتشتغل مع الويندوز'],
+      ['chkdsk', 'فحص وإصلاح أخطاء القرص (بدل scandisk القديمة اللي اتشالت من ويندوز الحديث)'],
+      ['cmd', 'موجه الأوامر (Command Prompt)'],
+      ['defrag', 'إلغاء تفتيت القرص لتحسين سرعة القراءة'],
+      ['taskmgr', 'مدير المهام: تشوف البرامج والعمليات الشغالة (البوستر كتبها taskman والصح taskmgr)'],
+      ['pbrush', 'برنامج الرسام Paint (الاسم الجديد mspaint)'],
+      ['hwinfo /ui', 'مش أمر ويندوز — بيفتح برنامج HWiNFO لو كان مثبت، وهو اللي بيعمل تقرير تفصيلي للهاردوير'],
+      ['sysedit', 'محرر ملفات النظام القديم — مش موجود في ويندوز 10 و11'],
+      ['msiexec', 'مش معلومات عن ويندوز: ده مشغل حزم MSI، استخدامه msiexec /i ملف.msi لتثبيت برنامج'],
+      ['sfc /scannow', 'فحص وإصلاح ملفات النظام التالفة — لازم تفتح cmd كأدمن'],
+      ['mobsync', 'مزامنة الملفات في وضع Offline Files — موجود في بعض إصدارات ويندوز بس'],
+      ['cliconfg', 'إعدادات شبكة عميل SQL Server (مش إعدادات شبكة عامة)'],
+      ['ftp', 'عميل FTP سطري للاتصال بسيرفرات الملفات'],
+      ['dvdplay', 'مشغل الفيديو القديم بتاع Windows Media Player — مش موجود في ويندوز 10 و11'],
+      ['recent', 'بيفتح مجلد آخر الملفات اللي فتحتها (نفس فكرة irecent)']
+    ]
+  };
+  var at = q.refs.findIndex(function (r) { return r.id === 'windows-shortcuts'; });
+  if (at < 0) at = q.refs.length - 1;
+  q.refs.splice(at + 1, 0, ref);
+})();
+
+/* ===== مرحلة: Honeypot ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__honeypot) return;
+  f.__honeypot = true;
+  var T = 'Honeypot';
+  var pi = f.phases.length;
+  var items = [
+    ['يعني إيه Honeypot',
+      'Honeypot نظام وهمي معمول مخصوص إنه يتخترق. بتبان للهاكر كهدف سهل (سيرفر قديم، خدمة مكشوفة، بيانات شكلها مهم) وهي في الحقيقة مش شغالة في الإنتاج ولا فيها بيانات حقيقية، وكل حركة عليها متسجلة ومراقبة.'],
+    ['إزاي بيشتغل كفخ',
+      'المهاجم بيدخل من الإنترنت ويلاقي الهدف السهل فيروح عليه بدل ما يضرب السيرفرات الحقيقية. كل خطوة بيعملها بتتسجل: الأوامر، الملفات اللي بيحاول يفتحها، الثغرة اللي استخدمها، والأدوات اللي نزّلها. الفكرة مش إنك تمنعه، الفكرة إنك تشوفه وتفهم أسلوبه قبل ما يوصل لحاجة مهمة.'],
+    ['بره الشبكة وجوه الشبكة',
+      'في المخطط فيه Honeypot بره جنب الفايروول: ده بيستقبل المسح والهجمات العامة الجاية من الإنترنت، وبيشتري لك وقت وتنبيه بدري. وفيه Honeypot تاني جوه الشبكة الداخلية جنب سيرفرات Mail و DNS و Web: ده بيشتغل لو حد عدّى الفايروول، فبيقولك إن في حد جوه الشبكة بيتحرك، وده أخطر وأهم نوع لأنه بيكشف الاختراق الداخلي.'],
+    ['اللي فريق الأمن بيتعلمه منه',
+      'من الـ Honeypot بتطلع: أساليب الهجوم والثغرات المستهدفة، عناوين وأدوات المهاجم، والتوقيت اللي بيشتغل فيه. وبتستخدم البيانات دي في تحديث قواعد الفايروول والـ IDS، وسد الثغرات، وتدريب الفريق على سيناريو حقيقي. تحذير: الـ Honeypot لازم يكون معزول (segment لوحده) ومفيهوش أي بيانات حقيقية، وإلا يبقى مدخل للمهاجم على شبكتك.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: [],
+      id: 'cyber:' + pi + ':' + si, fieldId: 'cyber', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'مخطط Honeypot: المهاجم داخل من الإنترنت، فخ بره جنب الفايروول، وشبكة داخلية فيها Mail و DNS و Web وسيرفرات وفخ تاني جوه. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/honeypot-poster.webp', w: 1080, h: 609,
+      alt: 'مخطط إنجليزي: Honeypot — Attacker من الإنترنت، Firewall، Honeypot بره وجوه الشبكة الداخلية',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== صنّاع المحتوى: قنوات البوستر (تسويق / تصميم / برمجة / تجارة إلكترونية / مونتاج) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  if (D.__posterCreators) return;
+  D.__posterCreators = true;
+  var YT = 'https://www.youtube.com/';
+  function mk(name, ar, handle, sec, desc) {
+    return { name: name, ar: !!ar, logo: '', links: [{ p: 'يوتيوب', u: YT + handle }], sec: sec, desc: desc };
+  }
+  var ADD = {
+    marketing: [
+      mk('Ehab Mesallum — د. إيهاب مسلم', 1, '@ehabmes', 'تسويق رقمي', 'مهارات التفاوض والبيع وإدارة الشركات بأسلوب تدريبي عملي.'),
+      mk('د. ثابت حجازي — Thabit Hejazi', 1, '@thabithejazi', 'تسويق رقمي', 'تسويق رقمي وريادة أعمال ومحتوى تدريبي للمشاريع الصغيرة.'),
+      mk('سهل مهدي — sahel mahdi', 1, '@sahelmahdi', 'تسويق رقمي', 'تسويق ومتاجر إلكترونية وتطوير الذات بلغة مبسطة.'),
+      mk('Simo Life — سيمو لايف', 1, '@SimoLifeCom', 'تسويق رقمي', 'تجارة إلكترونية وتسويق بالمحتوى وتجارب متاجر حقيقية.'),
+      mk('Neil Patel', 0, 'channel/UCl-Zrl0QhF66lu1aGXaTbfw', null, 'SEO والتسويق بالمحتوى وتحليل أداء المواقع.'),
+      mk('Adam Erhart', 0, '@Adamerhartvideo', null, 'استراتيجيات تسويق وإعلانات رقمية بأمثلة تنفيذية.'),
+      mk('Seth Godin', 0, 'channel/UCfcuCbG9my-tECxZG3zub2Q', null, 'التسويق والعلامة الشخصية وأفكار قصيرة عميقة.'),
+      mk('Ahrefs', 0, '@AhrefsCom', null, 'SEO وأدوات تحليل البحث والكلمات المفتاحية عمليًا.')
+    ],
+    graphic: [
+      mk('Nour Design', 1, '@NourDesign', null, 'دروس تصميم جرافيك وهوية بصرية بالعربي.'),
+      mk('Amr Atallah — عمرو عطاالله', 1, '@amr13330', null, 'فوتوشوب وإنديزاين وتصميم مطبوعات.'),
+      mk('Yousif TUT', 1, 'channel/UCtD2am2yJB2QkGURNxKNk4Q', null, 'دروس تصميم جرافيك ومهارات أدوبي بالعربي.'),
+      mk('Dom Designs', 0, '@DomDesigns', null, 'إليستريتور وتصميم فيكتور خطوة بخطوة.'),
+      mk('Mir Rom', 0, '@MirRom14', null, 'فوتوشوب وبوسترات سينمائية وتأثيرات.'),
+      mk('Pixivu', 0, 'results?search_query=Pixivu', null, 'دروس فوتوشوب وتأثيرات صور — مش لاقيين قناة رسمية متأكدين منها، فالبحث بيوصلك للمحتوى.')
+    ],
+    programming: [
+      mk('Nour Homsi', 1, '@nourhomsi', 'برمجة وتطوير', 'أساسيات إليستريتور والبرمجة بأسلوب مرتب من الصفر.'),
+      mk('Unique Coderz Academy', 1, '@UniqueCoderzAcademy', 'برمجة وتطوير', 'دروس ويب وNext.js وجافاسكريبت بالعربي.'),
+      mk('Coder Shiyar — كودر شيار', 1, '@codershiyar', 'برمجة وتطوير', 'بايثون ودورات برمجة كاملة بالعربي للمبتدئين.'),
+      mk('Clever Programmer', 0, '@CleverProgrammer', null, 'تعلم البرمجة عمليًا وبناء مشاريع ومسارات للمبتدئين.'),
+      mk('The Net Ninja', 0, '@NetNinja', null, 'سلسلات ويب طويلة منظمة: JS وReact وNode.'),
+      mk('freeCodeCamp.org', 0, '@freecodecamp', null, 'كورسات كاملة مجانية بالمجان لكل تقنيات الويب والبيانات.')
+    ],
+    merchant: [
+      mk('Simo Life — سيمو لايف', 1, '@SimoLifeCom', 'تجارة إلكترونية', 'بناء متجر إلكتروني وتسويقه من الصفر.'),
+      mk('سهل مهدي — sahel mahdi', 1, '@sahelmahdi', 'تجارة إلكترونية', 'تجارة إلكترونية وأفكار منتجات وتسويق.'),
+      mk('د. ثابت حجازي — Thabit Hejazi', 1, '@thabithejazi', 'تجارة إلكترونية', 'مشاريع صغيرة وتجارة إلكترونية وإدارة أعمال.'),
+      mk('محمد إديحي — Mohamed Idyahia', 1, 'results?search_query=Mohamed%20Idyahia', 'تجارة إلكترونية', 'تسويق رقمي وتسويق بالعمولة — القناة مش متأكدين من لينكها الرسمي، فالبحث بيوصلك لها.'),
+      mk('Dan Lok', 0, '@DanLok', null, 'بيع ومبيعات عالية القيمة وريادة أعمال.'),
+      mk('Mossab Balatif', 0, '@mossab', null, 'تجارة إلكترونية ودروبشيبينج وتجارب متاجر.'),
+      mk('THE ECOM KING', 0, '@THEECOMKING', null, 'دروبشيبينج وإعلانات فيسبوك لمتاجر الإلكترونية.')
+    ],
+    editing: [
+      mk('Amr Atallah — عمرو عطاالله', 1, '@amr13330', 'مونتاج وإنتاج فيديو', 'مونتاج وتصميم فيديو وأدوات أدوبي.'),
+      mk('Mohammed Ihsan — محمد إحسان', 1, '@mohammed-Ihsan', 'مونتاج وإنتاج فيديو', 'مونتاج وتصوير وإنتاج فيديو بالعربي.'),
+      mk('ابو عادل — Abo Adel', 1, 'channel/UCirHIOoyQgnKrUJZOkH_FwQ', 'مونتاج وإنتاج فيديو', 'مونتاج وتأثيرات وشرح برامج المونتاج.'),
+      mk('Justin Odisho', 0, '@JustinOdisho', null, 'أدوبي بريمير وأفتر إفكتس وتأثيرات سريعة.'),
+      mk('Color Grading Central', 0, '@colorgradingcentral', null, 'تصحيح وتدريج الألوان بشكل احترافي.'),
+      mk('Jeven Dovey', 0, '@JevenDovey', null, 'تصوير ومونتاج فيديو وإنتاج محتوى عملي.'),
+      mk('Peter McKinnon', 0, '@PeterMcKinnon', null, 'تصوير وفيديوهات إبداعية وحيل مونتاج.')
+    ]
+  };
+  function norm(s) {
+    return (s || '').toLowerCase().replace(/[—|–-]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  Object.keys(ADD).forEach(function (fid) {
+    var f = D.fields.filter(function (x) { return x.id === fid; })[0];
+    if (!f) return;
+    if (!f.creators) f.creators = [];
+    var have = f.creators.map(function (c) { return norm(c.name); });
+    ADD[fid].forEach(function (c) {
+      var n = norm(c.name);
+      var dup = have.some(function (h) {
+        return h === n || h.indexOf(n.split(' ')[0]) === 0 && n.length > 4 && h.length > 4 && (h.indexOf(n) === 0 || n.indexOf(h) === 0);
+      });
+      if (!dup) { f.creators.push(c); have.push(n); }
+    });
+  });
+})();
+
+/* إزالة تكرار Net Ninja (كان موجود باسم Net Ninja) */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = D.fields.filter(function (x) { return x.id === 'programming'; })[0];
+  if (!f || !f.creators) return;
+  f.creators = f.creators.filter(function (c) { return c.name !== 'The Net Ninja'; });
+  f.creators.forEach(function (c) {
+    if (c.name === 'Net Ninja' && c.links && c.links[0] && c.links[0].u.indexOf('youtube.com') === 0 + -1) c.links[0].u = 'https://www.youtube.com/@NetNinja';
+  });
+})();
+
+/* تصحيح تير 20XX على ألوان البوستر: 2070S في Normal مش Bad */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = D.fields.filter(function (x) { return x.id === 'skills'; })[0];
+  if (!f) return;
+  var ph = f.phases.filter(function (p) { return p.title === 'كروت الشاشة: تير ليست'; })[0];
+  if (!ph) return;
+  ph.steps.forEach(function (s) {
+    if (s.title === 'RTX 20XX') {
+      s.desc = 'Not buy: 2060. Bad: 2060S. Normal: 2070 و 2070S و 2080 و 2080S. Good: 2080Ti.';
+    }
+    if (s.title === 'إزاي تقرا التير ليست') {
+      s.desc = 'كل مستوى محسوب جوه الجيل نفسه، مش مقارنة بين الأجيال: 4060 واقف أقل من 2080 في البوستر مع إن أداءه أعلى منها. و«Not buy» معناها سعر مبالغ فيه أو كارت قديم، مش إن الكارت وحش.';
+    }
+  });
+})();
+
+/* بوستر مراجع سريعة: تحت جدول Excel وتحت جدول أوامر Run */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var q = D.quickRefs;
+  if (!q || !q.refs) return;
+  var map = {
+    'excel-format': { src: 'assets/excel-shortcuts-poster.webp', w: 1080, h: 1099,
+      alt: 'بوستر إنجليزي: 4 جداول اختصارات Excel', caption: 'البوستر الأصلي لاختصارات Excel.', note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    'run-commands': { src: 'assets/run-commands-poster.webp', w: 1080, h: 1385,
+      alt: 'بوستر إنجليزي: 25 أمر Run', caption: 'البوستر الأصلي لأوامر Run (فيه أخطاء اتصلحت في الجدول فوق).', note: 'دوس على الصورة تشوفها بحجمها الكامل.' }
+  };
+  q.refs.forEach(function (r) { if (map[r.id] && !r.poster) r.poster = map[r.id]; });
+})();
+
+/* ===== مرحلة: مصادر التعلم (أمن سيبراني) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__cyberSources) return;
+  f.__cyberSources = true;
+  var T = 'مصادر التعلم';
+  var pi = f.phases.length;
+  var YT = 'https://www.youtube.com/';
+  var items = [
+    ['قنوات يوتيوب',
+      'NetworkChuck: شبكات ولينكس وأمن بأسلوب حماسي للمبتدئين. David Bombal: شبكات وسيسكو وأدوات اختبار الاختراق. John Hammond: تحديات CTF وتحليل برمجيات خبيثة عملي. The XSS Rat: ثغرات الويب وXSS وباج باونتي. Cyberspatial: أساسيات الأمن وGRC والشهادات. Bugcrowd: باج باونتي ومقابلات مع باحثين. Professor Messer: تحضير شهادات CompTIA بترتيب المنهج. Black Hat: محاضرات مؤتمر بلاك هات (متقدم). Hak5: أدوات هاكينج هاردوير وشبكات. Infosec Institute: مسارات وظايف الأمن والشهادات. HackerSploit: شرح أدوات البنتست والدفاع. Cyrill Gössi: تشفير وشهادات TLS/PKI بعمق. وحساب @SecurityTrybe على يوتيوب لمقاطع قصيرة ومصادر سريعة.',
+      [[ 'NetworkChuck', YT + '@NetworkChuck' ], [ 'David Bombal', YT + '@davidbombal' ], [ 'John Hammond', YT + '@_JohnHammond' ], [ 'The XSS Rat', YT + '@TheXSSrat' ], [ 'Cyberspatial', YT + '@Cyberspatial' ], [ 'Professor Messer', YT + '@professormesser' ], [ 'HackerSploit', YT + '@HackerSploit' ], [ 'Security Trybe', YT + '@SecurityTrybe' ]]],
+    ['مواقع وكورسات',
+      'udemy.com: كورسات مدفوعة رخيصة في كل حاجة. coursera.org: كورسات جامعات بشهادة. edx.org: كورسات أكاديمية مجانية ومدفوعة. udacity.com: مسارات تقنية بمشاريع. online.stanford.edu: كورسات ستانفورد أونلاين. cybrary.it: مسارات أمن سيبراني معتمدة. sans.org: مراجع وأبحاث وقراءة SANS. w3schools.com: أساسيات الويب والبرمجة (الصح .com مش .co).',
+      [[ 'udemy', 'https://www.udemy.com' ], [ 'Coursera', 'https://www.coursera.org' ], [ 'edX', 'https://www.edx.org' ], [ 'Udacity', 'https://www.udacity.com' ], [ 'Stanford Online', 'https://online.stanford.edu' ], [ 'Cybrary', 'https://www.cybrary.it' ], [ 'SANS', 'https://www.sans.org' ], [ 'W3Schools', 'https://www.w3schools.com' ]]],
+    ['تطبيقات موبايل',
+      'تطبيقات بتذاكر منها على الموبايل: Learn Cybersecurity وLearn Hacking (محتوى تعليمي مبسط للمبتدئين)، Cybrary (نسخة الموبايل من المنصة)، Ethical Hacking University (شرح مفاهيم الاختبار الأخلاقي)، HackerX (دروس وتمارين قصيرة)، Learn Kali Linux (أساسيات كالي لينكس). دي مصادر مراجعة وتعلم بس — الاختبار الحقيقي بيبقى على جهاز.',
+      []],
+    ['منصات تدريب عملي',
+      'Cybrary: مسارات ودروس نظرية. TryHackMe (الاسم الصح، مش RealTryHackMe): غرف تعليمية موجهة خطوة بخطوة، أحسن بداية. TCM Security (tcm-sec.com): كورسات بنتست عملية وشهادات. OverTheWire: ألعاب حرب Bandit وغيرها لتعلم لينكس والأمن. Hack The Box: ماكينات وتحديات بمستوى أصعب. PentesterLab: تمارين اختبار اختراق تطبيقات الويب بمراجعة كود. Root-Me: تحديات متدرجة بالفرنسي والإنجليزي. LetsDefend: تدريب الفريق الأزرق (تحليل تنبيهات وسجلات). Vulnmachines: مختبرات ثغرات جاهزة.',
+      [[ 'TryHackMe', 'https://tryhackme.com' ], [ 'TCM Security', 'https://tcm-sec.com' ], [ 'OverTheWire', 'https://overthewire.org/wargames/' ], [ 'Hack The Box', 'https://www.hackthebox.com' ], [ 'PentesterLab', 'https://pentesterlab.com' ], [ 'Root-Me', 'https://www.root-me.org' ], [ 'LetsDefend', 'https://letsdefend.io' ], [ 'Vulnmachines', 'https://www.vulnmachines.com' ]]],
+    ['إزاي تختار من القائمة',
+      'الترتيب اللي بيفرق: تبدأ بـ Professor Messer أو Cyberspatial للأساسيات، بعدين TryHackMe للتمرين الموجه، وبعدها OverTheWire للينكس. لما تحس إنك مستعد: Hack The Box وPentesterLab للتحدي الحقيقي. LetsDefend لو هدفك الفريق الأزرق (SOC) مش الاختراق. ومتشتريش كورس مدفوع قبل ما تخلص مسار مجاني كامل — الفرق مش في المحتوى، في الالتزام.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع', links: it[2] || [],
+      id: 'cyber:' + pi + ':' + si, fieldId: 'cyber', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'مصادر تعلم الأمن السيبراني: قنوات يوتيوب ومواقع وتطبيقات ومنصات تدريب عملي، مع تصحيح أسماء زي TryHackMe وw3schools.com. البوستر الأصلي تحت الخطوات.',
+    poster: { src: 'assets/cyber-sources-poster.webp', w: 1080, h: 1198,
+      alt: 'بوستر إنجليزي: مصادر تعلم الأمن السيبراني — يوتيوب، مواقع، تطبيقات، منصات',
+      caption: 'البوستر الأصلي اللي المرحلة دي اتبنت منه.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* صنّاع محتوى الأمن السيبراني: قنوات المصادر */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__cyberCreators) return;
+  f.__cyberCreators = true;
+  if (!f.creators) f.creators = [];
+  var YT = 'https://www.youtube.com/';
+  var add = [
+    ['NetworkChuck', 0, '@NetworkChuck', 'شبكات ولينكس وأمن بأسلوب مبسط وحماسي.'],
+    ['David Bombal', 0, '@davidbombal', 'شبكات وسيسكو وأدوات اختبار الاختراق.'],
+    ['John Hammond', 0, '@_JohnHammond', 'تحديات CTF وتحليل برمجيات خبيثة.'],
+    ['The XSS Rat', 0, '@TheXSSrat', 'ثغرات الويب وXSS والباج باونتي.'],
+    ['Cyberspatial', 0, '@Cyberspatial', 'أساسيات الأمن وGRC والشهادات.'],
+    ['Bugcrowd', 0, '@Bugcrowd', 'باج باونتي ومقابلات مع باحثي أمن.'],
+    ['Professor Messer', 0, '@professormesser', 'تحضير شهادات CompTIA بترتيب المنهج.'],
+    ['Black Hat', 0, '@BlackHatOfficialYT', 'محاضرات مؤتمر بلاك هات (متقدم).'],
+    ['Hak5', 0, '@hak5', 'أدوات هاكينج هاردوير وشبكات.'],
+    ['Infosec Institute', 0, '@InfosecEdu', 'مسارات وظايف الأمن والشهادات.'],
+    ['HackerSploit', 0, '@HackerSploit', 'شرح أدوات البنتست والدفاع.'],
+    ['Cyrill Gössi', 0, null, 'تشفير وشهادات TLS/PKI بعمق — قناته مش لاقيين لها لينك رسمي متأكد منه.']
+  ];
+  function norm(s) { return (s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  var have = f.creators.map(function (c) { return norm(c.name); });
+  add.forEach(function (a) {
+    if (have.indexOf(norm(a[0])) !== -1) return;
+    f.creators.push({ name: a[0], ar: false, logo: '',
+      links: a[2] ? [{ p: 'يوتيوب', u: YT + a[2] }] : [{ p: 'بحث يوتيوب', u: YT + 'results?search_query=' + encodeURIComponent(a[0]) }],
+      sec: 'أمن سيبراني', desc: a[3] });
+    have.push(norm(a[0]));
+  });
+})();
+
+/* ضبط التير على ألوان البوستر بالحرف */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = D.fields.filter(function (x) { return x.id === 'skills'; })[0];
+  if (!f) return;
+  var ph = f.phases.filter(function (p) { return p.title === 'كروت الشاشة: تير ليست'; })[0];
+  if (!ph) return;
+  var fix = {
+    'RTX 30XX': 'Not buy: 3050. Bad: 3060 و 3060Ti. Good: 3070 و 3070Ti و 3080 و 3080Ti و 3090. Top: 3090Ti.',
+    'RTX 40XX': 'Bad: 4060. Normal: 4060Ti و 4070. Good: 4070S و 4070Ti و 4070Ti S و 4080 و 4080S. Top: 4090.',
+    'RTX 50XX': 'Bad: 5050. Normal: 5060. Good: 5060Ti و 5070 و 5070Ti و 5080. Top: 5090.'
+  };
+  ph.steps.forEach(function (s) { if (fix[s.title]) s.desc = fix[s.title]; });
+})();
+
+/* ===== مرحلة: برنامج 3 أيام (جيم) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'fitness'; })[0];
+  if (!f || f.__gym3) return;
+  f.__gym3 = true;
+  var days = [
+    {
+      t: 'برنامج 3 أيام — اليوم الأول: صدر + ظهر',
+      poster: 'assets/gym-day1-poster.webp',
+      alt: 'بوستر تمرين: اليوم الأول صدر + ظهر — 7 تمارين',
+      ex: [
+        ['Chest Press — ضغط الصدر', 'الصدر (Pectorals)', '3-4 × 8-12', 'اقعد وضهرك ملزوق في المسند، ادفع الاتجاه لقدام من غير ما تقفل الكوع بعنف.'],
+        ['Incline Bench Press — بنش مايل', 'الصدر العلوي', '3-4 × 8-12', 'الميل 30-45 درجة، البار بينزل على أعلى الصدر والكوع جوه مش مفتوح للآخر.'],
+        ['Seated Fly — فتح الصدر على الجهاز', 'الصدر الداخلي', '3-4 × 10-12', 'البوستر كتب التكرارات بس من غير مجموعات — كمّلناها 3-4 زي باقي اليوم لأنها مكمّلة، والحركة بتقفل ببطء من غير ما تفلت الوزن.'],
+        ['T Bar Row — سحب بار T', 'وسط الظهر', '3-4 × 8-12', 'ضهرك مستقيم وميل بسيط، اسحب بالكوع ناحية الوسط واقفل لوح الكتف في الآخر.'],
+        ['Seated Row — سحب أرضي', 'وسط الظهر', '3-4 × 10-12', 'متسحبش بضهرك، اسحب بالمرفق والكتف ثابت والحركة بطيئة في الرجوع.'],
+        ['Pulldown — سحب عالي', 'اللاتس (الظهر العريض)', '3-4 × 8-12', 'اسحب البار لحد أعلى الصدر، الكوع بينزل لتحت والكتف مش بيتحرك لقدام.'],
+        ['Back Extension — تمديد الظهر', 'أسفل الظهر', '3 × 12-15', 'حركة صغيرة من الفقرات القطنية بس، متطلعش فوق الخط المستقيم وابدأ بوزن الجسم.']
+      ]
+    },
+    {
+      t: 'برنامج 3 أيام — اليوم التاني: أكتاف + ذراعين',
+      poster: 'assets/gym-day2-poster.webp',
+      alt: 'بوستر تمرين: اليوم التاني أكتاف + ذراعين — 7 تمارين',
+      ex: [
+        ['Shoulder Press — ضغط الكتف', 'الكتف الأمامي', '4 × 8-12', 'البار بينزل لحد الذقن والكوع تحت البار، متقوّسش ضهرك لتحت.'],
+        ['Lateral Raise — رف جانبي', 'الكتف الجانبي', '4 × 12-15', 'وزن خفيف، الكوع مثني بسيط، اطلع لحد مستوى الكتف بس من غير هز الجسم.'],
+        ['Rear Delt Fly — رف خلفي', 'الكتف الخلفي', '3 × 12-15', 'ميل لقدام بضهر مستقيم، افتح الدراعين لجانبك واقفل لوح الكتف.'],
+        ['Barbell Curl — بايسبس بار', 'البايسبس', '3-4 × 8-12', 'الكوع ثابت جنب جسمك، اطلع من غير تأرجح واستخدم الوزن اللي تقدر تنزل بيه ببطء.'],
+        ['Hammer Curl — هامر كيرل', 'البايسبس والعضلة العضدية', '3 × 10-12', 'قبضة محايدة (كفوف لبعضها)، الحركة من الكوع بس.'],
+        ['Triceps Pushdown — دفع الترايسبس', 'الترايسبس', '3-4 × 10-12', 'الكوع ملزوق في جنبك، ادفع لتحت لحد ما تفرد الدراع وارجع ببطء.'],
+        ['Overhead Extension — تمديد فوق الراس', 'الترايسبس (الرأس الطويل)', '3 × 10-12', 'الكوع لفوق وجنب راسك، نزّل خلف راسك واطلع من غير ما تفتح الكوع للجوانب.']
+      ]
+    },
+    {
+      t: 'برنامج 3 أيام — اليوم التالت: أرجل',
+      poster: 'assets/gym-day3-poster.webp',
+      alt: 'بوستر تمرين: اليوم التالت أرجل — 7 تمارين',
+      ex: [
+        ['Squat — سكوات', 'الفخذ الأمامي والمقعدة', '4 × 8-10', 'البار على أعلى الضهر، الركبة في اتجاه صوابع رجلك، انزل لحد ما الفخذ يوازي الأرض تقريبًا.'],
+        ['Leg Press — دفع الأرجل', 'الفخذ الأمامي', '4 × 10-15', 'متخليش الركبة تعدّي صوابع رجلك ومتقفلش الركبة بعنف في الآخر.'],
+        ['Romanian Deadlift — ديدليفت روماني', 'الخلفية والمقعدة', '3-4 × 8-12', 'الركبة ثني بسيط، ادفع الحوض لورا والبار بيمشي على رجلك، حس بشد في الخلفية.'],
+        ['Walking Lunge — طعن مشي', 'الفخذ والمقعدة', '3 × 10-12', 'خطوة طويلة والركبة الخلفية تنزل قريبة من الأرض، الجسم مستقيم مش مايل.'],
+        ['Leg Curl — ثني الرجل', 'الخلفية', '3 × 10-15', 'الحركة من الركبة بس، اطلع ببطء ومتفلتش الوزن في الرجوع.'],
+        ['Leg Extension — تمديد الرجل', 'الفخذ الأمامي', '3 × 10-15', 'اقفل ببطء في الآخر ثانية، والوزن مش تقيل عشان الركبة.'],
+        ['Calf Raise — رفع السمانة', 'السمانة', '4 × 12-20', 'انزل لأقصى شد واطلع على أطراف الصوابع، توقف ثانية فوق.']
+      ]
+    }
+  ];
+  days.forEach(function (d, di) {
+    var pi = f.phases.length;
+    var steps = d.ex.map(function (e, si) {
+      return {
+        title: e[0],
+        desc: 'العضلة المستهدفة: ' + e[1] + '. المجموعات والتكرارات: ' + e[2] + '. الأداء الصح: ' + e[3],
+        time: 'تمرين', links: [],
+        id: 'fitness:' + pi + ':' + si, fieldId: 'fitness', phaseTitle: d.t, phaseIndex: pi, order: si
+      };
+    });
+    f.phases.push({
+      title: d.t,
+      note: 'الراحة بين المجموعات 60-90 ثانية. سخّن 5-10 دقايق قبل ما تبدأ، وابدأ بأوزان تقدر تتحكم فيها. البرنامج للتعلم والتمرين الآمن، مش بديل عن مدرب أو طبيب — ولو عندك إصابة أو حالة صحية استشير دكتور قبل ما تبدأ.',
+      poster: { src: d.poster, w: 1080, h: 1352,
+        alt: d.alt,
+        caption: 'البوستر الأصلي لليوم ' + (di === 0 ? 'الأول' : di === 1 ? 'التاني' : 'التالت') + '.',
+        note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+      steps: steps
+    });
+  });
+})();
+
+/* ===== مرحلة: التحاليل المخبرية — القيم الطبيعية ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'doctor'; })[0];
+  if (!f || f.__labValues) return;
+  f.__labValues = true;
+  var T = 'التحاليل المخبرية: القيم الطبيعية';
+  var pi = f.phases.length;
+  var rows = [
+    ['سكر الدم صايم — Glucose (Fasting)', '70–100 mg/dL', 'سكر الصيام. أعلى من 100 بيحتاج متابعة، و126 أو أكتر في قراءتين معناه سكري. البوستر كان كاتب 80–120 وده مش المدى المعتمد.'],
+    ['البولينا — Urea (BUN)', '7–18 mg/dL', 'ناتج تكسير البروتين وبيرتفع لما الكلى متقدرش تصفيه. البوستر كان كاتبها نسبة % وده غلط، الوحدة mg/dL.'],
+    ['الكرياتينين — Creatinine', '0.6–1.2 mg/dL', 'أدق مؤشر على وظايفة الكلى من البولينا، وبيتأثر بكتلة العضلات فالرجالة عادة أعلى شوية.'],
+    ['حمض اليوريك — Uric Acid', '3.0–8.2 mg/dL', 'ارتفاعه مرتبط بالنقرس وحصاوي الكلى. البوستر كتب «7%>» وهي مش نسبة.'],
+    ['الكوليسترول الكلي — Total Cholesterol', 'أقل من 200 mg/dL', 'المجموع الكلي للدهون في الدم. من 200 لـ239 حدّي، وأكتر من 240 عالي.'],
+    ['الدهون الثلاثية — Triglycerides', 'أقل من 150 mg/dL', 'بترتفع بالسكريات والدهون والنشويات الزيادة، وبتتأثر بالاكل قبل التحليل.'],
+    ['الكوليسترول عالي الكثافة — HDL', '40–60 mg/dL', 'الكوليسترول «الكويس»: الأعلى أحسن لأنه بيرجع الدهون للكبد.'],
+    ['الكوليسترول منخفض الكثافة — LDL', 'أقل من 160 mg/dL', 'الكوليسترول «الوحش» المسؤول عن انسداد الشرايين. الهدف بيبقى أقل بكتير لو فيه عوامل خطر قلب.'],
+    ['البيليروبين الكلي — Bilirubin Total', '0.1–1.0 mg/dL', 'ناتج تكسير الهيموجلوبين، وارتفاعه بيعمل صفراء وبيشير لمشكلة في الكبد أو المرارة أو تكسير دم.'],
+    ['البيليروبين المباشر — Bilirubin Direct', '0.0–0.3 mg/dL', 'الجزء اللي الكبد خلاص ربطه. ارتفاعه هو اللي بيوجّه للكبد والمرارة أكتر.'],
+    ['البروتين الكلي — Total Proteins', '6.0–7.8 g/dL', 'مجموع الألبومين والجلوبيولين. بيقل في سوء التغذية وأمراض الكبد والكلى.'],
+    ['الألبومين — Albumin', '3.5–5.5 g/dL', 'أهم بروتين في الدم، بيحافظ على السوائل جوه الأوعية. البوستر كان كاتبه 3.8–4.6% وهي نسبة مش وحدة قياس.'],
+    ['الفوسفور — Phosphorus', '3.0–4.5 mg/dL', 'مرتبط بالكالسيوم والعظام، وبيتلخبط في أمراض الكلى.'],
+    ['الصوديوم — Sodium', '136–146 mEq/L', 'المسؤول عن توازن السوائل وضغط الدم. البوستر كان كاتبه 133–146% والوحدة الصح mEq/L.'],
+    ['البوتاسيوم — Potassium', '3.5–5.0 mEq/L', 'الزيادة أو النقصان فيه بتمس كهرباء القلب، فالقيمة الحرجة منه خطيرة.'],
+    ['المغنسيوم — Magnesium', '1.5–2.0 mg/dL', 'بينظّم الأعصاب والعضلات وضربات القلب. البوستر كان كاتبه 1.6–2.55%.'],
+    ['الحديد — Iron', 'رجالة 65–175، ستات 50–170 µg/dL', 'الحديد في الدم بيتغير خلال اليوم وبينخفض في أنيميا نقص الحديد. البوستر كان كاتبه 60–160%.'],
+    ['الكالسيوم — Calcium', '8.4–10.2 mg/dL', 'مهم للعضم والعضلات وتجلط الدم. البوستر كان كاتبه 8.8–10.2%.'],
+    ['كريات الدم الحمراء — RBC', 'رجالة 4.3–5.9، ستات 3.5–5.5 ×10¹²/L', 'عدد الكريات. قلتها أنيميا، وزيادتها بتحصل في الجفاف وأمراض الرئة. البوستر كان سايبها من غير قيمة خالص.']
+  ];
+  var intro = {
+    title: 'قبل ما تقرا الأرقام',
+    desc: 'كل قيمة في الصفحة دي متاخدة من جدول القيم المرجعية المعتمد (NBME Laboratory Values) بالوحدة الصح. أهم حاجة: البوستر الأصلي كان كاتب كل الوحدات نسبة % وده غلط تمامًا — السكر والكوليسترول والكرياتينين بالـmg/dL، والصوديوم والبوتاسيوم بالـmEq/L، والبروتين والألبومين بالـg/dL. وكمان المدى بيتغير من معمل لمعمل وحسب السن والجنس والحمل، فقيمة برّه المدى مش معناها مرض. القيم دي للتعلم والفهم، مش للتشخيص — التشخيص بيعمله دكتور بالتحليل والفحص الكلامي.',
+    links: [], time: 'مرجع'
+  };
+  var steps = [intro].concat(rows.map(function (r) {
+    return { title: r[0], desc: 'المدى الطبيعي: ' + r[1] + '. يعني إيه: ' + r[2], time: 'مرجع', links: [] };
+  })).map(function (s, si) {
+    s.id = 'doctor:' + pi + ':' + si; s.fieldId = 'doctor'; s.phaseTitle = T; s.phaseIndex = pi; s.order = si;
+    return s;
+  });
+  f.phases.push({
+    title: T,
+    note: '19 تحليل مخبري بالقيم المرجعية والوحدات الصحيحة، مصدرها جدول القيم المرجعية المعتمد. البوستر الأصلي تحت الخطوات كمرجع بصري بس — وفيه أخطاء في الوحدات اتصلحت فوق.',
+    poster: { src: 'assets/lab-values-poster.webp', w: 1080, h: 1762,
+      alt: 'بوستر عربي: النسب الطبيعية لأغلب التحاليل المخبرية — 19 تحليل',
+      caption: 'البوستر الأصلي. تنبيه: الوحدات فيه مكتوبة % وده غلط، اعتمد على الجدول فوق.',
+      note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
+    steps: steps
+  });
+})();
+
+/* ===== إصلاح ترقيم مراحل الأمن السيبراني: المرحلة 4 كانت بتشارك نفس أرقام المرحلة 3 ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__cyberRenum) return;
+  f.__cyberRenum = true;
+  function renum(ph, pi) {
+    if (!ph) return;
+    (ph.steps || []).forEach(function (s, i) {
+      s.id = 'cyber:' + pi + ':' + i;
+      s.phaseIndex = pi;
+      s.phaseTitle = ph.title;
+      s.order = i;
+    });
+  }
+  renum(f.phases[4], 4);
+  renum(f.phases[5], 5);
 })();
