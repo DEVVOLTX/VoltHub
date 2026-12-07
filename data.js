@@ -17334,12 +17334,12 @@ window.VOLTHUB_DATA.quickRefs = {
   var D = window.VOLTHUB_DATA;
   var defs = [
     { field: 'softskills', phase: 'الذكاء العاطفي', src: 'assets/ei-poster.webp', w: 1600, h: 1383,
-      alt: 'إنفوجرافيك VoltHub: الذكاء العاطفي: 10 مهارات',
-      caption: 'الذكاء العاطفي: 10 مهارات — 10 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: الذكاء العاطفي — 10 مهارات',
+        caption: '«الذكاء العاطفي — 10 مهارات» — 10 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     { field: 'networks', phase: 'مكونات السويتش', src: 'assets/switch-poster.webp', w: 1600, h: 1437,
-      alt: 'إنفوجرافيك VoltHub: جوّه السويتش: كل مكوّن ووظيفته',
-      caption: 'جوّه السويتش: كل مكوّن ووظيفته — 11 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: جوّه السويتش — كل مكوّن ووظيفته',
+        caption: '«جوّه السويتش — كل مكوّن ووظيفته» — 11 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' }
   ];
   defs.forEach(function (d) {
@@ -17376,8 +17376,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: فورم لوجين بـ HTML و CSS.',
     poster: { src: 'assets/login-poster.webp', w: 1600, h: 1338,
-    alt: 'إنفوجرافيك VoltHub: فورم لوجين بـ HTML و CSS',
-    caption: 'فورم لوجين بـ HTML و CSS — 6 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: فورم لوجين بـ HTML و CSS',
+        caption: '«فورم لوجين بـ HTML و CSS» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: items.map(function (it, si) {
       var st = { title: it[0], desc: it[1], time: it[2], links: [], id: 'programming:' + pi + ':' + si, fieldId: 'programming', phaseTitle: T, phaseIndex: pi, order: si };
@@ -17420,8 +17420,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أساسيات الشبكات للمبتدئين.',
     poster: { src: 'assets/networking-basics.webp', w: 1600, h: 2013,
-    alt: 'إنفوجرافيك VoltHub: أساسيات الشبكات للمبتدئين',
-    caption: 'أساسيات الشبكات للمبتدئين — 15 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: أساسيات الشبكات للمبتدئين',
+        caption: '«أساسيات الشبكات للمبتدئين» — 15 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   };
@@ -17489,10 +17489,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.splice(pi, 0, {
     title: T,
-    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: Nmap: مسح الشبكة صح.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: Nmap — مسح الشبكة صح.',
     poster: { src: 'assets/nmap-poster.webp', w: 1600, h: 1736,
-    alt: 'إنفوجرافيك VoltHub: Nmap: مسح الشبكة صح',
-    caption: 'Nmap: مسح الشبكة صح — 12 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: Nmap — مسح الشبكة صح',
+        caption: '«Nmap — مسح الشبكة صح» — 12 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -17572,8 +17572,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: البنية التحتية للشبكات.',
     poster: { src: 'assets/net-infra-poster.webp', w: 1600, h: 969,
-    alt: 'إنفوجرافيك VoltHub: البنية التحتية للشبكات',
-    caption: 'البنية التحتية للشبكات — 8 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: البنية التحتية للشبكات',
+        caption: '«البنية التحتية للشبكات» — 8 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -17868,8 +17868,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: الشطرنج في دقيقة.',
     poster: { src: 'assets/chess-poster.webp', w: 1600, h: 1034,
-    alt: 'إنفوجرافيك VoltHub: الشطرنج في دقيقة',
-    caption: 'الشطرنج في دقيقة — 6 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: الشطرنج في دقيقة',
+        caption: '«الشطرنج في دقيقة» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -17957,8 +17957,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: قواعد الشطرنج كاملة.',
     poster: { src: 'assets/chess-rules-poster.webp', w: 1600, h: 1568,
-    alt: 'إنفوجرافيك VoltHub: قواعد الشطرنج كاملة',
-    caption: 'قواعد الشطرنج كاملة — 12 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: قواعد الشطرنج كاملة',
+        caption: '«قواعد الشطرنج كاملة» — 12 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -17998,8 +17998,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أنواع الهجمات السيبرانية.',
     poster: { src: 'assets/cyber-attacks-poster.webp', w: 1600, h: 1407,
-    alt: 'إنفوجرافيك VoltHub: أنواع الهجمات السيبرانية',
-    caption: 'أنواع الهجمات السيبرانية — 8 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: أنواع الهجمات السيبرانية',
+        caption: '«أنواع الهجمات السيبرانية» — 8 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18055,8 +18055,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أدوات المطور.',
     poster: { src: 'assets/dev-tools-poster.webp', w: 1600, h: 1328,
-    alt: 'إنفوجرافيك VoltHub: أدوات المطور',
-    caption: 'أدوات المطور — 16 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: أدوات المطور',
+        caption: '«أدوات المطور» — 16 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18094,8 +18094,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أوامر لينكس اللي بتستخدمها كل يوم.',
     poster: { src: 'assets/linux-cmds-poster.webp', w: 1600, h: 1847,
-    alt: 'إنفوجرافيك VoltHub: أوامر لينكس اللي بتستخدمها كل يوم',
-    caption: 'أوامر لينكس اللي بتستخدمها كل يوم — 7 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: أوامر لينكس اللي بتستخدمها كل يوم',
+        caption: '«أوامر لينكس اللي بتستخدمها كل يوم» — 7 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18131,8 +18131,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: صلاة الجنازة خطوة بخطوة.',
     poster: { src: 'assets/janazah-poster.webp', w: 1600, h: 974,
-    alt: 'إنفوجرافيك VoltHub: صلاة الجنازة خطوة بخطوة',
-    caption: 'صلاة الجنازة خطوة بخطوة — 6 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: صلاة الجنازة خطوة بخطوة',
+        caption: '«صلاة الجنازة خطوة بخطوة» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18170,10 +18170,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: SQL: ترتيب التنفيذ الحقيقي.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: SQL — ترتيب التنفيذ الحقيقي.',
     poster: { src: 'assets/sql-order-poster.webp', w: 1600, h: 1437,
-    alt: 'إنفوجرافيك VoltHub: SQL: ترتيب التنفيذ الحقيقي',
-    caption: 'SQL: ترتيب التنفيذ الحقيقي — 8 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: SQL — ترتيب التنفيذ الحقيقي',
+        caption: '«SQL — ترتيب التنفيذ الحقيقي» — 8 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18209,8 +18209,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: مخططات بالكود بدل الماوس.',
     poster: { src: 'assets/diagrams-code-poster.webp', w: 1600, h: 1226,
-    alt: 'إنفوجرافيك VoltHub: مخططات بالكود بدل الماوس',
-    caption: 'مخططات بالكود بدل الماوس — 6 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: مخططات بالكود بدل الماوس',
+        caption: '«مخططات بالكود بدل الماوس» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18246,8 +18246,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: اللغة اللي تحتاجها في كل مجال.',
     poster: { src: 'assets/sector-skills-poster.webp', w: 1600, h: 1424,
-    alt: 'إنفوجرافيك VoltHub: اللغة اللي تحتاجها في كل مجال',
-    caption: 'اللغة اللي تحتاجها في كل مجال — 6 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: اللغة اللي تحتاجها في كل مجال',
+        caption: '«اللغة اللي تحتاجها في كل مجال» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18283,8 +18283,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: خريطة الصلاة.',
     poster: { src: 'assets/salah-map-poster.webp', w: 1600, h: 1211,
-    alt: 'إنفوجرافيك VoltHub: خريطة الصلاة',
-    caption: 'خريطة الصلاة — 6 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: خريطة الصلاة',
+        caption: '«خريطة الصلاة» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18316,8 +18316,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: صلاة الخسوف.',
     poster: { src: 'assets/khusuf-poster.webp', w: 1600, h: 893,
-    alt: 'إنفوجرافيك VoltHub: صلاة الخسوف',
-    caption: 'صلاة الخسوف — 4 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: صلاة الخسوف',
+        caption: '«صلاة الخسوف» — 4 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18351,10 +18351,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: كروت الشاشة: تير ليست.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: كروت الشاشة — تير ليست.',
     poster: { src: 'assets/gpu-tier-poster.webp', w: 1600, h: 1368,
-    alt: 'إنفوجرافيك VoltHub: كروت الشاشة: تير ليست',
-    caption: 'كروت الشاشة: تير ليست — 6 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: كروت الشاشة — تير ليست',
+        caption: '«كروت الشاشة — تير ليست» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18462,10 +18462,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: Honeypot: الفخ اللي بيكشف المهاجم.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: Honeypot — الفخ اللي بيكشف المهاجم.',
     poster: { src: 'assets/honeypot-poster.webp', w: 1600, h: 991,
-    alt: 'إنفوجرافيك VoltHub: Honeypot: الفخ اللي بيكشف المهاجم',
-    caption: 'Honeypot: الفخ اللي بيكشف المهاجم — 4 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: Honeypot — الفخ اللي بيكشف المهاجم',
+        caption: '«Honeypot — الفخ اللي بيكشف المهاجم» — 4 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18619,8 +18619,8 @@ window.VOLTHUB_DATA.quickRefs = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: مصادر تتعلم منها الأمن السيبراني.',
     poster: { src: 'assets/cyber-sources-poster.webp', w: 1600, h: 1509,
-    alt: 'إنفوجرافيك VoltHub: مصادر تتعلم منها الأمن السيبراني',
-    caption: 'مصادر تتعلم منها الأمن السيبراني — 5 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: مصادر تتعلم منها الأمن السيبراني',
+        caption: '«مصادر تتعلم منها الأمن السيبراني» — 5 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
@@ -18791,10 +18791,10 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.push({
     title: T,
-    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: التحاليل المخبرية: القيم الطبيعية.',
+    note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: التحاليل المخبرية — القيم الطبيعية.',
     poster: { src: 'assets/lab-values-poster.webp', w: 1600, h: 2213,
-    alt: 'إنفوجرافيك VoltHub: التحاليل المخبرية: القيم الطبيعية',
-    caption: 'التحاليل المخبرية: القيم الطبيعية — 19 نقطة في صورة واحدة بتصميم VoltHub.',
+        alt: 'إنفوجرافيك VoltHub: التحاليل المخبرية — القيم الطبيعية',
+        caption: '«التحاليل المخبرية — القيم الطبيعية» — 19 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
     steps: steps
   });
