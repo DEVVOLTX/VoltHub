@@ -1,0 +1,217 @@
+/* ============================================================
+   VoltHub — Neo skin للصفحات المستقلة
+   (all.html · cert.html · request.html · verify.html · admin.html)
+   بيتحمّل بعد الستايل الجوّاني بتاع كل صفحة، وبيتظبط بـ body class:
+   .vh-tools · .vh-cert · .vh-req · .vh-verify · .vh-admin
+   ============================================================ */
+
+body.vh-skin{
+  --n-text:#f2f0ff;
+  --n-muted:#b9b2dc;
+  --n-muted-2:#a49ccb;
+  --n-accent:#00d4e8;
+  --n-purple:#7c3aed;
+  --n-purple-2:#a78bfa;
+  --n-glass:rgba(255,255,255,.055);
+  --n-glass-2:rgba(255,255,255,.085);
+  --n-line:rgba(255,255,255,.12);
+  --n-line-2:rgba(255,255,255,.2);
+  --n-font:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --n-dis:'Anton','Cairo',sans-serif;
+  --n-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --n-shadow:0 30px 70px -40px rgba(0,0,0,.95);
+  background:
+    radial-gradient(1100px 700px at 50% 105%, rgba(124,58,237,.50), transparent 62%),
+    radial-gradient(760px 520px at 84% 92%, rgba(0,212,232,.16), transparent 66%),
+    radial-gradient(900px 620px at 6% -8%, rgba(76,29,149,.42), transparent 62%),
+    linear-gradient(180deg,#070517 0%,#0b0826 40%,#150b33 74%,#1c0f42 100%);
+  background-attachment:fixed;
+  color:var(--n-text);
+  font-family:var(--n-font);
+  min-height:100vh;
+}
+body.vh-skin h1,body.vh-skin h2,body.vh-skin .cat-head h2{
+  font-family:var(--n-dis);font-weight:900;letter-spacing:-.01em;
+}
+body.vh-skin a{color:var(--n-purple-2)}
+body.vh-skin .ltr,body.vh-skin .code-ltr,body.vh-skin .mono{font-family:var(--n-mono)}
+
+/* ---------- البار الزجاجي ---------- */
+body.vh-skin .bar,body.vh-skin .top{
+  background:rgba(10,7,28,.72);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid var(--n-line);border-radius:20px;
+  box-shadow:0 20px 50px -30px rgba(0,0,0,.9);
+}
+body.vh-skin .bar{max-width:1180px;margin:16px auto 0;padding:12px 18px;position:sticky;top:12px;z-index:40}
+body.vh-skin .top{border-bottom:1px solid var(--n-line);border-radius:0 0 20px 20px}
+body.vh-skin .brand b,body.vh-skin .brand2 b{font-family:var(--n-dis);letter-spacing:.02em}
+body.vh-skin .brand .dot,body.vh-skin .brand2 .dot{background:var(--n-accent);box-shadow:0 0 12px var(--n-accent)}
+
+/* ---------- الأزرار ---------- */
+body.vh-skin button,body.vh-skin .share-btn,body.vh-skin .dl-btn,body.vh-skin .dlbtn{
+  font-family:var(--n-font);font-weight:800;
+  background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+  color:#fff;border:1px solid rgba(167,139,250,.45);
+  border-radius:14px;padding:11px 20px;font-size:.92rem;cursor:pointer;
+  box-shadow:0 18px 38px -22px rgba(124,58,237,.95);
+  transition:transform .15s ease,filter .15s ease;
+}
+body.vh-skin button:hover,body.vh-skin .share-btn:hover,body.vh-skin .dl-btn:hover,body.vh-skin .dlbtn:hover{
+  transform:translateY(-1px);filter:brightness(1.07)
+}
+body.vh-skin button:disabled{opacity:.5;cursor:default;transform:none;filter:none}
+body.vh-skin button.ghost,body.vh-skin .req-link,body.vh-skin .cta-link,body.vh-skin .back,body.vh-skin a.back{
+  background:rgba(255,255,255,.06);color:var(--n-text);
+  border:1px solid var(--n-line-2);border-radius:99px;
+  padding:8px 16px;font-weight:700;font-size:.82rem;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:none;
+}
+body.vh-skin button.ghost:hover,body.vh-skin .req-link:hover,body.vh-skin .back:hover{background:rgba(255,255,255,.1);transform:none}
+body.vh-skin button.danger{background:linear-gradient(135deg,#f87171,#b91c1c);border-color:rgba(248,113,113,.45)}
+
+/* ---------- المدخلات ---------- */
+body.vh-skin input,body.vh-skin textarea,body.vh-skin select{
+  background:rgba(255,255,255,.06);border:1px solid var(--n-line-2);
+  color:var(--n-text);border-radius:14px;padding:12px 14px;font-family:var(--n-font);
+}
+body.vh-skin input::placeholder,body.vh-skin textarea::placeholder{color:var(--n-muted-2)}
+body.vh-skin input:focus,body.vh-skin textarea:focus,body.vh-skin select:focus{
+  outline:none;border-color:rgba(167,139,250,.55);
+  background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(124,58,237,.18);
+}
+body.vh-skin select option{background:#141033;color:#f2f0ff}
+
+/* ---------- الكروت والبانلات ---------- */
+body.vh-skin .panel{
+  background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.027));
+  border:1px solid var(--n-line);border-radius:20px;
+  box-shadow:var(--n-shadow);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+body.vh-skin .panel h1,body.vh-skin .panel h2{color:var(--n-text)}
+body.vh-skin .note{background:rgba(255,255,255,.05);border:1px solid var(--n-line);border-radius:14px;color:var(--n-muted)}
+body.vh-skin .empty{color:var(--n-muted)}
+body.vh-skin .hint,body.vh-skin .honest{color:var(--n-muted)}
+body.vh-skin .toast{background:rgba(20,14,44,.96);border:1px solid var(--n-line-2);color:var(--n-text);border-radius:14px}
+
+/* ---------- صفحة كل الأدوات (all.html) ---------- */
+body.vh-tools .top{background:rgba(10,7,28,.78)}
+body.vh-tools h1{
+  background:linear-gradient(180deg,#fff 35%,#c9bfff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body.vh-tools .count{color:var(--n-muted)}
+body.vh-tools .search input{background:rgba(255,255,255,.06);border:1px solid var(--n-line-2);border-radius:14px}
+body.vh-tools .chip{
+  background:rgba(255,255,255,.05);border:1px solid var(--n-line);
+  color:var(--n-text);border-radius:99px;font-size:.8rem;padding:7px 14px;
+  box-shadow:none;font-weight:700;
+}
+body.vh-tools .chip:hover{background:rgba(255,255,255,.1);transform:none}
+body.vh-tools .chip.active{
+  background:linear-gradient(135deg,rgba(139,92,246,.9),rgba(109,40,217,.9));
+  border-color:rgba(167,139,250,.6);color:#fff;
+  box-shadow:0 14px 30px -18px rgba(124,58,237,.95);
+}
+body.vh-tools a.card{
+  background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  border:1px solid var(--n-line);border-radius:16px;color:var(--n-text);
+  transition:transform .15s ease,border-color .15s ease,background .15s ease;
+}
+body.vh-tools a.card:hover{
+  transform:translateY(-2px);border-color:rgba(167,139,250,.45);
+  background:linear-gradient(165deg,rgba(139,92,246,.22),rgba(255,255,255,.04));
+}
+body.vh-tools .cat-head span{color:var(--n-muted)}
+body.vh-tools .cat-head h2{color:var(--n-text)}
+
+/* ---------- صفحة الطلب (request.html) ---------- */
+body.vh-req h1{
+  background:linear-gradient(180deg,#fff 35%,#c9bfff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+body.vh-req p.lead{color:var(--n-muted)}
+body.vh-req .unit{background:rgba(255,255,255,.05);border:1px solid var(--n-line);border-radius:14px}
+body.vh-req .unit .s{color:var(--n-muted)}
+body.vh-req .badge{border-radius:99px;font-weight:800}
+body.vh-req .badge.pending{background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.45);color:#fcd34d}
+body.vh-req .badge.approved{background:rgba(74,222,128,.16);border:1px solid rgba(74,222,128,.45);color:#86efac}
+body.vh-req .badge.rejected{background:rgba(248,113,113,.16);border:1px solid rgba(248,113,113,.45);color:#fca5a5}
+body.vh-req .status{color:var(--n-muted)}
+body.vh-req .link{color:var(--n-purple-2)}
+
+/* ---------- الشهادة (cert.html) ---------- */
+body.vh-cert .stage{
+  background:
+    radial-gradient(900px 620px at 50% -10%, rgba(124,58,237,.35), transparent 60%),
+    transparent;
+}
+body.vh-cert .ask{
+  background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1px solid var(--n-line);border-radius:20px;box-shadow:var(--n-shadow);
+}
+body.vh-cert .ask h1{font-family:var(--n-dis)}
+body.vh-cert .ask p,body.vh-cert .askerr{color:var(--n-muted)}
+body.vh-cert .actions .share-btn,body.vh-cert .actions .dl-btn{border-radius:14px}
+body.vh-cert .hint{color:var(--n-muted)}
+body.vh-cert .vcard-wrap{filter:drop-shadow(0 40px 80px rgba(0,0,0,.55))}
+
+/* ---------- التحقق (verify.html) ---------- */
+body.vh-verify .status{
+  background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+  border:1px solid var(--n-line);border-radius:20px;box-shadow:var(--n-shadow);
+}
+body.vh-verify .status h1{font-family:var(--n-dis)}
+body.vh-verify .status p{color:var(--n-muted)}
+body.vh-verify .status.bad{background:linear-gradient(165deg,rgba(248,113,113,.14),rgba(255,255,255,.03));border-color:rgba(248,113,113,.4)}
+body.vh-verify .meta .cell{
+  background:rgba(255,255,255,.05);border:1px solid var(--n-line);border-radius:14px;
+}
+body.vh-verify .meta .k{color:var(--n-muted)}
+body.vh-verify .qrtxt,body.vh-verify .hint{color:var(--n-muted)}
+body.vh-verify .cta-link{color:var(--n-text)}
+
+/* ---------- لوحة الأدمن (admin.html) ---------- */
+body.vh-admin .panel{background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.03))}
+body.vh-admin .card{
+  background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid var(--n-line);border-radius:18px;
+}
+body.vh-admin .card.pending{border-color:rgba(251,191,36,.4)}
+body.vh-admin .card.approved{border-color:rgba(74,222,128,.4)}
+body.vh-admin .card.rejected{border-color:rgba(248,113,113,.4)}
+body.vh-admin .card .who,body.vh-admin .card .latin{color:var(--n-muted)}
+body.vh-admin .tabs{gap:8px}
+body.vh-admin .tabs button{
+  background:rgba(255,255,255,.05);color:var(--n-text);
+  border:1px solid var(--n-line);border-radius:99px;padding:8px 16px;box-shadow:none;font-size:.85rem;
+}
+body.vh-admin .tabs button.on{
+  background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-color:rgba(167,139,250,.55);color:#fff;
+}
+body.vh-admin .chip{background:rgba(255,255,255,.06);border:1px solid var(--n-line);border-radius:99px;color:var(--n-text)}
+body.vh-admin .ev{background:rgba(255,255,255,.04);border:1px solid var(--n-line);border-radius:14px}
+body.vh-admin .ev span{color:var(--n-muted)}
+body.vh-admin .tag{background:rgba(139,92,246,.18);border:1px solid rgba(167,139,250,.4);color:#ddd6fe;border-radius:99px}
+body.vh-admin .err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);border-radius:14px;color:#fca5a5}
+
+/* ---------- الموبايل ---------- */
+@media (max-width:640px){
+  body.vh-skin .bar{border-radius:16px;margin:10px 10px 0;padding:10px 12px}
+  body.vh-skin .panel{border-radius:16px}
+  body.vh-skin button,body.vh-skin .share-btn,body.vh-skin .dl-btn,body.vh-skin .dlbtn{padding:10px 16px;font-size:.88rem}
+}
+
+/* ---------- اللي طالب تقليل الحركة ---------- */
+@media (prefers-reduced-motion:reduce){
+  body.vh-skin *{transition:none!important;animation:none!important}
+}
+
+/* الزرار الأخضر القديم (CTA) — بنفسجي زي باقي الموقع */
+body.vh-cert .cta,body.vh-verify .cta{
+  background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+  color:#fff;border:1px solid rgba(167,139,250,.45);
+  border-radius:14px;box-shadow:0 18px 38px -22px rgba(124,58,237,.95);
+}
+body.vh-cert .cta:hover,body.vh-verify .cta:hover{filter:brightness(1.07)}
