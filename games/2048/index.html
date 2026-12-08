@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>٢٠٤٨ · VoltHub</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="style/main.css">
+<link rel="stylesheet" href="../vh-game.css">
+<link rel="stylesheet" href="vh.css">
+</head>
+<body>
+
+<div class="vh-top">
+  <a class="vh-back" href="../../index.html#/games">→ قاعة الأركيد</a>
+  <span class="vh-title">٢٠٤٨</span>
+  <a class="vh-btn" href="index.html">لعبة جديدة</a>
+</div>
+
+<main class="vh-stage">
+  <div class="container">
+    <div class="heading">
+      <h1 class="title">٢٠٤٨</h1>
+      <div class="scores-container">
+        <div class="score-container">0</div>
+        <div class="best-container">0</div>
+      </div>
+    </div>
+
+    <div class="above-game">
+      <p class="game-intro">اجمع الأرقام لحد <strong>٢٠٤٨!</strong></p>
+      <a class="restart-button">من جديد</a>
+    </div>
+
+    <div class="game-container">
+      <div class="game-message">
+        <p></p>
+        <div class="lower">
+          <a class="keep-playing-button">كمّل</a>
+          <a class="retry-button">جرّب تاني</a>
+        </div>
+      </div>
+
+      <div class="grid-container">
+        <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+        <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+        <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+        <div class="grid-row"><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div></div>
+      </div>
+
+      <div class="tile-container"></div>
+    </div>
+  </div>
+  <p class="vh-hint">اسحب بإصبعك أو استخدم أسهم الكيبورد. لما رقمين زي بعض يلمسوا، بيتجمعوا في رقم واحد. أعلى نتيجة بتتحفظ على جهازك.</p>
+</main>
+
+<script src="js/bind_polyfill.js"></script>
+<script src="js/classlist_polyfill.js"></script>
+<script src="js/animframe_polyfill.js"></script>
+<script src="js/keyboard_input_manager.js"></script>
+<script src="js/html_actuator.js"></script>
+<script src="js/grid.js"></script>
+<script src="js/tile.js"></script>
+<script src="js/local_storage_manager.js"></script>
+<script src="js/game_manager.js"></script>
+<script src="js/application.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* ليزر فورتريس — صفحة اللعبة كاملة الشاشة */
+html,body{margin:0;height:100%;background:#08061b;overflow:hidden;
+  font-family:'Cairo',system-ui,sans-serif}
+.lz-back{
+  position:fixed;top:10px;inset-inline-start:10px;z-index:99999;
+  display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:11px;
+  font-size:12px;font-weight:800;color:#dcd6ff;text-decoration:none;
+  background:rgba(8,6,20,.80);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);box-shadow:0 12px 28px -18px #000;
+}
+.lz-back:hover{background:rgba(8,6,20,.96)}

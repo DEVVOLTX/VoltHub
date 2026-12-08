@@ -1,0 +1,15 @@
+/* سنايك — لون وستايل VoltHub */
+.sn-wrap{width:min(94vw,430px);display:flex;flex-direction:column;gap:12px}
+.sn-hud{display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;border-radius:12px;font-size:12px;font-weight:800;color:#b9b2dc;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11)}
+.sn-hud b{font-family:'Cairo',sans-serif;font-size:18px;color:#fff;margin-inline-start:6px}
+.sn-canvas{position:relative;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(167,139,250,.35);
+  box-shadow:0 30px 70px -34px rgba(124,58,237,.9), inset 0 1px 0 rgba(255,255,255,.10)}
+#snCanvas{display:block;width:100%;height:auto;touch-action:none}
+.sn-over{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;
+  justify-content:center;gap:14px;text-align:center;padding:24px;
+  background:rgba(6,4,15,.86)}
+.sn-over.show{display:flex}
+.sn-over p{margin:0;font-size:13.5px;line-height:1.9;color:#dcd6ff;max-width:30ch}

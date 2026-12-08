@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>شطرنج · VoltHub</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="chessboard.css">
+<link rel="stylesheet" href="../vh-game.css">
+<link rel="stylesheet" href="vh.css">
+</head>
+<body>
+
+<div class="vh-top">
+  <a class="vh-back" href="../../index.html#/games">→ قاعة الأركيد</a>
+  <span class="vh-title">شطرنج</span>
+  <button class="vh-btn ghost" type="button" id="btnMode">ضد الكمبيوتر</button>
+  <button class="vh-btn ghost" type="button" id="btnUndo">تراجع</button>
+  <button class="vh-btn" type="button" id="btnNew">لعبة جديدة</button>
+</div>
+
+<main class="vh-stage">
+  <div id="board"></div>
+  <div class="ch-status" id="status">دورك</div>
+  <p class="vh-hint">اسحب القطعة لمكانها. النقلات الغلط بترجع لوحدها، والكمبيوتر بيلعب لوحده.</p>
+</main>
+
+<script src="jquery.js"></script>
+<script src="chess.js"></script>
+<script src="chessboard.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var VAL = { p: 1, n: 3, b: 3.2, r: 5, q: 9, k: 0 };
+  var game, board, mode = 'ai', busy = false;
+  var statusEl = document.getElementById('status');
+
+  function status() {
+    var s;
+    if (game.in_checkmate()) {
+      s = game.turn() === 'w' ? 'كش مات — الأسود كسب' : 'كش مات — الأبيض كسب';
+    } else if (game.in_draw() || game.in_stalemate()) {
+      s = 'تعادل';
+    } else if (mode === 'ai') {
+      s = game.turn() === 'w' ? 'دورك' : 'دور الكمبيوتر…';
+      if (game.in_check()) s += ' · كش';
+    } else {
+      s = (game.turn() === 'w' ? 'دور الأبيض' : 'دور الأسود') + (game.in_check() ? ' · كش' : '');
+    }
+    statusEl.textContent = s;
+    statusEl.classList.toggle('over', game.game_over());
+  }
+
+  function sync() { board.position(game.fen()); status(); }
+
+  /* اختيار نقلة الكمبيوتر: أعلى مكسب مادي مع مراعاة أخذ الخصم في النقلة اللي بعدها */
+  function aiMove() {
+    var moves = game.moves({ verbose: true });
+    if (!moves.length) { busy = false; status(); return; }
+    var best = moves[0], bestScore = -1e9;
+    for (var i = 0; i < moves.length; i++) {
+      var m = moves[i];
+      var probe = new Chess(game.fen());
+      probe.move(m);
+      var score = m.captured ? VAL[m.captured] : 0;
+      if (probe.in_checkmate()) {
+        score += 100;
+      } else {
+        var worst = 0;
+        var replies = probe.moves({ verbose: true });
+        for (var j = 0; j < replies.length; j++) {
+          var cap = replies[j].captured;
+          if (cap && VAL[cap] > worst) worst = VAL[cap];
+          if (cap === 'k') { worst = 100; break; }
+        }
+        score -= worst * 0.92;
+        score += Math.random() * 0.3;
+      }
+      if (score > bestScore) { bestScore = score; best = m; }
+    }
+    game.move(best);
+    sync();
+    busy = false;
+  }
+
+  function onDrop(source, target) {
+    if (busy) return 'snapback';
+    if (mode === 'ai' && game.turn() === 'b') return 'snapback';
+    var mv = game.move({ from: source, to: target, promotion: 'q' });
+    if (mv === null) return 'snapback';
+    status();
+    if (mode === 'ai' && !game.game_over()) {
+      busy = true;
+      setTimeout(aiMove, 240);
+    }
+  }
+
+  function newGame() {
+    game = new Chess();
+    busy = false;
+    board.position(game.fen(), false);
+    status();
+  }
+
+  function undo() {
+    if (busy) return;
+    game.undo();
+    if (mode === 'ai' && game.turn() === 'b') game.undo();
+    sync();
+  }
+
+  game = new Chess();
+  board = Chessboard('board', {
+    position: 'start',
+    draggable: true,
+    showNotation: true,
+    pieceTheme: 'img/chesspieces/wikipedia/{piece}.png',
+    onDrop: onDrop,
+    onSnapEnd: function () { board.position(game.fen()); }
+  });
+  status();
+
+  document.getElementById('btnNew').addEventListener('click', newGame);
+  document.getElementById('btnUndo').addEventListener('click', undo);
+  document.getElementById('btnMode').addEventListener('click', function () {
+    mode = mode === 'ai' ? 'two' : 'ai';
+    this.textContent = mode === 'ai' ? 'ضد الكمبيوتر' : 'لاعبين';
+    this.classList.toggle('on', mode === 'two');
+    newGame();
+  });
+})();
+</script>
+</body>
+</html>

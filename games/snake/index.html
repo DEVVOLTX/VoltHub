@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>سنايك · VoltHub</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../vh-game.css">
+<link rel="stylesheet" href="vh.css">
+</head>
+<body>
+
+<div class="vh-top">
+  <a class="vh-back" href="../../index.html#/games">→ قاعة الأركيد</a>
+  <span class="vh-title">سنايك</span>
+  <button class="vh-btn" type="button" id="vhRestart">لعبة جديدة</button>
+</div>
+
+<main class="vh-stage">
+  <div class="sn-wrap">
+    <div class="sn-hud">
+      <span>النقاط <b id="snScore">٠</b></span>
+      <span>أعلى نتيجة <b id="snBest">٠</b></span>
+    </div>
+    <div class="sn-canvas">
+      <canvas id="snCanvas" width="400" height="400"></canvas>
+      <div class="sn-over show" id="snOver">
+        <p id="snMsg">اجمع النقط وابعد عن نفسك وعن الحيطة.</p>
+        <button class="vh-btn" type="button" id="snPlay">العب</button>
+      </div>
+    </div>
+    <p class="vh-hint">الأسهم أو WASD للتحريك · على الموبايل اسحب على الشاشة</p>
+  </div>
+</main>
+
+<script src="snake.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080d15" />
+    <meta name="description" content="VOLTX Racing — a 3D arcade driving simulator." />
+    <title>VOLTX Racing | Driving Simulator</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <style>
+    /* VoltHub additions: arcade back link + credit line only */
+    .vh-tag{position:absolute;right:25px;bottom:112px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:6}
+    .vh-back{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border:1px solid rgba(0,229,255,.35);
+      border-radius:9px;background:rgba(5,15,26,.82);color:#9cefff;text-decoration:none;
+      font-family:"Cairo",sans-serif;font-size:11px;font-weight:700;backdrop-filter:blur(8px)}
+    .vh-back:hover{border-color:var(--cyan);color:#fff}
+    .vh-credit{color:#7d8fa2;font-size:8px;letter-spacing:.4px;font-family:"Cairo",sans-serif;white-space:nowrap}
+    #garageBtn,#eventsBtn{grid-column:1/-1}
+    .vh-event-hint{margin:-8px 0 14px;color:#8fa3b6;font-size:8px;letter-spacing:1.2px;font-family:"Cairo",sans-serif}
+    .vh-garage-list{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+    .vh-car-card{display:grid;grid-template-columns:14px 1fr;gap:4px 10px;align-items:center;padding:10px 12px;border:1px solid rgba(105,203,255,.18);background:rgba(5,15,26,.55);color:#dbe9f6;text-align:start;font-family:"Cairo",sans-serif;font-size:11px;cursor:pointer}
+    .vh-car-card.me{border-color:var(--cyan);background:rgba(0,229,255,.12)}
+    .vh-car-dot{width:12px;height:12px;border-radius:50%}
+    .vh-car-name{font-weight:700}
+    .vh-car-name small{display:block;color:#8fa3b6;font-size:8px;letter-spacing:1px}
+    .vh-car-stats{grid-column:2;color:#8fa3b6;font-size:8px;letter-spacing:.5px}
+    .vh-paints{display:flex;gap:6px;flex-wrap:wrap}
+    .vh-swatch{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.15);cursor:pointer;padding:0}
+    .vh-swatch.me{border-color:var(--cyan);box-shadow:0 0 10px rgba(0,229,255,.6)}
+    .vh-standings{margin:8px 0 20px;display:flex;flex-direction:column;gap:5px;font-family:"Cairo",sans-serif}
+    .vh-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid rgba(105,203,255,.18);background:rgba(5,15,26,.55);font-size:10px;letter-spacing:.6px}
+    .vh-row.me{border-color:var(--cyan);background:rgba(0,229,255,.12)}
+    .vh-pos{color:var(--cyan);font-weight:700;min-width:20px}
+    .vh-name{flex:1;color:#dbe9f6}
+    .vh-time{color:#9fb3c6;font-variant-numeric:tabular-nums}
+    @media (max-width:900px){.vh-tag{right:12px;bottom:104px}}
+    @media (max-width:600px){.vh-tag{right:8px;bottom:168px;gap:4px}.vh-back{font-size:9px;padding:6px 9px}.vh-credit{font-size:6px}}
+    </style>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="game">
+      <div id="viewport" aria-label="VOLTX Racing 3D race track"></div>
+      <div class="screen-vignette" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="VOLTX Racing home">
+          <span class="brand-mark">V</span>
+          <span>VOLTX <b>RACING</b></span>
+        </a>
+        <div class="status"><span class="live-dot"></span><span id="statusText">SYSTEM READY</span></div>
+        <div class="header-actions">
+          <button id="languageBtn" class="icon-btn" type="button" aria-label="Switch language">عربي</button>
+          <button id="audioBtn" class="icon-btn" type="button" aria-label="Toggle sound">SOUND <span id="audioState">ON</span></button>
+          <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause race">PAUSE <span>Ⅱ</span></button>
+          <button id="cameraBtn" class="icon-btn" type="button" aria-label="Change camera" title="Camera (C)">CAM <span>C</span></button>
+        </div>
+      </header>
+
+      <section class="telemetry" aria-label="Vehicle telemetry">
+        <div class="speed-panel glass">
+          <div class="eyebrow" data-i18n="speedLabel">VEHICLE SPEED</div>
+          <div class="speed-line"><strong id="speedValue">000</strong><span>KM/H</span></div>
+          <div class="speed-track"><span id="speedBar"></span></div>
+          <div class="gear-line"><span data-i18n="gearLabel">GEAR</span><strong id="gearValue">N</strong><span class="separator">/</span><span id="driveMode">SPORT</span></div>
+        </div>
+        <div class="rpm-panel glass">
+          <div class="eyebrow" data-i18n="rpmLabel">ENGINE RPM</div>
+          <div class="rpm-value"><strong id="rpmValue">850</strong><span>RPM</span></div>
+          <div class="rpm-track"><span id="rpmBar"></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="telemetry-footer">
+            <button id="absToggle" class="assist-toggle" type="button" aria-pressed="true">ABS <b id="absState">ON</b></button>
+            <button id="tcToggle" class="assist-toggle" type="button" aria-pressed="true">TC <b id="tcState">ON</b></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="race-panel glass" aria-label="Race timing">
+        <div class="race-panel-head"><span class="mini-dot"></span><span data-i18n="sessionLabel">RACE SESSION</span></div>
+        <div class="race-time-row"><span data-i18n="lapTimeLabel">LAP TIME</span><strong id="timer">00:00.0</strong></div>
+        <div class="race-stats">
+          <div><small data-i18n="lapLabel">LAP</small><b id="lapValue">-- / 03</b></div>
+          <div><small data-i18n="bestLabel">BEST</small><b id="bestLapValue">--:--.-</b></div>
+          <div><small data-i18n="positionLabel">POSITION</small><b id="positionValue">01 / 01</b></div>
+        </div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <small class="surface-label" id="surfaceText">ASPHALT · DRY</small>
+      </section>
+
+      <div class="minimap glass" aria-label="Track map">
+        <div class="minimap-label">CIRCUIT <span>01</span></div>
+        <svg id="trackMap" viewBox="0 0 160 130" role="img" aria-label="Circuit progress map">
+          <path id="trackMapPath" d="" />
+          <circle id="mapCar" r="4" cx="0" cy="0" />
+        </svg>
+      </div>
+
+      <section class="bottom-left glass" aria-label="Driving assists">
+        <div class="section-title" data-i18n="assistLabel">DRIVING ASSIST</div>
+        <div class="assist-row"><span data-i18n="tractionLabel">TRACTION</span><b id="tractionState">ACTIVE</b></div>
+        <div class="assist-row"><span data-i18n="handbrakeLabel">HANDBRAKE</span><b id="handbrakeState">OFF</b></div>
+        <div class="assist-row"><span>FPS</span><b id="fpsValue">--</b></div>
+      </section>
+
+      <div class="bottom-center">
+        <div class="steer-wheel" id="steerWheel"><span>◉</span><small>STEERING</small></div>
+        <div class="keyboard-hint" data-i18n="keyboardHint">WASD / ARROWS <span>·</span> SPACE HANDBRAKE <span>·</span> C CAMERA <span>·</span> P PAUSE</div>
+      </div>
+
+      <div class="bottom-right">
+        <button id="resetBtn" class="utility-btn glass" type="button">↻ <span data-i18n="resetButton">RESET CAR</span></button>
+        <button id="qualityBtn" class="utility-btn glass" type="button">✦ <span id="qualityLabel">QUALITY: HIGH</span></button>
+      </div>
+
+      <section class="mobile-controls" aria-label="Touch driving controls">
+        <div class="steering-controls">
+          <button class="touch-btn steer-btn" data-control="left" type="button" aria-label="Steer left">◀</button>
+          <button class="touch-btn steer-btn" data-control="right" type="button" aria-label="Steer right">▶</button>
+        </div>
+        <div class="pedal-controls">
+          <button class="touch-btn brake-btn" data-control="brake" type="button" aria-label="Brake" data-i18n="brakeButton">BRAKE</button>
+          <button class="touch-btn handbrake-btn" data-control="handbrake" type="button" aria-label="Handbrake">HB</button>
+          <button class="touch-btn gas-btn" data-control="gas" type="button" aria-label="Accelerate" data-i18n="gasButton">GAS</button>
+        </div>
+      </section>
+
+      <div class="vh-tag">
+        <a class="vh-back" href="../../index.html#/games" dir="rtl">→ قاعة الأركيد</a>
+        <span class="vh-credit">VOLTX Racing — Design by A. Essam</span>
+      </div>
+      <div id="countdown" class="countdown" aria-live="assertive"></div>
+      <div id="loadingScreen" class="loading-screen">
+        <div class="loader-logo">V<span>.</span></div>
+        <div class="loading-title">VOLTX <b>RACING</b></div>
+        <div class="loading-track"><span></span></div>
+        <p id="loadingText">BUILDING YOUR DRIVING EXPERIENCE...</p>
+      </div>
+
+      <section id="mainMenu" class="overlay" aria-labelledby="menuTitle" hidden>
+        <div class="menu-card glass">
+          <div class="menu-kicker">VOLTX MOTORSPORT · EST. 2025</div>
+          <h1 id="menuTitle">OWN THE <em>APEX.</em></h1>
+          <p data-i18n="menuDescription">Take on the circuit. Find your line. Set the record.</p>
+          <div class="menu-record"><span data-i18n="personalBest">PERSONAL BEST</span><strong id="menuBestLap">--:--.-</strong></div>
+          <div class="menu-buttons">
+            <button id="startBtn" class="primary-btn" type="button" data-i18n="startButton">START RACE <span>→</span></button>
+            <button id="settingsBtn" class="secondary-btn" type="button" data-i18n="settingsButton">SETTINGS</button>
+            <button id="garageBtn" class="secondary-btn" type="button">GARAGE</button>
+            <button id="eventsBtn" class="secondary-btn" type="button">EVENTS</button>
+          </div>
+          <div class="control-summary">
+            <span><b>WASD</b> DRIVE</span><span><b>SPACE</b> DRIFT</span><span><b>C</b> CAMERA</span><span><b>P</b> PAUSE</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="pauseMenu" class="overlay" aria-labelledby="pauseTitle" hidden>
+        <div class="menu-card compact-card glass">
+          <div class="menu-kicker">RACE CONTROL</div>
+          <h2 id="pauseTitle" data-i18n="pausedTitle">RACE PAUSED</h2>
+          <div class="menu-buttons">
+            <button id="resumeBtn" class="primary-btn" type="button" data-i18n="resumeButton">RESUME <span>→</span></button>
+            <button id="restartBtn" class="secondary-btn" type="button" data-i18n="restartButton">RESTART RACE</button>
+            <button id="pauseSettingsBtn" class="secondary-btn" type="button" data-i18n="settingsButton">SETTINGS</button>
+            <button id="mainMenuBtn" class="text-btn" type="button" data-i18n="mainMenuButton">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="settingsPanel" class="overlay" aria-labelledby="settingsTitle" hidden>
+        <div class="menu-card compact-card glass settings-card">
+          <div class="menu-kicker">RACE CONTROL</div>
+          <h2 id="settingsTitle" data-i18n="settingsTitle">SETTINGS</h2>
+          <div class="setting-row"><span data-i18n="qualitySetting">RENDER QUALITY</span><button id="settingsQualityBtn" class="setting-value" type="button">HIGH</button></div>
+          <div class="setting-row"><span data-i18n="absSetting">ANTI-LOCK BRAKES</span><button id="settingsAbsBtn" class="setting-value" type="button">ON</button></div>
+          <div class="setting-row"><span data-i18n="tcSetting">TRACTION CONTROL</span><button id="settingsTcBtn" class="setting-value" type="button">ON</button></div>
+          <div class="setting-row"><span data-i18n="soundSetting">SOUND</span><button id="settingsAudioBtn" class="setting-value" type="button">ON</button></div>
+          <button id="closeSettingsBtn" class="primary-btn settings-close" type="button" data-i18n="doneButton">DONE</button>
+        </div>
+      </section>
+
+      <section id="resultsPanel" class="overlay" aria-labelledby="resultsTitle" hidden>
+        <div class="menu-card compact-card glass">
+          <div class="menu-kicker">CHECKERED FLAG</div>
+          <h2 id="resultsTitle" data-i18n="finishedTitle">RACE COMPLETE</h2>
+          <div class="result-time"><span data-i18n="bestLapLabel">BEST LAP</span><strong id="resultBestLap">--:--.-</strong></div>
+          <div class="menu-buttons">
+            <button id="raceAgainBtn" class="primary-btn" type="button" data-i18n="raceAgainButton">RACE AGAIN <span>→</span></button>
+            <button id="resultsMenuBtn" class="secondary-btn" type="button" data-i18n="mainMenuButton">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script type="module" src="./js/game.js"></script>
+  </body>
+</html>

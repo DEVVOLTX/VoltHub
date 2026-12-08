@@ -1,0 +1,45 @@
+/* تترس — مقاس اللوحة وأزرار اللمس بهوية VoltHub */
+.tt-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+#game{
+  width:min(84vw,38vh,320px);
+  height:calc(min(84vw,38vh,320px) * 2);
+  border-radius:14px;overflow:hidden;
+  border:1px solid rgba(167,139,250,.38);
+  box-shadow:0 34px 80px -40px rgba(124,58,237,.95), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.blockrain-game-holder{color:#eef2ff;font-family:'Cairo',sans-serif}
+
+/* النقاط */
+.blockrain-score-holder{
+  top:8px;right:10px;text-align:center;padding:5px 10px;border-radius:10px;
+  background:rgba(6,4,15,.72);border:1px solid rgba(255,255,255,.12);
+}
+.blockrain-score-msg{font-size:10px;font-weight:800;color:#9b93c4;letter-spacing:.02em;margin-bottom:2px}
+.blockrain-score-num{font-family:'Anton',sans-serif;font-size:20px;line-height:1;color:#fff;
+  text-shadow:0 0 16px rgba(0,212,232,.6)}
+
+/* شاشات البداية والنهاية */
+.blockrain-start-holder,.blockrain-game-over-holder{
+  background:rgba(6,4,15,.88);border-radius:14px}
+.blockrain-start-msg,.blockrain-game-over-msg{
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:16px;color:#fff;margin-bottom:16px}
+.blockrain-btn{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:14px;color:#fff;cursor:pointer;
+  border:0;padding:11px 24px;border-radius:12px;
+  background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+  box-shadow:0 14px 30px -16px rgba(124,58,237,1);
+}
+.blockrain-btn::before,.blockrain-btn::after{display:none}
+
+/* أزرار اللمس بتاعتنا بدل بتاعة اللعبة */
+.blockrain-touch{display:none}
+.tt-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(84vw,320px)}
+.tt-pad button{
+  font:inherit;font-size:17px;font-weight:800;color:#e9e5ff;cursor:pointer;
+  padding:13px 0;border-radius:12px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+}
+.tt-pad button:active{background:rgba(124,58,237,.55);border-color:rgba(167,139,250,.7)}
+.tt-pad button.wide{grid-column:span 4;font-size:13px;
+  background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-color:transparent;
+  box-shadow:0 14px 30px -18px rgba(124,58,237,1)}

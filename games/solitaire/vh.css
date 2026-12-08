@@ -1,0 +1,36 @@
+/* سوليتير — شكل VoltHub بدل شباك ويندوز ٩٥ */
+body{background:transparent}
+.window{
+  width:671px;background:linear-gradient(165deg,#1a1240,#0a0718);
+  border:1px solid rgba(167,139,250,.35);border-radius:14px;overflow:hidden;
+  color:#eef2ff;font-family:'Cairo',system-ui,sans-serif;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.window__inner{border:0;border-radius:14px}
+.window__heading{
+  margin:0;padding:9px 12px;color:#fff;font-weight:800;font-size:12.5px;
+  background:linear-gradient(90deg,#7c3aed,#4c1d95);
+  display:flex;align-items:center;gap:8px;
+}
+.window__heading-icon{background-size:14px 14px;width:14px;height:14px;opacity:.9}
+.window__actions{padding:8px 10px;background:rgba(255,255,255,.03)}
+.new-game{
+  font:inherit;font-size:12px;font-weight:800;color:#dcd6ff;cursor:pointer;
+  padding:7px 14px;border-radius:10px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+}
+.new-game:hover{background:rgba(255,255,255,.13)}
+.window__content{margin:0;border:0;background:transparent}
+.window__content-inner{background:transparent;border:0;padding:0}
+.solitaire{
+  background:
+    radial-gradient(420px 260px at 50% 0%,rgba(124,58,237,.28),transparent 70%),
+    linear-gradient(170deg,#140d2e,#08061b);
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.card{border-color:rgba(0,0,0,.35);border-radius:6px;
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.25)}
+.card--back{filter:saturate(.9)}
+
+/* الطاولة LTR عشان الرص والـfoundations يفضلوا في مكانهم المعروف */
+.solitaire{direction:ltr}

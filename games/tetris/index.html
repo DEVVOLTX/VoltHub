@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>بلوك دروب · VoltHub</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="blockrain.css">
+<link rel="stylesheet" href="../vh-game.css">
+<link rel="stylesheet" href="vh.css">
+</head>
+<body>
+
+<div class="vh-top">
+  <a class="vh-back" href="../../index.html#/games">→ قاعة الأركيد</a>
+  <span class="vh-title">بلوك دروب</span>
+  <button class="vh-btn" type="button" id="vhRestart">لعبة جديدة</button>
+</div>
+
+<main class="vh-stage">
+  <div class="tt-wrap">
+    <div id="game"></div>
+    <div class="tt-pad">
+      <button type="button" data-key="37" aria-label="شمال">◀</button>
+      <button type="button" data-key="38" aria-label="لف">⟳</button>
+      <button type="button" data-key="39" aria-label="يمين">▶</button>
+      <button type="button" data-key="40" aria-label="نزول">▼</button>
+      <button type="button" data-key="32" class="wide" aria-label="إسقاط">إسقاط</button>
+    </div>
+    <p class="vh-hint">الأسهم يمين/شمال للتحريك · سهم فوق للفّ · سهم تحت للنزول السريع · <b>مسافة</b> لإسقاط البلوك على طول</p>
+  </div>
+</main>
+
+<script src="jquery.min.js"></script>
+<script src="blockrain.min.js"></script>
+<script>
+(function () {
+  var theme = {
+    background: '#0a0718',
+    backgroundGrid: null,
+    stroke: '#05030f',
+    innerStroke: 'rgba(255,255,255,.30)',
+    strokeWidth: 2,
+    blocks: {
+      line:      '#00d4e8',
+      square:    '#a78bfa',
+      arrow:     '#7c3aed',
+      rightHook: '#f0abfc',
+      leftHook:  '#38bdf8',
+      rightZag:  '#8b5cf6',
+      leftZag:   '#22d3ee'
+    }
+  };
+
+  var $g = $('#game').blockrain({
+    theme: theme,
+    autoplay: false,
+    showFieldOnStart: true,
+    difficulty: 'normal',
+    speed: 22,
+    playText: 'جاهز؟',
+    playButtonText: 'العب',
+    gameOverText: 'خسرت',
+    restartButtonText: 'من جديد',
+    scoreText: 'النقاط'
+  });
+
+  /* أزرار اللمس بتتحول لنفس أزرار الكيبورد اللي اللعبة بتسمعها */
+  function press(code) {
+    var e = new KeyboardEvent('keydown', { bubbles: true, cancelable: true });
+    Object.defineProperty(e, 'keyCode', { get: function () { return code; } });
+    Object.defineProperty(e, 'which', { get: function () { return code; } });
+    document.dispatchEvent(e);
+  }
+
+  document.querySelector('.tt-pad').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    press(parseInt(b.getAttribute('data-key'), 10));
+  });
+
+  document.getElementById('vhRestart').addEventListener('click', function () {
+    $g.blockrain('restart');
+  });
+})();
+</script>
+</body>
+</html>

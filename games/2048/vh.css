@@ -1,0 +1,53 @@
+/* ٢٠٤٨ — ألوان VoltHub الداكنة */
+body{background:transparent;font-family:'Cairo',system-ui,sans-serif}
+.container{max-width:min(94vw,500px);margin:0 auto}
+.heading h1.title{font-family:'Anton',sans-serif;font-size:52px;color:#fff;
+  text-shadow:0 0 30px rgba(167,139,250,.55)}
+.game-intro{color:#b9b2dc}
+.game-intro strong{color:#7fe9f6}
+.score-container,.best-container{
+  background:linear-gradient(160deg,#8b5cf6,#5b21b6);color:#fff;border-radius:10px;font-weight:800}
+.best-container{background:linear-gradient(160deg,#22d3ee,#0e7490);color:#04121a}
+.score-container::after{color:rgba(255,255,255,.75)}
+.best-container::after{color:rgba(4,18,26,.7)}
+.restart-button{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#dcd6ff;
+  border-radius:10px;font-weight:800;text-decoration:none}
+.restart-button:hover{background:rgba(255,255,255,.12)}
+.game-container{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+  border-radius:14px;box-shadow:0 30px 70px -40px rgba(124,58,237,.9)}
+.grid-cell{background:rgba(255,255,255,.05);border-radius:6px}
+.tile .tile-inner{font-family:'Anton','Cairo',sans-serif;font-weight:800;border-radius:7px}
+.tile.tile-2 .tile-inner{background:linear-gradient(160deg,#3a2b6b,#241a45);color:#dcd3ff}
+.tile.tile-4 .tile-inner{background:linear-gradient(160deg,#4b3a86,#2a1f52);color:#e6dfff}
+.tile.tile-8 .tile-inner{background:linear-gradient(160deg,#6d4bb0,#3b2570);color:#fff}
+.tile.tile-16 .tile-inner{background:linear-gradient(160deg,#8b5cf6,#6d28d9);color:#fff;
+  box-shadow:0 10px 26px -14px rgba(124,58,237,.95)}
+.tile.tile-32 .tile-inner{background:linear-gradient(160deg,#22d3ee,#0891b2);color:#04121a;
+  box-shadow:0 10px 26px -14px rgba(0,212,232,.95)}
+.tile.tile-64 .tile-inner{background:linear-gradient(160deg,#a78bfa,#4c1d95);color:#fff;
+  box-shadow:0 12px 30px -14px rgba(167,139,250,.95)}
+.tile.tile-128 .tile-inner{background:linear-gradient(160deg,#e879f9,#a21caf);color:#fff;
+  box-shadow:0 0 26px -6px rgba(217,70,239,.85)}
+.tile.tile-256 .tile-inner{background:linear-gradient(160deg,#f0abfc,#c026d3);color:#1a0620;
+  box-shadow:0 0 28px -6px rgba(240,171,252,.85)}
+.tile.tile-512 .tile-inner{background:linear-gradient(160deg,#fbbf24,#b45309);color:#1a1205;
+  box-shadow:0 0 28px -6px rgba(251,191,36,.85)}
+.tile.tile-1024 .tile-inner{background:linear-gradient(160deg,#5eead4,#0f766e);color:#03120f;
+  box-shadow:0 0 30px -6px rgba(94,234,212,.9)}
+.tile.tile-2048 .tile-inner{background:linear-gradient(160deg,#fff,#a78bfa);color:#1b0f3a;
+  box-shadow:0 0 40px -4px rgba(255,255,255,.9)}
+.tile.tile-super .tile-inner{background:linear-gradient(160deg,#7c3aed,#1e1b4b);color:#fff}
+.game-message{background:rgba(6,4,15,.88);border-radius:14px}
+.game-message p{color:#fff;font-weight:900}
+.game-message a{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-radius:10px;
+  font-weight:800;text-decoration:none}
+
+/* الرقعة LTR عشان حساب مكان البلاطات يفضل صح */
+.game-container{direction:ltr}
+.score-container::after{content:'النقاط'}
+.best-container::after{content:'الأفضل'}
+
+.score-container,.best-container{min-height:62px;padding:7px 16px 20px;text-align:center;
+  font-size:22px;line-height:1.1}
+.score-container::after,.best-container::after{bottom:4px;font-size:10.5px;letter-spacing:.02em}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ليزر فورتريس · VoltHub</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="vh.css">
+</head>
+<body>
+
+<a class="lz-back" href="../../index.html#/games">→ قاعة الأركيد</a>
+
+<script src="pixi.min.js"></script>
+<script src="pixi-filters.js"></script>
+<script src="bundle.js"></script>
+<script src="laserfortress.js"></script>
+<script>
+  if (typeof init === 'function') {
+    init({
+      update: window.update,
+      title: window.title,
+      description: window.description,
+      characters: window.characters,
+      options: window.options
+    });
+  }
+  /* المكتبة بتضبط ستايل body بنفسها، فبنرجّع لون الموقع بعدها */
+  document.body.style.background = '#08061b';
+</script>
+</body>
+</html>
