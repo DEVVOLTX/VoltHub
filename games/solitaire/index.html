@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="solitaire.css">
 <link rel="stylesheet" href="../vh-game.css">
 <link rel="stylesheet" href="vh.css">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="../orient.js" defer></script>
 </head>
 <body>
 
@@ -50,10 +52,8 @@
 (function () {
   var win = document.querySelector('.window');
   function fit() {
-    /* العرض بس مش كفاية في وضع العرض (landscape): لازم نحسب الارتفاع كمان */
-    var natural = win.offsetHeight || 531;
-    var k = Math.min(1, (window.innerWidth - 20) / 671, (window.innerHeight - 132) / natural);
-    win.style.zoom = Math.max(k, 0.4);
+    var k = Math.min(1, (window.innerWidth - 20) / 671);
+    win.style.zoom = k;
   }
   window.addEventListener('resize', fit);
   fit();
