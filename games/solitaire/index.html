@@ -50,8 +50,10 @@
 (function () {
   var win = document.querySelector('.window');
   function fit() {
-    var k = Math.min(1, (window.innerWidth - 20) / 671);
-    win.style.zoom = k;
+    /* العرض بس مش كفاية في وضع العرض (landscape): لازم نحسب الارتفاع كمان */
+    var natural = win.offsetHeight || 531;
+    var k = Math.min(1, (window.innerWidth - 20) / 671, (window.innerHeight - 132) / natural);
+    win.style.zoom = Math.max(k, 0.4);
   }
   window.addEventListener('resize', fit);
   fit();

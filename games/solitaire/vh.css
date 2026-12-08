@@ -34,3 +34,10 @@ body{background:transparent}
 
 /* الطاولة LTR عشان الرص والـfoundations يفضلوا في مكانهم المعروف */
 .solitaire{direction:ltr}
+
+/* ---------- Landscape phones: الطاولة على قد الشاشة ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  .vh-stage{padding:8px 12px 10px}
+  .window{zoom:.56}
+  .vh-hint{font-size:11px}
+}
