@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="bw.css">
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script src="../orient.js" defer></script>
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -77,6 +78,9 @@
     <div class="segs" id="sQual"><button data-q="0">منخفضة</button><button data-q="1">متوسطة</button><button data-q="2">عالية</button></div>
     <div class="ilab">المنظور</div>
     <div class="segs" id="sCam"><button data-c="0">أول</button><button data-c="1">تالت (ورا)</button><button data-c="2">قدام</button></div>
+    <div class="ilab">الشاشة</div>
+    <button id="landBtn" class="go2">لاندسكيب + فول سكرين</button>
+    <div id="landNote" class="landnote">بيفتح فول سكرين ويحاول يقلب الشاشة بالعرض</div>
     <button id="openSkin" class="go2">السكن (شكل اللاعب)</button>
     <div class="chint">V بيغيّر المنظور · O الإعدادات · E الشنطة</div>
   </div>
