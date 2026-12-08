@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-08.52';
+const VERSION = '2026-12-08.56';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -13,6 +13,7 @@ const SHELL = [
   './index.html',
   './all.html',
   './app.js',
+  './orientation.js',
   './neo.css',
   './neo-standalone.css',
   './supabase-config.js',
@@ -128,8 +129,10 @@ const SHELL = [
   './projects/lyrics/',
   './projects/lyrics/style.css',
   './projects/lyrics/script.js',
+  './games/orient.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png'
 ];
 

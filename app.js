@@ -2583,65 +2583,28 @@
     log.scrollTop = log.scrollHeight;
   }
 
-  /* ---- وضع العرض: ملء الشاشة + قفل الاتجاه بالعرض لو المتصفح سامح ----
-     ملاحظة صريحة: الويب مش بيقدر يلفّ الموبايل لوحده. اللي بنعمله:
-     ١) ملء الشاشة (مدعوم في كل المتصفحات الحديثة)
-     ٢) screen.orientation.lock('landscape') — بيشتغل على أندرويد كروم جوه ملء الشاشة
-     ولو مش مدعوم، بنقول للمستخدم يلفّ الموبايل بإيده. */
+  /* ---- وضع العرض: الزرار اللي جوه الإعدادات بيستخدم نفس المتحكّم المشترك
+     (orientation.js) اللي شغّال في كل صفحات الموقع، عشان الحالة تفضل متزامنة
+     بين الزرار العايم والزرار اللي هنا. ---- */
   function vhFullscreenEl() {
     return document.fullscreenElement || document.webkitFullscreenElement || null;
-  }
-  function vhRotateLabel(btn) {
-    if (!btn) return;
-    btn.textContent = vhFullscreenEl() ? 'ارجع للوضع العادي' : 'افتح بالعرض (ملء الشاشة)';
   }
   function bindRotateControl(scope) {
     const btn = scope.querySelector('[data-rotate]');
     const st = scope.querySelector('[data-rotstatus]');
     if (!btn) return;
-    vhRotateLabel(btn);
-    btn.addEventListener('click', async () => {
-      if (vhFullscreenEl()) {
-        try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
-        try {
-          if (document.exitFullscreen) await document.exitFullscreen();
-          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-        } catch (e) {}
-        if (st) st.textContent = 'رجعنا للوضع العادي.';
-        vhRotateLabel(btn);
-        return;
-      }
-      const el = document.documentElement;
-      try {
-        if (el.requestFullscreen) await el.requestFullscreen();
-        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-        else { if (st) st.textContent = 'المتصفح ده مش بيسمح بملء الشاشة — لفّ الموبايل بالعرض بإيدك.'; return; }
-      } catch (e) {
-        if (st) st.textContent = 'المتصفح رفض ملء الشاشة — لفّ الموبايل بالعرض بإيدك.';
-        return;
-      }
-      let locked = false;
-      try {
-        if (screen.orientation && screen.orientation.lock) {
-          await screen.orientation.lock('landscape');
-          locked = true;
-        }
-      } catch (e) { locked = false; }
-      if (st) {
-        st.textContent = locked
-          ? 'تمام — الموقع بقى بالعرض. دوس «ارجع للوضع العادي» ترجع زي الأول.'
-          : 'ملء الشاشة تمام. المتصفح ده مش بيسمح بقفل الاتجاه — لفّ الموبايل بالعرض.';
-      }
-      vhRotateLabel(btn);
+    const O = window.VHOrientation;
+    const sync = () => {
+      const on = O ? (O.isLocked ? O.isLocked() : O.isOn()) : !!vhFullscreenEl();
+      btn.textContent = on ? 'ارجع للوضع العادي' : 'افتح بالعرض (ملء الشاشة)';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      if (O) { O.toggle(); sync(); return; }
+      if (st) st.textContent = 'متحكّم وضع العرض مش متحمّل في الصفحة دي.';
     });
     if (!window.__vhRotBound) {
       window.__vhRotBound = true;
-      const sync = () => {
-        document.querySelectorAll('[data-rotate]').forEach(vhRotateLabel);
-        if (!vhFullscreenEl()) {
-          document.querySelectorAll('[data-rotstatus]').forEach(p => { p.textContent = ''; });
-        }
-      };
       document.addEventListener('fullscreenchange', sync);
       document.addEventListener('webkitfullscreenchange', sync);
     }
