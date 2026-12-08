@@ -11,8 +11,25 @@
 </head>
 <body>
 <canvas id="gl"></canvas>
+<div id="vig"></div>
 <div id="cross"></div>
+<button id="mute" aria-label="الصوت">🔊</button>
+<div id="fps" hidden></div>
 <a class="bw-back" href="../../index.html#/games">→ قاعة الأركيد</a>
+<div id="survhud" hidden>
+  <div id="hearts"></div>
+  <div id="clock"></div>
+  <div id="minewrap"><i id="minebar"></i></div>
+</div>
+<div id="craft" hidden>
+  <div class="cbox">
+    <div class="ctitle">التصنيع <button id="cclose">✕</button></div>
+    <div id="craftnote"></div>
+    <div id="cinv"></div>
+    <div id="crecipes"></div>
+    <div class="chint">E أو ✕ تقفل</div>
+  </div>
+</div>
 <div id="hud">
   <div id="hotbar"></div>
   <div id="info"><span id="pos"></span></div>
@@ -24,19 +41,22 @@
     <button id="bBreak">⛏</button>
     <button id="bPlace">▣</button>
     <button id="bFly">✈</button>
+    <button id="bCraft" hidden>🔨</button>
   </div>
 </div>
 <div id="menu">
   <div class="card">
-    <h1>عالم المكعبات</h1>
+    <h1 id="mtitle">عالم المكعبات</h1>
     <div class="en">BLOCK WORLD</div>
-    <p>عالم مفتوح تبنيه وتكسر فيه. اللعبة بتحفظ بناءك لوحدها على جهازك.</p>
-    <button id="play" class="go">ابدأ</button>
+    <p id="mtext">عالم مفتوح تبنيه وتكسر فيه. اختار بناء حر، أو بقاء: اقطع شجر، اصنع أدوات، وخلّي بالك من الليل. كل وضع ليه حفظه الخاص على جهازك.</p>
+    <button id="play" class="go">بناء حر</button>
+    <button id="playSurv" class="go surv">بقاء (صحة، ليل، وحوش، تعدين)</button>
     <button id="reset" class="ghost">عالم جديد (يمسح البناء)</button>
     <ul id="keys">
       <li><b>W A S D</b> حركة · <b>مسافة</b> نطة · <b>F</b> طيران</li>
       <li><b>كليك شمال</b> تكسر · <b>كليك يمين</b> تبني · <b>1–8</b> اختيار البلوك</li>
-      <li class="m">الموبايل: العصا لليسار، اسحب باليمين تدوّر، وأزرار ⛏ و▣</li>
+      <li><b>E</b> تصنيع (بقاء) · <b>ماوس يمين</b> تبني</li>
+      <li class="m">الموبايل: العصا لليسار، اسحب باليمين تدوّر. ⛏ (اضغط وثبّت) للتعدين والضرب، ▣ بناء، 🔨 تصنيع</li>
     </ul>
     <div class="credit">لعبة أصلية من VoltHub · three.js (MIT)</div>
   </div>
