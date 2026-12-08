@@ -315,3 +315,25 @@
 .bw-c.c3{inset-inline-start:calc(22% + 17px);bottom:calc(46% + 34px);background:#c6954f}
 .bw-c.c4{inset-inline-start:62%;bottom:46%;background:#b5523b}
 .bw-c.c5{inset-inline-start:62%;bottom:calc(46% + 34px);background:#00d4e8;box-shadow:0 0 22px #00d4e8,inset 0 0 0 2px rgba(0,0,0,.15)}
+
+/* ============================================================
+   قاعة الأركيد — Landscape phones
+   ============================================================ */
+@media (orientation:landscape) and (max-height:560px){
+  .arcade{padding:14px 14px 28px}
+  .arc-head h1{margin:8px 0 4px;font-size:clamp(26px,4.2vw,36px)}
+  .arc-head p{font-size:13.5px;line-height:1.7}
+  .arc-line{margin-top:12px}
+  .arc-chips{margin:10px 0 14px}
+  .arc-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+  .gm-art{height:132px}
+  .gm-card.featured{grid-template-columns:1.15fr 1fr}
+  .gm-card.featured .gm-art{height:100%;min-height:168px;border-inline-end:1px solid rgba(255,255,255,.10);border-bottom:0}
+  .gm-card.featured .gm-body{padding:16px 18px}
+  .gm-card.featured .gm-title b{font-size:19px}
+  .gm-card.featured .gm-play{width:auto;align-self:flex-start;padding:10px 22px}
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:860px){
+  .arc-grid{grid-template-columns:1fr 1fr}
+  .gm-art{height:120px}
+}

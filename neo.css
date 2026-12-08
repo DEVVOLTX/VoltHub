@@ -372,3 +372,49 @@ select option{background:#141033;color:#f2f0ff}
 .acc-danger p{margin:6px 0 0;font-size:12.5px;line-height:1.8;color:var(--muted)}
 .acc-del{background:linear-gradient(135deg,#f87171,#b91c1c);border:1px solid rgba(248,113,113,.45);color:#fff}
 @media(max-width:640px){.acc-card{margin:16px 12px 40px;padding:20px 16px}}
+
+/* ============================================================
+   Landscape phones — الهيرو بيتقصّر عشان يبان منه حاجة
+   ============================================================ */
+@media (orientation:landscape) and (max-height:560px){
+  /* ---------- البار العلوي: سطر واحد ومسافات أضيق ---------- */
+  .topbar{top:8px;padding:0 12px}
+  .topbar-inner{padding:5px 8px;gap:6px}
+  .topbar-search{display:none}
+  .topbar-nav{gap:1px}
+  .topbar-nav a{padding:7px 9px;font-size:13px;white-space:nowrap}
+  .nav-dd-btn,.nav-gear{padding:7px 9px;font-size:13px;white-space:nowrap}
+  .nav-burger{min-width:40px;min-height:40px}
+  .nav-dd{max-height:calc(100vh - 84px);overflow-y:auto}
+
+  /* ---------- الهيرو ---------- */
+  .hero.neo-stage{padding:16px 0 20px}
+  .neo-grid{gap:10px 16px}
+  .neo-copy .badge{font-size:11px;padding:5px 11px 5px 8px}
+  .neo-copy h1{margin-top:10px;font-size:clamp(24px,4vw,34px);line-height:1.15}
+  .neo-copy .lede{margin-top:10px;font-size:13.5px;line-height:1.7;max-width:46ch}
+  .neo-copy .hero-cta{margin-top:14px}
+  .neo-copy .hero-cta .btn{padding:10px 16px;font-size:13px}
+  .neo-copy .hero-search{margin-top:12px;max-width:300px}
+  .boltwrap{height:min(44vh,260px)}
+  .boltsvg{width:min(150px,30vh)}
+  .boltwrap .glow{height:min(200px,40vh);filter:blur(28px)}
+  .boltwrap .glow.cy{width:160px;height:130px;bottom:16%}
+  .neo-stage .bigword{font-size:clamp(90px,20vw,200px);top:34%}
+  .neo-card{padding:12px 13px 11px}
+  .neo-stats .big b{font-size:30px}
+  .neo-stats .three{margin:10px 0 9px;padding-top:10px}
+  .neo-map .map{height:78px}
+}
+
+/* شاشة عريضة بالعرض (640px+): الهيرو عمودين بدل ما يتكوّم ٤ صفوف */
+@media (orientation:landscape) and (max-height:560px) and (min-width:640px){
+  .neo-grid{grid-template-columns:1fr 1fr;grid-template-areas:"copy bolt" "stats map";gap:10px 18px}
+  .neo-copy{text-align:right}
+  .neo-copy .lede{margin-inline:0}
+  .neo-copy .hero-cta{justify-content:flex-start}
+  .neo-copy .hero-search{margin-inline:0}
+  .boltwrap{height:min(44vh,240px);margin:0}
+  .boltsvg{width:min(140px,26vh)}
+  .neo-stage .bigword{top:38%}
+}

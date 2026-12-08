@@ -13908,7 +13908,8 @@ https://api.example.com/v1
       { name: 'n8n — قوالب الـ workflows', provider: 'n8n', url: 'https://n8n.io/workflows/', price: 'مجاني', cert: false, note: 'أكتر من ١٤ ألف قالب workflow من المجتمع: استورد، عدّل، واشتغل.', group: 'مجاني' },
       { name: 'Webhook.site', provider: 'Webhook.site', url: 'https://webhook.site/', price: 'مجاني جزئيًا', cert: false, note: 'أداة اختبار webhooks: بتديك URL مؤقت وتوريك كل طلب بيوصله — أسرع طريقة تفهم أي تكامل.', group: 'مجاني' },
       { name: 'Postman', provider: 'Postman', url: 'https://www.postman.com/', price: 'مجاني', cert: false, note: 'اختبار وبناء الـ API requests قبل ما تحطها في الـ workflow.', group: 'مجاني' },
-      { name: 'MDN — HTTP', provider: 'MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP', price: 'مجاني', cert: false, note: 'مرجع HTTP: الطرق والهيدرات والحالات — الأساس اللي كل API مبني عليه.', group: 'مجاني' }
+      { name: 'MDN — HTTP', provider: 'MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP', price: 'مجاني', cert: false, note: 'مرجع HTTP: الطرق والهيدرات والحالات — الأساس اللي كل API مبني عليه.', group: 'مجاني' },
+      { name: 'محاضرة مجانية لايف — Round 7: ابني أول AI Agent بـ n8n', provider: 'ePreneurs — Hossamudin Hassan', url: 'https://epreneurs.link/LiveFreeAutomationN8NRound7', price: 'مجاني', cert: false, note: 'الجمعة 11 ديسمبر 2026، من 5 لـ 8 مساءً بتوقيت مصر (6 لـ 9 بتوقيت السعودية). محاضرة للمبتدئين: يعني إيه أتمتة والفرق بينها وبين الـ AI Agent، وتبني أول Agent بإيدك على n8n بحساب مجاني من غير برمجة. الدخول أونلاين لايف، ولينك المحاضرة بيوصلك في دعوة التقويم بعد التسجيل. الكورس الكامل بعدها (Round 7) مدفوع.', group: 'مجاني' }
     ],
     books: [
       { title: 'Automate the Boring Stuff with Python', author: 'Al Sweigart', url: 'https://automatetheboringstuff.com/', note: 'أتمتة المهام المكتبية ببايثون (ملفات، إكسل، بريد) — الكتاب كامل مجانًا أونلاين، ومكمل ممتاز لـ n8n في الحاجات اللي مش ليها node.', free: true }
@@ -19576,4 +19577,62 @@ window.VOLTHUB_DATA.quickRefs = {
       }
     ]);
 })();
+
+  /* ===== فرص وكورسات وأدوات مجانية متحقّقة (دفعة ١ — ٨ ديسمبر ٢٠٢٦) ===== */
+  (function () {
+    var D = window.VOLTHUB_DATA;
+    function add(id, item) {
+      var f = (D.fields || []).filter(function (x) { return x.id === id; })[0];
+      if (!f) return;
+      f.courses = (f.courses || []).concat([item]);
+    }
+    add('ai', { name: 'Kaggle — 5-Day AI Evaluation Intensive مع Google', provider: 'Kaggle · Google', url: 'https://www.kaggle.com/competitions/5-day-ai-evaluation-intensive-course-with-google/overview', price: 'مجاني', cert: false, note: 'كورس خمس أيام من ٢٥ لـ ٢٩ يناير ٢٠٢٧: إزاي تبني تقييم (eval) حقيقي لوكيل ذكاء اصطناعي، بورقة بحثية وكودلاب ولايف كل يوم. التسجيل مفتوح والمشاركة من غير رسوم.', group: 'مجاني' });
+    add('ai', { name: 'Hugging Face — LLM Course', provider: 'Hugging Face', url: 'https://huggingface.co/learn/llm-course', price: 'مجاني', cert: false, note: 'كورس مفتوح في الموديلات اللغوية: من التوكنيزر لحد التدريب والتقييم، بشرح وكود على مكتبة transformers.', group: 'مجاني' });
+    add('ai', { name: 'Elements of AI — مقدمة في الذكاء الاصطناعي', provider: 'MinnaLearn · University of Helsinki', url: 'https://www.elementsofai.com/', price: 'مجاني', cert: false, note: 'سلسلة كورسات مجانية من جامعة هلسنكي بتشرح يعني إيه AI وإيه اللي ينفع ومينفعش، من غير رياضة أو برمجة — مناسبة كبداية نظرية.', group: 'مجاني' });
+    add('cyber', { name: 'Cisco — Junior Cybersecurity Analyst Career Path', provider: 'Cisco Networking Academy', url: 'https://www.netacad.com/career-paths/cybersecurity', price: 'مجاني', cert: 'وسام', note: 'مسار كامل مجاني بيمشي من الأساسيات لحد تحليل التهديدات وأمن الشبكات، وبادج رقمي بعد إتمام المسار. امتحان CCST نفسه بفلوس واختياري.', group: 'مجاني' });
+    add('business', { name: 'Salesforce Trailhead — تدريب مجاني ببادجات', provider: 'Salesforce', url: 'https://trailhead.salesforce.com/', price: 'مجاني', cert: 'وسام', note: 'تدريب عملي مجاني على أدوات Salesforce: وحدات قصيرة وتمارين، وبادجات على البروفايل بعد كل مسار. شهادات Salesforce الرسمية بفلوس واختيارية.', group: 'مجاني' });
+    add('business', { name: 'Great Learning Academy — كورسات مجانية بشهادات', provider: 'Great Learning', url: 'https://www.mygreatlearning.com/academy', price: 'مجاني · شهادة', cert: true, note: 'كورسات قصيرة مجانية في الذكاء الاصطناعي وتحليل البيانات والتسويق الرقمي، وكل كورس مجاني بيطلع بشهادة إتمام مجانية.', group: 'مجاني · شهادة' });
+    add('student', { name: 'OpenLearn — كورسات جامعة Open University', provider: 'The Open University', url: 'https://www.open.edu/openlearn/', price: 'مجاني', cert: 'وسام', note: 'كل حاجة على OpenLearn مجانية: كورسات في مواد كتير، وأغلبها بيطلع ببادج رقمي أو إفادة مشاركة مجانية.', group: 'مجاني' });
+    add('student', { name: 'Saylor Academy — كورسات جامعية بدون رسوم', provider: 'Saylor Academy', url: 'https://www.saylor.org/', price: 'مجاني', cert: false, note: 'كورسات جامعية مجانية بالكامل وبتذاكرها في وقتك من غير رسوم دراسية — بتفيدك لو عايز تبني أساس أكاديمي في موضوع مش في منهجك.', group: 'مجاني' });
+    add('student', { name: 'GitHub Student Developer Pack', provider: 'GitHub Education', url: 'https://education.github.com/pack', price: 'مجاني', cert: false, note: 'باقة أدوات وخطط مدفوعة من شركات كتير بتتحول مجانية للطلبة، بشرط إثبات إنك طالب (بريد جامعي أو إثبات تسجيل).', group: 'مجاني' });
+    add('student', { name: 'JetBrains Student Pack — أدوات JetBrains مجانًا للطلبة', provider: 'JetBrains', url: 'https://www.jetbrains.com/academy/student-pack/', price: 'مجاني', cert: false, note: 'تراخيص مجانية للطلبة على IntelliJ وPyCharm وWebStorm وغيرهم، بتتفعّل بالبريد الجامعي أو إثبات تسجيل.', group: 'مجاني' });
+    add('student', { name: 'Azure for Students — رصيد وخدمات مجانية للطلبة', provider: 'Microsoft', url: 'https://azure.microsoft.com/en-us/free/students', price: 'مجاني', cert: false, note: 'رصيد مجاني في Azure وخدمات مجانية دايمة، بيتفعّل ببريد الجامعة — مفيد لو عايز تستضيف مشروع أو تجرب خدمات سحابية.', group: 'مجاني' });
+    add('student', { name: 'Zotero — تنظيم المراجع والاقتباسات', provider: 'Zotero', url: 'https://www.zotero.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'أداة مجانية مفتوحة المصدر بتجمع المصادر وبتعمل اقتباسات وببليوجرافي بأي ستايل — بتوفر وقت كبير في أي بحث أو مشروع تخرّج.', group: 'أدوات مفتوحة المصدر' });
+    add('student', { name: 'Overleaf — كتابة LaTeX في المتصفح', provider: 'Overleaf', url: 'https://www.overleaf.com/', price: 'مجاني', cert: false, note: 'محرر LaTeX أونلاين ببلاش للتقرير والأبحاث والرسائل، بقوالب جاهزة — الخطة المجانية كفاية لطالب بيشتغل لوحده.', group: 'أدوات' });
+    add('student', { name: 'Obsidian — ملاحظات مربوطة عندك على الجهاز', provider: 'Obsidian', url: 'https://obsidian.md/', price: 'مجاني', cert: false, note: 'تطبيق ملاحظات مجاني بيحوّل ملاحظاتك لشبكة مربوطة ببعض، وملفاتك بتتخزن عندك مش على سيرفر. مجاني للاستخدام الشخصي.', group: 'أدوات' });
+    add('uiux', { name: 'Figma for Education — أدوات Figma مجانًا للطلبة', provider: 'Figma', url: 'https://www.figma.com/education/', price: 'مجاني', cert: false, note: 'الطلبة والمدرسين الموثّقين بياخدوا أدوات Figma كاملة مجانًا، ومعاها FigJam للسبورة الجماعية — نفس الأدوات اللي بتشتغل بيها الشركات.', group: 'مجاني' });
+    add('uiux', { name: 'Excalidraw — سبورة رسم سريعة', provider: 'Excalidraw', url: 'https://excalidraw.com/', price: 'مجاني', cert: false, note: 'سبورة أونلاين للرسم والشرح، من غير تسجيل ولا تحميل — أسرع طريقة ترسم فكرة أو workflow وتشاركها بلينك.', group: 'أدوات' });
+    add('freelance', { name: 'Forage — محاكاة شغل من شركات حقيقية', provider: 'Forage', url: 'https://www.theforage.com/', price: 'مجاني', cert: false, note: 'محاكاة لمهام شغل حقيقية (مالية، تحليل بيانات، تسويق…) من شركات كبيرة، مجانية ١٠٠٪ وبمجهودك وفي وقتك، وفيه حاجة بتعرضها في الآخر.', group: 'مجاني' });
+    add('programming', { name: 'Visual Studio Code — محرر الكود', provider: 'Microsoft', url: 'https://code.visualstudio.com/', price: 'مجاني', cert: false, note: 'محرر الكود الأكتر استخدامًا: إضافات لكل لغة، وتيرمنال مدمج، وديبج — مجاني على ويندوز وماك ولينكس.', group: 'أدوات' });
+    add('office', { name: 'LibreOffice — حزمة أوفيس مجانية', provider: 'The Document Foundation', url: 'https://www.libreoffice.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'بديل مجاني ومفتوح المصدر لـ Word وExcel وPowerPoint: Writer وCalc وImpress، بيفتح ملفات الأوفيس وبيصدّر PDF.', group: 'أدوات مفتوحة المصدر' });
+    add('graphic', { name: 'Photopea — محرر صور في المتصفح', provider: 'Photopea', url: 'https://www.photopea.com/', price: 'مجاني', cert: false, note: 'محرر صور شبه Photoshop بيشتغل في المتصفح وبيعمل فتح لملفات PSD، من غير تحميل ولا تسجيل.', group: 'أدوات' });
+    add('graphic', { name: 'Inkscape — رسم فيكتور مجاني', provider: 'Inkscape', url: 'https://inkscape.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج فيكتور مجاني ومفتوح المصدر للشعارات والرسومات والـ SVG، بديل للرسوم المتجهة في Illustrator.', group: 'أدوات مفتوحة المصدر' });
+    add('drawing', { name: 'Krita — رسم وديجيتال آرت', provider: 'Krita Foundation', url: 'https://krita.org/en/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج رسم وديجيتال آرت مجاني ومفتوح المصدر، بفرش مخصصة وأدوات أنيميشن — بيستخدمه رسامين محترفين فعلًا.', group: 'أدوات مفتوحة المصدر' });
+    add('art3d', { name: 'FreeCAD — مودلينج 3D هندسي مجاني', provider: 'FreeCAD', url: 'https://www.freecad.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج مودلينج 3D بارامتري مجاني ومفتوح المصدر، ماشي على نفس منطق برامج الهندسة (Sketch ثم Part) — مفيد لمشاريع الميكانيكا والتصميم.', group: 'أدوات مفتوحة المصدر' });
+    add('editing', { name: 'OBS Studio — تسجيل وبث الشاشة', provider: 'OBS Project', url: 'https://obsproject.com/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج مجاني ومفتوح المصدر لتسجيل الشاشة والبث المباشر، بمشاهد ومصادر متعددة — اللي بيستخدمه أغلب صنّاع المحتوى.', group: 'أدوات مفتوحة المصدر' });
+    add('editing', { name: 'HandBrake — ضغط وتحويل الفيديو', provider: 'HandBrake', url: 'https://handbrake.fr/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج مفتوح المصدر لتحويل وضغط الفيديو بأحجام أصغر من غير ما تخسر جودة واضحة — بيشتغل على ويندوز وماك ولينكس.', group: 'أدوات مفتوحة المصدر' });
+    add('music', { name: 'Audacity — تسجيل وتحرير الصوت', provider: 'Audacity', url: 'https://www.audacityteam.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج مجاني ومفتوح المصدر لتسجيل وتحرير الصوت: قص ودمج وتقليل ضوضاء وتحويل صيغ — بيستخدمه أصحاب البودكاست والموسيقيين.', group: 'أدوات مفتوحة المصدر' });
+  })();
+
+  /* ===== دفعة ٢: كورسات وأدوات مجانية متحقّقة (٨ ديسمبر ٢٠٢٦) ===== */
+  (function () {
+    var D = window.VOLTHUB_DATA;
+    function add(id, item) {
+      var f = (D.fields || []).filter(function (x) { return x.id === id; })[0];
+      if (!f) return;
+      f.courses = (f.courses || []).concat([item]);
+    }
+    add('cyber', { name: 'Fortinet Training Institute — تدريب أمن سيبراني مجاني', provider: 'Fortinet', url: 'https://www.fortinet.com/training/cybersecurity-professionals', price: 'مجاني', cert: false, note: 'تدريب مجاني من Fortinet في أمن الشبكات والسحابة ومراكز العمليات، بمسارات من NSE 1 لحد المتقدم — الكورسات المجانية على حسابك، واللابز والامتحانات المتقدمة بفلوس.', group: 'مجاني' });
+    add('data', { name: 'Neo4j GraphAcademy — كورسات قواعد البيانات الرسومية', provider: 'Neo4j', url: 'https://graphacademy.neo4j.com/', price: 'مجاني · شهادة', cert: true, note: 'منصة Neo4j الرسمية: كورسات self-paced مجانية ١٠٠٪ في Cypher وقواعد البيانات الرسومية، وكل كورس بيطلع بشهادة إتمام مجانية.', group: 'مجاني · شهادة' });
+    add('devops', { name: 'Datadog Learning Center — كورسات مراقبة الأنظمة', provider: 'Datadog', url: 'https://learn.datadoghq.com/', price: 'مجاني', cert: false, note: 'كورسات مجانية على منصة تدريب تفاعلية في المراقبة واللوجات والتتبع الموزع، وفيها مسارات تحضير لامتحانات شهادات Datadog.', group: 'مجاني' });
+    add('student', { name: 'Canva for Education — Canva مجانًا للفصل والطلبة', provider: 'Canva', url: 'https://www.canva.com/education/', price: 'مجاني', cert: false, note: 'مجاني ١٠٠٪ لمدرسي المرحلة الأساسية والثانوية وطلبتهم والمدارس المؤهلة: أدوات تصميم كاملة وقوالب دروس وسبورات تفاعلية.', group: 'مجاني' });
+    add('office', { name: 'ONLYOFFICE Desktop Editors — حزمة أوفيس مجانية', provider: 'ONLYOFFICE', url: 'https://www.onlyoffice.com/', price: 'مجاني', cert: false, note: 'حزمة مكتبية مجانية على ويندوز وماك ولينكس، بتفتح وتعدّل ملفات Word وExcel وPowerPoint وتصدّر PDF.', group: 'أدوات' });
+    add('office', { name: '7-Zip — ضغط وفك الملفات', provider: '7-Zip', url: 'https://www.7-zip.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج ضغط مجاني ومفتوح المصدر بيدعم ZIP و7z وفك RAR، وبيشتغل على ويندوز — بديل خفيف للبرامج المدفوعة.', group: 'أدوات مفتوحة المصدر' });
+    add('business', { name: 'Y Combinator Startup School — كورس مجاني لبدء شركة', provider: 'Y Combinator', url: 'https://www.startupschool.org/', price: 'مجاني', cert: false, note: 'كورس أونلاين مجاني من Y Combinator في إزاي تبدأ شركة ناشئة، بمحتوى عملي خطوة خطوة.', group: 'مجاني' });
+    add('music', { name: 'MuseScore — كتابة النوتة الموسيقية', provider: 'MuseScore', url: 'https://musescore.org/en', price: 'مجاني', cert: false, note: 'برنامج مجاني لكتابة النوتة وتنسيقها وطبعها، وبيشتغل على ويندوز وماك ولينكس.', group: 'أدوات' });
+    add('music', { name: 'LMMS — استوديو موسيقى مجاني', provider: 'LMMS', url: 'https://lmms.io/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج إنتاج موسيقى مجاني ومفتوح المصدر: بيانو رول وآلات وهمية وميكسر ومؤثرات — بداية من غير أي تكلفة.', group: 'أدوات مفتوحة المصدر' });
+    add('music', { name: 'Ardour — تسجيل وميكساج صوت', provider: 'Ardour', url: 'https://ardour.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'محطة عمل صوتية (DAW) مجانية ومفتوحة المصدر للتسجيل والميكساج، بتشتغل على ويندوز وماك ولينكس.', group: 'أدوات مفتوحة المصدر' });
+    add('drawing', { name: 'Ctrl+Paint — تعلّم الرسم الرقمي مجانًا', provider: 'Ctrl+Paint', url: 'https://www.ctrlpaint.com/', price: 'مجاني', cert: false, note: 'مكتبة فيديوهات مجانية لتعلّم الرسم الرقمي من الأساسيات، بدروس قصيرة من غير اشتراك.', group: 'مجاني' });
+    add('editing', { name: 'Kdenlive — مونتاج فيديو مجاني', provider: 'KDE', url: 'https://kdenlive.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج مونتاج مجاني ومفتوح المصدر بمسارات متعددة وتأثيرات وانتقالات، وبيشتغل على ويندوز وماك ولينكس.', group: 'أدوات مفتوحة المصدر' });
+  })();
 })();

@@ -215,3 +215,16 @@ body.vh-cert .cta,body.vh-verify .cta{
   border-radius:14px;box-shadow:0 18px 38px -22px rgba(124,58,237,.95);
 }
 body.vh-cert .cta:hover,body.vh-verify .cta:hover{filter:brightness(1.07)}
+
+/* ============================================================
+   Landscape phones — الصفحات المستقلة (أدوات/شهادة/طلب/تحقق/أدمن)
+   ============================================================ */
+@media (orientation:landscape) and (max-height:560px){
+  body.vh-skin .bar{margin:8px 10px 0;padding:8px 14px;top:8px;border-radius:16px}
+  body.vh-skin .panel{border-radius:16px}
+  body.vh-skin button,body.vh-skin .share-btn,body.vh-skin .dl-btn,body.vh-skin .dlbtn{
+    padding:9px 16px;font-size:.85rem;border-radius:12px}
+  body.vh-skin button.ghost,body.vh-skin .req-link,body.vh-skin .cta-link,body.vh-skin .back,body.vh-skin a.back{
+    padding:7px 13px;font-size:.78rem}
+  body.vh-skin input,body.vh-skin textarea,body.vh-skin select{padding:10px 12px}
+}

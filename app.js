@@ -2583,6 +2583,70 @@
     log.scrollTop = log.scrollHeight;
   }
 
+  /* ---- وضع العرض: ملء الشاشة + قفل الاتجاه بالعرض لو المتصفح سامح ----
+     ملاحظة صريحة: الويب مش بيقدر يلفّ الموبايل لوحده. اللي بنعمله:
+     ١) ملء الشاشة (مدعوم في كل المتصفحات الحديثة)
+     ٢) screen.orientation.lock('landscape') — بيشتغل على أندرويد كروم جوه ملء الشاشة
+     ولو مش مدعوم، بنقول للمستخدم يلفّ الموبايل بإيده. */
+  function vhFullscreenEl() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+  function vhRotateLabel(btn) {
+    if (!btn) return;
+    btn.textContent = vhFullscreenEl() ? 'ارجع للوضع العادي' : 'افتح بالعرض (ملء الشاشة)';
+  }
+  function bindRotateControl(scope) {
+    const btn = scope.querySelector('[data-rotate]');
+    const st = scope.querySelector('[data-rotstatus]');
+    if (!btn) return;
+    vhRotateLabel(btn);
+    btn.addEventListener('click', async () => {
+      if (vhFullscreenEl()) {
+        try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+        try {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } catch (e) {}
+        if (st) st.textContent = 'رجعنا للوضع العادي.';
+        vhRotateLabel(btn);
+        return;
+      }
+      const el = document.documentElement;
+      try {
+        if (el.requestFullscreen) await el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        else { if (st) st.textContent = 'المتصفح ده مش بيسمح بملء الشاشة — لفّ الموبايل بالعرض بإيدك.'; return; }
+      } catch (e) {
+        if (st) st.textContent = 'المتصفح رفض ملء الشاشة — لفّ الموبايل بالعرض بإيدك.';
+        return;
+      }
+      let locked = false;
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock('landscape');
+          locked = true;
+        }
+      } catch (e) { locked = false; }
+      if (st) {
+        st.textContent = locked
+          ? 'تمام — الموقع بقى بالعرض. دوس «ارجع للوضع العادي» ترجع زي الأول.'
+          : 'ملء الشاشة تمام. المتصفح ده مش بيسمح بقفل الاتجاه — لفّ الموبايل بالعرض.';
+      }
+      vhRotateLabel(btn);
+    });
+    if (!window.__vhRotBound) {
+      window.__vhRotBound = true;
+      const sync = () => {
+        document.querySelectorAll('[data-rotate]').forEach(vhRotateLabel);
+        if (!vhFullscreenEl()) {
+          document.querySelectorAll('[data-rotstatus]').forEach(p => { p.textContent = ''; });
+        }
+      };
+      document.addEventListener('fullscreenchange', sync);
+      document.addEventListener('webkitfullscreenchange', sync);
+    }
+  }
+
   function openAISettings() {
     let ov = document.querySelector('.ai-modal');
     if (ov) { ov.remove(); }
@@ -2593,6 +2657,12 @@
         <div class="ai-modal-head">
           <h3>إعدادات المساعد</h3>
           <button class="ai-mini" type="button" data-close aria-label="إغلاق">✕</button>
+        </div>
+        <div class="vh-rot">
+          <b>وضع العرض</b>
+          <p class="ai-hint" style="margin:6px 0 8px">الموقع شغال بالطول زي ما هو. لو عايز تشوفه بالعرض: الزرار ده بيفتحه ملء الشاشة وبيحاول يلفّه بالعرض على أندرويد كروم. المتصفحات اللي مش بتسمح بقفل الاتجاه، لفّ الموبايل بإيدك.</p>
+          <button class="btn ghost" type="button" data-rotate>افتح بالعرض (ملء الشاشة)</button>
+          <p class="ai-hint" data-rotstatus style="margin:8px 0 0"></p>
         </div>
         <p class="ai-hint"><b>إزاي تجيب المفتاح — ٣ خطوات:</b></p>
         <ol class="ai-hint" style="padding-inline-start:20px;margin:0 0 10px">
@@ -2630,6 +2700,7 @@
         </div>
       </div>`;
     document.body.appendChild(ov);
+    bindRotateControl(ov);
 
     const keyInp = ov.querySelector('#aiKeyInp');
     const modelInp = ov.querySelector('#aiModelInp');
@@ -2681,7 +2752,7 @@
       keyInp.value = '';
       toast('اتمسح المفتاح');
     });
-    setTimeout(() => keyInp.focus(), 60);
+    setTimeout(() => keyInp.focus({ preventScroll: true }), 60);
   }
 
   /* ---------- مجموعات قائمة المسارات (عمود واحد، ٦ مجموعات) ---------- */
