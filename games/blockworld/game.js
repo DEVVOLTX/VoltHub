@@ -5,7 +5,7 @@ let SAVE = 'volthub.blockworld.v1';
 const SAVE_FREE = SAVE, SAVE_SURV = 'volthub.blockworld.surv.v1', SAVE_STATE = 'volthub.blockworld.surv.state.v1';
 let MODE = 'free'; /* free | surv */
 const AIR = 0;
-/* 1 عشب 2 تراب 3 حجر 4 خشب 5 ورق 6 رمل 7 ألواح 8 زجاج 9 طوب 10 نيون 11 ثلج 12 ترابيزة */
+/* 1 عشب 2 تراب 3 حجر 4 خشب 5 ورق 6 رمل 7 ألواح 8 زجاج 9 طوب 10 نيون 11 ثلج 12 ترابيزة 24 طاولة سحر */
 const TYPES = {
   1: { n: 'عشب', t: [0, 1, 2] },
   2: { n: 'تراب', t: [2, 2, 2] },
@@ -29,7 +29,8 @@ const TYPES = {
   20: { n: 'خام ألماس', t: [29, 29, 29] },
   21: { n: 'زلط', t: [30, 30, 30] },
   22: { n: 'طين', t: [31, 31, 31] },
-  23: { n: 'صوف', t: [32, 32, 32] }
+  23: { n: 'صوف', t: [32, 32, 32] },
+  24: { n: 'طاولة سحر', t: [33, 34, 34] }
 };
 /* أدوات (مش بتتحط): 20 فأس خشب، 21 سيف خشب، 22 فأس حجر، 23 سيف حجر، 30 تفاحة */
 const KIND_N = { pick: 'معول', axe: 'فأس', sword: 'سيف', shovel: 'مجرفة', hoe: 'معزقة' };
@@ -85,11 +86,13 @@ function iconFor(t) {
   else if (t === 30) { g.fillStyle = '#d33a3a'; g.beginPath(); g.arc(16, 20, 8, 0, 7); g.fill(); g.fillStyle = '#5b3a1c'; g.fillRect(15, 6, 2, 5); g.fillStyle = '#6bbf3f'; g.fillRect(17, 7, 6, 4); }
   return (iconCache[t] = c.toDataURL());
 }
-const HARD = { 1: 0.6, 2: 0.5, 3: 2.6, 4: 1.5, 5: 0.25, 6: 0.5, 7: 1.4, 8: 0.35, 9: 2.4, 10: 1.0, 11: 0.4, 12: 1.4, 13: 1.4, 14: 3.4, 15: 3.6, 16: 3.8, 17: 3.4, 18: 3.4, 19: 3.8, 20: 4.6, 21: 0.7, 22: 0.6, 23: 0.8 };
+const HARD = { 1: 0.6, 2: 0.5, 3: 2.6, 4: 1.5, 5: 0.25, 6: 0.5, 7: 1.4, 8: 0.35, 9: 2.4, 10: 1.0, 11: 0.4, 12: 1.4, 13: 1.4, 14: 3.4, 15: 3.6, 16: 3.8, 17: 3.4, 18: 3.4, 19: 3.8, 20: 4.6, 21: 0.7, 22: 0.6, 23: 0.8, 24: 3.4 };
 const DROP = { 1: 2, 3: 3, 14: 35, 15: 36, 16: 37, 17: 38, 18: 34, 19: 32, 20: 33 }; /* العشب بيدّي تراب */
 const ORE_REQ = { 14: 2, 15: 2, 16: 3, 17: 3, 18: 3, 19: 3, 20: 4 };
 const rh = (a, b) => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };
 const ORE_BAND = [[15, 8, 26, 0.030], [14, 4, 22, 0.020], [18, 3, 18, 0.010], [17, 1, 15, 0.012], [16, 2, 13, 0.009], [19, 1, 12, 0.006], [20, 1, 10, 0.005]];
+/* خبرة لكل بلوك بيتكسر */
+const XP_BLK = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 9: 1, 11: 1, 13: 1, 14: 2, 15: 2, 16: 3, 17: 3, 18: 3, 19: 5, 20: 7, 21: 1, 22: 1, 24: 2 };
 const HOT = [1, 2, 3, 4, 6, 7, 9, 8, 10];
 
 /* ---------- عالم ---------- */
@@ -293,6 +296,20 @@ tile(30, (x, y, n, m) => { const p = ((x + y) % 5 === 0) || m > 0.86; return mix
 tile(31, (x, y, n) => mix([158, 158, 172], 0.9 + n * 0.18));
 /* صوف (٣٢) */
 tile(32, (x, y, n, m) => { const k = (x % 3 === 0 && y % 3 === 1) || m > 0.9; return mix(k ? [226, 226, 232] : [244, 244, 250], 0.94 + n * 0.1); });
+/* طاولة سحر: الوش (٣٣) */
+tile(33, (x, y, n, m) => {
+  const rim = x === 0 || y === 0 || x === 15 || y === 15;
+  if (rim) return mix([62, 48, 104], 0.9 + n * 0.2);
+  const dot = (Math.hypot(x - 4.5, y - 4.5) < 1.35) || (Math.hypot(x - 11.5, y - 5) < 1.15) || (Math.hypot(x - 7, y - 11.5) < 1.25);
+  return dot ? mix([92, 152, 250], 0.9 + n * 0.25) : mix([40, 32, 68], 0.86 + m * 0.28);
+});
+/* طاولة سحر: الجنب (٣٤) */
+tile(34, (x, y, n, m) => {
+  if (y < 3) return mix([66, 50, 106], 0.9 + n * 0.2);
+  if (y > 12) return mix([30, 24, 48], 0.9 + n * 0.2);
+  const rune = (x % 5 === 2 && y % 4 === 1) || (x === 7 && y > 4 && y < 12) || (x === 9 && y > 5 && y < 11);
+  return rune ? mix([0, 200, 232], 0.85 + m * 0.3) : mix([46, 36, 76], 0.88 + n * 0.24);
+});
 const atlasTex = new THREE.CanvasTexture(atlasCv);
 atlasTex.magFilter = THREE.NearestFilter; atlasTex.minFilter = THREE.NearestFilter; atlasTex.generateMipmaps = false;
 atlasTex.colorSpace = THREE.SRGBColorSpace;
@@ -832,34 +849,37 @@ const enemies = [];
 const ENEMY_CAP = 4;
 function activeItem() { return SLOTS[sel] || 0; }
 function toolLevel() { const t = TOOLS[activeItem()]; return t ? t.tier : 0; }
-function swordDmg() { const t = TOOLS[activeItem()]; if (!t) return 2; return TIER_DMG[t.k][t.tier] || 2; }
-const BCLASS = { 1: 'shovel', 2: 'shovel', 6: 'shovel', 11: 'shovel', 21: 'shovel', 22: 'shovel', 3: 'pick', 9: 'pick', 10: 'pick', 14: 'pick', 15: 'pick', 16: 'pick', 17: 'pick', 18: 'pick', 19: 'pick', 20: 'pick', 4: 'axe', 5: 'axe', 7: 'axe', 12: 'axe', 13: 'axe' };
+function swordDmg() { const id = activeItem(), t = TOOLS[id], s = (ench[id] && ench[id].sharp) || 0; if (!t) return 2 + s; return (TIER_DMG[t.k][t.tier] || 2) + s; }
+const BCLASS = { 1: 'shovel', 2: 'shovel', 6: 'shovel', 11: 'shovel', 21: 'shovel', 22: 'shovel', 3: 'pick', 9: 'pick', 10: 'pick', 14: 'pick', 15: 'pick', 16: 'pick', 17: 'pick', 18: 'pick', 19: 'pick', 20: 'pick', 4: 'axe', 5: 'axe', 7: 'axe', 12: 'axe', 13: 'axe', 24: 'pick' };
 function mineSpeed(bt) {
-  const t = TOOLS[activeItem()]; if (!t) return 1;
+  const id = activeItem(), t = TOOLS[id]; if (!t) return 1;
+  const mul = 1 + 0.2 * ((ench[id] && ench[id].spd) || 0);
   const cls = BCLASS[bt];
-  if (cls && t.k === cls) return TIER_SPD[t.tier];
-  if (t.k === 'pick' && (bt === 3 || bt === 9 || bt === 14)) return 0.7;
-  return 1;
+  if (cls && t.k === cls) return TIER_SPD[t.tier] * mul;
+  if (t.k === 'pick' && (bt === 3 || bt === 9 || bt === 14)) return 0.7 * mul;
+  return mul;
 }
 function setupMode() {
   const surv = MODE === 'surv';
   $('survhud').hidden = !surv; $('bCraft').hidden = !surv; $('clock').hidden = !surv;
+  { const be = $('bEnch'); if (be) be.hidden = !surv; }
   if (typeof updGear === 'function') updGear();
   document.body.classList.toggle('surv', surv);
   for (const e of enemies) scene.remove(e.g); enemies.length = 0;
   for (const k in inv) delete inv[k];
+  xp = 0; xpLvl = 0; for (const k in ench) delete ench[k];
   hp = 20; tod = 0.08; dayN = 1; mineBar(0); closeCraft();
   if (surv) {
-    try { const st = JSON.parse(localStorage.getItem(SAVE_STATE) || 'null'); if (st) { const old = st.inv || {}; for (const o in old) { const m = { 20: 41, 21: 42, 22: 46, 23: 47 }[o]; const k = m || o; inv[k] = (inv[k] || 0) + old[o]; } hp = st.hp || 20; tod = st.tod || 0.08; dayN = st.day || 1; if (st.p) { P.x = st.p[0]; P.y = st.p[1]; P.z = st.p[2]; } if (st.d) for (const k in st.d) dura[k] = st.d[k]; if (st.a) armour = st.a.slice(0, 4); } } catch (e) {}
+    try { const st = JSON.parse(localStorage.getItem(SAVE_STATE) || 'null'); if (st) { const old = st.inv || {}; for (const o in old) { const m = { 20: 41, 21: 42, 22: 46, 23: 47 }[o]; const k = m || o; inv[k] = (inv[k] || 0) + old[o]; } hp = st.hp || 20; tod = st.tod || 0.08; dayN = st.day || 1; if (st.p) { P.x = st.p[0]; P.y = st.p[1]; P.z = st.p[2]; } if (st.d) for (const k in st.d) dura[k] = st.d[k]; if (st.a) armour = st.a.slice(0, 4); if (st.x) { xp = st.x[0] || 0; xpLvl = st.x[1] || 0; if (xp >= xpNeed(xpLvl)) xp = Math.max(0, xpNeed(xpLvl) - 1); } if (st.en) for (const k in st.en) ench[k] = st.en[k]; } } catch (e) {}
     if (!(P.y > 0) || !st0()) { P.x = W / 2 + .5; P.z = D / 2 + .5; P.y = height(Math.floor(P.x), Math.floor(P.z)) + 3; }
     applyLight(true);
   } else { applyLight(false); }
   P.vx = P.vy = P.vz = 0; P.fly = false;
   if (!surv && collides(P.x, P.y, P.z)) { P.x = W / 2 + .5; P.z = D / 2 + .5; P.y = height(Math.floor(P.x), Math.floor(P.z)) + 3; }
-  rebuildSlots(); drawHearts(); updClock();
+  rebuildSlots(); drawHearts(); updClock(); drawXp();
 }
 function st0() { try { return !!localStorage.getItem(SAVE_STATE); } catch (e) { return false; } }
-function saveState() { if (MODE !== 'surv') return; try { localStorage.setItem(SAVE_STATE, JSON.stringify({ inv, hp, tod, day: dayN, p: [P.x, P.y, P.z], d: dura, a: armour })); } catch (e) {} }
+function saveState() { if (MODE !== 'surv') return; try { localStorage.setItem(SAVE_STATE, JSON.stringify({ inv, hp, tod, day: dayN, p: [P.x, P.y, P.z], d: dura, a: armour, x: [xp, xpLvl], en: ench })); } catch (e) {} }
 function rebuildSlots() {
   if (MODE !== 'surv') { SLOTS = HOT.slice(); renderHotbar(); return; }
   const cur = SLOTS[sel];
@@ -951,7 +971,7 @@ function spawnEnemy() {
     e.g.position.set(e.x, e.y, e.z); enemies.push(e); return;
   }
 }
-function killEnemy(e, loot) { scene.remove(e.g); e.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); const i = enemies.indexOf(e); if (i >= 0) enemies.splice(i, 1); if (loot) { give(Math.random() < 0.5 ? 2 : 6, 1); } }
+function killEnemy(e, loot) { scene.remove(e.g); e.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); const i = enemies.indexOf(e); if (i >= 0) enemies.splice(i, 1); if (loot) { give(Math.random() < 0.5 ? 2 : 6, 1); addXp(5); } }
 function ecollide(x, y, z) { for (let dx = -0.3; dx <= 0.3; dx += 0.3) for (let dz = -0.3; dz <= 0.3; dz += 0.3) for (let dy = 0.05; dy <= 1.8; dy += 0.85) if (solid(x + dx, y + dy, z + dz)) return true; return false; }
 function hitEnemy() {
   const dir = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
@@ -972,9 +992,27 @@ function hitEnemy() {
 }
 const dura = {};
 let armour = [0, 0, 0, 0];
-function maxDur(id) { const t = TOOLS[id]; if (t) return DUR_TOOL[t.tier]; const a = ARMOUR[id]; if (a) return DUR_ARM[a.t]; return 0; }
+/* ============ الخبرة والمستويات ============ */
+let xp = 0, xpLvl = 0;
+const ench = {}; /* نوع القطعة → { prot, dur, sharp, spd, fort } */
+function xpNeed(l) { return 7 + l * 3; }
+function drawXp() {
+  const bar = $('xpbar'), num = $('xplvl');
+  if (bar) bar.style.width = Math.min(100, (xp / xpNeed(xpLvl)) * 100) + '%';
+  if (num) num.textContent = xpLvl;
+}
+function addXp(n) {
+  if (MODE !== 'surv' || !n) return;
+  xp += n;
+  let up = false;
+  while (xp >= xpNeed(xpLvl)) { xp -= xpNeed(xpLvl); xpLvl++; up = true; }
+  if (up) { SND.pick(); hint('مستوى ' + xpLvl + '!'); if (panelOpen === 'ench') renderEnch(); }
+  drawXp();
+}
+function maxDur(id) { const e = (ench[id] && ench[id].dur) ? 1 + 0.25 * ench[id].dur : 1; const t = TOOLS[id]; if (t) return Math.round(DUR_TOOL[t.tier] * e); const a = ARMOUR[id]; if (a) return Math.round(DUR_ARM[a.t] * e); return 0; }
 function durOf(id) { if (!(id in dura)) dura[id] = maxDur(id); return dura[id]; }
 function armourPts() { let p = 0; for (const id of armour) if (id) p += ARMOUR[id].p; return p; }
+function protPts() { let p = 0; for (const id of armour) if (id && ench[id] && ench[id].prot) p += ench[id].prot; return p; }
 function updGear() {
   const Q = id => document.getElementById(id);
   const g = Q('gear'); if (!g) return;
@@ -1020,7 +1058,7 @@ function wearArmour() {
 }
 function damage(n) {
   if (hp <= 0) return;
-  const red = Math.min(0.75, armourPts() * 0.028);
+  const red = Math.min(0.8, armourPts() * 0.028 + protPts() * 0.04);
   const real = Math.max(1, Math.round(n * (1 - red)));
   if (armourPts() > 0) wearArmour();
   hp = Math.max(0, hp - real); hurtT = 0.25; regenT = 0; SND.hurt(); drawHearts();
@@ -1076,8 +1114,13 @@ function survStep(dt) {
         const req = ORE_REQ[t] || 0, lvl = toolLevel();
         edit(r.x, r.y, r.z, AIR); SND.brk(); handSwing(); mineT = 0; mineKey = ''; mineBar(0);
         if (req && lvl < req) hint('محتاج ' + KIND_N.pick + ' ' + TIER_N[req] + ' عشان تاخد ' + nm(t));
-        else spawnDrop(DROP[t] || t, r.x, r.y, r.z, t);
+        else {
+          spawnDrop(DROP[t] || t, r.x, r.y, r.z, t);
+          const fa = activeItem(), fl = (ench[fa] && ench[fa].fort) || 0;
+          if (fl && DROP[t]) for (let i = 0; i < fl; i++) if (Math.random() < 0.35) spawnDrop(DROP[t], r.x, r.y, r.z, t);
+        }
         if (t === 5 && Math.random() < 0.18) give(30, 1);
+        addXp(XP_BLK[t] || 0);
         const aw = activeItem(); if (TOOLS[aw]) useDur(aw, 1);
       }
     } else { mineKey = ''; mineT = 0; mineBar(0); }
@@ -1121,7 +1164,8 @@ const RECIPES = [
   { n: 'معزقة ألماس', out: [59, 1], p: ['AA', '.B', '.B'], k: { A: 33, B: 31 }, table: true },
   { n: 'صوف ×٤', out: [23, 4], s: { 5: 4 } },
   { n: 'زلط ×٢', out: [21, 2], s: { 3: 1, 2: 1 } },
-  { n: 'طين ×٢', out: [22, 2], s: { 2: 2, 6: 2 } }
+  { n: 'طين ×٢', out: [22, 2], s: { 2: 2, 6: 2 } },
+  { n: 'طاولة سحر', out: [24, 1], p: ['LLL', 'SSS'], k: { L: 34, S: 3 }, table: true }
 ];
 /* دروع: خوذة/درع/بنطلون/جزمة لكل مادة */
 [[36, 1], [35, 2], [33, 3]].forEach(([mat, tier]) => {
@@ -1223,6 +1267,7 @@ function renderInv() {
       const id = armour[i], d = slotEl(id || 0, 0, id ? 'on' : '');
       if (id) { const e = document.createElement('em'); e.textContent = Math.max(0, Math.round(durOf(id) / maxDur(id) * 100)) + '%'; d.appendChild(e); }
       d.title = id ? nm(id) : ARM_SLOT[i] + ' (فاضي)';
+      bindTip(d, id);
       d.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); if (!armour[i]) return; const id2 = armour[i]; armour[i] = 0; inv[id2] = (inv[id2] || 0) + 1; SND.pick(); rebuildSlots(); renderInv(); updGear(); });
       ar.appendChild(d);
     }
@@ -1234,6 +1279,7 @@ function renderInv() {
     if (shown++ >= 27) break;
     const d = slotEl(t, inv[t]);
     d.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); clickInv(t); });
+    bindTip(d, t);
     gr.appendChild(d);
   }
   for (let i = shown; i < 27; i++) gr.appendChild(slotEl(0, 0));
@@ -1242,6 +1288,7 @@ function renderInv() {
     const t = SLOTS[i];
     const d = slotEl(t, t ? (inv[t] || 0) : 0, i === sel ? 'on' : '');
     d.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); pick(i); renderInv(); });
+    bindTip(d, t);
     hr.appendChild(d);
   }
   const pw = $('ipalwrap'), pal = $('ipal');
@@ -1257,6 +1304,122 @@ function renderInv() {
   const hd = slotEl(HAND ? HAND.t : 0, HAND ? HAND.n : 0, 'hand');
   const cur = $('ihand'); cur.innerHTML = ''; cur.appendChild(hd);
   hd.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); if (!HAND) return; putBack(HAND); HAND = null; SND.pick(); rebuildSlots(); renderInv(); });
+}
+
+/* ================= طاولة السحر ================= */
+const ENCH = {
+  prot: { n: 'حماية', max: 4, base: 2, on: id => !!ARMOUR[id] },
+  dur: { n: 'متانة', max: 3, base: 2, on: id => !!TOOLS[id] || !!ARMOUR[id] },
+  sharp: { n: 'حدّة', max: 5, base: 1, on: id => { const t = TOOLS[id]; return !!t && (t.k === 'sword' || t.k === 'axe'); } },
+  spd: { n: 'سرعة تعدين', max: 5, base: 1, on: id => { const t = TOOLS[id]; return !!t && t.k !== 'sword'; } },
+  fort: { n: 'غلّة', max: 3, base: 3, on: id => { const t = TOOLS[id]; return !!t && (t.k === 'pick' || t.k === 'axe' || t.k === 'shovel'); } }
+};
+const ENCH_KEYS = ['prot', 'dur', 'sharp', 'spd', 'fort'];
+const ROMAN = ['', '١', '٢', '٣', '٤', '٥'];
+let eSel = 0, eOffers = [], eKey = '';
+function nearEnch() { const x = Math.floor(P.x), y = Math.floor(P.y), z = Math.floor(P.z); for (let dx = -5; dx <= 5; dx++) for (let dy = -3; dy <= 3; dy++) for (let dz = -5; dz <= 5; dz++) if (get(x + dx, y + dy, z + dz) === 24) return true; return false; }
+function enchName(id) {
+  const e = ench[id]; if (!e) return '';
+  const out = [];
+  for (const k of ENCH_KEYS) if (e[k]) out.push(ENCH[k].n + ' ' + ROMAN[e[k]]);
+  return out.join(' · ');
+}
+function rollOffers(id) {
+  const cur = ench[id] || {};
+  const pool = ENCH_KEYS.filter(k => ENCH[k].on(id) && (cur[k] || 0) < ENCH[k].max);
+  const out = [];
+  for (let i = 0; i < 3 && pool.length; i++) {
+    const k = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    const minL = Math.max(1, (cur[k] || 0) + 1), lv = minL + Math.floor(Math.random() * (ENCH[k].max - minL + 1));
+    out.push({ k, lv, cl: ENCH[k].base * lv, cp: Math.max(1, Math.ceil(lv / 2)) });
+  }
+  return out;
+}
+function applyEnch(o) {
+  const id = eSel; if (!id || !ENCH[o.k]) return;
+  if (xpLvl < o.cl) { hint('محتاج مستوى ' + o.cl); return; }
+  if ((inv[34] || 0) < o.cp) { hint('محتاج ' + o.cp + ' لازورد'); return; }
+  xpLvl -= o.cl;
+  if (xp >= xpNeed(xpLvl)) xp = Math.max(0, xpNeed(xpLvl) - 1);
+  inv[34] = (inv[34] || 0) - o.cp; if (inv[34] <= 0) delete inv[34];
+  const mBefore = maxDur(id);
+  ench[id] = ench[id] || {};
+  ench[id][o.k] = Math.max(ench[id][o.k] || 0, o.lv);
+  const mAfter = maxDur(id);
+  if (mAfter > mBefore && (id in dura)) dura[id] = Math.min(mAfter, dura[id] + (mAfter - mBefore));
+  SND.pick(); drawXp(); refreshInv(); saveState();
+  hint(nm(id) + ': ' + ENCH[o.k].n + ' ' + ROMAN[o.lv]);
+  eKey = ''; renderEnch();
+}
+function renderEnch() {
+  if (panelOpen !== 'ench') return;
+  const ids = Object.keys(inv).map(Number).filter(t => inv[t] > 0 && (TOOLS[t] || ARMOUR[t]));
+  if (ids.indexOf(eSel) < 0) { eSel = ids[0] || 0; eKey = ''; }
+  const pk = $('epick'); pk.innerHTML = '';
+  if (!ids.length) pk.innerHTML = '<div class="eempty">مفيش أدوات ولا دروع في الشنطة</div>';
+  for (const t of ids) {
+    const d = slotEl(t, 0, t === eSel ? 'on' : '');
+    d.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); eSel = t; eKey = ''; renderEnch(); });
+    bindTip(d, t);
+    pk.appendChild(d);
+  }
+  $('eitem').style.backgroundImage = eSel ? 'url(' + tileURLc(eSel) + ')' : '';
+  $('eitemName').textContent = eSel ? nm(eSel) : '—';
+  $('eitemEnch').textContent = (eSel && enchName(eSel)) || 'من غير سحر';
+  $('expbar2').style.width = Math.min(100, (xp / xpNeed(xpLvl)) * 100) + '%';
+  $('exptxt').innerHTML = '<span>المستوى ' + xpLvl + '</span><span>' + xp + ' / ' + xpNeed(xpLvl) + '</span>';
+  $('lapisIc').style.backgroundImage = 'url(' + iconFor(34) + ')';
+  $('lapisN').textContent = inv[34] || 0;
+  const box = $('eoffers'); box.innerHTML = '';
+  if (!eSel) { box.innerHTML = '<div class="eempty">اختار قطعة الأول</div>'; $('enote').textContent = ''; return; }
+  if (eKey !== String(eSel)) { eKey = String(eSel); eOffers = rollOffers(eSel); }
+  if (!eOffers.length) box.innerHTML = '<div class="eempty">القطعة دي مليانة سحر — مفيش عروض جديدة</div>';
+  for (const o of eOffers) {
+    const okL = xpLvl >= o.cl, okP = (inv[34] || 0) >= o.cp, ok = okL && okP;
+    const row = document.createElement('button');
+    row.className = 'eoffer' + (ok ? '' : ' off');
+    row.innerHTML = '<b>' + ENCH[o.k].n + ' ' + ROMAN[o.lv] + '</b><em>مستوى ' + o.cl + ' · ' + o.cp + ' لازورد</em>';
+    row.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); if (!ok) { hint(!okL ? 'محتاج مستوى ' + o.cl : 'محتاج ' + o.cp + ' لازورد'); return; } applyEnch(o); });
+    box.appendChild(row);
+  }
+  $('enote').textContent = nearEnch() ? 'جنب الطاولة ✓ · السحر بيتخزن على نوع القطعة' : 'بعدت عن الطاولة — لازم تقف جنبها';
+}
+function openEnch() {
+  if (MODE !== 'surv') { hint('طاولة السحر في وضع البقاء بس'); return; }
+  if (!nearEnch()) { hint('لازم تقف جنب طاولة سحر'); return; }
+  openPanel('ench');
+}
+/* ---------- تلميح القطعة ---------- */
+let tipT = 0, tipEl = null;
+function tipHTML(id) {
+  if (!id) return '';
+  const e = ench[id];
+  let h = '<b>' + nm(id) + '</b>';
+  const lines = [];
+  for (const k of ENCH_KEYS) if (e && e[k]) lines.push(ENCH[k].n + ' ' + ROMAN[e[k]]);
+  if (lines.length) h += '<em>' + lines.join('<br>') + '</em>';
+  const m = maxDur(id);
+  if (m) h += '<u>العمر: ' + Math.max(0, Math.round(durOf(id) / m * 100)) + '%</u>';
+  return h;
+}
+function showTip(el, id) {
+  if (!id) return;
+  tipEl = tipEl || $('tip');
+  if (!tipEl) return;
+  tipEl.innerHTML = tipHTML(id);
+  tipEl.hidden = false;
+  const r = el.getBoundingClientRect(), w = tipEl.offsetWidth, hh = tipEl.offsetHeight;
+  let x = r.left + r.width / 2 - w / 2, y = r.top - hh - 8;
+  if (y < 8) y = r.bottom + 8;
+  tipEl.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px';
+  tipEl.style.top = y + 'px';
+  clearTimeout(tipT); tipT = setTimeout(hideTip, 2600);
+}
+function hideTip() { if (tipEl) tipEl.hidden = true; }
+function bindTip(el, id) {
+  if (!id) return;
+  el.addEventListener('pointerenter', () => showTip(el, id));
+  el.addEventListener('pointerleave', hideTip);
 }
 
 /* ---------- أيقونات بيكسل مرسومة في الصفحة (مش إيموجي) ---------- */
@@ -1293,9 +1456,10 @@ function pxIcon(name) {
   if (name === 'person') { P(6, 2, 4, 4, W); P(5, 7, 6, 6, W); P(3, 7, 2, 5, W); P(11, 7, 2, 5, W); P(5, 13, 2, 2, W); P(9, 13, 2, 2, W); }
   if (name === 'sound') { P(2, 6, 2, 4, W); P(4, 4, 2, 8, W); P(7, 6, 1, 4, W); P(9, 4, 1, 8, W); }
   if (name === 'mute') { P(2, 6, 2, 4, W); P(4, 4, 2, 8, W); for (let i = 0; i < 5; i++) { P(8 + i, 5 + i, 1, 1, '#ff7a8a'); P(12 - i, 5 + i, 1, 1, '#ff7a8a'); } }
+  if (name === 'ench') { P(2, 11, 12, 2, '#8b6fd6'); P(3, 13, 10, 2, '#5a4794'); P(4, 7, 8, 4, '#c9a15e'); P(5, 6, 6, 1, '#ffd24a'); P(10, 2, 2, 2, '#7ee6f5'); P(3, 3, 1, 1, '#7ee6f5'); P(12, 5, 1, 1, '#a78bfa'); }
   return (PIC[name] = c.toDataURL());
 }
-const ICON_BTN = { bJump: 'up', bBreak: 'pick', bPlace: 'cube', bFly: 'fly', bCraft: 'bag', iclose: 'close' };
+const ICON_BTN = { bJump: 'up', bBreak: 'pick', bPlace: 'cube', bFly: 'fly', bCraft: 'bag', iclose: 'close', bEnch: 'ench' };
 function paintIcons() {
   for (const id in ICON_BTN) { const el = $(id); if (el) { el.textContent = ''; el.style.backgroundImage = 'url(' + pxIcon(ICON_BTN[id]) + ')'; } }
   document.querySelectorAll('.pxi').forEach(el => { el.style.backgroundImage = 'url(' + pxIcon(el.dataset.i) + ')'; });
@@ -1308,7 +1472,7 @@ function openCraft() { if (panelOpen) closePanels(true); invOpen = true; mining 
 function closeCraft() {
   if (HAND) { putBack(HAND); HAND = null; }
   for (let i = 0; i < 9; i++) if (GRID[i]) { putBack(GRID[i]); GRID[i] = null; }
-  const was = invOpen; invOpen = false; $('inv').hidden = true; rebuildSlots();
+  const was = invOpen; invOpen = false; $('inv').hidden = true; rebuildSlots(); if (typeof hideTip === 'function') hideTip();
   if (was && playing && !touchUI && canvas.requestPointerLock) canvas.requestPointerLock();
 }
 addEventListener('keydown', e => { if (e.code === 'KeyE' && playing) { toggleCraft(); } });
@@ -1658,9 +1822,11 @@ function openPanel(id) {
   if (id === 'set') syncSetUI();
   if (id === 'book') renderBook();
   if (id === 'skin') { initPreview(); syncSkinUI(); applySkin(); }
+  if (id === 'ench') { eKey = ''; renderEnch(); }
   if (document.exitPointerLock && !touchUI) document.exitPointerLock();
 }
 function closePanels(silent) {
+  if (typeof hideTip === 'function') hideTip();
   if (!panelOpen) return;
   const was = panelOpen; $(was).hidden = true; panelOpen = '';
   if (!silent && was && playing && !touchUI && canvas.requestPointerLock) canvas.requestPointerLock();
@@ -1717,7 +1883,7 @@ function updLook(r) {
 }
 
 /* ================= الميني ماب ================= */
-const MMAP_C = { 1: '#4fae3a', 2: '#7a5230', 3: '#8d9099', 4: '#6b4a2a', 5: '#3f8f36', 6: '#e2cf8c', 7: '#c9a15e', 8: '#9fdcf0', 9: '#a8543c', 10: '#00d4e8', 11: '#eef4ff', 12: '#c9a15e', 13: '#e6e2d2', 14: '#b08a6a' };
+const MMAP_C = { 1: '#4fae3a', 2: '#7a5230', 3: '#8d9099', 4: '#6b4a2a', 5: '#3f8f36', 6: '#e2cf8c', 7: '#c9a15e', 8: '#9fdcf0', 9: '#a8543c', 10: '#00d4e8', 11: '#eef4ff', 12: '#c9a15e', 13: '#e6e2d2', 14: '#b08a6a', 24: '#6a3fd4' };
 let mmT = 0;
 function drawMinimap() {
   const cv = $('mmap'); if (!cv) return;
@@ -1767,6 +1933,7 @@ paintIcons();
   on('bkHot', 'click', bkHot);
   on('bSet', 'pointerdown', e => { e.preventDefault(); e.stopPropagation(); openPanel('set'); });
   on('bCam', 'pointerdown', e => { e.preventDefault(); e.stopPropagation(); cycleCam(); });
+  on('bEnch', 'pointerdown', e => { e.preventDefault(); e.stopPropagation(); openEnch(); });
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); closePanels(); }));
   ['cHead', 'cBody', 'cArms', 'cLegs'].forEach((id, i) => on(id, 'input', e => {
     const k = ['head', 'body', 'arms', 'legs'][i]; SK.cur[k] = e.target.value; SK.img = ''; skinSave(); applySkin();
@@ -1798,6 +1965,7 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyV' && playing && !invOpen && !panelOpen) { cycleCam(); }
   if (e.code === 'KeyO' && playing) { openPanel('set'); }
   if (e.code === 'KeyB' && playing) { openPanel('book'); }
+  if (e.code === 'KeyT' && playing && !invOpen && !panelOpen) { openEnch(); }
   if (e.code === 'Escape' && panelOpen) { closePanels(); }
 });
 applySkin();
@@ -1807,4 +1975,4 @@ setInterval(() => {
   if (playing) drawMinimap(); else { const g2 = c.getContext('2d'); g2.clearRect(0, 0, c.width, c.height); }
 }, 420);
 applySet(true);
-window.__bw = { mat, plantMat, glassMat, skyMat, get lastB() { return lastB; }, handScene, handCam, handRoot, handBlock, armMesh, handBlockMat, get playing() { return playing; }, leftDown, leftUp, toggleCraft, survStep, enemies, inv, give, spawnEnemy, damage, startGame, get hp() { return hp; }, set tod(v) { tod = v; }, get tod() { return tod; }, loadWorld, setupMode, craft: renderCraft, mineSpeed, swordDmg, matchRecipe, iconFor, get SLOTS() { return SLOTS; }, get dura() { return dura; }, openBook: () => openPanel('book'), renderBook, get armour() { return armour; }, get mining() { return mining; }, SET, SK, openPanel, closePanels, cycleCam, applySet, drawMinimap, playerModel, SKIN_PRESETS, skinSave, get skinCv() { return skinCv; }, makeSkinCv, presetCv, skinCanvasFromImage, syncSkinUI, applySkin, drops, spawnDrop, get touchUI() { return touchUI; }, get GRID() { return GRID; }, get HAND() { return HAND; }, MODE: () => MODE, PERF, renderer, SND, build, buildAll, P, get, edit, ray, doBreak, doPlace, pick, edits, setPlaying: v => { playing = v; } };
+window.__bw = { mat, plantMat, glassMat, skyMat, get lastB() { return lastB; }, handScene, handCam, handRoot, handBlock, armMesh, handBlockMat, get playing() { return playing; }, leftDown, leftUp, toggleCraft, survStep, enemies, inv, give, spawnEnemy, damage, startGame, get hp() { return hp; }, set tod(v) { tod = v; }, get tod() { return tod; }, loadWorld, setupMode, craft: renderCraft, mineSpeed, swordDmg, matchRecipe, iconFor, get SLOTS() { return SLOTS; }, get dura() { return dura; }, openBook: () => openPanel('book'), renderBook, get armour() { return armour; }, get mining() { return mining; }, SET, SK, openPanel, closePanels, cycleCam, applySet, drawMinimap, playerModel, SKIN_PRESETS, skinSave, get skinCv() { return skinCv; }, makeSkinCv, presetCv, skinCanvasFromImage, syncSkinUI, applySkin, drops, spawnDrop, get touchUI() { return touchUI; }, get GRID() { return GRID; }, get HAND() { return HAND; }, MODE: () => MODE, PERF, renderer, SND, build, buildAll, P, get, edit, ray, doBreak, doPlace, pick, edits, setPlaying: v => { playing = v; }, addXp, get xp() { return xp; }, set xp(v) { xp = v; }, get xpLvl() { return xpLvl; }, set xpLvl(v) { xpLvl = v; }, ench, openEnch, renderEnch, applyEnch, nearEnch, ENCH, get eSel() { return eSel; }, get eOffers() { return eOffers; }, rollOffers, enchName, xpNeed, drawXp, killEnemy, saveState, maxDur, durOf, protPts, armour, tipHTML, get tipShown() { const t = document.getElementById('tip'); return t ? !t.hidden : false; } };

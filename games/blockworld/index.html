@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#06040f">
 <title>عالم المكعبات | VoltHub</title>
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="bw.css">
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
@@ -16,15 +17,12 @@
 <button id="mute" aria-label="الصوت"></button>
 <button id="bSet" aria-label="الإعدادات"></button>
 <button id="bCam" aria-label="المنظور"><em id="camN">1</em></button>
+<button id="bEnch" aria-label="طاولة السحر" hidden></button>
 <canvas id="mmap" width="136" height="136"></canvas>
 <div id="fps" hidden></div>
 <a class="bw-back" href="../../index.html#/games"><i class="pxi" data-i="back"></i> قاعة الأركيد</a>
 <div id="clock" hidden></div>
 <div id="look" hidden></div>
-<div id="survhud" hidden>
-  <div id="hearts"></div>
-  <div id="minewrap"><i id="minebar"></i></div>
-</div>
 <div id="inv" hidden>
   <div class="ibox">
     <div class="ihead"><span>الشنطة</span><button id="iclose" aria-label="قفل"></button></div>
@@ -114,10 +112,35 @@
     <div class="chint">كل سكن بيتحفظ على جهازك مع تقدم اللعبة</div>
   </div>
 </div>
+<div id="ench" class="ipanel" hidden>
+  <div class="ibox ebox">
+    <div class="ihead"><span>طاولة السحر</span><button class="iclose2" data-close="ench" aria-label="قفل"></button></div>
+    <div class="etop">
+      <div class="eslot"><div id="eitem" class="islot big"></div><b id="eitemName">—</b><em id="eitemEnch">من غير سحر</em></div>
+      <div class="expside">
+        <div class="xpline"><i id="expbar2"></i></div>
+        <div class="exptxt" id="exptxt"><span>المستوى 0</span><span>0 / 7</span></div>
+        <div class="laprow"><i id="lapisIc"></i><b id="lapisN">0</b><span>لازورد</span></div>
+      </div>
+    </div>
+    <div class="ilab">القطع اللي تتسحر</div>
+    <div id="epick" class="epick"></div>
+    <div class="ilab">العروض · بتدفع مستويات + لازورد</div>
+    <div id="eoffers" class="eoffers"></div>
+    <div id="enote" class="chint"></div>
+    <div class="chint">T أو زر الطاولة فوق يفتحها · الخبرة من التعدين والوحوش</div>
+  </div>
+</div>
+<div id="tip" hidden></div>
 <div id="hud">
   <div id="gear" hidden>
     <div id="armrow"></div>
     <div id="durwrap"><i id="durbar"></i><b id="durnum"></b></div>
+  </div>
+  <div id="survhud" hidden>
+    <div id="hearts"></div>
+    <div id="minewrap"><i id="minebar"></i></div>
+    <div id="xpwrap"><b id="xplvl">0</b><span id="xpbarbg"><i id="xpbar"></i></span></div>
   </div>
   <div id="hbname"></div>
   <div id="hotbar"></div>
