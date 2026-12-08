@@ -162,7 +162,7 @@
   const CATEGORIES = [
     { id: 'tech', en: 'Technology', name: 'البرمجة والتقنية', icon: 'code',
       desc: 'كل حاجة ليها علاقة بالبرمجة: مسارات كاملة، لغات، أمن، شبكات، ذكاء اصطناعي، ومصادر مفتوحة.',
-      fields: ['programming', 'langs', 'backend', 'apidesign', 'devops', 'cyber', 'networks', 'ai', 'ml', 'data', 'automation', 'ctf', 'vibe', 'seo'] },
+      fields: ['programming', 'langs', 'backend', 'apidesign', 'devops', 'cyber', 'networks', 'ai', 'ml', 'data', 'automation', 'ctf', 'vibe', 'seo', 'prompt'] },
     { id: 'trades', en: 'Trades', name: 'المهن والحرف', icon: 'briefcase',
       desc: 'مهن وحرف: الهندسة (١٢ تخصص جوه مجال المهندس)، الطب (١٢ تخصص جوه مجال الدكتور)، قانون، طيران، خياطة، زراعة، سباكة، نجارة، تجارة، وظيفة، وتدريب لياقة وتغذية.',
       fields: ['engineer', 'doctor', 'law', 'teacher', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro'] },
@@ -2653,7 +2653,8 @@
   /* ---------- مجموعات قائمة المسارات (عمود واحد، ٦ مجموعات) ---------- */
   const NAV_GROUPS = [
     { title: 'برمجة وتقنية', items: [
-      { f: 'programming', t: 'البرمجة' }, { f: 'cyber', t: 'الأمن السيبراني' }, { f: 'ai', t: 'الذكاء الاصطناعي' }
+      { f: 'programming', t: 'البرمجة' }, { f: 'cyber', t: 'الأمن السيبراني' }, { f: 'ai', t: 'الذكاء الاصطناعي' },
+      { f: 'prompt', t: 'هندسة البرومبت' }
     ] },
     { title: 'طب وهندسة', items: [
       { f: 'doctor', t: 'الطب' }, { f: 'engineer', t: 'الهندسة' }, { f: 'eng-petr', t: 'البترول والتعدين' }
