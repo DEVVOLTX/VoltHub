@@ -13,21 +13,30 @@
 <canvas id="gl"></canvas>
 <div id="vig"></div>
 <div id="cross"></div>
-<button id="mute" aria-label="الصوت">🔊</button>
+<button id="mute" aria-label="الصوت"></button>
 <div id="fps" hidden></div>
-<a class="bw-back" href="../../index.html#/games">→ قاعة الأركيد</a>
+<a class="bw-back" href="../../index.html#/games"><i class="pxi" data-i="back"></i> قاعة الأركيد</a>
 <div id="clock" hidden></div>
 <div id="survhud" hidden>
   <div id="hearts"></div>
   <div id="minewrap"><i id="minebar"></i></div>
 </div>
-<div id="craft" hidden>
-  <div class="cbox">
-    <div class="ctitle">التصنيع <button id="cclose">✕</button></div>
+<div id="inv" hidden>
+  <div class="ibox">
+    <div class="ihead"><span>الشنطة</span><button id="iclose" aria-label="قفل"></button></div>
+    <div class="icraft">
+      <div><div class="ilab">شبكة التصنيع</div><div id="craft3"></div></div>
+      <div class="iarr">←</div>
+      <div><div class="ilab">الناتج</div><div id="cout" class="islot big"></div></div>
+      <div><div class="ilab">في إيدك</div><div id="ihand"></div></div>
+    </div>
     <div id="craftnote"></div>
-    <div id="cinv"></div>
-    <div id="crecipes"></div>
-    <div class="chint">E أو ✕ تقفل</div>
+    <div class="ilab">الشنطة</div>
+    <div id="igrid"></div>
+    <div class="ilab">الهوتبار</div>
+    <div id="ihot"></div>
+    <div id="ipalwrap" hidden><div class="ilab">كل البلوكات</div><div id="ipal"></div></div>
+    <div class="chint">اضغط عنصر تاخده في إيدك، واضغط خانة تحطه · E تقفل</div>
   </div>
 </div>
 <div id="hud">
@@ -38,11 +47,11 @@
 <div id="touch" hidden>
   <div id="stick"><div id="knob"></div></div>
   <div id="tbtns">
-    <button id="bJump">⬆</button>
-    <button id="bBreak">⛏</button>
-    <button id="bPlace">▣</button>
-    <button id="bFly">✈</button>
-    <button id="bCraft" hidden>🔨</button>
+    <button id="bJump" aria-label="نطة"></button>
+    <button id="bBreak" aria-label="تعدين"></button>
+    <button id="bPlace" aria-label="بناء"></button>
+    <button id="bFly" aria-label="طيران"></button>
+    <button id="bCraft" hidden aria-label="الشنطة"></button>
   </div>
 </div>
 <div id="menu">
@@ -57,7 +66,7 @@
       <li><b>W A S D</b> أو <b>الأسهم</b> حركة · <b>مسافة</b> نطة · <b>F</b> طيران</li>
       <li><b>كليك شمال</b> تكسر · <b>كليك يمين</b> تبني · <b>1–9</b> اختيار البلوك</li>
       <li><b>E</b> تصنيع (بقاء) · <b>M</b> الصوت</li>
-      <li class="m">الموبايل: العصا لليسار، اسحب باليمين تدوّر. ⛏ (اضغط وثبّت) للتعدين والضرب، ▣ بناء، 🔨 تصنيع</li>
+      <li class="m">الموبايل: العصا لليسار، اسحب باليمين تدوّر. <i class="pxi" data-i="pick"></i> (اضغط وثبّت) للتعدين والضرب، <i class="pxi" data-i="cube"></i> بناء، <i class="pxi" data-i="bag"></i> الشنطة</li>
     </ul>
     <div class="credit">لعبة أصلية من VoltHub · three.js (MIT)</div>
   </div>

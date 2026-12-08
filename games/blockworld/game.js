@@ -19,12 +19,42 @@ const TYPES = {
   10: { n: 'نيون', t: [11, 11, 11], glow: true },
   11: { n: 'ثلج', t: [12, 13, 2] },
   12: { n: 'ترابيزة', t: [14, 15, 8] },
-  13: { n: 'خشب أبيض', t: [22, 21, 22] }
+  13: { n: 'خشب أبيض', t: [22, 21, 22] },
+  14: { n: 'خام حديد', t: [23, 23, 23] }
 };
 /* أدوات (مش بتتحط): 20 فأس خشب، 21 سيف خشب، 22 فأس حجر، 23 سيف حجر، 30 تفاحة */
-const ITEMS = { 20: 'فأس خشب', 21: 'سيف خشب', 22: 'فأس حجر', 23: 'سيف حجر', 30: 'تفاحة' };
-const HARD = { 1: 0.6, 2: 0.5, 3: 2.6, 4: 1.5, 5: 0.25, 6: 0.5, 7: 1.4, 8: 0.35, 9: 2.4, 10: 1.0, 11: 0.4, 12: 1.4, 13: 1.4 };
-const DROP = { 1: 2, 3: 3 }; /* العشب بيدّي تراب */
+const KIND_N = { pick: 'معول', axe: 'فأس', sword: 'سيف', shovel: 'مجرفة', hoe: 'معزقة' };
+const TIER_N = ['', 'خشب', 'حجر', 'حديد'];
+const TIER_C = ['', '#b07a42', '#8d8d96', '#dfe4ec'];
+const TIER_SPD = [1, 1.7, 3.2, 5.4];
+const TIER_DMG = { sword: [0, 4, 5, 6], axe: [0, 3, 4, 5], pick: [0, 2, 3, 4], shovel: [0, 1.5, 2, 2.5], hoe: [0, 1, 1.5, 2] };
+const TOOLS = {};
+['pick', 'axe', 'sword', 'shovel', 'hoe'].forEach((k, i) => { for (let t = 1; t <= 3; t++) TOOLS[40 + (t - 1) * 5 + i] = { k, tier: t }; });
+const ITEMS = {};
+for (const id in TOOLS) ITEMS[id] = KIND_N[TOOLS[id].k] + ' ' + TIER_N[TOOLS[id].tier];
+ITEMS[30] = 'تفاحة'; ITEMS[31] = 'عصاية'; ITEMS[35] = 'حديد';
+const iconCache = {};
+function iconFor(t) {
+  if (iconCache[t]) return iconCache[t];
+  const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  const P = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x * 2, y * 2, w * 2, h * 2); };
+  const tl = TOOLS[t];
+  if (tl) {
+    const head = TIER_C[tl.tier], wood = '#7a5230';
+    for (let i = 0; i < 7; i++) P(9 - i, 6 + i, 1, 1, wood);
+    if (tl.k === 'pick') { P(2, 2, 11, 2, head); P(2, 4, 2, 3, head); P(11, 4, 2, 3, head); }
+    if (tl.k === 'axe') { P(8, 2, 6, 5, head); P(6, 3, 2, 3, head); }
+    if (tl.k === 'sword') { for (let i = 0; i < 8; i++) P(4 + i, 11 - i, 2, 1, head); P(3, 9, 5, 1, wood); P(2, 12, 2, 2, wood); }
+    if (tl.k === 'shovel') { P(8, 2, 5, 5, head); P(7, 7, 7, 1, wood); }
+    if (tl.k === 'hoe') { P(6, 2, 8, 2, head); P(6, 4, 2, 2, head); }
+  } else if (t === 31) { for (let i = 0; i < 8; i++) P(5 + i, 10 - i, 1, 1, '#8a5f33'); }
+  else if (t === 35) { P(4, 8, 9, 5, '#c9d2e0'); P(5, 9, 7, 2, '#eef3fa'); }
+  else if (t === 30) { g.fillStyle = '#d33a3a'; g.beginPath(); g.arc(16, 20, 8, 0, 7); g.fill(); g.fillStyle = '#5b3a1c'; g.fillRect(15, 6, 2, 5); g.fillStyle = '#6bbf3f'; g.fillRect(17, 7, 6, 4); }
+  return (iconCache[t] = c.toDataURL());
+}
+const HARD = { 1: 0.6, 2: 0.5, 3: 2.6, 4: 1.5, 5: 0.25, 6: 0.5, 7: 1.4, 8: 0.35, 9: 2.4, 10: 1.0, 11: 0.4, 12: 1.4, 13: 1.4, 14: 3.4 };
+const DROP = { 1: 2, 3: 3, 14: 35 }; /* العشب بيدّي تراب */
 const HOT = [1, 2, 3, 4, 6, 7, 9, 8, 10];
 
 /* ---------- عالم ---------- */
@@ -82,6 +112,7 @@ function generate() {
       if (y === h) t = beach ? 6 : (h > 19 ? 11 : 1);
       else if (y > h - 3) t = beach ? 6 : 2;
       else if (h <= SEA + 3 && y > h - 5) t = 6;
+      if (t === 3 && y < h - 3 && y > 1 && hash(x * 31 + y * 7, z * 17 + y * 3) > 0.982) t = 14;
       set(x, y, z, t);
     }
     /* أشجار */
@@ -196,6 +227,11 @@ tile(21, (x, y, nn, m) => {
 tile(22, (x, y, nn) => {
   const d = Math.max(Math.abs(x - 7.5), Math.abs(y - 7.5));
   return mix(d > 6.5 ? [188, 182, 166] : ((d | 0) % 2 ? [232, 228, 214] : [212, 206, 190]), 0.95 + nn * 0.1);
+});
+/* خام حديد (٢٣) */
+tile(23, (x, y, n, m) => {
+  const ore = (Math.hypot(x - 4, y - 4) < 2.3) || (Math.hypot(x - 11, y - 6) < 2) || (Math.hypot(x - 6, y - 11) < 2.1) || (Math.hypot(x - 12, y - 12) < 1.6);
+  return ore ? mix([206, 160, 116], 0.85 + n * 0.3) : stoneC(n);
 });
 const atlasTex = new THREE.CanvasTexture(atlasCv);
 atlasTex.magFilter = THREE.NearestFilter; atlasTex.minFilter = THREE.NearestFilter; atlasTex.generateMipmaps = false;
@@ -434,8 +470,9 @@ function syncHand() {
   if (t === handType) return;
   handType = t;
   handBlock.geometry.dispose();
-  handBlock.geometry = blockCubeGeo(t || 1);
-  handBlock.visible = !!t;
+  const bt = TYPES[t] ? t : 0;
+  handBlock.geometry = blockCubeGeo(bt || 1);
+  handBlock.visible = !!bt;
 }
 
 /* مؤشر الهدف */
@@ -547,7 +584,7 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { keys[e.code] = false; });
 const muteBtn = document.getElementById('mute');
-const syncMute = () => { muteBtn.textContent = SND.muted ? '🔇' : '🔊'; };
+const syncMute = () => { muteBtn.textContent = ''; muteBtn.style.backgroundImage = 'url(' + pxIcon(SND.muted ? 'mute' : 'sound') + ')'; };
 syncMute();
 muteBtn.addEventListener('pointerdown', e => { e.stopPropagation(); SND.init(); SND.toggle(); syncMute(); });
 addEventListener('keydown', e => { if (e.code === 'KeyM') { SND.init(); SND.toggle(); syncMute(); } });
@@ -561,7 +598,7 @@ canvas.addEventListener('mousedown', e => {
   if (e.button === 0) leftDown(); else if (e.button === 2) doPlace();
 });
 addEventListener('mouseup', e => { if (e.button === 0) leftUp(); });
-document.addEventListener('pointerlockchange', () => { if (!touchUI && document.pointerLockElement !== canvas && playing && !craftOpen) { playing = false; menu.classList.remove('hide'); document.getElementById(MODE === 'surv' ? 'playSurv' : 'play').textContent = 'كمّل'; } });
+document.addEventListener('pointerlockchange', () => { if (!touchUI && document.pointerLockElement !== canvas && playing && !invOpen) { playing = false; menu.classList.remove('hide'); document.getElementById(MODE === 'surv' ? 'playSurv' : 'play').textContent = 'كمّل'; } });
 let started = false;
 const MT0 = document.getElementById('mtext').textContent;
 function startGame(mode) {
@@ -616,7 +653,7 @@ function renderHotbar() {
   for (let i = 0; i < n; i++) {
     const t = SLOTS[i], d = document.createElement('div'); d.className = 'slot'; d.dataset.i = i;
     if (t) {
-      d.style.backgroundImage = 'url(' + tileURL(TYPES[t].t[1]) + ')';
+      d.style.backgroundImage = 'url(' + (TYPES[t] ? tileURL(TYPES[t].t[1]) : iconFor(t)) + ')';
       if (MODE === 'surv') { const e = document.createElement('em'); e.textContent = inv[t] || 0; d.appendChild(e); }
     }
     d.addEventListener('pointerdown', e => { e.stopPropagation(); pick(i); });
@@ -675,8 +712,17 @@ const $ = id => document.getElementById(id);
 let mining = false, mineKey = '', mineT = 0, mineSkip = 0, hp = 20, tod = 0.08, dayN = 1, hurtT = 0, regenT = 0, saveTS = 0, atkCd = 0;
 const enemies = [];
 const ENEMY_CAP = 4;
-function toolLevel() { return inv[22] > 0 ? 2 : inv[20] > 0 ? 1 : 0; }
-function swordDmg() { return inv[23] > 0 ? 7 : inv[21] > 0 ? 5 : 2; }
+function activeItem() { return SLOTS[sel] || 0; }
+function toolLevel() { const t = TOOLS[activeItem()]; return t ? t.tier : 0; }
+function swordDmg() { const t = TOOLS[activeItem()]; if (!t) return 2; return TIER_DMG[t.k][t.tier] || 2; }
+const BCLASS = { 1: 'shovel', 2: 'shovel', 6: 'shovel', 11: 'shovel', 3: 'pick', 9: 'pick', 10: 'pick', 14: 'pick', 4: 'axe', 5: 'axe', 7: 'axe', 12: 'axe', 13: 'axe' };
+function mineSpeed(bt) {
+  const t = TOOLS[activeItem()]; if (!t) return 1;
+  const cls = BCLASS[bt];
+  if (cls && t.k === cls) return TIER_SPD[t.tier];
+  if (t.k === 'pick' && (bt === 3 || bt === 9 || bt === 14)) return 0.7;
+  return 1;
+}
 function setupMode() {
   const surv = MODE === 'surv';
   $('survhud').hidden = !surv; $('bCraft').hidden = !surv; $('clock').hidden = !surv;
@@ -685,7 +731,7 @@ function setupMode() {
   for (const k in inv) delete inv[k];
   hp = 20; tod = 0.08; dayN = 1; mineBar(0); closeCraft();
   if (surv) {
-    try { const st = JSON.parse(localStorage.getItem(SAVE_STATE) || 'null'); if (st) { Object.assign(inv, st.inv || {}); hp = st.hp || 20; tod = st.tod || 0.08; dayN = st.day || 1; if (st.p) { P.x = st.p[0]; P.y = st.p[1]; P.z = st.p[2]; } } } catch (e) {}
+    try { const st = JSON.parse(localStorage.getItem(SAVE_STATE) || 'null'); if (st) { const old = st.inv || {}; for (const o in old) { const m = { 20: 41, 21: 42, 22: 46, 23: 47 }[o]; const k = m || o; inv[k] = (inv[k] || 0) + old[o]; } hp = st.hp || 20; tod = st.tod || 0.08; dayN = st.day || 1; if (st.p) { P.x = st.p[0]; P.y = st.p[1]; P.z = st.p[2]; } } } catch (e) {}
     if (!(P.y > 0) || !st0()) { P.x = W / 2 + .5; P.z = D / 2 + .5; P.y = height(Math.floor(P.x), Math.floor(P.z)) + 3; }
     applyLight(true);
   } else { applyLight(false); }
@@ -698,7 +744,7 @@ function saveState() { if (MODE !== 'surv') return; try { localStorage.setItem(S
 function rebuildSlots() {
   if (MODE !== 'surv') { SLOTS = HOT.slice(); renderHotbar(); return; }
   const cur = SLOTS[sel];
-  SLOTS = Object.keys(TYPES).map(Number).filter(t => inv[t] > 0).slice(0, 9);
+  SLOTS = Object.keys(TYPES).map(Number).concat(Object.keys(TOOLS).map(Number)).filter(t => inv[t] > 0).slice(0, 9);
   const ni = SLOTS.indexOf(cur); if (ni >= 0) sel = ni;
   renderHotbar(); renderCraft();
 }
@@ -841,7 +887,7 @@ function survStep(dt) {
     if (r && r.y > 0) {
       const key = r.x + ',' + r.y + ',' + r.z, t = get(r.x, r.y, r.z);
       if (key !== mineKey) { mineKey = key; mineT = 0; }
-      const lvl = toolLevel(), stone = (t === 3 || t === 9), sp = 1 + lvl * 1.1 + (stone && lvl === 0 ? -0.6 : 0);
+      const sp = mineSpeed(t);
       mineT += dt * sp;
       const need = HARD[t] || 1; mineBar(Math.min(1, mineT / need));
       if ((fr & 7) === 0) SND.step();
@@ -861,47 +907,191 @@ function survStep(dt) {
 }
 let survWasG = true, survLastVy = 0;
 
-/* تصنيع */
+/* ---------- الشنطة وشبكة التصنيع ---------- */
 const RECIPES = [
-  { n: 'ألواح ×٤', need: { 4: 1 }, out: [7, 4] },
-  { n: 'زجاج ×٢', need: { 6: 2 }, out: [8, 2] },
-  { n: 'ترابيزة تصنيع', need: { 7: 4 }, out: [12, 1] },
-  { n: 'فأس خشب', need: { 7: 3 }, out: [20, 1], table: true },
-  { n: 'سيف خشب', need: { 7: 2 }, out: [21, 1], table: true },
-  { n: 'فأس حجر', need: { 3: 3, 7: 2 }, out: [22, 1], table: true },
-  { n: 'سيف حجر', need: { 3: 2, 7: 1 }, out: [23, 1], table: true },
-  { n: 'طوب ×٢', need: { 3: 2, 2: 1 }, out: [9, 2] },
-  { n: 'نيون ×١', need: { 8: 1, 3: 1 }, out: [10, 1], table: true },
-  { n: 'أكل تفاحة (+٤ قلب)', need: { 30: 1 }, out: null, eat: true }
+  { n: 'ألواح ×٤', out: [7, 4], s: { 4: 1 } },
+  { n: 'عصاية ×٤', out: [31, 4], s: { 7: 2 } },
+  { n: 'زجاج ×٢', out: [8, 2], s: { 6: 2 } },
+  { n: 'طوب ×٢', out: [9, 2], s: { 3: 2, 2: 1 } },
+  { n: 'نيون', out: [10, 1], s: { 8: 1, 3: 1 } },
+  { n: 'ترابيزة تصنيع', out: [12, 1], p: ['AA', 'AA'], k: { A: 7 } },
+  { n: 'معول خشب', out: [40, 1], p: ['AAA', '.B.', '.B.'], k: { A: 7, B: 31 }, table: true },
+  { n: 'فأس خشب', out: [41, 1], p: ['AA', 'AB', '.B'], k: { A: 7, B: 31 }, table: true },
+  { n: 'سيف خشب', out: [42, 1], p: ['A', 'A', 'B'], k: { A: 7, B: 31 }, table: true },
+  { n: 'مجرفة خشب', out: [43, 1], p: ['A', 'B', 'B'], k: { A: 7, B: 31 }, table: true },
+  { n: 'معزقة خشب', out: [44, 1], p: ['AA', '.B', '.B'], k: { A: 7, B: 31 }, table: true },
+  { n: 'معول حجر', out: [45, 1], p: ['AAA', '.B.', '.B.'], k: { A: 3, B: 31 }, table: true },
+  { n: 'فأس حجر', out: [46, 1], p: ['AA', 'AB', '.B'], k: { A: 3, B: 31 }, table: true },
+  { n: 'سيف حجر', out: [47, 1], p: ['A', 'A', 'B'], k: { A: 3, B: 31 }, table: true },
+  { n: 'مجرفة حجر', out: [48, 1], p: ['A', 'B', 'B'], k: { A: 3, B: 31 }, table: true },
+  { n: 'معزقة حجر', out: [49, 1], p: ['AA', '.B', '.B'], k: { A: 3, B: 31 }, table: true },
+  { n: 'معول حديد', out: [50, 1], p: ['AAA', '.B.', '.B.'], k: { A: 35, B: 31 }, table: true },
+  { n: 'فأس حديد', out: [51, 1], p: ['AA', 'AB', '.B'], k: { A: 35, B: 31 }, table: true },
+  { n: 'سيف حديد', out: [52, 1], p: ['A', 'A', 'B'], k: { A: 35, B: 31 }, table: true },
+  { n: 'مجرفة حديد', out: [53, 1], p: ['A', 'B', 'B'], k: { A: 35, B: 31 }, table: true },
+  { n: 'معزقة حديد', out: [54, 1], p: ['AA', '.B', '.B'], k: { A: 35, B: 31 }, table: true }
 ];
-const nm = t => (TYPES[t] ? TYPES[t].n : ITEMS[t]);
+const nm = t => (TYPES[t] ? TYPES[t].n : ITEMS[t] || '');
 function nearTable() { const x = Math.floor(P.x), y = Math.floor(P.y), z = Math.floor(P.z); for (let dx = -5; dx <= 5; dx++) for (let dy = -3; dy <= 3; dy++) for (let dz = -5; dz <= 5; dz++) if (get(x + dx, y + dy, z + dz) === 12) return true; return false; }
-function renderCraft() {
-  const box = $('crecipes'); if (!box) return; box.innerHTML = '';
-  const nt = nearTable();
-  $('craftnote').textContent = nt ? 'ترابيزة التصنيع قريبة ✓' : 'للأدوات حط ترابيزة تصنيع جنبك';
-  const tools = (inv[20] > 0 ? '⛏خشب ' : '') + (inv[22] > 0 ? '⛏حجر ' : '') + (inv[21] > 0 ? '⚔خشب ' : '') + (inv[23] > 0 ? '⚔حجر' : '');
-  $('cinv').textContent = 'معاك: ' + (Object.keys(inv).filter(k => inv[k] > 0 && !(k >= 20 && k < 30) ).map(k => nm(k) + ' ' + inv[k]).join(' · ') || 'لسه مفيش') + (tools ? '  |  ' + tools : '');
+let GRID = new Array(9).fill(null), HAND = null, invOpen = false;
+function matchRecipe() {
+  const g = GRID.map(x => x ? x.t : 0), filled = g.filter(Boolean).length;
+  if (!filled) return null;
   for (const r of RECIPES) {
-    const ok = Object.keys(r.need).every(k => (inv[k] || 0) >= r.need[k]) && (!r.table || nt) && !(r.out && r.out[0] >= 20 && r.out[0] < 30 && inv[r.out[0]] > 0);
-    const b = document.createElement('button'); b.className = 'rcp' + (ok ? '' : ' off');
-    b.innerHTML = '<b>' + r.n + '</b><small>' + Object.keys(r.need).map(k => nm(k) + ' ×' + r.need[k]).join(' + ') + (r.table ? ' · ترابيزة' : '') + '</small>';
-    b.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); if (!ok) return;
-      for (const k in r.need) inv[k] -= r.need[k];
-      if (r.eat) { hp = Math.min(20, hp + 8); drawHearts(); SND.pick(); } else give(r.out[0], r.out[1]);
-      rebuildSlots(); });
-    box.appendChild(b);
+    if (!r.p) continue;
+    const H2 = r.p.length, W2 = r.p[0].length;
+    for (let oy = 0; oy + H2 <= 3; oy++) for (let ox = 0; ox + W2 <= 3; ox++) {
+      let ok = true, used = 0;
+      for (let y = 0; y < 3 && ok; y++) for (let x = 0; x < 3; x++) {
+        let want = 0; const cy = y - oy, cx = x - ox;
+        if (cy >= 0 && cy < H2 && cx >= 0 && cx < W2) { const ch = r.p[cy][cx]; want = (ch === '.' || ch === ' ') ? 0 : (r.k[ch] || 0); }
+        if (want) used++;
+        if ((g[y * 3 + x] || 0) !== want) { ok = false; break; }
+      }
+      if (ok && used === filled) return r;
+    }
   }
+  for (const r of RECIPES) {
+    if (!r.s) continue;
+    const cnt = {}; for (const t of g) if (t) cnt[t] = (cnt[t] || 0) + 1;
+    const keys = Object.keys(r.s).map(Number);
+    if (keys.length === Object.keys(cnt).length && keys.every(k => cnt[k] === r.s[k])) return r;
+  }
+  return null;
 }
+function slotEl(t, n, cls) {
+  const d = document.createElement('div'); d.className = 'islot' + (cls ? ' ' + cls : '');
+  if (t) {
+    d.style.backgroundImage = 'url(' + (TYPES[t] ? tileURL(TYPES[t].t[1]) : iconFor(t)) + ')';
+    if (n > 1) { const e = document.createElement('em'); e.textContent = n; d.appendChild(e); }
+    d.title = nm(t);
+  }
+  return d;
+}
+function putBack(x) { if (x) inv[x.t] = (inv[x.t] || 0) + x.n; }
+function clickInv(t) {
+  if (!HAND) { const n = Math.min(64, inv[t] || 0); if (n <= 0) return; HAND = { t, n }; inv[t] -= n; if (inv[t] <= 0) delete inv[t]; }
+  else if (HAND.t === t) { inv[t] = (inv[t] || 0) + HAND.n; HAND = null; }
+  else return;
+  SND.pick(); rebuildSlots(); renderInv();
+}
+function clickGrid(i) {
+  const g = GRID[i];
+  if (!HAND) { if (g) { HAND = g; GRID[i] = null; } }
+  else if (!g) { GRID[i] = { t: HAND.t, n: 1 }; if (--HAND.n <= 0) HAND = null; }
+  else if (g.t === HAND.t) { g.n++; if (--HAND.n <= 0) HAND = null; }
+  else { GRID[i] = HAND; HAND = g; }
+  SND.pick(); renderInv();
+}
+function doCraft(r, nt) {
+  if (!r || (r.table && !nt)) return;
+  for (let i = 0; i < 9; i++) { const g = GRID[i]; if (g) { g.n--; if (g.n <= 0) GRID[i] = null; } }
+  give(r.out[0], r.out[1]); renderInv();
+}
+function renderInv() {
+  if (!invOpen) return;
+  const nt = nearTable();
+  $('craftnote').textContent = nt ? 'ترابيزة التصنيع قريبة ✓' : 'أدوات الشغل محتاجة ترابيزة تصنيع جنبك';
+  const c3 = $('craft3'); c3.innerHTML = '';
+  for (let i = 0; i < 9; i++) {
+    const g = GRID[i], d = slotEl(g ? g.t : 0, g ? g.n : 0);
+    d.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); clickGrid(i); });
+    c3.appendChild(d);
+  }
+  const r = matchRecipe(), out = $('cout');
+  out.innerHTML = ''; out.style.backgroundImage = ''; out.classList.remove('on');
+  if (r && (!r.table || nt)) {
+    const d = slotEl(r.out[0], r.out[1]);
+    out.style.backgroundImage = d.style.backgroundImage;
+    if (r.out[1] > 1) { const e = document.createElement('em'); e.textContent = r.out[1]; out.appendChild(e); }
+    out.classList.add('on');
+  }
+  out.onpointerdown = ev => { ev.preventDefault(); ev.stopPropagation(); doCraft(r, nt); };
+  const gr = $('igrid'); gr.innerHTML = '';
+  const items = Object.keys(inv).map(Number).filter(t => inv[t] > 0);
+  let shown = 0;
+  for (const t of items) {
+    if (shown++ >= 27) break;
+    const d = slotEl(t, inv[t]);
+    d.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); clickInv(t); });
+    gr.appendChild(d);
+  }
+  for (let i = shown; i < 27; i++) gr.appendChild(slotEl(0, 0));
+  const hr = $('ihot'); hr.innerHTML = '';
+  for (let i = 0; i < 9; i++) {
+    const t = SLOTS[i];
+    const d = slotEl(t, t ? (inv[t] || 0) : 0, i === sel ? 'on' : '');
+    d.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); pick(i); renderInv(); });
+    hr.appendChild(d);
+  }
+  const pw = $('ipalwrap'), pal = $('ipal');
+  pw.hidden = MODE === 'surv';
+  if (MODE !== 'surv') {
+    pal.innerHTML = '';
+    for (const t of Object.keys(TYPES).map(Number)) {
+      const d = slotEl(t, 0, HOT[sel] === t ? 'on' : '');
+      d.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); HOT[sel] = t; SLOTS = HOT.slice(); renderHotbar(); renderInv(); });
+      pal.appendChild(d);
+    }
+  }
+  const hd = slotEl(HAND ? HAND.t : 0, HAND ? HAND.n : 0, 'hand');
+  const cur = $('ihand'); cur.innerHTML = ''; cur.appendChild(hd);
+  hd.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); if (!HAND) return; putBack(HAND); HAND = null; SND.pick(); rebuildSlots(); renderInv(); });
+}
+
+/* ---------- أيقونات بيكسل مرسومة في الصفحة (مش إيموجي) ---------- */
+function pxIcon(name) {
+  const PIC = (pxIcon.c = pxIcon.c || {});
+  if (PIC[name]) return PIC[name];
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  const W = '#eef4ff', D = '#0a0910';
+  const P = (x, y, w, h, col) => { g.fillStyle = col || W; g.fillRect(x * 2, y * 2, w * 2, h * 2); };
+  if (name === 'up') { P(7, 3, 2, 2); P(5, 5, 2, 2); P(9, 5, 2, 2); P(3, 7, 2, 2); P(11, 7, 2, 2); P(7, 7, 2, 8); }
+  if (name === 'pick') {
+    P(2, 2, 12, 2, '#dfe4ec'); P(2, 4, 2, 3, '#dfe4ec'); P(12, 4, 2, 3, '#dfe4ec');
+    for (let i = 0; i < 5; i++) P(8 - i, 6 + i, 2, 2, '#b07a42');
+  }
+  if (name === 'cube') {
+    P(6, 2, 4, 1, '#7ee6f5'); P(4, 3, 8, 1, '#7ee6f5'); P(2, 4, 12, 2, '#7ee6f5');
+    P(2, 6, 6, 8, '#3f8f9c'); P(8, 6, 6, 8, '#00b6c9');
+    P(2, 14, 12, 1, D);
+  }
+  if (name === 'fly') { P(7, 1, 2, 13, W); P(2, 5, 12, 2, W); P(5, 12, 6, 2, W); P(3, 5, 2, 2, '#9fd8ff'); P(11, 5, 2, 2, '#9fd8ff'); }
+  if (name === 'hammer') {
+    P(2, 2, 9, 5, '#dfe4ec'); P(2, 7, 9, 1, '#9aa3b5');
+    for (let i = 0; i < 5; i++) P(9 - i, 8 + i, 2, 2, '#b07a42');
+  }
+  if (name === 'bag') {
+    P(4, 4, 8, 2, '#7ee6f5'); P(3, 6, 10, 8, '#00b6c9'); P(6, 2, 4, 2, '#7ee6f5');
+    P(5, 8, 6, 1, D); P(7, 10, 2, 3, D);
+  }
+  if (name === 'back') { P(3, 7, 10, 2, W); P(10, 5, 2, 2, W); P(12, 7, 2, 2, W); P(10, 9, 2, 2, W); }
+  if (name === 'close') { for (let i = 0; i < 8; i++) { P(4 + i, 4 + i, 1, 1, W); P(11 - i, 4 + i, 1, 1, W); } }
+  if (name === 'sound') { P(2, 6, 2, 4, W); P(4, 4, 2, 8, W); P(7, 6, 1, 4, W); P(9, 4, 1, 8, W); }
+  if (name === 'mute') { P(2, 6, 2, 4, W); P(4, 4, 2, 8, W); for (let i = 0; i < 5; i++) { P(8 + i, 5 + i, 1, 1, '#ff7a8a'); P(12 - i, 5 + i, 1, 1, '#ff7a8a'); } }
+  return (PIC[name] = c.toDataURL());
+}
+const ICON_BTN = { bJump: 'up', bBreak: 'pick', bPlace: 'cube', bFly: 'fly', bCraft: 'bag', iclose: 'close' };
+function paintIcons() {
+  for (const id in ICON_BTN) { const el = $(id); if (el) { el.textContent = ''; el.style.backgroundImage = 'url(' + pxIcon(ICON_BTN[id]) + ')'; } }
+  document.querySelectorAll('.pxi').forEach(el => { el.style.backgroundImage = 'url(' + pxIcon(el.dataset.i) + ')'; });
+  if (typeof syncMute === 'function') syncMute();
+}
+function renderCraft() { if (invOpen) renderInv(); }
 addEventListener('beforeunload', saveState); document.addEventListener('visibilitychange', () => { if (document.hidden) saveState(); });
-let craftOpen = false;
-function toggleCraft() { craftOpen ? closeCraft() : openCraft(); }
-function openCraft() { if (MODE !== 'surv') return; craftOpen = true; mining = false; renderCraft(); $('craft').hidden = false; if (document.exitPointerLock && !touchUI) document.exitPointerLock(); }
-function closeCraft() { const was = craftOpen; craftOpen = false; if ($('craft')) $('craft').hidden = true; if (was && playing && !touchUI && canvas.requestPointerLock) canvas.requestPointerLock(); }
-let pausedForCraft = false;
-addEventListener('keydown', e => { if (e.code === 'KeyE' && MODE === 'surv' && playing) { toggleCraft(); } });
-document.addEventListener('pointerlockchange', () => { if (craftOpen && document.pointerLockElement !== canvas) { /* الباب مفتوح: القائمة بتظهر بدل منيو الإيقاف */ } });
-$('cclose').addEventListener('pointerdown', e => { e.preventDefault(); closeCraft(); });
+function toggleCraft() { invOpen ? closeCraft() : openCraft(); }
+function openCraft() { invOpen = true; mining = false; renderInv(); $('inv').hidden = false; if (document.exitPointerLock && !touchUI) document.exitPointerLock(); }
+function closeCraft() {
+  if (HAND) { putBack(HAND); HAND = null; }
+  for (let i = 0; i < 9; i++) if (GRID[i]) { putBack(GRID[i]); GRID[i] = null; }
+  const was = invOpen; invOpen = false; $('inv').hidden = true; rebuildSlots();
+  if (was && playing && !touchUI && canvas.requestPointerLock) canvas.requestPointerLock();
+}
+addEventListener('keydown', e => { if (e.code === 'KeyE' && playing) { toggleCraft(); } });
+addEventListener('keydown', e => { if (e.code === 'KeyF' && MODE === 'surv' && playing && inv[30] > 0 && hp < 20) { inv[30]--; if (inv[30] <= 0) delete inv[30]; hp = Math.min(20, hp + 6); drawHearts(); SND.pick(); rebuildSlots(); } });
+document.addEventListener('pointerlockchange', () => { if (invOpen && document.pointerLockElement !== canvas) { /* الشنطة مفتوحة */ } });
+$('iclose').addEventListener('pointerdown', e => { e.preventDefault(); closeCraft(); });
 
 /* ---------- حلقة ---------- */
 function resize() {
@@ -940,10 +1130,11 @@ function frame(now) {
   handRoot.rotation.set(0.28 + sw * 0.8, -0.5, 0.22);
   const r = playing ? ray() : null;
   if (r) { hl.visible = true; hl.position.set(r.x + .5, r.y + .5, r.z + .5); } else hl.visible = false;
-  if (++fr % 15 === 0) posEl.textContent = 'X ' + Math.floor(P.x) + '  Y ' + Math.floor(P.y) + '  Z ' + Math.floor(P.z) + (P.fly ? '  ✈' : '');
+  if (++fr % 15 === 0) posEl.textContent = 'X ' + Math.floor(P.x) + '  Y ' + Math.floor(P.y) + '  Z ' + Math.floor(P.z) + (P.fly ? '  طيران' : '');
   renderer.render(scene, camera);
   PERF.calls = renderer.info.render.calls; PERF.tris = renderer.info.render.triangles;
   if (playing) { renderer.autoClear = false; renderer.clearDepth(); renderer.render(handScene, handCam); PERF.handCalls = renderer.info.render.calls; renderer.autoClear = true; }
 }
 requestAnimationFrame(frame);
-window.__bw = { mat, plantMat, glassMat, skyMat, get lastB() { return lastB; }, handScene, handCam, handRoot, handBlock, armMesh, handBlockMat, get playing() { return playing; }, leftDown, leftUp, toggleCraft, survStep, enemies, inv, give, spawnEnemy, damage, startGame, get hp() { return hp; }, set tod(v) { tod = v; }, get tod() { return tod; }, loadWorld, setupMode, craft: renderCraft, MODE: () => MODE, PERF, renderer, SND, build, buildAll, P, get, edit, ray, doBreak, doPlace, pick, edits, setPlaying: v => { playing = v; } };
+paintIcons();
+window.__bw = { mat, plantMat, glassMat, skyMat, get lastB() { return lastB; }, handScene, handCam, handRoot, handBlock, armMesh, handBlockMat, get playing() { return playing; }, leftDown, leftUp, toggleCraft, survStep, enemies, inv, give, spawnEnemy, damage, startGame, get hp() { return hp; }, set tod(v) { tod = v; }, get tod() { return tod; }, loadWorld, setupMode, craft: renderCraft, mineSpeed, swordDmg, matchRecipe, iconFor, get SLOTS() { return SLOTS; }, get GRID() { return GRID; }, get HAND() { return HAND; }, MODE: () => MODE, PERF, renderer, SND, build, buildAll, P, get, edit, ray, doBreak, doPlace, pick, edits, setPlaying: v => { playing = v; } };
