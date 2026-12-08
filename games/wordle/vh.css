@@ -19,3 +19,18 @@ body{background:transparent;padding:64px 14px 18px;min-height:100vh;font-size:14
 
 /* الكلمة إنجليزي: الشبكة LTR مهما كانت الصفحة RTL */
 .guess-grid{direction:ltr}
+
+/* ---------- Landscape phones: الشبكة والكيبورد جنب بعض ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  body{padding:50px 12px 10px}
+  .vh-stage{display:grid;grid-template-columns:auto auto;grid-template-areas:"grid keys" "hint keys";
+    align-items:center;justify-items:center;gap:8px 20px;padding:0;justify-content:center}
+  [data-guess-grid]{grid-area:grid}
+  [data-keyboard]{grid-area:keys}
+  .vh-hint{grid-area:hint;max-width:24ch;font-size:11px;line-height:1.5}
+  .guess-grid{grid-template-columns:repeat(5,2.55em);grid-template-rows:repeat(6,2.55em);gap:.28em}
+  .tile{font-size:1.15rem}
+  .keyboard{width:min(48vw,330px);grid-auto-rows:2.05em;gap:.24em}
+  .key{font-size:.74rem;border-radius:6px}
+  .key.large{font-size:.62rem}
+}
