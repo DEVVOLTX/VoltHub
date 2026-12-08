@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#06040f">
+<title>فولت رويال | VoltHub</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="br.css">
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script src="../orient.js" defer></script>
+<script src="px.js" defer></script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="vig"></div>
+<div id="cross"></div>
+<a class="br-back" href="../../index.html#/games">→ قاعة الأركيد</a>
+<div id="top">
+  <div class="pill"><b id="alive">12</b><small>لسه عايشين</small></div>
+  <div class="pill"><b id="kills">0</b><small>إقصاءات</small></div>
+  <div class="pill" id="zonepill"><b id="ztime">--</b><small id="zlabel">الدايرة</small></div>
+</div>
+<canvas id="mini" width="120" height="120"></canvas>
+<div id="feed"></div>
+<div id="hud">
+  <div id="hp"><i id="hpbar"></i><span id="hptxt">100</span></div>
+  <div id="gun"><b id="gname">مسدس</b><span id="gammo">∞</span></div>
+</div>
+<div id="touch" hidden>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="tbtns">
+    <button id="bFire" class="big"><i class="pxi" data-i="fire"></i></button>
+    <button id="bJump"><i class="pxi" data-i="up"></i></button>
+    <button id="bSwap"><i class="pxi" data-i="swap"></i></button>
+  </div>
+</div>
+<div id="menu">
+  <div class="card">
+    <h1 id="mtitle">فولت رويال</h1>
+    <div class="en" id="msub">VOLT ROYALE</div>
+    <p id="mtext">١٢ لاعب على جزيرة، والدايرة بتضيق. اجمع سلاح، خلّص الباقيين، وابقى آخر واحد واقف.</p>
+    <div id="result" hidden></div>
+    <button id="play" class="go">انزل الجزيرة</button>
+    <ul id="keys">
+      <li><b>W A S D</b> حركة · <b>مسافة</b> نطة · <b>كليك</b> ضرب · <b>1 2 3</b> تبديل السلاح</li>
+      <li>الصناديق المنوّرة فيها سلاح أو علاجات. وخليك جوه الدايرة.</li>
+      <li class="m">الموبايل: العصا لليسار، اسحب باليمين تصوّب، وزرار الضرب</li>
+    </ul>
+    <div class="credit">لعبة أصلية من VoltHub · three.js (MIT)</div>
+  </div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
