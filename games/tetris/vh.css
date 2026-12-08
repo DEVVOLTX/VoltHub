@@ -43,3 +43,17 @@
 .tt-pad button.wide{grid-column:span 4;font-size:13px;
   background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-color:transparent;
   box-shadow:0 14px 30px -18px rgba(124,58,237,1)}
+
+/* ---------- Landscape phones: اللوحة يمين وأزرار اللمس جنبها ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  .vh-stage{padding:8px 12px 10px}
+  .tt-wrap{flex-direction:row;align-items:center;gap:16px}
+  #game{
+    width:min(34vw,calc((100vh - 150px) / 2));
+    height:calc(min(34vw,calc((100vh - 150px) / 2)) * 2);
+  }
+  .tt-pad{width:136px;grid-template-columns:repeat(2,1fr);gap:6px}
+  .tt-pad button{padding:9px 0;font-size:15px;border-radius:10px}
+  .tt-pad button.wide{grid-column:span 2;font-size:12px}
+  .vh-hint{max-width:32ch;font-size:11px;line-height:1.5}
+}
