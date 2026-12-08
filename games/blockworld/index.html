@@ -14,9 +14,13 @@
 <div id="vig"></div>
 <div id="cross"></div>
 <button id="mute" aria-label="الصوت"></button>
+<button id="bSet" aria-label="الإعدادات"></button>
+<button id="bCam" aria-label="المنظور"><em id="camN">1</em></button>
+<canvas id="mmap" width="136" height="136"></canvas>
 <div id="fps" hidden></div>
 <a class="bw-back" href="../../index.html#/games"><i class="pxi" data-i="back"></i> قاعة الأركيد</a>
 <div id="clock" hidden></div>
+<div id="look" hidden></div>
 <div id="survhud" hidden>
   <div id="hearts"></div>
   <div id="minewrap"><i id="minebar"></i></div>
@@ -37,6 +41,54 @@
     <div id="ihot"></div>
     <div id="ipalwrap" hidden><div class="ilab">كل البلوكات</div><div id="ipal"></div></div>
     <div class="chint">اضغط عنصر تاخده في إيدك، واضغط خانة تحطه · E تقفل</div>
+  </div>
+</div>
+<div id="set" class="ipanel" hidden>
+  <div class="ibox">
+    <div class="ihead"><span>الإعدادات</span><button class="iclose2" data-close="set" aria-label="قفل"></button></div>
+    <div class="ilab">الصوت</div>
+    <label class="srow"><input id="sSfx" type="range" min="0" max="100" value="80"><b id="sSfxV">80</b></label>
+    <div class="ilab">الموسيقى</div>
+    <label class="srow"><input id="sMus" type="range" min="0" max="100" value="55"><b id="sMusV">55</b></label>
+    <div class="ilab">حساسية النظر</div>
+    <label class="srow"><input id="sSens" type="range" min="30" max="200" value="100"><b id="sSensV">100</b></label>
+    <div class="ilab">جودة الرسم</div>
+    <div class="segs" id="sQual"><button data-q="0">منخفضة</button><button data-q="1">متوسطة</button><button data-q="2">عالية</button></div>
+    <div class="ilab">المنظور</div>
+    <div class="segs" id="sCam"><button data-c="0">أول</button><button data-c="1">تالت (ورا)</button><button data-c="2">قدام</button></div>
+    <button id="openSkin" class="go2">السكن (شكل اللاعب)</button>
+    <div class="chint">V بيغيّر المنظور · O الإعدادات · E الشنطة</div>
+  </div>
+</div>
+<div id="skin" class="ipanel" hidden>
+  <div class="ibox">
+    <div class="ihead"><span>السكن</span><button class="iclose2" data-close="skin" aria-label="قفل"></button></div>
+    <div class="skintop">
+      <canvas id="skprev" width="150" height="190"></canvas>
+      <div class="skinright">
+        <div class="ilab">جاهز</div>
+        <div id="skpresets" class="presets"></div>
+        <div class="ilab">ألوانك</div>
+        <div class="cols">
+          <label>الرأس<input type="color" id="cHead"></label>
+          <label>الجسم<input type="color" id="cBody"></label>
+          <label>الدراعات<input type="color" id="cArms"></label>
+          <label>الرجلين<input type="color" id="cLegs"></label>
+        </div>
+      </div>
+    </div>
+    <div class="ilab">صورة تتلبّس على الموديل</div>
+    <div class="skinrow">
+      <input type="file" id="skFile" accept="image/*">
+      <button id="skClear" class="mini">مسح الصورة</button>
+    </div>
+    <div class="skinrow">
+      <input id="skName" type="text" placeholder="اسم السكن" maxlength="16">
+      <button id="skSave" class="go2">حفظ</button>
+    </div>
+    <div class="ilab">السكنات المحفوظة</div>
+    <div id="skList" class="sklist"></div>
+    <div class="chint">كل سكن بيتحفظ على جهازك مع تقدم اللعبة</div>
   </div>
 </div>
 <div id="hud">
@@ -61,6 +113,7 @@
     <p id="mtext">عالم مفتوح تبنيه وتكسر فيه. اختار بناء حر، أو بقاء: اقطع شجر، اصنع أدوات، وخلّي بالك من الليل. كل وضع ليه حفظه الخاص على جهازك.</p>
     <button id="play" class="go">بناء حر</button>
     <button id="playSurv" class="go surv">بقاء (صحة، ليل، وحوش، تعدين)</button>
+    <button id="setBtn" class="ghost">الإعدادات والسكن</button>
     <button id="reset" class="ghost">عالم جديد (يمسح البناء)</button>
     <ul id="keys">
       <li><b>W A S D</b> أو <b>الأسهم</b> حركة · <b>مسافة</b> نطة · <b>F</b> طيران</li>

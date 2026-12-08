@@ -524,10 +524,11 @@ function step(dt) {
 /* ---------- صوت (WebAudio متولّد بالكود، من غير ملفات) ---------- */
 const SND = (() => {
   let ac = null, master = null, amb = null, muted = localStorage.getItem('volthub.blockworld.mute') === '1';
+  let sfxV = 0.8, musV = 0.55;
   function init() {
     if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
     try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
-    master = ac.createGain(); master.gain.value = muted ? 0 : 0.8; master.connect(ac.destination);
+    master = ac.createGain(); master.gain.value = muted ? 0 : sfxV; master.connect(ac.destination);
     startAmbient();
   }
   function noiseBuf(d) { const b = ac.createBuffer(1, Math.max(1, ac.sampleRate * d | 0), ac.sampleRate), a = b.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; return b; }
@@ -547,7 +548,7 @@ const SND = (() => {
   }
   function startAmbient() {
     /* بساط هادي: تلات نغمات منخفضة بتتحرك ببطء + هوا خفيف */
-    amb = ac.createGain(); amb.gain.value = 0.05; amb.connect(master);
+    amb = ac.createGain(); amb.gain.value = 0.12 * musV; amb.connect(master);
     [110, 164.8, 220.5].forEach((f, i) => {
       const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
       const l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = 0.05 + i * 0.03; lg.gain.value = 0.5; l.connect(lg);
@@ -560,7 +561,9 @@ const SND = (() => {
   return {
     init,
     get muted() { return muted; },
-    toggle() { muted = !muted; localStorage.setItem('volthub.blockworld.mute', muted ? '1' : '0'); if (master) master.gain.value = muted ? 0 : 0.8; return muted; },
+    toggle() { muted = !muted; localStorage.setItem('volthub.blockworld.mute', muted ? '1' : '0'); if (master) master.gain.value = muted ? 0 : sfxV; return muted; },
+    setSfx(v) { sfxV = Math.max(0, Math.min(1, v)); if (master) master.gain.value = muted ? 0 : sfxV; },
+    setMusic(v) { musV = Math.max(0, Math.min(1, v)); if (amb) amb.gain.value = 0.12 * musV; },
     brk() { burst(900, 0.8, 0.16, 0.5); tone(140, 0.1, 0.25, 'triangle', 60); },
     place() { tone(200, 0.09, 0.35, 'square', 120); burst(1800, 1.2, 0.05, 0.12); },
     step() { burst(260 + Math.random() * 120, 0.9, 0.07, 0.16, 'lowpass'); },
@@ -590,7 +593,7 @@ syncMute();
 muteBtn.addEventListener('pointerdown', e => { e.stopPropagation(); SND.init(); SND.toggle(); syncMute(); });
 addEventListener('keydown', e => { if (e.code === 'KeyM') { SND.init(); SND.toggle(); syncMute(); } });
 addEventListener('wheel', e => { if (!playing) return; const n = hb.children.length; pick((sel + (e.deltaY > 0 ? 1 : n - 1)) % n); }, { passive: true });
-function look(dx, dy, s) { P.yaw -= dx * s; P.pitch = Math.max(-1.55, Math.min(1.55, P.pitch - dy * s)); }
+function look(dx, dy, s) { const k = s * (SET.sens / 100); P.yaw -= dx * k; P.pitch = Math.max(-1.55, Math.min(1.55, P.pitch - dy * k)); }
 addEventListener('mousemove', e => { if (document.pointerLockElement === canvas) look(e.movementX, e.movementY, 0.0024); });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('mousedown', e => {
@@ -599,7 +602,7 @@ canvas.addEventListener('mousedown', e => {
   if (e.button === 0) leftDown(); else if (e.button === 2) doPlace();
 });
 addEventListener('mouseup', e => { if (e.button === 0) leftUp(); });
-document.addEventListener('pointerlockchange', () => { if (!touchUI && document.pointerLockElement !== canvas && playing && !invOpen) { playing = false; menu.classList.remove('hide'); document.getElementById(MODE === 'surv' ? 'playSurv' : 'play').textContent = 'كمّل'; } });
+document.addEventListener('pointerlockchange', () => { if (!touchUI && document.pointerLockElement !== canvas && playing && !invOpen && !panelOpen) { playing = false; menu.classList.remove('hide'); document.getElementById(MODE === 'surv' ? 'playSurv' : 'play').textContent = 'كمّل'; } });
 let started = false;
 const MT0 = document.getElementById('mtext').textContent;
 function startGame(mode) {
@@ -672,8 +675,9 @@ function selType() { return SLOTS[sel] || 0; }
 renderHotbar();
 
 /* ---------- رايكاست ---------- */
+function aimDir() { return new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(P.pitch, P.yaw, 0)); }
 function ray() {
-  const dir = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
+  const dir = aimDir();
   const o = new THREE.Vector3(P.x, P.y + EYE, P.z);
   let x = Math.floor(o.x), y = Math.floor(o.y), z = Math.floor(o.z);
   const sx = Math.sign(dir.x), sy = Math.sign(dir.y), sz = Math.sign(dir.z);
@@ -824,7 +828,15 @@ function drawHearts() {
   }
   h.innerHTML = o;
 }
-function updClock() { const s = Math.sin(tod * 6.2832); $('clock').textContent = (s > -0.05 ? '☀ ' : '🌙 ') + 'يوم ' + dayN; }
+let clockTxt = '';
+function updClock() {
+  const s = Math.sin(tod * 6.2832), hf = (tod * 24 + 6) % 24;
+  const hh = String(Math.floor(hf)).padStart(2, '0'), mm = String(Math.floor((hf % 1) * 60)).padStart(2, '0');
+  const txt = (s > -0.05 ? 'sun' : 'moon') + '|' + dayN + '|' + hh + ':' + mm;
+  if (txt === clockTxt) return; clockTxt = txt;
+  $('clock').innerHTML = '<i class="pxi" data-i="' + (s > -0.05 ? 'sun' : 'moon') + '"></i> اليوم ' + dayN + ' <b>' + hh + ':' + mm + '</b>';
+  const ic = $('clock').querySelector('.pxi'); if (ic) ic.style.backgroundImage = 'url(' + pxIcon(ic.dataset.i) + ')';
+}
 function mineBar(v) { $('minebar').style.width = (v * 100) + '%'; $('minewrap').style.opacity = v > 0 ? 1 : 0; }
 
 /* إضاءة + سما */
@@ -1121,6 +1133,9 @@ function pxIcon(name) {
   }
   if (name === 'back') { P(3, 7, 10, 2, W); P(10, 5, 2, 2, W); P(12, 7, 2, 2, W); P(10, 9, 2, 2, W); }
   if (name === 'close') { for (let i = 0; i < 8; i++) { P(4 + i, 4 + i, 1, 1, W); P(11 - i, 4 + i, 1, 1, W); } }
+  if (name === 'sun') { P(6, 3, 4, 4, '#ffd24a'); P(4, 4, 2, 2, '#ffd24a'); P(10, 4, 2, 2, '#ffd24a'); P(7, 1, 2, 2, '#ffd24a'); P(7, 8, 2, 2, '#ffd24a'); P(1, 7, 2, 2, '#ffd24a'); P(13, 7, 2, 2, '#ffd24a'); P(3, 10, 2, 2, '#ffd24a'); P(11, 10, 2, 2, '#ffd24a'); }
+  if (name === 'moon') { P(6, 2, 5, 3, '#dfe6f5'); P(4, 4, 3, 6, '#dfe6f5'); P(6, 9, 5, 3, '#dfe6f5'); P(9, 4, 3, 5, '#0d1220'); }
+  if (name === 'person') { P(6, 2, 4, 4, W); P(5, 7, 6, 6, W); P(3, 7, 2, 5, W); P(11, 7, 2, 5, W); P(5, 13, 2, 2, W); P(9, 13, 2, 2, W); }
   if (name === 'sound') { P(2, 6, 2, 4, W); P(4, 4, 2, 8, W); P(7, 6, 1, 4, W); P(9, 4, 1, 8, W); }
   if (name === 'mute') { P(2, 6, 2, 4, W); P(4, 4, 2, 8, W); for (let i = 0; i < 5; i++) { P(8 + i, 5 + i, 1, 1, '#ff7a8a'); P(12 - i, 5 + i, 1, 1, '#ff7a8a'); } }
   return (PIC[name] = c.toDataURL());
@@ -1134,7 +1149,7 @@ function paintIcons() {
 function renderCraft() { if (invOpen) renderInv(); }
 addEventListener('beforeunload', saveState); document.addEventListener('visibilitychange', () => { if (document.hidden) saveState(); });
 function toggleCraft() { invOpen ? closeCraft() : openCraft(); }
-function openCraft() { invOpen = true; mining = false; renderInv(); $('inv').hidden = false; if (document.exitPointerLock && !touchUI) document.exitPointerLock(); }
+function openCraft() { if (panelOpen) closePanels(true); invOpen = true; mining = false; renderInv(); $('inv').hidden = false; if (document.exitPointerLock && !touchUI) document.exitPointerLock(); }
 function closeCraft() {
   if (HAND) { putBack(HAND); HAND = null; }
   for (let i = 0; i < 9; i++) if (GRID[i]) { putBack(GRID[i]); GRID[i] = null; }
@@ -1168,8 +1183,8 @@ function frame(now) {
   perf(now, dt);
   if (playing) { step(dt); if (MODE === 'surv') survStep(dt); }
   if (drops.length) updateDrops(dt);
-  camera.position.set(P.x, P.y + EYE, P.z);
-  camera.rotation.set(P.pitch, P.yaw, 0);
+  applyCamera();
+  updateChar(dt);
   skyMesh.position.copy(camera.position);
   waterTex.offset.x = (tt * 0.02) % 1; waterTex.offset.y = (tt * 0.013) % 1;
   seaTex.offset.x = waterTex.offset.x; seaTex.offset.y = waterTex.offset.y;
@@ -1184,11 +1199,311 @@ function frame(now) {
   handRoot.rotation.set(0.28 + sw * 0.8, -0.5, 0.22);
   const r = playing ? ray() : null;
   if (r) { hl.visible = true; hl.position.set(r.x + .5, r.y + .5, r.z + .5); } else hl.visible = false;
+  updLook(r);
   if (++fr % 15 === 0) posEl.textContent = 'X ' + Math.floor(P.x) + '  Y ' + Math.floor(P.y) + '  Z ' + Math.floor(P.z) + (P.fly ? '  طيران' : '');
   renderer.render(scene, camera);
   PERF.calls = renderer.info.render.calls; PERF.tris = renderer.info.render.triangles;
-  if (playing) { renderer.autoClear = false; renderer.clearDepth(); renderer.render(handScene, handCam); PERF.handCalls = renderer.info.render.calls; renderer.autoClear = true; }
+  if (playing && SET.cam === 0) { renderer.autoClear = false; renderer.clearDepth(); renderer.render(handScene, handCam); PERF.handCalls = renderer.info.render.calls; renderer.autoClear = true; }
 }
 requestAnimationFrame(frame);
+
+/* ================= الإعدادات ================= */
+const SET_KEY = 'volthub.blockworld.set.v1';
+const SET = Object.assign({ sfx: 80, mus: 55, sens: 100, qual: 1, cam: 0 }, (() => { try { return JSON.parse(localStorage.getItem(SET_KEY) || '{}'); } catch (e) { return {}; } })());
+function saveSet() { try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) {} }
+const QUAL_FOG = [[16, 44], [30, 78], [40, 112]];
+const CAM_N = ['أول', 'تالت', 'قدام'];
+let panelOpen = '';
+function applySet(quiet) {
+  SND.setSfx(SET.sfx / 100); SND.setMusic(SET.mus / 100);
+  if (scene.fog) { scene.fog.near = QUAL_FOG[SET.qual][0]; scene.fog.far = QUAL_FOG[SET.qual][1]; }
+  const dpr = window.devicePixelRatio || 1;
+  const pr = SET.qual === 0 ? 1 : SET.qual === 1 ? Math.min(1.5, dpr) : Math.min(2, dpr);
+  renderer.setPixelRatio(pr); resize();
+  const cn = $('camN'); if (cn) cn.textContent = SET.cam + 1;
+  if (!quiet) saveSet();
+}
+
+/* ================= موديل اللاعب ================= */
+function charMats(colors, tex) {
+  const m = c => tex ? new THREE.MeshBasicMaterial({ map: tex }) : new THREE.MeshBasicMaterial({ color: new THREE.Color(c) });
+  return m;
+}
+function buildChar(colors, tex) {
+  const g = new THREE.Group(), mk = charMats(colors, tex);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.52, 0.52), mk(colors.head)); head.position.y = 1.62;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.64, 0.3), mk(colors.body)); body.position.y = 1.04;
+  const armG = new THREE.BoxGeometry(0.17, 0.6, 0.17); armG.translate(0, -0.3, 0);
+  const armL = new THREE.Mesh(armG, mk(colors.arms)); armL.position.set(-0.34, 1.32, 0);
+  const armR = new THREE.Mesh(armG, mk(colors.arms)); armR.position.set(0.34, 1.32, 0);
+  const legG = new THREE.BoxGeometry(0.2, 0.72, 0.2); legG.translate(0, -0.36, 0);
+  const legL = new THREE.Mesh(legG, mk(colors.legs)); legL.position.set(-0.13, 0.72, 0);
+  const legR = new THREE.Mesh(legG, mk(colors.legs)); legR.position.set(0.13, 0.72, 0);
+  const eG = new THREE.BoxGeometry(0.1, 0.1, 0.02), eM = new THREE.MeshBasicMaterial({ color: 0x191826 });
+  const e1 = new THREE.Mesh(eG, eM); e1.position.set(-0.12, 1.68, -0.27);
+  const e2 = new THREE.Mesh(eG, eM); e2.position.set(0.12, 1.68, -0.27);
+  g.add(head, body, armL, armR, legL, legR, e1, e2);
+  g.userData = { head, body, armL, armR, legL, legR, e1, e2, colors, tex };
+  return g;
+}
+const playerModel = buildChar({ head: '#e9b98d', body: '#00b6c9', arms: '#e9b98d', legs: '#3a3752' }, null);
+playerModel.visible = false; scene.add(playerModel);
+let walkT = 0;
+function applySkinTo(g, colors, tex) {
+  const u = g.userData;
+  const set = (m, c) => {
+    if (tex) { m.material.map = tex; m.material.color.set(0xffffff); }
+    else { m.material.map = null; m.material.color.set(c); }
+    m.material.needsUpdate = true;
+  };
+  set(u.head, colors.head); set(u.body, colors.body);
+  set(u.armL, colors.arms); set(u.armR, colors.arms);
+  set(u.legL, colors.legs); set(u.legR, colors.legs);
+  u.colors = colors; u.tex = tex;
+}
+function updateChar(dt) {
+  const show = SET.cam !== 0 && playing;
+  playerModel.visible = show;
+  if (!show) return;
+  playerModel.position.set(P.x, P.y, P.z);
+  playerModel.rotation.y = P.yaw;
+  const sp = Math.hypot(P.vx, P.vz);
+  walkT += dt * (sp > 0.7 ? 8 : 0);
+  const sw = Math.sin(walkT) * Math.min(1, sp / 4) * 0.75;
+  const u = playerModel.userData;
+  u.armL.rotation.x = sw; u.armR.rotation.x = -sw;
+  u.legL.rotation.x = -sw; u.legR.rotation.x = sw;
+}
+function applyCamera() {
+  const eyeY = P.y + EYE;
+  if (SET.cam === 0) { camera.position.set(P.x, eyeY, P.z); camera.rotation.set(P.pitch, P.yaw, 0); return; }
+  const d = aimDir();
+  let dist = SET.cam === 1 ? 4.6 : 3.3;
+  const pt = new THREE.Vector3();
+  if (SET.cam === 1) {
+    pt.set(P.x, eyeY + 0.4, P.z).addScaledVector(d, -dist);
+    for (let i = 0; i < 7 && get(Math.floor(pt.x), Math.floor(pt.y), Math.floor(pt.z)); i++) { dist -= 0.45; pt.set(P.x, eyeY + 0.4, P.z).addScaledVector(d, -dist); }
+    camera.position.copy(pt);
+    camera.lookAt(P.x, eyeY - 0.3, P.z);
+  } else {
+    pt.set(P.x, eyeY, P.z).addScaledVector(d, dist);
+    for (let i = 0; i < 7 && get(Math.floor(pt.x), Math.floor(pt.y), Math.floor(pt.z)); i++) { dist -= 0.45; pt.set(P.x, eyeY, P.z).addScaledVector(d, dist); }
+    camera.position.copy(pt);
+    camera.lookAt(P.x, eyeY - 0.1, P.z);
+  }
+}
+
+/* ================= السكنات ================= */
+const SKIN_KEY = 'volthub.blockworld.skins.v1';
+const SKIN_PRESETS = [
+  { n: 'كلاسيك', c: { head: '#e9b98d', body: '#00b6c9', arms: '#e9b98d', legs: '#3a3752' } },
+  { n: 'نيون', c: { head: '#f2f6ff', body: '#00e5ff', arms: '#00c8de', legs: '#123a44' } },
+  { n: 'ليل', c: { head: '#c9c2e8', body: '#2b2350', arms: '#3b2f66', legs: '#15112b' } },
+  { n: 'رمل', c: { head: '#f0d3a8', body: '#c9a15e', arms: '#f0d3a8', legs: '#8a6a3c' } },
+  { n: 'نار', c: { head: '#ffd7a8', body: '#ff6b3d', arms: '#ff8f5e', legs: '#5a1f12' } },
+  { n: 'زمرد', c: { head: '#dff3e4', body: '#2fbf71', arms: '#49d98a', legs: '#123a28' } }
+];
+function skinLoad() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(SKIN_KEY) || 'null'); } catch (e) {}
+  return Object.assign({ list: [], active: -1, cur: Object.assign({}, SKIN_PRESETS[0].c), img: '' }, o || {});
+}
+let SK = skinLoad();
+function skinSave() { try { localStorage.setItem(SKIN_KEY, JSON.stringify(SK)); } catch (e) {} }
+let skinTex = null;
+function skinTexture(cb) {
+  if (!SK.img) { skinTex = null; cb && cb(); return; }
+  const im = new Image();
+  im.onload = () => {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const g = c.getContext('2d');
+    const s = Math.max(128 / im.width, 128 / im.height);
+    g.drawImage(im, (128 - im.width * s) / 2, (128 - im.height * s) / 2, im.width * s, im.height * s);
+    skinTex = new THREE.CanvasTexture(c); skinTex.magFilter = THREE.NearestFilter;
+    cb && cb();
+  };
+  im.onerror = () => { skinTex = null; cb && cb(); };
+  im.src = SK.img;
+}
+function applySkin() {
+  skinTexture(() => {
+    applySkinTo(playerModel, SK.cur, skinTex);
+    if (pvChar) applySkinTo(pvChar, SK.cur, skinTex);
+    renderPreview();
+  });
+}
+
+/* معاينة 3D صغيرة */
+let pvR = null, pvScene = null, pvCam = null, pvChar = null;
+function initPreview() {
+  const cv = $('skprev'); if (!cv) return;
+  if (!pvR) {
+    pvR = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+    pvR.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    pvScene = new THREE.Scene();
+    pvCam = new THREE.PerspectiveCamera(34, 150 / 190, 0.1, 30);
+    pvCam.position.set(0, 1.02, 4.35); pvCam.lookAt(0, 0.92, 0);
+    pvChar = buildChar(SK.cur, skinTex);
+    pvChar.rotation.y = Math.PI + 0.42;
+    pvScene.add(pvChar);
+  }
+  pvR.setSize(150, 190, false);
+  renderPreview();
+}
+function renderPreview() { if (pvR && pvScene) pvR.render(pvScene, pvCam); }
+
+/* ================= اللوحات ================= */
+function openPanel(id) {
+  if (panelOpen === id) { closePanels(); return; }
+  closePanels(true);
+  if (invOpen) closeCraft();
+  panelOpen = id; $(id).hidden = false;
+  if (id === 'set') syncSetUI();
+  if (id === 'skin') { initPreview(); syncSkinUI(); applySkin(); }
+  if (document.exitPointerLock && !touchUI) document.exitPointerLock();
+}
+function closePanels(silent) {
+  if (!panelOpen) return;
+  const was = panelOpen; $(was).hidden = true; panelOpen = '';
+  if (!silent && was && playing && !touchUI && canvas.requestPointerLock) canvas.requestPointerLock();
+}
+function syncSetUI() {
+  if (!$('sSfx')) return;
+  $('sSfx').value = SET.sfx; $('sSfxV').textContent = SET.sfx;
+  $('sMus').value = SET.mus; $('sMusV').textContent = SET.mus;
+  $('sSens').value = SET.sens; $('sSensV').textContent = SET.sens;
+  [...$('sQual').children].forEach(b => b.classList.toggle('on', +b.dataset.q === SET.qual));
+  [...$('sCam').children].forEach(b => b.classList.toggle('on', +b.dataset.c === SET.cam));
+}
+function syncSkinUI() {
+  if (!$('cHead')) return;
+  $('cHead').value = SK.cur.head; $('cBody').value = SK.cur.body;
+  $('cArms').value = SK.cur.arms; $('cLegs').value = SK.cur.legs;
+  const box = $('skpresets'); box.innerHTML = '';
+  SKIN_PRESETS.forEach(p => {
+    const b = document.createElement('button'); b.className = 'pres'; b.title = p.n;
+    b.innerHTML = '<i style="background:' + p.c.head + '"></i><i style="background:' + p.c.body + '"></i><i style="background:' + p.c.arms + '"></i><i style="background:' + p.c.legs + '"></i><em>' + p.n + '</em>';
+    b.onclick = () => { SK.cur = Object.assign({}, p.c); SK.img = ''; skinSave(); syncSkinUI(); applySkin(); };
+    box.appendChild(b);
+  });
+  const lst = $('skList'); lst.innerHTML = '';
+  if (!SK.list.length) lst.innerHTML = '<div class="empty">لسه محفظتش سكن</div>';
+  SK.list.forEach((s, i) => {
+    const row = document.createElement('div'); row.className = 'skrow' + (i === SK.active ? ' on' : '');
+    row.innerHTML = '<b>' + s.name + '</b>';
+    const use = document.createElement('button'); use.textContent = i === SK.active ? 'مستخدم' : 'استخدم';
+    use.onclick = () => { SK.active = i; SK.cur = Object.assign({}, s.c); SK.img = s.img || ''; skinSave(); syncSkinUI(); applySkin(); };
+    const ren = document.createElement('button'); ren.textContent = 'تسمية';
+    ren.onclick = () => { const v = prompt('اسم السكن', s.name); if (v && v.trim()) { s.name = v.trim().slice(0, 16); skinSave(); syncSkinUI(); } };
+    const del = document.createElement('button'); del.textContent = 'حذف';
+    del.onclick = () => { SK.list.splice(i, 1); if (SK.active === i) SK.active = -1; else if (SK.active > i) SK.active--; skinSave(); syncSkinUI(); };
+    row.appendChild(use); row.appendChild(ren); row.appendChild(del);
+    lst.appendChild(row);
+  });
+}
+
+/* ================= اسم اللي بصّ عليه ================= */
+const TURL = {};
+function tileURLc(t) { return TURL[t] || (TURL[t] = TYPES[t] ? tileURL(TYPES[t].t[1]) : iconFor(t)); }
+let lookTxt = '';
+function updLook(r) {
+  const el = $('look'); if (!el) return;
+  const t = r ? get(r.x, r.y, r.z) : 0;
+  let html = '';
+  if (t && TYPES[t]) html = '<i style="background-image:url(' + tileURLc(t) + ')"></i><b>' + TYPES[t].n + '</b>';
+  else { const h = (MODE === 'surv' ? SLOTS[sel] : HOT[sel]) || 0; if (h) html = '<i style="background-image:url(' + tileURLc(h) + ')"></i><b>' + nm(h) + '</b>'; }
+  if (html === lookTxt) return;
+  lookTxt = html;
+  if (!html) { el.hidden = true; return; }
+  el.hidden = false; el.innerHTML = html;
+}
+
+/* ================= الميني ماب ================= */
+const MMAP_C = { 1: '#4fae3a', 2: '#7a5230', 3: '#8d9099', 4: '#6b4a2a', 5: '#3f8f36', 6: '#e2cf8c', 7: '#c9a15e', 8: '#9fdcf0', 9: '#a8543c', 10: '#00d4e8', 11: '#eef4ff', 12: '#c9a15e', 13: '#e6e2d2', 14: '#b08a6a' };
+let mmT = 0;
+function drawMinimap() {
+  const cv = $('mmap'); if (!cv) return;
+  const g = cv.getContext('2d'), S = cv.width, R = S / 2, RAD = 22, px = (R - 4) / RAD;
+  g.clearRect(0, 0, S, S);
+  g.save(); g.beginPath(); g.arc(R, R, R - 3, 0, 7); g.clip();
+  g.fillStyle = '#0b1220'; g.fillRect(0, 0, S, S);
+  const cx = Math.floor(P.x), cz = Math.floor(P.z), y0 = Math.min(H - 1, Math.floor(P.y) + 10);
+  for (let dz = -RAD; dz <= RAD; dz++) for (let dx = -RAD; dx <= RAD; dx++) {
+    const bx = cx + dx, bz = cz + dz;
+    if (bx < 0 || bz < 0 || bx >= W || bz >= D) continue;
+    let y = y0; while (y > 0 && !get(bx, y, bz)) y--;
+    const t = get(bx, y, bz);
+    if (!t) continue;
+    const under = y < SEA;
+    g.fillStyle = under ? '#2f6fa8' : (MMAP_C[t] || '#666');
+    g.fillRect(R + dx * px - px / 2, R + dz * px - px / 2, px + 0.6, px + 0.6);
+  }
+  /* اللاعب */
+  g.save(); g.translate(R, R); g.rotate(-P.yaw);
+  g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(0, -5.5); g.lineTo(4, 4); g.lineTo(0, 2); g.lineTo(-4, 4); g.closePath(); g.fill();
+  g.restore();
+  /* الوحوش */
+  if (typeof enemies !== 'undefined') for (const e of enemies) {
+    const dx = (e.mesh.position.x - P.x) / 1, dz = (e.mesh.position.z - P.z) / 1;
+    if (Math.hypot(dx, dz) > RAD) continue;
+    g.fillStyle = '#ff4d5e'; g.fillRect(R + dx * px - 1.5, R + dz * px - 1.5, 3, 3);
+  }
+  g.restore();
+  g.strokeStyle = 'rgba(0,212,232,.7)'; g.lineWidth = 3; g.beginPath(); g.arc(R, R, R - 3, 0, 7); g.stroke();
+  g.fillStyle = '#ffc94a'; g.fillRect(R - 1, 3, 2, 4);
+}
+
 paintIcons();
-window.__bw = { mat, plantMat, glassMat, skyMat, get lastB() { return lastB; }, handScene, handCam, handRoot, handBlock, armMesh, handBlockMat, get playing() { return playing; }, leftDown, leftUp, toggleCraft, survStep, enemies, inv, give, spawnEnemy, damage, startGame, get hp() { return hp; }, set tod(v) { tod = v; }, get tod() { return tod; }, loadWorld, setupMode, craft: renderCraft, mineSpeed, swordDmg, matchRecipe, iconFor, get SLOTS() { return SLOTS; }, drops, spawnDrop, get touchUI() { return touchUI; }, get GRID() { return GRID; }, get HAND() { return HAND; }, MODE: () => MODE, PERF, renderer, SND, build, buildAll, P, get, edit, ray, doBreak, doPlace, pick, edits, setPlaying: v => { playing = v; } };
+/* ربط أزرار الإعدادات والسكن */
+(function wire() {
+  const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+  on('sSfx', 'input', e => { SET.sfx = +e.target.value; $('sSfxV').textContent = SET.sfx; SND.setSfx(SET.sfx / 100); saveSet(); });
+  on('sMus', 'input', e => { SET.mus = +e.target.value; $('sMusV').textContent = SET.mus; SND.setMusic(SET.mus / 100); saveSet(); });
+  on('sSens', 'input', e => { SET.sens = +e.target.value; $('sSensV').textContent = SET.sens; saveSet(); });
+  [...$('sQual').children].forEach(b => b.onclick = () => { SET.qual = +b.dataset.q; saveSet(); applySet(); syncSetUI(); });
+  [...$('sCam').children].forEach(b => b.onclick = () => { SET.cam = +b.dataset.c; saveSet(); applySet(); syncSetUI(); });
+  on('openSkin', 'click', () => openPanel('skin'));
+  on('setBtn', 'click', () => openPanel('set'));
+  on('bSet', 'pointerdown', e => { e.preventDefault(); e.stopPropagation(); openPanel('set'); });
+  on('bCam', 'pointerdown', e => { e.preventDefault(); e.stopPropagation(); cycleCam(); });
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); closePanels(); }));
+  ['cHead', 'cBody', 'cArms', 'cLegs'].forEach((id, i) => on(id, 'input', e => {
+    const k = ['head', 'body', 'arms', 'legs'][i]; SK.cur[k] = e.target.value; SK.img = ''; skinSave(); applySkin();
+  }));
+  on('skFile', 'change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+        const s = Math.max(128 / im.width, 128 / im.height);
+        g.drawImage(im, (128 - im.width * s) / 2, (128 - im.height * s) / 2, im.width * s, im.height * s);
+        SK.img = c.toDataURL('image/jpeg', 0.82); skinSave(); applySkin(); hint('اتظبط على الموديل');
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  });
+  on('skClear', 'click', () => { SK.img = ''; skinSave(); applySkin(); });
+  on('skSave', 'click', () => {
+    const nm2 = ($('skName').value || '').trim() || ('سكن ' + (SK.list.length + 1));
+    SK.list.push({ name: nm2.slice(0, 16), c: Object.assign({}, SK.cur), img: SK.img });
+    SK.active = SK.list.length - 1; $('skName').value = ''; skinSave(); syncSkinUI(); hint('اتحفظ: ' + nm2);
+  });
+  on('mmap', 'pointerdown', e => { e.preventDefault(); e.stopPropagation(); });
+})();
+function cycleCam() { SET.cam = (SET.cam + 1) % 3; saveSet(); applySet(); hint('المنظور: ' + CAM_N[SET.cam]); }
+addEventListener('keydown', e => {
+  if (e.code === 'KeyV' && playing && !invOpen && !panelOpen) { cycleCam(); }
+  if (e.code === 'KeyO' && playing) { openPanel('set'); }
+  if (e.code === 'Escape' && panelOpen) { closePanels(); }
+});
+applySkin();
+skinTexture(() => applySkinTo(playerModel, SK.cur, skinTex));
+setInterval(() => {
+  const c = $('mmap'); if (!c) return;
+  if (playing) drawMinimap(); else { const g2 = c.getContext('2d'); g2.clearRect(0, 0, c.width, c.height); }
+}, 420);
+applySet(true);
+window.__bw = { mat, plantMat, glassMat, skyMat, get lastB() { return lastB; }, handScene, handCam, handRoot, handBlock, armMesh, handBlockMat, get playing() { return playing; }, leftDown, leftUp, toggleCraft, survStep, enemies, inv, give, spawnEnemy, damage, startGame, get hp() { return hp; }, set tod(v) { tod = v; }, get tod() { return tod; }, loadWorld, setupMode, craft: renderCraft, mineSpeed, swordDmg, matchRecipe, iconFor, get SLOTS() { return SLOTS; }, SET, SK, openPanel, closePanels, cycleCam, applySet, drawMinimap, playerModel, SKIN_PRESETS, skinSave, syncSkinUI, applySkin, drops, spawnDrop, get touchUI() { return touchUI; }, get GRID() { return GRID; }, get HAND() { return HAND; }, MODE: () => MODE, PERF, renderer, SND, build, buildAll, P, get, edit, ray, doBreak, doPlace, pick, edits, setPlaying: v => { playing = v; } };
