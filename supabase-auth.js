@@ -441,11 +441,10 @@
     });
   }
 
-  /* ---------- الدخول بجوجل / جيتهب / فيسبوك (OAuth) ---------- */
+  /* ---------- الدخول بجوجل و GitHub (OAuth) ---------- */
   var OAUTH = {
     google:   { label: 'Google',   ar: 'جوجل' },
-    github:   { label: 'GitHub',   ar: 'GitHub' },
-    facebook: { label: 'Facebook', ar: 'فيسبوك' }
+    github:   { label: 'GitHub',   ar: 'GitHub' }
   };
   var providers = null;
 
@@ -498,7 +497,7 @@
       st.ready = true;
       if (s) st.lastSync = Date.now();
       emit();
-      /* رجع من لينك إيميل أو من جوجل/جيتهب/فيسبوك: نزامن أول مرة على طول */
+      /* رجع من لينك إيميل أو من جوجل/GitHub: نزامن أول مرة على طول */
       if (cameFromLink && st.user && !st.recovery) firstSync();
     }).catch(function () {
       st.ready = true;
