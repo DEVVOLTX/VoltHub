@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#06040f">
+<title>عالم المكعبات | VoltHub</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="bw.css">
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="cross"></div>
+<a class="bw-back" href="../../index.html#/games">→ قاعة الأركيد</a>
+<div id="hud">
+  <div id="hotbar"></div>
+  <div id="info"><span id="pos"></span></div>
+</div>
+<div id="touch" hidden>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="tbtns">
+    <button id="bJump">⬆</button>
+    <button id="bBreak">⛏</button>
+    <button id="bPlace">▣</button>
+    <button id="bFly">✈</button>
+  </div>
+</div>
+<div id="menu">
+  <div class="card">
+    <h1>عالم المكعبات</h1>
+    <div class="en">BLOCK WORLD</div>
+    <p>عالم مفتوح تبنيه وتكسر فيه. اللعبة بتحفظ بناءك لوحدها على جهازك.</p>
+    <button id="play" class="go">ابدأ</button>
+    <button id="reset" class="ghost">عالم جديد (يمسح البناء)</button>
+    <ul id="keys">
+      <li><b>W A S D</b> حركة · <b>مسافة</b> نطة · <b>F</b> طيران</li>
+      <li><b>كليك شمال</b> تكسر · <b>كليك يمين</b> تبني · <b>1–8</b> اختيار البلوك</li>
+      <li class="m">الموبايل: العصا لليسار، اسحب باليمين تدوّر، وأزرار ⛏ و▣</li>
+    </ul>
+    <div class="credit">لعبة أصلية من VoltHub · three.js (MIT)</div>
+  </div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
