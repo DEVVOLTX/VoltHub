@@ -47,6 +47,11 @@
       id: 'laser', name: 'ليزر فورتريس', en: 'Laser Fortress', kind: 'أكشن', size: '٥٣٢ كيلو',
       desc: 'دافع عن القلعة في الفضاء: عدو بيقرب، وإنت بتضرب بالليزر. جلسة ٣ دقايق.',
       href: 'games/laser/', art: 'lz'
+    },
+    {
+      id: 'blockworld', name: 'عالم المكعبات', en: 'Block World', kind: 'أكشن', size: '١.٤ ميجا',
+      desc: 'عالم 3D مفتوح تبنيه وتكسر فيه بلوك بلوك: عشب وحجر وخشب وزجاج ونيون. بتمشي وتنط وتطير، والبناء بيتحفظ على جهازك.',
+      href: 'games/blockworld/', art: 'bw'
     }
   ];
 
@@ -82,7 +87,9 @@
         '</div></div>',
     lz: '<div class="lz"><div class="lz-sky"></div>' +
         '<div class="lz-beam"></div><div class="lz-beam b2"></div>' +
-        '<div class="lz-ship"></div><div class="lz-fort"></div></div>'
+        '<div class="lz-ship"></div><div class="lz-fort"></div></div>',
+    bw: '<div class="bw"><div class="bw-sky"></div><div class="bw-ground"></div>' +
+        '<i class="bw-c c1"></i><i class="bw-c c2"></i><i class="bw-c c3"></i><i class="bw-c c4"></i><i class="bw-c c5"></i></div>'
   };
 
   function cardHTML(g) {

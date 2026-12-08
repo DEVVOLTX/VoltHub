@@ -304,3 +304,14 @@
     border-bottom:1px solid rgba(255,255,255,.10)}
   .gm-card.featured .gm-play{width:100%;align-self:stretch}
 }
+
+/* ---------- عالم المكعبات ---------- */
+.bw{position:absolute;inset:0;z-index:2;overflow:hidden}
+.bw-sky{position:absolute;inset:0;background:linear-gradient(180deg,#1b1450,#3a2a8c 60%,#6a4bd0)}
+.bw-ground{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,#5fae3c 0 22%,#8a5a35 22%)}
+.bw-c{position:absolute;width:34px;height:34px;border-radius:3px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.22),inset 0 6px 0 rgba(255,255,255,.18)}
+.bw-c.c1{inset-inline-start:22%;bottom:46%;background:#5fae3c}
+.bw-c.c2{inset-inline-start:calc(22% + 34px);bottom:46%;background:#8d8f96}
+.bw-c.c3{inset-inline-start:calc(22% + 17px);bottom:calc(46% + 34px);background:#c6954f}
+.bw-c.c4{inset-inline-start:62%;bottom:46%;background:#b5523b}
+.bw-c.c5{inset-inline-start:62%;bottom:calc(46% + 34px);background:#00d4e8;box-shadow:0 0 22px #00d4e8,inset 0 0 0 2px rgba(0,0,0,.15)}

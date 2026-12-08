@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-08.31';
+const VERSION = '2026-12-08.32';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -117,6 +117,10 @@ const SHELL = [
   './games/laser/bundle.js',
   './games/laser/laserfortress.js',
   './games/laser/vh.css',
+  './games/blockworld/',
+  './games/blockworld/bw.css',
+  './games/blockworld/game.js',
+  './games/blockworld/three.module.js',
   './projects/lyrics/',
   './projects/lyrics/style.css',
   './projects/lyrics/script.js',
