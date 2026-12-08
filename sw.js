@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-08.22';
+const VERSION = '2026-12-08.24';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -27,6 +27,8 @@ const SHELL = [
   './data.js',
   './exams.js',
   './tools.js',
+  './dl.js',
+  './dl.css',
   './student.js',
   './manifest.webmanifest',
   './og-image.png',
@@ -81,7 +83,10 @@ self.addEventListener('install', (event) => {
     await Promise.all(SHELL.map((url) =>
       cache.add(new Request(url, { cache: 'reload' })).catch(() => {})
     ));
-    await self.skipWaiting();
+    /* أول تثبيت (مفيش نسخة شغالة) نفعّلها على طول.
+       تحديث: بنستنى لحد ما الصفحة تقول SKIP_WAITING (زرار «تحديث»
+       في الشريط) عشان مايحصلش خلط HTML قديم + JS جديد. */
+    if (!self.registration.active) await self.skipWaiting();
   })());
 });
 
@@ -92,6 +97,9 @@ self.addEventListener('activate', (event) => {
       .filter((k) => k.indexOf('volthub-') === 0 && k !== CACHE && k !== IMG_CACHE)
       .map((k) => caches.delete(k)));
     await self.clients.claim();
+    /* نبلّغ أي صفحة مفتوحة إن النسخة الجديدة بقت شغالة */
+    const wins = await self.clients.matchAll({ type: 'window' });
+    wins.forEach((c) => { try { c.postMessage({ type: 'VH_SW_ACTIVE', version: VERSION }); } catch (e) {} });
   })());
 });
 
@@ -107,11 +115,12 @@ self.addEventListener('fetch', (event) => {
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  if (url.origin !== self.location.origin) {
-    /* صور القنوات من يوتيوب: كاش للصور بس، والباقي سيب المتصفح */
-    if (req.destination === 'image') event.respondWith(staleWhileRevalidate(req, IMG_CACHE));
-    return;
-  }
+  /* أي حاجة من دومين تاني (صور يوتيوب المصغّرة، لوجوهات القنوات):
+     بنسيبها للمتصفح خالص. السبب إن fetch جوه الـSW بيخضع لـconnect-src
+     بتاع الـCSP، فأي صورة مش مسموحة هناك كانت بترجع فشل والـSW كان
+     بيرد عليها بـ504 فاضية → صورة مكسورة. المتصفح بيعملها أحسن:
+     كاش HTTP بتاعه + إعادة محاولة لوحده. */
+  if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(networkFirst(req));
@@ -153,7 +162,7 @@ async function networkFirst(req) {
     const hit = (await cache.match(req)) ||
       (req.mode === 'navigate' ? ((await cache.match('./index.html')) || (await cache.match('./'))) : null);
     if (hit) return hit;
-    if (req.mode !== 'navigate') return new Response('', { status: 504, statusText: 'offline' });
+    if (req.mode !== 'navigate') return Response.error();
     return new Response(
       '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>مفيش نت</title>' +
       '<body style="font-family:system-ui,Tahoma,sans-serif;background:#0b1226;color:#eef2ff;padding:32px">' +
@@ -176,5 +185,5 @@ async function staleWhileRevalidate(req, cacheName) {
   if (hit) return hit;
   const res = await network;
   if (res) return res;
-  return new Response('', { status: 504, statusText: 'offline' });
+  return Response.error();
 }

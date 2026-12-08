@@ -419,10 +419,27 @@
     const p = (D.icons || {})[name];
     return p || '';
   }
+  /* صورة مصغّرة ليوتيوب: i.ytimg.com الأول (نفس الـCDN من غير redirect)،
+     ولو فشلت بنجرّب img.youtube.com، ولو فشلت برضه بنشيل الصورة ونسيب
+     البلاسهولدر (مفيش أيقونة صورة مكسورة في الواجهة). */
+  function ytThumbHTML(id) {
+    return `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" data-ytid="${esc(id)}" data-try="0" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" onerror="vhThumbFail(this)">`;
+  }
+  window.vhThumbFail = function (im) {
+    const id = im.getAttribute('data-ytid') || '';
+    if (im.getAttribute('data-try') === '0' && id) {
+      im.setAttribute('data-try', '1');
+      im.src = 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg';
+      return;
+    }
+    if (im.parentNode) im.parentNode.classList.add('off');
+    im.remove();
+  };
+
   function videoCard(v) {
     const url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
     return `<a class="vid" href="${url}" target="_blank" rel="noopener noreferrer">
-      <span class="vid-thumb"><img loading="lazy" src="https://img.youtube.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" onerror="this.parentNode.classList.add('off');this.remove()"><span class="vid-play">▶</span></span>
+      <span class="vid-thumb">${ytThumbHTML(v.id)}<span class="vid-play">▶</span></span>
       <span class="vid-info"><b>${esc(v.title)}</b><small>${esc(v.channel)} · YouTube</small></span></a>`;
   }
 
@@ -574,7 +591,7 @@
             <span class="ico">▶</span> صنّاع المحتوى ${(f.creators || []).length ? `<span class="count">${(f.creators || []).length}</span>` : ''}
           </button>
           <button class="tab ${tab === 'tools' ? 'active' : ''}" data-tab="tools">
-            <span class="ico">🧰</span> الأدوات
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 8.6h18v9.9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M8.6 8.6V6.2a1.6 1.6 0 0 1 1.6-1.6h3.6a1.6 1.6 0 0 1 1.6 1.6v2.4"/><path d="M3 13.2h18"/></svg></span> الأدوات
           </button>
           <button class="tab ${tab === 'templates' ? 'active' : ''}" data-tab="templates">
             <span class="ico">📄</span> ملفات وقوالب
@@ -919,7 +936,7 @@
     const chs = (x.ch || []).map(c => `<a class="fx-chip${c.ar ? ' ar' : ''}" href="${esc(c.u)}" target="_blank" rel="noopener noreferrer">${esc(c.n)}</a>`).join('');
     const tks = (x.tk || []).map(t => `<a class="fx-chip" href="${esc(t.u)}" target="_blank" rel="noopener noreferrer">${esc(t.n)}</a>`).join('');
     const vid = v ? `<a class="fx-vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer">
-        <span class="fx-thumb"><img loading="lazy" src="https://img.youtube.com/vi/${esc(v.id)}/hqdefault.jpg" alt=""><span class="fx-play">▶</span></span>
+        <span class="fx-thumb">${ytThumbHTML(v.id)}<span class="fx-play">▶</span></span>
         <span class="fx-info"><b>${esc(v.title)}</b><small>${esc(v.channel)} · يوتيوب</small></span>
       </a>` : '';
     return `<div class="fx">
@@ -1284,7 +1301,8 @@
     cipher: 'code', json: 'code', subnet: 'code',
     datetime: 'time',
     refranges: 'refs',
-    flashcards: 'study', quiz: 'study', sites: 'study'
+    flashcards: 'study', quiz: 'study', sites: 'study',
+    dl: 'other'
   };
   const K_TOOLCAT = 'volthub.tools.cat.v1';
   let toolCat = load(K_TOOLCAT, {});
@@ -1501,6 +1519,21 @@
     return `hsl(${h}, 58%, 42%)`;
   };
 
+  /* لوجو القناة من جووجل: الرابط لازم ينتهي بمقاس صالح، وإلا بيرجع 400.
+     بنضمن المقاس دايمًا، ولو الصورة فشلت بنجرّب مقاس أصغر مرة واحدة. */
+  function crLogo(u, size) {
+    const s = String(u || '');
+    if (!/googleusercontent\.com|ggpht\.com/.test(s)) return s;
+    const base = s.replace(/=(?:s\d*[^=]*)$/, '');
+    return base + '=s' + (size || 128) + '-c-k-c0x00ffffff-no-rj';
+  }
+  window.vhLogoFail = function (im) {
+    const raw = im.getAttribute('data-logo') || im.getAttribute('src') || '';
+    if (im.getAttribute('data-try') === '1') { im.remove(); return; }
+    im.setAttribute('data-try', '1');
+    im.src = crLogo(raw, 88);
+  };
+
   let crMenuEl = null;
   function closeCrMenu() { if (crMenuEl) { crMenuEl.remove(); crMenuEl = null; } }
 
@@ -1545,7 +1578,7 @@
       flat.push(c);
       const initial = (c.name || '؟').trim().charAt(0);
       const img = (!noPhotos && c.logo)
-        ? `<img class="cr-img" src="${esc(c.logo)}" alt="" referrerpolicy="no-referrer" decoding="async" onerror="this.remove()">`
+        ? `<img class="cr-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(crLogo(c.logo, 128))}" data-logo="${esc(c.logo)}" onerror="vhLogoFail(this)">`
         : '';
       const plat = c.links.length > 1 ? `${c.links.length} منصات` : esc(c.links[0].p);
       return `<button class="cr-card" data-cr="${idx}">
@@ -2909,6 +2942,7 @@
         <div class="dd-head">صفحات</div>
         <a class="dd-item" href="#/"><span class="dd-txt"><b>الرئيسية</b><i>كل المجالات</i></span></a>
         <a class="dd-item" href="all.html"><span class="dd-txt"><b>كل الأدوات</b><i>١٣٧ أداة ببحث وفلاتر</i></span></a>
+        <a class="dd-item" href="#/dl"><span class="dd-txt"><b>مدير التحميل</b><i>قياس سرعة · لاقط روابط · تحميل مباشر</i></span></a>
         <a class="dd-item" href="#/ref"><span class="dd-txt"><b>مرجع الأمراض والأدوية</b><i>للتعلم بس</i></span></a>
         <a class="dd-item" href="#/plan"><span class="dd-txt"><b>خطتي</b><i>جدول أسبوعي وتقدمك</i></span></a>
         <a class="dd-item" href="/request"><span class="dd-txt"><b>اطلب شهادتك</b><i>بعد ما تخلّص مسار أو مرحلة</i></span></a>
@@ -3460,6 +3494,53 @@
               : 'من قايمة المتصفح ← تثبيت التطبيق');
   }
 
+  /* ============================================================
+     التحديث من غير Ctrl+Shift+R
+     • sw.js بياخد الـHTML والـJS والـCSS من الشبكة الأول (network-first)
+     • أول ما نسخة جديدة تبقى جاهزة، بيظهر شريط صغير «في تحديث جديد» مرة واحدة
+     • الزرار بيقول للـSW يفعّل الجديدة، والصفحة بتتحدث لوحدها بعدها
+     ============================================================ */
+  function vhUpdateCSS() {
+    if (document.getElementById('vhUpdCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'vhUpdCSS';
+    st.textContent = [
+      '#vhUpd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:min(420px,calc(100vw - 24px));padding:11px 13px;border-radius:14px;background:#171d33;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 34px rgba(0,0,0,.45);font-size:12.5px;line-height:1.7;color:#eef2ff}',
+      '#vhUpd span{flex:1 1 100%;min-width:0;order:1}',
+      '#vhUpd button{font:inherit;font-size:12px;font-weight:700;padding:7px 14px;border-radius:10px;border:1px solid transparent;cursor:pointer;flex:none;order:2;margin-inline-start:auto}',
+      '#vhUpdX{order:3;margin-inline-start:0}',
+      '#vhUpdGo{background:linear-gradient(135deg,#00d4e8,#a78bfa);color:#08111c}',
+      '#vhUpdGo[disabled]{opacity:.6;cursor:default}',
+      '#vhUpdX{background:transparent;color:#9fb0c8;border-color:rgba(255,255,255,.16);padding:7px 9px}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function vhUpdateBar(reg) {
+    if (document.getElementById('vhUpd')) return;
+    try {
+      if (sessionStorage.getItem('vh.upd.shown') === '1') return;   /* مرة واحدة في الجلسة */
+      sessionStorage.setItem('vh.upd.shown', '1');
+    } catch (e) {}
+    vhUpdateCSS();
+    const bar = document.createElement('div');
+    bar.id = 'vhUpd';
+    bar.setAttribute('dir', 'rtl');
+    bar.innerHTML = '<span>في تحديث جديد — اضغط تحديث</span>' +
+      '<button type="button" id="vhUpdGo">تحديث</button>' +
+      '<button type="button" id="vhUpdX" aria-label="إغلاق">✕</button>';
+    document.body.appendChild(bar);
+    bar.querySelector('#vhUpdX').addEventListener('click', () => bar.remove());
+    bar.querySelector('#vhUpdGo').addEventListener('click', () => {
+      const b = bar.querySelector('#vhUpdGo');
+      b.textContent = 'بنحدّث…';
+      b.disabled = true;
+      try { if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
+      /* لو الـSW اتفعّل قبل كده ومفيش waiting، بنعمل reload على طول */
+      setTimeout(() => { if (document.getElementById('vhUpd')) location.reload(); }, 1500);
+    });
+  }
+
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
@@ -3472,17 +3553,19 @@
       location.reload();
     });
     navigator.serviceWorker.register('sw.js', { scope: './' }).then((reg) => {
-      if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      /* نسخة جديدة مستنية من زيارة فاتت */
+      if (reg.waiting && navigator.serviceWorker.controller) vhUpdateBar(reg);
       reg.addEventListener('updatefound', () => {
         const nw = reg.installing;
         if (!nw) return;
         nw.addEventListener('statechange', () => {
-          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-            nw.postMessage({ type: 'SKIP_WAITING' });
-            toast('نزلت نسخة جديدة — الصفحة هتتحدث');
-          }
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) vhUpdateBar(reg);
         });
       });
+      /* فحص هادي للتحديثات: لما ترجع للصفحة، وكل نص ساعة */
+      const check = () => { try { reg.update(); } catch (e) {} };
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+      setInterval(check, 30 * 60 * 1000);
     }).catch(() => { /* مش مشكلة: الموقع بيفضل شغال بدون أوفلاين */ });
   }
 
@@ -3592,6 +3675,10 @@
           ]
         };
       }
+    } else if (parts[0] === 'dl') {
+      title = 'مدير التحميل — ' + SITE_NAME;
+      desc = 'قياس سرعة نت حقيقي، لاقط روابط m3u8 و mp4 من أي صفحة، وتحميل مباشر بشريط تقدم — كله جوه المتصفح.';
+      ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
     } else if (parts[0] === 'stats') {
       title = 'الموقع بالأرقام — ' + SITE_NAME;
       desc = 'أرقام الموقع بتتحسب لايف من الداتا: المجالات والمراحل والخطوات والكورسات والكتب والأدوات والقوالب.';
@@ -4526,6 +4613,8 @@
       window.VOLTHUB_REF.render(app, parts.slice(1));
     } else if (parts[0] === 'c' && parts[1]) {
       renderCategory(parts[1]);
+    } else if (parts[0] === 'dl' && window.VHL_DL) {
+      window.VHL_DL.render(app);
     } else if (parts[0] === 'about') {
       renderAbout();
     } else if (parts[0] === 'stats') {
