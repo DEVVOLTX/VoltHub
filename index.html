@@ -60,5 +60,49 @@
 <script src="tools.js"></script>
 <script src="ref.js"></script>
 <script src="app.js"></script>
+
+<script>
+/* حاجز أمان: لو التطبيق مارسمش خلال ١.٥ ثانية، أو ملف أساسي فشل تحميله،
+   بنشيل الـservice worker وبنفضّي الكاش ونعمل reload مرة واحدة بس
+   (العلم في sessionStorage عشان مايحصلش لوب). */
+(function () {
+  var KEY = 'vh.recover.v1';
+  function booted() {
+    var app = document.getElementById('app');
+    return !!(app && (app.children.length > 0 || (app.textContent || '').trim().length > 20));
+  }
+  function hardReset() {
+    if (!navigator.onLine) return;              /* أوفلاين: منلمسش الكاش */
+    try {
+      if (sessionStorage.getItem(KEY)) return;
+      sessionStorage.setItem(KEY, '1');
+    } catch (e) { return; }
+    var jobs = [];
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+        jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+          return Promise.all(rs.map(function (r) { return r.unregister(); }));
+        }));
+      }
+    } catch (e) {}
+    try {
+      if (window.caches && caches.keys) {
+        jobs.push(caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+        }));
+      }
+    } catch (e) {}
+    Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
+  }
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (!booted()) hardReset(); }, 1500);
+    setTimeout(function () { if (booted()) { try { sessionStorage.removeItem(KEY); } catch (e) {} } }, 4000);
+  });
+  window.addEventListener('error', function (e) {
+    var t = e && e.target;
+    if (t && t.tagName === 'SCRIPT') hardReset();
+  }, true);
+})();
+</script>
 </body>
 </html>

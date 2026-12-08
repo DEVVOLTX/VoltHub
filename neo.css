@@ -279,3 +279,53 @@ select option{background:#141033;color:#f2f0ff}
 
 /* شرايط تصنيفات الأدوات: أسماء من غير أرقام */
 .tcat .tcat-n{display:none}
+
+/* ============================================================
+   أنيميشن دخول مرة واحدة — العناصر تطلع ورا بعضها وبعدها تثبت
+   (مفيش loop، وبيتحترم prefers-reduced-motion)
+   ============================================================ */
+@keyframes vhRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vhDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vhBoltIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes vhFade{from{opacity:0}to{opacity:1}}
+
+/* البار */
+.topbar{animation:vhDrop .5s cubic-bezier(.22,.85,.24,1) backwards}
+
+/* الهيرو: البادج ← العنوان ← الوصف ← الزرارين ← البحث ← البرق ← الكروت */
+.neo-stage .bigword{animation:vhFade 1s ease backwards;animation-delay:.05s}
+.neo-stage .neo-copy>*{animation:vhRise .6s cubic-bezier(.22,.85,.24,1) backwards}
+.neo-stage .neo-copy>.badge{animation-delay:.10s}
+.neo-stage .neo-copy>h1{animation-delay:.18s}
+.neo-stage .neo-copy>.lede{animation-delay:.26s}
+.neo-stage .neo-copy>.hero-cta{animation-delay:.34s}
+.neo-stage .neo-copy>.hero-search{animation-delay:.42s}
+.neo-stage .boltwrap{animation:vhBoltIn .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:.16s}
+.neo-stage .neo-card{animation:vhRise .65s cubic-bezier(.22,.85,.24,1) backwards}
+.neo-stage .neo-stats{animation-delay:.38s}
+.neo-stage .neo-map{animation-delay:.50s}
+
+/* صفحة المجال */
+.field-head>*{animation:vhRise .55s cubic-bezier(.22,.85,.24,1) backwards}
+.field-head>*:nth-child(2){animation-delay:.07s}
+.field-head>*:nth-child(3){animation-delay:.13s}
+.field-head>*:nth-child(4){animation-delay:.19s}
+.field-head>*:nth-child(n+5){animation-delay:.24s}
+
+/* التحديات: أول ٨ كروت بتأخير متدرّج والباقي مع بعض */
+.chal-card{animation:vhRise .5s cubic-bezier(.22,.85,.24,1) backwards}
+.chal-card:nth-child(1){animation-delay:.03s}
+.chal-card:nth-child(2){animation-delay:.08s}
+.chal-card:nth-child(3){animation-delay:.13s}
+.chal-card:nth-child(4){animation-delay:.18s}
+.chal-card:nth-child(5){animation-delay:.23s}
+.chal-card:nth-child(6){animation-delay:.28s}
+.chal-card:nth-child(7){animation-delay:.33s}
+.chal-card:nth-child(8){animation-delay:.38s}
+.chal-card:nth-child(n+9){animation-delay:.42s}
+
+/* اللي طالب تقليل الحركة: مفيش أنيميشن خالص */
+@media (prefers-reduced-motion:reduce){
+  .topbar,.neo-stage .bigword,.neo-stage .neo-copy>*,.neo-stage .boltwrap,.neo-stage .neo-card,
+  .field-head>*,.chal-card{animation:none!important}
+}

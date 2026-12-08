@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-07.17';
+const VERSION = '2026-12-08.19';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -129,6 +129,14 @@ self.addEventListener('fetch', (event) => {
   /* ملفات PDF والملفات المرفوعة: مبتتخزنش في كاش التطبيق (حجمها كبير ومحتاجينها دايمًا آخر نسخة) */
   if (url.pathname.indexOf('/files/') !== -1 || /\.pdf$/i.test(url.pathname)) return;
 
+  /* الكود والستايل والخطوط: من الشبكة الأول (وبتتحقق سريع بـ304 لو مش متغيّرة)،
+     والكاش احتياطي بس. كده مستحيل يحصل خلط: HTML جديد + app.js قديم من الكاش. */
+  if (req.destination === 'script' || req.destination === 'style' || req.destination === 'font' ||
+      /\.(?:js|mjs|css|woff2?)$/i.test(url.pathname)) {
+    event.respondWith(networkFirst(req));
+    return;
+  }
+
   event.respondWith(staleWhileRevalidate(req, CACHE));
 });
 
@@ -139,8 +147,10 @@ async function networkFirst(req) {
     if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
     return res;
   } catch (err) {
-    const hit = (await cache.match(req)) || (await cache.match('./index.html')) || (await cache.match('./'));
+    const hit = (await cache.match(req)) ||
+      (req.mode === 'navigate' ? ((await cache.match('./index.html')) || (await cache.match('./'))) : null);
     if (hit) return hit;
+    if (req.mode !== 'navigate') return new Response('', { status: 504, statusText: 'offline' });
     return new Response(
       '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>مفيش نت</title>' +
       '<body style="font-family:system-ui,Tahoma,sans-serif;background:#0b1226;color:#eef2ff;padding:32px">' +
