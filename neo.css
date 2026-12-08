@@ -1,0 +1,281 @@
+/* ============================================================
+   VoltHub — Neo skin
+   طبقة فوق style.css: خلفية كحلي→بنفسجي، بار pill زجاجي، كروت زجاجية،
+   أزرار بنفسجية، وهيرو البرق. لازم تتحمّل بعد style.css.
+   ============================================================ */
+
+:root{
+  --bg:#06040f;
+  --bg-2:#0b0826;
+  --panel:rgba(255,255,255,.055);
+  --panel-2:rgba(255,255,255,.085);
+  --panel-3:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.12);
+  --line-strong:rgba(255,255,255,.2);
+  --accent:#00d4e8;
+  --accent-2:#a78bfa;
+  --accent-soft:rgba(124,58,237,.18);
+  --text:#f2f0ff;
+  --muted:#b9b2dc;
+  --muted-2:#a49ccb;
+  --ok:#4ade80;
+  --warn:#fbbf24;
+  --radius:20px;
+  --radius-sm:12px;
+  --purple:#7c3aed;
+  --purple-2:#a78bfa;
+  --font-ar:'Cairo','Noto Sans Arabic',sans-serif;
+  --font-dis:'Anton','Cairo',sans-serif;
+  --shadow:0 30px 70px -34px rgba(0,0,0,.95);
+}
+
+html,body{background:#06040f}
+body{
+  background:
+    radial-gradient(1100px 700px at 50% 105%, rgba(124,58,237,.50), transparent 62%),
+    radial-gradient(760px 520px at 84% 92%, rgba(0,212,232,.16), transparent 66%),
+    radial-gradient(900px 620px at 6% -8%, rgba(76,29,149,.42), transparent 62%),
+    linear-gradient(180deg,#070517 0%,#0b0826 40%,#150b33 74%,#1c0f42 100%);
+  background-attachment:fixed;
+  color:var(--text);
+}
+
+/* ---------- البار الزجاجي (pill) ---------- */
+.topbar{
+  position:sticky;top:14px;z-index:60;background:none;border:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 16px;
+}
+.topbar-inner{
+  max-width:1080px;gap:8px;padding:7px 9px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg,rgba(255,255,255,.105),rgba(255,255,255,.045));
+  box-shadow:0 22px 54px -20px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.18);
+  backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
+}
+.brand-mark{
+  width:26px;height:26px;border-radius:8px;font-size:13px;border:0;
+  background:linear-gradient(145deg,#a78bfa,#7c3aed);
+  box-shadow:0 0 18px rgba(124,58,237,.7);color:#fff;
+}
+.brand-text{font-size:19px;letter-spacing:.02em;color:#fff}
+.brand-sub{display:none}
+.topbar-search{max-width:250px}
+.topbar-search input{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  color:#efeaff;font-size:13px;padding:7px 34px 7px 12px;
+}
+.topbar-search input::placeholder{color:#a49ccb}
+.topbar-search input:focus{border-color:rgba(167,139,250,.55);box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+.topbar-nav{gap:2px}
+.topbar-nav a{color:#cfcae8;font-size:13.5px;font-weight:600;padding:9px 13px;border-radius:999px}
+.topbar-nav a:hover{color:#fff;background:rgba(255,255,255,.09)}
+.nav-dd-btn,.nav-gear,.nav-burger{
+  color:#cfcae8;border-radius:999px;padding:9px 12px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+}
+.nav-dd-btn:hover,.nav-gear:hover,.nav-burger:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav-dd{
+  border-radius:22px;border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg,rgba(24,17,54,.98),rgba(12,8,32,.98));
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.95);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.dd-item{border-radius:12px}
+.dd-item:hover{background:rgba(255,255,255,.07)}
+.dd-ghead{color:#a78bfa}
+
+/* ---------- العناوين والفواصل ---------- */
+h1{letter-spacing:-.01em}
+.sec-head h2{font-size:21px;color:#fff}
+.sec-head p{color:var(--muted-2)}
+.sec-head .rule{background:linear-gradient(to left,rgba(255,255,255,.16),transparent)}
+.eyebrow{color:#a79fd0}
+.back{color:var(--muted-2)}
+.back:hover{color:var(--accent)}
+
+/* ---------- الأزرار ---------- */
+.btn{
+  background:linear-gradient(135deg,#8b5cf6,#6d28d9);border:0;color:#fff;border-radius:13px;
+  box-shadow:0 16px 36px -16px rgba(124,58,237,1), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.btn:hover{background:linear-gradient(135deg,#9569f8,#7c3aed)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#e7e3ff;box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.24)}
+
+/* ---------- الكروت الزجاجية ---------- */
+.field-card,.about-card,.panel,.tcard,.chal-card,.ps-card,.soon-card,.course,.book,
+.tpl,.sum-lcard,.tool-card,.tpl-card,.plan-home,.plan-form,.plan-week,.plan-strip,.td-card{
+  background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.028)) !important;
+  border:1px solid rgba(255,255,255,.13) !important;
+  border-radius:20px !important;
+  box-shadow:0 30px 70px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.16) !important;
+  backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);
+}
+.field-card:hover{border-color:rgba(167,139,250,.45) !important;box-shadow:0 34px 80px -30px rgba(124,58,237,.55) !important}
+.chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#cfcae8}
+.chip:hover{color:#fff;background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.2)}
+.chip.on,.tcat.on{color:#fff;background:rgba(124,58,237,.28);border-color:rgba(167,139,250,.5)}
+.tcat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cfcae8}
+.tab{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#cfcae8}
+.tab.on{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-color:transparent}
+.fc-bar,.bar,.pbar{background:rgba(255,255,255,.10)}
+.fc-bar i{background:linear-gradient(90deg,#00d4e8,#a78bfa)}
+.fc-en,.fc-desc{color:var(--muted-2)}
+.site-footer{background:none;border-top:1px solid rgba(255,255,255,.10)}
+.site-footer p,.footer-note{color:var(--muted-2)}
+.empty{border-color:rgba(255,255,255,.14);color:var(--muted-2)}
+.field-head .fh-title{background:linear-gradient(180deg,#fff 35%,#c9bfff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step:hover{background:rgba(255,255,255,.03)}
+.step.open{background:rgba(255,255,255,.045)}
+
+/* كروت صغيرة كانت فاتحة في الأصل — نسخة زجاجية خفيفة */
+.vid{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.vid:hover{background:rgba(255,255,255,.08);border-color:rgba(167,139,250,.4)}
+.res{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);border-radius:14px}
+.ai-msg{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);border-radius:14px}
+.ref-card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);border-radius:16px}
+
+/* حقول الفورم */
+input[type=text],input[type=date],input[type=number],input[type=search],input[type=email],select,textarea{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text);
+}
+input::placeholder,textarea::placeholder{color:var(--muted-2)}
+select option{background:#141033;color:#f2f0ff}
+
+/* ============================================================
+   هيرو الرئيسية — اتجاه Neo
+   ============================================================ */
+.hero.neo-stage{
+  position:relative;padding:34px 0 40px;overflow:hidden;isolation:isolate;
+}
+.neo-stage .bigword{
+  position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);white-space:nowrap;
+  font-family:var(--font-dis);font-weight:900;font-size:clamp(120px,26vw,400px);
+  line-height:.78;letter-spacing:-.02em;color:rgba(214,208,255,.075);
+  filter:blur(.2px);user-select:none;pointer-events:none;z-index:0;
+  text-shadow:0 0 90px rgba(139,92,246,.35);
+}
+.neo-grid{
+  position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 20px;
+  display:grid;gap:18px 22px;align-items:center;
+  grid-template-columns:minmax(320px,430px) minmax(260px,1fr) 300px;
+  grid-template-areas:"copy bolt stats" "copy bolt map";
+}
+.neo-copy{grid-area:copy;text-align:right}
+.neo-copy .badge{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;
+  font-size:12px;font-weight:700;color:#e6e0ff;background:rgba(124,58,237,.16);
+  border:1px solid rgba(167,139,250,.38);box-shadow:0 0 26px -6px rgba(124,58,237,.8);
+}
+.neo-copy .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.neo-copy .badge b{color:#fff;font-weight:800}
+.neo-copy h1{
+  margin:18px 0 0;font-family:var(--font-dis);font-weight:900;
+  font-size:clamp(30px,4.6vw,47px);line-height:1.2;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#ffffff 30%,#c9bfff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.neo-copy h1 em{
+  font-style:normal;color:transparent;
+  background:linear-gradient(90deg,#00d4e8,#a78bfa);
+  -webkit-background-clip:text;background-clip:text;
+}
+.neo-copy .lede{margin:16px 0 0;font-size:15.5px;line-height:1.85;color:#b9b3d8;max-width:380px}
+.neo-copy .hero-cta{margin:26px 0 0;max-width:none;justify-content:flex-start;display:flex;gap:10px}
+.neo-copy .hero-cta .btn{flex:0 0 auto;padding:13px 22px;font-size:14px;border-radius:14px;display:inline-flex;align-items:center;gap:9px}
+.neo-copy .hero-search{margin:18px 0 0;max-width:330px}
+.neo-copy .hero-search input{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  color:#efeaff;font-size:13.5px;padding-block:10px;
+}
+.neo-copy .hero-search input::placeholder{color:#a49ccb}
+.neo-copy .hero-search input:focus{border-color:rgba(167,139,250,.5);background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(124,58,237,.15)}
+
+/* البرق */
+.boltwrap{
+  grid-area:bolt;position:relative;display:grid;place-items:center;
+  width:100%;height:560px;min-width:0;
+}
+.boltwrap .glow{
+  position:absolute;left:50%;bottom:8%;transform:translateX(-50%);
+  width:min(620px,100%);height:400px;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(139,92,246,.85), rgba(109,40,217,.35) 45%, transparent 72%);
+  filter:blur(38px);opacity:.95;animation:neoGlow 5s ease-in-out infinite;
+}
+.boltwrap .glow.cy{
+  width:300px;height:240px;bottom:22%;left:58%;opacity:.6;filter:blur(34px);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(0,212,232,.75), transparent 70%);
+}
+.boltsvg{position:relative;width:340px;height:auto;max-width:100%;
+  filter:drop-shadow(0 30px 60px rgba(76,29,149,.85));animation:neoFloat 6s ease-in-out infinite}
+@keyframes neoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes neoGlow{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.08)}}
+
+/* كروت الهيرو */
+.neo-card{
+  position:relative;border-radius:20px;padding:16px 16px 14px;
+  background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.22);
+  backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);
+}
+.neo-stats{grid-area:stats;align-self:end}
+.neo-stats .big{display:flex;align-items:baseline;gap:9px;flex-direction:row-reverse;justify-content:flex-start}
+.neo-stats .big b{
+  font-family:var(--font-dis);font-size:38px;letter-spacing:.01em;
+  background:linear-gradient(180deg,#fff,#c7bcff);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.neo-stats .big span{font-size:12px;color:#b6b0d6;font-weight:600}
+.neo-stats .three{display:flex;gap:6px;margin:14px 0 12px;padding-top:13px;border-top:1px solid rgba(255,255,255,.10)}
+.neo-stats .three div{flex:1;text-align:center}
+.neo-stats .three .ic{width:26px;height:26px;margin:0 auto 7px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(139,92,246,.18);border:1px solid rgba(167,139,250,.30)}
+.neo-stats .three b{display:block;font-size:16px;font-weight:800;color:#fff;line-height:1.1}
+.neo-stats .three span{display:block;font-size:10px;color:#a9a3cb;margin-top:3px}
+.neo-stats .trust{padding-top:12px;border-top:1px solid rgba(255,255,255,.10)}
+.neo-stats .trust .lbl{display:flex;align-items:center;gap:6px;font-size:10px;color:#9d97c0;margin-bottom:9px}
+.neo-stats .trust .lbl .d{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.neo-stats .logos{display:flex;gap:6px;flex-wrap:wrap}
+.neo-stats .logos span{font-size:10.5px;font-weight:700;color:#d5d0ee;padding:5px 9px;border-radius:8px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);direction:ltr}
+.neo-map{grid-area:map;align-self:start;padding:12px}
+.neo-map .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:8px}
+.neo-map .head b{font-size:12.5px;font-weight:800;color:#fff}
+.neo-map .head span{font-size:10px;color:#a9a3cb;white-space:nowrap}
+.neo-map .map{position:relative;height:104px;border-radius:12px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.10);
+  background:linear-gradient(160deg,rgba(11,8,38,.9),rgba(29,15,69,.85))}
+.neo-map .map svg{width:100%;height:100%;display:block}
+.neo-map .foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:10.5px;color:#b6b0d6;gap:8px}
+.neo-map .foot b{color:#fff;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
+
+@media(max-width:1080px){
+  .neo-grid{grid-template-columns:1fr 1fr;grid-template-areas:"copy bolt" "stats map"}
+  .boltwrap{height:420px}
+  .boltsvg{width:250px}
+  .neo-stats,.neo-map{align-self:stretch}
+}
+@media(max-width:820px){
+  .neo-grid{grid-template-columns:1fr;grid-template-areas:"copy" "bolt" "stats" "map";gap:14px}
+  .neo-copy{text-align:center}
+  .neo-copy .lede{margin-inline:auto}
+  .neo-copy .hero-cta{justify-content:center}
+  .neo-copy .hero-search{margin-inline:auto}
+  .boltwrap{height:300px;margin:4px 0}
+  .boltsvg{width:170px}
+  .boltwrap .glow{height:240px;bottom:2%}
+  .boltwrap .glow.cy{width:200px;height:160px;bottom:18%}
+  .neo-stage .bigword{font-size:clamp(90px,30vw,150px);top:34%;opacity:.35}
+}
+@media(max-width:640px){
+  .topbar{top:8px;padding:0 10px}
+  .topbar-inner{gap:4px;padding:6px 7px}
+  .brand-text{font-size:16px}
+  .brand-mark{width:22px;height:22px;font-size:11px}
+  .neo-copy h1{font-size:31px}
+  .neo-copy .lede{font-size:14px}
+  .neo-copy .hero-cta .btn{padding:12px 16px;font-size:13px}
+}
+
+/* شرايط تصنيفات الأدوات: أسماء من غير أرقام */
+.tcat .tcat-n{display:none}

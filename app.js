@@ -267,42 +267,116 @@
     const nPhases = D.fields.reduce((n, f) => n + (f.phases || []).length, 0);
     const nCert = D.fields.reduce((n, f) => n + (f.courses || []).filter(c => c.cert).length, 0);
     const nSteps = totalSteps.toLocaleString('en-US');
+    const nCourses = D.fields.reduce((n, f) => n + (f.courses || []).length, 0);
+    const curField = (function () {
+      const started = D.fields.filter(f => progress[f.id] && Object.keys(progress[f.id]).length);
+      return started[0] || D.fields.filter(f => f.id === 'programming')[0] || D.fields[0];
+    })();
+    const curPhases = (curField.phases || []).length;
+    const curDone = allSteps(curField).filter(s => progress[curField.id] && progress[curField.id][s.id]);
+    const lastStep = curDone.length ? curDone[curDone.length - 1] : null;
 
     app.innerHTML = `
-      <section class="hero">
-        <div class="hero-bg" aria-hidden="true"></div>
-        <div class="wrap hero-wrap">
-          <p class="hero-eyebrow">VoltHub · كل المجالات في مكان واحد</p>
-          <h1>كل مجال. كل خطوة.<br><em>عندك في جيبك.</em></h1>
-          <p class="lede">مسار مرتب بمصادر حقيقية لكل تخصص، كورسات وشهادات مع كل مجال، أدوات وقوالب جاهزة، وملاحظات بتتحفظ على جهازك انت بس.</p>
-          <div class="hero-search">
-            <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.6"></circle><path d="M15.6 15.6L20 20"></path></svg></span>
-            <input id="heroSearch" type="search" placeholder="دوّر على خطوة أو كورس…" autocomplete="off" aria-label="بحث في الخطوات">
-          </div>
-          <div class="hero-cta">
-            <a class="btn btn-ghost" href="all.html">شوف الأدوات · ١٣٧ أداة</a>
-            <button class="btn btn-primary" type="button" id="heroPick">اختار مسارك</button>
-          </div>
-          <div class="hero-visual" aria-hidden="true">
-            <span class="hc-stack"></span>
-            <div class="hc-card">
-              <div class="hc-top"><span class="hc-tag">CERTIFICATE</span><span class="hc-id">VH · 2026</span></div>
-              <div class="hc-body">
-                <span class="hc-sub">شهادة إتمام</span>
-                <strong class="hc-title">البرمجة</strong>
-              </div>
-              <div class="hc-foot">
-                <div class="hc-meta-box"><span class="hc-meta">٢٠ خطوة · ٥ مراحل</span><span class="hc-code">VH-2026-0122</span></div>
-                <span class="hc-bolt">⚡</span>
-              </div>
+      <section class="hero neo-stage">
+        <div class="bigword" aria-hidden="true">فولت هب</div>
+        <div class="neo-grid">
+          <div class="neo-copy">
+            <span class="badge"><span class="dot"></span>جديد · <b>${nFields} مجال</b> جاهز تختار منهم</span>
+            <h1>من أول سطر كود<br>لشغل <em>حقيقي</em></h1>
+            <p class="lede">مسارات كاملة لكل مجال: مراحل، خطوات، كورسات وشهادة في الآخر. تختار مجالك وتكمّل من المكان اللي وقفت فيه.</p>
+            <div class="hero-cta">
+              <button class="btn" type="button" id="heroPick">اختار مجالك <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" width="15" height="15"><path d="M14 6l-6 6 6 6"/></svg></button>
+              <a class="btn ghost" href="all.html">شوف الأدوات</a>
+            </div>
+            <div class="hero-search">
+              <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.6"></circle><path d="M15.6 15.6L20 20"></path></svg></span>
+              <input id="heroSearch" type="search" placeholder="دوّر على خطوة أو كورس…" autocomplete="off" aria-label="بحث في الخطوات">
             </div>
           </div>
-          <div class="hero-nums">
-            <div class="hn-cell"><b dir="ltr">${nFields}</b><span>مجال</span><i>FIELDS</i></div>
-            <div class="hn-cell"><b dir="ltr">${nPhases}</b><span>مسار ومرحلة</span><i>PHASES</i></div>
-            <div class="hn-cell"><b dir="ltr">${nSteps}</b><span>خطوة مرتبة</span><i>STEPS</i></div>
-            <div class="hn-cell"><b class="hn-acc" dir="ltr">${nCert}</b><span>كورس بشهادة</span><i>CERTIFIED COURSES</i></div>
+
+          <div class="boltwrap" aria-hidden="true">
+            <div class="glow"></div>
+            <div class="glow cy"></div>
+            <svg class="boltsvg" viewBox="0 0 300 470" aria-label="VoltHub chrome bolt">
+        <defs>
+          <linearGradient id="chrome" x1=".35" y1="0" x2=".62" y2="1">
+            <stop offset="0" stop-color="#05070f"/><stop offset=".04" stop-color="#2b2f52"/>
+            <stop offset=".07" stop-color="#f4f6ff"/><stop offset=".10" stop-color="#cfd6ff"/>
+            <stop offset=".13" stop-color="#7f8ce0"/><stop offset=".17" stop-color="#141634"/>
+            <stop offset=".21" stop-color="#2ea8c4"/><stop offset=".235" stop-color="#c9f4ff"/>
+            <stop offset=".26" stop-color="#ffffff"/><stop offset=".30" stop-color="#8f9dff"/>
+            <stop offset=".34" stop-color="#2a1a5e"/><stop offset=".40" stop-color="#0a0c1e"/>
+            <stop offset=".45" stop-color="#7a5cff"/><stop offset=".475" stop-color="#e9ecff"/>
+            <stop offset=".50" stop-color="#ffffff"/><stop offset=".53" stop-color="#b9c4ff"/>
+            <stop offset=".57" stop-color="#12142f"/><stop offset=".62" stop-color="#1f93b4"/>
+            <stop offset=".645" stop-color="#d6f6ff"/><stop offset=".67" stop-color="#ffffff"/>
+            <stop offset=".71" stop-color="#5a4fd0"/><stop offset=".76" stop-color="#0b0d20"/>
+            <stop offset=".81" stop-color="#8b93ff"/><stop offset=".835" stop-color="#ffffff"/>
+            <stop offset=".86" stop-color="#6d4bff"/><stop offset=".90" stop-color="#12102a"/>
+            <stop offset=".95" stop-color="#3b2f7a"/><stop offset="1" stop-color="#05070f"/>
+          </linearGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+            <stop offset=".45" stop-color="#a78bfa" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#00d4e8" stop-opacity=".85"/>
+          </linearGradient>
+          <radialGradient id="hi" cx=".32" cy=".16" r=".52">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="sheenG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#fff" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+          <clipPath id="clip"><path d="M188 8 74 250h62L104 462l132-248h-66L188 8Z"/></clipPath>
+        </defs>
+        <path d="M188 8 74 250h62L104 462l132-248h-66L188 8Z" fill="url(#chrome)"/>
+        <g clip-path="url(#clip)">
+          <ellipse cx="92" cy="96" rx="120" ry="96" fill="url(#hi)" filter="url(#soft)" opacity=".6"/>
+          <ellipse cx="210" cy="300" rx="90" ry="120" fill="#7c3aed" opacity=".28" filter="url(#soft)"/>
+          <ellipse cx="120" cy="380" rx="80" ry="60" fill="#00d4e8" opacity=".22" filter="url(#soft)"/>
+          <rect id="sheen" x="0" y="-60" width="86" height="600" fill="url(#sheenG)" opacity=".55" transform="translate(-260,0) rotate(16deg)"/>
+          <rect x="150" y="-20" width="16" height="520" fill="#ffffff" opacity=".55" transform="rotate(6 158 240)"/>
+          <rect x="172" y="-20" width="6" height="520" fill="#ffffff" opacity=".3" transform="rotate(6 175 240)"/>
+          <path d="M188 8 74 250h62L104 462l132-248h-66L188 8Z" fill="none" stroke="#05070f" stroke-width="7" opacity=".55"/>
+        </g>
+        <path d="M188 8 74 250h62L104 462l132-248h-66L188 8Z" fill="none" stroke="url(#rim)" stroke-width="2.4" opacity=".8"/>
+      </svg>
           </div>
+
+          <aside class="neo-card neo-stats">
+            <div class="big"><b dir="ltr">${nSteps}</b><span>خطوة عملية</span></div>
+            <div class="three">
+              <div><div class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.8"><path d="M4 5h16v12H4z"/><path d="M8 21h8"/></svg></div><b dir="ltr">${nCourses}</b><span>كورس</span></div>
+              <div><div class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.8"><circle cx="12" cy="9" r="5"/><path d="M8 14l-2 7 6-3 6 3-2-7"/></svg></div><b dir="ltr">${nCert}</b><span>بشهادة</span></div>
+              <div><div class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.8"><path d="M4 6h7v6H4zM13 12h7v6h-7z"/></svg></div><b dir="ltr">${nFields}</b><span>مجال</span></div>
+            </div>
+            <div class="trust">
+              <div class="lbl"><span class="d"></span>مصادر الكورسات</div>
+              <div class="logos"><span>Coursera</span><span>Udemy</span><span>MIT OCW</span><span>Google</span></div>
+            </div>
+          </aside>
+
+          <aside class="neo-card neo-map">
+            <div class="head"><b>مسارك · ${esc(curField.name)}</b><span dir="ltr">${curPhases} مراحل</span></div>
+            <div class="map">
+              <svg viewBox="0 0 240 104" preserveAspectRatio="none">
+                <defs><linearGradient id="neoRt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00d4e8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+                <radialGradient id="neoPg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a78bfa" stop-opacity=".9"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs>
+                <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+                  <path d="M0 26h240M0 52h240M0 78h240M48 0v104M96 0v104M144 0v104M192 0v104"/>
+                </g>
+                <path d="M14 82 Q60 70 74 52 T130 44 T196 26" fill="none" stroke="url(#neoRt)" stroke-width="2.4" stroke-linecap="round" opacity=".95"/>
+                <path d="M14 82 Q60 70 74 52 T130 44" fill="none" stroke="#00d4e8" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+                <circle cx="196" cy="26" r="16" fill="url(#neoPg)"/>
+                <circle cx="196" cy="26" r="4.5" fill="#fff"/>
+                <circle cx="14" cy="82" r="3.5" fill="#00d4e8"/>
+              </svg>
+            </div>
+            <div class="foot"><span>${lastStep ? 'وقفت عند' : 'جاهز تبدأ'}</span><b>${esc(lastStep ? lastStep.title : (curField.phases && curField.phases[0] ? curField.phases[0].title : 'المرحلة 1'))}</b></div>
+          </aside>
         </div>
       </section>
 
