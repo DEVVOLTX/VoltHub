@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-08.30';
+const VERSION = '2026-12-08.31';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -112,6 +112,8 @@ const SHELL = [
   './games/snake/vh.css',
   './games/laser/',
   './games/laser/pixi.min.js',
+  './games/laser/pixi-unsafe-eval.js',
+  './games/laser/pixi-filters.js',
   './games/laser/bundle.js',
   './games/laser/laserfortress.js',
   './games/laser/vh.css',
