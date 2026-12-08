@@ -2075,13 +2075,13 @@
         <section>
           <div class="sec-head">
             <h2>عن الموقع</h2>
-            <p>٥ ملفات · بدون سيرفر · بدون حساب</p>
+            <p>حساب اختياري · تقدمك محفوظ على جهازك ومتزامن لو سجّلت</p>
             <div class="rule"></div>
           </div>
           <div class="about-cards">
             <div class="about-card">
               <h3>تقدمك على جهازك</h3>
-              <p>علامات الخطوات وملاحظاتك بتتحفظ في المتصفح بس (localStorage). مفيش سيرفر بيستقبل حاجة.</p>
+              <p>علامات الخطوات وملاحظاتك بتتحفظ في المتصفح (localStorage)، ولو سجّلت دخول بتتزامن مع حسابك. مفتاح Gemini بيفضل على جهازك انت بس.</p>
             </div>
             <div class="about-card">
               <h3>المصادر مفتوحة</h3>
@@ -2691,6 +2691,173 @@
   }
 
   /* ---------- قائمة المسارات في الشريط ---------- */
+  /* ============================================================
+     الحساب، Supabase: إنشاء حساب / دخول / خروج / باسورد جديد / رستر التطبيق
+     ============================================================ */
+  let accMode = 'login';
+  let accEmail = '';
+  let accPass = '';
+  let accConfirmReset = false;
+  let accOff = null;
+
+  function accTime(ts) {
+    if (!ts) return 'لسه';
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }).format(new Date(ts));
+    } catch (e) { return ''; }
+  }
+
+  function accFormHTML(s) {
+    const reg = accMode === 'reg';
+    return `<div class="wrap"><section class="panel acc-card">
+      <h1>${reg ? 'حساب جديد' : 'تسجيل الدخول'}</h1>
+      <p class="acc-dim">${reg
+        ? 'اعمل حساب وهنرفع تقدمك اللي على الجهاز ده عليه، وتلاقيه على أي جهاز تاني.'
+        : 'ادخل بحسابك وهننزّل تقدمك على الجهاز ده.'}</p>
+      <div class="acc-tabs">
+        <button type="button" class="acc-tab${reg ? '' : ' on'}" data-mode="login">دخول</button>
+        <button type="button" class="acc-tab${reg ? ' on' : ''}" data-mode="reg">حساب جديد</button>
+      </div>
+      <label class="acc-lbl" for="accEmail">الإيميل</label>
+      <input id="accEmail" type="email" dir="ltr" autocomplete="email" inputmode="email" placeholder="name@example.com" value="${esc(accEmail)}">
+      <label class="acc-lbl" for="accPass">الباسورد</label>
+      <input id="accPass" type="password" dir="ltr" autocomplete="${reg ? 'new-password' : 'current-password'}" placeholder="٦ حروف على الأقل" value="${esc(accPass)}">
+      ${s.error ? `<p class="acc-err">${esc(s.error)}</p>` : ''}
+      ${s.note ? `<p class="acc-note">${esc(s.note)}</p>` : ''}
+      ${s.needsConfirm ? `<p class="acc-fine">مش لاقي الرسالة؟ بص في Spam، واللينك بيقفل بعد شوية. لو خلص، اطلب «نسيت الباسورد» وهتوصلك رسالة تانية.</p>` : ''}
+      <button class="btn acc-go" type="button" id="accGo"${s.busy ? ' disabled' : ''}>${s.busy ? 'لحظة…' : (reg ? 'إنشاء الحساب' : 'دخول')}</button>
+      <p class="acc-fine">${reg ? 'عندك حساب؟' : 'معندكش حساب؟'} <a href="#" id="accSwap">${reg ? 'ادخل' : 'اعمل حساب جديد'}</a>${reg ? '' : ' · <a href="#" id="accForgot">نسيت الباسورد</a>'}</p>
+      <p class="acc-fine">تقدمك وملاحظاتك بتتحفظ في حسابك، ومفتاح الذكاء الاصطناعي بيفضل على الجهاز ده بس.</p>
+    </section></div>`;
+  }
+
+  function accProfileHTML(s) {
+    return `<div class="wrap"><section class="panel acc-card">
+      <h1>حسابك</h1>
+      <div class="acc-row"><span>الإيميل</span><b dir="ltr">${esc(s.user.email || '')}</b></div>
+      <div class="acc-row"><span>آخر مزامنة</span><b>${accTime(s.lastSync)}</b></div>
+      <div class="acc-row"><span>الحالة</span><b>${s.busy ? 'بيزامن…' : 'متزامن'}</b></div>
+      ${s.error ? `<p class="acc-err">${esc(s.error)}</p>` : ''}
+      ${s.note ? `<p class="acc-note">${esc(s.note)}</p>` : ''}
+      <div class="acc-actions">
+        <button class="btn ghost" type="button" id="accSync"${s.busy ? ' disabled' : ''}>زامن دلوقتي</button>
+        <button class="btn ghost" type="button" id="accOut"${s.busy ? ' disabled' : ''}>تسجيل خروج</button>
+      </div>
+      <div class="acc-danger">
+        <b>رستر التطبيق</b>
+        <p>بيمسح تقدمك وملاحظاتك ومفضلتك وخطتك ويرجّعك من الأول، على الجهاز وفي حسابك. الحساب نفسه بيفضل.</p>
+        ${accConfirmReset
+          ? `<div class="acc-actions">
+               <button class="btn acc-del" type="button" id="accResetYes">متأكد؟ امسح كل حاجة</button>
+               <button class="btn ghost" type="button" id="accResetNo">إلغاء</button>
+             </div>`
+          : `<button class="btn acc-del" type="button" id="accReset">رستر التطبيق</button>`}
+      </div>
+    </section></div>`;
+  }
+
+  function bindAccForm() {
+    const A = window.VHAuth;
+    const email = () => { const el = document.getElementById('accEmail'); accEmail = el ? el.value : ''; return accEmail.trim(); };
+    const pass = () => { const el = document.getElementById('accPass'); accPass = el ? el.value : ''; return accPass; };
+    document.querySelectorAll('.acc-tab').forEach(b => b.addEventListener('click', () => {
+      accMode = b.dataset.mode === 'reg' ? 'reg' : 'login';
+      renderAccount();
+    }));
+    const swap = document.getElementById('accSwap');
+    if (swap) swap.addEventListener('click', (e) => {
+      e.preventDefault();
+      accMode = accMode === 'reg' ? 'login' : 'reg';
+      renderAccount();
+    });
+    const forgot = document.getElementById('accForgot');
+    if (forgot) forgot.addEventListener('click', (e) => {
+      e.preventDefault();
+      const em = email();
+      if (!em) { toast('اكتب إيميلك الأول'); return; }
+      A.resetPassword(em);
+    });
+    const go = document.getElementById('accGo');
+    if (go) go.addEventListener('click', () => {
+      const em = email(), pw = pass();
+      if (!em) { toast('اكتب الإيميل'); return; }
+      if (!pw) { toast('اكتب الباسورد'); return; }
+      if (accMode === 'reg') A.signUp(em, pw); else A.signIn(em, pw);
+    });
+  }
+
+  function bindAccProfile() {
+    const A = window.VHAuth;
+    const s = document.getElementById('accSync');
+    if (s) s.addEventListener('click', () => A.syncNow());
+    const o = document.getElementById('accOut');
+    if (o) o.addEventListener('click', () => A.signOut());
+    const r = document.getElementById('accReset');
+    if (r) r.addEventListener('click', () => { accConfirmReset = true; renderAccount(); });
+    const no = document.getElementById('accResetNo');
+    if (no) no.addEventListener('click', () => { accConfirmReset = false; renderAccount(); });
+    const yes = document.getElementById('accResetYes');
+    if (yes) yes.addEventListener('click', () => { accConfirmReset = false; A.resetApp(); });
+  }
+
+  function accRecoveryHTML(s) {
+    return `<div class="wrap"><section class="panel acc-card">
+      <h1>باسورد جديد</h1>
+      <p class="acc-dim">اختار باسورد جديد لحسابك، وبعدها هترجع لحسابك على طول.</p>
+      <label class="acc-lbl" for="accNewPass">الباسورد الجديد</label>
+      <input id="accNewPass" type="password" dir="ltr" autocomplete="new-password" placeholder="٦ حروف على الأقل">
+      <label class="acc-lbl" for="accNewPass2">تأكيد الباسورد</label>
+      <input id="accNewPass2" type="password" dir="ltr" autocomplete="new-password" placeholder="اكتبه تاني">
+      ${s.error ? `<p class="acc-err">${esc(s.error)}</p>` : ''}
+      ${s.note ? `<p class="acc-note">${esc(s.note)}</p>` : ''}
+      <button class="btn acc-go" type="button" id="accSavePass"${s.busy ? ' disabled' : ''}>${s.busy ? 'لحظة…' : 'احفظ الباسورد'}</button>
+      <p class="acc-fine"><a href="#" id="accCancelRec">إلغاء</a></p>
+    </section></div>`;
+  }
+
+  function bindAccRecovery() {
+    const A = window.VHAuth;
+    const btn = document.getElementById('accSavePass');
+    if (btn) btn.addEventListener('click', () => {
+      const a = document.getElementById('accNewPass');
+      const b = document.getElementById('accNewPass2');
+      const p1 = a ? a.value : '', p2 = b ? b.value : '';
+      if (!p1 || p1.length < 6) { toast('الباسورد ٦ حروف على الأقل'); return; }
+      if (p1 !== p2) { toast('الباسوردين مش زي بعض'); return; }
+      A.updatePassword(p1);
+    });
+    const c = document.getElementById('accCancelRec');
+    if (c) c.addEventListener('click', (e) => { e.preventDefault(); A.cancelRecovery(); });
+  }
+
+  function renderAccount() {
+    const A = window.VHAuth;
+    if (accOff) { try { accOff(); } catch (e) {} accOff = null; }
+    if (!A) {
+      app.innerHTML = `<div class="wrap"><section class="panel acc-card">
+        <h1>الحساب</h1>
+        <p class="acc-dim">مكتبة الحساب لسه ما اتحمّلتش. اعمل تحديث للصفحة وجرّب تاني.</p>
+      </section></div>`;
+      return;
+    }
+    if (!A.isEnabled()) {
+      app.innerHTML = `<div class="wrap"><section class="panel acc-card">
+        <h1>الحساب</h1>
+        <p class="acc-dim">الحسابات لسه مش مفعّلة على الموقع. محتاجين مفاتيح Supabase في <span dir="ltr">supabase-config.js</span> وهتلاقي هنا إنشاء حساب ودخول.</p>
+        <p class="acc-fine">دلوقتي تقدمك محفوظ على الجهاز ده.</p>
+      </section></div>`;
+      return;
+    }
+    const draw = () => {
+      const st = A.state();
+      if (st.recovery) { app.innerHTML = accRecoveryHTML(st); bindAccRecovery(); }
+      else if (!st.user) { app.innerHTML = accFormHTML(st); bindAccForm(); }
+      else { app.innerHTML = accProfileHTML(st); bindAccProfile(); }
+    };
+    accOff = A.onChange(draw);
+    draw();
+  }
+
   function buildNavMenu() {
     ensureNavCSS();
     const dd = document.getElementById('navDD');
@@ -2736,6 +2903,7 @@
         <a class="dd-item" href="#/favorites"><span class="dd-txt"><b>المفضلة</b><i>أدوات ومسارات حفظتها</i></span></a>
         <a class="dd-item" href="#/stats"><span class="dd-txt"><b>إحصائيات</b><i>أرقام الموقع لايف</i></span></a>
         <button class="dd-item dd-btn" type="button" id="ddInstall"><span class="dd-txt"><b>ثبّت الموقع</b><i>يشتغل بدون نت</i></span></button>
+        <a class="dd-item" href="#/account"><span class="dd-txt"><b>حسابي</b><i>دخول ومزامنة تقدمك</i></span></a>
         <a class="dd-item" href="#/about"><span class="dd-txt"><b>من أنا</b><i>الشهادات والبورتفوليو</i></span></a>
         <button class="dd-item dd-btn" type="button" id="ddSettings"><span class="dd-txt"><b>إعدادات المساعد</b><i>مفتاح Gemini</i></span></button>
       </div>`;
@@ -3413,6 +3581,10 @@
       title = 'الموقع بالأرقام — ' + SITE_NAME;
       desc = 'أرقام الموقع بتتحسب لايف من الداتا: المجالات والمراحل والخطوات والكورسات والكتب والأدوات والقوالب.';
       ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    } else if (parts[0] === 'account') {
+      title = 'حسابي · ' + SITE_NAME;
+      desc = 'حسابك على VoltHub: تقدمك وملاحظاتك ومفضلتك محفوظين ومتزامنين على كل أجهزتك.';
+      ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
     } else if (parts[0] === 'about') {
       title = 'من أنا — ' + SITE_NAME;
       desc = 'الشهادات والبورتفوليو، وطريقة عمل الموقع ومصادره.';
@@ -3836,7 +4008,7 @@
         <section class="field-head">
           <a class="back" href="#/">→ كل المجالات</a>
           <h1 class="fh-title">المفضلة</h1>
-          <p class="fh-sub">كل أداة أو مسار حفظته، محفوظ على جهازك انت بس.</p>
+          <p class="fh-sub">كل أداة أو مسار حفظته، محفوظ على جهازك.</p>
         </section>
         <div class="sec-head">
           <h2>${rows.length ? rows.length + ' عنصر محفوظ' : 'لسه مفيش حاجة محفوظة'}</h2>
@@ -3929,7 +4101,7 @@
         <section class="field-head">
           <a class="back" href="#/">→ كل المجالات</a>
           <h1 class="fh-title">التحديات</h1>
-          <p class="fh-sub">تحدي ٧ أيام لكل مجال: خطوة كل يوم. تقدمك محفوظ على جهازك انت بس.</p>
+          <p class="fh-sub">تحدي ٧ أيام لكل مجال: خطوة كل يوم. تقدمك محفوظ على جهازك.</p>
           <div class="chal-sum">
             <span><b dir="ltr">${allPts}</b> نقطة</span>
             <span><b dir="ltr">${doneFields}</b> مجال مكتمل</span>
@@ -4345,6 +4517,8 @@
       renderStats();
     } else if (parts[0] === 'plan') {
       renderPlan();
+    } else if (parts[0] === 'account') {
+      renderAccount();
     } else if (parts[0] === 'favorites') {
       renderFavorites();
     } else if (parts[0] === 'challenges') {
@@ -4396,6 +4570,7 @@
       nav.insertBefore(am, plan || null);
     })();
     ensurePWAHead();
+    if (window.VHAuth) { try { VHAuth.init(); } catch (e) {} }
     registerSW();
     buildNavMenu();
     buildAIFab();
