@@ -20,19 +20,36 @@ const TYPES = {
   11: { n: 'ثلج', t: [12, 13, 2] },
   12: { n: 'ترابيزة', t: [14, 15, 8] },
   13: { n: 'خشب أبيض', t: [22, 21, 22] },
-  14: { n: 'خام حديد', t: [23, 23, 23] }
+  14: { n: 'خام حديد', t: [23, 23, 23] },
+  15: { n: 'خام نحاس', t: [24, 24, 24] },
+  16: { n: 'خام دهب', t: [25, 25, 25] },
+  17: { n: 'خام ردستون', t: [26, 26, 26] },
+  18: { n: 'خام لازورد', t: [27, 27, 27] },
+  19: { n: 'خام زمرد', t: [28, 28, 28] },
+  20: { n: 'خام ألماس', t: [29, 29, 29] },
+  21: { n: 'زلط', t: [30, 30, 30] },
+  22: { n: 'طين', t: [31, 31, 31] },
+  23: { n: 'صوف', t: [32, 32, 32] }
 };
 /* أدوات (مش بتتحط): 20 فأس خشب، 21 سيف خشب، 22 فأس حجر، 23 سيف حجر، 30 تفاحة */
 const KIND_N = { pick: 'معول', axe: 'فأس', sword: 'سيف', shovel: 'مجرفة', hoe: 'معزقة' };
-const TIER_N = ['', 'خشب', 'حجر', 'حديد'];
-const TIER_C = ['', '#b07a42', '#8d8d96', '#dfe4ec'];
-const TIER_SPD = [1, 1.7, 3.2, 5.4];
-const TIER_DMG = { sword: [0, 4, 5, 6], axe: [0, 3, 4, 5], pick: [0, 2, 3, 4], shovel: [0, 1.5, 2, 2.5], hoe: [0, 1, 1.5, 2] };
+const TIER_N = ['', 'خشب', 'حجر', 'حديد', 'ألماس'];
+const TIER_C = ['', '#b07a42', '#8d8d96', '#dfe4ec', '#7ef0f5'];
+const TIER_SPD = [1, 1.7, 3.2, 5.4, 8.5];
+const TIER_DMG = { sword: [0, 4, 5, 6, 9], axe: [0, 3, 4, 5, 7], pick: [0, 2, 3, 4, 6], shovel: [0, 1.5, 2, 2.5, 4], hoe: [0, 1, 1.5, 2, 3] };
+const DUR_TOOL = [0, 60, 130, 260, 900];
+const DUR_ARM = [0, 90, 190, 380];
 const TOOLS = {};
-['pick', 'axe', 'sword', 'shovel', 'hoe'].forEach((k, i) => { for (let t = 1; t <= 3; t++) TOOLS[40 + (t - 1) * 5 + i] = { k, tier: t }; });
+['pick', 'axe', 'sword', 'shovel', 'hoe'].forEach((k, i) => { for (let t = 1; t <= 4; t++) TOOLS[40 + (t - 1) * 5 + i] = { k, tier: t }; });
 const ITEMS = {};
 for (const id in TOOLS) ITEMS[id] = KIND_N[TOOLS[id].k] + ' ' + TIER_N[TOOLS[id].tier];
 ITEMS[30] = 'تفاحة'; ITEMS[31] = 'عصاية'; ITEMS[35] = 'حديد';
+ITEMS[32] = 'زمرد'; ITEMS[33] = 'ألماس'; ITEMS[34] = 'لازورد'; ITEMS[36] = 'نحاس'; ITEMS[37] = 'دهب'; ITEMS[38] = 'ردستون';
+const ARM_SLOT = ['خوذة', 'درع', 'بنطلون', 'جزمة'];
+const ARM_MAT = ['', 'نحاس', 'حديد', 'ألماس'];
+const ARM_PTS = [0, 2, 4, 7];
+const ARMOUR = {};
+for (let t = 1; t <= 3; t++) for (let s = 0; s < 4; s++) { const id = 60 + (t - 1) * 4 + s; ARMOUR[id] = { s, t, p: ARM_PTS[t], n: ARM_SLOT[s] + ' ' + ARM_MAT[t] }; ITEMS[id] = ARMOUR[id].n; }
 const iconCache = {};
 function iconFor(t) {
   if (iconCache[t]) return iconCache[t];
@@ -49,12 +66,30 @@ function iconFor(t) {
     if (tl.k === 'shovel') { P(8, 2, 5, 5, head); P(7, 7, 7, 1, wood); }
     if (tl.k === 'hoe') { P(6, 2, 8, 2, head); P(6, 4, 2, 2, head); }
   } else if (t === 31) { for (let i = 0; i < 8; i++) P(5 + i, 10 - i, 1, 1, '#8a5f33'); }
-  else if (t === 35) { P(4, 8, 9, 5, '#c9d2e0'); P(5, 9, 7, 2, '#eef3fa'); }
+  else if (t === 35 || t === 36 || t === 37) {
+    const c = t === 35 ? ['#c9d2e0', '#eef3fa'] : t === 36 ? ['#c8702e', '#f0a05a'] : ['#e0b020', '#ffe07a'];
+    P(4, 8, 9, 5, c[0]); P(5, 9, 7, 2, c[1]);
+  }
+  else if (t === 32 || t === 33 || t === 34) {
+    const c = t === 32 ? '#2fbf71' : t === 33 ? '#7ef0f5' : '#3b6ce8';
+    P(6, 4, 4, 2, c); P(5, 6, 6, 3, c); P(4, 9, 8, 2, c); P(6, 11, 4, 2, c);
+  }
+  else if (t === 38) { P(4, 10, 8, 3, '#e03a3a'); P(6, 7, 2, 3, '#ff6a6a'); P(10, 8, 2, 2, '#ff6a6a'); }
+  else if (ARMOUR[t]) {
+    const a = ARMOUR[t], c = TIER_C[a.t], d = 'rgba(0,0,0,.45)';
+    if (a.s === 0) { P(4, 4, 8, 3, c); P(3, 7, 2, 5, c); P(11, 7, 2, 5, c); P(5, 7, 6, 2, d); }
+    if (a.s === 1) { P(4, 4, 8, 2, c); P(3, 6, 10, 7, c); P(6, 7, 4, 4, d); }
+    if (a.s === 2) { P(4, 3, 8, 3, c); P(4, 6, 3, 8, c); P(9, 6, 3, 8, c); P(7, 7, 2, 5, d); }
+    if (a.s === 3) { P(3, 8, 4, 5, c); P(9, 8, 4, 5, c); P(3, 12, 4, 2, d); P(9, 12, 4, 2, d); }
+  }
   else if (t === 30) { g.fillStyle = '#d33a3a'; g.beginPath(); g.arc(16, 20, 8, 0, 7); g.fill(); g.fillStyle = '#5b3a1c'; g.fillRect(15, 6, 2, 5); g.fillStyle = '#6bbf3f'; g.fillRect(17, 7, 6, 4); }
   return (iconCache[t] = c.toDataURL());
 }
-const HARD = { 1: 0.6, 2: 0.5, 3: 2.6, 4: 1.5, 5: 0.25, 6: 0.5, 7: 1.4, 8: 0.35, 9: 2.4, 10: 1.0, 11: 0.4, 12: 1.4, 13: 1.4, 14: 3.4 };
-const DROP = { 1: 2, 3: 3, 14: 35 }; /* العشب بيدّي تراب */
+const HARD = { 1: 0.6, 2: 0.5, 3: 2.6, 4: 1.5, 5: 0.25, 6: 0.5, 7: 1.4, 8: 0.35, 9: 2.4, 10: 1.0, 11: 0.4, 12: 1.4, 13: 1.4, 14: 3.4, 15: 3.6, 16: 3.8, 17: 3.4, 18: 3.4, 19: 3.8, 20: 4.6, 21: 0.7, 22: 0.6, 23: 0.8 };
+const DROP = { 1: 2, 3: 3, 14: 35, 15: 36, 16: 37, 17: 38, 18: 34, 19: 32, 20: 33 }; /* العشب بيدّي تراب */
+const ORE_REQ = { 14: 2, 15: 2, 16: 3, 17: 3, 18: 3, 19: 3, 20: 4 };
+const rh = (a, b) => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };
+const ORE_BAND = [[15, 8, 26, 0.030], [14, 4, 22, 0.020], [18, 3, 18, 0.010], [17, 1, 15, 0.012], [16, 2, 13, 0.009], [19, 1, 12, 0.006], [20, 1, 10, 0.005]];
 const HOT = [1, 2, 3, 4, 6, 7, 9, 8, 10];
 
 /* ---------- عالم ---------- */
@@ -110,9 +145,16 @@ function generate() {
     for (let y = 0; y <= h; y++) {
       let t = 3;
       if (y === h) t = beach ? 6 : (h > 19 ? 11 : 1);
+      if (y === h && beach && hash(x * 5 + 3, z * 11 + 7) > 0.74) t = 22;
       else if (y > h - 3) t = beach ? 6 : 2;
       else if (h <= SEA + 3 && y > h - 5) t = 6;
-      if (t === 3 && y < h - 3 && y > 1 && hash(x * 31 + y * 7, z * 17 + y * 3) > 0.982) t = 14;
+      if (t === 3 && y < h - 3 && y > 1) {
+        for (let bi = 0; bi < ORE_BAND.length; bi++) {
+          const b = ORE_BAND[bi];
+          if (y >= b[1] && y <= b[2] && rh(x + b[0] * 17.3, z * 1.7 + y * 3.1 + b[0] * 5.7) < b[3]) { t = b[0]; break; }
+        }
+        if (t === 3 && y > h - 6 && hash(x * 13 + z * 29, y * 7 + 3) > 0.94) t = 21;
+      }
       set(x, y, z, t);
     }
     /* أشجار */
@@ -233,6 +275,24 @@ tile(23, (x, y, n, m) => {
   const ore = (Math.hypot(x - 4, y - 4) < 2.3) || (Math.hypot(x - 11, y - 6) < 2) || (Math.hypot(x - 6, y - 11) < 2.1) || (Math.hypot(x - 12, y - 12) < 1.6);
   return ore ? mix([206, 160, 116], 0.85 + n * 0.3) : stoneC(n);
 });
+/* خام نحاس (٢٤) */
+tile(24, (x, y, n, m) => { const o = (Math.hypot(x - 4, y - 4) < 2.2) || (Math.hypot(x - 11, y - 7) < 2.1) || (Math.hypot(x - 6, y - 12) < 1.9) || (Math.hypot(x - 12, y - 12) < 1.5); return o ? mix([206, 120, 62], 0.85 + n * 0.3) : stoneC(n); });
+/* خام دهب (٢٥) */
+tile(25, (x, y, n) => { const o = (Math.hypot(x - 4, y - 5) < 2.2) || (Math.hypot(x - 11, y - 4) < 1.9) || (Math.hypot(x - 7, y - 11) < 2.2) || (Math.hypot(x - 12, y - 12) < 1.5); return o ? mix([240, 200, 60], 0.85 + n * 0.3) : stoneC(n); });
+/* خام ردستون (٢٦) */
+tile(26, (x, y, n) => { const o = (Math.hypot(x - 3, y - 5) < 1.9) || (Math.hypot(x - 10, y - 3) < 1.8) || (Math.hypot(x - 6, y - 11) < 2.1) || (Math.hypot(x - 12, y - 9) < 1.8); return o ? mix([200, 40, 44], 0.85 + n * 0.35) : stoneC(n); });
+/* خام لازورد (٢٧) */
+tile(27, (x, y, n) => { const o = (Math.hypot(x - 5, y - 4) < 2) || (Math.hypot(x - 11, y - 6) < 1.9) || (Math.hypot(x - 5, y - 11) < 1.8) || (Math.hypot(x - 12, y - 12) < 1.6); return o ? mix([56, 96, 220], 0.85 + n * 0.3) : stoneC(n); });
+/* خام زمرد (٢٨) */
+tile(28, (x, y, n) => { const o = (Math.hypot(x - 5, y - 5) < 1.9) || (Math.hypot(x - 11, y - 9) < 1.8) || (Math.hypot(x - 8, y - 12) < 1.5); return o ? mix([48, 190, 110], 0.85 + n * 0.3) : stoneC(n); });
+/* خام ألماس (٢٩) */
+tile(29, (x, y, n) => { const o = (Math.hypot(x - 5, y - 4) < 1.9) || (Math.hypot(x - 11, y - 8) < 1.9) || (Math.hypot(x - 7, y - 12) < 1.5); return o ? mix([120, 240, 245], 0.85 + n * 0.25) : stoneC(n); });
+/* زلط (٣٠) */
+tile(30, (x, y, n, m) => { const p = ((x + y) % 5 === 0) || m > 0.86; return mix(p ? [128, 126, 120] : [150, 148, 142], 0.8 + n * 0.4); });
+/* طين (٣١) */
+tile(31, (x, y, n) => mix([158, 158, 172], 0.9 + n * 0.18));
+/* صوف (٣٢) */
+tile(32, (x, y, n, m) => { const k = (x % 3 === 0 && y % 3 === 1) || m > 0.9; return mix(k ? [226, 226, 232] : [244, 244, 250], 0.94 + n * 0.1); });
 const atlasTex = new THREE.CanvasTexture(atlasCv);
 atlasTex.magFilter = THREE.NearestFilter; atlasTex.minFilter = THREE.NearestFilter; atlasTex.generateMipmaps = false;
 atlasTex.colorSpace = THREE.SRGBColorSpace;
@@ -669,6 +729,7 @@ function pick(i) {
   sel = i; [...hb.children].forEach((c, j) => c.classList.toggle('on', j === i));
   const t = SLOTS[i];
   if (hbName) { hbName.textContent = t ? (TYPES[t] ? TYPES[t].n : (ITEMS[t] || '')) : ''; hbName.style.opacity = t ? 1 : 0; }
+  if (typeof updGear === 'function') updGear();
 }
 const inv = {};
 function selType() { return SLOTS[sel] || 0; }
@@ -708,12 +769,13 @@ function hint(msg) {
 
 /* ---------- قطع بتقع على الأرض وتنجذب للاعب ---------- */
 const drops = [];
-function spawnDrop(t, x, y, z) {
-  if (!TYPES[t] || MODE !== 'surv') { give(t, 1); return; }
+function spawnDrop(t, x, y, z, vis) {
+  const vt = TYPES[vis] ? vis : (TYPES[t] ? t : 0);
+  if (!vt || MODE !== 'surv') { give(t, 1); return; }
   if (drops.length > 60) { give(t, 1); return; }
   let gy = y;
   for (let i = 0; i < 6 && !get(x, gy - 1, z) && gy > 1; i++) gy--;
-  const m = new THREE.Mesh(blockCubeGeo(t), dropMat);
+  const m = new THREE.Mesh(blockCubeGeo(vt), dropMat);
   m.scale.setScalar(0.85);
   m.position.set(x + 0.5, y + 0.62, z + 0.5);
   m.rotation.set(0.25, Math.random() * 6.28, 0.15);
@@ -771,7 +833,7 @@ const ENEMY_CAP = 4;
 function activeItem() { return SLOTS[sel] || 0; }
 function toolLevel() { const t = TOOLS[activeItem()]; return t ? t.tier : 0; }
 function swordDmg() { const t = TOOLS[activeItem()]; if (!t) return 2; return TIER_DMG[t.k][t.tier] || 2; }
-const BCLASS = { 1: 'shovel', 2: 'shovel', 6: 'shovel', 11: 'shovel', 3: 'pick', 9: 'pick', 10: 'pick', 14: 'pick', 4: 'axe', 5: 'axe', 7: 'axe', 12: 'axe', 13: 'axe' };
+const BCLASS = { 1: 'shovel', 2: 'shovel', 6: 'shovel', 11: 'shovel', 21: 'shovel', 22: 'shovel', 3: 'pick', 9: 'pick', 10: 'pick', 14: 'pick', 15: 'pick', 16: 'pick', 17: 'pick', 18: 'pick', 19: 'pick', 20: 'pick', 4: 'axe', 5: 'axe', 7: 'axe', 12: 'axe', 13: 'axe' };
 function mineSpeed(bt) {
   const t = TOOLS[activeItem()]; if (!t) return 1;
   const cls = BCLASS[bt];
@@ -782,12 +844,13 @@ function mineSpeed(bt) {
 function setupMode() {
   const surv = MODE === 'surv';
   $('survhud').hidden = !surv; $('bCraft').hidden = !surv; $('clock').hidden = !surv;
+  if (typeof updGear === 'function') updGear();
   document.body.classList.toggle('surv', surv);
   for (const e of enemies) scene.remove(e.g); enemies.length = 0;
   for (const k in inv) delete inv[k];
   hp = 20; tod = 0.08; dayN = 1; mineBar(0); closeCraft();
   if (surv) {
-    try { const st = JSON.parse(localStorage.getItem(SAVE_STATE) || 'null'); if (st) { const old = st.inv || {}; for (const o in old) { const m = { 20: 41, 21: 42, 22: 46, 23: 47 }[o]; const k = m || o; inv[k] = (inv[k] || 0) + old[o]; } hp = st.hp || 20; tod = st.tod || 0.08; dayN = st.day || 1; if (st.p) { P.x = st.p[0]; P.y = st.p[1]; P.z = st.p[2]; } } } catch (e) {}
+    try { const st = JSON.parse(localStorage.getItem(SAVE_STATE) || 'null'); if (st) { const old = st.inv || {}; for (const o in old) { const m = { 20: 41, 21: 42, 22: 46, 23: 47 }[o]; const k = m || o; inv[k] = (inv[k] || 0) + old[o]; } hp = st.hp || 20; tod = st.tod || 0.08; dayN = st.day || 1; if (st.p) { P.x = st.p[0]; P.y = st.p[1]; P.z = st.p[2]; } if (st.d) for (const k in st.d) dura[k] = st.d[k]; if (st.a) armour = st.a.slice(0, 4); } } catch (e) {}
     if (!(P.y > 0) || !st0()) { P.x = W / 2 + .5; P.z = D / 2 + .5; P.y = height(Math.floor(P.x), Math.floor(P.z)) + 3; }
     applyLight(true);
   } else { applyLight(false); }
@@ -796,11 +859,11 @@ function setupMode() {
   rebuildSlots(); drawHearts(); updClock();
 }
 function st0() { try { return !!localStorage.getItem(SAVE_STATE); } catch (e) { return false; } }
-function saveState() { if (MODE !== 'surv') return; try { localStorage.setItem(SAVE_STATE, JSON.stringify({ inv, hp, tod, day: dayN, p: [P.x, P.y, P.z] })); } catch (e) {} }
+function saveState() { if (MODE !== 'surv') return; try { localStorage.setItem(SAVE_STATE, JSON.stringify({ inv, hp, tod, day: dayN, p: [P.x, P.y, P.z], d: dura, a: armour })); } catch (e) {} }
 function rebuildSlots() {
   if (MODE !== 'surv') { SLOTS = HOT.slice(); renderHotbar(); return; }
   const cur = SLOTS[sel];
-  SLOTS = Object.keys(TYPES).map(Number).concat(Object.keys(TOOLS).map(Number)).filter(t => inv[t] > 0).slice(0, 9);
+  SLOTS = Object.keys(TYPES).map(Number).concat(Object.keys(TOOLS).map(Number)).concat(Object.keys(ARMOUR).map(Number)).filter(t => inv[t] > 0).slice(0, 9);
   const ni = SLOTS.indexOf(cur); if (ni >= 0) sel = ni;
   renderHotbar(); renderCraft();
 }
@@ -902,12 +965,65 @@ function hitEnemy() {
   const r = ray(); if (r) { const bd = Math.hypot(r.x + .5 - o.x, r.y + .5 - o.y, r.z + .5 - o.z); if (bd < bt - 0.6) return false; }
   if (atkCd > 0) return true;
   atkCd = 0.4; best.hp -= swordDmg(); best.hit = 0.25;
+  { const aw = activeItem(); if (TOOLS[aw]) useDur(aw, 1); }
   const dx = best.x - P.x, dz = best.z - P.z, L = Math.hypot(dx, dz) || 1; best.vx = dx / L * 6; best.vz = dz / L * 6; best.vy = 4;
   SND.brk(); handSwing(); if (best.hp <= 0) killEnemy(best, true);
   return true;
 }
+const dura = {};
+let armour = [0, 0, 0, 0];
+function maxDur(id) { const t = TOOLS[id]; if (t) return DUR_TOOL[t.tier]; const a = ARMOUR[id]; if (a) return DUR_ARM[a.t]; return 0; }
+function durOf(id) { if (!(id in dura)) dura[id] = maxDur(id); return dura[id]; }
+function armourPts() { let p = 0; for (const id of armour) if (id) p += ARMOUR[id].p; return p; }
+function updGear() {
+  const Q = id => document.getElementById(id);
+  const g = Q('gear'); if (!g) return;
+  g.hidden = MODE !== 'surv';
+  if (MODE !== 'surv') return;
+  const row = Q('armrow'); if (!row) return;
+  let o = '';
+  for (let i = 0; i < 4; i++) {
+    const id = armour[i];
+    if (!id) { o += '<div class="arm"><i></i><b>-</b></div>'; continue; }
+    const p = Math.max(0, Math.round(durOf(id) / maxDur(id) * 100));
+    o += '<div class="arm' + (p < 25 ? ' low' : '') + '" title="' + nm(id) + '"><i style="background-image:url(' + iconFor(id) + ')"></i><b>' + p + '%</b></div>';
+  }
+  row.innerHTML = o;
+  const w = Q('durwrap'), a = activeItem();
+  if (w && a && TOOLS[a]) {
+    const p = Math.max(0, Math.round(durOf(a) / maxDur(a) * 100));
+    w.classList.add('on');
+    const bar = Q('durbar');
+    bar.style.width = p + '%';
+    bar.style.background = p > 50 ? '#3ddc84' : p > 20 ? '#ffc94a' : '#ff5b5b';
+    Q('durnum').textContent = nm(a) + ' · ' + p + '%';
+  } else if (w) w.classList.remove('on');
+}
+function useDur(id, n) {
+  if (!TOOLS[id]) return;
+  const m = maxDur(id); dura[id] = durOf(id) - n;
+  if (dura[id] <= 0) {
+    if (inv[id] > 0) { inv[id]--; if (inv[id] <= 0) delete inv[id]; }
+    dura[id] = m;
+    SND.brk(); hint(nm(id) + ' اتكسر — اعمل واحد جديد');
+    rebuildSlots(); renderInv();
+  }
+  updGear();
+}
+function wearArmour() {
+  for (let i = 0; i < 4; i++) {
+    const id = armour[i]; if (!id) continue;
+    dura[id] = durOf(id) - 1;
+    if (dura[id] <= 0) { armour[i] = 0; dura[id] = maxDur(id); hint(nm(id) + ' اتكسر واتشال'); }
+  }
+  updGear();
+}
 function damage(n) {
-  if (hp <= 0) return; hp = Math.max(0, hp - n); hurtT = 0.25; regenT = 0; SND.hurt(); drawHearts();
+  if (hp <= 0) return;
+  const red = Math.min(0.75, armourPts() * 0.028);
+  const real = Math.max(1, Math.round(n * (1 - red)));
+  if (armourPts() > 0) wearArmour();
+  hp = Math.max(0, hp - real); hurtT = 0.25; regenT = 0; SND.hurt(); drawHearts();
   const v = $('vig'); v.style.opacity = 0.9; setTimeout(() => { v.style.opacity = 0; }, 220);
   if (hp <= 0) die();
 }
@@ -957,9 +1073,12 @@ function survStep(dt) {
       const need = HARD[t] || 1; mineBar(Math.min(1, mineT / need));
       if ((fr & 7) === 0) SND.step();
       if (mineT >= need) {
+        const req = ORE_REQ[t] || 0, lvl = toolLevel();
         edit(r.x, r.y, r.z, AIR); SND.brk(); handSwing(); mineT = 0; mineKey = ''; mineBar(0);
-        spawnDrop(DROP[t] || t, r.x, r.y, r.z);
+        if (req && lvl < req) hint('محتاج ' + KIND_N.pick + ' ' + TIER_N[req] + ' عشان تاخد ' + nm(t));
+        else spawnDrop(DROP[t] || t, r.x, r.y, r.z, t);
         if (t === 5 && Math.random() < 0.18) give(30, 1);
+        const aw = activeItem(); if (TOOLS[aw]) useDur(aw, 1);
       }
     } else { mineKey = ''; mineT = 0; mineBar(0); }
   }
@@ -994,8 +1113,26 @@ const RECIPES = [
   { n: 'فأس حديد', out: [51, 1], p: ['AA', 'AB', '.B'], k: { A: 35, B: 31 }, table: true },
   { n: 'سيف حديد', out: [52, 1], p: ['A', 'A', 'B'], k: { A: 35, B: 31 }, table: true },
   { n: 'مجرفة حديد', out: [53, 1], p: ['A', 'B', 'B'], k: { A: 35, B: 31 }, table: true },
-  { n: 'معزقة حديد', out: [54, 1], p: ['AA', '.B', '.B'], k: { A: 35, B: 31 }, table: true }
+  { n: 'معزقة حديد', out: [54, 1], p: ['AA', '.B', '.B'], k: { A: 35, B: 31 }, table: true },
+  { n: 'معول ألماس', out: [55, 1], p: ['AAA', '.B.', '.B.'], k: { A: 33, B: 31 }, table: true },
+  { n: 'فأس ألماس', out: [56, 1], p: ['AA', 'AB', '.B'], k: { A: 33, B: 31 }, table: true },
+  { n: 'سيف ألماس', out: [57, 1], p: ['A', 'A', 'B'], k: { A: 33, B: 31 }, table: true },
+  { n: 'مجرفة ألماس', out: [58, 1], p: ['A', 'B', 'B'], k: { A: 33, B: 31 }, table: true },
+  { n: 'معزقة ألماس', out: [59, 1], p: ['AA', '.B', '.B'], k: { A: 33, B: 31 }, table: true },
+  { n: 'صوف ×٤', out: [23, 4], s: { 5: 4 } },
+  { n: 'زلط ×٢', out: [21, 2], s: { 3: 1, 2: 1 } },
+  { n: 'طين ×٢', out: [22, 2], s: { 2: 2, 6: 2 } }
 ];
+/* دروع: خوذة/درع/بنطلون/جزمة لكل مادة */
+[[36, 1], [35, 2], [33, 3]].forEach(([mat, tier]) => {
+  const b = 60 + (tier - 1) * 4;
+  RECIPES.push(
+    { n: 'خوذة ' + ARM_MAT[tier], out: [b, 1], p: ['AAA', 'A.A'], k: { A: mat }, table: true },
+    { n: 'درع ' + ARM_MAT[tier], out: [b + 1, 1], p: ['A.A', 'AAA', 'AAA'], k: { A: mat }, table: true },
+    { n: 'بنطلون ' + ARM_MAT[tier], out: [b + 2, 1], p: ['AAA', 'A.A', 'A.A'], k: { A: mat }, table: true },
+    { n: 'جزمة ' + ARM_MAT[tier], out: [b + 3, 1], p: ['A.A', 'A.A'], k: { A: mat }, table: true }
+  );
+});
 const nm = t => (TYPES[t] ? TYPES[t].n : ITEMS[t] || '');
 function nearTable() { const x = Math.floor(P.x), y = Math.floor(P.y), z = Math.floor(P.z); for (let dx = -5; dx <= 5; dx++) for (let dy = -3; dy <= 3; dy++) for (let dz = -5; dz <= 5; dz++) if (get(x + dx, y + dy, z + dz) === 12) return true; return false; }
 let GRID = new Array(9).fill(null), HAND = null, invOpen = false;
@@ -1035,6 +1172,13 @@ function slotEl(t, n, cls) {
 }
 function putBack(x) { if (x) inv[x.t] = (inv[x.t] || 0) + x.n; }
 function clickInv(t) {
+  if (ARMOUR[t] && !HAND) {
+    const s = ARMOUR[t].s, old = armour[s];
+    inv[t]--; if (inv[t] <= 0) delete inv[t];
+    armour[s] = t; durOf(t);
+    if (old) { inv[old] = (inv[old] || 0) + 1; }
+    SND.pick(); rebuildSlots(); renderInv(); updGear(); return;
+  }
   if (!HAND) { const n = Math.min(64, inv[t] || 0); if (n <= 0) return; HAND = { t, n }; inv[t] -= n; if (inv[t] <= 0) delete inv[t]; }
   else if (HAND.t === t) { inv[t] = (inv[t] || 0) + HAND.n; HAND = null; }
   else return;
@@ -1072,6 +1216,17 @@ function renderInv() {
     out.classList.add('on');
   }
   out.onpointerdown = ev => { ev.preventDefault(); ev.stopPropagation(); doCraft(r, nt); };
+  const ar = $('iarm');
+  if (ar) {
+    ar.innerHTML = '';
+    for (let i = 0; i < 4; i++) {
+      const id = armour[i], d = slotEl(id || 0, 0, id ? 'on' : '');
+      if (id) { const e = document.createElement('em'); e.textContent = Math.max(0, Math.round(durOf(id) / maxDur(id) * 100)) + '%'; d.appendChild(e); }
+      d.title = id ? nm(id) : ARM_SLOT[i] + ' (فاضي)';
+      d.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); if (!armour[i]) return; const id2 = armour[i]; armour[i] = 0; inv[id2] = (inv[id2] || 0) + 1; SND.pick(); rebuildSlots(); renderInv(); updGear(); });
+      ar.appendChild(d);
+    }
+  }
   const gr = $('igrid'); gr.innerHTML = '';
   const items = Object.keys(inv).map(Number).filter(t => inv[t] > 0);
   let shown = 0;
@@ -1225,41 +1380,65 @@ function applySet(quiet) {
 }
 
 /* ================= موديل اللاعب ================= */
-function charMats(colors, tex) {
-  const m = c => tex ? new THREE.MeshBasicMaterial({ map: tex }) : new THREE.MeshBasicMaterial({ color: new THREE.Color(c) });
-  return m;
+/* أوجه السكن في تخطيط 64×64 */
+const SKF = {
+  head: { r: [0, 8], l: [16, 8], t: [8, 0], b: [16, 0], f: [8, 8], k: [24, 8], w: 8, h: 8 },
+  body: { r: [16, 20], l: [28, 20], t: [20, 16], b: [28, 16], f: [20, 20], k: [32, 20], w: 8, h: 12 },
+  armR: { r: [40, 20], l: [48, 20], t: [44, 16], b: [48, 16], f: [44, 20], k: [52, 20], w: 4, h: 12 },
+  armL: { r: [32, 52], l: [40, 52], t: [36, 48], b: [40, 48], f: [36, 52], k: [44, 52], w: 4, h: 12 },
+  legR: { r: [0, 20], l: [8, 20], t: [4, 16], b: [8, 16], f: [4, 20], k: [12, 20], w: 4, h: 12 },
+  legL: { r: [16, 52], l: [24, 52], t: [20, 48], b: [24, 48], f: [20, 52], k: [28, 52], w: 4, h: 12 }
+};
+let skinCv = null;
+function faceMat(cv, r, w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  g.drawImage(cv, r[0], r[1], w, h, 0, 0, w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.MeshBasicMaterial({ map: t });
 }
-function buildChar(colors, tex) {
-  const g = new THREE.Group(), mk = charMats(colors, tex);
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.52, 0.52), mk(colors.head)); head.position.y = 1.62;
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.64, 0.3), mk(colors.body)); body.position.y = 1.04;
+function partMats(cv, part) {
+  const d = SKF[part];
+  return [faceMat(cv, d.r, d.w, d.h), faceMat(cv, d.l, d.w, d.h), faceMat(cv, d.t, d.w, d.h), faceMat(cv, d.b, d.w, d.h), faceMat(cv, d.k, d.w, d.h), faceMat(cv, d.f, d.w, d.h)];
+}
+function partM(cv, part, color) {
+  return cv ? partMats(cv, part) : new THREE.MeshBasicMaterial({ color: new THREE.Color(color) });
+}
+function buildChar(colors, cv) {
+  const g = new THREE.Group();
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.52, 0.52), partM(cv, 'head', colors.head)); head.position.y = 1.62;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.64, 0.3), partM(cv, 'body', colors.body)); body.position.y = 1.04;
   const armG = new THREE.BoxGeometry(0.17, 0.6, 0.17); armG.translate(0, -0.3, 0);
-  const armL = new THREE.Mesh(armG, mk(colors.arms)); armL.position.set(-0.34, 1.32, 0);
-  const armR = new THREE.Mesh(armG, mk(colors.arms)); armR.position.set(0.34, 1.32, 0);
+  const armL = new THREE.Mesh(armG, partM(cv, 'armL', colors.arms)); armL.position.set(-0.34, 1.32, 0);
+  const armR = new THREE.Mesh(armG, partM(cv, 'armR', colors.arms)); armR.position.set(0.34, 1.32, 0);
   const legG = new THREE.BoxGeometry(0.2, 0.72, 0.2); legG.translate(0, -0.36, 0);
-  const legL = new THREE.Mesh(legG, mk(colors.legs)); legL.position.set(-0.13, 0.72, 0);
-  const legR = new THREE.Mesh(legG, mk(colors.legs)); legR.position.set(0.13, 0.72, 0);
+  const legL = new THREE.Mesh(legG, partM(cv, 'legL', colors.legs)); legL.position.set(-0.13, 0.72, 0);
+  const legR = new THREE.Mesh(legG, partM(cv, 'legR', colors.legs)); legR.position.set(0.13, 0.72, 0);
   const eG = new THREE.BoxGeometry(0.1, 0.1, 0.02), eM = new THREE.MeshBasicMaterial({ color: 0x191826 });
   const e1 = new THREE.Mesh(eG, eM); e1.position.set(-0.12, 1.68, -0.27);
   const e2 = new THREE.Mesh(eG, eM); e2.position.set(0.12, 1.68, -0.27);
+  e1.visible = e2.visible = !cv;
   g.add(head, body, armL, armR, legL, legR, e1, e2);
-  g.userData = { head, body, armL, armR, legL, legR, e1, e2, colors, tex };
+  g.userData = { head, body, armL, armR, legL, legR, e1, e2, colors, cv };
   return g;
 }
 const playerModel = buildChar({ head: '#e9b98d', body: '#00b6c9', arms: '#e9b98d', legs: '#3a3752' }, null);
 playerModel.visible = false; scene.add(playerModel);
 let walkT = 0;
-function applySkinTo(g, colors, tex) {
+function applySkinTo(g, colors, cv) {
   const u = g.userData;
-  const set = (m, c) => {
-    if (tex) { m.material.map = tex; m.material.color.set(0xffffff); }
-    else { m.material.map = null; m.material.color.set(c); }
-    m.material.needsUpdate = true;
+  const set = (m, part, c) => {
+    if (Array.isArray(m.material)) m.material.forEach(x => { if (x.map) x.map.dispose(); x.dispose(); });
+    else m.material.dispose();
+    m.material = partM(cv, part, c);
   };
-  set(u.head, colors.head); set(u.body, colors.body);
-  set(u.armL, colors.arms); set(u.armR, colors.arms);
-  set(u.legL, colors.legs); set(u.legR, colors.legs);
-  u.colors = colors; u.tex = tex;
+  set(u.head, 'head', colors.head); set(u.body, 'body', colors.body);
+  set(u.armL, 'armL', colors.arms); set(u.armR, 'armR', colors.arms);
+  set(u.legL, 'legL', colors.legs); set(u.legR, 'legR', colors.legs);
+  if (u.e1) u.e1.visible = u.e2.visible = !cv;
+  u.colors = colors; u.cv = cv;
 }
 function updateChar(dt) {
   const show = SET.cam !== 0 && playing;
@@ -1295,14 +1474,51 @@ function applyCamera() {
 
 /* ================= السكنات ================= */
 const SKIN_KEY = 'volthub.blockworld.skins.v1';
-const SKIN_PRESETS = [
-  { n: 'كلاسيك', c: { head: '#e9b98d', body: '#00b6c9', arms: '#e9b98d', legs: '#3a3752' } },
-  { n: 'نيون', c: { head: '#f2f6ff', body: '#00e5ff', arms: '#00c8de', legs: '#123a44' } },
-  { n: 'ليل', c: { head: '#c9c2e8', body: '#2b2350', arms: '#3b2f66', legs: '#15112b' } },
-  { n: 'رمل', c: { head: '#f0d3a8', body: '#c9a15e', arms: '#f0d3a8', legs: '#8a6a3c' } },
-  { n: 'نار', c: { head: '#ffd7a8', body: '#ff6b3d', arms: '#ff8f5e', legs: '#5a1f12' } },
-  { n: 'زمرد', c: { head: '#dff3e4', body: '#2fbf71', arms: '#49d98a', legs: '#123a28' } }
+const SKIN_ART = [
+  { n: 'كلاسيك', skin: '#e9b98d', hair: '#3a2a1e', shirt: '#00b6c9', shirt2: '#0b9fb0', pants: '#3a3752', shoe: '#1f1b2e' },
+  { n: 'نيون', skin: '#f2f6ff', hair: '#00e5ff', shirt: '#00e5ff', shirt2: '#007c8c', pants: '#123a44', shoe: '#0a2530' },
+  { n: 'ليل', skin: '#c9c2e8', hair: '#15112b', shirt: '#2b2350', shirt2: '#3b2f66', pants: '#15112b', shoe: '#0b0817' },
+  { n: 'رمل', skin: '#f0d3a8', hair: '#6b4a2a', shirt: '#c9a15e', shirt2: '#a9834a', pants: '#8a6a3c', shoe: '#4a3720' },
+  { n: 'نار', skin: '#ffd7a8', hair: '#8a2a10', shirt: '#ff6b3d', shirt2: '#c8431f', pants: '#5a1f12', shoe: '#2e0f08' },
+  { n: 'زمرد', skin: '#dff3e4', hair: '#1f6b3f', shirt: '#2fbf71', shirt2: '#1d8a52', pants: '#123a28', shoe: '#0a2118' }
 ];
+function makeSkinCv(p) {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  R(0, 0, 32, 16, p.hair);
+  R(0, 8, 32, 8, p.hair);
+  R(8, 8, 8, 8, p.skin);
+  R(10, 11, 1, 1, '#1a1526'); R(13, 11, 1, 1, '#1a1526');
+  R(11, 14, 2, 1, '#8a4a3a');
+  R(16, 16, 24, 16, p.shirt);
+  R(20, 20, 8, 12, p.shirt);
+  R(20, 23, 8, 2, p.shirt2);
+  R(16, 24, 4, 12, p.shirt); R(28, 24, 4, 12, p.shirt);
+  R(40, 16, 16, 16, p.skin);
+  R(44, 20, 4, 12, p.skin);
+  R(44, 20, 4, 3, p.shirt);
+  R(32, 48, 16, 16, p.skin);
+  R(36, 52, 4, 12, p.skin);
+  R(36, 52, 4, 3, p.shirt);
+  R(0, 16, 16, 16, p.pants);
+  R(4, 20, 4, 12, p.pants);
+  R(4, 28, 4, 4, p.shoe);
+  R(16, 48, 16, 16, p.pants);
+  R(20, 52, 4, 12, p.pants);
+  R(20, 60, 4, 4, p.shoe);
+  return c;
+}
+const skinCache = {};
+function presetCv(i) { return skinCache[i] || (skinCache[i] = makeSkinCv(SKIN_ART[i])); }
+function skinThumb(cv) {
+  const c = document.createElement('canvas'); c.width = 40; c.height = 58;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  g.drawImage(cv, 8, 8, 8, 8, 4, 2, 32, 32);
+  g.drawImage(cv, 20, 20, 8, 12, 4, 36, 32, 20);
+  return c.toDataURL();
+}
+const SKIN_PRESETS = SKIN_ART.map(a => ({ n: a.n, c: { head: a.skin, body: a.shirt, arms: a.skin, legs: a.pants } }));
 function skinLoad() {
   let o = null;
   try { o = JSON.parse(localStorage.getItem(SKIN_KEY) || 'null'); } catch (e) {}
@@ -1311,24 +1527,29 @@ function skinLoad() {
 let SK = skinLoad();
 function skinSave() { try { localStorage.setItem(SKIN_KEY, JSON.stringify(SK)); } catch (e) {} }
 let skinTex = null;
+function skinCanvasFromImage(im) {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  const h = im.height === 32 ? 32 : 64;
+  g.drawImage(im, 0, 0, im.width, im.height, 0, 0, 64, h);
+  if (h === 32) {
+    const mir = (sx, sy, w, hh, dx, dy) => { g.save(); g.translate(dx + w, dy); g.scale(-1, 1); g.drawImage(c, sx, sy, w, hh, 0, 0, w, hh); g.restore(); };
+    mir(44, 16, 16, 16, 32, 48);
+    mir(4, 16, 16, 16, 16, 48);
+  }
+  return c;
+}
 function skinTexture(cb) {
-  if (!SK.img) { skinTex = null; cb && cb(); return; }
+  if (!SK.img) { skinCv = null; cb && cb(); return; }
   const im = new Image();
-  im.onload = () => {
-    const c = document.createElement('canvas'); c.width = c.height = 128;
-    const g = c.getContext('2d');
-    const s = Math.max(128 / im.width, 128 / im.height);
-    g.drawImage(im, (128 - im.width * s) / 2, (128 - im.height * s) / 2, im.width * s, im.height * s);
-    skinTex = new THREE.CanvasTexture(c); skinTex.magFilter = THREE.NearestFilter;
-    cb && cb();
-  };
-  im.onerror = () => { skinTex = null; cb && cb(); };
+  im.onload = () => { skinCv = skinCanvasFromImage(im); cb && cb(); };
+  im.onerror = () => { skinCv = null; cb && cb(); };
   im.src = SK.img;
 }
 function applySkin() {
   skinTexture(() => {
-    applySkinTo(playerModel, SK.cur, skinTex);
-    if (pvChar) applySkinTo(pvChar, SK.cur, skinTex);
+    applySkinTo(playerModel, SK.cur, skinCv);
+    if (pvChar) applySkinTo(pvChar, SK.cur, skinCv);
     renderPreview();
   });
 }
@@ -1343,7 +1564,7 @@ function initPreview() {
     pvScene = new THREE.Scene();
     pvCam = new THREE.PerspectiveCamera(34, 150 / 190, 0.1, 30);
     pvCam.position.set(0, 1.02, 4.35); pvCam.lookAt(0, 0.92, 0);
-    pvChar = buildChar(SK.cur, skinTex);
+    pvChar = buildChar(SK.cur, skinCv);
     pvChar.rotation.y = Math.PI + 0.42;
     pvScene.add(pvChar);
   }
@@ -1352,6 +1573,82 @@ function initPreview() {
 }
 function renderPreview() { if (pvR && pvScene) pvR.render(pvScene, pvCam); }
 
+/* ================= منيو البناء (كتاب) ================= */
+const BK_CAT = [
+  { id: 'blocks', n: 'بلوكات', ok: t => !!TYPES[t] },
+  { id: 'tools', n: 'أدوات', ok: t => !!TOOLS[t] },
+  { id: 'armour', n: 'دروع', ok: t => !!ARMOUR[t] },
+  { id: 'mats', n: 'خامات', ok: t => !TYPES[t] && !TOOLS[t] && !ARMOUR[t] }
+];
+let bkCat = 'blocks', bkSel = -1;
+function bkNeed(r) {
+  const c = {};
+  if (r.s) { for (const k in r.s) c[k] = (c[k] || 0) + r.s[k]; }
+  if (r.p) for (const row of r.p) for (const ch of row) { const t = r.k[ch]; if (t) c[t] = (c[t] || 0) + 1; }
+  return c;
+}
+function bkList() {
+  const cat = BK_CAT.find(c => c.id === bkCat) || BK_CAT[0];
+  return RECIPES.filter(r => cat.ok(r.out[0]));
+}
+function renderBook() {
+  const tabs = $('bkTabs');
+  tabs.innerHTML = '';
+  BK_CAT.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'bktab' + (c.id === bkCat ? ' on' : '');
+    b.textContent = c.n;
+    b.onclick = () => { bkCat = c.id; bkSel = -1; renderBook(); };
+    tabs.appendChild(b);
+  });
+  const list = bkList();
+  if (bkSel < 0 || bkSel >= list.length) bkSel = list.length ? 0 : -1;
+  const box = $('bkList'); box.innerHTML = '';
+  list.forEach((r, i) => {
+    const d = document.createElement('button');
+    d.className = 'bkitem' + (i === bkSel ? ' on' : '');
+    d.style.backgroundImage = 'url(' + tileURLc(r.out[0]) + ')';
+    d.title = r.n;
+    d.onclick = () => { bkSel = i; renderBook(); };
+    box.appendChild(d);
+  });
+  const r = list[bkSel];
+  $('bkIcon').style.backgroundImage = r ? 'url(' + tileURLc(r.out[0]) + ')' : '';
+  $('bkName').textContent = r ? (r.n || nm(r.out[0])) : 'مفيش وصفات هنا';
+  $('bkDesc').textContent = r ? (TYPES[r.out[0]] ? 'بلوك للبناء' : TOOLS[r.out[0]] ? KIND_N[TOOLS[r.out[0]].k] + ' ' + TIER_N[TOOLS[r.out[0]].tier] : ARMOUR[r.out[0]] ? ARMOUR[r.out[0]].n : 'خامة') : '';
+  const req = $('bkReq'); req.innerHTML = '';
+  let can = true;
+  if (r) {
+    const need = bkNeed(r);
+    for (const k in need) {
+      const t = +k, have = inv[t] || 0, ok = have >= need[k];
+      if (!ok) can = false;
+      const d = document.createElement('div');
+      d.className = 'bkrow' + (ok ? ' ok' : '');
+      d.innerHTML = '<i style="background-image:url(' + tileURLc(t) + ')"></i><b>' + nm(t) + '</b><em>' + have + ' / ' + need[k] + '</em>';
+      req.appendChild(d);
+    }
+    if (!Object.keys(need).length) req.innerHTML = '<div class="bkrow ok"><b>مفيش مواد مطلوبة</b></div>';
+  }
+  $('bkQuick').disabled = !r || !can || MODE !== 'surv';
+  $('bkHot').disabled = !r || !TYPES[r.out[0]] || MODE === 'surv';
+}
+function bkQuick() {
+  const list = bkList(), r = list[bkSel];
+  if (!r || MODE !== 'surv') return;
+  const need = bkNeed(r);
+  for (const k in need) if ((inv[k] || 0) < need[k]) { hint('مفيش ' + nm(+k) + ' كفاية'); return; }
+  for (const k in need) { inv[k] -= need[k]; if (inv[k] <= 0) delete inv[k]; }
+  give(r.out[0], r.out[1]);
+  SND.pick(); renderBook(); renderInv();
+}
+function bkHot() {
+  const list = bkList(), r = list[bkSel];
+  if (!r || !TYPES[r.out[0]]) return;
+  HOT[sel] = r.out[0]; SLOTS = HOT.slice(); renderHotbar(); renderInv();
+  hint('اتحط في الشريط');
+}
+
 /* ================= اللوحات ================= */
 function openPanel(id) {
   if (panelOpen === id) { closePanels(); return; }
@@ -1359,6 +1656,7 @@ function openPanel(id) {
   if (invOpen) closeCraft();
   panelOpen = id; $(id).hidden = false;
   if (id === 'set') syncSetUI();
+  if (id === 'book') renderBook();
   if (id === 'skin') { initPreview(); syncSkinUI(); applySkin(); }
   if (document.exitPointerLock && !touchUI) document.exitPointerLock();
 }
@@ -1380,10 +1678,10 @@ function syncSkinUI() {
   $('cHead').value = SK.cur.head; $('cBody').value = SK.cur.body;
   $('cArms').value = SK.cur.arms; $('cLegs').value = SK.cur.legs;
   const box = $('skpresets'); box.innerHTML = '';
-  SKIN_PRESETS.forEach(p => {
+  SKIN_PRESETS.forEach((p, i) => {
     const b = document.createElement('button'); b.className = 'pres'; b.title = p.n;
-    b.innerHTML = '<i style="background:' + p.c.head + '"></i><i style="background:' + p.c.body + '"></i><i style="background:' + p.c.arms + '"></i><i style="background:' + p.c.legs + '"></i><em>' + p.n + '</em>';
-    b.onclick = () => { SK.cur = Object.assign({}, p.c); SK.img = ''; skinSave(); syncSkinUI(); applySkin(); };
+    b.innerHTML = '<i class="thumb" style="background-image:url(' + skinThumb(presetCv(i)) + ')"></i><em>' + p.n + '</em>';
+    b.onclick = () => { SK.cur = Object.assign({}, p.c); SK.img = presetCv(i).toDataURL('image/png'); skinSave(); syncSkinUI(); applySkin(); hint('اتلبس: ' + p.n); };
     box.appendChild(b);
   });
   const lst = $('skList'); lst.innerHTML = '';
@@ -1464,6 +1762,9 @@ paintIcons();
   [...$('sCam').children].forEach(b => b.onclick = () => { SET.cam = +b.dataset.c; saveSet(); applySet(); syncSetUI(); });
   on('openSkin', 'click', () => openPanel('skin'));
   on('setBtn', 'click', () => openPanel('set'));
+  on('bookBtn', 'click', () => openPanel('book'));
+  on('bkQuick', 'click', bkQuick);
+  on('bkHot', 'click', bkHot);
   on('bSet', 'pointerdown', e => { e.preventDefault(); e.stopPropagation(); openPanel('set'); });
   on('bCam', 'pointerdown', e => { e.preventDefault(); e.stopPropagation(); cycleCam(); });
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); closePanels(); }));
@@ -1476,10 +1777,9 @@ paintIcons();
     fr.onload = () => {
       const im = new Image();
       im.onload = () => {
-        const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
-        const s = Math.max(128 / im.width, 128 / im.height);
-        g.drawImage(im, (128 - im.width * s) / 2, (128 - im.height * s) / 2, im.width * s, im.height * s);
-        SK.img = c.toDataURL('image/jpeg', 0.82); skinSave(); applySkin(); hint('اتظبط على الموديل');
+        const c = skinCanvasFromImage(im);
+        SK.img = c.toDataURL('image/png'); skinSave(); applySkin();
+        hint(im.height === 32 ? 'سكن 64×32 قديم — اتظبط' : 'السكن اتظبط على الموديل');
       };
       im.src = fr.result;
     };
@@ -1497,6 +1797,7 @@ function cycleCam() { SET.cam = (SET.cam + 1) % 3; saveSet(); applySet(); hint('
 addEventListener('keydown', e => {
   if (e.code === 'KeyV' && playing && !invOpen && !panelOpen) { cycleCam(); }
   if (e.code === 'KeyO' && playing) { openPanel('set'); }
+  if (e.code === 'KeyB' && playing) { openPanel('book'); }
   if (e.code === 'Escape' && panelOpen) { closePanels(); }
 });
 applySkin();
@@ -1506,4 +1807,4 @@ setInterval(() => {
   if (playing) drawMinimap(); else { const g2 = c.getContext('2d'); g2.clearRect(0, 0, c.width, c.height); }
 }, 420);
 applySet(true);
-window.__bw = { mat, plantMat, glassMat, skyMat, get lastB() { return lastB; }, handScene, handCam, handRoot, handBlock, armMesh, handBlockMat, get playing() { return playing; }, leftDown, leftUp, toggleCraft, survStep, enemies, inv, give, spawnEnemy, damage, startGame, get hp() { return hp; }, set tod(v) { tod = v; }, get tod() { return tod; }, loadWorld, setupMode, craft: renderCraft, mineSpeed, swordDmg, matchRecipe, iconFor, get SLOTS() { return SLOTS; }, SET, SK, openPanel, closePanels, cycleCam, applySet, drawMinimap, playerModel, SKIN_PRESETS, skinSave, syncSkinUI, applySkin, drops, spawnDrop, get touchUI() { return touchUI; }, get GRID() { return GRID; }, get HAND() { return HAND; }, MODE: () => MODE, PERF, renderer, SND, build, buildAll, P, get, edit, ray, doBreak, doPlace, pick, edits, setPlaying: v => { playing = v; } };
+window.__bw = { mat, plantMat, glassMat, skyMat, get lastB() { return lastB; }, handScene, handCam, handRoot, handBlock, armMesh, handBlockMat, get playing() { return playing; }, leftDown, leftUp, toggleCraft, survStep, enemies, inv, give, spawnEnemy, damage, startGame, get hp() { return hp; }, set tod(v) { tod = v; }, get tod() { return tod; }, loadWorld, setupMode, craft: renderCraft, mineSpeed, swordDmg, matchRecipe, iconFor, get SLOTS() { return SLOTS; }, get dura() { return dura; }, openBook: () => openPanel('book'), renderBook, get armour() { return armour; }, get mining() { return mining; }, SET, SK, openPanel, closePanels, cycleCam, applySet, drawMinimap, playerModel, SKIN_PRESETS, skinSave, get skinCv() { return skinCv; }, makeSkinCv, presetCv, skinCanvasFromImage, syncSkinUI, applySkin, drops, spawnDrop, get touchUI() { return touchUI; }, get GRID() { return GRID; }, get HAND() { return HAND; }, MODE: () => MODE, PERF, renderer, SND, build, buildAll, P, get, edit, ray, doBreak, doPlace, pick, edits, setPlaying: v => { playing = v; } };

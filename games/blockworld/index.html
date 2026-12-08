@@ -34,6 +34,8 @@
       <div><div class="ilab">الناتج</div><div id="cout" class="islot big"></div></div>
       <div><div class="ilab">في إيدك</div><div id="ihand"></div></div>
     </div>
+    <div class="ilab">الدروع (اضغط قطعة من الشنطة تتلبس)</div>
+    <div id="iarm" class="iarm"></div>
     <div id="craftnote"></div>
     <div class="ilab">الشنطة</div>
     <div id="igrid"></div>
@@ -41,6 +43,27 @@
     <div id="ihot"></div>
     <div id="ipalwrap" hidden><div class="ilab">كل البلوكات</div><div id="ipal"></div></div>
     <div class="chint">اضغط عنصر تاخده في إيدك، واضغط خانة تحطه · E تقفل</div>
+  </div>
+</div>
+<div id="book" class="ipanel" hidden>
+  <div class="ibox bkbox">
+    <div class="ihead"><span>منيو البناء</span><button class="iclose2" data-close="book" aria-label="قفل"></button></div>
+    <div class="bktabs" id="bkTabs"></div>
+    <div class="bkmain">
+      <div class="bkl"><div id="bkList" class="bklist"></div></div>
+      <div class="bkr">
+        <div class="bkprev"><i id="bkIcon"></i></div>
+        <div class="bkname" id="bkName">-</div>
+        <div class="bkdesc" id="bkDesc"></div>
+        <div class="ilab">المطلوب</div>
+        <div class="bkreq" id="bkReq"></div>
+        <div class="bkbtns">
+          <button id="bkQuick" class="go2 prim">اصنع بسرعة</button>
+          <button id="bkHot" class="go2">حطه في الشريط</button>
+        </div>
+      </div>
+    </div>
+    <div class="chint">اختار حاجة من القايمة، والمطلوب بيتحدّث لوحده · B يفتح ويقفل</div>
   </div>
 </div>
 <div id="set" class="ipanel" hidden>
@@ -84,7 +107,7 @@
     </div>
     <div class="skinrow">
       <input id="skName" type="text" placeholder="اسم السكن" maxlength="16">
-      <button id="skSave" class="go2">حفظ</button>
+      <button id="skSave" class="go2 prim">حفظ</button>
     </div>
     <div class="ilab">السكنات المحفوظة</div>
     <div id="skList" class="sklist"></div>
@@ -92,6 +115,10 @@
   </div>
 </div>
 <div id="hud">
+  <div id="gear" hidden>
+    <div id="armrow"></div>
+    <div id="durwrap"><i id="durbar"></i><b id="durnum"></b></div>
+  </div>
   <div id="hbname"></div>
   <div id="hotbar"></div>
   <div id="info"><span id="pos"></span></div>
@@ -112,7 +139,8 @@
     <div class="en">BLOCK WORLD</div>
     <p id="mtext">عالم مفتوح تبنيه وتكسر فيه. اختار بناء حر، أو بقاء: اقطع شجر، اصنع أدوات، وخلّي بالك من الليل. كل وضع ليه حفظه الخاص على جهازك.</p>
     <button id="play" class="go">بناء حر</button>
-    <button id="playSurv" class="go surv">بقاء (صحة، ليل، وحوش، تعدين)</button>
+    <button id="playSurv" class="go surv prim">بقاء (صحة، ليل، وحوش، تعدين)</button>
+    <button id="bookBtn" class="ghost">منيو البناء (الوصفات)</button>
     <button id="setBtn" class="ghost">الإعدادات والسكن</button>
     <button id="reset" class="ghost">عالم جديد (يمسح البناء)</button>
     <ul id="keys">

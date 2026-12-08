@@ -204,3 +204,79 @@ body.surv #cross{filter:drop-shadow(0 0 2px #000)}
 #look[hidden]{display:none}
 #look i{width:20px;height:20px;background-size:contain;background-repeat:no-repeat;background-position:center;image-rendering:pixelated}
 #look b{font-size:12px;font-weight:900;color:#eef2ff;white-space:nowrap}
+
+/* ===== شريط العدة: دروع + عمر الأداة ===== */
+#gear{display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
+#gear[hidden]{display:none}
+#armrow{display:flex;gap:4px;direction:ltr}
+.arm{width:32px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.arm i{width:28px;height:28px;background-color:#1a1826;background-size:76%;background-position:center;background-repeat:no-repeat;image-rendering:pixelated;box-shadow:inset 0 0 0 2px #3a3652,inset 2px 2px 0 rgba(255,255,255,.07)}
+.arm b{font-size:8px;font-weight:900;color:#9be7f2;line-height:1;text-shadow:1px 1px 0 #000;direction:ltr}
+.arm.low b{color:#ff9a4a}
+#durwrap{width:190px;height:10px;background:#0d0c14;box-shadow:0 0 0 2px var(--px-out),inset 1px 1px 0 #000;position:relative;overflow:hidden;display:none}
+#durwrap.on{display:block}
+#durbar{display:block;height:100%;width:100%;background:#3ddc84;transition:width .12s linear}
+#durnum{position:absolute;inset:0;font-size:8px;font-weight:900;color:#04140a;text-align:center;line-height:10px;direction:rtl}
+/* صف الدروع في الشنطة */
+#inv .iarm{display:flex;gap:6px;margin:6px 0 2px;direction:ltr;flex-wrap:wrap}
+#inv .iarm .islot{width:42px;height:42px;flex:0 0 42px;background-size:78%}
+/* ===== نظام التصميم: أخضر للأكشن الأساسي، رمادي للباقي ===== */
+.go{background:#3a3a46;color:#eceaf5;box-shadow:0 0 0 2px #101018,inset 0 2px 0 rgba(255,255,255,.14),inset 0 -3px 0 rgba(0,0,0,.45)}
+.go:hover{background:#464652}
+#menu .go.prim{background:#4f9b1f;color:#fff;box-shadow:0 0 0 2px #14260a,inset 0 2px 0 #74c72c,inset 0 -3px 0 #2f6410}
+#menu .go.prim:hover{background:#5aa824}
+.go2.prim{background:#4f9b1f;color:#fff;box-shadow:0 0 0 2px #14260a,inset 0 2px 0 #74c72c,inset 0 -3px 0 #2f6410}
+/* سلايدرات مربعة */
+.srow input[type=range]{-webkit-appearance:none;appearance:none;height:10px;border-radius:0;background:#12111a;box-shadow:0 0 0 2px #2c2a3c,inset 0 1px 0 #000;outline:none}
+.srow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:0;background:#e9e9f2;box-shadow:0 0 0 2px #12111a;cursor:pointer}
+.srow input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:0;background:#e9e9f2}
+/* شريط التلميح */
+.chint{background:#1b1b24;border-inline-start:3px solid #4aa8ff;color:#cfe6ff;padding:6px 8px;text-align:start}
+/* ===== شنطة خشب ===== */
+#inv{background:rgba(18,10,4,.74)}
+#inv .ibox{background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 2px,transparent 2px 30px),linear-gradient(#8b5a2b,#6d4420);box-shadow:0 0 0 3px #2b1a0c,inset 0 0 0 3px #a9743f,inset 0 0 0 6px #7a4f26,0 18px 40px rgba(0,0,0,.6);color:#ffe9c9}
+#inv .ihead{border-bottom:2px solid #4a2f16}
+#inv .ihead span{color:#ffe9c9}
+#inv .ilab{color:#ffd9a8}
+#inv .islot{background-color:#2b1a0f;box-shadow:inset 0 0 0 2px #4a2f16,inset 2px 2px 0 rgba(0,0,0,.55)}
+#inv .islot.on{background-color:#3a2413;box-shadow:inset 0 0 0 2px var(--px-cyan),0 0 10px rgba(0,212,232,.4)}
+#inv #cout.on{background-color:#3a2a10;box-shadow:inset 0 0 0 2px #ffc94a,0 0 12px rgba(255,201,74,.4)}
+#inv .iarr{color:#ffd9a8}
+
+/* ===== منيو البناء (كتاب صفحتين) ===== */
+.bkbox{max-width:860px;width:100%;box-sizing:border-box;overflow-x:hidden}
+#book .ihead{margin:-4px 0 8px;padding:2px 0 8px}
+.bktabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.bktab{padding:6px 12px;font-size:11.5px;font-weight:900;color:#cfc6ff;background:#2a2840;box-shadow:0 0 0 2px var(--px-out),inset 1px 1px 0 var(--px-in-l)}
+.bktab.on{color:#04212a;background:#00b6c9;box-shadow:0 0 0 2px #06262c,inset 1px 1px 0 rgba(255,255,255,.35)}
+.bkmain{display:flex;gap:0;align-items:stretch;position:relative}
+.bkmain:before{content:'';position:absolute;top:0;bottom:0;left:50%;width:2px;background:linear-gradient(180deg,transparent,#3a3652,transparent);pointer-events:none}
+.bkl{flex:1 1 50%;padding:6px 10px 6px 4px}
+.bkr{flex:1 1 50%;padding:6px 4px 6px 10px;display:flex;flex-direction:column;gap:6px}
+.bklist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:300px;overflow:auto}
+.bkitem{aspect-ratio:1;background-color:#2b1a0f;background-size:74%;background-position:center;background-repeat:no-repeat;image-rendering:pixelated;box-shadow:inset 0 0 0 2px #4a2f16,inset 2px 2px 0 rgba(0,0,0,.5)}
+.bkitem.on{box-shadow:inset 0 0 0 2px var(--px-cyan),0 0 10px rgba(0,212,232,.4)}
+.bkprev{width:100%;height:96px;background:#14121f;box-shadow:inset 0 0 0 2px var(--px-out),inset 2px 2px 0 rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center}
+.bkprev i{width:72px;height:72px;background-size:contain;background-position:center;background-repeat:no-repeat;image-rendering:pixelated}
+.bkname{font-size:15px;font-weight:900;color:#eef4ff}
+.bkdesc{font-size:11px;color:#9b93c4}
+.bkreq{display:flex;flex-direction:column;gap:4px;min-height:34px}
+.bkrow{display:flex;align-items:center;gap:6px;padding:3px 6px;background:#1b1927;box-shadow:inset 0 0 0 2px #2c2a3c}
+.bkrow i{width:20px;height:20px;background-size:contain;background-position:center;background-repeat:no-repeat;image-rendering:pixelated}
+.bkrow b{flex:1;font-size:11.5px;font-weight:800;color:#e6e2f7}
+.bkrow em{font-style:normal;font-size:11px;font-weight:900;color:#ff8f6a;direction:ltr}
+.bkrow.ok em{color:#5ce08a}
+.bkbtns{display:flex;gap:8px;margin-top:auto}
+.bkbtns .go2{flex:1;padding:9px 6px;font-size:12px}
+.bkbtns .go2:disabled{opacity:.42;filter:grayscale(.6)}
+@media (max-width:560px){
+  .bklist{grid-template-columns:repeat(4,1fr);max-height:200px}
+  .bkprev{height:70px}
+  .bkprev i{width:52px;height:52px}
+  .bkbtns{flex-direction:column}
+}
+
+/* صور السكنات الجاهزة */
+.pres{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px}
+.pres .thumb{width:34px;height:49px;background-size:contain;background-repeat:no-repeat;background-position:center;image-rendering:pixelated;display:block}
+.pres em{font-size:9.5px}
