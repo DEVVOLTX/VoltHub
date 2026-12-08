@@ -13,3 +13,14 @@
   background:rgba(6,4,15,.86)}
 .sn-over.show{display:flex}
 .sn-over p{margin:0;font-size:13.5px;line-height:1.9;color:#dcd6ff;max-width:30ch}
+
+/* ---------- Landscape phones: اللوحة على قد ارتفاع الشاشة ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  .vh-stage{padding:8px 12px 10px}
+  .sn-wrap{width:min(94vw,430px,calc(100vh - 168px));gap:8px}
+  .sn-hud{padding:6px 12px;font-size:11px}
+  .sn-hud b{font-size:15px;margin-inline-start:4px}
+  .sn-over{padding:14px;gap:8px}
+  .sn-over p{font-size:12px;line-height:1.6}
+  .vh-hint{font-size:11px;line-height:1.5}
+}
