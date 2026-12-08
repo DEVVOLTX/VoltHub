@@ -11,42 +11,42 @@
     {
       id: 'voltx', name: 'فولتكس ريسينج', en: 'VOLTX Racing', kind: '3D', size: '١.٤ ميجا',
       desc: 'أول لعبة 3D في القاعة: عربية بتسوقها على تراك حقيقي، كاميرا خلف العربية، عداد سرعة، وفرامل. جلسة دقيقتين.',
-      href: 'games/voltx-racing/index.html', art: 'vx', featured: true
+      href: 'games/voltx-racing/', art: 'vx', featured: true
     },
     {
       id: 'tetris', name: 'بلوك دروب', en: 'Block Drop', kind: 'كلاسيك', size: '١٥٦ كيلو',
       desc: 'الكلاسيك بتاع البلوكات. أسهم الكيبورد، والسرعة بتزيد كل مستوى.',
-      href: 'games/tetris/index.html', art: 'tt'
+      href: 'games/tetris/', art: 'tt'
     },
     {
       id: 'snake', name: 'سنايك', en: 'Snake', kind: 'كلاسيك', size: '١٠ كيلو',
       desc: 'الحيّة الكلاسيكية: كُل النقط وطوّل، وخلي بالك من نفسك ومن الحيطة.',
-      href: 'games/snake/index.html', art: 'sn'
+      href: 'games/snake/', art: 'sn'
     },
     {
       id: '2048', name: '٢٠٤٨', en: '2048', kind: 'أرقام', size: '١٠٠ كيلو',
       desc: 'اسحب واجمع الأرقام لحد ٢٠٤٨. أسهل واحدة تتعلمها، وأصعب واحدة تسيبها.',
-      href: 'games/2048/index.html', art: 'tf'
+      href: 'games/2048/', art: 'tf'
     },
     {
       id: 'solitaire', name: 'سوليتير', en: 'Solitaire', kind: 'كوتشينة', size: '٥٦ كيلو',
       desc: 'كلوندايك كامل. تسحب، ترتّب، وتخلّص الطاولة في دقيقتين.',
-      href: 'games/solitaire/index.html', art: 'sl'
+      href: 'games/solitaire/', art: 'sl'
     },
     {
       id: 'chess', name: 'شطرنج', en: 'Chess', kind: 'ذكاء', size: '٢٣٢ كيلو',
       desc: 'الشطرنج الكامل: حركات قانونية، تراجع عن النقلة، وتلعب ضد الكمبيوتر أو مع صاحبك.',
-      href: 'games/chess/index.html', art: 'ch'
+      href: 'games/chess/', art: 'ch'
     },
     {
       id: 'wordle', name: 'كلمة اليوم', en: 'Word Day', kind: 'ذكاء', size: '١٨٤ كيلو',
       desc: '٦ محاولات تخمّن كلمة إنجليزي من ٥ حروف. الأخضر في مكانه، الأصفر في مكان تاني.',
-      href: 'games/wordle/index.html', art: 'wd'
+      href: 'games/wordle/', art: 'wd'
     },
     {
       id: 'laser', name: 'ليزر فورتريس', en: 'Laser Fortress', kind: 'أكشن', size: '٥٣٢ كيلو',
       desc: 'دافع عن القلعة في الفضاء: عدو بيقرب، وإنت بتضرب بالليزر. جلسة ٣ دقايق.',
-      href: 'games/laser/index.html', art: 'lz'
+      href: 'games/laser/', art: 'lz'
     }
   ];
 

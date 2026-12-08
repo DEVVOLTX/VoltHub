@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-08.29';
+const VERSION = '2026-12-08.30';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -71,12 +71,12 @@ const SHELL = [
   './games.css',
   './games.js',
   './games/vh-game.css',
-  './games/tetris/index.html',
+  './games/tetris/',
   './games/tetris/jquery.min.js',
   './games/tetris/blockrain.min.js',
   './games/tetris/blockrain.css',
   './games/tetris/vh.css',
-  './games/2048/index.html',
+  './games/2048/',
   './games/2048/vh.css',
   './games/2048/style/main.css',
   './games/2048/js/application.js',
@@ -89,33 +89,33 @@ const SHELL = [
   './games/2048/js/bind_polyfill.js',
   './games/2048/js/classlist_polyfill.js',
   './games/2048/js/animframe_polyfill.js',
-  './games/solitaire/index.html',
+  './games/solitaire/',
   './games/solitaire/solitaire.js',
   './games/solitaire/solitaire.css',
   './games/solitaire/vh.css',
-  './games/chess/index.html',
+  './games/chess/',
   './games/chess/chess.js',
   './games/chess/chessboard.js',
   './games/chess/chessboard.css',
   './games/chess/jquery.js',
   './games/chess/vh.css',
-  './games/wordle/index.html',
+  './games/wordle/',
   './games/wordle/script.js',
   './games/wordle/styles.css',
   './games/wordle/vh.css',
-  './games/voltx-racing/index.html',
+  './games/voltx-racing/',
   './games/voltx-racing/css/style.css',
   './games/voltx-racing/js/game.js',
   './games/voltx-racing/three.module.js',
-  './games/snake/index.html',
+  './games/snake/',
   './games/snake/snake.js',
   './games/snake/vh.css',
-  './games/laser/index.html',
+  './games/laser/',
   './games/laser/pixi.min.js',
   './games/laser/bundle.js',
   './games/laser/laserfortress.js',
   './games/laser/vh.css',
-  './projects/lyrics/index.html',
+  './projects/lyrics/',
   './projects/lyrics/style.css',
   './projects/lyrics/script.js',
   './icons/icon-192.png',
@@ -169,7 +169,15 @@ self.addEventListener('fetch', (event) => {
      كاش HTTP بتاعه + إعادة محاولة لوحده. */
   if (url.origin !== self.location.origin) return;
 
+  /* cleanUrls في Vercel بيحوّل games/x/index.html إلى /games/x (من غير سلاش)،
+     والمسارات النسبية (css/ و js/) بتتكسر وتبان الصفحة HTML خام.
+     نرجّعه لنفس الصفحة بسلاش في الآخر. */
   if (req.mode === 'navigate') {
+    const m = url.pathname.match(/^\/((?:games|projects)\/[^/]+)(?:\/index\.html)?$/);
+    if (m) {
+      event.respondWith(Response.redirect('/' + m[1] + '/' + url.search + url.hash, 302));
+      return;
+    }
     event.respondWith(networkFirst(req));
     return;
   }
