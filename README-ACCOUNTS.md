@@ -75,6 +75,24 @@ Authentication ← URL Configuration:
 
 سوبابيز بيبعت رسايل التأكيد والباسورد من سيرفر تجريبي، وده محدود بعدد رسايل قليل في الساعة. لو الرسايل بقت بتتأخر أو مش بتوصل: Authentication ← Emails ← SMTP Settings ← حط SMTP بتاعك (Resend أو Gmail أو أي مزوّد).
 
+### 5) الدخول بجوجل و GitHub وفيسبوك
+
+الأزرار التلاتة ظاهرة في صفحة الحساب تحت فورم الإيميل على طول. لو المزوّد مش متفعّل في سوبابيز، المستخدم بيشوف رسالة عربي واضحة («لسه مش متفعّل على السيرفر») بدل ما يتنقل لصفحة خطأ.
+
+كل مزوّد محتاج تطبيق OAuth عند المزوّد نفسه، وبعدها تحط الـClient ID والـSecret في سوبابيز. **Callback URL** اللي بتحطه عند المزوّد هو نفسه للتلاتة:
+
+```
+https://imogigcsqdmzmaizbejq.supabase.co/auth/v1/callback
+```
+
+وبعدها في سوبابيز: Authentication ← Sign In / Providers ← اختار المزوّد ← فعّله ← الصق Client ID و Client Secret ← Save.
+
+- **جوجل:** Google Cloud Console ← APIs & Services ← Credentials ← Create credentials ← OAuth client ID ← نوع Web application ← Authorized redirect URIs = الـCallback اللي فوق. لازم تعمل Consent screen (External)، ولو التطبيق لسه في وضع Testing ضيف إيميلك في Test users، وإلا الدخول هيتقفل.
+- **GitHub:** GitHub ← Settings ← Developer settings ← OAuth Apps ← New OAuth App ← Authorization callback URL = الـCallback.
+- **فيسبوك:** developers.facebook.com ← Create App ← نوع Consumer ← Add product «Facebook Login» ← Settings ← Valid OAuth Redirect URIs = الـCallback. ولازم التطبيق يكون Live، وإلا الدخول هيشتغل معاك انت بس.
+
+الـSite URL والـRedirect URLs اللي في الخطوة ٢ هي اللي المزوّد بيرجع عليها بعد الدخول، فمتغيرهاش.
+
 ## اللي بيتزامن
 
 | المفتاح | إيه ده |

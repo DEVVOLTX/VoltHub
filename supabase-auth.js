@@ -63,7 +63,7 @@
       recovery: st.recovery
     };
   }
-  function fail(msg) { st.error = msg; st.busy = false; emit(); }
+  function fail(msg) { st.error = msg; st.note = ''; st.busy = false; emit(); }
   function ok(msg) { st.error = ''; st.note = msg; st.busy = false; emit(); }
 
   /* ---------- أخطاء عربية ---------- */
@@ -441,13 +441,56 @@
     });
   }
 
+  /* ---------- الدخول بجوجل / جيتهب / فيسبوك (OAuth) ---------- */
+  var OAUTH = {
+    google:   { label: 'Google',   ar: 'جوجل' },
+    github:   { label: 'GitHub',   ar: 'GitHub' },
+    facebook: { label: 'Facebook', ar: 'فيسبوك' }
+  };
+  var providers = null;
+
+  /* بنسأل سوبابيز مرة واحدة: أنهي مزوّدين متفعّلين فعلاً */
+  function providerState() {
+    if (providers) return Promise.resolve(providers);
+    return api('/auth/v1/settings').then(function (s) {
+      providers = (s && s.external) || {};
+      return providers;
+    }).catch(function () { return null; });
+  }
+
+  function redirectTo() {
+    var path = location.pathname;
+    if (/\.[a-z0-9]+$/i.test(path)) path = path.replace(/[^\/]*$/, '');
+    if (!path || path === '') path = '/';
+    return location.origin + path;
+  }
+
+  function oauth(provider) {
+    var meta = OAUTH[provider];
+    if (!meta) return Promise.resolve(null);
+    st.busy = true; st.error = ''; st.note = 'بنجهز التحويل لحساب ' + meta.ar + '…'; emit();
+    return providerState().then(function (ext) {
+      if (ext && ext[provider] !== true) {
+        fail('الدخول بحساب ' + meta.ar + ' لسه مش متفعّل على السيرفر. فعّله من لوحة سوبابيز من قسم Sign In / Providers وبعدها جرّب تاني.');
+        return null;
+      }
+      st.busy = false; emit();
+      location.assign(URL_BASE + '/auth/v1/authorize?provider=' + encodeURIComponent(provider) +
+        '&redirect_to=' + encodeURIComponent(redirectTo()));
+      return null;
+    }).catch(function (e) {
+      fail(arabicError(e.payload, e.status));
+      return null;
+    });
+  }
+
   /* ---------- التشغيل ---------- */
   function init() {
     if (started) return;
     started = true;
     hookStorage();
     if (!st.enabled) return;
-    consumeUrlAuth();
+    var cameFromLink = consumeUrlAuth();
     var sess = readSession();
     var boot = (sess && !sess.user) ? loadUser() : Promise.resolve(null);
     boot.then(function () { return withSession(); }).then(function (s) {
@@ -455,6 +498,8 @@
       st.ready = true;
       if (s) st.lastSync = Date.now();
       emit();
+      /* رجع من لينك إيميل أو من جوجل/جيتهب/فيسبوك: نزامن أول مرة على طول */
+      if (cameFromLink && st.user && !st.recovery) firstSync();
     }).catch(function () {
       st.ready = true;
       emit();
@@ -473,6 +518,8 @@
     signIn: signIn,
     signOut: signOutUser,
     resetPassword: resetPassword,
+    oauth: oauth,
+    providerState: providerState,
     updatePassword: updatePassword,
     cancelRecovery: cancelRecovery,
     resetApp: resetApp,

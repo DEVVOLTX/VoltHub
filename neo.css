@@ -350,6 +350,13 @@ select option{background:#141033;color:#f2f0ff}
 .acc-go{width:100%;margin-top:18px}
 .acc-or{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--muted-2);font-size:12px}
 .acc-or::before,.acc-or::after{content:'';flex:1;height:1px;background:var(--line)}
+.acc-oauth{display:grid;gap:10px}
+.acc-oauth button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  padding:11px 14px;border-radius:14px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);
+  color:var(--text);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:background .15s,border-color .15s}
+.acc-oauth button:hover:not(:disabled){background:rgba(255,255,255,.09);border-color:rgba(167,139,250,.42)}
+.acc-oauth button:disabled{opacity:.5;cursor:default}
+.acc-oauth svg{width:18px;height:18px;flex:none}
 .acc-err{margin:14px 0 0;padding:10px 12px;border-radius:12px;font-size:13px;
   background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#fca5a5}
 .acc-note{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:#86efac}
