@@ -51,3 +51,21 @@ body{background:transparent;font-family:'Cairo',system-ui,sans-serif}
 .score-container,.best-container{min-height:62px;padding:7px 16px 20px;text-align:center;
   font-size:22px;line-height:1.1}
 .score-container::after,.best-container::after{bottom:4px;font-size:10.5px;letter-spacing:.02em}
+
+/* ---------- Landscape phones: الرقعة جنب العنوان ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  .vh-stage{padding:8px 12px 10px;flex-direction:row;align-items:center;justify-content:center;gap:16px}
+  .container{
+    display:grid;grid-template-columns:1fr auto;grid-template-areas:"head game" "above game";
+    gap:8px 20px;align-items:start;width:min(96vw,780px);max-width:none;
+  }
+  .heading{grid-area:head;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .heading h1.title{font-size:34px;float:none;margin:0}
+  .scores-container{float:none;text-align:start;margin:0}
+  .score-container,.best-container{min-height:48px;padding:4px 14px 16px;font-size:18px}
+  .above-game{grid-area:above}
+  .game-intro{margin:0 0 6px;font-size:14px}
+  .restart-button{padding:7px 14px;font-size:13px}
+  .game-container{grid-area:game;zoom:.54}
+  .vh-hint{max-width:40ch;font-size:11px;line-height:1.5}
+}
