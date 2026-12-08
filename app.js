@@ -398,6 +398,7 @@
             ${CATEGORIES.map(catCardHTML).join('')}
           </div>
 </section>
+        ${(window.VHL_GAMES && window.VHL_GAMES.breakCardHTML) ? window.VHL_GAMES.breakCardHTML() : ''}
       </div>`;
 
     const hero = document.getElementById('heroSearch');
@@ -4615,6 +4616,8 @@
       renderCategory(parts[1]);
     } else if (parts[0] === 'dl' && window.VHL_DL) {
       window.VHL_DL.render(app);
+    } else if (parts[0] === 'games' && window.VHL_GAMES) {
+      window.VHL_GAMES.render(app);
     } else if (parts[0] === 'about') {
       renderAbout();
     } else if (parts[0] === 'stats') {
