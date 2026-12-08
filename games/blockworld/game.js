@@ -141,7 +141,7 @@ generate(); seedEdits(); loadEdits();
 function plantTree(x, z) { const h = height(x, z); if (h > SEA + 1) treeAt(x, z, h); }
 function loadWorld(mode) {
   MODE = mode; SAVE = mode === 'surv' ? SAVE_SURV : SAVE_FREE;
-  edits.clear(); generate();
+  clearDrops(); edits.clear(); generate();
   if (mode === 'surv') [[8, 6], [-9, 3], [4, -10], [-5, -9], [11, -4]].forEach(o => plantTree(W / 2 + o[0], D / 2 + o[1]));
   seedEdits(); loadEdits();
 }
@@ -250,6 +250,7 @@ scene.fog = new THREE.Fog(SKY, 30, 78);
 const camera = new THREE.PerspectiveCamera(72, 1, 0.1, 200);
 camera.rotation.order = 'YXZ';
 const mat = new THREE.MeshBasicMaterial({ vertexColors: true, map: atlasTex });
+const dropMat = new THREE.MeshBasicMaterial({ map: atlasTex });
 const glassMat = new THREE.MeshBasicMaterial({ vertexColors: true, map: atlasTex, transparent: true, depthWrite: false });
 const plantMat = new THREE.MeshBasicMaterial({ vertexColors: true, map: atlasTex, alphaTest: 0.5, side: THREE.DoubleSide });
 /* تكستشر الميّة: تموّجات بتتكرر من غير لحام */
@@ -574,7 +575,7 @@ const SND = (() => {
 const keys = {}; let jumpHeld = false; const joy = { x: 0, y: 0 };
 let sel = 0, playing = false;
 const menu = document.getElementById('menu');
-const touchUI = matchMedia('(hover:none)').matches || 'ontouchstart' in window;
+const touchUI = matchMedia('(pointer:coarse)').matches && !matchMedia('(hover:hover)').matches;
 if (touchUI) document.getElementById('touch').hidden = false;
 addEventListener('keydown', e => {
   keys[e.code] = true;
@@ -593,8 +594,8 @@ function look(dx, dy, s) { P.yaw -= dx * s; P.pitch = Math.max(-1.55, Math.min(1
 addEventListener('mousemove', e => { if (document.pointerLockElement === canvas) look(e.movementX, e.movementY, 0.0024); });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('mousedown', e => {
-  if (touchUI) return;
-  if (document.pointerLockElement !== canvas) { if (playing) canvas.requestPointerLock && canvas.requestPointerLock(); return; }
+  if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+  if (document.pointerLockElement !== canvas) { if (playing && canvas.requestPointerLock) canvas.requestPointerLock(); return; }
   if (e.button === 0) leftDown(); else if (e.button === 2) doPlace();
 });
 addEventListener('mouseup', e => { if (e.button === 0) leftUp(); });
@@ -631,7 +632,7 @@ function moveStick(e) {
   joy.x = dx; joy.y = dy;
   knob.style.left = (R - 27 + dx * K) + 'px'; knob.style.top = (R - 27 + dy * K) + 'px';
 }
-canvas.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; lookId = e.pointerId; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const tw = document.getElementById('touch'); if (tw.hidden) tw.hidden = false; lookId = e.pointerId; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener('pointermove', e => { if (e.pointerId === lookId) { look(e.clientX - lx, e.clientY - ly, 0.006); lx = e.clientX; ly = e.clientY; } });
 const endLook = e => { if (e.pointerId === lookId) lookId = null; };
 canvas.addEventListener('pointerup', endLook); canvas.addEventListener('pointercancel', endLook);
@@ -693,6 +694,53 @@ function edit(x, y, z, t) {
 function doBreak() { const r = ray(); if (r && r.y > 0) { edit(r.x, r.y, r.z, AIR); SND.brk(); handSwing(); } }
 function leftDown() { if (MODE === 'surv') { mining = true; mineKey = ''; mineT = 0; if (hitEnemy()) mineSkip = 0.35; } else doBreak(); }
 function leftUp() { mining = false; mineKey = ''; mineT = 0; mineBar(0); }
+/* ---------- تلميح سريع في شريط الاسم ---------- */
+let hintTo = 0;
+function hint(msg) {
+  if (!hbName) return;
+  hbName.textContent = msg; hbName.style.opacity = 1;
+  clearTimeout(hintTo); hintTo = setTimeout(() => { hintTo = 0; pick(sel); }, 1500);
+}
+
+/* ---------- قطع بتقع على الأرض وتنجذب للاعب ---------- */
+const drops = [];
+function spawnDrop(t, x, y, z) {
+  if (!TYPES[t] || MODE !== 'surv') { give(t, 1); return; }
+  if (drops.length > 60) { give(t, 1); return; }
+  let gy = y;
+  for (let i = 0; i < 6 && !get(x, gy - 1, z) && gy > 1; i++) gy--;
+  const m = new THREE.Mesh(blockCubeGeo(t), dropMat);
+  m.scale.setScalar(0.85);
+  m.position.set(x + 0.5, y + 0.62, z + 0.5);
+  m.rotation.set(0.25, Math.random() * 6.28, 0.15);
+  scene.add(m);
+  drops.push({ m, t, vy: 2.6, vx: (Math.random() - 0.5) * 0.7, vz: (Math.random() - 0.5) * 0.7, age: 0, rest: false, home: false, baseY: gy + 0.15 });
+}
+function clearDrops() { for (const d of drops) scene.remove(d.m); drops.length = 0; }
+function updateDrops(dt) {
+  for (let i = drops.length - 1; i >= 0; i--) {
+    const d = drops[i], m = d.m;
+    d.age += dt;
+    const dx = P.x - m.position.x, dy = (P.y + 0.6) - m.position.y, dz = P.z - m.position.z;
+    const dist = Math.hypot(dx, dy, dz) || 1;
+    if (d.age > 0.22 && dist < 2.8) d.home = true;
+    if (d.home) {
+      const sp = Math.min(11, 3 + (2.8 - Math.min(2.8, dist)) * 4.5);
+      m.position.x += (dx / dist) * sp * dt;
+      m.position.y += (dy / dist) * sp * dt;
+      m.position.z += (dz / dist) * sp * dt;
+      if (dist < 0.6) { give(d.t, 1); scene.remove(m); drops.splice(i, 1); SND.pick(); continue; }
+    } else if (!d.rest) {
+      d.vy -= 24 * dt;
+      m.position.y += d.vy * dt;
+      m.position.x += d.vx * dt; m.position.z += d.vz * dt;
+      if (m.position.y <= d.baseY) { m.position.y = d.baseY; d.rest = true; }
+    } else {
+      m.position.y = d.baseY + Math.sin(d.age * 2.6) * 0.035;
+    }
+    m.rotation.y += dt * 2.4;
+  }
+}
 function doPlace() {
   const r = ray(); if (!r) return;
   /* مايتحطش جوه اللاعب */
@@ -700,10 +748,14 @@ function doPlace() {
   if (r.px + 1 > x0 && r.px < x1 && r.pz + 1 > z0 && r.pz < z1 && r.py + 1 > y0 && r.py < y1) return;
   if (get(r.px, r.py, r.pz) !== AIR) return;
   if (MODE === 'surv') {
-    const t = selType(); if (!t || !(inv[t] > 0)) return;
-    inv[t]--; edit(r.px, r.py, r.pz, t); SND.place(); refreshInv(); return;
+    const t = selType();
+    if (!TYPES[t]) { hint('اختار بلوك من الشريط تحت'); return; }
+    if (!(inv[t] > 0)) { hint('مفيش ' + nm(t) + ' في شنطتك'); return; }
+    inv[t]--; edit(r.px, r.py, r.pz, t); SND.place(); handSwing(); refreshInv(); return;
   }
-  edit(r.px, r.py, r.pz, HOT[sel]); SND.place(); handSwing();
+  const ht = HOT[sel];
+  if (!TYPES[ht]) return;
+  edit(r.px, r.py, r.pz, ht); SND.place(); handSwing();
 }
 
 
@@ -795,6 +847,7 @@ function applyLight(on) {
   waterMat.color.setRGB(0.8 * b + 0.16, 0.88 * b + 0.1, 0.96 * b + 0.04);
   seaMat.color.setRGB(0.08 * b + 0.02, 0.36 * b + 0.04, 0.68 * b + 0.06);
   handBlockMat.color.setScalar(0.28 + 0.72 * b);
+  dropMat.color.copy(mat.color);
   armMat.color.setHex(0xd6a06a).multiplyScalar(0.3 + 0.7 * b);
   sleeveMat.color.setHex(0x22202c).multiplyScalar(0.3 + 0.7 * b);
 }
@@ -893,7 +946,7 @@ function survStep(dt) {
       if ((fr & 7) === 0) SND.step();
       if (mineT >= need) {
         edit(r.x, r.y, r.z, AIR); SND.brk(); handSwing(); mineT = 0; mineKey = ''; mineBar(0);
-        give(DROP[t] || t, 1);
+        spawnDrop(DROP[t] || t, r.x, r.y, r.z);
         if (t === 5 && Math.random() < 0.18) give(30, 1);
       }
     } else { mineKey = ''; mineT = 0; mineBar(0); }
@@ -1114,6 +1167,7 @@ function frame(now) {
   const tt = now / 1000;
   perf(now, dt);
   if (playing) { step(dt); if (MODE === 'surv') survStep(dt); }
+  if (drops.length) updateDrops(dt);
   camera.position.set(P.x, P.y + EYE, P.z);
   camera.rotation.set(P.pitch, P.yaw, 0);
   skyMesh.position.copy(camera.position);
@@ -1137,4 +1191,4 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 paintIcons();
-window.__bw = { mat, plantMat, glassMat, skyMat, get lastB() { return lastB; }, handScene, handCam, handRoot, handBlock, armMesh, handBlockMat, get playing() { return playing; }, leftDown, leftUp, toggleCraft, survStep, enemies, inv, give, spawnEnemy, damage, startGame, get hp() { return hp; }, set tod(v) { tod = v; }, get tod() { return tod; }, loadWorld, setupMode, craft: renderCraft, mineSpeed, swordDmg, matchRecipe, iconFor, get SLOTS() { return SLOTS; }, get GRID() { return GRID; }, get HAND() { return HAND; }, MODE: () => MODE, PERF, renderer, SND, build, buildAll, P, get, edit, ray, doBreak, doPlace, pick, edits, setPlaying: v => { playing = v; } };
+window.__bw = { mat, plantMat, glassMat, skyMat, get lastB() { return lastB; }, handScene, handCam, handRoot, handBlock, armMesh, handBlockMat, get playing() { return playing; }, leftDown, leftUp, toggleCraft, survStep, enemies, inv, give, spawnEnemy, damage, startGame, get hp() { return hp; }, set tod(v) { tod = v; }, get tod() { return tod; }, loadWorld, setupMode, craft: renderCraft, mineSpeed, swordDmg, matchRecipe, iconFor, get SLOTS() { return SLOTS; }, drops, spawnDrop, get touchUI() { return touchUI; }, get GRID() { return GRID; }, get HAND() { return HAND; }, MODE: () => MODE, PERF, renderer, SND, build, buildAll, P, get, edit, ray, doBreak, doPlace, pick, edits, setPlaying: v => { playing = v; } };
