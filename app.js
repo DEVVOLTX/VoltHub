@@ -162,7 +162,7 @@
   const CATEGORIES = [
     { id: 'tech', en: 'Technology', name: 'البرمجة والتقنية', icon: 'code',
       desc: 'كل حاجة ليها علاقة بالبرمجة: مسارات كاملة، لغات، أمن، شبكات، ذكاء اصطناعي، ومصادر مفتوحة.',
-      fields: ['programming', 'langs', 'backend', 'apidesign', 'devops', 'cyber', 'networks', 'ai', 'ml', 'data', 'automation', 'ctf', 'vibe', 'seo', 'prompt'] },
+      fields: ['programming', 'langs', 'backend', 'apidesign', 'sysdesign', 'devops', 'cyber', 'networks', 'ai', 'ml', 'data', 'automation', 'ctf', 'vibe', 'seo', 'prompt'] },
     { id: 'trades', en: 'Trades', name: 'المهن والحرف', icon: 'briefcase',
       desc: 'مهن وحرف: الهندسة (١٢ تخصص جوه مجال المهندس)، الطب (١٢ تخصص جوه مجال الدكتور)، قانون، طيران، خياطة، زراعة، سباكة، نجارة، تجارة، وظيفة، وتدريب لياقة وتغذية.',
       fields: ['engineer', 'doctor', 'law', 'teacher', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro'] },
@@ -1803,7 +1803,7 @@
     const list = (D.summaries || {})[f.id] || [];
     if (!list.length) { body.innerHTML = '<div class="sum-empty">مفيش ملخصات في المجال ده لسه.</div>'; return; }
     if (!sumId && list.length > 1) {
-      body.innerHTML = `<p class="sum-intro">ملخصات اللغات اللي في المجال ده — كل واحدة نص حقيقي جوه الموقع، مقسومة أجزاء ولوحات، والكود بيتنسخ بضغطة.</p>
+      body.innerHTML = `<p class="sum-intro">ملخصات المجال ده — كل واحدة نص حقيقي جوه الموقع، مقسومة أجزاء ولوحات، والكود بيتنسخ بضغطة.</p>
         <div class="sum-lcards">${list.map(s => {
           const nP = s.parts.reduce((n, p) => n + p.panels.length, 0);
           return `<a class="sum-lcard" href="#/f/${f.id}/summary/${esc(s.id)}">
@@ -3091,7 +3091,6 @@
         <a class="dd-item" href="/request"><span class="dd-txt"><b>اطلب شهادتك</b><i>بعد ما تخلّص مسار أو مرحلة</i></span></a>
         <a class="dd-item" href="#/challenges"><span class="dd-txt"><b>التحديات</b><i>تحدي ٧ أيام لكل مجال</i></span></a>
         <a class="dd-item" href="#/quickrefs"><span class="dd-txt"><b>مراجع سريعة</b><i>اختصارات ومفاتيح BIOS</i></span></a>
-        <a class="dd-item" href="#/prompts"><span class="dd-txt"><b>برومبتات جاهزة</b><i>٣٢ برومبت بزرار نسخ</i></span></a>
         <a class="dd-item" href="#/playbook"><span class="dd-txt"><b>٥٠ حاجة تعملها</b><i>من المسار لشغل فعلي</i></span></a>
         <a class="dd-item" href="#/favorites"><span class="dd-txt"><b>المفضلة</b><i>أدوات ومسارات حفظتها</i></span></a>
         <a class="dd-item" href="#/stats"><span class="dd-txt"><b>إحصائيات</b><i>أرقام الموقع لايف</i></span></a>
@@ -3858,10 +3857,6 @@
       title = 'مراجع سريعة: اختصارات ويندوز ومفاتيح BIOS — ' + SITE_NAME;
       desc = 'جداول مرجعية قابلة للبحث والنسخ: ٥٠ اختصار ويندوز، ومفاتيح Boot Menu و BIOS لكل براند.';
       ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
-    } else if (parts[0] === 'prompts') {
-      title = 'برومبتات جاهزة — ' + SITE_NAME;
-      desc = 'مكتبة برومبتات جاهزة بهوية VoltHub: تصميم وصور، برمجة، مذاكرة وبحث، محتوى وسوشيال — كل برومبت بكارت وزرار نسخ.';
-      ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
     } else if (parts[0] === 'ref') {
       title = 'مرجع الأمراض والأدوية — ' + SITE_NAME;
       desc = 'مرجع للتعلم بس: أمراض وأدوية بأسمائها التجارية.';
@@ -4765,8 +4760,6 @@
       window.VHL_DL.render(app);
     } else if (parts[0] === 'games' && window.VHL_GAMES) {
       window.VHL_GAMES.render(app);
-    } else if (parts[0] === 'prompts' && window.VHL_PROMPTS) {
-      window.VHL_PROMPTS.render(app);
     } else if (parts[0] === 'about') {
       renderAbout();
     } else if (parts[0] === 'stats') {
