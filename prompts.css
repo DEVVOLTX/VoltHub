@@ -1,0 +1,192 @@
+/* ============================================================
+   VoltHub — prompts.css · قسم «برومبتات جاهزة»
+   ستايل القسم بس، وكل المتغيرات من neo.css:
+   --bg --panel --line --accent --purple --text --muted --radius --font-*
+   كل الكلاسات تحت .vhp عشان ماتلمسش حاجة في الموقع.
+   ============================================================ */
+
+.vhp{
+  --vhp-card:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.022));
+  --vhp-line:rgba(255,255,255,.10);
+  --vhp-line-2:rgba(255,255,255,.18);
+  --vhp-grad:linear-gradient(135deg,#00d4e8,#a78bfa);
+  max-width:1120px;
+  margin:0 auto;
+  padding:16px 20px 70px;
+  font-family:var(--font-ar);
+  color:var(--text);
+}
+.vhp *,.vhp *::before,.vhp *::after{box-sizing:border-box}
+
+/* ---------- الهيدر ---------- */
+.vhp-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;margin:0 0 12px}
+.vhp-back:hover{color:var(--accent)}
+
+.vhp-hero{
+  position:relative;overflow:hidden;
+  border:1px solid var(--vhp-line);border-radius:var(--radius,20px);
+  padding:24px 22px 20px;
+  background:
+    radial-gradient(520px 220px at 100% 0%,rgba(0,212,232,.16),transparent 70%),
+    radial-gradient(460px 240px at 0% 100%,rgba(124,58,237,.20),transparent 72%),
+    var(--vhp-card);
+  box-shadow:0 30px 70px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.vhp-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  margin:0 0 10px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:#a79fd0;font-weight:700;
+}
+.vhp-eyebrow::before{content:'';width:26px;height:1px;background:var(--accent);display:inline-block}
+.vhp-h1{
+  margin:0 0 10px;
+  font-family:var(--font-dis);
+  font-weight:900;font-size:clamp(30px,5.2vw,48px);line-height:1.05;letter-spacing:.01em;
+  background:linear-gradient(180deg,#fff 30%,#b8a8ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.vhp-h1 span{background:linear-gradient(135deg,#00d4e8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vhp-lede{margin:0;max-width:660px;color:var(--muted);font-size:14px;line-height:1.85}
+.vhp-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vhp-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:99px;
+  border:1px solid rgba(0,212,232,.22);background:rgba(0,212,232,.08);
+  color:var(--muted);font-size:12.5px;
+}
+.vhp-pill b{font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--accent)}
+
+.vhp-tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.vhp-tip{
+  border:1px solid var(--vhp-line);border-radius:14px;padding:11px 13px;
+  background:rgba(255,255,255,.03);font-size:12.5px;color:var(--muted);line-height:1.7;
+}
+.vhp-tip b{display:block;color:var(--text);font-size:13px;margin-bottom:3px}
+
+/* ---------- شريط البحث والفلاتر ---------- */
+.vhp-bar{
+  position:sticky;top:66px;z-index:6;
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  margin:18px 0 12px;padding:10px;
+  border:1px solid var(--vhp-line);border-radius:16px;
+  background:rgba(8,6,18,.78);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.vhp-searchwrap{position:relative;flex:1 1 220px;min-width:180px}
+.vhp-search{
+  width:100%;height:42px;padding:0 38px 0 14px;
+  border-radius:12px;border:1px solid var(--vhp-line-2);
+  background:rgba(255,255,255,.05);color:var(--text);
+  font:inherit;font-size:13.5px;outline:none;
+}
+.vhp-search::placeholder{color:#8b93a7}
+.vhp-search:focus{border-color:rgba(0,212,232,.55);box-shadow:0 0 0 3px rgba(0,212,232,.12)}
+.vhp-search-ico{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:#8b93a7;font-size:15px;pointer-events:none}
+.vhp-chips{display:flex;gap:6px;flex-wrap:wrap}
+.vhp-chip{
+  border:1px solid var(--vhp-line-2);background:transparent;color:var(--muted);
+  font:inherit;font-size:12.5px;padding:8px 12px;border-radius:99px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap;
+}
+.vhp-chip:hover{color:var(--text);border-color:rgba(0,212,232,.45)}
+.vhp-chip.on{
+  color:#04121a;font-weight:800;border-color:transparent;
+  background:var(--vhp-grad);
+  box-shadow:0 10px 24px -12px rgba(0,212,232,.8);
+}
+.vhp-chip .n{font-family:var(--font-mono);font-size:11px;opacity:.75}
+.vhp-chip.on .n{opacity:.9}
+
+.vhp-count{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.vhp-count b{color:var(--accent);font-family:var(--font-mono)}
+
+/* ---------- الكروت ---------- */
+.vhp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;align-items:start}
+.vhp-card{
+  display:flex;flex-direction:column;gap:9px;
+  border:1px solid var(--vhp-line);border-radius:18px;
+  padding:15px 15px 13px;
+  background:var(--vhp-card);
+  box-shadow:0 24px 50px -34px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.10);
+  transition:border-color .15s,transform .15s;
+}
+.vhp-card:hover{border-color:rgba(0,212,232,.32);transform:translateY(-1px)}
+.vhp-card.open{border-color:rgba(0,212,232,.42)}
+.vhp-top{display:flex;align-items:center;gap:8px}
+.vhp-num{
+  font-family:var(--font-mono);font-size:11px;font-weight:700;
+  width:24px;height:24px;flex:0 0 auto;border-radius:8px;
+  display:grid;place-items:center;
+  background:rgba(0,212,232,.12);border:1px solid rgba(0,212,232,.28);color:#6cf3ff;
+}
+.vhp-cat{
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;
+  border:1px solid rgba(167,139,250,.3);background:rgba(124,58,237,.16);color:#cbbcff;
+}
+.vhp-star{
+  margin-inline-start:auto;font-size:10.5px;padding:3px 8px;border-radius:99px;
+  border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.12);color:#fbbf24;white-space:nowrap;
+}
+.vhp-title{margin:0;font-size:15.5px;font-weight:800;line-height:1.45}
+.vhp-desc{margin:0;font-size:12.8px;color:var(--muted);line-height:1.75}
+.vhp-tags{display:flex;flex-wrap:wrap;gap:5px}
+.vhp-tag{
+  font-family:var(--font-mono);font-size:10.5px;color:#9fb4bd;
+  border:1px solid var(--vhp-line);border-radius:6px;padding:2px 7px;background:rgba(255,255,255,.03);
+}
+
+/* النص نفسه */
+.vhp-body{border-top:1px dashed var(--vhp-line-2);padding-top:10px;margin-top:2px}
+.vhp-lang{display:flex;gap:5px;margin:0 0 8px}
+.vhp-lang button{
+  font:inherit;font-size:11px;font-family:var(--font-mono);font-weight:700;
+  padding:4px 10px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--vhp-line-2);background:transparent;color:var(--muted);
+}
+.vhp-lang button.on{background:rgba(0,212,232,.16);border-color:rgba(0,212,232,.5);color:#6cf3ff}
+.vhp-pre{
+  margin:0;padding:12px;border-radius:12px;max-height:340px;overflow:auto;
+  background:rgba(7,11,17,.94);border:1px solid var(--vhp-line);
+  font-family:var(--font-mono);font-size:11.8px;line-height:1.75;
+  white-space:pre-wrap;word-break:break-word;color:#d7e6ec;
+  scrollbar-width:thin;
+}
+.vhp-pre.ar{font-family:var(--font-ar);font-size:13px;line-height:1.9;color:#e3ecf2}
+
+/* الأزرار */
+.vhp-foot{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:4px}
+.vhp-toggle{
+  font:inherit;font-size:12.5px;padding:8px 12px;border-radius:11px;cursor:pointer;
+  border:1px solid var(--vhp-line-2);background:transparent;color:var(--muted);
+}
+.vhp-toggle:hover{color:var(--text);border-color:rgba(0,212,232,.4)}
+.vhp-copy{
+  margin-inline-start:auto;
+  font:inherit;font-size:12.5px;font-weight:800;padding:9px 16px;border-radius:11px;cursor:pointer;
+  border:0;background:var(--vhp-grad);color:#04121a;
+  box-shadow:0 14px 28px -14px rgba(0,212,232,.7),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .12s,filter .15s;white-space:nowrap;
+}
+.vhp-copy:hover{filter:brightness(1.08)}
+.vhp-copy:active{transform:scale(.97)}
+.vhp-copy.done{background:rgba(74,222,128,.18);color:#7cf5b0;border:1px solid rgba(74,222,128,.5);box-shadow:none}
+
+.vhp-hide{display:none !important}
+.vhp-empty{
+  border:1px dashed var(--vhp-line-2);border-radius:16px;padding:26px;text-align:center;
+  color:var(--muted);font-size:13.5px;
+}
+
+/* ---------- موبايل ---------- */
+@media (max-width:760px){
+  .vhp{padding:12px 14px 80px}
+  .vhp-hero{padding:20px 16px 16px}
+  .vhp-tips{grid-template-columns:1fr}
+  .vhp-bar{top:58px;padding:8px}
+  .vhp-grid{grid-template-columns:1fr;gap:12px}
+  .vhp-pre{max-height:260px;font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .vhp-card,.vhp-copy,.vhp-chip{transition:none}
+  .vhp-card:hover{transform:none}
+}
