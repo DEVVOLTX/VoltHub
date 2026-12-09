@@ -19,6 +19,16 @@
       href: 'games/quran/', art: 'qr'
     },
     {
+      id: 'logic', name: 'مختبر المنطق', en: 'Logic Lab', kind: 'ذكاء', size: '٣٦ كيلو',
+      desc: 'بوابات AND و OR و NOT و NAND و NOR و XOR و XNOR: توصّل 0 و 1 وتشوف المخرج، والجدول بيتكتب قدامك. وفي الآخر جامع نصفي وكامل بـ1+1=10.',
+      href: 'games/logic/', art: 'lg'
+    },
+    {
+      id: 'sudoku', name: 'سودوكو', en: 'Sudoku', kind: 'ذكاء', size: '١٨ كيلو',
+      desc: '٩×٩ بتلات مستويات. ملاحظات صغيرة للمرشحين، عدّاد غلطات، مؤقت، واللعبة بتتحفظ لو خرجت ورجعت.',
+      href: 'games/sudoku/', art: 'sd'
+    },
+    {
       id: 'tetris', name: 'بلوك دروب', en: 'Block Drop', kind: 'كلاسيك', size: '١٥٦ كيلو',
       desc: 'الكلاسيك بتاع البلوكات. أسهم الكيبورد، والسرعة بتزيد كل مستوى.',
       href: 'games/tetris/', art: 'tt'
@@ -63,6 +73,21 @@
   var FILTERS = ['الكل', 'قصص', 'كلاسيك', 'أرقام', 'كوتشينة', 'ذكاء', 'أكشن'];
 
   var ART = {
+    lg: '<div class="lg"><div class="lg-grid"></div>' +
+        '<span class="lg-in a">0</span><span class="lg-in b">1</span>' +
+        '<div class="lg-gate">AND</div><div class="lg-wire"></div>' +
+        '<div class="lg-lamp"></div></div>',
+    sd: '<div class="sd"><div class="sd-b">' +
+        '<i></i><i>5</i><i></i><i></i><i>3</i><i></i><i></i><i></i><i></i>' +
+        '<i>6</i><i></i><i></i><i></i><i></i><i></i><i></i><i>9</i><i></i>' +
+        '<i></i><i>9</i><i>8</i><i></i><i></i><i></i><i></i><i></i><i>6</i>' +
+        '<i>8</i><i></i><i></i><i></i><i>6</i><i></i><i></i><i></i><i>3</i>' +
+        '<i>4</i><i></i><i></i><i>8</i><i></i><i>3</i><i></i><i></i><i>1</i>' +
+        '<i>7</i><i></i><i></i><i></i><i>2</i><i></i><i></i><i></i><i>6</i>' +
+        '<i></i><i>6</i><i></i><i></i><i></i><i></i><i>2</i><i>8</i><i></i>' +
+        '<i></i><i></i><i></i><i>4</i><i>1</i><i>9</i><i></i><i></i><i>5</i>' +
+        '<i></i><i></i><i></i><i></i><i>8</i><i></i><i></i><i>7</i><i>9</i>' +
+        '</div></div>',
     qr: '<div class="qr"><div class="qr-glow"></div>' +
         '<i class="qr-st s1"></i><i class="qr-st s2"></i><i class="qr-st s3"></i><i class="qr-st s4"></i>' +
         '<div class="qr-mt"></div><div class="qr-dune"></div>' +

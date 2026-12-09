@@ -19803,3 +19803,243 @@ window.VOLTHUB_DATA.quickRefs = {
     var _ar = function (n) { return String(n).split('').map(function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }).join(''); };
     f.duration = _ar(_nph) + ' مراحل · ' + _ar(_nst) + ' خطوة';
   })();
+
+/* ===== أساسيات الكمبيوتر: البوابات المنطقية والأرقام الثنائية (مجال البرمجة) =====
+   المصادر اتأكدت ٩ ديسمبر ٢٠٢٦: ويكيبيديا عربي/إنجليزي + Electronics Tutorials + Ben Eater + nand2tetris. */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'programming'; })[0];
+  if (!f || f.__logicGates || !f.phases) return;
+  f.__logicGates = true;
+  var T = 'أساسيات الكمبيوتر: البوابات المنطقية والثنائي';
+  if (f.phases.some(function (p) { return p.title === T; })) return;
+
+  var AR_BIN = 'https://ar.wikipedia.org/wiki/%D9%86%D8%B8%D8%A7%D9%85_%D8%B9%D8%AF_%D8%AB%D9%86%D8%A7%D8%A6%D9%8A';
+  var AR_GATE = 'https://ar.wikipedia.org/wiki/%D8%A8%D9%88%D8%A7%D8%A8%D8%A9_%D9%85%D9%86%D8%B7%D9%82%D9%8A%D8%A9';
+  var AR_ADDER = 'https://ar.wikipedia.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9_(%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A7%D8%AA)';
+
+  var binTable = [
+    'DEC  BIN      DEC  BIN',
+    '  0  0000       8  1000',
+    '  1  0001       9  1001',
+    '  2  0010      10  1010',
+    '  3  0011      11  1011',
+    '  4  0100      12  1100',
+    '  5  0101      13  1101',
+    '  6  0110      14  1110',
+    '  7  0111      15  1111'
+  ].join('\n');
+
+  var weightTable = [
+    '8  4  2  1        value',
+    '----------------  ---------------',
+    '1  1  0  1    =   8 + 4 + 0 + 1 = 13',
+    '0  0  0  1    =   1',
+    '1  0  1  0    =   8 + 0 + 2 + 0 = 10',
+    '1  1  1  1    =   8 + 4 + 2 + 1 = 15'
+  ].join('\n');
+
+  var gateTable = [
+    'A  B | A AND B | A OR B',
+    '----+---------+-------',
+    '0  0 |    0    |   0',
+    '0  1 |    0    |   1',
+    '1  0 |    0    |   1',
+    '1  1 |    1    |   1',
+    '',
+    'A | NOT A',
+    '--+------',
+    '0 |   1',
+    '1 |   0'
+  ].join('\n');
+
+  var gateTable2 = [
+    'A  B | NAND | NOR | XOR | XNOR',
+    '----+------+-----+-----+------',
+    '0  0 |   1  |  1  |  0  |   1',
+    '0  1 |   1  |  0  |  1  |   0',
+    '1  0 |   1  |  0  |  1  |   0',
+    '1  1 |   0  |  0  |  0  |   1'
+  ].join('\n');
+
+  var halfAdder = [
+    'A  B | Sum | Carry',
+    '----+-----+-------',
+    '0  0 |  0  |   0',
+    '0  1 |  1  |   0',
+    '1  0 |  1  |   0',
+    '1  1 |  0  |   1'
+  ].join('\n');
+
+  var fullAdder = [
+    'A  B  Cin | Sum | Cout',
+    '---------+-----+------',
+    '0  0   0  |  0  |  0',
+    '0  0   1  |  1  |  0',
+    '0  1   0  |  1  |  0',
+    '0  1   1  |  0  |  1',
+    '1  0   0  |  1  |  0',
+    '1  0   1  |  0  |  1',
+    '1  1   0  |  0  |  1',
+    '1  1   1  |  1  |  1'
+  ].join('\n');
+
+  var addExample = [
+    '  0011   (3)',
+    '+ 0101   (5)',
+    '------',
+    '  1000   (8)',
+    '',
+    '  1   (1)',
+    '+ 1   (1)',
+    '---',
+    ' 10   (2)'
+  ].join('\n');
+
+  var ph = {
+    title: T,
+    note: 'دي اللي بيحصل جوه المعالج قبل أي سطر كود: بتات، بوابات منطقية، وجمع. مش لازم تحفظها، بس لما تفهمها الشروط والبايت والماسكات في الكود بتبقى واضحة بدل ما تبقى حفظ.',
+    steps: [
+      {
+        title: 'الأرقام الثنائية: العدّ بالصفر والواحد',
+        desc: 'الكمبيوتر مبيشوفش حروف ولا أرقام — بيشوف كهربا: فيه تيار (1) أو مفيش (0). البت هو الواحد أو الصفر، والبايت ٨ بتات. أي رقم أو حرف بتكتبه في الكود بيتخزن في الآخر كسلسلة بتات، والتحويل بين العشري والثنائي هتعمله بإيدك كل شوية لو دخلت في الأنظمة المدمجة أو الشغل الـ low-level.',
+        time: 'يومين',
+        explain: { lines: [
+          'الوزن: كل خانة وزنها أس ٢ من اليمين — 1، 2، 4، 8، 16، 32، 64، 128. يعني ‎1101 = 8 + 4 + 0 + 1 = 13‎.',
+          'من عشري لثنائي: اقسم على ٢ وخذ البواقي من الآخر. خد 13: على 2 تطلع 6 والباقي 1، و6 على 2 تطلع 3 والباقي 0، و3 على 2 تطلع 1 والباقي 1، و1 على 2 تطلع 0 والباقي 1 — البواقي من الآخر تبقى ‎1101‎.',
+          '٨ بتات = بايت، وبـ٨ بتات عندك ٢٥٦ احتمال (من 0 لـ 255). الأرقام السالبة بتتكتب بـ Two\'s complement: اقلب البتات واجمع ١.',
+          'السرعة: الضرب في ٢ = إزاحة الخانات لليسار، والقسمة على ٢ = إزاحة لليمين. عشان كده المعالج بيعملهم في دورة واحدة.'
+        ] },
+        parts: [
+          { title: 'من ٠ لـ ١٥ بالثنائي', dir: 'ltr', code: binTable },
+          { title: 'الوزن: كل خانة بكم', dir: 'ltr', code: weightTable }
+        ],
+        links: [
+          { name: 'نظام العد الثنائي — ويكيبيديا عربي', url: AR_BIN },
+          { name: 'Binary to Decimal — شرح بالوزن', url: 'https://www.electronics-tutorials.ws/binary/bin_2.html' },
+          { name: 'Binary number — ويكيبيديا إنجليزي', url: 'https://en.wikipedia.org/wiki/Binary_number' }
+        ]
+      },
+      {
+        title: 'البوابات المنطقية: AND و OR و NOT',
+        desc: 'البوابة المنطقية دايرة بتاخد بت أو اتنين وتطلّع بت واحد. التلاتة الأساسية: AND (المخرج ١ بس لو الاتنين ١)، OR (١ لو واحد على الأقل ١)، NOT (بيقلب: ١ يبقى ٠). نفس الحاجات اللي بتكتبها في الكود بـ && و || و ! — دي مش تشبيه، ده نفس المنطق اللي جوه المعالج.',
+        time: 'يوم',
+        explain: { lines: [
+          'AND = ضرب منطقي: ١×١ = ١، وأي حالة تانية ٠. في الكود: if (a && b).',
+          'OR = جمع منطقي: ١+١ = ١ مش ٢ — إحنا في منطق مش حساب. في الكود: if (a || b).',
+          'NOT = عكس المدخل. في الكود !a، وفي الدواير ترانزستور واحد (inverter).',
+          'في الرسومات: AND شكل حرف D، OR بيضاوي مدبب، NOT مثلث صغير قبله دايرة.'
+        ] },
+        parts: [
+          { title: 'جداول الحقيقة — AND و OR و NOT', dir: 'ltr', code: gateTable }
+        ],
+        links: [
+          { name: 'بوابة منطقية — ويكيبيديا عربي', url: AR_GATE },
+          { name: 'Basic Logic Gates — Electronics Tutorials', url: 'https://www.electronics-tutorials.ws/logic/logic_1.html' }
+        ]
+      },
+      {
+        title: 'NAND و NOR و XOR و XNOR',
+        desc: 'الأربعة دول مش زيادة — كل واحدة ليها شغل. NAND و NOR بوابات كاملة: تقدر تبني منهم أي بوابة تانية، وعشان كده معظم الشرائح بتتصنع بيهم. XOR بيطلّع ١ لما المدخلين مختلفين، وده اللي بيخلي الجمع ممكن وبيستخدم في كشف الأخطاء. XNOR عكسها: ١ لما المدخلين زي بعض.',
+        time: 'يوم',
+        explain: { lines: [
+          'NAND = NOT(AND)، و NOR = NOT(OR). جدولهم زي AND و OR بس مقلوب في الآخر.',
+          'NAND بوابة كاملة: منها تعمل NOT و AND و OR. وNOR كذلك. الشرائح بتتصنع NAND لأنها أرخص وأسهل في التصنيع.',
+          'XOR = ١ لو المدخلين مختلفين. في الكود ^ في لغات كتير، والـ parity check في الشبكات والتخزين بيستخدمها.',
+          'XNOR = ١ لو المدخلين زي بعض — دي أساس دوائر المقارنة (هل الرقمين متساويين؟).'
+        ] },
+        parts: [
+          { title: 'جداول الحقيقة — NAND و NOR و XOR و XNOR', dir: 'ltr', code: gateTable2 }
+        ],
+        links: [
+          { name: 'Universal Gates — NAND و NOR', url: 'https://www.electronics-tutorials.ws/logic/universal-gates.html' },
+          { name: 'Logic gate — ويكيبيديا إنجليزي', url: 'https://en.wikipedia.org/wiki/Logic_gate' }
+        ]
+      },
+      {
+        title: 'الجامع النصفي والكامل: ‎1 + 1 = 10‎',
+        desc: 'الجمع في الكمبيوتر مش سحر: بوابة XOR بتجمع، وبوابة AND بتطلّع الحمل (carry). في الثنائي ‎1 + 1 = 10‎ — صفر في الخانة وواحد يتحمل للخانة اللي بعدها. الجامع النصفي بيجمع بتين، والكامل بيجمع بتين + الحمل الجاي من الخانة اللي قبلها، وبتوصيل كام واحد منهم ورا بعض يبقى عندك جامع بيجمع أرقام بأي طول.',
+        time: 'يومين',
+        explain: { lines: [
+          'الجامع النصفي (Half Adder): ‎Sum = A XOR B‎، و ‎Carry = A AND B‎. بيجمع بتين بس ومش بيعرف يستقبل حمل من بره.',
+          'الجامع الكامل (Full Adder): بياخد A و B و Cin. ‎Sum = A XOR B XOR Cin‎، و ‎Carry = (A AND B) OR (Cin AND (A XOR B))‎ — عمليًا جامعين نصفيين + بوابة OR.',
+          'الطرح والضرب بيرجعوا لنفس البوابات: ‎A − B = A + (~B + 1)‎، والضرب جمع متكرر أو إزاحة وجمع.',
+          'مثال بالأرقام: ‎3 + 5 = 8‎، و ‎0011 + 0101 = 1000‎.'
+        ] },
+        parts: [
+          { title: 'الجامع النصفي — Half Adder', dir: 'ltr', code: halfAdder },
+          { title: 'الجامع الكامل — Full Adder', dir: 'ltr', code: fullAdder },
+          { title: 'مثال: ‎3 + 5‎ و ‎1 + 1‎', dir: 'ltr', code: addExample }
+        ],
+        links: [
+          { name: 'جامع (إلكترونيات) — ويكيبيديا عربي', url: AR_ADDER },
+          { name: 'Adder — ويكيبيديا إنجليزي', url: 'https://en.wikipedia.org/wiki/Adder_(electronics)' },
+          { name: 'Ben Eater — بناء كمبيوتر 8-bit على بوردة تجارب', url: 'https://www.youtube.com/playlist?list=PLowKtXNTBypGqImE405J2565dvjafglHU' },
+          { name: 'Nand to Tetris — ابنِ كمبيوتر من بوابة NAND', url: 'https://www.nand2tetris.org/' }
+        ]
+      },
+      {
+        title: 'الكود: البوابات في بايثون وجافاسكريبت',
+        desc: 'كل اللي فوق ده بيتكتب في سطر واحد في أي لغة. بايثون: & للـAND، | للـOR، ^ للـXOR، ~ للـNOT، و << و >> للإزاحة. جافاسكريبت: نفس رموز البت-وايز وزيهم >>>، والمنطقي بـ && و || و !. اللي بيلخبط الناس إن الرمزين قريبين من بعض: & بت-وايز (بت-بت) و and منطقي (شرط). الخطوة دي بتفرّق بينهم، وفي الآخر جامع بيجمع رقمين بالبوابات من غير + خالص.',
+        time: 'يوم',
+        explain: { lines: [
+          'بايثون — البت-وايز: & AND، | OR، ^ XOR، ~ NOT (بيقلب كل البتات، وعشان كده ‎~5 = -6‎)، << إزاحة لليسار (ضرب في 2 لكل خانة)، >> إزاحة لليمين (قسمة على 2).',
+          'بايثون — المنطقي: and و or و not بيرجعوا قيمة منطقية أو آخر قيمة اتقيمت، وبيقصّروا (short-circuit): في 0 and x مش بيحسب x أصلًا. دول اللي بتستخدمهم في الـif.',
+          'جافاسكريبت: نفس رموز البت-وايز (& | ^ ~ << >>) وزيهم >>> إزاحة بتملأ من الشمال بأصفار. المنطقي هنا && و || و !، وبيرجعوا قيمة مش true/false بالضرورة — ‎5 && 3‎ بترجع 3.',
+          'الفرق العملي: البت-وايز على الأرقام بترجع رقم، والمنطقي بيرجع قرار (صح/غلط) وبيوقف بدري. في بايثون & على True/False بيشتغل برضو، بس مش بيقصّر — بيقيّم الطرفين. القاعدة: شغل بتات = & | ^، شروط = and/or و &&/||.',
+          'حدود الأرقام: جافاسكريبت بتعمل البت-وايز على 32 بت بس (لأن أرقامها double)، وبايثون على أعداد صحيحة مفتوحة الطول — فـ~ و >> على الأرقام الكبيرة ممكن يدّوا نتايج مختلفة بين اللغتين.',
+          'الجامع بالكود: مجموع بلا حمل = ‎a ^ b‎، والحمل = ‎(a & b) << 1‎، وتكرر لحد ما الحمل يبقى صفر. من غير + خالص، وبتجمع أي رقمين.'
+        ] },
+        parts: [
+          { title: 'بايثون — كل بوابة دالة سطر', dir: 'ltr', code: '# one line per gate\ndef NOT(a):     return a ^ 1\ndef AND(a, b):  return a & b\ndef OR(a, b):   return a | b\ndef NAND(a, b): return (a & b) ^ 1\ndef NOR(a, b):  return (a | b) ^ 1\ndef XOR(a, b):  return a ^ b\ndef XNOR(a, b): return (a ^ b) ^ 1\n\n# print the truth table (same as the tables above)\ngates = [AND, OR, NAND, NOR, XOR, XNOR]\nprint("A B | AND OR NAND NOR XOR XNOR")\nfor a in (0, 1):\n    for b in (0, 1):\n        print(a, b, "|", *[g(a, b) for g in gates])' },
+          { title: 'بايثون — بت-وايز مقابل منطقي', dir: 'ltr', code: '# 5 = 101 , 3 = 011\n\n5 & 3        # 1    bitwise AND\n5 | 3        # 7    bitwise OR\n5 ^ 3        # 6    bitwise XOR\n~5           # -6   bitwise NOT (two\'s complement)\n5 << 1       # 10   shift left  (x2)\n5 >> 1       # 2    shift right (/2)\n\n# same numbers, logical operators\n5 and 3      # 3    returns the last truthy value\n0 and 3      # 0    stops at the first falsy value\n0 or 3       # 3    returns the first truthy value\nnot 5        # False' },
+          { title: 'جافاسكريبت — نفس البوابات ونفس الفرق', dir: 'ltr', code: '// same gates, same symbols\nconst NOT  = a     => a ^ 1;\nconst AND  = (a,b) => a & b;\nconst OR   = (a,b) => a | b;\nconst NAND = (a,b) => (a & b) ^ 1;\nconst NOR  = (a,b) => (a | b) ^ 1;\nconst XOR  = (a,b) => a ^ b;\nconst XNOR = (a,b) => (a ^ b) ^ 1;\n\n// bitwise\n5 & 3        // 1\n5 | 3        // 7\n5 ^ 3        // 6\n~5           // -6\n5 << 1       // 10\n5 >> 1       // 2\n-5 >>> 28    // 15   unsigned shift\n\n// logical - returns a value, not true/false\n5 && 3       // 3\n0 || "x"     // "x"\n!5           // false' },
+          { title: 'الجامع بالكود — بايثون', dir: 'ltr', code: 'def add(a, b):\n    while b != 0:\n        carry = (a & b) << 1   # carry: AND then shift left\n        a = a ^ b              # sum without carry: XOR\n        b = carry\n    return a\n\nprint(add(3, 5))     # 8\nprint(add(13, 7))    # 20\nprint(add(255, 1))   # 256' },
+          { title: 'الجامع بالكود — جافاسكريبت', dir: 'ltr', code: 'function add(a, b) {\n  while (b !== 0) {\n    const carry = (a & b) << 1;\n    a = a ^ b;\n    b = carry;\n  }\n  return a;\n}\n\nadd(3, 5)      // 8\nadd(13, 7)     // 20\nadd(255, 1)    // 256' },
+          { title: 'بايثون — افحص بت وظبّطه وشيله', dir: 'ltr', code: 'n = 0b1011            # 11\n\nn & 1                 # 1   last bit (odd / even)\n(n >> 2) & 1          # 0   bit number 2\nn | (1 << 2)          # 15  turn bit 2 on   (1011 | 0100 = 1111)\nn & ~(1 << 1)         # 9   turn bit 1 off  (1011 & 1101 = 1001)\nn ^ (1 << 0)          # 10  toggle bit 0    (1011 ^ 0001 = 1010)' }
+        ],
+        links: [
+          { name: 'Python — العمليات البت-وايز (الدوكس الرسمي)', url: 'https://docs.python.org/3/library/stdtypes.html#bitwise-operations-on-integer-types' },
+          { name: 'Real Python — Bitwise Operators', url: 'https://realpython.com/python-bitwise-operators/' },
+          { name: 'MDN — Bitwise operators في جافاسكريبت', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_OPERATORS' },
+          { name: 'MDN — Logical AND', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND' }
+        ]
+      },
+      {
+        title: 'جرّب بإيدك: CircuitVerse و Logisim',
+        desc: 'أسرع طريقة تفهم بيها البوابات إنك توصّلهم بنفسك. CircuitVerse بيفتح في المتصفح على طول: حط مفتاحين كمدخلين، بوابة XOR وبوابة AND، ولمبة على كل مخرج. لو لمبة XOR نورت والـAND مطفي، يبقى ‎1 + 0 = 1‎. بعدها ابني الجامع الكامل، ووصّل اتنين ورا بعض وجرّب ‎3 + 5 = 8‎.',
+        time: 'يوم',
+        explain: { lines: [
+          'CircuitVerse: مجاني في المتصفح من غير تثبيت، الدايرة بتتحفظ في حسابك وبتتشارك بلينك — مناسب إنك تجرب بسرعة أو تشرح لحد.',
+          'Logisim Evolution: تثبيت على جهازك (Windows / macOS / Linux)، أخف في الدواير الكبيرة، وبيتابع الحالات خطوة بخطوة.',
+          'التمرين الأول: مدخلين A و B، ولمبة على Sum (من XOR) ولمبة على Carry (من AND) — كده عندك جامع نصفي حقيقي. جرّب الاحتمالات الأربعة وقارن بالجدول اللي فوق.',
+          'بعدها: وصّل جامعين كاملين ورا بعض (4 بت) وجرّب ‎0011 + 0101‎، وشوف الحمل بيتنقل من خانة لخانة إزاي.'
+        ] },
+        links: [
+          { name: 'CircuitVerse — محاكي دواير في المتصفح', url: 'https://circuitverse.org/' },
+          { name: 'Logisim Evolution — محاكي على جهازك', url: 'https://github.com/logisim-evolution/logisim-evolution' },
+          { name: 'شرح عربي — البوابات المنطقية وجدول الحقيقة (AcEdumy)', url: 'https://acedumy.com/videos/f2b3f6c1-5fbe-4305-8503-5fd22bdb0eda' }
+        ]
+      }
+    ]
+  };
+
+  /* المرحلة بتتحط في مكان ١، فبنزحزح فيديوهات وأدوات المراحل اللي بعدها خانة */
+  if (f.extras) {
+    var shifted = {};
+    Object.keys(f.extras).forEach(function (k) {
+      var n = parseInt(k, 10);
+      if (isNaN(n)) return;
+      shifted[n >= 1 ? n + 1 : n] = f.extras[k];
+    });
+    f.extras = shifted;
+  }
+  var LG_IDS = ['programming:lg:0', 'programming:lg:1', 'programming:lg:2', 'programming:lg:3', 'programming:lg:code', 'programming:lg:4'];
+  ph.steps.forEach(function (st, i) {
+    st.id = LG_IDS[i] || ('programming:lg:' + i);
+    st.fieldId = 'programming';
+    st.phaseTitle = T;
+    st.phaseIndex = 1;
+  });
+  f.phases.splice(1, 0, ph);
+})();
