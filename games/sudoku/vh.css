@@ -1,0 +1,176 @@
+/* ============================================================
+   سودوكو — ستايل اللعبة (games/sudoku/)
+   فوق vh-game.css المشترك. سماوي VoltHub + شبكة نضيفة.
+   ============================================================ */
+:root{
+  --sd-cy:#00d4e8;
+  --sd-cy2:#7ef2ff;
+  --sd-ink:#eef6ff;
+  --sd-muted:#93a9bd;
+  --sd-line:rgba(255,255,255,.12);
+  --sd-cell:#0d1a24;
+  --sd-given:#16283a;
+}
+body{background:radial-gradient(900px 620px at 50% -10%,#0f2b3c,#06040f 72%) fixed #06040f}
+.sd-app{width:100%;max-width:1000px;display:flex;flex-direction:column;justify-content:center;flex:0 0 auto}
+.vh-stage{min-height:calc(100dvh - 56px);justify-content:center}
+
+/* ================= البداية ================= */
+.sd-home{padding:2px 0 6px}
+.sd-eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;
+  background:rgba(0,212,232,.09);border:1px solid rgba(0,212,232,.32);color:var(--sd-cy2);font-size:12px;font-weight:800}
+.sd-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--sd-cy);box-shadow:0 0 9px var(--sd-cy)}
+.sd-home h1{margin:12px 0 6px;font-weight:900;font-size:clamp(28px,4.6vw,44px);line-height:1.25;
+  background:linear-gradient(180deg,#fff 34%,#7ef2ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sd-lead{margin:0;color:var(--sd-muted);font-size:13.5px;line-height:1.85;max-width:62ch}
+.sd-resume{
+  display:flex;flex-direction:column;gap:3px;width:100%;max-width:520px;margin:16px 0 0;padding:12px 14px;
+  border-radius:14px;cursor:pointer;text-align:start;font:inherit;
+  background:linear-gradient(140deg,rgba(0,212,232,.18),rgba(124,58,237,.16));
+  border:1px solid rgba(0,212,232,.5);color:#fff;
+  box-shadow:0 18px 40px -26px rgba(0,212,232,.9);
+}
+.sd-resume .sd-r-l{font-size:13px;font-weight:900}
+.sd-resume .sd-r-s{font-size:11.5px;color:#bfe9f4;font-weight:700}
+.sd-diffs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0;max-width:560px}
+.sd-diff{
+  padding:16px 12px;border-radius:16px;cursor:pointer;font:inherit;text-align:center;
+  background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid var(--sd-line);color:#fff;transition:transform .15s,border-color .15s,background .15s;
+}
+.sd-diff:hover{transform:translateY(-2px);border-color:rgba(0,212,232,.55);background:linear-gradient(170deg,rgba(0,212,232,.14),rgba(255,255,255,.02))}
+.sd-diff b{display:block;font-size:17px;font-weight:900}
+.sd-diff span{display:block;margin-top:4px;font-size:11px;color:var(--sd-muted);font-weight:700}
+.sd-foot{margin:14px 0 0;font-size:11.5px;color:var(--sd-muted);line-height:1.9;max-width:60ch}
+.sd-foot b{color:#cfd9ff}
+.sd-loading{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50vh;font-size:13px;font-weight:800;color:var(--sd-muted)}
+.sd-spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(0,212,232,.25);border-top-color:var(--sd-cy);animation:sdspin .8s linear infinite}
+@keyframes sdspin{to{transform:rotate(360deg)}}
+
+/* ================= اللعبة ================= */
+.sd-wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:start;width:100%}
+.sd-main{display:flex;flex-direction:column;gap:9px;min-width:0}
+.sd-hud{display:flex;align-items:center;gap:10px;padding:7px 11px;border-radius:14px;
+  background:rgba(255,255,255,.05);border:1px solid var(--sd-line);font-size:12px;font-weight:800;color:#cfd9ff}
+.sd-hud-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sd-hud-t b{font-size:12.5px;color:#fff}
+.sd-hud-t span{font:800 12px/1 var(--font-dis);color:var(--sd-cy2);direction:ltr}
+.sd-hud-r{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.sd-mis{font-size:12px;color:#ff9c9c;font-weight:800}
+.sd-mini{padding:6px 11px;font-size:11.5px}
+
+.sd-board{
+  display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);
+  width:100%;aspect-ratio:1/1;max-width:560px;margin:0 auto;
+  border-radius:14px;overflow:hidden;background:rgba(126,242,255,.26);gap:1px;
+  border:2px solid rgba(0,212,232,.42);box-shadow:0 30px 70px -44px #000, inset 0 0 40px rgba(0,0,0,.6);
+  touch-action:manipulation;
+}
+.sd-cell{
+  position:relative;display:grid;place-items:center;padding:0;border:0;cursor:pointer;font:inherit;
+  background:var(--sd-cell);color:#7ef2ff;
+  transition:background .12s;
+}
+.sd-cell.br{box-shadow:inset -2px 0 0 rgba(0,212,232,.55)}
+.sd-cell.bb{box-shadow:inset 0 -2px 0 rgba(0,212,232,.55)}
+.sd-cell.br.bb{box-shadow:inset -2px 0 0 rgba(0,212,232,.55), inset 0 -2px 0 rgba(0,212,232,.55)}
+.sd-cell.given{background:var(--sd-given);color:#eaf6ff}
+.sd-cell.peer{background:#14293a}
+.sd-cell.same{background:rgba(0,212,232,.16)}
+.sd-cell.sel{background:rgba(0,212,232,.32);box-shadow:inset 0 0 0 2px var(--sd-cy)}
+.sd-cell.bad{background:rgba(239,68,68,.35);color:#fff}
+.sd-cell .sd-v{font:900 clamp(15px,3.1vw,26px)/1 var(--font-dis);letter-spacing:.01em}
+.sd-cell.given .sd-v{font-weight:800}
+.sd-cell .sd-notes{position:absolute;inset:6%;direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:0;pointer-events:none}
+.sd-cell .sd-notes i{font-style:normal;font:700 clamp(6px,1.15vw,9px)/1 var(--font-dis);color:#8fd8e8;display:grid;place-items:center}
+
+/* ---- النمباد والأدوات ---- */
+.sd-side{display:flex;flex-direction:column;gap:9px;min-width:0}
+.sd-numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.sd-key{
+  position:relative;padding:0;aspect-ratio:1/1;border-radius:13px;cursor:pointer;font:inherit;
+  display:grid;place-items:center;
+  background:linear-gradient(180deg,#1a2634,#0d1620);border:1px solid rgba(255,255,255,.14);color:#e8f6ff;
+  transition:background .12s,border-color .12s,transform .1s;
+}
+.sd-key:hover{border-color:rgba(0,212,232,.55);background:linear-gradient(180deg,#1e3346,#0f1c28)}
+.sd-key:active{transform:scale(.96)}
+.sd-key b{font:900 clamp(17px,2.4vw,22px)/1 var(--font-dis)}
+.sd-key span{position:absolute;top:5px;inset-inline-end:6px;font:800 9px/1 var(--font-dis);color:#7fb6c8}
+.sd-key.done{opacity:.42}
+.sd-key.done span{color:#7ee6a5}
+.sd-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sd-tool{
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 6px;border-radius:12px;cursor:pointer;font:inherit;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#dbe7f2;
+}
+.sd-tool i{font-style:normal;font-size:15px}
+.sd-tool span{font-size:10.5px;font-weight:800}
+.sd-tool.on{background:linear-gradient(135deg,#22d3ee,#0891b2);border-color:transparent;color:#04121a}
+.sd-tip{margin:0;font-size:11px;line-height:1.8;color:var(--sd-muted)}
+
+/* ---- النهاية ---- */
+.sd-end{text-align:center;padding:10px 4px 4px}
+.sd-medal{width:74px;height:74px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;
+  font-size:32px;color:#04121a;background:radial-gradient(circle at 40% 35%,#d9feff,#22d3ee 70%);
+  box-shadow:0 0 44px rgba(0,212,232,.55)}
+.sd-end h2{margin:0 0 8px;font-size:21px;color:#fff}
+.sd-stats{display:flex;gap:10px;justify-content:center;margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--sd-cy2)}
+.sd-stats span{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--sd-line)}
+.sd-best{margin:0 0 8px;font-size:12px;color:var(--sd-muted)}
+.sd-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+
+/* ================= موبايل ================= */
+@media (max-width:760px){
+  .sd-wrap{grid-template-columns:1fr;gap:10px}
+  .sd-side{flex-direction:row;align-items:stretch;gap:8px}
+  .sd-numpad{flex:1;grid-template-columns:repeat(9,1fr);gap:5px}
+  .sd-key{aspect-ratio:auto;height:46px;border-radius:11px}
+  .sd-key span{display:none}
+  .sd-tools{display:flex;flex-direction:column;gap:6px}
+  .sd-tool{padding:6px 10px;flex:1}
+  .sd-tip{display:none}
+  .sd-board{max-width:min(94vw,480px)}
+  .sd-diffs{max-width:none}
+}
+@media (max-width:420px){
+  .sd-diffs{grid-template-columns:1fr}
+  .sd-diff{padding:11px 12px}
+  .sd-diff b{font-size:15px}
+  .sd-home h1{font-size:26px}
+}
+
+/* ---- موبايل بالعرض ---- */
+@media (orientation:landscape) and (max-height:560px){
+  .vh-stage{padding:8px 12px 10px;gap:8px}
+  .sd-app{max-width:1040px}
+  .sd-wrap{grid-template-columns:minmax(0,1fr) minmax(200px,230px);gap:10px;align-items:center}
+  .sd-hud{padding:5px 9px;border-radius:11px}
+  .sd-hud .vh-btn{padding:5px 9px;font-size:10.5px}
+  .sd-board{max-width:none;height:calc(100dvh - 120px);width:auto;aspect-ratio:1/1;margin:0 auto}
+  .sd-cell .sd-v{font-size:clamp(13px,2.2vw,20px)}
+  .sd-cell .sd-notes i{font-size:6px}
+  .sd-side{gap:7px}
+  .sd-numpad{grid-template-columns:repeat(3,1fr);gap:5px}
+  .sd-key{aspect-ratio:auto;height:38px;border-radius:10px}
+  .sd-key b{font-size:16px}
+  .sd-key span{display:block;font-size:8px;top:3px;inset-inline-end:4px}
+  .sd-tools{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .sd-tool{padding:6px 4px}
+  .sd-tool span{font-size:9.5px}
+  .sd-tip{display:none}
+  .sd-home h1{font-size:22px;margin:5px 0 0}
+  .sd-lead{display:none}
+  .sd-diffs{margin-top:10px;gap:8px;max-width:none}
+  .sd-diff{padding:10px 8px}
+  .sd-diff b{font-size:14px}
+  .sd-diff span{font-size:9.5px}
+  .sd-foot{font-size:10px;margin-top:8px}
+  .sd-resume{margin-top:10px;padding:9px 11px}
+  .sd-resume .sd-r-l{font-size:11.5px}
+  .sd-resume .sd-r-s{font-size:10px}
+  .sd-end h2{font-size:17px}
+  .sd-medal{width:50px;height:50px;font-size:21px;margin-bottom:6px}
+  .sd-stats{font-size:11px}
+  .sd-actions .vh-btn{padding:8px 13px;font-size:12px}
+}
