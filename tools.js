@@ -6609,7 +6609,1753 @@
   }
 
   /* ============================================================
-     10) سجل الأدوات — registry
+     10) الإحصاء للباحثين — statlab
+     أداة تحليل إحصائي كاملة للباحث: تلصق البيانات من Excel، تختار الاختبار،
+     تحدد الأعمدة، وتطلع النتيجة بجملة جاهزة للبحث + رسم + تصدير Word/Excel.
+
+     الحسابات كلها مكتوبة من الصفر (توزيع t و F وكاي تربيع ومربع، ومصفوفة
+     شابيرو-ويلك) عشان الأداة تشتغل أوفلاين من غير أي مكتبة خارجية.
+     القسم مقسوم: 10.1 رياضيات، 10.2 وصف واختبارات، 10.3 قراءة البيانات،
+     10.4 التصدير (xlsx و docx)، 10.5 الواجهة.
+     ============================================================ */
+
+  /* --- 10.1 دوال رياضية: جاما وبيتا والتوزيعات ---
+     الطريقة اللي في Numerical Recipes: لانشوس للوجاريتم جاما، كسر مستمر
+     للبيتا الناقصة، وسلسلة/كسر مستمر لجاما الناقصة. دقتها كافية جدًا
+     لقيم p اللي بتطلع في البحث (١٠ خانات). */
+
+  function stlLgamma(x) {
+    const g = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+      -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    let y = x, tmp = x + 5.5;
+    tmp -= (x + 0.5) * Math.log(tmp);
+    let ser = 1.000000000190015;
+    for (let j = 0; j < 6; j++) ser += g[j] / ++y;
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
+
+  function stlBetacf(a, b, x) {
+    const MAXIT = 400, EPS = 3e-14, FPMIN = 1e-300;
+    const qab = a + b, qap = a + 1, qam = a - 1;
+    let c = 1, d = 1 - qab * x / qap;
+    if (Math.abs(d) < FPMIN) d = FPMIN;
+    d = 1 / d;
+    let h = d;
+    for (let m = 1; m <= MAXIT; m++) {
+      const m2 = 2 * m;
+      let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1 / d;
+      const del = d * c;
+      h *= del;
+      if (Math.abs(del - 1) < EPS) break;
+    }
+    return h;
+  }
+
+  /* البيتا الناقصة المنظمة I_x(a,b) — دي أساس قيمة p في t و F */
+  function stlBetai(a, b, x) {
+    if (!(x > 0)) return 0;
+    if (x >= 1) return 1;
+    const bt = Math.exp(stlLgamma(a + b) - stlLgamma(a) - stlLgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2)
+      ? bt * stlBetacf(a, b, x) / a
+      : 1 - bt * stlBetacf(b, a, 1 - x) / b;
+  }
+
+  function stlGser(a, x) {
+    let sum = 1 / a, del = sum, ap = a;
+    for (let n = 1; n < 600; n++) {
+      ap++; del *= x / ap; sum += del;
+      if (Math.abs(del) < Math.abs(sum) * 1e-16) break;
+    }
+    return sum * Math.exp(-x + a * Math.log(x) - stlLgamma(a));
+  }
+
+  function stlGcf(a, x) {
+    const FPMIN = 1e-300;
+    let b = x + 1 - a, c = 1 / FPMIN, d = 1 / b, h = d;
+    for (let i = 1; i < 600; i++) {
+      const an = -i * (i - a);
+      b += 2;
+      d = an * d + b; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = b + an / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1 / d;
+      const del = d * c;
+      h *= del;
+      if (Math.abs(del - 1) < 1e-16) break;
+    }
+    return Math.exp(-x + a * Math.log(x) - stlLgamma(a)) * h;
+  }
+
+  /* Q(a,x) = 1 - P(a,x) — دالة جاما الناقصة العليا */
+  function stlGammq(a, x) {
+    if (!(a > 0) || x < 0) return NaN;
+    if (x === 0) return 1;
+    return x < a + 1 ? 1 - stlGser(a, x) : stlGcf(a, x);
+  }
+
+  function stlErfc(x) {
+    return x >= 0 ? stlGammq(0.5, x * x) : 2 - stlGammq(0.5, x * x);
+  }
+
+  /* التوزيع الطبيعي المعياري */
+  function stlNormCdf(z) { return 0.5 * stlErfc(-z / Math.SQRT2); }
+
+  /* معكوس التوزيع الطبيعي (تقريب Acklam) */
+  function stlQnorm(p) {
+    if (p <= 0) return -Infinity;
+    if (p >= 1) return Infinity;
+    const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
+      1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
+      6.680131188771972e+01, -1.328068155288572e+01];
+    const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
+      -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00,
+      3.754408661907416e+00];
+    const lo = 0.02425, hi = 1 - lo;
+    let q, r;
+    if (p < lo) {
+      q = Math.sqrt(-2 * Math.log(p));
+      return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+        ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    }
+    if (p > hi) {
+      q = Math.sqrt(-2 * Math.log(1 - p));
+      return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+        ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    }
+    q = p - 0.5; r = q * q;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
+      (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  }
+
+  /* قيمة p لاختبار t (طرفين) */
+  function stlTp2(t, df) {
+    if (!isFinite(t) || !(df > 0)) return NaN;
+    return stlBetai(df / 2, 0.5, df / (df + t * t));
+  }
+  /* قيمة p لاختبار F (الذيل الأعلى) */
+  function stlFp(F, d1, d2) {
+    if (!(F > 0)) return 1;
+    if (!isFinite(F)) return 0;
+    return stlBetai(d2 / 2, d1 / 2, d2 / (d2 + d1 * F));
+  }
+  /* قيمة p لكاي تربيع (الذيل الأعلى) */
+  function stlChiP(x, df) {
+    if (!(x > 0)) return 1;
+    return stlGammq(df / 2, x / 2);
+  }
+  /* قيمة t الحرجة لمستوى ثقة (bisection على دالة p) */
+  function stlTcrit(alpha, df) {
+    let lo = 0, hi = 60;
+    for (let i = 0; i < 200; i++) {
+      const mid = (lo + hi) / 2;
+      if (stlTp2(mid, df) > alpha) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  /* --- 10.2 الوصف والاختبارات --- */
+
+  function stlQuantile(sorted, p) {
+    const n = sorted.length;
+    if (!n) return NaN;
+    if (n === 1) return sorted[0];
+    const h = (n - 1) * p, lo = Math.floor(h), hi = Math.ceil(h);
+    return sorted[lo] + (h - lo) * (sorted[hi] - sorted[lo]);
+  }
+
+  /* وصف كامل لعمود رقمي */
+  function stlDesc(v) {
+    const n = v.length;
+    if (!n) return null;
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += v[i];
+    const mean = sum / n;
+    let m2 = 0, m3 = 0, m4 = 0;
+    for (let i = 0; i < n; i++) {
+      const d = v[i] - mean;
+      m2 += d * d; m3 += d * d * d; m4 += d * d * d * d;
+    }
+    const varr = n > 1 ? m2 / (n - 1) : NaN;
+    const sd = Math.sqrt(varr);
+    const sorted = v.slice().sort((a, b) => a - b);
+    return {
+      n, sum, mean, sd, varr, se: sd / Math.sqrt(n),
+      median: stlQuantile(sorted, 0.5), q1: stlQuantile(sorted, 0.25), q3: stlQuantile(sorted, 0.75),
+      min: sorted[0], max: sorted[n - 1],
+      skew: n > 2 && m2 > 0 ? (m3 / n) / Math.pow(m2 / n, 1.5) : NaN,
+      kurt: n > 3 && m2 > 0 ? (m4 / n) / Math.pow(m2 / n, 2) - 3 : NaN
+    };
+  }
+
+  /* رتب بمتوسط عند التعادل (محتاجة في سبيرمان ومان-ويتني وويلكوكسون) */
+  function stlRanks(a) {
+    const idx = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]);
+    const r = new Array(a.length);
+    let i = 0;
+    while (i < idx.length) {
+      let j = i;
+      while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+      const avg = (i + j) / 2 + 1;
+      for (let k = i; k <= j; k++) r[idx[k][1]] = avg;
+      i = j + 1;
+    }
+    return r;
+  }
+
+  /* مجموع مكعبات فروق التعادل — لتصحيح تباين الاختبارات اللامعلمية */
+  function stlTieSum(a) {
+    const counts = {};
+    a.forEach(x => { counts[x] = (counts[x] || 0) + 1; });
+    let s = 0;
+    Object.keys(counts).forEach(k => { const t = counts[k]; if (t > 1) s += t * t * t - t; });
+    return s;
+  }
+
+  /* مصفوفة شابيرو-ويلك (Royston 1995) — اختبار اعتدالية التوزيع.
+     بيرجع {W, p} أو null لو العينة أصغر من ٣ أو أكبر من ٥٠٠٠. */
+  function stlShapiro(x) {
+    const n = x.length;
+    if (n < 3 || n > 5000) return null;
+    const v = x.slice().sort((a, b) => a - b);
+    const m = [];
+    let ssumm2 = 0;
+    for (let i = 1; i <= n; i++) {
+      const p = (i - 0.375) / (n + 0.25);
+      m[i] = stlQnorm(p);
+      ssumm2 += m[i] * m[i];
+    }
+    const rsn = 1 / Math.sqrt(n);
+    const a = new Array(n + 1);
+    a[n] = -2.706056 * Math.pow(rsn, 5) + 4.434685 * Math.pow(rsn, 4) - 2.071190 * Math.pow(rsn, 3)
+      - 0.147981 * rsn * rsn + 0.221157 * rsn + m[n] / Math.sqrt(ssumm2);
+    let phi;
+    if (n > 5) {
+      a[n - 1] = -3.582633 * Math.pow(rsn, 5) + 5.682633 * Math.pow(rsn, 4) - 1.752461 * Math.pow(rsn, 3)
+        - 0.293762 * rsn * rsn + 0.042981 * rsn + m[n - 1] / Math.sqrt(ssumm2);
+      phi = (ssumm2 - 2 * m[n] * m[n] - 2 * m[n - 1] * m[n - 1]) /
+        (1 - 2 * a[n] * a[n] - 2 * a[n - 1] * a[n - 1]);
+    } else {
+      phi = (ssumm2 - 2 * m[n] * m[n]) / (1 - 2 * a[n] * a[n]);
+    }
+    const i1 = n > 5 ? 3 : 2;
+    const i2 = n > 5 ? 2 : 1;
+    for (let i = i1; i <= n - i2; i++) a[i] = m[i] / Math.sqrt(phi);
+    // النص التحتاني مرآة للنص العلوي: a[i] = -a[n+1-i]
+    for (let i = 1; i <= Math.floor(n / 2); i++) a[i] = -a[n + 1 - i];
+    let w1 = 0, mean = 0;
+    for (let i = 1; i <= n; i++) mean += v[i - 1];
+    mean /= n;
+    let ss = 0;
+    for (let i = 1; i <= n; i++) {
+      w1 += a[i] * v[i - 1];
+      ss += (v[i - 1] - mean) * (v[i - 1] - mean);
+    }
+    const W = (w1 * w1) / ss;
+    let p;
+    if (n === 3) {
+      p = 6 / Math.PI * (Math.asin(Math.sqrt(W)) - Math.asin(Math.sqrt(0.75)));
+      p = Math.max(0, Math.min(1, p));
+      return { W, p };
+    }
+    if (n <= 11) {
+      const g = -2.273 + 0.459 * n;
+      const w = -Math.log(g - Math.log(1 - W));
+      const mu = 0.5440 - 0.39978 * n + 0.025054 * n * n - 0.0006714 * n * n * n;
+      const sig = Math.exp(1.3822 - 0.77857 * n + 0.062767 * n * n - 0.0020322 * n * n * n);
+      p = 1 - stlNormCdf((w - mu) / sig);
+    } else {
+      const ln = Math.log(n);
+      const w = Math.log(1 - W);
+      const mu = -1.5861 - 0.31082 * ln - 0.083751 * ln * ln + 0.0038915 * ln * ln * ln;
+      const sig = Math.exp(-0.4803 - 0.082676 * ln + 0.0030302 * ln * ln);
+      p = 1 - stlNormCdf((w - mu) / sig);
+    }
+    return { W, p: Math.max(0, Math.min(1, p)) };
+  }
+
+  /* --- الاختبارات: كل دالة بترجع كائن نتيجة موحّد --- */
+
+  function stlTOne(v, mu) {
+    const d = stlDesc(v);
+    if (!d || d.n < 2 || !(d.sd > 0)) return { err: 'محتاج عمود فيه على الأقل قيمتين مختلفتين' };
+    const t = (d.mean - mu) / d.se;
+    const df = d.n - 1;
+    const p = stlTp2(t, df);
+    const dz = (d.mean - mu) / d.sd;
+    return {
+      stat: t, df, p, d: dz, mean: d.mean, sd: d.sd, n: d.n,
+      ci: [d.mean - stlTcrit(0.05, df) * d.se, d.mean + stlTcrit(0.05, df) * d.se]
+    };
+  }
+
+  /* t لعينتين مستقلتين — ويلش افتراضيًا (مش بيفترض تساوي التباين) */
+  function stlTIndep(a, b, pooled) {
+    const da = stlDesc(a), db = stlDesc(b);
+    if (!da || !db || da.n < 2 || db.n < 2) return { err: 'كل مجموعة محتاجة قيمتين على الأقل' };
+    const diff = da.mean - db.mean;
+    const se = Math.sqrt(da.varr / da.n + db.varr / db.n);
+    if (!(se > 0)) return { err: 'التباين صفر في المجموعتين — مفيش اختلاف يتقاس' };
+    let df, t;
+    if (pooled) {
+      const sp2 = ((da.n - 1) * da.varr + (db.n - 1) * db.varr) / (da.n + db.n - 2);
+      df = da.n + db.n - 2;
+      t = diff / Math.sqrt(sp2 * (1 / da.n + 1 / db.n));
+    } else {
+      df = Math.pow(da.varr / da.n + db.varr / db.n, 2) /
+        (Math.pow(da.varr / da.n, 2) / (da.n - 1) + Math.pow(db.varr / db.n, 2) / (db.n - 1));
+      t = diff / se;
+    }
+    const sp = Math.sqrt(((da.n - 1) * da.varr + (db.n - 1) * db.varr) / (da.n + db.n - 2));
+    const p = stlTp2(t, df);
+    const cohend = diff / sp;
+    const hedge = cohend * (1 - 3 / (4 * (da.n + db.n) - 9));
+    return {
+      stat: t, df, p, diff, se, d: cohend, g: hedge, n: da.n + db.n,
+      ci: [diff - stlTcrit(0.05, df) * se, diff + stlTcrit(0.05, df) * se],
+      g1: da, g2: db
+    };
+  }
+
+  function stlTPaired(a, b) {
+    const n = Math.min(a.length, b.length);
+    const diffs = [];
+    for (let i = 0; i < n; i++) diffs.push(a[i] - b[i]);
+    const d = stlDesc(diffs);
+    if (!d || d.n < 2) return { err: 'محتاج قيمتين على الأقل في العمودين' };
+    if (!(d.sd > 0)) return { err: 'كل الفروق متساوية — مفيش اختلاف يتقاس' };
+    const t = d.mean / d.se, df = d.n - 1, p = stlTp2(t, df);
+    return {
+      stat: t, df, p, diff: d.mean, se: d.se, d: d.mean / d.sd, n: d.n,
+      ci: [d.mean - stlTcrit(0.05, df) * d.se, d.mean + stlTcrit(0.05, df) * d.se],
+      dd: d
+    };
+  }
+
+  /* تحليل التباين أحادي الاتجاه */
+  function stlAnova(groups) {
+    const k = groups.length;
+    if (k < 2) return { err: 'محتاج مجموعتين على الأقل' };
+    let N = 0, grand = 0;
+    groups.forEach(g => { N += g.vals.length; grand += g.vals.reduce((a, b) => a + b, 0); });
+    if (N - k < 1) return { err: 'محتاج قيم أكتر شوية في كل مجموعة' };
+    grand /= N;
+    let ssb = 0, ssw = 0;
+    const descs = groups.map(g => {
+      const d = stlDesc(g.vals);
+      ssb += d.n * Math.pow(d.mean - grand, 2);
+      let ss = 0;
+      g.vals.forEach(x => { ss += Math.pow(x - d.mean, 2); });
+      ssw += ss;
+      return d;
+    });
+    const df1 = k - 1, df2 = N - k;
+    const msb = ssb / df1, msw = ssw / df2;
+    const F = msb / msw;
+    const p = stlFp(F, df1, df2);
+    const eta = ssb / (ssb + ssw);
+    return { stat: F, df: df1, df2, p, eta, ssb, ssw, N, k, descs, grand };
+  }
+
+  /* مربع كاي للاستقلالية بين عمودين */
+  function stlChi(rowsPairs) {
+    const rl = [], cl = [], cell = {};
+    rowsPairs.forEach(([r, c]) => {
+      if (rl.indexOf(r) === -1) rl.push(r);
+      if (cl.indexOf(c) === -1) cl.push(c);
+      const k = r + '\u0000' + c;
+      cell[k] = (cell[k] || 0) + 1;
+    });
+    const N = rowsPairs.length;
+    const R = rl.length, C = cl.length;
+    if (R < 2 || C < 2) return { err: 'مربع كاي محتاج عمودين كل واحد فيهم فئتين على الأقل' };
+    const obs = rl.map(r => cl.map(c => cell[r + '\u0000' + c] || 0));
+    const rt = obs.map(row => row.reduce((a, b) => a + b, 0));
+    const ct = cl.map((_, j) => obs.reduce((a, row) => a + row[j], 0));
+    let chi = 0, small = 0, minExp = Infinity;
+    const exp = obs.map((row, i) => row.map((o, j) => {
+      const e = rt[i] * ct[j] / N;
+      if (e > 0) chi += Math.pow(o - e, 2) / e;
+      if (e < 5) small++;
+      minExp = Math.min(minExp, e);
+      return e;
+    }));
+    const df = (R - 1) * (C - 1);
+    const p = stlChiP(chi, df);
+    const v = Math.sqrt(chi / (N * Math.min(R - 1, C - 1)));
+    return { stat: chi, df, p, v, N, rl, cl, obs, exp, small, minExp, R, C };
+  }
+
+  function stlPearson(x, y) {
+    const n = Math.min(x.length, y.length);
+    if (n < 3) return { err: 'محتاج ٣ صفوف على الأقل' };
+    const mx = x.slice(0, n).reduce((a, b) => a + b, 0) / n;
+    const my = y.slice(0, n).reduce((a, b) => a + b, 0) / n;
+    let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < n; i++) {
+      const dx = x[i] - mx, dy = y[i] - my;
+      sxy += dx * dy; sxx += dx * dx; syy += dy * dy;
+    }
+    if (!(sxx > 0) || !(syy > 0)) return { err: 'أحد العمودين ثابت (كل القيم زي بعضها) — مفيش ارتباط يتحسب' };
+    const r = sxy / Math.sqrt(sxx * syy);
+    const df = n - 2;
+    let t, p;
+    const rest = 1 - r * r;
+    if (rest <= 1e-15) { t = r >= 0 ? Infinity : -Infinity; p = 0; }
+    else { t = r * Math.sqrt(df / rest); p = stlTp2(t, df); }
+    return { r, t, df, p, n, sxy, sxx, syy, mx, my };
+  }
+
+  function stlSpearman(x, y) {
+    const n = Math.min(x.length, y.length);
+    if (n < 3) return { err: 'محتاج ٣ صفوف على الأقل' };
+    const rx = stlRanks(x.slice(0, n)), ry = stlRanks(y.slice(0, n));
+    const base = stlPearson(rx, ry);
+    if (base.err) return base;
+    return { r: base.r, t: base.t, df: base.df, p: base.p, n };
+  }
+
+  /* انحدار خطي بسيط: y = a + b·x */
+  function stlRegress(x, y) {
+    const pr = stlPearson(x, y);
+    if (pr.err) return pr;
+    const n = pr.n;
+    const slope = pr.sxy / pr.sxx;
+    const intercept = pr.my - slope * pr.mx;
+    const r2 = pr.r * pr.r;
+    let sse = 0;
+    for (let i = 0; i < n; i++) sse += Math.pow(y[i] - (intercept + slope * x[i]), 2);
+    const seSlope = Math.sqrt((sse / (n - 2)) / pr.sxx);
+    const t = seSlope > 0 ? slope / seSlope : (slope >= 0 ? Infinity : -Infinity);
+    const p = seSlope > 0 ? stlTp2(t, n - 2) : 0;
+    const seInt = seSlope * Math.sqrt(pr.sxx / n + pr.mx * pr.mx);
+    return { slope, intercept, r2, r: pr.r, n, sse, seSlope, seInt, t, df: n - 2, p, sx: Math.sqrt(pr.sxx / (n - 1)) };
+  }
+
+  /* مان-ويتني: بديل t لعينتين مستقلتين لما التوزيع مش طبيعي */
+  function stlMannWhitney(a, b) {
+    const n1 = a.length, n2 = b.length, N = n1 + n2;
+    if (n1 < 2 || n2 < 2) return { err: 'كل مجموعة محتاجة قيمتين على الأقل' };
+    const all = a.concat(b);
+    const r = stlRanks(all);
+    let r1 = 0;
+    for (let i = 0; i < n1; i++) r1 += r[i];
+    const U1 = r1 - n1 * (n1 + 1) / 2;
+    const U2 = n1 * n2 - U1;
+    const mu = n1 * n2 / 2;
+    const tie = stlTieSum(all);
+    const sig = Math.sqrt((n1 * n2 / 12) * ((N + 1) - tie / (N * (N - 1))));
+    const U = Math.min(U1, U2);
+    // تصحيح الاستمرارية: U أصغر من المتوسط، فبنقرب لصالح المتوسط
+    let z = (U - mu) / sig;
+    z += (U < mu ? 0.5 : -0.5) / sig;
+    const p = 2 * (1 - stlNormCdf(Math.abs(z)));
+    return { U, U1, U2, z, p, n1, n2, r1, r2: r1 };
+  }
+
+  /* ويلكوكسون للعينات المرتبطة */
+  function stlWilcoxon(a, b) {
+    const n0 = Math.min(a.length, b.length);
+    const d = [], abs = [];
+    for (let i = 0; i < n0; i++) {
+      const x = a[i] - b[i];
+      if (x !== 0) { d.push(x); abs.push(Math.abs(x)); }
+    }
+    const n = d.length;
+    if (n < 2) return { err: 'محتاج قيمتين على الأقل فيهم فرق' };
+    const r = stlRanks(abs);
+    let wp = 0, wn = 0;
+    for (let i = 0; i < n; i++) { if (d[i] > 0) wp += r[i]; else wn += r[i]; }
+    const mu = n * (n + 1) / 4;
+    const tie = stlTieSum(abs);
+    const sig = Math.sqrt(n * (n + 1) * (2 * n + 1) / 24 - tie / 48);
+    const W = Math.min(wp, wn);
+    let z = (W - mu) / sig;
+    z += (W < mu ? 0.5 : -0.5) / sig;
+    const p = 2 * (1 - stlNormCdf(Math.abs(z)));
+    return { W, wp, wn, z, p, n, zeros: n0 - n };
+  }
+
+  /* ثبات الاستبيان: ألفا كرونباخ */
+  function stlAlpha(items) {
+    const k = items.length;
+    if (k < 2) return { err: 'محتاج عمودين على الأقل (بندين من الاستبيان)' };
+    const n = Math.min.apply(null, items.map(x => x.length));
+    if (n < 3) return { err: 'محتاج ٣ صفوف على الأقل' };
+    const cols = items.map(x => x.slice(0, n));
+    let sumVar = 0;
+    cols.forEach(c => { sumVar += stlDesc(c).varr; });
+    const totals = [];
+    for (let i = 0; i < n; i++) {
+      let s = 0;
+      for (let j = 0; j < k; j++) s += cols[j][i];
+      totals.push(s);
+    }
+    const tv = stlDesc(totals).varr;
+    if (!(tv > 0)) return { err: 'مجموع البنود ثابت — مفيش تباين يتحسب' };
+    const alpha = (k / (k - 1)) * (1 - sumVar / tv);
+    return { alpha, k, n };
+  }
+
+  /* قوة التفسير — حدود كوهين المتعارف عليها */
+  function stlMag(v, s, m, l) {
+    const x = Math.abs(v);
+    if (!isFinite(x)) return '—';
+    if (x < s) return 'ضعيف';
+    if (x < m) return 'صغير';
+    if (x < l) return 'متوسط';
+    return 'كبير';
+  }
+
+  /* --- 10.3 قراءة البيانات: لصق من Excel أو CSV --- */
+
+  const STL_AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+  /* رقم من خلية: بيفهم الأرقام العربية والفواصل الألفية */
+  function stlCellNum(v) {
+    if (v === null || v === undefined) return NaN;
+    let s = String(v).trim();
+    if (!s) return NaN;
+    s = s.replace(/[٠-٩]/g, d => STL_AR_DIGITS.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    s = s.replace(/٫/g, '.').replace(/[٬\s]/g, '');
+    if (/^[-+]?\d*\.?\d+$/.test(s)) return parseFloat(s);
+    if (/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) return parseFloat(s.replace(/,/g, ''));
+    return NaN;
+  }
+
+  function stlIsNumCell(v) { return isFinite(stlCellNum(v)); }
+
+  /* يفصل النص لصفوف وأعمدة، ويكتشف الفاصل والعناوين */
+  function stlParseData(text, headerPref) {
+    const raw = String(text || '').replace(/\r/g, '').split('\n').filter(l => l.trim() !== '');
+    if (!raw.length) return { err: 'مفيش بيانات — الصق الأعمدة الأول' };
+    if (raw.length > 5000) return { err: 'الحد الأقصى ٥٠٠٠ صف في المرة' };
+    const counts = { '\t': 0, ',': 0, ';': 0, '|': 0 };
+    raw.slice(0, 6).forEach(l => Object.keys(counts).forEach(d => { counts[d] += l.split(d).length - 1; }));
+    let delim = '\t', best = 0;
+    Object.keys(counts).forEach(d => { if (counts[d] > best) { best = counts[d]; delim = d; } });
+    if (best === 0) delim = null;
+    const cells = raw.map(l => (delim ? l.split(delim) : [l]).map(c => c.trim().replace(/^"(.*)"$/, '$1').trim()));
+    const width = Math.max.apply(null, cells.map(r => r.length));
+    if (width > 30) return { err: 'عدد الأعمدة كبير (أكتر من 30)' };
+    cells.forEach(r => { while (r.length < width) r.push(''); });
+    const autoHeader = cells[0].some(c => c !== '' && !stlIsNumCell(c));
+    const hasHeader = headerPref === null || headerPref === undefined ? autoHeader : !!headerPref;
+    const names = [];
+    const used = {};
+    for (let j = 0; j < width; j++) {
+      let nm = hasHeader ? String(cells[0][j] || '').trim() : '';
+      if (!nm) nm = 'عمود ' + (j + 1);
+      while (used[nm]) nm = nm + ' ٢';
+      used[nm] = 1;
+      names.push(nm);
+    }
+    const body = hasHeader ? cells.slice(1) : cells;
+    if (!body.length) return { err: 'مفيش صفوف بيانات تحت العناوين' };
+    const cols = names.map((nm, j) => {
+      const all = body.map(r => r[j] === '' ? null : r[j]);
+      const filled = all.filter(x => x !== null);
+      const nums = filled.filter(x => stlIsNumCell(x));
+      const isNum = filled.length > 0 && nums.length / filled.length >= 0.7;
+      return {
+        name: nm,
+        kind: isNum ? 'num' : 'txt',
+        vals: all.map(x => x === null ? null : (isNum ? (stlIsNumCell(x) ? stlCellNum(x) : null) : String(x))),
+        filled: filled.length,
+        missing: all.length - filled.length,
+        uniq: new Set(filled.map(x => String(x))).size
+      };
+    });
+    if (!cols.length) return { err: 'مفيش أعمدة في البيانات' };
+    return { cols, rows: body, n: body.length, delim, hasHeader };
+  }
+
+  /* بيانات مثال: تجربة على مجموعتين بمتغير قبل/بعد وعمود فئوي للتكرارات */
+  function stlSampleData() {
+    const exp = [[62, 78], [70, 84], [58, 72], [65, 80], [72, 86], [60, 74], [68, 82], [55, 70], [74, 88], [63, 79]];
+    const ctl = [[60, 64], [66, 70], [58, 62], [63, 67], [70, 74], [61, 65], [65, 69], [57, 60], [68, 72], [62, 66]];
+    const expG = ['أنثى', 'أنثى', 'ذكر', 'أنثى', 'أنثى', 'ذكر', 'أنثى', 'أنثى', 'ذكر', 'أنثى'];
+    const ctlG = ['ذكر', 'أنثى', 'ذكر', 'ذكر', 'أنثى', 'ذكر', 'ذكر', 'أنثى', 'ذكر', 'ذكر'];
+    const lines = ['المجموعة\tالجنس\tقبل\tبعد'];
+    exp.forEach((r, i) => lines.push('تجريبية\t' + expG[i] + '\t' + r[0] + '\t' + r[1]));
+    ctl.forEach((r, i) => lines.push('ضابطة\t' + ctlG[i] + '\t' + r[0] + '\t' + r[1]));
+    return lines.join('\n');
+  }
+
+  /* --- 10.4 التصدير: xlsx و docx وطباعة — من غير أي مكتبة --- */
+
+  function stlXmlEsc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ZIP مخزّن (بدون ضغط) — مقبول في Word و Excel وكل الأنظمة */
+  function stlZip(files, mime) {
+    const enc = new TextEncoder();
+    const tbl = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+    const crc = (b) => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = (c >>> 8) ^ tbl[(c ^ b[i]) & 0xFF]; return (c ^ 0xFFFFFFFF) >>> 0; };
+    const parts = [], central = [];
+    let offset = 0;
+    files.forEach(f => {
+      const nameB = enc.encode(f.name), dataB = enc.encode(f.data), c = crc(dataB);
+      const lh = new Uint8Array(30 + nameB.length);
+      const dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(8, 0, true);
+      dv.setUint32(14, c, true); dv.setUint32(18, dataB.length, true); dv.setUint32(22, dataB.length, true);
+      dv.setUint16(26, nameB.length, true);
+      lh.set(nameB, 30);
+      parts.push(lh, dataB);
+      const ch = new Uint8Array(46 + nameB.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+      cv.setUint32(16, c, true); cv.setUint32(20, dataB.length, true); cv.setUint32(24, dataB.length, true);
+      cv.setUint16(28, nameB.length, true); cv.setUint32(42, offset, true);
+      ch.set(nameB, 46);
+      central.push(ch);
+      offset += lh.length + dataB.length;
+    });
+    const csize = central.reduce((a, b) => a + b.length, 0);
+    const end = new Uint8Array(22);
+    const ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+    ev.setUint32(12, csize, true); ev.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [end]), { type: mime });
+  }
+
+  function stlColLetter(i) {
+    let s = '';
+    i += 1;
+    while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); }
+    return s;
+  }
+
+  /* ملف Excel حقيقي (.xlsx) من صفوف: كل ورقة مصفوفة صفوف */
+  function stlXlsx(sheets) {
+    const colsXml = (widths) => (widths && widths.length)
+      ? '<cols>' + widths.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('') + '</cols>'
+      : '';
+    const sheetXml = (rows, widths) => {
+      const body = rows.map((row, r) => {
+        const cells = row.map((cell, c) => {
+          if (cell === null || cell === undefined || cell === '') return '';
+          const ref = stlColLetter(c) + (r + 1);
+          if (typeof cell === 'number' && isFinite(cell)) return '<c r="' + ref + '"><v>' + cell + '</v></c>';
+          return '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + stlXmlEsc(cell) + '</t></is></c>';
+        }).join('');
+        return '<row r="' + (r + 1) + '">' + cells + '</row>';
+      }).join('');
+      return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        + '<sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews>'
+        + colsXml(widths)
+        + '<sheetData>' + body + '</sheetData></worksheet>';
+    };
+    const files = [
+      {
+        name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+          + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          + '<Default Extension="xml" ContentType="application/xml"/>'
+          + '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+          + '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+          + sheets.map((s, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')
+          + '</Types>'
+      },
+      {
+        name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+          + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+          + '</Relationships>'
+      },
+      {
+        name: 'xl/workbook.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+          + '<sheets>' + sheets.map((s, i) => '<sheet name="' + stlXmlEsc(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets></workbook>'
+      },
+      {
+        name: 'xl/_rels/workbook.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+          + sheets.map((s, i) => '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join('')
+          + '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+          + '</Relationships>'
+      },
+      {
+        name: 'xl/styles.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+          + '<fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts>'
+          + '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>'
+          + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
+          + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+          + '<cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs>'
+          + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
+          + '</styleSheet>'
+      }
+    ];
+    sheets.forEach((s, i) => files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: sheetXml(s.rows, s.widths) }));
+    return stlZip(files, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  }
+
+  /* ملف Word حقيقي (.docx) من بلوكات: عنوان، فقرة، جدول */
+  function stlDocx(blocks) {
+    const runProps = (b) => '<w:rPr><w:rtl/><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'
+      + (b.b ? '<w:b/>' : '') + (b.mono ? '' : '')
+      + '<w:sz w:val="' + (b.size || 22) + '"/><w:szCs w:val="' + (b.size || 22) + '"/>'
+      + (b.color ? '<w:color w:val="' + b.color + '"/>' : '') + '</w:rPr>';
+    const para = (text, o) => {
+      o = o || {};
+      return '<w:p><w:pPr><w:bidi/>' + (o.center ? '<w:jc w:val="center"/>' : '<w:jc w:val="right"/>')
+        + (o.space ? '<w:spacing w:before="' + o.space + '"/>' : '') + '</w:pPr>'
+        + '<w:r>' + runProps(o) + '<w:t xml:space="preserve">' + stlXmlEsc(text) + '</w:t></w:r></w:p>';
+    };
+    const table = (rows, widths, ltrCols) => {
+      const total = widths.reduce((a, b) => a + b, 0) || 9000;
+      const ltr = ltrCols || [];
+      const cell = (t, w, head, i) => {
+        /* خلية لاتينية بالكامل (أرقام وإشارات) تتكتب من الشمال، وأي خلية فيها
+           حروف عربية تفضل من اليمين — عشان «< .001» متتقابش و«إلى» متتلخبطش */
+        const isLtr = ltr.indexOf(i) !== -1 && !/[\u0600-\u06FF]/.test(String(t === null || t === undefined ? '' : t));
+        return '<w:tc><w:tcPr><w:tcW w:w="' + Math.round(9000 * w / total) + '" w:type="dxa"/>'
+          + '<w:shd w:val="clear" w:color="auto" w:fill="' + (head ? 'E6F7F9' : 'FFFFFF') + '"/></w:tcPr>'
+          + '<w:p><w:pPr>' + (isLtr ? '<w:bidi w:val="0"/><w:jc w:val="left"/>' : '<w:bidi/><w:jc w:val="right"/>') + '</w:pPr><w:r>'
+          + '<w:rPr>' + (isLtr ? '<w:rtl w:val="0"/>' : '<w:rtl/>') + '<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' + (head ? '<w:b/>' : '')
+          + '<w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>'
+          + '<w:t xml:space="preserve">' + stlXmlEsc(t) + '</w:t></w:r></w:p></w:tc>';
+      };
+      const tr = (row, head) => '<w:tr>' + row.map((t, i) => cell(t === null || t === undefined ? '' : String(t), widths[i] || 1, head, i)).join('') + '</w:tr>';
+      return '<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:bidiVisual/>'
+        + '<w:tblBorders>'
+        + '<w:top w:val="single" w:sz="6" w:color="B9D9DE"/><w:left w:val="single" w:sz="6" w:color="B9D9DE"/>'
+        + '<w:bottom w:val="single" w:sz="6" w:color="B9D9DE"/><w:right w:val="single" w:sz="6" w:color="B9D9DE"/>'
+        + '<w:insideH w:val="single" w:sz="6" w:color="D6E8EB"/><w:insideV w:val="single" w:sz="6" w:color="D6E8EB"/>'
+        + '</w:tblBorders></w:tblPr>'
+        + tr(rows[0], true) + rows.slice(1).map(r => tr(r, false)).join('') + '</w:tbl>';
+    };
+    let body = '';
+    blocks.forEach(b => {
+      if (b.t === 'h1') body += para(b.text, { b: true, size: 36, center: true, color: '0B4F58' });
+      else if (b.t === 'h2') body += para(b.text, { b: true, size: 26, color: '0E7C8A', space: 240 });
+      else if (b.t === 'p') body += para(b.text, { size: 22 });
+      else if (b.t === 'small') body += para(b.text, { size: 18, color: '6B7F86' });
+      else if (b.t === 'apa') body += para(b.text, { size: 22, b: true, color: '0B4F58' });
+      else if (b.t === 'table') body += table(b.rows, b.widths, b.ltr) + '<w:p/>';
+      else if (b.t === 'space') body += '<w:p/>';
+    });
+    const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+      + body
+      + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>'
+      + '</w:body></w:document>';
+    const files = [
+      {
+        name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+          + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          + '<Default Extension="xml" ContentType="application/xml"/>'
+          + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+          + '</Types>'
+      },
+      {
+        name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+          + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+          + '</Relationships>'
+      },
+      { name: 'word/document.xml', data: doc }
+    ];
+    return stlZip(files, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  }
+
+  function stlDownload(blob, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* --- 10.5 الرسوم: SVG بسيط بدون مكتبات --- */
+
+  function stlSvgBars(items, opt) {
+    opt = opt || {};
+    const W = 640, H = 300, padL = 52, padR = 16, padT = 22, padB = 58;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    let maxV = 0;
+    items.forEach(i => { maxV = Math.max(maxV, i.value + (i.err || 0)); });
+    if (!(maxV > 0)) maxV = 1;
+    maxV *= 1.15;
+    const step = plotW / Math.max(items.length, 1);
+    const barW = Math.min(step * 0.46, 74);
+    let g = '<rect width="' + W + '" height="' + H + '" rx="12" fill="#0d151b"/>';
+    for (let k = 0; k <= 4; k++) {
+      const val = maxV * k / 4;
+      const y = padT + plotH - (plotH * k / 4);
+      g += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#1c2c35" stroke-width="1"/>';
+      g += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" fill="#5f7681" font-size="11" text-anchor="end">' + stlF(val, val >= 10 ? 0 : 1) + '</text>';
+    }
+    items.forEach((it, i) => {
+      const cx = W - padR - step * (i + 0.5);
+      const h = Math.max(0, plotH * (it.value / maxV));
+      const y = padT + plotH - h;
+      g += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="6" fill="url(#stlg)"/>';
+      const eh = it.err ? plotH * (it.err / maxV) : 0;
+      if (it.err) {
+        const y1 = y - eh, y2 = y + eh;
+        g += '<line x1="' + cx.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#ffb648" stroke-width="1.6"/>';
+        g += '<line x1="' + (cx - 7).toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + (cx + 7).toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="#ffb648" stroke-width="1.6"/>';
+        g += '<line x1="' + (cx - 7).toFixed(1) + '" y1="' + y2.toFixed(1) + '" x2="' + (cx + 7).toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#ffb648" stroke-width="1.6"/>';
+      }
+      g += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(12, y - eh - 8).toFixed(1) + '" fill="#6cf3ff" font-size="12" font-weight="700" text-anchor="middle">' + stlF(it.value, 2) + '</text>';
+      const lbl = String(it.label).length > 14 ? String(it.label).slice(0, 13) + '…' : String(it.label);
+      g += '<text x="' + cx.toFixed(1) + '" y="' + (H - padB + 22) + '" fill="#8ba3ad" font-size="11.5" text-anchor="middle">' + stlXmlEsc(lbl) + '</text>';
+    });
+    g += '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + (padT + plotH) + '" stroke="#2a3d47"/>';
+    g += '<defs><linearGradient id="stlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d4e8"/><stop offset="1" stop-color="#0b6f7d"/></linearGradient></defs>';
+    if (opt.caption) g += '<text x="' + W / 2 + '" y="' + (H - 8) + '" fill="#5f7681" font-size="10.5" text-anchor="middle">' + stlXmlEsc(opt.caption) + '</text>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="رسم بياني">' + g + '</svg>';
+  }
+
+  function stlSvgScatter(pts, opt) {
+    opt = opt || {};
+    const W = 640, H = 320, padL = 54, padR = 18, padT = 20, padB = 50;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+    let x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+    let y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    if (x1 === x0) { x1 = x0 + 1; }
+    if (y1 === y0) { y1 = y0 + 1; }
+    const px = (v) => padL + (v - x0) / (x1 - x0) * plotW;
+    const py = (v) => padT + plotH - (v - y0) / (y1 - y0) * plotH;
+    let g = '<rect width="' + W + '" height="' + H + '" rx="12" fill="#0d151b"/>';
+    for (let k = 0; k <= 4; k++) {
+      const y = padT + plotH * (1 - k / 4);
+      const val = y0 + (y1 - y0) * k / 4;
+      g += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#1c2c35"/>';
+      g += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" fill="#5f7681" font-size="11" text-anchor="end">' + stlF(val, 1) + '</text>';
+    }
+    for (let k = 0; k <= 4; k++) {
+      const x = padL + plotW * k / 4;
+      const val = x0 + (x1 - x0) * k / 4;
+      g += '<text x="' + x.toFixed(1) + '" y="' + (H - padB + 20) + '" fill="#5f7681" font-size="11" text-anchor="middle">' + stlF(val, 1) + '</text>';
+    }
+    if (opt.line) {
+      const a = opt.line.a, b = opt.line.b;
+      const ya = a + b * x0, yb = a + b * x1;
+      g += '<line x1="' + px(x0).toFixed(1) + '" y1="' + py(ya).toFixed(1) + '" x2="' + px(x1).toFixed(1) + '" y2="' + py(yb).toFixed(1) + '" stroke="#ffb648" stroke-width="2" stroke-dasharray="7 5"/>';
+    }
+    pts.forEach(p => {
+      g += '<circle cx="' + px(p.x).toFixed(1) + '" cy="' + py(p.y).toFixed(1) + '" r="4.2" fill="#00d4e8" fill-opacity="0.85" stroke="#6cf3ff" stroke-width="1"/>';
+    });
+    g += '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + (padT + plotH) + '" stroke="#2a3d47"/>';
+    g += '<text x="' + (W / 2) + '" y="' + (H - 10) + '" fill="#8ba3ad" font-size="11" text-anchor="middle">' + stlXmlEsc(opt.xLabel || '') + '</text>';
+    g += '<text x="14" y="' + (padT + plotH / 2) + '" fill="#8ba3ad" font-size="11" text-anchor="middle" transform="rotate(-90 14 ' + (padT + plotH / 2) + ')">' + stlXmlEsc(opt.yLabel || '') + '</text>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="رسم انتشار">' + g + '</svg>';
+  }
+
+  /* --- 10.6 التحليل: الاختبارات ونتايجها --- */
+
+  /* تنسيق الأرقام: من غير أصفار زايدة، و«—» لو القيمة مش موجودة */
+  function stlF(v, d) {
+    if (v === null || v === undefined || (typeof v === 'number' && !isFinite(v))) return '—';
+    if (typeof v === 'string') return v;
+    const dec = d === undefined ? 2 : d;
+    if (Math.abs(v) >= 1e6) return v.toExponential(2);
+    const s = v.toFixed(dec);
+    return s.indexOf('.') === -1 ? s : s.replace(/0+$/, '').replace(/\.$/, '');
+  }
+  /* p بالأسلوب العلمي المتعارف عليه: p < .001 أو p = .035 */
+  function stlP(p) {
+    if (p === null || p === undefined || !isFinite(p)) return '—';
+    if (p < 0.001) return '< .001';
+    return '= ' + p.toFixed(3).replace(/^0/, '');
+  }
+  function stlDF(df) { return Math.abs(df - Math.round(df)) < 1e-6 ? String(Math.round(df)) : df.toFixed(2); }
+
+  const STL_TESTS = [
+    { id: 'describe', grp: 'وصف البيانات', name: 'وصف البيانات (متوسط ووسيط وانحراف)', roles: ['vals'],
+      hint: 'أول جدول في أي بحث: العدد والمتوسط والوسيط والانحراف المعياري وأقل وأكبر قيمة.' },
+    { id: 'onesample', grp: 'مقارنة', name: 't لعينة واحدة (مقارنة بمتوسط معروف)', roles: ['val', 'mu'],
+      hint: 'عندك عينة واحدة وعايز تعرف متوسطها مختلف عن رقم مرجعي (٧٠ مثلًا) ولا لأ.' },
+    { id: 'indep', grp: 'مقارنة', name: 't لعينتين مستقلتين (مجموعتين مختلفتين)', roles: ['val', 'group'],
+      hint: 'مجموعتين من أشخاص مختلفين (تجريبية/ضابطة، ذكور/إناث) وعايز تقارن متوسطاتهم.' },
+    { id: 'paired', grp: 'مقارنة', name: 't لعينتين مرتبطتين (قبل/بعد)', roles: ['val1', 'val2'],
+      hint: 'نفس الأشخاص اتقاسوا مرتين: قبل وبعد، أو اختبار قبلي وبعدي.' },
+    { id: 'anova', grp: 'مقارنة', name: 'تحليل التباين ANOVA (٣ مجموعات أو أكتر)', roles: ['val', 'group'],
+      hint: '٣ مجموعات أو أكتر — t بتقارن اتنين بس، وANOVA بتقارن الكل مرة واحدة.' },
+    { id: 'mw', grp: 'مقارنة', name: 'مان-ويتني (بديل لامعلمي لمجموعتين)', roles: ['val', 'group'],
+      hint: 'زي t لعينتين لكن لما البيانات مش طبيعية أو العينة صغيرة أو البيانات رتبية.' },
+    { id: 'wilcox', grp: 'مقارنة', name: 'ويلكوكسون (بديل لامعلمي لقبل/بعد)', roles: ['val1', 'val2'],
+      hint: 'زي t المرتبطة لكن للبيانات اللي مش طبيعية (درجات رتبية أو عينة صغيرة).' },
+    { id: 'pearson', grp: 'علاقة', name: 'ارتباط بيرسون (علاقة بين متغيرين)', roles: ['val1', 'val2'],
+      hint: 'عايز تعرف هل المتغيرين بيتحركوا مع بعض (طردي أو عكسي) وقوة العلاقة.' },
+    { id: 'spearman', grp: 'علاقة', name: 'ارتباط سبيرمان (علاقة رتبية)', roles: ['val1', 'val2'],
+      hint: 'زي بيرسون لكن للبيانات الرتبية أو لما التوزيع مش طبيعي.' },
+    { id: 'regress', grp: 'علاقة', name: 'انحدار خطي بسيط (توقع متغير من متغير)', roles: ['val1', 'val2'],
+      hint: 'عايز معادلة تتوقع بيها القيمة: ص = أ + ب × س، وقوة التوقع R².' },
+    { id: 'chisq', grp: 'علاقة', name: 'مربع كاي (علاقة بين عمودين فئويين)', roles: ['group1', 'group2'],
+      hint: 'بيانات فئوية (نوع، مجموعة، إجابة نعم/لا) وعايز تعرف هل فيه ارتباط بينهم.' },
+    { id: 'freq', grp: 'وصف البيانات', name: 'تكرارات ونسب (عمود واحد)', roles: ['group'],
+      hint: 'عدد ونسبة كل فئة: كام طالب في كل مجموعة، كام إجابة لكل اختيار.' },
+    { id: 'alpha', grp: 'ثبات الاستبيان', name: 'ثبات الاستبيان (ألفا كرونباخ)', roles: ['multi'],
+      hint: 'استبيان بمقياس ليكرت: هل البنود بتقيس نفس الحاجة؟ (الحد المقبول ٠٫٧).' }
+  ];
+
+  const STL_ROLE_LABEL = {
+    vals: 'الأعمدة الرقمية',
+    val: 'العمود الرقمي (المتغير اللي بتقيسه)',
+    val1: 'العمود الأول',
+    val2: 'العمود الثاني',
+    group: 'عمود المجموعة / الفئة',
+    group1: 'العمود الفئوي الأول',
+    group2: 'العمود الفئوي الثاني',
+    multi: 'بنود الاستبيان (عمودين أو أكتر)'
+  };
+
+  function stlTest(id) { return STL_TESTS.filter(t => t.id === id)[0] || STL_TESTS[0]; }
+
+  /* كل الاختبارات بتطلع نفس الشكل ده عشان العرض والتصدير يبقوا واحد */
+  function stlRun(cfg) {
+    const cols = cfg.cols;
+    const get = (nm) => cols.filter(c => c.name === nm)[0] || null;
+    const alpha = cfg.alpha || 0.05;
+    const num = (c) => c ? c.vals.filter(v => v !== null && isFinite(v)) : [];
+    const pairsOf = (a, b) => {
+      const out = [];
+      const n = Math.min(a.vals.length, b.vals.length);
+      for (let i = 0; i < n; i++) {
+        const x = a.vals[i], y = b.vals[i];
+        if (x !== null && y !== null && isFinite(x) && isFinite(y)) out.push([x, y]);
+      }
+      return out;
+    };
+    const pairsAny = (a, b) => {
+      const out = [];
+      const n = Math.min(a.vals.length, b.vals.length);
+      for (let i = 0; i < n; i++) {
+        const x = a.vals[i], y = b.vals[i];
+        if (x === null || x === '' || y === null || y === '') continue;
+        out.push([String(x), String(y)]);
+      }
+      return out;
+    };
+    const groupMap = (valC, grpC) => {
+      const order = [], map = {};
+      const n = Math.min(valC.vals.length, grpC.vals.length);
+      for (let i = 0; i < n; i++) {
+        const v = valC.vals[i], g = grpC.vals[i];
+        if (v === null || !isFinite(v) || g === null || g === '') continue;
+        const key = String(g);
+        if (!map[key]) { map[key] = []; order.push(key); }
+        map[key].push(v);
+      }
+      return order.map(k => ({ name: k, vals: map[k] }));
+    };
+    const normWarn = (label, arr) => {
+      if (arr.length < 3 || arr.length > 5000) return [];
+      const sh = stlShapiro(arr);
+      if (!sh) return [];
+      if (sh.p < 0.05) return ['توزيع «' + label + '» مش طبيعي (شابيرو-ويلك: W = ' + stlF(sh.W, 3) + '، p = ' + stlP(sh.p) + ') — الأفضل تستخدم الاختبار اللامعلمي.'];
+      return [];
+    };
+    const base = (t) => ({ ok: true, name: t, warnings: [], details: [], chart: '', extra: null, summary: null, apa: '', ar: '', note: '' });
+    const T = stlTest(cfg.test);
+
+    /* ---------- وصف ---------- */
+    if (cfg.test === 'describe') {
+      const names = (cfg.roles.vals || []).map(get).filter(Boolean);
+      if (!names.length) return { ok: false, msg: 'اختار عمود رقمي واحد على الأقل' };
+      const r = base('وصف البيانات');
+      const rows = [];
+      let chartItems = [];
+      names.forEach(c => {
+        const v = num(c);
+        const d = stlDesc(v);
+        if (!d) return;
+        rows.push([c.name, String(d.n), stlF(d.mean), stlF(d.sd), stlF(d.median), stlF(d.min), stlF(d.max), stlF(d.skew)]);
+        chartItems.push({ label: c.name, value: d.mean, err: d.sd });
+        if (d.n < 30) r.warnings.push('«' + c.name + '» عدد حالاتها ' + d.n + ' — عينة صغيرة، خد النتيجة كتقدير مبدئي.');
+        if (c.missing) r.warnings.push('«' + c.name + '» فيها ' + c.missing + ' خلية فاضية (اتجاهلت).');
+        r.warnings = r.warnings.concat(normWarn(c.name, v));
+      });
+      if (!rows.length) return { ok: false, msg: 'الأعمدة اللي اخترتها فاضية أو مش فيها أرقام' };
+      r.summary = { title: 'وصف الأعمدة', headers: ['العمود', 'العدد', 'المتوسط', 'الانحراف المعياري', 'الوسيط', 'أقل قيمة', 'أكبر قيمة', 'الالتواء'], rows };
+      r.chart = stlSvgBars(chartItems, { caption: 'المتوسطات، والخط الأصفر = ± انحراف معياري' });
+      const first = names[0], fd = stlDesc(num(first));
+      r.apa = 'M = ' + stlF(fd.mean) + ', SD = ' + stlF(fd.sd) + ', Mdn = ' + stlF(fd.median) + ', n = ' + fd.n;
+      r.ar = 'متوسط «' + first.name + '» ' + stlF(fd.mean) + ' بانحراف معياري ' + stlF(fd.sd) + '، والوسيط ' + stlF(fd.median) + '، والقيم بتتراوح بين ' + stlF(fd.min) + ' و' + stlF(fd.max) + ' في ' + fd.n + ' حالة.';
+      r.details = [['عدد الحالات', String(fd.n)], ['المتوسط', stlF(fd.mean)], ['الانحراف المعياري', stlF(fd.sd)], ['الخطأ المعياري', stlF(fd.se)], ['الوسيط', stlF(fd.median)], ['الالتواء', stlF(fd.skew)], ['التفرطح', stlF(fd.kurt)]];
+      return r;
+    }
+
+    /* ---------- t لعينة واحدة ---------- */
+    if (cfg.test === 'onesample') {
+      const c = get(cfg.roles.val);
+      if (!c) return { ok: false, msg: 'اختار العمود الرقمي' };
+      const v = num(c);
+      if (cfg.mu === null || cfg.mu === undefined || cfg.mu === '' || !isFinite(cfg.mu)) return { ok: false, msg: 'اكتب المتوسط المرجعي اللي عايز تقارن بيه في الخيارات تحت' };
+      const mu = cfg.mu;
+      const x = stlTOne(v, mu);
+      if (x.err) return { ok: false, msg: x.err };
+      const r = base('اختبار t لعينة واحدة');
+      const d = stlDesc(v);
+      r.apa = 't(' + (v.length - 1) + ') = ' + stlF(x.stat) + ', p ' + stlP(x.p) + ', d = ' + stlF(Math.abs(x.d)) + ', 95% CI [' + stlF(x.ci[0]) + ', ' + stlF(x.ci[1]) + ']';
+      const sig = x.p < alpha;
+      r.ar = 'متوسط «' + c.name + '» ' + stlF(x.mean) + ' بانحراف معياري ' + stlF(x.sd) + ' في ' + x.n + ' حالة، والقيمة المرجعية ' + stlF(mu) + '. الاختبار طلع t(' + (v.length - 1) + ') = ' + stlF(x.stat) + ' و p ' + stlP(x.p) + '، يعني المتوسط ' + (sig ? 'مختلف اختلافًا دال إحصائيًا' : 'مش مختلف اختلافًا دال إحصائيًا') + ' عن ' + stlF(mu) + ' عند مستوى ' + alpha + '، وحجم الأثر ' + stlMag(x.d, 0.2, 0.5, 0.8) + ' (d = ' + stlF(Math.abs(x.d)) + ').';
+      r.summary = { title: 'وصف العينة', headers: ['العمود', 'العدد', 'المتوسط', 'الانحراف المعياري', 'المتوسط المرجعي'], rows: [[c.name, String(d.n), stlF(d.mean), stlF(d.sd), stlF(mu)]] };
+      r.details = [['قيمة t', stlF(x.stat)], ['درجات الحرية', String(v.length - 1)], ['قيمة p', stlP(x.p)], ['متوسط الفرق', stlF(x.mean - mu)], ['فترة الثقة 95% للمتوسط', '[' + stlF(x.ci[0]) + ', ' + stlF(x.ci[1]) + ']'], ['حجم الأثر d', stlF(Math.abs(x.d)) + ' (' + stlMag(x.d, 0.2, 0.5, 0.8) + ')'], ['عدد الحالات', String(x.n)]];
+      r.chart = stlSvgBars([{ label: 'متوسط العينة', value: d.mean, err: d.se }, { label: 'القيمة المرجعية', value: mu }], { caption: 'الخط الأصفر = ± الخطأ المعياري' });
+      r.warnings = normWarn(c.name, v);
+      if (v.length < 30) r.warnings.push('العينة صغيرة (' + v.length + ') — الاختبار حساس للقيم الشاذة.');
+      return r;
+    }
+
+    /* ---------- t لعينتين مستقلتين ---------- */
+    if (cfg.test === 'indep') {
+      const vc = get(cfg.roles.val), gc = get(cfg.roles.group);
+      if (!vc || !gc) return { ok: false, msg: 'اختار العمود الرقمي وعمود المجموعة' };
+      const gs = groupMap(vc, gc);
+      if (gs.length < 2) return { ok: false, msg: 'عمود المجموعة لازم يكون فيه مجموعتين على الأقل' };
+      if (gs.length > 2) return { ok: false, msg: 'فيه ' + gs.length + ' مجموعات — استخدم تحليل التباين ANOVA بدل t' };
+      const x = stlTIndep(gs[0].vals, gs[1].vals, !!cfg.pooled);
+      if (x.err) return { ok: false, msg: x.err };
+      const r = base('اختبار t لعينتين مستقلتين');
+      const winner = x.diff > 0 ? gs[0].name : gs[1].name;
+      const sig = x.p < alpha;
+      r.apa = 't(' + stlDF(x.df) + ') = ' + stlF(x.stat) + ', p ' + stlP(x.p) + ', d = ' + stlF(Math.abs(x.d)) + ', 95% CI [' + stlF(x.ci[0]) + ', ' + stlF(x.ci[1]) + ']';
+      r.ar = 'متوسط «' + gs[0].name + '» ' + stlF(x.g1.mean) + ' (انحراف ' + stlF(x.g1.sd) + '، n=' + x.g1.n + ')، ومتوسط «' + gs[1].name + '» ' + stlF(x.g2.mean) + ' (انحراف ' + stlF(x.g2.sd) + '، n=' + x.g2.n + '). الفرق ' + stlF(Math.abs(x.diff)) + ' لصالح «' + winner + '»، والاختبار طلع t(' + stlDF(x.df) + ') = ' + stlF(x.stat) + ' و p ' + stlP(x.p) + '، يعني الفرق ' + (sig ? 'دال إحصائيًا' : 'مش دال إحصائيًا') + ' عند مستوى ' + alpha + '، وحجم الأثر ' + stlMag(x.d, 0.2, 0.5, 0.8) + ' (d = ' + stlF(Math.abs(x.d)) + ').';
+      r.summary = {
+        title: 'المجموعتان', headers: ['المجموعة', 'العدد', 'المتوسط', 'الانحراف المعياري', 'الوسيط', 'أقل', 'أكبر'],
+        rows: [[gs[0].name, String(x.g1.n), stlF(x.g1.mean), stlF(x.g1.sd), stlF(x.g1.median), stlF(x.g1.min), stlF(x.g1.max)],
+        [gs[1].name, String(x.g2.n), stlF(x.g2.mean), stlF(x.g2.sd), stlF(x.g2.median), stlF(x.g2.min), stlF(x.g2.max)]]
+      };
+      r.details = [['قيمة t', stlF(x.stat)], ['درجات الحرية', stlDF(x.df) + (cfg.pooled ? '' : ' (تصحيح ويلش)')], ['قيمة p', stlP(x.p)], ['فرق المتوسطات', stlF(x.diff)], ['فترة الثقة 95% للفرق', '[' + stlF(x.ci[0]) + ', ' + stlF(x.ci[1]) + ']'], ['حجم الأثر d', stlF(Math.abs(x.d)) + ' (' + stlMag(x.d, 0.2, 0.5, 0.8) + ')'], ['إجمالي الحالات', String(x.n)]];
+      r.chart = stlSvgBars([{ label: gs[0].name, value: x.g1.mean, err: x.g1.sd }, { label: gs[1].name, value: x.g2.mean, err: x.g2.sd }], { caption: 'المتوسطات، والخط الأصفر = ± انحراف معياري' });
+      r.warnings = normWarn(gs[0].name, gs[0].vals).concat(normWarn(gs[1].name, gs[1].vals));
+      if (x.g1.n < 30 || x.g2.n < 30) r.warnings.push('إحدى المجموعتين أقل من 30 حالة — النتيجة تقريبية.');
+      return r;
+    }
+
+    /* ---------- t مرتبطة ---------- */
+    if (cfg.test === 'paired') {
+      const c1 = get(cfg.roles.val1), c2 = get(cfg.roles.val2);
+      if (!c1 || !c2) return { ok: false, msg: 'اختار العمودين' };
+      const pr = pairsOf(c1, c2);
+      if (pr.length < 2) return { ok: false, msg: 'محتاج صفوف فيها القيمتين مع بعض' };
+      const a = pr.map(p => p[0]), b = pr.map(p => p[1]);
+      const x = stlTPaired(a, b);
+      if (x.err) return { ok: false, msg: x.err };
+      const r = base('اختبار t لعينتين مرتبطتين');
+      const sig = x.p < alpha;
+      r.apa = 't(' + (x.n - 1) + ') = ' + stlF(x.stat) + ', p ' + stlP(x.p) + ', d = ' + stlF(Math.abs(x.d)) + ', 95% CI [' + stlF(x.ci[0]) + ', ' + stlF(x.ci[1]) + ']';
+      r.ar = 'متوسط «' + c1.name + '» ' + stlF(stlDesc(a).mean) + ' ومتوسط «' + c2.name + '» ' + stlF(stlDesc(b).mean) + ' في ' + x.n + ' حالة. متوسط الفرق ' + stlF(x.diff) + '، والاختبار طلع t(' + (x.n - 1) + ') = ' + stlF(x.stat) + ' و p ' + stlP(x.p) + '، يعني الفرق ' + (sig ? 'دال إحصائيًا' : 'مش دال إحصائيًا') + ' عند مستوى ' + alpha + '، وحجم الأثر ' + stlMag(x.d, 0.2, 0.5, 0.8) + ' (d = ' + stlF(Math.abs(x.d)) + ').';
+      const d1 = stlDesc(a), d2 = stlDesc(b);
+      r.summary = { title: 'القبل والبعد', headers: ['القياس', 'العدد', 'المتوسط', 'الانحراف المعياري', 'الوسيط'], rows: [[c1.name, String(d1.n), stlF(d1.mean), stlF(d1.sd), stlF(d1.median)], [c2.name, String(d2.n), stlF(d2.mean), stlF(d2.sd), stlF(d2.median)]] };
+      r.details = [['قيمة t', stlF(x.stat)], ['درجات الحرية', String(x.n - 1)], ['قيمة p', stlP(x.p)], ['متوسط الفرق', stlF(x.diff)], ['فترة الثقة 95% للفرق', '[' + stlF(x.ci[0]) + ', ' + stlF(x.ci[1]) + ']'], ['حجم الأثر d', stlF(Math.abs(x.d)) + ' (' + stlMag(x.d, 0.2, 0.5, 0.8) + ')'], ['عدد الأزواج', String(x.n)]];
+      r.chart = stlSvgBars([{ label: c1.name, value: d1.mean, err: d1.sd }, { label: c2.name, value: d2.mean, err: d2.sd }], { caption: 'المتوسطات، والخط الأصفر = ± انحراف معياري' });
+      r.warnings = normWarn('الفروق', a.map((v, i) => v - b[i]));
+      if (x.n < 30) r.warnings.push('عدد الأزواج ' + x.n + ' — عينة صغيرة.');
+      return r;
+    }
+
+    /* ---------- ANOVA ---------- */
+    if (cfg.test === 'anova') {
+      const vc = get(cfg.roles.val), gc = get(cfg.roles.group);
+      if (!vc || !gc) return { ok: false, msg: 'اختار العمود الرقمي وعمود المجموعة' };
+      const gs = groupMap(vc, gc);
+      if (gs.length < 2) return { ok: false, msg: 'محتاج مجموعتين على الأقل' };
+      const x = stlAnova(gs);
+      if (x.err) return { ok: false, msg: x.err };
+      const r = base('تحليل التباين أحادي الاتجاه');
+      const sig = x.p < alpha;
+      r.apa = 'F(' + x.df + ', ' + x.df2 + ') = ' + stlF(x.stat) + ', p ' + stlP(x.p) + ', η² = ' + stlF(x.eta, 3);
+      r.ar = 'قارنا ' + x.k + ' مجموعات (' + x.N + ' حالة). تحليل التباين طلع F(' + x.df + ', ' + x.df2 + ') = ' + stlF(x.stat) + ' و p ' + stlP(x.p) + '، يعني فيه فرق ' + (sig ? 'دال إحصائيًا بين المجموعات' : 'مش دال إحصائيًا بين المجموعات') + ' عند مستوى ' + alpha + '، وحجم الأثر ' + stlMag(x.eta, 0.01, 0.06, 0.14) + ' (η² = ' + stlF(x.eta, 3) + ').';
+      r.summary = {
+        title: 'المجموعات', headers: ['المجموعة', 'العدد', 'المتوسط', 'الانحراف المعياري', 'الوسيط'],
+        rows: gs.map((g, i) => [g.name, String(x.descs[i].n), stlF(x.descs[i].mean), stlF(x.descs[i].sd), stlF(x.descs[i].median)])
+      };
+      r.details = [['قيمة F', stlF(x.stat)], ['درجات الحرية', x.df + ' و ' + x.df2], ['قيمة p', stlP(x.p)], ['حجم الأثر η²', stlF(x.eta, 3) + ' (' + stlMag(x.eta, 0.01, 0.06, 0.14) + ')'], ['مجموع المربعات بين المجموعات', stlF(x.ssb)], ['مجموع المربعات داخل المجموعات', stlF(x.ssw)], ['إجمالي الحالات', String(x.N)]];
+      r.chart = stlSvgBars(gs.map((g, i) => ({ label: g.name, value: x.descs[i].mean, err: x.descs[i].sd })), { caption: 'المتوسطات، والخط الأصفر = ± انحراف معياري' });
+      r.warnings = [];
+      gs.forEach(g => { r.warnings = r.warnings.concat(normWarn(g.name, g.vals)); });
+      if (sig && gs.length > 2) {
+        const rows = [];
+        for (let i = 0; i < gs.length; i++) {
+          for (let j = i + 1; j < gs.length; j++) {
+            const tt = stlTIndep(gs[i].vals, gs[j].vals, false);
+            if (tt.err) continue;
+            const adj = Math.min(1, tt.p * (gs.length * (gs.length - 1) / 2));
+            rows.push([gs[i].name + ' ↔ ' + gs[j].name, stlF(tt.diff), stlF(tt.stat), stlDF(tt.df), stlP(adj), adj < alpha ? 'دال' : 'مش دال']);
+          }
+        }
+        if (rows.length) r.extra = { title: 'مقارنات بعدية (t مع تصحيح بونفيروني)', headers: ['المقارنة', 'فرق المتوسطات', 't', 'df', 'p المعدلة', 'القرار'], rows };
+      }
+      return r;
+    }
+
+    /* ---------- مان-ويتني ---------- */
+    if (cfg.test === 'mw') {
+      const vc = get(cfg.roles.val), gc = get(cfg.roles.group);
+      if (!vc || !gc) return { ok: false, msg: 'اختار العمود الرقمي وعمود المجموعة' };
+      const gs = groupMap(vc, gc);
+      if (gs.length !== 2) return { ok: false, msg: 'مان-ويتني بيقارن مجموعتين بس (عندك ' + gs.length + ')' };
+      const x = stlMannWhitney(gs[0].vals, gs[1].vals);
+      if (x.err) return { ok: false, msg: x.err };
+      const r = base('اختبار مان-ويتني');
+      const d1 = stlDesc(gs[0].vals), d2 = stlDesc(gs[1].vals);
+      const rr = 2 * x.U1 / (x.n1 * x.n2) - 1;
+      const sig = x.p < alpha;
+      r.apa = 'U = ' + stlF(x.U1) + ', z = ' + stlF(x.z) + ', p ' + stlP(x.p) + ', r = ' + stlF(Math.abs(rr));
+      r.ar = 'وسيط «' + gs[0].name + '» ' + stlF(d1.median) + ' ووسيط «' + gs[1].name + '» ' + stlF(d2.median) + '. الاختبار طلع U = ' + stlF(x.U1) + ' و z = ' + stlF(x.z) + ' و p ' + stlP(x.p) + '، يعني الفرق ' + (sig ? 'دال إحصائيًا' : 'مش دال إحصائيًا') + ' عند مستوى ' + alpha + '.';
+      r.summary = { title: 'المجموعتان', headers: ['المجموعة', 'العدد', 'الوسيط', 'المتوسط', 'الانحراف المعياري'], rows: [[gs[0].name, String(d1.n), stlF(d1.median), stlF(d1.mean), stlF(d1.sd)], [gs[1].name, String(d2.n), stlF(d2.median), stlF(d2.mean), stlF(d2.sd)]] };
+      r.details = [['قيمة U', stlF(x.U1)], ['قيمة z', stlF(x.z)], ['قيمة p', stlP(x.p)], ['حجم الأثر r', stlF(Math.abs(rr)) + ' (' + stlMag(rr, 0.1, 0.3, 0.5) + ')'], ['إجمالي الحالات', String(x.n1 + x.n2)]];
+      r.chart = stlSvgBars([{ label: gs[0].name, value: d1.median }, { label: gs[1].name, value: d2.median }], { caption: 'الوسيط لكل مجموعة (الأنسب للبيانات اللامعلمية)' });
+      if (x.n1 < 8 || x.n2 < 8) r.warnings.push('مجموعة صغيرة — تقريب z مش دقيق أوي، النتيجة تقريبية.');
+      return r;
+    }
+
+    /* ---------- ويلكوكسون ---------- */
+    if (cfg.test === 'wilcox') {
+      const c1 = get(cfg.roles.val1), c2 = get(cfg.roles.val2);
+      if (!c1 || !c2) return { ok: false, msg: 'اختار العمودين' };
+      const pr = pairsOf(c1, c2);
+      const a = pr.map(p => p[0]), b = pr.map(p => p[1]);
+      const x = stlWilcoxon(a, b);
+      if (x.err) return { ok: false, msg: x.err };
+      const r = base('اختبار ويلكوكسون');
+      const diffs = a.map((v, i) => v - b[i]).sort((p, q) => p - q);
+      const sig = x.p < alpha;
+      r.apa = 'W = ' + stlF(x.W) + ', z = ' + stlF(x.z) + ', p ' + stlP(x.p);
+      r.ar = 'متوسط الفرق بين «' + c1.name + '» و«' + c2.name + '» ' + stlF(diffs.reduce((s, v) => s + v, 0) / diffs.length) + ' في ' + x.n + ' زوج. الاختبار طلع W = ' + stlF(x.W) + ' و p ' + stlP(x.p) + '، يعني الفرق ' + (sig ? 'دال إحصائيًا' : 'مش دال إحصائيًا') + ' عند مستوى ' + alpha + '.';
+      r.details = [['قيمة W', stlF(x.W)], ['قيمة z', stlF(x.z)], ['قيمة p', stlP(x.p)], ['عدد الأزواج المستخدمة', String(x.n)], ['أزواج بدون فرق (اتجاهلت)', String(x.zeros)]];
+      r.chart = stlSvgBars([{ label: c1.name, value: stlDesc(a).median }, { label: c2.name, value: stlDesc(b).median }], { caption: 'الوسيط لكل قياس' });
+      if (x.zeros) r.warnings.push('فيه ' + x.zeros + ' زوج بدون أي فرق — بيتجاهلهم الاختبار.');
+      return r;
+    }
+
+    /* ---------- بيرسون ---------- */
+    if (cfg.test === 'pearson' || cfg.test === 'spearman') {
+      const c1 = get(cfg.roles.val1), c2 = get(cfg.roles.val2);
+      if (!c1 || !c2) return { ok: false, msg: 'اختار العمودين' };
+      const pr = pairsOf(c1, c2);
+      const a = pr.map(p => p[0]), b = pr.map(p => p[1]);
+      const isP = cfg.test === 'pearson';
+      const x = isP ? stlPearson(a, b) : stlSpearman(a, b);
+      if (x.err) return { ok: false, msg: x.err };
+      const r = base(isP ? 'ارتباط بيرسون' : 'ارتباط سبيرمان');
+      const sig = x.p < alpha;
+      const dir = x.r > 0 ? 'طردي' : 'عكسي';
+      let ciTxt = '';
+      if (isP && x.n > 3 && Math.abs(x.r) < 1) {
+        const z = Math.atanh(x.r), se = 1 / Math.sqrt(x.n - 3);
+        ciTxt = '، 95% CI [' + stlF(Math.tanh(z - 1.96 * se)) + ', ' + stlF(Math.tanh(z + 1.96 * se)) + ']';
+      }
+      r.apa = (isP ? 'r' : 'ρ') + '(' + (x.n - 2) + ') = ' + stlF(x.r, 3) + ', p ' + stlP(x.p) + ciTxt;
+      r.ar = 'الارتباط بين «' + c1.name + '» و«' + c2.name + '» ' + (sig ? 'دال إحصائيًا' : 'مش دال إحصائيًا') + ' و' + dir + '، وقوته ' + stlMag(x.r, 0.1, 0.3, 0.5) + ' (' + (isP ? 'r' : 'ρ') + ' = ' + stlF(x.r, 3) + '، p ' + stlP(x.p) + ') في ' + x.n + ' حالة.';
+      r.details = [['معامل الارتباط ' + (isP ? 'r' : 'ρ'), stlF(x.r, 3)], ['قوة العلاقة', stlMag(x.r, 0.1, 0.3, 0.5)], ['الاتجاه', dir], ['قيمة p', stlP(x.p)], ['عدد الحالات', String(x.n)], ['مربع الارتباط ' + (isP ? 'r²' : 'ρ²'), stlF(x.r * x.r, 3)]];
+      r.chart = stlSvgScatter(pr.map(p => ({ x: p[0], y: p[1] })), { xLabel: c1.name, yLabel: c2.name });
+      r.warnings = isP ? normWarn(c1.name, a).concat(normWarn(c2.name, b)) : [];
+      r.note = 'الارتباط مش معناه السببية — الرقم بيقول إنهم بيتحركوا مع بعض، مش إن واحد بيسبب التاني.';
+      return r;
+    }
+
+    /* ---------- انحدار ---------- */
+    if (cfg.test === 'regress') {
+      const c1 = get(cfg.roles.val1), c2 = get(cfg.roles.val2);
+      if (!c1 || !c2) return { ok: false, msg: 'اختار عمود x (المتغير المستقل) وعمود y (التابع)' };
+      const pr = pairsOf(c1, c2);
+      const a = pr.map(p => p[0]), b = pr.map(p => p[1]);
+      const x = stlRegress(a, b);
+      if (x.err) return { ok: false, msg: x.err };
+      const r = base('انحدار خطي بسيط');
+      const sig = x.p < alpha;
+      const F = x.t * x.t;
+      r.apa = 'R² = ' + stlF(x.r2, 3) + ', F(1, ' + x.df + ') = ' + stlF(F) + ', p ' + stlP(x.p);
+      r.ar = 'المعادلة: ' + c2.name + ' = ' + stlF(x.intercept) + ' + ' + stlF(x.slope) + ' × ' + c1.name + '. الموديل ' + (sig ? 'دال إحصائيًا' : 'مش دال إحصائيًا') + ' (p ' + stlP(x.p) + ')، و' + c1.name + ' بتفسر ' + stlF(x.r2 * 100, 1) + '٪ من التغير في ' + c2.name + '.';
+      r.details = [['ميل الخط (b)', stlF(x.slope, 3)], ['الثابت (a)', stlF(x.intercept, 3)], ['R²', stlF(x.r2, 3)], ['قيمة t للميل', stlF(x.t)], ['قيمة p', stlP(x.p)], ['الخطأ المعياري للميل', stlF(x.seSlope, 3)], ['عدد الحالات', String(x.n)]];
+      r.chart = stlSvgScatter(pr.map(p => ({ x: p[0], y: p[1] })), { xLabel: c1.name, yLabel: c2.name, line: { a: x.intercept, b: x.slope } });
+      r.warnings = normWarn(c1.name, a).concat(normWarn(c2.name, b));
+      r.note = 'المعادلة دي بتتوقع ' + c2.name + ' من ' + c1.name + ' في حدود مدى البيانات اللي عندك.';
+      return r;
+    }
+
+    /* ---------- مربع كاي ---------- */
+    if (cfg.test === 'chisq') {
+      const c1 = get(cfg.roles.group1), c2 = get(cfg.roles.group2);
+      if (!c1 || !c2) return { ok: false, msg: 'اختار العمودين الفئويين' };
+      const pr = pairsAny(c1, c2);
+      const x = stlChi(pr);
+      if (x.err) return { ok: false, msg: x.err };
+      const r = base('اختبار مربع كاي');
+      const sig = x.p < alpha;
+      r.apa = 'χ²(' + x.df + ', N = ' + x.N + ') = ' + stlF(x.stat) + ', p ' + stlP(x.p) + ', V = ' + stlF(x.v, 3);
+      r.ar = 'فيه علاقة ' + (sig ? 'دالة إحصائيًا' : 'مش دالة إحصائيًا') + ' بين «' + c1.name + '» و«' + c2.name + '» (χ² = ' + stlF(x.stat) + '، df = ' + x.df + '، p ' + stlP(x.p) + ')، وقوة العلاقة ' + stlMag(x.v, 0.1, 0.3, 0.5) + ' (V كرامر = ' + stlF(x.v, 3) + ').';
+      const rows = [];
+      x.rl.forEach((rv, i) => {
+        const row = [rv];
+        x.cl.forEach((cv, j) => { row.push(String(x.obs[i][j]) + ' (' + stlF(x.exp[i][j], 1) + ')'); });
+        row.push(String(x.obs[i].reduce((s, v) => s + v, 0)));
+        rows.push(row);
+      });
+      r.summary = { title: 'الجدول التقاطعي (المشاهد، وبين الأقواس المتوقع)', headers: [c1.name + ' \\ ' + c2.name].concat(x.cl).concat(['الإجمالي']), rows };
+      r.details = [['قيمة كاي تربيع', stlF(x.stat)], ['درجات الحرية', String(x.df)], ['قيمة p', stlP(x.p)], ['V كرامر', stlF(x.v, 3) + ' (' + stlMag(x.v, 0.1, 0.3, 0.5) + ')'], ['عدد الحالات', String(x.N)]];
+      r.chart = stlSvgBars(x.cl.map((cv, j) => ({ label: cv, value: x.obs.reduce((s, row) => s + row[j], 0) })), { caption: 'عدد الحالات في كل فئة من «' + c2.name + '»' });
+      if (x.small > 0) r.warnings.push('فيه ' + x.small + ' خلية متوقعة أقل من ٥ (أقل قيمة ' + stlF(x.minExp, 1) + ') — النتيجة محتاجة حذر، ولو الخلايا كتير استخدم اختبار فيشر.');
+      return r;
+    }
+
+    /* ---------- تكرارات ---------- */
+    if (cfg.test === 'freq') {
+      const c = get(cfg.roles.group);
+      if (!c) return { ok: false, msg: 'اختار العمود' };
+      const counts = {}, order = [];
+      c.vals.forEach(v => {
+        if (v === null || v === '') return;
+        const k = String(v);
+        if (!counts[k]) { counts[k] = 0; order.push(k); }
+        counts[k]++;
+      });
+      const total = order.reduce((s, k) => s + counts[k], 0);
+      if (!total) return { ok: false, msg: 'العمود فاضي' };
+      const r = base('تكرارات ونسب');
+      order.sort((a, b) => counts[b] - counts[a]);
+      r.summary = { title: 'التكرارات', headers: ['الفئة', 'العدد', 'النسبة %'], rows: order.map(k => [k, String(counts[k]), stlF(counts[k] / total * 100, 1)]) };
+      r.details = [['عدد الفئات', String(order.length)], ['إجمالي الحالات', String(total)], ['الفئة الأكثر', order[0] + ' (' + counts[order[0]] + ')']];
+      r.apa = 'N = ' + total + ', ' + order.length + ' فئات';
+      r.ar = 'العمود «' + c.name + '» فيه ' + order.length + ' فئة على ' + total + ' حالة. الأكثر تكرارًا «' + order[0] + '» بـ ' + counts[order[0]] + ' حالة (' + stlF(counts[order[0]] / total * 100, 1) + '٪).';
+      r.chart = stlSvgBars(order.slice(0, 8).map(k => ({ label: k, value: counts[k] })), { caption: 'عدد الحالات لكل فئة' });
+      if (c.missing) r.warnings.push('فيه ' + c.missing + ' خلية فاضية (اتجاهلت).');
+      return r;
+    }
+
+    /* ---------- ألفا كرونباخ ---------- */
+    if (cfg.test === 'alpha') {
+      const names = (cfg.roles.vals || []).map(get).filter(c => c && c.kind === 'num');
+      if (names.length < 2) return { ok: false, msg: 'اختار عمودين رقميين على الأقل (بنود الاستبيان)' };
+      const n = Math.min.apply(null, names.map(c => c.vals.length));
+      const rows = [];
+      for (let i = 0; i < n; i++) {
+        if (names.some(c => c.vals[i] === null || !isFinite(c.vals[i]))) continue;
+        rows.push(names.map(c => c.vals[i]));
+      }
+      if (rows.length < 3) return { ok: false, msg: 'محتاج ٣ صفوف كاملة على الأقل (كل البنود متجاوبة)' };
+      const items = names.map((c, j) => rows.map(r => r[j]));
+      const x = stlAlpha(items);
+      if (x.err) return { ok: false, msg: x.err };
+      const r = base('ثبات الاستبيان — ألفا كرونباخ');
+      const totals = rows.map(r => r.reduce((s, v) => s + v, 0));
+      const itemRows = items.map((it, j) => {
+        const rest = rows.map(r => r.reduce((s, v, k) => s + (k === j ? 0 : v), 0));
+        const corr = stlPearson(it, rest);
+        return [names[j].name, stlF(stlDesc(it).mean), stlF(stlDesc(it).sd), corr.err ? '—' : stlF(corr.r, 3)];
+      });
+      const q = x.alpha >= 0.9 ? 'ممتاز' : x.alpha >= 0.8 ? 'جيد' : x.alpha >= 0.7 ? 'مقبول' : x.alpha >= 0.6 ? 'ضعيف' : 'غير مقبول';
+      r.apa = 'α = ' + stlF(x.alpha, 3) + ', ' + x.k + ' بنود, N = ' + x.n;
+      r.ar = 'ألفا كرونباخ للاستبيان = ' + stlF(x.alpha, 3) + ' على ' + x.k + ' بنود و' + x.n + ' مستجيب، وده ثبات ' + q + '. ' + (x.alpha >= 0.7 ? 'المقياس صالح للاستخدام في البحث.' : 'المقياس محتاج مراجعة — شوف البنود اللي ارتباطها بالدرجة الكلية ضعيف (تحت ٠٫٣).');
+      r.summary = { title: 'البنود', headers: ['البند', 'المتوسط', 'الانحراف المعياري', 'ارتباط البند بالدرجة الكلية'], rows: itemRows };
+      r.details = [['ألفا كرونباخ', stlF(x.alpha, 3)], ['التقييم', q], ['عدد البنود', String(x.k)], ['عدد المستجيبين', String(x.n)], ['متوسط الدرجة الكلية', stlF(stlDesc(totals).mean)], ['انحراف الدرجة الكلية', stlF(stlDesc(totals).sd)]];
+      r.warnings = x.n < 30 ? ['عدد المستجيبين ' + x.n + ' — الأفضل 30 على الأقل لحساب الثبات.'] : [];
+      return r;
+    }
+
+    return { ok: false, msg: 'اختار اختبار' };
+  }
+
+  /* --- 10.7 الواجهة والتصدير --- */
+
+  function stlInjectCSS() {
+    if (document.getElementById('stl-style')) return;
+    const s = document.createElement('style');
+    s.id = 'stl-style';
+    s.textContent = [
+      '.stl-sec{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:rgba(0,212,232,.035)}',
+      '.stl-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}',
+      '.stl-hd b{font-size:13.5px}',
+      '.stl-n{width:22px;height:22px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--line-strong);color:var(--accent);display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none}',
+      '.stl-ta{width:100%;font-family:var(--font-mono);font-size:12px;line-height:1.65;direction:ltr;text-align:left;resize:vertical;min-height:110px}',
+      '.stl-lbl{display:inline-flex;align-items:center;cursor:pointer;margin:0}',
+      '.stl-chk{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:10px;cursor:pointer}',
+      '.stl-note{font-size:11.5px;color:var(--muted-2);margin:8px 0 0;line-height:1.75}',
+      '.stl-prev{max-height:210px;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px}',
+      '.stl-prev table{width:100%;border-collapse:collapse;font-size:11.5px}',
+      '.stl-prev th{position:sticky;top:0;background:#0f1a21;color:var(--accent-2);font-weight:700;padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}',
+      '.stl-prev td{padding:5px 8px;border-bottom:1px solid rgba(0,212,232,.07);white-space:nowrap}',
+      '.stl-tbl{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 4px}',
+      '.stl-tbl th{background:rgba(0,212,232,.08);color:var(--accent-2);padding:7px 8px;text-align:right;border-bottom:1px solid var(--line-strong);font-weight:700;font-size:11.5px}',
+      '.stl-tbl td{padding:6px 8px;border-bottom:1px solid rgba(0,212,232,.08)}',
+      '.stl-tbl tr:last-child td{border-bottom:0}',
+      '.stl-apa{font-family:var(--font-mono);font-size:14px;color:var(--accent);background:#061014;border:1px solid var(--line-strong);border-radius:12px;padding:12px 14px;direction:ltr;text-align:left;word-break:break-word;line-height:1.75}',
+      '.stl-ar{font-size:13.5px;line-height:1.9;margin:12px 0 6px}',
+      '.stl-warn{font-size:12px;color:var(--warn);background:rgba(255,182,72,.08);border:1px solid rgba(255,182,72,.28);border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.75}',
+      '.stl-h4{font-size:12.5px;color:var(--accent-2);margin:16px 0 4px;font-weight:700}',
+      '.stl-chart{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}',
+      '.stl-chart svg{display:block;width:100%;height:auto}',
+      '.stl-cols{display:grid;gap:9px}',
+      '.stl-test,.stl-cols select,.stl-opts select{direction:rtl}',
+      '.stl-role{display:flex;flex-direction:column;gap:4px}',
+      '.stl-role span{font-size:11.5px;color:var(--muted-2)}',
+      '.stl-checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}',
+      '.stl-checks label{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer}',
+      '.stl-checks input{accent-color:var(--accent)}',
+      '.stl-empty{font-size:12px;color:var(--muted-2);padding:10px 0;line-height:1.8}',
+      '.stl-exp{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+
+  function stlTableHTML(title, headers, rows) {
+    return (title ? '<h4 class="stl-h4">' + escH(title) + '</h4>' : '')
+      + '<div style="overflow:auto"><table class="stl-tbl"><thead><tr>'
+      + headers.map(h => '<th>' + escH(h) + '</th>').join('')
+      + '</tr></thead><tbody>'
+      + rows.map(r => '<tr>' + r.map(c => '<td dir="auto">' + escH(c) + '</td>').join('') + '</tr>').join('')
+      + '</tbody></table></div>';
+  }
+
+  /* عزل المقاطع اللاتينية (t = 5.29، p < .001) جوه الجملة العربية
+     عشان ترتيب الحروف ميتلخبطش في العرض من اليمين للشمال */
+  function stlBidi(s) {
+    return String(s).replace(/([A-Za-z\u0370-\u03FF](?:[A-Za-z0-9\u0370-\u03FF\u00B2\u00B3.,;:%<>=+\-\/ ]|\([A-Za-z0-9\u0370-\u03FF\u00B2\u00B3.,;:%<>=+\-\/ ]*\))*)/g, (m) => {
+      const core = m.replace(/\s+$/, '');
+      return '\u2066' + core + '\u2069' + m.slice(core.length);
+    });
+  }
+
+  function stlResultHTML(res) {
+    let h = '<div class="stl-apa">' + escH(res.apa) + '</div>';
+    h += '<p class="stl-ar">' + escH(stlBidi(res.ar)) + '</p>';
+    if (res.warnings && res.warnings.length) h += res.warnings.map(w => '<div class="stl-warn">⚠️ ' + escH(w) + '</div>').join('');
+    if (res.details && res.details.length) h += stlTableHTML('التفاصيل', ['البند', 'القيمة'], res.details);
+    if (res.summary) h += stlTableHTML(res.summary.title, res.summary.headers, res.summary.rows);
+    if (res.chart) h += '<div class="stl-chart">' + res.chart + '</div>';
+    if (res.extra) h += stlTableHTML(res.extra.title, res.extra.headers, res.extra.rows);
+    if (res.note) h += '<p class="hint">' + escH(res.note) + '</p>';
+    return h;
+  }
+
+  /* صفوف ورقة النتائج في Excel */
+  function stlResultRows(res, cfg, dateStr) {
+    const rows = [
+      ['إحصائي للباحثين — VoltHub'],
+      ['التاريخ', dateStr],
+      ['الاختبار', res.name],
+      ['عدد الحالات', String((cfg.cols[0] && cfg.cols[0].vals.length) || '')],
+      [],
+      ['جملة النتيجة (APA)', res.apa],
+      ['الشرح', res.ar],
+      [],
+      ['البند', 'القيمة']
+    ];
+    (res.details || []).forEach(d => rows.push([d[0], d[1]]));
+    if (res.summary) {
+      rows.push([]);
+      rows.push([res.summary.title]);
+      rows.push(res.summary.headers);
+      res.summary.rows.forEach(r => rows.push(r));
+    }
+    if (res.extra) {
+      rows.push([]);
+      rows.push([res.extra.title]);
+      rows.push(res.extra.headers);
+      res.extra.rows.forEach(r => rows.push(r));
+    }
+    if (res.warnings && res.warnings.length) {
+      rows.push([]);
+      rows.push(['ملاحظات']);
+      res.warnings.forEach(w => rows.push([w]));
+    }
+    return rows;
+  }
+
+  function stlDataRows(data) {
+    const head = data.cols.map(c => c.name);
+    const rows = [head];
+    data.rows.forEach(r => {
+      rows.push(data.cols.map((c, j) => {
+        const raw = r[j];
+        if (raw === '' || raw === null || raw === undefined) return '';
+        if (c.kind === 'num') { const n = stlCellNum(raw); return isFinite(n) ? n : String(raw); }
+        return String(raw);
+      }));
+    });
+    return rows;
+  }
+
+  function stlReportHTML(res, cfg, data, dateStr) {
+    const body = '<div class="rpt"><h1>تحليل إحصائي — ' + escH(res.name) + '</h1>'
+      + '<p class="meta">VoltHub · إحصائي للباحثين · ' + escH(dateStr) + ' · عدد الحالات ' + (data ? data.n : '') + '</p>'
+      + '<h2>النتيجة</h2><div class="apa">' + escH(res.apa) + '</div>'
+      + '<p>' + escH(stlBidi(res.ar)) + '</p>'
+      + (res.warnings && res.warnings.length ? '<ul class="warn">' + res.warnings.map(w => '<li>' + escH(w) + '</li>').join('') + '</ul>' : '')
+      + (res.details && res.details.length ? '<h2>التفاصيل</h2>' + stlTableHTML('', ['البند', 'القيمة'], res.details) : '')
+      + (res.summary ? '<h2>' + escH(res.summary.title) + '</h2>' + stlTableHTML('', res.summary.headers, res.summary.rows) : '')
+      + (res.chart ? '<h2>الرسم</h2>' + res.chart : '')
+      + (res.extra ? '<h2>' + escH(res.extra.title) + '</h2>' + stlTableHTML('', res.extra.headers, res.extra.rows) : '')
+      + '</div>';
+    return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تحليل إحصائي</title>'
+      + '<style>body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:#111;background:#fff;margin:28px;line-height:1.8}'
+      + 'h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;color:#0e7c8a;margin:22px 0 6px;border-bottom:1px solid #cfe6ea;padding-bottom:4px}'
+      + '.meta{color:#6b7f86;font-size:12px;margin:0 0 16px}'
+      + '.apa{font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left;background:#f2fbfc;border:1px solid #bfe4e9;border-radius:8px;padding:10px 12px;font-size:14px}'
+      + 'table{border-collapse:collapse;width:100%;font-size:12px;margin:6px 0}th{background:#eaf7f9;text-align:right;padding:6px 8px;border:1px solid #cfe6ea}'
+      + 'td{padding:5px 8px;border:1px solid #dbeaed}.warn{color:#8a5a00;font-size:12px}'
+      + '@media print{body{margin:12mm}}</style></head><body>' + body + '</body></html>';
+  }
+
+  /* الأداة نفسها */
+  function statlab(root) {
+    stlInjectCSS();
+    root.appendChild(el(`<div class="stl">
+      <p class="hint" style="margin:0 0 12px">الصق بياناتك من Excel (أو حمّل CSV) ← اختار الاختبار ← حدّد الأعمدة ← النتيجة جاهزة للتصدير. الحسابات كلها في متصفحك، ومفيش أي بيانات بتطلع من جهازك.</p>
+
+      <div class="stl-sec">
+        <div class="stl-hd"><span class="stl-n">١</span><b>البيانات</b><span class="stl-note" style="margin:0">انسخ الخلايا من Excel والصقها هنا</span></div>
+        <textarea class="inp stl-ta" rows="6" dir="ltr" spellcheck="false" placeholder="المجموعة&#9;قبل&#9;بعد&#10;تجريبية&#9;62&#9;78&#10;ضابطة&#9;60&#9;64"></textarea>
+        <div class="field-row" style="margin:8px 0 0">
+          <button class="btn" type="button" data-act="parse">حلّل البيانات</button>
+          <button class="btn ghost" type="button" data-act="sample">مثال جاهز</button>
+          <label class="btn ghost stl-lbl">ارفع ملف<input type="file" class="stl-file" accept=".csv,.tsv,.txt" hidden></label>
+          <button class="btn ghost" type="button" data-act="clear">مسح</button>
+        </div>
+        <label class="stl-chk"><input type="checkbox" class="stl-hdr" checked> الصف الأول عناوين الأعمدة</label>
+        <div class="stl-note stl-msg"></div>
+        <div class="stl-prev" hidden></div>
+      </div>
+
+      <div class="stl-sec stl-s2" hidden>
+        <div class="stl-hd"><span class="stl-n">٢</span><b>الاختبار</b></div>
+        <select class="inp stl-test" aria-label="الاختبار"></select>
+        <p class="stl-note stl-hint2"></p>
+      </div>
+
+      <div class="stl-sec stl-s3" hidden>
+        <div class="stl-hd"><span class="stl-n">٣</span><b>الأعمدة</b></div>
+        <div class="stl-cols"></div>
+        <div class="stl-opts"></div>
+      </div>
+
+      <div class="stl-sec stl-s4" hidden>
+        <div class="stl-hd"><span class="stl-n">٤</span><b>النتيجة</b></div>
+        <div class="stl-res"></div>
+        <div class="field-row stl-exp" hidden>
+          <button class="btn" type="button" data-exp="xlsx">تنزيل Excel</button>
+          <button class="btn" type="button" data-exp="docx">تنزيل Word</button>
+          <button class="btn ghost" type="button" data-exp="copy">نسخ النتيجة</button>
+          <button class="btn ghost" type="button" data-exp="print">طباعة / PDF</button>
+        </div>
+        <p class="stl-note">الملفات بتتنزل على جهازك جاهزة — Excel فيه ورقة البيانات وورقة النتائج، وWord فيه التقرير كامل.</p>
+      </div>
+    </div>`));
+
+    const q = (s) => root.querySelector(s);
+    const KEY = 'volthub.statlab.v1';
+    const state = { data: null, test: 'describe', roles: {}, alpha: 0.05, mu: null, pooled: false, headerPref: null, res: null, cfg: null };
+
+    /* قائمة الاختبارات مجمّعة */
+    const groups = [];
+    STL_TESTS.forEach(t => { if (groups.indexOf(t.grp) === -1) groups.push(t.grp); });
+    q('.stl-test').innerHTML = groups.map(g => '<optgroup label="' + escH(g) + '">'
+      + STL_TESTS.filter(t => t.grp === g).map(t => '<option value="' + t.id + '">' + escH(t.name) + '</option>').join('')
+      + '</optgroup>').join('');
+
+    function save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ text: q('.stl-ta').value, test: state.test, alpha: state.alpha, mu: state.mu, pooled: state.pooled }));
+      } catch (e) { }
+    }
+
+    function numCols() { return state.data ? state.data.cols.filter(c => c.kind === 'num') : []; }
+    function catCols() {
+      if (!state.data) return [];
+      return state.data.cols.filter(c => c.kind === 'txt' && c.uniq >= 2 && c.uniq <= 12);
+    }
+
+    function autoTest() {
+      const nums = numCols(), cats = catCols();
+      if (!nums.length) return 'freq';
+      if (cats.length) return 'indep';
+      if (nums.length >= 2) return 'pearson';
+      return 'describe';
+    }
+
+    function autoRoles(test) {
+      const nums = numCols(), cats = catCols();
+      const nn = (i) => (nums[i] ? nums[i].name : '');
+      const cc = (i) => ((cats[i] || nums[i + 1] || {}).name || '');
+      switch (test) {
+        case 'describe': return { vals: nums.slice(0, 3).map(c => c.name) };
+        case 'indep': case 'anova': case 'mw': return { val: nums.length > 1 ? nums[nums.length - 1].name : nn(0), group: cc(0) };
+        case 'chisq': return { group1: cc(0), group2: cc(1) };
+        case 'freq': return { group: (cats[0] || state.data.cols[0] || {}).name };
+        case 'alpha': return { vals: nums.map(c => c.name) };
+        default: return { val1: nn(0), val2: nn(1) };
+      }
+    }
+
+    function colSelect(cls, label, names, kind, value) {
+      const opts = (kind === 'num' ? numCols() : state.data.cols).map(c => '<option value="' + escH(c.name) + '">' + escH(c.name) + (c.kind === 'num' ? ' (رقمي)' : ' (نصي)') + '</option>').join('');
+      return '<label class="stl-role"><span>' + escH(label) + '</span><select class="inp ' + cls + '">' + opts + '</select></label>';
+    }
+
+    function renderRoles() {
+      const t = stlTest(state.test);
+      const wrap = q('.stl-cols');
+      let h = '';
+      if (t.roles.indexOf('vals') !== -1) {
+        const kind = state.test === 'alpha' ? 'num' : 'num';
+        const list = (kind === 'num' ? numCols() : state.data.cols);
+        const chosen = state.roles.vals || [];
+        h += '<div class="stl-role"><span>' + escH(STL_ROLE_LABEL.vals) + '</span><div class="stl-checks">'
+          + list.map(c => '<label><input type="checkbox" value="' + escH(c.name) + '" class="stl-vchk" ' + (chosen.indexOf(c.name) !== -1 ? 'checked' : '') + '> ' + escH(c.name) + '</label>').join('')
+          + '</div></div>';
+      } else {
+        t.roles.forEach(r => {
+          if (r === 'mu') return;
+          const isNum = r === 'val' || r === 'val1' || r === 'val2';
+          const val = state.roles[r] || '';
+          h += colSelect('stl-r-' + r, STL_ROLE_LABEL[r], null, isNum ? 'num' : 'any', val);
+        });
+      }
+      wrap.innerHTML = h;
+      /* ضبط القيم المختارة */
+      t.roles.forEach(r => {
+        if (r === 'mu' || r === 'vals') return;
+        const sel = q('.stl-r-' + r);
+        if (sel && state.roles[r]) {
+          const has = Array.prototype.some.call(sel.options, o => o.value === state.roles[r]);
+          if (has) sel.value = state.roles[r];
+          else state.roles[r] = sel.value;
+        } else if (sel) state.roles[r] = sel.value;
+        if (sel) sel.addEventListener('change', () => { state.roles[r] = sel.value; run(); });
+      });
+      wrap.querySelectorAll('.stl-vchk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const picked = Array.prototype.map.call(wrap.querySelectorAll('.stl-vchk:checked'), x => x.value);
+          state.roles.vals = picked;
+          run();
+        });
+      });
+
+      /* الخيارات */
+      let o = '<div class="field-row" style="margin-top:12px">';
+      o += '<label class="stl-role" style="flex:1"><span>مستوى الدلالة</span><select class="inp stl-alpha">'
+        + [0.05, 0.01, 0.001].map(a => '<option value="' + a + '"' + (state.alpha === a ? ' selected' : '') + '>' + a + '</option>').join('')
+        + '</select></label>';
+      if (state.test === 'onesample') {
+        o += '<label class="stl-role" style="flex:1"><span>المتوسط المرجعي للمقارنة</span><input class="inp stl-mu" type="number" step="any" placeholder="مثال: 70" value="' + (isFinite(state.mu) ? state.mu : '') + '"></label>';
+      }
+      if (state.test === 'indep') {
+        o += '<label class="stl-role" style="flex:1"><span>افتراض التباين</span><select class="inp stl-pooled">'
+          + '<option value="0"' + (state.pooled ? '' : ' selected') + '>ويلش (مش بيفترض تساوي التباين)</option>'
+          + '<option value="1"' + (state.pooled ? ' selected' : '') + '>تساوي التباين (Student)</option></select></label>';
+      }
+      o += '</div>';
+      q('.stl-opts').innerHTML = o;
+      q('.stl-alpha').addEventListener('change', (e) => { state.alpha = parseFloat(e.target.value); run(); });
+      const muEl = q('.stl-mu');
+      if (muEl) muEl.addEventListener('input', (e) => { state.mu = e.target.value.trim() === '' ? null : parseFloat(e.target.value); run(); });
+      const poolEl = q('.stl-pooled');
+      if (poolEl) poolEl.addEventListener('change', (e) => { state.pooled = e.target.value === '1'; run(); });
+    }
+
+    function showPreview() {
+      const d = state.data;
+      const prev = q('.stl-prev');
+      prev.hidden = false;
+      const shown = d.rows.slice(0, 8);
+      prev.innerHTML = '<table><thead><tr>' + d.cols.map(c => '<th>' + escH(c.name) + '</th>').join('') + '</tr></thead><tbody>'
+        + shown.map(r => '<tr>' + d.cols.map((c, j) => '<td dir="auto">' + escH(r[j] === '' ? '—' : r[j]) + '</td>').join('') + '</tr>').join('')
+        + '</tbody></table>';
+      const nums = d.cols.filter(c => c.kind === 'num').length;
+      const txt = d.cols.length - nums;
+      q('.stl-msg').textContent = d.cols.length + ' أعمدة (' + nums + ' رقمي' + (txt ? ' و' + txt + ' نصي' : '') + ') · ' + d.n + ' صف' + (d.hasHeader ? ' · العناوين من الصف الأول' : '') + (d.rows.length > 8 ? ' · الظاهر أول ٨ صفوف' : '');
+    }
+
+    function parseNow(announce) {
+      const text = q('.stl-ta').value;
+      const out = stlParseData(text, state.headerPref);
+      if (out.err) {
+        state.data = null;
+        state.res = null;
+        q('.stl-s2').hidden = q('.stl-s3').hidden = q('.stl-s4').hidden = true;
+        q('.stl-res').innerHTML = '';
+        q('.stl-exp').hidden = true;
+        q('.stl-prev').hidden = true;
+        q('.stl-msg').innerHTML = text.trim() ? '<span class="err">' + escH(out.err) + '</span>' : 'لسه مفيش بيانات — الصق الأعمدة أو جرّب «مثال جاهز».';
+        return false;
+      }
+      const first = !state.data;
+      state.data = out;
+      q('.stl-hdr').checked = out.hasHeader;
+      showPreview();
+      q('.stl-s2').hidden = q('.stl-s3').hidden = q('.stl-s4').hidden = false;
+      if (first) {
+        state.test = autoTest();
+        state.roles = autoRoles(state.test);
+        q('.stl-test').value = state.test;
+        q('.stl-hint2').textContent = stlTest(state.test).hint;
+      }
+      renderRoles();
+      run();
+      return true;
+    }
+
+    function run() {
+      if (!state.data) return;
+      const t = stlTest(state.test);
+      q('.stl-hint2').textContent = t.hint;
+      const cfg = { test: state.test, cols: state.data.cols, roles: state.roles, alpha: state.alpha, mu: state.mu, pooled: state.pooled };
+      state.cfg = cfg;
+      let res;
+      try { res = stlRun(cfg); }
+      catch (err) { res = { ok: false, msg: 'حصل خطأ في الحساب — راجع الأعمدة المختارة (' + (err && err.message) + ')' }; }
+      state.res = res;
+      const box = q('.stl-res');
+      if (!res.ok) {
+        box.innerHTML = '<div class="stl-empty">' + escH(res.msg || 'مش قادر أحسب — راجع الأعمدة.') + '</div>';
+        q('.stl-exp').hidden = true;
+        return;
+      }
+      box.innerHTML = stlResultHTML(res);
+      q('.stl-exp').hidden = false;
+      save();
+    }
+
+    /* أحداث */
+    q('.stl-test').addEventListener('change', (e) => {
+      state.test = e.target.value;
+      state.roles = autoRoles(state.test);
+      renderRoles();
+      run();
+      save();
+    });
+
+    let deb = null;
+    q('.stl-ta').addEventListener('input', () => {
+      clearTimeout(deb);
+      deb = setTimeout(() => { if (parseNow(false)) save(); }, 550);
+    });
+
+    q('[data-act="parse"]').addEventListener('click', () => { parseNow(true); save(); });
+    q('[data-act="sample"]').addEventListener('click', () => {
+      q('.stl-ta').value = stlSampleData();
+      state.data = null;
+      state.headerPref = null;
+      q('.stl-hdr').checked = true;
+      parseNow(true);
+      save();
+    });
+    q('[data-act="clear"]').addEventListener('click', () => {
+      q('.stl-ta').value = '';
+      state.data = null; state.res = null;
+      q('.stl-prev').hidden = true;
+      q('.stl-s2').hidden = q('.stl-s3').hidden = q('.stl-s4').hidden = true;
+      q('.stl-msg').textContent = '';
+      try { localStorage.removeItem(KEY); } catch (e) { }
+    });
+    q('.stl-hdr').addEventListener('change', (e) => {
+      state.headerPref = e.target.checked;
+      if (q('.stl-ta').value.trim()) parseNow(false);
+    });
+    q('.stl-file').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        q('.stl-ta').value = String(r.result || '').slice(0, 400000);
+        state.data = null;
+        parseNow(true);
+        save();
+      };
+      r.readAsText(f, 'utf-8');
+    });
+
+    /* التصدير */
+    const stamp = () => {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    };
+    q('[data-exp="xlsx"]').addEventListener('click', () => {
+      if (!state.res || !state.res.ok) return;
+      const wb = stlXlsx([
+        { name: 'البيانات', rows: stlDataRows(state.data), widths: state.data.cols.map(() => 16) },
+        { name: 'النتائج', rows: stlResultRows(state.res, state.cfg, stamp()), widths: [26, 62, 16, 16, 16, 16, 16] }
+      ]);
+      stlDownload(wb, 'VoltHub-Statlab-' + stamp() + '.xlsx');
+    });
+    q('[data-exp="docx"]').addEventListener('click', () => {
+      if (!state.res || !state.res.ok) return;
+      const res = state.res;
+      const blocks = [
+        { t: 'h1', text: 'تحليل إحصائي — ' + res.name },
+        { t: 'small', text: 'VoltHub · إحصائي للباحثين · ' + stamp() + ' · عدد الحالات ' + state.data.n },
+        { t: 'h2', text: 'النتيجة' },
+        { t: 'apa', text: res.apa },
+        { t: 'p', text: res.ar }
+      ];
+      if (res.warnings && res.warnings.length) {
+        blocks.push({ t: 'h2', text: 'ملاحظات' });
+        res.warnings.forEach(w => blocks.push({ t: 'p', text: '• ' + w }));
+      }
+      if (res.details && res.details.length) {
+        blocks.push({ t: 'h2', text: 'التفاصيل' });
+        blocks.push({ t: 'table', rows: [['البند', 'القيمة']].concat(res.details), widths: [2, 3], ltr: [1] });
+      }
+      if (res.summary) {
+        blocks.push({ t: 'h2', text: res.summary.title });
+        blocks.push({ t: 'table', rows: [res.summary.headers].concat(res.summary.rows), widths: res.summary.headers.map(() => 1) });
+      }
+      if (res.extra) {
+        blocks.push({ t: 'h2', text: res.extra.title });
+        blocks.push({ t: 'table', rows: [res.extra.headers].concat(res.extra.rows), widths: res.extra.headers.map(() => 1) });
+      }
+      blocks.push({ t: 'h2', text: 'ملحق: البيانات' });
+      blocks.push({ t: 'table', rows: stlDataRows(state.data).slice(0, 60), widths: state.data.cols.map(() => 1) });
+      stlDownload(stlDocx(blocks), 'VoltHub-Statlab-' + stamp() + '.docx');
+    });
+    q('[data-exp="copy"]').addEventListener('click', () => {
+      if (!state.res || !state.res.ok) return;
+      const txt = state.res.apa + '\n' + state.res.ar;
+      const done = () => { const b = q('[data-exp="copy"]'); const old = b.textContent; b.textContent = 'اتنسخت ✓'; setTimeout(() => { b.textContent = old; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(done);
+      else done();
+    });
+    q('[data-exp="print"]').addEventListener('click', () => {
+      if (!state.res || !state.res.ok) return;
+      const w = window.open('', '_blank');
+      if (!w) return;
+      w.document.write(stlReportHTML(state.res, state.cfg, state.data, stamp()));
+      w.document.close();
+      setTimeout(() => { try { w.focus(); w.print(); } catch (e) { } }, 400);
+    });
+
+    /* استرجاع آخر بيانات */
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (saved && saved.text) {
+        q('.stl-ta').value = saved.text;
+        state.test = saved.test || 'describe';
+        state.alpha = saved.alpha || 0.05;
+        state.mu = isFinite(saved.mu) ? saved.mu : null;
+        state.pooled = !!saved.pooled;
+        q('.stl-test').value = state.test;
+        parseNow(false);
+      } else {
+        q('.stl-msg').textContent = 'لسه مفيش بيانات — الصق الأعمدة أو جرّب «مثال جاهز».';
+      }
+    } catch (e) {
+      q('.stl-msg').textContent = 'لسه مفيش بيانات — الصق الأعمدة أو جرّب «مثال جاهز».';
+    }
+  }
+
+  /* ============================================================
+     11) سجل الأدوات — registry
      META فيه عنوان وأيقونة ووصف كل أداة، وBUILDERS بيربط
      معرّف الأداة بالدالة اللي بتبنيها. الصفحة بتقرا من هنا بس.
      ============================================================ */
@@ -6760,10 +8506,14 @@
     salaryworth: { title: 'مرتبك بالدولار والدهب', icon: '💵', desc: 'المرتب بكام دولار وكام جرام دهب وكام كيلو لحمة' }
   });
 
+  META.statlab = { title: 'إحصائي للباحثين', icon: '📊', desc: 'تحليل بيانات البحث: وصف وt وANOVA وارتباط وكاي تربيع وألفا كرونباخ، وتصدير Word وExcel' };
+
   const BUILDERS = { clincalc, refranges, bmi, calories, water, labs, flashcards, quiz, sites, sportapp, skillsapp, calculator, converter, percentage, datetime, subnet, json: jsonTool, cipher: cipherTool, schoolcards, schoolquiz, pwgen, pwstrength, regex: regexTool, color: colorTool, ohm, stress: stressTool, concrete: concreteTool, vocab, wordcount, legaldates, marketing, prayer, zakat, tasbih, exposure, flight, gpa, pomodoro, studyplan, breakeven, margin, projectname, loan, qr, currency, titles, ideas, sizechart, fabric, outfitpalette, palette, contrast, gradient, gramcup, scaler, bodyfat, worktimer, tuner, metronome, notes, cvmaker, wifipass, age, imgzip };
 
   Object.assign(BUILDERS, { gradecalc, attendance, weighted, jwt, unixtime, textdiff, jsoncsv, cronexplain, tafqeet, hijri, digits, fuel, aesenc, keygen, uuidgen, hashes, curl2fetch, uaparse, gitignore, pxrem, avatarsvg, favicon, bgsvg, elecbill, splitbill, egunits, sqlgen, mockdata, imgbase64, svgmin, pwastarter, shadowgen, glassneon, blobwave, studytime, examtimer, citytime, lottery, salarycalc, savings, barcode, flatbudget, thanaweya, linkcheck, netspeed, imgzip: imgzip2, goldprice, formalemail, cssgen, fitr, ramadan, eidcard, tripcost, salarynet, invoice, wedding, pricing, mcq, doom, docxconv, nameglyph, caption, whoquiz, fuelmonth, username, million, appliance, walletfee, vat, unitprice, bizcard, sleepcalc, seomap, salaryworth });
 
+
+  Object.assign(BUILDERS, { statlab });
 
   window.VOLTHUB_TOOLS = {
     meta: META,

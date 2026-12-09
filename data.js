@@ -1690,7 +1690,7 @@ const TOOLS_BASIC = ['calculator', 'converter', 'percentage', 'datetime', 'digit
     tagline: 'منهج البكالوريا مادة مادة: ملخصات وفلاش كاردز وكويزات، وخطة مذاكرة لكل امتحان.',
     level: 'تانية بكالوريا (الصف الثاني الثانوي)',
     duration: 'التاريخ والعربي والإنجليزي: مواد مشتركة، كل واحدة ١٠٠ درجة من ٦٠٠، والامتحانات من كتاب الوزارة حصرًا',
-    tools: TOOLS_BASIC.concat(['schoolcards', 'schoolquiz']),
+    tools: TOOLS_BASIC.concat(['schoolcards', 'schoolquiz', 'statlab']),
     templates: ['cv', 'meeting-notes', 'project-plan'],
     outline: ['قالب خطة مذاكرة', 'ملخص محاضرة', 'جدول امتحانات'],
     phases: [
@@ -13708,7 +13708,7 @@ https://api.example.com/v1
     tagline: 'من Excel و SQL لبايثون والإحصاء و Power BI — وتنتهي ببورتفوليو مشاريع بيتبني عليه شغل.',
     level: 'من الصفر — للشغل والتحليل',
     duration: '٤ مراحل · ١٣ خطوة',
-    tools: ['percentage', 'calculator', 'converter', 'json', 'jsoncsv', 'unixtime'],
+    tools: ['percentage', 'calculator', 'converter', 'json', 'jsoncsv', 'unixtime', 'statlab'],
     templates: ['dataset-card', 'project-plan', 'cv'],
     outline: ['Excel أساس التحليل', 'SQL لسحب البيانات', 'Python والإحصاء', 'لوحات المعلومات والبورتفوليو'],
     phases: [
