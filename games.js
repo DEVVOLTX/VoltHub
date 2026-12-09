@@ -14,6 +14,11 @@
       href: 'games/voltx-racing/', art: 'vx', featured: true
     },
     {
+      id: 'quran', name: 'رحلة الآيات', en: 'Verse Journey', kind: 'قصص', size: '٦٠ كيلو',
+      desc: 'لعبة تعليمية: تمشي في عالم وتجمع آيات، وكل آية تفتح قصتها وسؤالها، وفي الآخر امتحان ترتيب أحداث. المرحلة الأولى: سفينة نوح.',
+      href: 'games/quran/', art: 'qr'
+    },
+    {
       id: 'tetris', name: 'بلوك دروب', en: 'Block Drop', kind: 'كلاسيك', size: '١٥٦ كيلو',
       desc: 'الكلاسيك بتاع البلوكات. أسهم الكيبورد، والسرعة بتزيد كل مستوى.',
       href: 'games/tetris/', art: 'tt'
@@ -55,9 +60,13 @@
     }
   ];
 
-  var FILTERS = ['الكل', 'كلاسيك', 'أرقام', 'كوتشينة', 'ذكاء', 'أكشن'];
+  var FILTERS = ['الكل', 'قصص', 'كلاسيك', 'أرقام', 'كوتشينة', 'ذكاء', 'أكشن'];
 
   var ART = {
+    qr: '<div class="qr"><div class="qr-glow"></div>' +
+        '<i class="qr-st s1"></i><i class="qr-st s2"></i><i class="qr-st s3"></i><i class="qr-st s4"></i>' +
+        '<div class="qr-mt"></div><div class="qr-dune"></div>' +
+        '<div class="qr-sc"><i></i><i></i><i></i></div></div>',
     vx: '<div class="vx"><div class="vx-sky"></div><div class="vx-road"></div>' +
         '<div class="vx-dash"></div><div class="vx-car"></div>' +
         '<span class="vx-badge">3D · REAL TIME</span></div>',

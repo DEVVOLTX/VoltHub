@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-08.56';
+const VERSION = '2026-12-09.62';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -130,6 +130,9 @@ const SHELL = [
   './projects/lyrics/style.css',
   './projects/lyrics/script.js',
   './games/orient.js',
+  './games/quran/',
+  './games/quran/vh.css',
+  './games/quran/game.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

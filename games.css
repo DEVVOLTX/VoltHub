@@ -337,3 +337,31 @@
   .arc-grid{grid-template-columns:1fr 1fr}
   .gm-art{height:120px}
 }
+
+/* ============================================================
+   رحلة الآيات — رسمة الكارت
+   ============================================================ */
+.qr{position:absolute;inset:0;z-index:2;overflow:hidden;
+ background:radial-gradient(120% 110% at 50% 6%,#2a1d57,#0a0718 74%)}
+.qr-glow{position:absolute;left:50%;top:52%;width:190px;height:190px;transform:translate(-50%,-50%);
+ border-radius:50%;background:radial-gradient(circle,rgba(233,196,106,.42),transparent 66%)}
+.qr-st{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.65}
+.qr-st.s1{left:20%;top:20%}
+.qr-st.s2{left:74%;top:16%}
+.qr-st.s3{left:62%;top:34%;width:2px;height:2px}
+.qr-st.s4{left:32%;top:38%;width:2px;height:2px}
+.qr-mt{position:absolute;left:0;right:0;bottom:32%;height:34%;background:#1c1638;
+ clip-path:polygon(0 100%,16% 44%,30% 76%,48% 32%,64% 70%,80% 46%,100% 100%)}
+.qr-dune{position:absolute;left:-12%;right:-12%;bottom:0;height:40%;
+ background:linear-gradient(180deg,#7d4c31,#3a2016);border-radius:50% 50% 0 0/64% 64% 0 0}
+.qr-sc{position:absolute;left:50%;top:52%;width:62px;height:44px;transform:translate(-50%,-50%) rotate(-4deg);
+ border-radius:4px;background:linear-gradient(180deg,#ffeec6,#dcb271);
+ box-shadow:0 0 28px rgba(233,196,106,.65),0 16px 30px -18px #000}
+.qr-sc i{position:absolute;inset-inline:12px;height:2px;border-radius:2px;background:rgba(120,80,30,.55)}
+.qr-sc i:nth-child(1){top:12px}
+.qr-sc i:nth-child(2){top:20px;inset-inline-end:22px}
+.qr-sc i:nth-child(3){top:28px}
+.qr-sc::before,.qr-sc::after{content:'';position:absolute;top:-5px;bottom:-5px;width:9px;border-radius:5px;
+ background:linear-gradient(180deg,#f7dc9f,#b9873f);box-shadow:0 0 12px rgba(233,196,106,.45)}
+.qr-sc::before{inset-inline-start:-10px}
+.qr-sc::after{inset-inline-end:-10px}

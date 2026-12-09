@@ -14046,7 +14046,7 @@ https://api.example.com/v1
     ];
     f.phases.push({
       title: 'أمثلة جاهزة لبرومبتات الصور',
-      note: 'أربع برومبتات حقيقية بنفس الفكرة: مرجع للكاميرا والإضاءة، و USER_FACE بدل الوش، ووصف دقيق للشخصيات التانية. انسخ النص الإنجليزي زي ما هو وبدّل أسماء الصور بأسماء صورك.',
+      note: 'خمس برومبتات حقيقية: أربعة بنفس الفكرة (مرجع للكاميرا والإضاءة، و USER_FACE بدل الوش، ووصف دقيق للشخصيات التانية)، والخامس برومبت استوديو بيثبّت الوش من صورة مرفوعة. انسخ النص الإنجليزي زي ما هو وبدّل أسماء الصور بأسماء صورك.',
       steps: steps.map(function (st, si) {
         return {
           title: st.title, desc: st.desc, time: st.time, links: st.links,
@@ -14055,7 +14055,45 @@ https://api.example.com/v1
         };
       })
     });
-    f.duration = '٧ مراحل · ١٨ خطوة';
+    f.duration = '٧ مراحل · ١٩ خطوة';
+  })();
+
+  /* --- برومبت سيلفي → صورة ستوديو (بعته عمرو ٩ ديسمبر ٢٠٢٦، نسخة عربي + نسخة إنجليزي زي ما هي) --- */
+  (function () {
+    const f = FIELDS.find(function (x) { return x.id === 'prompt'; });
+    if (!f || f.__studioPrompt) return;
+    f.__studioPrompt = true;
+    const ph = (f.phases || []).filter(function (x) { return x.title === 'أمثلة جاهزة لبرومبتات الصور'; })[0];
+    if (!ph || !ph.steps) return;
+    const pi = f.phases.indexOf(ph);
+    ph.steps.push({
+      title: 'سيلفي → صورة ستوديو احترافية (ثبات الوش)',
+      desc: "بيطلع: نفس الشخص بنفس الملامح بالحرف، بس في استوديو تصوير أبيض بإضاءة تجارية، ولبس أسود سادة، ولقطة من الصدر لفوق بعين في الكاميرا. ليه شغال: أول سطر بيخلّي الصورة المرفوعة هي مرجع الهوية الوحيد، وقسم تثبيت الهوية بيعدّد الملامح اللي ممنوع تتغير وبيقول صريح \"من غير تجميل\"، وقسم اللبس بيدّي بديل محتشم للبنات، وقسم تجنّب بيقفل الأخطاء الشائعة (وش مصقول، لوك كرتون، إيدين مشوّهة، كتابة ولوغو). تنبيه: ارفع صورتك انت بس — البرومبت بيقول للموديل يستخدم الصورة المرفوعة كمرجع الهوية الوحيد. النسختين تحت في بلوك prompt.txt: عربي وإنجليزي، وكل واحدة ليها زرار نسخ لوحدها بينسخ النص زي ما هو بالظبط. النسخة الإنجليزية هي الأصل، فلو موديل معيّن مش مضبوط بالعربي جرّبها.",
+      time: 'مثال',
+      parts: [
+              {
+                      "title": "النسخة العربية",
+                      "kind": "prompt",
+                      "file": "prompt.txt",
+                      "meta": "PLAIN TEXT · UTF-8",
+                      "dir": "rtl",
+                      "tags": ["زي ما هي", "ثبات الهوية", "استوديو", "85mm", "4:5"],
+                      "code": "استخدم الصورة المرفوعة كمرجع الهوية الوحيد. نفس الشخص، مش شخص شبهه.\n\n\nتثبيت الهوية (أهم أولوية):\n\nخلّي الوش مطابق ١٠٠٪: نفس شكل الوش وبنية العضم والعينين والحواجب والأنف والشفتين وخط الفك والودانين ولون البشرة وملمسها والشامات والعلامات وشكل الدقن والشنب وخط الشعر وتسريحة الشعر. ما تجمّلش، وما تضعّفش، وما تكبّرش السن، وما ترجّعش السن، وما تغيّرش الوش. سيب المسام وملامح البشرة الطبيعية زي ما هي، من غير بشرة بلاستيك ولا ناعمة بالـAI. ولو الشخص لابس حجاب أو شماغ، خلّيه بنفس الستايل بالظبط ومغطّي بالكامل.\n\n\nالتحويل:\n\nحوّل الصورة الكاجوال دي لبورتريه استوديو احترافي من قدام. زاوية كاميرا جديدة: من قدام بالظبط، على مستوى العين، ونظر مباشر في العدسة. تعبير واثق وهادي، كتاف مرتخية، وحضور قوي. تأطير من الراس لحد أعلى الصدر، والشخص مالي أغلب الكادر.\n\n\nاللبس:\n\nغيّر اللبس لتيشيرت سوداء سادة بقصة مظبوطة، نضيفة ومن غير كرمشة. (ولو الشخص بنت، استخدم توب أسود سادة محتشم وأنيق.)\n\n\nالإضاءة والخلفية:\n\nاستوديو تصوير تجاري عالمي. إضاءة رئيسية من أوكتابوكس كبير، إضاءة بيوتي ناعمة، تباين خفيف، ولمعة واضحة في العينين. خلفية استوديو بيضاء سادة، نضيفة تمامًا ومضاءة بالتساوي، ومن غير أي ظل على الخلفية.\n\n\nالكاميرا:\n\nتصوير واقعي جدًا، عدسة 85mm، فتحة f/4، فوكس حاد على العينين، جودة إعلانات راقية، وتدريج ألوان طبيعي بريميوم. بورتريه انستجرام بنسبة 4:5.\n\n\nتجنّب:\n\nتغيير ملامح الوش، شخص تاني، بشرة مصقولة، شكل كرتوني أو 3D، كتابة، لوجوهات، أدوات أو حاجات في الكادر، إيدين مشوّهة، أشخاص زيادة، علامات مائية."
+              },
+              {
+                      "title": "النسخة الإنجليزية (زي ما هي بالحرف)",
+                      "kind": "prompt",
+                      "file": "prompt.txt",
+                      "meta": "PLAIN TEXT · UTF-8",
+                      "dir": "ltr",
+                      "tags": ["VERBATIM", "IDENTITY LOCK", "STUDIO", "85MM", "4:5"],
+                      "code": "Use the uploaded photo as the ONLY identity reference. Same person, not a lookalike.\n\n\nIDENTITY LOCK (highest priority):\n\nKeep the face 100% identical: same face shape, bone structure, eyes, eyebrows, nose, lips, jawline, ears, skin tone, skin texture, moles/marks, beard and mustache shape, hairline and hairstyle. Do not beautify, slim, age, de-age or change the face. Keep real pores and natural skin detail, no plastic or AI-smooth skin. If the person wears a hijab or shemagh, keep it exactly the same style and fully covering.\n\n\nTRANSFORMATION:\n\nTurn this casual photo into a premium front-facing studio hero portrait. New camera angle: straight front view, eye level, direct eye contact with the lens. Confident calm expression, relaxed shoulders, strong presence. Head and upper chest framing, the subject fills most of the frame.\n\n\nOUTFIT:\n\nReplace the clothing with a luxury fitted plain black crew-neck t-shirt, clean and wrinkle-free. (If the person is a woman, use an elegant modest plain black top.)\n\n\nLIGHTING & BACKGROUND:\n\nWorld-class commercial photography studio. Large octabox key light, soft beauty lighting, subtle contrast, bright catchlights in the eyes. Pure seamless white studio backdrop, perfectly clean and evenly lit, no shadows on the background.\n\n\nCAMERA:\n\nUltra-realistic photography, 85mm lens, f/4, razor-sharp focus on the eyes, high-end advertising quality, natural premium color grading. Instagram portrait 4:5.\n\n\nAVOID:\n\nChanging facial features, different person, smoothed skin, cartoon or 3D look, text, logos, props, objects, distorted hands, extra people, watermarks."
+              }
+      ],
+      links: [{ name: 'Gemini — توليد الصور', url: 'https://ai.google.dev/gemini-api/docs/image-generation' }],
+      id: 'prompt:' + pi + ':' + ph.steps.length,
+      fieldId: 'prompt', phaseTitle: ph.title, phaseIndex: pi, order: pi * 100 + ph.steps.length
+    });
   })();
 
   /* --- كليب/كورس عربي مجاني في مجال الأمن السيبراني: Cyber Security Crash Course ---
@@ -18827,7 +18865,7 @@ window.VOLTHUB_DATA.quickRefs = {
   if (!f || f.__ai120) return;
   f.__ai120 = true;
   var GROUPS = [
-    { t: '١٢٠ أداة AI — كتابة ومحادثة', tools: [
+    { t: 'أدوات AI — كتابة ومحادثة', tools: [
       ['ChatGPT', 'مساعد محادثة عام: كتابة وتلخيص وتحليل وتوليد كود.', 'https://chatgpt.com', 'فيه خطة مجانية'],
       ['Claude', 'مساعد محادثة بيركز على النصوص الطويلة والتحليل والكود.', 'https://claude.ai', 'فيه خطة مجانية'],
       ['Gemini', 'مساعد جوجل مربوط ببحث جوجل وأدوات جوجل.', 'https://gemini.google.com', 'فيه خطة مجانية'],
@@ -18845,7 +18883,7 @@ window.VOLTHUB_DATA.quickRefs = {
       ['QuillBot', 'إعادة صياغة وتلخيص وتصحيح للنصوص.', 'https://quillbot.com', 'فيه خطة مجانية'],
       ['Sudowrite', 'كتابة قصص وروايات بمساعدة AI بأسلوبك.', 'https://www.sudowrite.com', 'مدفوع'],
     ]},
-    { t: '١٢٠ أداة AI — صور وتصميم', tools: [
+    { t: 'أدوات AI — صور وتصميم', tools: [
       ['Midjourney', 'توليد صور فنية عالية الجودة من وصف نصي.', 'https://www.midjourney.com', 'مدفوع'],
       ['DALL·E 3', 'توليد صور داخل ChatGPT بفهم قوي للوصف.', 'https://openai.com/dall-e-3', 'فيه خطة مجانية'],
       ['Stable Diffusion', 'موديل صور مفتوح المصدر تشغله على جهازك أو على السحابة.', 'https://stability.ai', 'مجاني'],
@@ -18863,7 +18901,7 @@ window.VOLTHUB_DATA.quickRefs = {
       ['Upscayl', 'تكبير الصور وتحسين جودتها مجانًا على جهازك.', 'https://upscayl.org', 'مجاني'],
       ['Spline', 'تصميم 3D على الويب وموديلات جاهزة للويب.', 'https://spline.design', 'فيه خطة مجانية'],
     ]},
-    { t: '١٢٠ أداة AI — فيديو', tools: [
+    { t: 'أدوات AI — فيديو', tools: [
       ['Runway', 'توليد وتحرير فيديو بالـAI وتأثيرات احترافية.', 'https://runwayml.com', 'فيه خطة مجانية'],
       ['Pika', 'توليد فيديو قصير من نص أو صورة.', 'https://pika.art', 'فيه خطة مجانية'],
       ['Luma Dream Machine', 'توليد فيديو واقعي من نص أو صورة.', 'https://lumalabs.ai/dream-machine', 'فيه خطة مجانية'],
@@ -18880,7 +18918,7 @@ window.VOLTHUB_DATA.quickRefs = {
       ['VEED', 'تحرير فيديو أونلاين بترجمة وحذف صمت وأدوات AI.', 'https://www.veed.io', 'فيه خطة مجانية'],
       ['Wisecut', 'مونتاج أوتوماتيك: بيقص الصمت ويضيف سب تايتل وموسيقى.', 'https://www.wisecut.ai', 'فيه خطة مجانية'],
     ]},
-    { t: '١٢٠ أداة AI — صوت وموسيقى', tools: [
+    { t: 'أدوات AI — صوت وموسيقى', tools: [
       ['ElevenLabs', 'تحويل نص لصوت طبيعي واستنساخ الأصوات بلغات كتير.', 'https://elevenlabs.io', 'فيه خطة مجانية'],
       ['Murf AI', 'تعليق صوتي احترافي للفيديوهات والعروض.', 'https://murf.ai', 'فيه خطة مجانية'],
       ['Speechify', 'يقرا لك الكتب والمستندات بصوت طبيعي.', 'https://speechify.com', 'فيه خطة مجانية'],
@@ -18896,7 +18934,7 @@ window.VOLTHUB_DATA.quickRefs = {
       ['Fireflies.ai', 'مساعد اجتماعات بيسجل وينسخ ويطلع مهام.', 'https://fireflies.ai', 'فيه خطة مجانية'],
       ['Krisp', 'إلغاء الضوضاء والخلفية الصوتية في المكالمات.', 'https://krisp.ai', 'فيه خطة مجانية'],
     ]},
-    { t: '١٢٠ أداة AI — كود وبرمجة', tools: [
+    { t: 'أدوات AI — كود وبرمجة', tools: [
       ['GitHub Copilot', 'إكمال كود وشرحه وكتابة تيستات جوه محررك.', 'https://github.com/features/copilot', 'فيه خطة مجانية'],
       ['Cursor', 'محرر كود مبني على AI بيعدل ملفات المشروع كله.', 'https://cursor.com', 'فيه خطة مجانية'],
       ['Windsurf', 'بيئة تطوير بوكيل ذكي بيشتغل على المشروع.', 'https://windsurf.com', 'فيه خطة مجانية'],
@@ -18913,7 +18951,7 @@ window.VOLTHUB_DATA.quickRefs = {
       ['Bolt.new', 'بناء تطبيقات ويب كاملة في المتصفح من وصف.', 'https://bolt.new', 'فيه خطة مجانية'],
       ['CodeRabbit', 'مراجعة Pull Requests أوتوماتيك بتعليقات ذكية.', 'https://www.coderabbit.ai', 'فيه خطة مجانية'],
     ]},
-    { t: '١٢٠ أداة AI — بحث ومعرفة', tools: [
+    { t: 'أدوات AI — بحث ومعرفة', tools: [
       ['Perplexity', 'محرك بحث بيجاوب بمصادر ولينكات لكل معلومة.', 'https://www.perplexity.ai', 'فيه خطة مجانية'],
       ['NotebookLM', 'تحط مصادرك (PDF وفيديو) ويتكلم منها وبيعمل ملخصات.', 'https://notebooklm.google.com', 'فيه خطة مجانية'],
       ['Elicit', 'مراجعة أدبيات علمية وجدول أوراق بحثية بأسئلتك.', 'https://elicit.com', 'فيه خطة مجانية'],
@@ -18930,7 +18968,7 @@ window.VOLTHUB_DATA.quickRefs = {
       ['Quizlet', 'بطاقات مذاكرة وتوليد أسئلة اختبار من ملاحظاتك.', 'https://quizlet.com', 'فيه خطة مجانية'],
       ['DeepL', 'ترجمة عالية الجودة بين لغات كتير.', 'https://www.deepl.com', 'فيه خطة مجانية'],
     ]},
-    { t: '١٢٠ أداة AI — إنتاجية وعروض', tools: [
+    { t: 'أدوات AI — إنتاجية وعروض', tools: [
       ['Gamma', 'توليد عروض تقديمية ومستندات من نص في دقايق.', 'https://gamma.app', 'فيه خطة مجانية'],
       ['Beautiful.ai', 'عروض تصميمها بيتظبط لوحده وأنت بتكتب.', 'https://www.beautiful.ai', 'مدفوع'],
       ['Presentations.ai', 'توليد عرض كامل بشرائح وصور من موضوع.', 'https://www.presentations.ai', 'فيه خطة مجانية'],
@@ -18946,7 +18984,7 @@ window.VOLTHUB_DATA.quickRefs = {
       ['Framer', 'بناء مواقع من تصميم فيجما بمساعدة AI.', 'https://www.framer.com', 'فيه خطة مجانية'],
       ['Uizard', 'تحويل رسمة يد أو وصف لواجهة تطبيق قابلة للتعديل.', 'https://uizard.io', 'فيه خطة مجانية'],
     ]},
-    { t: '١٢٠ أداة AI — أتمتة ووكلاء', tools: [
+    { t: 'أدوات AI — أتمتة ووكلاء', tools: [
       ['Zapier', 'ربط التطبيقات ببعض وأتمتة الشغل من غير كود.', 'https://zapier.com', 'فيه خطة مجانية'],
       ['Make', 'بناء سير عمل مرئي بين مئات الخدمات.', 'https://www.make.com', 'فيه خطة مجانية'],
       ['n8n', 'أتمتة مفتوحة المصدر تشغلها على سيرفرك.', 'https://n8n.io', 'فيه خطة مجانية'],
@@ -18971,7 +19009,7 @@ window.VOLTHUB_DATA.quickRefs = {
         title: t[0],
         desc: 'اللي بيعمله: ' + t[1] + ' · الخطة: ' + t[3] + '.',
         time: 'أداة',
-        links: [{ p: 'الموقع الرسمي', u: t[2] }],
+        links: [{ name: 'الموقع الرسمي', url: t[2] }],
         id: 'ai:' + pi + ':' + si, fieldId: 'ai', phaseTitle: g.t, phaseIndex: pi, order: si
       };
     });
@@ -18980,6 +19018,69 @@ window.VOLTHUB_DATA.quickRefs = {
       note: 'أدوات اتأكدنا إن موقعها الرسمي شغال. الأسعار بتتغير كل شوية، فمكتوب نوع الخطة بس (مجاني / فيه خطة مجانية / مدفوع) من غير أرقام. الترتيب مش تفضيل.',
       steps: steps
     });
+  });
+})();
+
+/* ===== أداة AI إضافية: Unlimited SVG (صورة → SVG) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'ai'; })[0];
+  if (!f || f.__svgTool) return;
+  f.__svgTool = true;
+  var g = (f.phases || []).filter(function (p) { return p.title === 'أدوات AI — صور وتصميم'; })[0];
+  if (!g || !g.steps) return;
+  var pi = f.phases.indexOf(g);
+  g.steps.push({
+    title: 'Unlimited SVG',
+    desc: 'اللي بيعمله: بياخد صورة (لوجو، أيقونة، مخطط، أو صورة عادية) ويحوّلها لملف SVG بطبقات قابلة للتعديل في Figma أو Illustrator. موديل من بايدو مبني على DeepSeek-OCR، وبيشغّل حوالي 0.5B باراميتر لكل توكن عشان يكتب SVG طويل من غير ما يبطأ. مفتوح المصدر برخصة MIT، وتحت تلات طرق تستخدمه بيهم.',
+    time: 'أداة',
+    explain: { lines: [
+      '١) المشروع على GitHub: الكود والموديل كاملين. تنزّله وتعدّل فيه، ومنه تشغّله على جهازك.',
+      '٢) ديمو في المتصفح من غير تثبيت: بترفع صورة وبيطلعلك الـSVG طبقة طبقة، وتقدر تنزّله. الصورة بتروح لسيرفر Hugging Face، فما ترفعش صور فيها حاجة خاصة.',
+      '٣) تشغيل محلي: لازم Linux (x86-64) وكرت NVIDIA، وبايثون 3.12 بـ uv. أول تشغيل بينزّل الموديل (حوالي 6.7 جيجا) وبعد كده بيطلّع ملف output.svg جنبك، تفتحه في Figma أو Illustrator وتعدّل كل طبقة لوحدها.',
+      'نصيحة من صفحة الموديل: خلي الـtemperature منخفض (0–0.3) للمخططات والرسومات اللي محتاجة دقة، وارفعها (0.5–0.8) للصور الطبيعية.'
+    ] },
+    links: [
+      { name: '١) المشروع على GitHub', url: 'https://github.com/baidu/Unlimited-SVG' },
+      { name: '٢) ديمو في المتصفح (من غير تثبيت)', url: 'https://huggingface.co/spaces/baidu/Unlimited-SVG' },
+      { name: '٣) الموديل للأوزان والتشغيل المحلي', url: 'https://huggingface.co/baidu/Unlimited-SVG' }
+    ],
+    id: 'ai:' + pi + ':' + g.steps.length,
+    fieldId: 'ai', phaseTitle: g.title, phaseIndex: pi, order: g.steps.length
+  });
+})();
+
+/* ===== أداة AI إضافية: Lemo Opuscar (فيلم بالكود جوه Claude Code) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'ai'; })[0];
+  if (!f || f.__lemoTool) return;
+  f.__lemoTool = true;
+  var g = (f.phases || []).filter(function (p) { return p.title === 'أدوات AI — فيديو'; })[0];
+  if (!g || !g.steps) return;
+  var pi = f.phases.indexOf(g);
+  g.steps.push({
+    title: 'Lemo Opuscar',
+    desc: 'اللي بيعمله: سكيل لـClaude Code بيعمل فيلم كامل بالكود — انت تختار ستايل وتكتب فكرتك، وهو يكتب المشاهد والحركة والمونتاج ويوصّل الصوت بالـTTS. مفيش video model ولا stock footage. ٩٩ ستايل جاهز في ١٥ قسم، وتقدر تعمل ستايل بتاعك.',
+    time: 'أداة',
+    explain: { lines: [
+      'ليه مختلف: كل فريم وكل نوتة وكل قطع مكتوبين كود (WebGL و Three.js و Canvas) والـffmpeg بيركّبهم، عشان كده النتيجة جرافيك متحرك نضيف مش فيديو واقعي.',
+      'المطلوب: Claude Code، Node 20+، ffmpeg 7+ (نسخة أوبونتو ٢٤.٠٤ أقدم من كده)، Python 3.11+ أو uv. مفيش كرت شاشة. تلات ستايلات بس (Manga Panels و Text Flash Cuts و Comic History Cartoon) محتاجة image generator من عندك، والباقي شغال من غيره.',
+      'التركيب مرة واحدة بالأمرين اللي تحت، وبعدها تشغّله من أي فولدر. أول مرة بينزّل الستايلات والأدوات في ~/lemo-opuscar.',
+      'قبل ما تطلب خلّي الـeffort على high — الستايلات متظبطة على موديلات Claude. الفيلم بياخد من ٣٠ لـ٦٠ دقيقة وبياكل توكنز كتير. الستايل اللي تعمله بنفسك بيتحفظ في ~/lemo-my-styles ويفضل بعد التحديث. الافتراضي 1920×1080، وللريلز اطلب 1080×1920.',
+      'الترخيص مش MIT: ملف الترخيص بيقسّم الحقوق ملف ملف (LICENSES و REUSE.toml)، فراجعه قبل أي استخدام تجاري.',
+      'بيشتغل جوه Claude Code على جهازك، مش حاجة تتنفّذ جوه VoltHub.'
+    ] },
+    parts: [
+      { title: 'التركيب (مرة واحدة)', code: 'claude plugin marketplace add lemomo-ai/lemo-opuscar\nclaude plugin install lemo-opuscar@lemolab', note: 'في الـterminal من أي فولدر.' },
+      { title: 'أول فيلم', code: 'claude\n/effort high\n/lemo-opuscar:lemo-opuscar\nMake a film in the Neon Tubes style about the coffee farm my family runs.', note: 'تختار الستايل من المعرض أو تسيبه هو يسألك، وتقول الطول والراوي لو حابب.' }
+    ],
+    links: [
+      { name: 'المشروع على GitHub', url: 'https://github.com/lemomo-ai/lemo-opuscar' },
+      { name: 'معرض الـ٩٩ ستايل', url: 'https://lemomo-ai.github.io/lemo-opuscar/' }
+    ],
+    id: 'ai:' + pi + ':' + g.steps.length,
+    fieldId: 'ai', phaseTitle: g.title, phaseIndex: pi, order: g.steps.length
   });
 })();
 
@@ -19661,3 +19762,44 @@ window.VOLTHUB_DATA.quickRefs = {
     addBook('music', { title: 'Open Music Theory', author: 'Mark Gotham وآخرون · Virginia Tech Open Publishing', url: 'https://viva.pressbooks.pub/openmusictheory/', note: 'كتاب مرجعي مفتوح في نظريات الموسيقى: الأساسيات والهارموني والشكل والتوزيع، ومكتوب صريح إنه مجاني للأبد.', free: true });
   })();
 })();
+
+  /* ===== موارد وأدوات المصمم: Mind Design (مكتبة عربية للمصممين) =====
+     اللينك: minddesign.tools — اتأكد منه ٩ ديسمبر ٢٠٢٦: ٢٢٧ موردًا في ١١ قسم، ٢٠ قالبًا، ١٩ أداة. */
+  (function () {
+    var D = window.VOLTHUB_DATA;
+    var f = (D.fields || []).filter(function (x) { return x.id === 'uiux'; })[0];
+    if (!f || f.__mindDesign) return;
+    f.__mindDesign = true;
+    var ph = (f.phases || []).filter(function (p) { return p.title === 'موارد وأدوات المصمم'; })[0];
+    if (!ph) {
+      ph = {
+        title: 'موارد وأدوات المصمم',
+        note: 'مكتبات وأدوات بتوفر وقت التصميم: قوالب وموكابات وخطوط جاهزة، وأدوات عربية بتعمل حاجات الفوتوشوب والشغل اليدوي بسرعة.',
+        steps: []
+      };
+      f.phases.push(ph);
+    }
+    ph.steps.push({
+      title: 'Mind Design — مكتبة المصمم العربي',
+      desc: 'اللي بيعمله: موقع عربي للمصممين فيه صندوق موارد بـ٢٢٧ موردًا في ١١ قسم (خطوط، موكابات، صور، أيقونات، إلهام، كتب، فيديو، صوتيات، قوالب PSD)، و٢٠ قالبًا وملفًا جاهزين للتحميل، و١٩ أداة عربية (اختيار الخطوط، الشبكات، مقاسات السوشيال، دليل الهوية، البورتفوليو، إدارة العملاء)، وكمان مكتبة وشروحات. المكتبة نفسها مجانية، وبعض المصادر الخارجية اللي بيجمعها ليها خطط مدفوعة، وكل مورد ليه ترخيص عند مصدره.',
+      time: 'مكتبة',
+      explain: { lines: [
+        'الصندوق (Designer\'s box): ٢٢٧ موردًا في ١١ قسم — الخطوط ٣٠، الموكابات ٣٠، الصور ٣٠، الأيقونات ٣٠، أدوات الذكاء الاصطناعي ٣٠، الإلهام ٣٠، الكتب والمكتبات ٧، التعلّم ١٠، قوالب PSD ١٠، الفيديو ١٠، الصوتيات ١٠. جنب كل مورد مكتوب نوع الملفات (PSD / Figma / SVG / TTF…) وهل مجاني ولا تجاري.',
+        'القوالب والملفات: ٢٠ ملفًا جاهز للتحميل — ملف بورتفوليو مفتوح تقدر تعدّل عليه، برزنتيشن Behance، ملف PSD بكل مقاسات السوشيال، ١٦ Artboard لنظام Geometric Logo، أكتر من ١٠٠٠ مخطوطة عيد، وكتب PDF للمصممين.',
+        'الأدوات: ١٩ أداة عربية — MindType لاختيار ومقارنة الخطوط من البريف، MindLayout للشبكات والمحاذاة، مقاس و Reframe Studio و Shalan Resize لتحويل التصميم لمقاسات السوشيال، هوية لدليل هوية من اللوجو، مدار لإدارة العملاء وعروض الأسعار، أثر للبورتفوليو، وعدسة لتحليل الألوان والبنية.',
+        'الفلوس والترخيص: الموقع نفسه مجاني، وبعض المصادر الخارجية اللي بيجمعها ليها خطط مدفوعة — راجع ترخيص كل مورد عند مصدره قبل ما تستخدمه في شغل تجاري.'
+      ] },
+      links: [
+        { name: 'Mind Design — الموقع', url: 'https://minddesign.tools/' },
+        { name: 'صندوق المصمم (٢٢٧ موردًا)', url: 'https://minddesign.tools/box/' },
+        { name: 'أدوات Mind Design (١٩ أداة)', url: 'https://minddesign.tools/tools/' },
+        { name: 'القوالب والملفات (٢٠ ملفًا)', url: 'https://minddesign.tools/templates/' }
+      ],
+      id: 'uiux:md:' + ph.steps.length,
+      fieldId: 'uiux', phaseTitle: ph.title, phaseIndex: f.phases.indexOf(ph), order: 1000 + ph.steps.length
+    });
+    var _nph = f.phases.length;
+    var _nst = f.phases.reduce(function (a, p) { return a + ((p.steps || []).length); }, 0);
+    var _ar = function (n) { return String(n).split('').map(function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }).join(''); };
+    f.duration = _ar(_nph) + ' مراحل · ' + _ar(_nst) + ' خطوة';
+  })();
