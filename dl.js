@@ -88,6 +88,61 @@
     return TYPE_TAG[e] || (kind === 'magnet' ? 'MAGNET' : e ? e.toUpperCase() : 'FILE');
   }
 
+  /* ---------- توحيد اللينك: عشان نفس التحميل ما يتكررش ---------- */
+  var TRACK = /^(si|t|feature|pp|ab_channel|list|index|utm_[a-z0-9_]+|fbclid|gclid|igshid|igsh|mibextid|ref|ref_src|ref_url|spm|trk|trk_origin|_r|_t|share|share_id)$/i;
+
+  function normKey(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    if (/^magnet:/i.test(s)) {
+      var xt = /xt=urn:btih:([a-z0-9]+)/i.exec(s);
+      return xt ? 'magnet:' + xt[1].toLowerCase() : s.toLowerCase();
+    }
+    var u;
+    try { u = new URL(s); } catch (e) { return s.toLowerCase(); }
+    var host = u.hostname.toLowerCase().replace(/^www\./, '').replace(/^m\./, '');
+    var path = u.pathname.replace(/\/+$/, '') || '/';
+
+    /* يوتيوب بكل أشكاله شكل واحد: youtu.be/ID · watch?v=ID · m. · shorts · embed · live */
+    if (/^(youtube\.com|youtube-nocookie\.com|youtu\.be)$/.test(host)) {
+      var id = '';
+      if (host === 'youtu.be') id = path.slice(1).split('/')[0];
+      else if (u.searchParams.get('v')) id = u.searchParams.get('v');
+      else {
+        var m = /^\/(?:shorts|embed|live|v)\/([A-Za-z0-9_-]{6,})/.exec(path);
+        if (m) id = m[1];
+      }
+      if (id) return 'yt:' + id.toLowerCase();
+    }
+
+    /* أي لينك تاني: نشيل باراميترات التتبع بس، والباقي بنرتبه */
+    var keep = [];
+    u.searchParams.forEach(function (v, k) { if (!TRACK.test(k)) keep.push([k, v]); });
+    keep.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+    var qs = keep.map(function (p) { return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1]); }).join('&');
+    return host + path + (qs ? '?' + qs : '');
+  }
+
+  function findByKey(key) {
+    if (!key) return null;
+    for (var i = 0; i < items.length; i++) {
+      if (!items[i].key) items[i].key = normKey(items[i].url);
+      if (items[i].key === key) return items[i];
+    }
+    return null;
+  }
+
+  /* لمحة على الكارت الموجود بدل ما نضيف كارت متطابق */
+  function flash(it) {
+    var r = refs[it.id];
+    if (!r || !r.card) return;
+    var c = r.card;
+    try { c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    c.style.transition = 'box-shadow .3s';
+    c.style.boxShadow = '0 0 0 2px var(--accent, #38e1ff)';
+    setTimeout(function () { c.style.boxShadow = ''; }, 900);
+  }
+
   var NEED = {
     magnet: {
       badge: 'محتاج برنامج',
@@ -138,9 +193,41 @@
       toast('اللينك لازم يبدأ بـ <b>http</b> أو <b>https</b> أو <b>magnet:</b>');
       return null;
     }
+
+    var key = normKey(url);
+    var dup = findByKey(key);
+    if (dup) {
+      /* العنصر القديم فشل؟ ده مش تكرار — ده إعادة محاولة مقصودة */
+      if (dup.status === 'error') {
+        dup.url = url; dup.kind = kind;
+        if (label) dup.name = label;
+        dup.got = 0; dup.total = 0; dup.speed = 0; dup.chunks = []; dup.msg = '';
+        dup.status = 'paused';
+        renderList();
+        flash(dup);
+        start(dup, false);
+        toast('اللينك ده كان فشل — بجرّبه تاني: <b>' + esc(dup.name) + '</b>');
+        return dup;
+      }
+      /* موقوف بإيد المستخدم؟ نكمّله بدل ما نضيف واحد جديد */
+      if (dup.status === 'paused') {
+        start(dup, dup.got > 0);
+        flash(dup);
+        toast('اللينك ده موجود وموقوف — كمّلت التحميل بدل ما أكرره.');
+        return dup;
+      }
+      /* موجود خلاص: مفيش إضافة، بس نوري الكارت القديم */
+      flash(dup);
+      if (dup.status === 'done') toast('اللينك ده متحمّل خلاص في القايمة.');
+      else if (dup.status === 'active' || dup.status === 'queued') toast('اللينك ده بينزل خلاص — مش هضيفه تاني.');
+      else toast('اللينك ده موجود في القايمة خلاص.');
+      return null;
+    }
+
     var it = {
       id: ++seq,
       url: url,
+      key: key,
       name: label || nameOf(url, kind),
       kind: kind,
       status: kind === 'file' ? 'queued' : 'need',
@@ -805,7 +892,8 @@
      6) المحفوظات والإعدادات
      ============================================================ */
   function remember(url, name) {
-    saved = saved.filter(function (s) { return s.url !== url; });
+    var k = normKey(url);
+    saved = saved.filter(function (s) { return normKey(s.url) !== k; });
     saved.unshift({ url: url, name: name || nameOf(url), kind: kindOf(url), t: Date.now() });
     saved = saved.slice(0, 30);
     jset(K_SAVED, saved);
@@ -890,7 +978,8 @@
     function doAdd() {
       var v = input ? input.value : '';
       var it = addUrl(v);
-      if (it) { input.value = ''; if (it.status === 'need') toast('اللينك ده <b>محتاج برنامج</b> — مش هينزل جوه المتصفح.'); }
+      if (String(v || '').trim() && kindOf(v) !== 'bad') { if (input) input.value = ''; }
+      if (it && it.status === 'need') toast('اللينك ده <b>محتاج برنامج</b> — مش هينزل جوه المتصفح.');
       if (input) input.focus();
     }
     if (addBtn) addBtn.addEventListener('click', doAdd);
