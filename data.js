@@ -14150,30 +14150,68 @@ https://api.example.com/v1
 
   /* ============================================================
      قسم أخبار وثغرات الأمن السيبراني
-     الطريقة: الصفحة بتحاول تجيب أحدث الثغرات من NVD API لحظة الفتح
-     (NVD بيسمح بالـCORS من أي دومين)، ولو الشبكة أو الـfetch فشل
-     بتظهر القايمة المحفوظة دي — بيانات حقيقية من كتالوج CISA KEV
-     بتاريخ '2026-12-04'، مش أمثلة مكتوبة بالإيد.
+     التحديث: ٩ ديسمبر ٢٠٢٦ — القايمة الاحتياطية متجددة من كتالوج
+     CISA KEV الحقيقي (إصدار 2026.12.08 — ١٨١٥ ثغرة)، وأحدث ١٠ ثغرات
+     اتضافت فيه. كل عنصر جوه static موجود فعلًا في الكتالوج، والدرجات
+     من NVD — مش مكتوبة بالإيد.
+     featured: أهم ثغرات الأسبوع اللي لسه مش في الكتالوج (NemesIIS
+     و iis2bleed)، بتفاصيل من MSRC و CERT-EU.
+     ملاحظة مهمة: app.js الحالي بيجيب العناصر من assets/cyber-news.json
+     وبستخدم من البلوك ده حقل sources بس — فلو عايز العناصر الجديدة
+     تبان على الصفحة، لازم تتحدّث في الملف ده كمان.
      ============================================================ */
   const CYBER_NEWS = {
-    asOf: '2026-12-04',
+    asOf: '2026-12-08', /* إصدار الكتالوج 2026.12.08 — اتسحب ٩ ديسمبر ٢٠٢٦ */
     source: 'CISA KEV',
     static: [
-      { id: 'CVE-2026-80326', date: '2026-12-04', title: 'CVE-2026-80326 — Ping Identity PingIDM', note: 'Ping Identity PingIDM Improper Preservation of Permissions Vulnerability' },
-      { id: 'CVE-2026-80325', date: '2026-12-04', title: 'CVE-2026-80325 — Ping Identity PingIDM', note: 'Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability' },
-      { id: 'CVE-2026-139934', date: '2026-12-04', title: 'CVE-2026-139934 — Microsoft Azure API Management (APIM)', note: 'Microsoft Azure API Management Incorrect Authorization Vulnerability' },
-      { id: 'CVE-2026-87887', date: '2026-12-03', title: 'CVE-2026-87887 — Acronis Acronis Backup', note: 'Acronis Acronis Backup Incorrect Authorization Vulnerability' },
-      { id: 'CVE-2026-61500', date: '2026-11-30', title: 'CVE-2026-61500 — Rejetto HTTP File Server (HFS)', note: 'Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability' },
-      { id: 'CVE-2026-125160', date: '2026-11-30', title: 'CVE-2026-125160 — TYPO3 TYPO3 CMS', note: 'TYPO3 CMS Information Disclosure Vulnerability' },
-      { id: 'CVE-2026-136716', date: '2026-11-27', title: 'CVE-2026-136716 — Drupal Core', note: 'Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability' },
-      { id: 'CVE-2026-129243', date: '2026-11-27', title: 'CVE-2026-129243 — OSGeo GeoServer', note: 'OSGeo GeoServer Incorrect Authorization Vulnerability' },
-      { id: 'CVE-2026-120705', date: '2026-11-27', title: 'CVE-2026-120705 — OSGeo GeoServer', note: 'OSGeo GeoServer XML Injection Vulnerability' },
-      { id: 'CVE-2026-133469', date: '2026-11-25', title: 'CVE-2026-133469 — Vates Xen Orchestra', note: 'Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability' }
+      /* الدرجات من NVD: بعضها CVSS 4.0 وبعضها 3.1 أو 3.0 زي ما كل جهة نشرتها */
+      { id: 'CVE-2026-145693', date: '2026-12-07', title: 'CVE-2026-145693 — Microsoft Exchange Server', severity: 'عالي', score: 9.3, note: 'ثغرة XSS في Outlook على الويب (OWA) جوه Exchange: مهاجم بيبعت إيميل متصمم، وأول ما المستخدم يفتحه في OWA الكود بتاعه بيشتغل جوه جلسته — يعني يقدر يقرا بريده أو يبعت منه باسمه. المهاجم مش محتاج تسجيل دخول، بس الضحية لازم تفتح الإيميل.' },
+      { id: 'CVE-2026-139934', date: '2026-12-04', title: 'CVE-2026-139934 — Microsoft Azure API Management (APIM)', severity: 'عالي', score: 9.8, note: 'خطأ في الصلاحيات في نسخ APIM Classic على Azure: طلب متصمم من غير تسجيل دخول بينفّذ عمليات إدارية مش من حق المهاجم، منها عمليات على الأسرار (secrets). الخدمة سحابية عند مايكروسوفت، فالتحديث من عندهم + لازم تعمل rotate لأي مفاتيح أو أسرار كانت على الخدمة.' },
+      { id: 'CVE-2026-80325', date: '2026-12-04', title: 'CVE-2026-80325 — Ping Identity PingIDM', severity: 'عالي', score: 9.3, note: 'في PingIDM: مستخدم مسجّل دخول عادي يقدر يستغل فاليديشن الـpolicy objects عشان يشغّل سكربتات على سيرفر الـIDM — يعني من مستخدم عادي لتحكم كامل في التطبيق.' },
+      { id: 'CVE-2026-80326', date: '2026-12-04', title: 'CVE-2026-80326 — Ping Identity PingIDM', severity: 'عالي', score: 9.3, note: 'نفس المنتج وثغرة تانية في نفس التحديث: مستخدم بصلاحيات أقل بيتخطى التحكم في الوصول على مستوى الحقول عن طريق نسخ managed objects، فيوصل لصلاحيات أعلى من حقه.' },
+      { id: 'CVE-2026-87887', date: '2026-12-03', title: 'CVE-2026-87887 — Acronis Acronis Backup', severity: 'عالي', score: 7.5, note: 'خطأ في الصلاحيات في إضافة Acronis Backup لـ cPanel/WHM ولـ Plesk: بيسمح بقراءة معلومات حساسة من غير إذن. متأثر بس اللي مركّب الإضافة على سيرفر استضافة.' },
+      { id: 'CVE-2026-125160', date: '2026-11-30', title: 'CVE-2026-125160 — TYPO3 CMS', severity: 'متوسط', score: 6.3, note: 'رسالة خطأ في TYPO3 بتكشف مسار التخزين على السيرفر، فمهاجم يعرف اللينك العام لملف رفعه، وفي إعدادات معينة يوصل لـ XSS. مش تنفيذ كود مباشر، بس بتفتح الباب.' },
+      { id: 'CVE-2026-61500', date: '2026-11-30', title: 'CVE-2026-61500 — Rejetto HTTP File Server (HFS)', severity: 'عالي', score: 9.3, note: 'سيرفر الملفات HFS بيولّد قيم عشوائية ضعيفة في ردود تسجيل الدخول، فمهاجم يستنتج مفتاح توقيع كوكي الجلسة، يزوّر كوكي أدمن، ويشغّل كود عن طريق إعداد server_code — كله من غير تسجيل دخول.' },
+      { id: 'CVE-2026-120705', date: '2026-11-27', title: 'CVE-2026-120705 — OSGeo GeoServer', severity: 'عالي', score: 8.6, note: 'XML injection في GeoServer: طلب واحد من غير تسجيل دخول بيخلي السيرفر يقرا ملفات نصية محلية أو يجيب لينك خارجي، وده بيتسلسل مع ثغرات تانية في نفس المنتج لتنفيذ كود عن بعد.' },
+      { id: 'CVE-2026-129243', date: '2026-11-27', title: 'CVE-2026-129243 — OSGeo GeoServer', severity: 'عالي', score: 8.8, note: 'تخطي لفحص الصلاحيات في GeoServer: باراميتر الخدمة لما يبدأ ببادئة معينة بيعدّي الفحص وينفّذ عمليات المفروض تكون محمية. جزء من نفس سلسلة الـGeoServer اللي بتوصل لتنفيذ كود عن بعد.' },
+      { id: 'CVE-2026-136716', date: '2026-11-27', title: 'CVE-2026-136716 — Drupal Core', severity: 'عالي', score: 9.8, note: 'Drupal Core: لو الموقع في حالة تثبيت ناقصة أو غير معتادة، الـinstaller المكشوف بيسمح لأي حد من غير تسجيل دخول إنه يسيطر على الموقع. الحل تحديث الـcore والتأكد إن التثبيت مكتمل.' }
+    ],
+    /* أهم ثغرات الأسبوع — لسه مش في كتالوج KEV، وكل رقم هنا من MSRC و CERT-EU */
+    featured: [
+      {
+        cve: 'CVE-2026-142748',
+        date: '2026-12-08',
+        severity: 'عالي',
+        score: 9.8,
+        product: 'Microsoft IIS / ASP.NET on .NET Framework',
+        title: 'NemesIIS — تنفيذ كود عن بعد من غير تسجيل دخول في IIS و ASP.NET',
+        problem: 'خطأ في طريقة ASP.NET وهو بيبني كود الصفحات على الطاير (dynamic compilation): حروف متشفّرة في مسار الطلب — زي علامات تنصيص أو فواصل أسطر — بتكسر سطر تعليمات المترجِم، فالكود اللي المهاجم كتبه بيتحوّل لكود شغّال على السيرفر. طلب HTTP واحد كفاية، من غير تسجيل دخول ومن غير إعداد خاص، لأن السلسلة بتستخدم ملفات `.aspx` موجودة في أي ويندوز عادي.',
+        affected: 'أي IIS مع ASP.NET على .NET Framework، من Windows Server 2012 لـ 2025 (كل النسخ الحالية). التحديث الرسمي بيغطي .NET Framework 3.5 و 4.6.2–4.8.1 على Windows 10 و 11 و Server 2016–2025. Exchange و SharePoint محميين بتحديث .NET Framework نفسه، وأي تطبيق تالت بيستخدم نفس طريقة الترجمة معرّض. ASP.NET Core و .NET 5+ مش متأثرين.',
+        action: 'نزّل تحديث .NET Framework لشهر ديسمبر ٢٠٢٦ — تحديث ويندوز لوحده مش كفاية — واعمل ريستارت. لو مش قادر تصلّح فورًا: قواعد WAF من مايكروسوفت لـ Azure Front Door و Application Gateway، وقواعد جاهزة من Cloudflare و Akamai. بعد التحديث: دوّر على web shells أو عمليات فرعية غريبة من `w3wp.exe`، وغيّر الـmachine keys وأي أسرار في `web.config`.',
+        details: 'اتصلحت ٨ ديسمبر ٢٠٢٦. مايكروسوفت وقت النشر قالت إنها مش مستغلة، بس البحث اللي كتشفها (Searchlight Cyber مع OpenAI) أبلغ إن PoC نزل من VulnCheck وإن GreyNoise سجّلت استغلال فعلي في البرية — فالقصة بتتحرك بسرعة. نسخ Server 2012 و 2012 R2 مالهاش تحديث لأنها خلص دعم، فالأحسن تعزلها. علامات للبحث في اللوجز: مسارات طويلة فيها `/.../` أو `\\..\\`، توكنات زي `(X(A))`، أو `%E2%80%A8` وأمثاله.',
+        source_name: 'Microsoft MSRC — CVE-2026-142748',
+        source_url: 'https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748'
+      },
+      {
+        cve: 'CVE-2026-145705',
+        date: '2026-12-08',
+        severity: 'عالي',
+        score: 7.5,
+        product: 'Microsoft HTTP.sys (IIS)',
+        title: 'iis2bleed — تسريب `web.config` من HTTP.sys وبيتسلسل لتنفيذ كود',
+        problem: 'خطأ في http.sys — درايفر ويندوز اللي بيستقبل الطلبات قبل IIS — في التعامل مع الـrange requests على HTTP/2 و HTTP/3: لما رينج مش ممكن تنفيذها، الدرايفر بيرميها بس بيفضل محتفظ بالعدد القديم، فالرد بياخد جزء زيادة من الذاكرة اللي بعد نهاية الملف. النتيجة إن اللي بيطلب يقدر يقرا ذاكرة السيرفر، وعلى IIS الملف اللي ورا ملف عام ممكن يكون `web.config` بمفتاح `machineKey` وكلمات سر قواعد البيانات.',
+        affected: 'Windows 10 (1809 و 21H2 و 22H2)، Windows 11 (24H2 و 25H2 و 26H1 و 26H2)، Windows Server 2019 و 2022 و 2025 بما فيها Server Core — دي قايمة مايكروسوفت، والنسخ اللي مش فيها مش معناها سليمة. أي خدمة بتقدّم HTTP/2 أو HTTP/3 عن طريق http.sys ممكن تتأثر، مش IIS بس. ASP.NET Core بره الموضوع لأنه مفيش عنده machineKey.',
+        action: 'نزّل تحديث ويندوز لشهر ديسمبر ٢٠٢٦ (تحديث .NET Framework لوحده مش كفاية، والعكس صحيح). لو مش قادر تصلّح: قفل HTTP/2 و HTTP/3 في http.sys — ده الحل الوحيد اللي بيوقف التسريب والكراش، بس بيوقف gRPC ومحتاج ريستارت. وبعد التحديث غيّر الـmachineKey وأي باسوردات في `web.config`، لأن المفتاح اللي اتسرب يفضل شغّال لحد ما يتغيّر.',
+        details: 'مايكروسوفت حاطّاها 7.5 كتسريب معلومات بس، والفريق اللي كتشفها (HWG Sababa و Equixly) بيقول لو الشروط اتحققت اعتبرها تنفيذ كود خطير. الشروط: HTTP/2 أو HTTP/3 شغّال (HTTP/2 افتراضي على IIS 10 للـHTTPS)، واسم 8.3 قصير موجود لـ `web.config` زي `WEB~1.CON`، و `runAllManagedModulesForAllRequests` مش `true`، وكمان `machineKey` مكتوب صريح جوه الملف — المفاتيح المتولدة تلقائيًا مش مكشوفة. طلب واحد كمان ممكن يعمل كراش للسيستم. اتصلحت ٨ ديسمبر ٢٠٢٦، ومفيش استغلال معروف وقت النشر.',
+        source_name: 'Microsoft MSRC — CVE-2026-145705',
+        source_url: 'https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705'
+      }
     ],
     sources: [
       { name: 'CISA KEV — الثغرات المستغلة فعليًا', url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog', note: 'كتالوج وكالة الأمن السيبراني الأمريكية للثغرات اللي اتأكد إنها بتتستغل في الهجوم فعلًا — أهم قايمة تتابعها.' },
       { name: 'NVD — قاعدة الثغرات الوطنية', url: 'https://nvd.nist.gov/', note: 'المرجع الرسمي لكل CVE بدرجة خطورتها (CVSS) وتفاصيلها التقنية.' },
       { name: 'CVE.org', url: 'https://www.cve.org/', note: 'الجهة اللي بتمنح أرقام CVE لكل ثغرة معروفة.' },
+      { name: 'CERT-EU — تحذيرات أمنية', url: 'https://cert.europa.eu/publications/security-advisories/', note: 'فريق الطوارئ السيبراني لمؤسسات الاتحاد الأوروبي — تحذيراته بتجمع الثغرات الخطيرة في صفحة واحدة بدرجتها وخطوات الحماية.' },
       { name: 'The Hacker News', url: 'https://thehackernews.com/', note: 'أسرع مصدر إخباري أمني — بيغطي الثغرات الكبيرة في نفس يوم ظهورها.' }
     ]
   };
@@ -20043,3 +20081,123 @@ window.VOLTHUB_DATA.quickRefs = {
   });
   f.phases.splice(1, 0, ph);
 })();
+/* ===== مكتبة الأمن السيبراني (كتب من إصدار Cyberior) ===== */
+/* الكتب دي من إصدار منصة Cyberior، ومفيش نسخة منها منشورة للتحميل العام
+   على موقعهم، فكل كتاب هنا بغلافه وملخصه، وجنبه مرجع مجاني مفتوح على نفس الموضوع. */
+window.VOLTHUB_DATA.library = {
+  cyber: {
+    title: 'مكتبة الأمن السيبراني',
+    sub: '٨ كتب بالترتيب · من أوامر لينكس لحد قراءة استجابة الخادم',
+    intro: 'الكتب الثمانية دي من إصدار منصة Cyberior (منصة عربية للأمن السيبراني). مفيش نسخة منها منشورة للتحميل العام على موقعهم، فبنينا المكتبة بغلاف كل كتاب وملخصه وإيه اللي هتتعلمه منه، وجنب كل كتاب مرجع مجاني مفتوح بيغطي نفس الموضوع.',
+    source: { name: 'Cyberior — الصفحة الرسمية', url: 'https://cyberior.net/' },
+    books: [
+      {
+        n: 1,
+        title: 'أوامر لينكس',
+        sub: 'لينكس للأمن السيبراني — دليل الأوامر اللي تحتاج معرفتها',
+        cover: 'assets/cyber-library/book-1.webp',
+        desc: 'مرجع أوامر لينكس اللي بتستخدمها كل يوم في الشغل الأمني: التنقل في الملفات، الصلاحيات، العمليات، الشبكة، وفحص النظام — مرتب بطريقة تخليك تلاقي الأمر بسرعة وقت الحاجة.',
+        learn: [
+          'التنقل وإدارة الملفات والصلاحيات من التيرمنال',
+          'أوامر الشبكة والفحص اللي بيحتاجها أي مختبر اختراق',
+          'قراءة مخرجات الأوامر وفهمها بدل حفظها'
+        ],
+        refs: [{ name: 'Kali Academy', url: 'https://kali-academy.github.io/' }]
+      },
+      {
+        n: 2,
+        title: 'خريطة البداية',
+        sub: 'ابدأ رحلتك في اختبار الاختراق: أدوات، خطوات، تطبيقات',
+        cover: 'assets/cyber-library/book-2.webp',
+        desc: 'خريطة مرتبة للمبتدئ: تبدأ منين، تتعلم إيه بالترتيب، وأنهي أدوات في كل مرحلة — بدل ما تتوه بين فيديوهات ومقالات متفرقة.',
+        learn: [
+          'ترتيب مراحل التعلم من الشبكات واللينكس لحد المعمل',
+          'الأدوات الأساسية ووظيفة كل واحدة في مسار الاختراق',
+          'إزاي تفكر كهاكر أخلاقي وتلتزم بالقانون من أول يوم'
+        ],
+        refs: [{ name: 'roadmap.sh', url: 'https://roadmap.sh/cyber-security' }]
+      },
+      {
+        n: 3,
+        title: 'فحص المنافذ — Nmap',
+        sub: 'أداة Nmap: دليلك العملي لفحص الشبكات واكتشاف الثغرات',
+        cover: 'assets/cyber-library/book-3.webp',
+        desc: 'دليل عملي لأشهر أداة فحص شبكات: تكتشف الأجهزة الشغالة على الشبكة، المنافذ المفتوحة، والخدمات اللي شغالة عليها، وتقرا النتيجة صح بدل ما ترمي أوامر وخلاص.',
+        learn: [
+          'أنواع الفحص TCP و UDP ومتى تستخدم كل نوع',
+          'اكتشاف الخدمات وإصداراتها وأنظمة التشغيل',
+          'تحويل مخرجات الفحص لتقرير مفهوم'
+        ],
+        refs: [
+          { name: 'تيك سيكيورد — دورة عربية', url: 'https://www.tech-secured.com/nmap/' },
+          { name: 'Nmap Book', url: 'https://nmap.org/book/' }
+        ]
+      },
+      {
+        n: 4,
+        title: 'جمع المعلومات — OSINT',
+        sub: 'فن جمع المعلومات: البحث المتقدم على جوجل وأساسيات OSINT',
+        cover: 'assets/cyber-library/book-4.webp',
+        desc: 'قبل أي فحص، بتجمع معلومات عن الهدف من مصادر مفتوحة: بحث جوجل المتقدم، السجلات العامة، وحسابات التواصل — كلها من غير ما تلمس سيرفرات الهدف.',
+        learn: [
+          'أوامر البحث المتقدم في جوجل (Google Dorks) وفلترتها',
+          'خريطة أدوات OSINT لكل نوع معلومة',
+          'تنظيم النتائج وتوثيقها بدل ما تتوه في تاب مفتوح'
+        ],
+        refs: [{ name: 'OSINT Framework', url: 'https://osintframework.com/' }]
+      },
+      {
+        n: 5,
+        title: 'دليل شامل — من صفر لهكر',
+        sub: 'من صفر إلى هكر: دليلك الكامل لاختبار الاختراق',
+        cover: 'assets/cyber-library/book-5.webp',
+        desc: 'الصورة الكبيرة في كتاب واحد: من أساسيات الشبكات واللينكس، لمراحل الاختراق، لحد كتابة التقرير النهائي — بشكل أخلاقي وقانوني.',
+        learn: [
+          'منهجية اختبار الاختراق كاملة من التخطيط للتقرير',
+          'ربط كل مرحلة بالأدوات اللي بتخدمها',
+          'حدود الشغل الأخلاقي: تصريح، نطاق، وسرية'
+        ],
+        refs: [{ name: 'PortSwigger Academy', url: 'https://portswigger.net/web-security' }]
+      },
+      {
+        n: 6,
+        title: 'طريقة التفكير',
+        sub: 'ما وراء الإنترنت المظلم: كيف يفكر القراصنة ويعملون؟',
+        cover: 'assets/cyber-library/book-6.webp',
+        desc: 'مش كتاب أدوات، ده كتاب طريقة تفكير: إزاي المهاجم بيختار الهدف ويبني خطته، وإيه اللي بيحصل فعليًا في الويب المظلم — من غير ما تدخل حاجة مش قانونية.',
+        learn: [
+          'إزاي المهاجم بيبني خطة هجوم من برّه النظام',
+          'الفرق بين الويب العميق والمظلم وإيه اللي بيتباع فيه',
+          'إزاي تحوّل فهمك للهجوم لدفاع وحماية'
+        ],
+        refs: [{ name: 'MITRE ATT&CK', url: 'https://attack.mitre.org/' }]
+      },
+      {
+        n: 7,
+        title: 'بعد الدخول',
+        sub: 'ما بعد الاختراق وتصعيد الصلاحيات',
+        cover: 'assets/cyber-library/book-7.webp',
+        desc: 'أول ما تدخل جهاز في المعمل، إيه اللي بعد كده؟ جمع بيانات، حسابات، حركة جوه الشبكة، وتصعيد صلاحياتك من مستخدم عادي لـ root — الخطوة اللي بتفرق بين مبتدئ ومحترف.',
+        learn: [
+          'جمع المعلومات من الجهاز اللي دخلته (Enumeration)',
+          'طرق تصعيد الصلاحيات في لينكس وويندوز',
+          'إزاي تحافظ على الوصول وتنضّف آثارك في المعمل'
+        ],
+        refs: [{ name: 'HackTricks', url: 'https://book.hacktricks.wiki/' }]
+      },
+      {
+        n: 8,
+        title: 'فهم المواقع',
+        sub: 'دليل 404 الشامل لقراءة استجابة الخادم',
+        cover: 'assets/cyber-library/book-8.webp',
+        desc: 'كل كود بيرجعه السيرفر بيقولك حاجة. الكتاب بيفكّك أكواد الحالة والهيدرز والاستجابة، وإزاي تقراها أثناء اختبار موقع وتعرف منها فين الثغرة.',
+        learn: [
+          'معنى 403 و404 و500 والفرق بينهم في الاختبار',
+          'قراءة الهيدرز اللي بتفضح السيرفر والتقنية',
+          'استخدام الأكواد في اكتشاف مسارات وملفات مخفية'
+        ],
+        refs: [{ name: 'MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status' }]
+      }
+    ]
+  }
+};

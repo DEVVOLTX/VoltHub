@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-09.63';
+const VERSION = '2026-12-09.64';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -69,6 +69,14 @@ const SHELL = [
   './assets/security/card-08.png',
   './assets/security/card-09.png',
   './assets/security/card-10.png',
+  './assets/cyber-library/book-1.webp',
+  './assets/cyber-library/book-2.webp',
+  './assets/cyber-library/book-3.webp',
+  './assets/cyber-library/book-4.webp',
+  './assets/cyber-library/book-5.webp',
+  './assets/cyber-library/book-6.webp',
+  './assets/cyber-library/book-7.webp',
+  './assets/cyber-library/book-8.webp',
   './games.css',
   './games.js',
   './games/vh-game.css',

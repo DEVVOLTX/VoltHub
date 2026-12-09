@@ -538,7 +538,7 @@
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
-    tab = ['roadmap', 'courses', 'summary', 'news', 'creators', 'tools', 'templates', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    tab = ['roadmap', 'courses', 'library', 'summary', 'news', 'creators', 'tools', 'templates', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
     const p = fieldProgress(f);
     const steps = allSteps(f);
     const ico = `<div class="fh-ico">${svgIcon(f.icon)}</div>`;
@@ -582,6 +582,9 @@
           <button class="tab ${tab === 'courses' ? 'active' : ''}" data-tab="courses">
             <span class="ico">★</span> كورسات وكتب ${(f.courses || []).length ? `<span class="count">${(f.courses || []).length}</span>` : ''}
           </button>
+          ${((D.library || {})[f.id] ? `<button class="tab ${tab === 'library' ? 'active' : ''}" data-tab="library">
+            <span class="ico">▤</span> مكتبة <span class="count">${((D.library[f.id].books) || []).length}</span>
+          </button>` : '')}
           ${f.id === 'cyber' ? `<button class="tab ${tab === 'news' ? 'active' : ''}" data-tab="news">
             <span class="ico">⚠</span> أخبار وثغرات
           </button>` : ''}
@@ -636,6 +639,7 @@
       renderRoadmap(body, f, stepId);
       if (f.id === 'langs') mountToday(f);
     } else if (tab === 'courses') renderCourses(body, f);
+    else if (tab === 'library') renderLibrary(body, f);
     else if (tab === 'summary') renderSummaries(body, f, stepId);
     else if (tab === 'news') renderNews(body, f);
     else if (tab === 'creators') renderCreators(body, f);
@@ -1966,6 +1970,73 @@
       });
   }
 
+  /* ---------- تاب المكتبة (كتب بغلافها + مرجع مجاني لكل كتاب) ---------- */
+  const LIB_ORD = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن'];
+  function ensureLibCSS() {
+    if (document.getElementById('libCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'libCSS';
+    st.textContent = [
+      '.lib-intro{font-size:.88rem;color:var(--muted);line-height:1.9;margin:0 0 18px;max-width:820px;text-align:start}',
+      '.lib-list{display:flex;flex-direction:column;gap:14px;max-width:1000px}',
+      '.lib-card{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:14px}',
+      '.lib-cover{flex:0 0 150px;width:150px;border-radius:12px;overflow:hidden;border:1px solid var(--line-strong);background:#070b0e;box-shadow:0 10px 26px rgba(0,0,0,.45);display:block}',
+      '.lib-cover img{display:block;width:100%;height:auto}',
+      '.lib-body{flex:1;min-width:0}',
+      '.lib-num{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);letter-spacing:.08em}',
+      '.lib-title{margin:4px 0 2px;font-size:1.05rem;font-weight:800;line-height:1.5}',
+      '.lib-sub{font-size:.79rem;color:var(--muted);line-height:1.7}',
+      '.lib-desc{font-size:.89rem;line-height:1.95;margin:9px 0;color:var(--text);text-align:start}',
+      '.lib-learn{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:5px}',
+      '.lib-learn li{font-size:.84rem;line-height:1.75;color:var(--text);display:flex;gap:7px;align-items:flex-start}',
+      '.lib-learn li:before{content:"✓";color:var(--ok);font-weight:800;flex:0 0 auto}',
+      '.lib-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
+      '.lib-lbl{font-size:.76rem;color:var(--muted-2)}',
+      '.lib-btn{padding:7px 13px;border-radius:10px;border:1px solid var(--line-strong);background:var(--accent-soft);color:var(--accent);font:inherit;font-size:.82rem;font-weight:700;text-decoration:none;line-height:1.5}',
+      '.lib-btn.alt{background:transparent;color:var(--muted)}',
+      '.lib-src{margin-top:16px;font-size:.8rem;color:var(--muted);line-height:1.8}',
+      '.lib-src a{color:var(--accent)}',
+      '@media(max-width:560px){.lib-card{gap:12px;padding:12px}.lib-cover{flex:0 0 96px;width:96px}.lib-title{font-size:.98rem}}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+  function renderLibrary(root, f) {
+    const lib = (D.library || {})[f.id];
+    const books = (lib && lib.books) || [];
+    if (!books.length) { root.innerHTML = '<div class="empty">مفيش مكتبة للمجال ده لسه.</div>'; return; }
+    ensureLibCSS();
+    const cards = books.map(function (b) {
+      const refs = b.refs || [];
+      const first = refs[0] ? refs[0].url : '';
+      return ''
+        + '<article class="lib-card">'
+        +   '<a class="lib-cover" href="' + esc(first) + '" target="_blank" rel="noopener noreferrer">'
+        +     '<img src="' + esc(b.cover) + '" alt="غلاف كتاب ' + esc(b.title) + '" loading="lazy" width="445" height="583">'
+        +   '</a>'
+        +   '<div class="lib-body">'
+        +     '<div class="lib-num">الكتاب ' + esc(LIB_ORD[b.n] || b.n) + '</div>'
+        +     '<h3 class="lib-title">' + esc(b.title) + '</h3>'
+        +     '<div class="lib-sub">' + esc(b.sub) + '</div>'
+        +     '<p class="lib-desc">' + esc(b.desc) + '</p>'
+        +     '<ul class="lib-learn">' + (b.learn || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+        +     '<div class="lib-acts">'
+        +       '<span class="lib-lbl">مرجع مجاني على نفس الموضوع:</span>'
+        +       refs.map(function (r, i) {
+                  return '<a class="lib-btn' + (i ? ' alt' : '') + '" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.name) + ' \u2190</a>';
+                }).join('')
+        +     '</div>'
+        +   '</div>'
+        + '</article>';
+    }).join('');
+    root.innerHTML = ''
+      + '<section class="courses-block">'
+      +   '<div class="sec-head"><h2>' + esc(lib.title || 'المكتبة') + '</h2><p>' + esc(lib.sub || '') + '</p><div class="rule"></div></div>'
+      +   (lib.intro ? '<p class="lib-intro">' + esc(lib.intro) + '</p>' : '')
+      +   '<div class="lib-list">' + cards + '</div>'
+      +   (lib.source ? '<p class="lib-src">الكتب من إصدار منصة <a href="' + esc(lib.source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(lib.source.name) + '</a>.</p>' : '')
+      + '</section>';
+  }
+
   /* ---------- تاب أخبار وثغرات (مجال الأمن السيبراني) ---------- */
   /* القسم بيقرا assets/cyber-news.json أول ما يتفتح — مش من data.js.
      التحديث بعد كده = رفع ملف الـjson لوحده. الملف مش في precache الـsw
@@ -1999,7 +2070,7 @@
       ? '<p style="margin:0 0 5px;font-size:.86rem;line-height:1.85;opacity:.92"><b style="opacity:.72;font-weight:600">' + label + ':</b> ' + newsFmt(val) + '</p>'
       : '';
     return ''
-      + '<article dir="rtl" style="border:1px solid rgba(128,128,128,.22);border-radius:14px;padding:14px 16px;background:rgba(128,128,128,.05)">'
+      + '<article dir="rtl" style="border:1px solid rgba(128,128,128,.22);border-radius:14px;padding:14px 16px;background:rgba(128,128,128,.05);min-width:0;overflow-wrap:anywhere">'
       +   '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
       +     '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + badge
       +       (it.date ? '<span style="font-size:.72rem;opacity:.65">' + esc(newsDate(it.date)) + '</span>' : '')
@@ -2020,7 +2091,7 @@
     root.innerHTML = `
       <section class="courses-block">
         <div class="sec-head"><h2>آخر الثغرات والأخبار</h2><p id="newsState">بيتم التحميل…</p><div class="rule"></div></div>
-        <div id="newsGrid" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(440px,1fr))"></div>
+        <div id="newsGrid" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))"></div>
       </section>
       <section class="books-block" id="newsSources"></section>`;
 
@@ -3699,7 +3770,7 @@
       const f = fieldById(parts[1]);
       if (f) {
         const st = allSteps(f);
-        const tabs = { roadmap: 'المسار', courses: 'كورسات وكتب', creators: 'صنّاع المحتوى', tools: 'أدوات', templates: 'قوالب', notes: 'ملاحظات' };
+        const tabs = { roadmap: 'المسار', courses: 'كورسات وكتب', library: 'مكتبة', creators: 'صنّاع المحتوى', tools: 'أدوات', templates: 'قوالب', notes: 'ملاحظات' };
         const tabName = tabs[parts[2]] || 'المسار';
         title = f.name + ' · ' + tabName + ' — ' + SITE_NAME;
         desc = (f.tagline ? f.tagline + ' ' : '') + st.length + ' خطوة و' + ((f.courses || []).length + (f.books || []).length) + ' كورس وكتاب و' + (f.tools || []).length + ' أداة في مسار ' + f.name + '.';
