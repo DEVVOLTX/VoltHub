@@ -913,6 +913,161 @@
     });
   }
 
+  /* ---------- Skill Tree: عرض تاني لنفس المسار (نفس الداتا ونفس التقدم) ---------- */
+  const K_VIEW = 'vh.view.v1';
+  const SK_LOCK = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.2" fill="currentColor"/></svg>';
+  let viewPref = {};
+  try { viewPref = JSON.parse(localStorage.getItem(K_VIEW) || '{}') || {}; } catch (e) { viewPref = {}; }
+
+  function skStats(f, pi) {
+    const ph = f.phases[pi];
+    const bag = progress[f.id] || {};
+    let done = 0;
+    (ph.steps || []).forEach(s => { if (bag[s.id]) done++; });
+    return { done: done, total: (ph.steps || []).length };
+  }
+
+  function skUnlocked(f, pi) {
+    if (pi <= 0) return true;
+    const prev = skStats(f, pi - 1);
+    return prev.total > 0 && prev.done === prev.total;
+  }
+
+  function skTreeHTML(f) {
+    const bag = progress[f.id] || {};
+    return f.phases.map((ph, pi) => {
+      const st = skStats(f, pi);
+      const done = st.total > 0 && st.done === st.total;
+      const unlocked = skUnlocked(f, pi);
+      const cls = 'sk-node' + (done ? ' is-done' : '') + (unlocked ? '' : ' is-locked');
+      const steps = (ph.steps || []).map(s => `
+        <label class="sk-step${bag[s.id] ? ' done' : ''}">
+          <input type="checkbox" data-skstep="${esc(s.id)}"${bag[s.id] ? ' checked' : ''}>
+          <span class="sk-box" aria-hidden="true"></span>
+          <span class="sk-step-t">${esc(s.title)}</span>
+        </label>`).join('');
+      return `
+      <div class="${cls}" data-pi="${pi}">
+        <button class="sk-node-btn" type="button" aria-expanded="false">
+          <span class="sk-badge">${done ? '✓' : (pi + 1)}</span>
+          <span class="sk-txt"><b>${esc(ph.title)}</b><small>${st.done}/${st.total} خطوة${unlocked ? '' : ' · مقفولة'}</small></span>
+          <span class="sk-lock" aria-hidden="true">${unlocked ? '' : SK_LOCK}</span>
+          <span class="sk-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="sk-steps" hidden>${steps}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function mountSkillTree(root, f) {
+    if (f.id === 'langs') return;
+    if (!f.phases || !f.phases.length) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'sk-bar';
+    bar.innerHTML = `<span class="sk-lbl">طريقة العرض</span>
+      <div class="sk-tabs" role="group" aria-label="طريقة عرض المسار">
+        <button type="button" class="sk-tab" data-skview="list">القائمة</button>
+        <button type="button" class="sk-tab" data-skview="tree">الشجرة</button>
+      </div>
+      <span class="sk-hint"></span>`;
+    root.insertBefore(bar, root.firstChild);
+
+    const tree = document.createElement('div');
+    tree.className = 'sk-tree';
+    tree.hidden = true;
+    root.appendChild(tree);
+
+    const tabs = bar.querySelectorAll('.sk-tab');
+    const hint = bar.querySelector('.sk-hint');
+
+    function countDone() {
+      return f.phases.filter((p, i) => { const s = skStats(f, i); return s.total > 0 && s.done === s.total; }).length;
+    }
+
+    function refreshStates() {
+      const bag = progress[f.id] || {};
+      tree.querySelectorAll('.sk-node').forEach(node => {
+        const pi = Number(node.dataset.pi);
+        const st = skStats(f, pi);
+        const done = st.total > 0 && st.done === st.total;
+        const unlocked = skUnlocked(f, pi);
+        node.classList.toggle('is-done', done);
+        node.classList.toggle('is-locked', !unlocked);
+        const badge = node.querySelector('.sk-badge');
+        if (badge) badge.textContent = done ? '✓' : String(pi + 1);
+        const small = node.querySelector('.sk-txt small');
+        if (small) small.textContent = st.done + '/' + st.total + ' خطوة' + (unlocked ? '' : ' · مقفولة');
+        const lock = node.querySelector('.sk-lock');
+        if (lock) lock.innerHTML = unlocked ? '' : SK_LOCK;
+        const rows = node.querySelectorAll('.sk-step');
+        (f.phases[pi].steps || []).forEach((s, i) => {
+          if (rows[i]) rows[i].classList.toggle('done', !!bag[s.id]);
+        });
+      });
+      hint.textContent = countDone() + '/' + f.phases.length + ' مرحلة مكتملة';
+    }
+
+    function paint() {
+      tree.innerHTML = skTreeHTML(f);
+      hint.textContent = countDone() + '/' + f.phases.length + ' مرحلة مكتملة';
+    }
+
+    function setView(v) {
+      const isTree = v === 'tree';
+      root.querySelectorAll('.phase, .xh-slot, .featured').forEach(el => { el.style.display = isTree ? 'none' : ''; });
+      tree.hidden = !isTree;
+      tabs.forEach(t => {
+        const on = t.dataset.skview === v;
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      viewPref[f.id] = v;
+      try { localStorage.setItem(K_VIEW, JSON.stringify(viewPref)); } catch (e) {}
+      if (isTree) paint();
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => setView(t.dataset.skview)));
+
+    tree.addEventListener('click', (e) => {
+      const btn = e.target.closest('.sk-node-btn');
+      if (!btn) return;
+      const node = btn.closest('.sk-node');
+      const pi = Number(node.dataset.pi);
+      if (node.classList.contains('is-locked')) {
+        toast('المرحلة دي مقفولة — خلّص المرحلة اللي قبلها الأول');
+        return;
+      }
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      tree.querySelectorAll('.sk-node-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      tree.querySelectorAll('.sk-steps').forEach(s => { s.hidden = true; });
+      tree.querySelectorAll('.sk-node').forEach(n => n.classList.remove('open'));
+      if (!open) {
+        btn.setAttribute('aria-expanded', 'true');
+        node.classList.add('open');
+        const box = node.querySelector('.sk-steps');
+        if (box) box.hidden = false;
+      }
+    });
+
+    tree.addEventListener('change', (e) => {
+      const inp = e.target;
+      if (!inp || !inp.dataset || !inp.dataset.skstep) return;
+      const sid = inp.dataset.skstep;
+      markDone(f.id, sid, inp.checked);
+      const listBox = root.querySelector('.chk input[data-step="' + sid.replace(/"/g, '\\"') + '"]');
+      if (listBox) {
+        listBox.checked = inp.checked;
+        const row = listBox.closest('.step');
+        if (row) row.classList.toggle('done', inp.checked);
+      }
+      updateDock(f);
+      refreshStates();
+    });
+
+    setView(viewPref[f.id] === 'tree' ? 'tree' : 'list');
+  }
+
   function renderRoadmap(root, f, stepId) {
     if (!f.phases || !f.phases.length) {
       root.innerHTML = `
@@ -948,6 +1103,7 @@
     if (fieldSlot) root.insertAdjacentHTML('beforeend', fieldSlot);
 
     wireSteps(root, f);
+    mountSkillTree(root, f);
     if (f.id === 'langs') { wireLangFilter(root); wireJourney(root); }
   }
 

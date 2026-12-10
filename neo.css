@@ -418,3 +418,79 @@ select option{background:#141033;color:#f2f0ff}
   .boltsvg{width:min(140px,26vh)}
   .neo-stage .bigword{top:38%}
 }
+
+/* ============================================================
+   Skill Tree — عرض تاني لنفس المسار (نفس الداتا ونفس التقدم)
+   ============================================================ */
+.sk-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 2px 14px}
+.sk-lbl{font-size:.78rem;color:var(--muted-2);font-weight:700}
+.sk-tabs{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.sk-tab{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;font-weight:800;padding:7px 16px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s}
+.sk-tab:hover{color:var(--text);background:var(--panel-2)}
+.sk-tab.on{background:linear-gradient(180deg,#8b5cf6,#6d28d9);color:#fff;box-shadow:0 10px 24px -14px rgba(124,58,237,.95)}
+.sk-hint{margin-inline-start:auto;font-size:.75rem;color:var(--muted-2);font-weight:700}
+
+.sk-tree{display:flex;flex-direction:column;gap:10px;padding:4px 0 8px}
+
+.sk-node{position:relative;padding-inline-start:26px}
+.sk-node::before{content:"";position:absolute;inset-inline-start:9px;top:14px;bottom:-12px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(167,139,250,.5),rgba(167,139,250,.12))}
+.sk-node:last-child::before{display:none}
+
+.sk-node-btn{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:start;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:12px 14px;cursor:pointer;color:inherit;font:inherit;
+  -webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%);
+  box-shadow:0 20px 44px -38px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color .18s,background .18s,transform .12s;
+}
+.sk-node-btn:hover{border-color:var(--line-strong);background:var(--panel-2)}
+.sk-node-btn:active{transform:translateY(1px)}
+
+.sk-badge{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-weight:900;font-size:.9rem;color:#fff;
+  background:linear-gradient(180deg,#8b5cf6,#5b21b6);
+  box-shadow:0 8px 20px -12px rgba(124,58,237,.95)
+}
+.sk-txt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.sk-txt b{font-size:.95rem;line-height:1.5;font-weight:800}
+.sk-txt small{font-size:.74rem;color:var(--muted-2);font-weight:700}
+.sk-lock{flex:0 0 auto;font-size:.95rem;opacity:.85}
+.sk-chev{flex:0 0 auto;color:var(--muted-2);transition:transform .18s;font-size:.8rem}
+.sk-node.open .sk-chev{transform:rotate(180deg)}
+
+.sk-node.is-done .sk-badge{background:linear-gradient(180deg,#34d399,#059669)}
+.sk-node.is-done .sk-node-btn{border-color:rgba(52,211,153,.35)}
+.sk-node.is-locked .sk-node-btn{opacity:.55;cursor:not-allowed;filter:saturate(.6)}
+.sk-node.is-locked .sk-badge{background:linear-gradient(180deg,#6b7280,#374151)}
+.sk-node.open .sk-node-btn{border-color:rgba(167,139,250,.55);background:var(--panel-2)}
+
+.sk-steps{
+  margin:8px 4px 4px;padding:10px 12px;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:2px
+}
+.sk-steps[hidden]{display:none}
+.sk-lock svg{display:block}
+.sk-step{display:flex;align-items:flex-start;gap:10px;padding:8px 6px;border-radius:10px;cursor:pointer;transition:background .15s}
+.sk-step:hover{background:rgba(255,255,255,.045)}
+.sk-step input{position:absolute;opacity:0;width:1px;height:1px}
+.sk-box{flex:0 0 auto;width:18px;height:18px;margin-top:2px;border-radius:6px;border:1.6px solid var(--line-strong);background:rgba(255,255,255,.03);position:relative;transition:background .15s,border-color .15s}
+.sk-step input:checked + .sk-box{background:linear-gradient(180deg,#34d399,#059669);border-color:transparent}
+.sk-step input:checked + .sk-box::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:.72rem;color:#04241a;font-weight:900}
+.sk-step-t{font-size:.86rem;line-height:1.65;color:var(--text)}
+.sk-step.done .sk-step-t{color:var(--muted-2);text-decoration:line-through;text-decoration-color:rgba(52,211,153,.6)}
+
+@media (max-width:520px){
+  .sk-bar{gap:8px}
+  .sk-hint{margin-inline-start:0;width:100%}
+  .sk-node{padding-inline-start:20px}
+  .sk-node::before{inset-inline-start:6px}
+  .sk-node-btn{padding:11px 12px;gap:10px;border-radius:14px}
+  .sk-badge{width:30px;height:30px;font-size:.82rem}
+  .sk-txt b{font-size:.88rem}
+  .sk-steps{padding:8px}
+  .sk-step-t{font-size:.82rem}
+}
