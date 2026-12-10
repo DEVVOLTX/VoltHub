@@ -2386,7 +2386,7 @@
             </div>
             <div class="about-card">
               <h3>مساعد AI اختياري</h3>
-              <p>زرار ✨ بيفتح مساعد يرشح مسارات وكورسات، وزرار «اشرحلي» بيشرح أي خطوة. المساعد بيشتغل بمفتاح Gemini بتاعك، وبيتحفظ في المتصفح بس.</p>
+              <p>زرار 🤖 بيفتح مساعد يرشح مسارات وكورسات، وزرار «اشرحلي» بيشرح أي خطوة. المساعد بيشتغل بمفتاح Gemini بتاعك، وبيتحفظ في المتصفح بس.</p>
             </div>
           </div>
         </section>
@@ -2763,7 +2763,7 @@
     b.type = 'button';
     b.title = 'مساعد الموقع';
     b.setAttribute('aria-label', 'مساعد الموقع');
-    b.textContent = '✨';
+    b.textContent = '🤖';
     b.style.cssText = 'position:fixed;inset-inline-start:18px;bottom:18px;z-index:60;width:52px;height:52px;' +
       'border-radius:50%;border:1px solid rgba(91,140,255,.5);background:rgba(91,140,255,.22);color:inherit;' +
       'font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)';
