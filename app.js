@@ -162,7 +162,7 @@
   const CATEGORIES = [
     { id: 'tech', en: 'Technology', name: 'البرمجة والتقنية', icon: 'code',
       desc: 'كل حاجة ليها علاقة بالبرمجة: مسارات كاملة، لغات، أمن، شبكات، ذكاء اصطناعي، ومصادر مفتوحة.',
-      fields: ['programming', 'langs', 'backend', 'apidesign', 'sysdesign', 'devops', 'cyber', 'networks', 'ai', 'ml', 'data', 'automation', 'ctf', 'vibe', 'seo', 'prompt'] },
+      fields: ['programming', 'algs', 'mobile', 'langs', 'backend', 'laravel', 'nextjs', 'apidesign', 'sysdesign', 'devops', 'opensource', 'cyber', 'bugbounty', 'os', 'networks', 'ai', 'ml', 'data', 'automation', 'ctf', 'vibe', 'seo', 'prompt', 'aidev'] },
     { id: 'trades', en: 'Trades', name: 'المهن والحرف', icon: 'briefcase',
       desc: 'مهن وحرف: الهندسة (١٢ تخصص جوه مجال المهندس)، الطب (١٢ تخصص جوه مجال الدكتور)، قانون، طيران، خياطة، زراعة، سباكة، نجارة، تجارة، وظيفة، وتدريب لياقة وتغذية.',
       fields: ['engineer', 'doctor', 'law', 'teacher', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro'] },

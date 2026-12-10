@@ -15369,6 +15369,466 @@ https://api.example.com/v1
     });
   })();
 
+
+  /* ============================================================
+     ١٠١) مسارات ديسمبر ٢٠٢٦ — دفعة الفجوات (١)
+     الخوارزميات وهياكل البيانات · تطوير الموبايل (Flutter) · أساسيات نظام التشغيل
+     الباج باونتي · المساهمة في مفتوح المصدر
+     كل مسار كامل: مراحل وخطوات وكورسات وكتب، وامتحاناته في exams.js.
+     ============================================================ */
+
+  NEWFIELD({
+    id: 'algs',
+    name: 'الخوارزميات وهياكل البيانات',
+    en: 'Algorithms & Data Structures',
+    icon: 'braces',
+    tagline: 'من المصفوفة والمكدس للشجر والجراف والترتيب، وبعدها حل مسائل كل يوم — الأساس اللي بيتسأل عنه في أي مقابلة شغل.',
+    level: 'بعد أساسيات لغة برمجة',
+    duration: 'من ٤ لـ ٦ شهور',
+    tools: ['calculator', 'json', 'datetime'],
+    templates: ['project-plan', 'study-plan', 'cv'],
+    outline: ['المصفوفات والقوائم والمكدس والطابور', 'التجزئة والشجر', 'الجراف', 'الترتيب والبحث والتعقيد', 'حل المسائل كل يوم'],
+    phases: [
+      { title: 'المصفوفات والقوائم والمكدس والطابور', note: 'أول أربع هياكل هتستخدمهم طول شغلك. الفكرة مش تحفظ كودهم، الفكرة تعرف تختار إمتى كل واحد.', steps: [
+        { title: 'المصفوفة والـ Two Pointers', desc: 'أشهر هيكل وأكتر واحد هتستخدمه. اتعلم الفهرسة والمرور، وبعدها تقنية المؤشرين: مؤشر من الأول ومؤشر من الآخر — بتستخدم في مجموع في مصفوفة مرتبة، قلب نص، وشيل التكرار من غير مساحة زيادة.', time: 'أسبوع', links: [{ name: 'roadmap.sh — خريطة الخوارزميات وهياكل البيانات', url: 'https://roadmap.sh/datastructures-and-algorithms' }, { name: 'VisuAlgo — تشوف الهياكل بتتحرك', url: 'https://visualgo.net/en' }] },
+        { title: 'القائمة المتصلة (Linked List)', desc: 'كل عنصر فيه قيمة ومؤشر للي بعده. بتفرق في الإدخال والحذف من النص (O(1))، وبتتعب في الوصول العشوائي (O(n)). اتعلم singly وdoubly، واعكس قائمة بإيدك على ورقة قبل الكود.', time: 'أسبوع', links: [{ name: 'VisuAlgo', url: 'https://visualgo.net/en' }, { name: 'Open Data Structures — الفصل المجاني', url: 'https://opendatastructures.org/' }] },
+        { title: 'المكدس (Stack)', desc: 'LIFO: آخر واحد داخل أول واحد خارج. استخداماته حقيقية مش أكاديمية: undo، تراجع المتصفح، تتبع الأقواس، وتحويل التعبيرات. اتعلم push وpop وpeek وإمتى بيبقى الحل أسهل بمكدس.', time: '٤ أيام', links: [{ name: 'VisuAlgo — Stack', url: 'https://visualgo.net/en' }] },
+        { title: 'الطابور (Queue) والـ Deque', desc: 'FIFO. الطابور بيشغّل الجدولة والـ BFS، والـ deque بيشغّل النافذة المنزلقة. اتعلم التنفيذ بالمصفوفة وبالقائمة المتصلة، والفرق في التكلفة بينهم.', time: '٤ أيام', links: [{ name: 'VisuAlgo — Queue', url: 'https://visualgo.net/en' }] }
+      ] },
+      { title: 'التجزئة والشجر', note: 'من هنا تبدأ الهياكل اللي بتخلي البحث سريع. الجزء ده هو أكتر حاجة بتتسأل في المقابلات.', steps: [
+        { title: 'جدول التجزئة (Hash Table)', desc: 'بيحوّل المفتاح لموقع في الذاكرة بدالة hash، فالوصول بيبقى O(1) في المتوسط. افهم الـ collisions (chaining وopen addressing)، وإمتى الأداء بينزل لـ O(n) وليه.', time: 'أسبوع', links: [{ name: 'VisuAlgo — Hash Table', url: 'https://visualgo.net/en' }, { name: 'Open Data Structures', url: 'https://opendatastructures.org/' }] },
+        { title: 'الشجرة الثنائية والاجتياز', desc: 'كل عقدة ليها ابنين. الاجتياز بالعمق (pre/in/post) وبالعرض (level order). ده أساس كل حاجة بعد كده: من الشجر للجراف للقواعد.', time: 'أسبوع', links: [{ name: 'VisuAlgo — Binary Tree', url: 'https://visualgo.net/en' }] },
+        { title: 'شجرة البحث الثنائية (BST)', desc: 'اليسار أصغر واليمين أكبر، فالبحث O(log n) لو الشجرة متوازنة. افهم ليه شجرة عادية بتتحول لقائمة، وإيه اللي بيعمله الشجر المتوازن (AVL وRed-Black).', time: 'أسبوع', links: [{ name: 'Open Data Structures — BST', url: 'https://opendatastructures.org/' }, { name: 'Algorithms, 4th ed — Princeton', url: 'https://algs4.cs.princeton.edu/home/' }] },
+        { title: 'الهيب (Heap) وشجرة البادئة (Trie)', desc: 'الهيب بيطلّع أصغر أو أكبر عنصر بسرعة — ده اللي بيشغّل طابور الأولوية وDijkstra. والـ Trie بيخزّن الكلمات حرف حرف — ده اللي بيشغّل البحث التلقائي والاقتراحات.', time: 'أسبوع', links: [{ name: 'VisuAlgo — Heap وTrie', url: 'https://visualgo.net/en' }] }
+      ] },
+      { title: 'الجراف', note: 'أكتر هيكل بيوصف العالم الحقيقي: شبكات، طرق، تبعيات، وعلاقات. وهنا بتتعلم تفكير مش كود.', steps: [
+        { title: 'تمثيل الجراف', desc: 'العقد والحواف: adjacency list مقابل matrix. الاختيار بيعتمد على كثافة الجراف وحجمه — والمقابلات بتحب السؤال ده.', time: '٣ أيام', links: [{ name: 'VisuAlgo — Graph', url: 'https://visualgo.net/en' }, { name: 'Algorithms, 4th ed', url: 'https://algs4.cs.princeton.edu/home/' }] },
+        { title: 'BFS و DFS', desc: 'الاتنين بيزوروا كل العقد بس بترتيب مختلف: BFS بالطبقات (أقصر مسار في جراف من غير أوزان)، وDFS بالعمق (كشف الدورات والترتيب الطوبولوجي). اتعلمهم بالورقة قبل الكود.', time: 'أسبوع', links: [{ name: 'VisuAlgo — BFS/DFS', url: 'https://visualgo.net/en' }, { name: 'CP-Algorithms — جرافات', url: 'https://cp-algorithms.com/' }] },
+        { title: 'أقصر مسار والترتيب الطوبولوجي', desc: 'Dijkstra للأوزان الموجبة، وBellman-Ford لو فيه أوزان سالبة. والترتيب الطوبولوجي لترتيب مهام بتعتمد على بعض — زي مواد الدراسة أو خطوات البناء.', time: 'أسبوع', links: [{ name: 'CP-Algorithms', url: 'https://cp-algorithms.com/' }, { name: 'Algorithms, 4th ed', url: 'https://algs4.cs.princeton.edu/home/' }] }
+      ] },
+      { title: 'الترتيب والبحث والتعقيد', note: 'ده الجزء اللي بيخليك تعرف ليه حل شغال وحل تاني بيقع لما البيانات تكبر.', steps: [
+        { title: 'الترتيب: من O(n²) لـ O(n log n)', desc: 'Bubble وInsertion للتعلم بس، وبعدها Merge وQuick وHeap. افهم ليه n log n هو الحد العملي، وإمتى الترتيب الخطي (counting) ينفع.', time: 'أسبوع', links: [{ name: 'VisuAlgo — Sorting', url: 'https://visualgo.net/en' }, { name: 'Algorithms, 4th ed — Sorting', url: 'https://algs4.cs.princeton.edu/home/' }] },
+        { title: 'البحث الثنائي (Binary Search)', desc: 'بيشتغل على مصفوفة مرتبة بس، وبينصّف المدى كل خطوة. أشهر مصدر أخطاء off-by-one في الكود — اتعلمه بالقلم والورقة الأول.', time: '٤ أيام', links: [{ name: 'VisuAlgo — Binary Search', url: 'https://visualgo.net/en' }] },
+        { title: 'Big O: تحسب تكلفة أي كود', desc: 'مش وقت التنفيذ بالثانية، عدد الخطوات مع نمو المدخل. اتعلم تقرا الكود وتقول O(n) أو O(n log n) أو O(n²)، وتستخدم الجدول المرجعي قبل ما تحكم على حل.', time: 'أسبوع', links: [{ name: 'Big-O Cheat Sheet', url: 'https://www.bigocheatsheet.com/' }, { name: 'roadmap.sh — DSA', url: 'https://roadmap.sh/datastructures-and-algorithms' }] }
+      ] },
+      { title: 'حل المسائل كل يوم', note: 'الفهم بيتبني من المسائل مش من الفيديوهات. ٢٠ دقيقة كل يوم أحسن من ٦ ساعات يوم الجمعة.', steps: [
+        { title: 'خطة ٧٥ مسألة', desc: '٢٠-٣٠ دقيقة كل يوم. ابدأ بالمصفوفات والتجزئة، وبعدها الشجر والجراف، وبعدها البرمجة الديناميكية. مسألة واحدة تفهمها أحسن من ٥ تقرا حلهم.', time: 'مستمر', links: [{ name: 'NeetCode — ٣٠٠ مسألة مرتبة', url: 'https://neetcode.io/' }, { name: 'LeetCode', url: 'https://leetcode.com/' }] },
+        { title: 'أنماط المسائل (Patterns)', desc: 'المسائل بتتكرر في أشكال: مؤشرين، نافذة منزلقة، BFS، DFS، بحث ثنائي على الجواب، وبرمجة ديناميكية. اتعلم النمط بدل ما تحفظ الحل.', time: 'شهرين', links: [{ name: 'NeetCode — الأنماط', url: 'https://neetcode.io/' }, { name: 'CSES Problem Set', url: 'https://cses.fi/problemset/' }] },
+        { title: 'مشروع: مكتبة هياكل بيانات بإيدك', desc: 'نفّذ ٥ هياكل من الصفر بلغتك (stack، queue، hash، BST، graph) مع اختبارات، وحطهم على GitHub. ده اللي بيثبت إنك فاهم مش حافظ.', time: 'أسبوعين', links: [{ name: 'Open Data Structures — كمرجع', url: 'https://opendatastructures.org/' }, { name: 'freeCodeCamp — تمارين JS', url: 'https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'كورس Data Structure من الصفر بالعربي', provider: 'أحمد طرطور', url: 'https://ahmedtartour.com/ar/videos/playlists/data-structures-ar', price: 'مجاني', cert: false, note: 'سلسلة فيديو عربية من الصفر في هياكل البيانات، مرتبة في بلاي ليست واحدة تقدر تتبعها بالترتيب.', group: 'مجاني · عربي' },
+      { name: 'Advanced Data Structures — شرح بالعربي', provider: 'يوتيوب', url: 'https://www.youtube.com/playlist?list=PLu9xARoolRsb9OabwtsTBl-E5VcfLfF7O', price: 'مجاني', cert: false, note: 'بلاي ليست عربية في الهياكل المتقدمة، مناسبة بعد ما تخلص الأساسيات.', group: 'مجاني · عربي' },
+      { name: 'دورة الخوارزميات وهياكل البيانات — CS Master المستوى الأول', provider: 'البوصلة', url: 'https://elposla.com/course/arabic-cs-master-level-algorithms-data-structures/', price: 'مدفوع', cert: false, note: 'دورة عربية منظمة في الخوارزميات وهياكل البيانات بمستوى قريب من الجامعة. السعر على صفحة الدورة وقت الفحص (ديسمبر ٢٠٢٦).', group: 'مدفوع · عربي' },
+      { name: 'Algorithms, Part I', provider: 'Princeton · Coursera', url: 'https://www.coursera.org/learn/algorithms-part1', price: 'مدفوع · شهادة', cert: true, note: 'كورس برينستون الكلاسيكي: تحليل وتنفيذ الهياكل الأساسية بلغة Java. الشهادة بفلوس والاستماع متاح بمساعد مالي.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'MIT 6.006 — Introduction to Algorithms', provider: 'MIT OpenCourseWare', url: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/', price: 'مجاني', cert: false, note: 'المحاضرات والملفات والتمارين كاملة مجانًا: تعقيد، شجر، جراف، وبرمجة ديناميكية.', group: 'مجاني' },
+      { name: 'VisuAlgo — الهياكل بالحركة', provider: 'VisuAlgo', url: 'https://visualgo.net/en', price: 'مجاني', cert: false, note: 'مش هتحفظ الشجرة غير لما تشوفها بتتحرك: تمثيل بصري لكل هيكل وكل عملية عليه.', group: 'مجاني' },
+      { name: 'NeetCode — تدريب المسائل', provider: 'NeetCode', url: 'https://neetcode.io/', price: 'مجاني جزئيًا', cert: false, note: '٣٠٠ مسألة مرتبة بترتيب التعلم مع حلول مشروحة. فيه مسار مجاني وكورسات مدفوعة.', group: 'مجاني' },
+      { name: 'Data Structures and Algorithms Roadmap', provider: 'roadmap.sh', url: 'https://roadmap.sh/datastructures-and-algorithms', price: 'مجاني', cert: false, note: 'خريطة الموضوع كله في صفحة واحدة — تعرف إنت فين وناقصك إيه.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'Open Data Structures', author: 'Pat Morin', url: 'https://opendatastructures.org/', note: 'نسخة مجانية أونلاين لكل هياكل البيانات الأساسية، بالكود والتحليل — مرجع تقرا منه الفصل اللي محتاجه.', free: true },
+      { title: 'Algorithms', author: 'Jeff Erickson', url: 'https://jeffe.cs.illinois.edu/teaching/algorithms/', note: 'كتاب جامعي مجاني: شرح عميق وتمارين لكل الخوارزميات، من البروفيسور اللي بيدرّسها فعليًا.', free: true },
+      { title: 'Grokking Algorithms', author: 'Aditya Bhargava', url: 'https://www.manning.com/books/grokking-algorithms-second-edition', note: 'مدخل مصوّر وسهل: بيشرح بمخططات وأمثلة من الحياة. مدفوع، ومناسب كأول كتاب.', free: false },
+      { title: 'Introduction to Algorithms (CLRS)', author: 'Cormen, Leiserson, Rivest & Stein', url: 'https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/', note: 'المرجع الأكاديمي الكامل. مدفوع، وبيستخدم كمرجع وقت الحاجة مش كتاب قراية من الأول للآخر.', free: false }
+    ]
+  });
+
+  NEWFIELD({
+    id: 'mobile',
+    name: 'تطوير الموبايل',
+    en: 'Mobile Development (Flutter)',
+    icon: 'cube',
+    tagline: 'مسار Flutter كامل بالعربي: Dart، واجهات، حالة، تخزين، API، ونشر على المتجر — بمشروع تخرج وامتحان في الآخر.',
+    level: 'بعد أساسيات البرمجة',
+    duration: 'من ٤ لـ ٦ شهور',
+    tools: ['json', 'calculator', 'datetime'],
+    templates: ['project-plan', 'readme', 'cv'],
+    outline: ['Dart', 'أساسيات Flutter', 'الواجهات', 'الحالة State', 'التخزين', 'الـ API', 'النشر', 'مشروع التخرج'],
+    phases: [
+      { title: 'Dart', note: 'Flutter مكتوب بـ Dart، وأي ضعف في اللغة هيبان في التطبيق. الأسبوعين دول بيوفروا شهور.', steps: [
+        { title: 'الأساسيات: متغيرات ودوال وكولكشنز', desc: 'المتغيرات والأنواع، الدوال والـ named parameters، القوائم والخرايط، والـ null safety — دي أهم حاجة في Dart وبتفرق عن أي لغة تانية.', time: 'أسبوع', links: [{ name: 'Dart — جولة اللغة الرسمية', url: 'https://dart.dev/language' }, { name: 'Learn Dart From Scratch — خالد كمال', url: 'https://www.youtube.com/playlist?list=PLFgc6YpWugUoNwZydn3HYNBIe1_LUkJq1' }] },
+        { title: 'OOP في Dart', desc: 'الكلاسات والوراثة والـ mixins والـ interfaces. Flutter كله مكوّنات (widgets) بتورّث وتتكوّم، فالفهم ده مش اختياري.', time: 'أسبوع', links: [{ name: 'Dart — Classes', url: 'https://dart.dev/language/classes' }, { name: 'OOP in Dart — خالد كمال', url: 'https://www.youtube.com/playlist?list=PLblVOSDy_kO0' }] },
+        { title: 'الـ Async: Future وStream', desc: 'أي طلب شبكة أو قراءة ملف في الموبايل async. اتعلم async/await وFutureBuilder وStreamBuilder — من غيرهم هتقعد تحارب في الواجهة.', time: 'أسبوع', links: [{ name: 'Dart — async/await', url: 'https://dart.dev/libraries/async/async-await' }] }
+      ] },
+      { title: 'أساسيات Flutter', note: 'أول تطبيق شغال على جهازك أو المحاكي هو نقطة التحول. من هنا كل حاجة بتبقى عملية.', steps: [
+        { title: 'تثبيت Flutter وأول تطبيق', desc: 'نزّل الـ SDK، ظبط المحرر (VS Code أو Android Studio)، وشغّل أول تطبيق على محاكي أو موبايل حقيقي. متكملش قبل ما تشوف الشاشة بتفتح.', time: 'يومين', links: [{ name: 'Flutter — التثبيت', url: 'https://docs.flutter.dev/install' }, { name: 'Flutter — أول تطبيق (codelab)', url: 'https://docs.flutter.dev/get-started/codelab' }] },
+        { title: 'هيكل المشروع والـ Widgets', desc: 'كل حاجة في Flutter widget: نص، صورة، زرار، وحتى الترتيب نفسه. افهم Stateless وStateful والفرق بينهم من أول يوم.', time: 'أسبوع', links: [{ name: 'Flutter — مسار التعلّم الرسمي', url: 'https://docs.flutter.dev/learn/pathway' }, { name: 'Flutter — واجهات المستخدم', url: 'https://docs.flutter.dev/ui' }] }
+      ] },
+      { title: 'الواجهات', note: 'التطبيق بيتبني على الشكل والسهولة. الواجهة هي اللي الناس بتحكم بيها على شغلك.', steps: [
+        { title: 'Layout: Row وColumn وStack', desc: 'الـ layout في Flutter قواعد مش إحداثيات. اتعلم Row وColumn وExpanded وStack وListView، وإزاي تظبط الشاشة على مقاسات مختلفة.', time: 'أسبوعين', links: [{ name: 'Flutter — Layouts', url: 'https://docs.flutter.dev/ui/layout' }] },
+        { title: 'التنقل والثيمات والخطوط', desc: 'التنقل بين الشاشات (Navigator)، الثيم الموحد (ThemeData)، والخطوط العربية. التطبيق اللي شكله متسق بيبان احترافي من أول نظرة.', time: 'أسبوع', links: [{ name: 'Flutter — التنقل بين الشاشات', url: 'https://docs.flutter.dev/cookbook/navigation/navigation-basics' }] }
+      ] },
+      { title: 'الحالة (State)', note: 'أكتر حاجة بتوقع المبتدئين: التطبيق شغال، وبعدين البيانات مش بتتحدث. الحل مش مكتبة، الحل فهم.', steps: [
+        { title: 'setState والـ StatefulWidget', desc: 'ابدأ بالبسيط: setState بيعيد بناء الـ widget لما الحالة تتغير. لو التطبيق صغير، ده كفاية ومش محتاج مكتبة.', time: 'أسبوع', links: [{ name: 'Flutter — إدارة الحالة', url: 'https://docs.flutter.dev/data-and-backend/state-mgmt/intro' }] },
+        { title: 'Provider وRiverpod وBloc', desc: 'لما الحالة تكبر وتتشارك بين شاشات، تحتاج حل منظم. اتعلم واحد بس (Provider أسهل بداية)، واعرف إمتى تنقل لغيره.', time: 'أسبوعين', links: [{ name: 'Flutter — مقارنة حلول الحالة', url: 'https://docs.flutter.dev/data-and-backend/state-mgmt/options' }, { name: 'pub.dev — الحزم', url: 'https://pub.dev/' }] }
+      ] },
+      { title: 'التخزين', note: 'التطبيق لازم يفتكر حاجته وهو مقفول: إعدادات، جلسة، وبيانات offline.', steps: [
+        { title: 'تخزين محلي بسيط', desc: 'shared_preferences للإعدادات والقيم الصغيرة، وsqflite لو محتاج جدول وعلاقات. اتعلم الفرق ومتى تختار إيه.', time: 'أسبوع', links: [{ name: 'shared_preferences', url: 'https://pub.dev/packages/shared_preferences' }, { name: 'sqflite', url: 'https://pub.dev/packages/sqflite' }] }
+      ] },
+      { title: 'الـ API', note: 'التطبيق الحقيقي بيتكلم مع سيرفر. هنا بتتعلم تربط الواجهة بالبيانات.', steps: [
+        { title: 'جلب البيانات من الإنترنت', desc: 'استخدم http أو dio لجلب JSON، واتعلم loading وerror وempty — التلات حالات اللي بتفرق بين تطبيق هاوي وتطبيق شغال.', time: 'أسبوعين', links: [{ name: 'Flutter — Fetch data', url: 'https://docs.flutter.dev/cookbook/networking/fetch-data' }] },
+        { title: 'نماذج JSON والربط بالواجهة', desc: 'حوّل الـ JSON لكلاس model فيه fromJson وtoJson، واربطه بالـ FutureBuilder. من غير نماذج، الكود بيبقى خرايط فاضية وأخطاء مش مفهومة.', time: 'أسبوع', links: [{ name: 'Flutter — JSON وserialization', url: 'https://docs.flutter.dev/data-and-backend/serialization/json' }, { name: 'Firebase في Flutter', url: 'https://firebase.google.com/docs/flutter/setup' }] }
+      ] },
+      { title: 'النشر على المتجر', note: 'التطبيق اللي على المتجر هو اللي بيتحسب في السي في واللي بيتحمّل فعلًا.', steps: [
+        { title: 'بناء نسخة release وتوقيعها', desc: 'غيّر اسم الحزمة والأيقونة، وقّع الـ APK/AAB، وجرّب النسخة النهائية على جهاز حقيقي قبل الرفع.', time: 'أسبوع', links: [{ name: 'Flutter — نشر Android', url: 'https://docs.flutter.dev/deployment/android' }, { name: 'Flutter — نشر iOS', url: 'https://docs.flutter.dev/deployment/ios' }] },
+        { title: 'Google Play وApp Store', desc: 'حساب المطور، سياسات المتجر، وصف التطبيق والصور. المراجعة بتاخد وقت، فجهّز كل حاجة قبلها.', time: 'أسبوع', links: [{ name: 'Google Play Console', url: 'https://play.google.com/console' }, { name: 'Apple Developer Program', url: 'https://developer.apple.com/programs/' }] }
+      ] },
+      { title: 'مشروع التخرج + الامتحان', note: 'المسار بيقفل بمشروع منشور وامتحان المجال — زي باقي مسارات المنصة.', steps: [
+        { title: 'مشروع كامل منشور', desc: 'تطبيق بحساب مستخدم، قائمة من API، تخزين محلي، وشاشة تفاصيل — منشور على المتجر أو APK على GitHub مع README وصور. ده اللي هتعرضه في أي مقابلة.', time: 'شهر', links: [{ name: 'Flutter — الاختبار والتصحيح', url: 'https://docs.flutter.dev/testing' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'Learn Dart From Scratch 2026', provider: 'خالد كمال', url: 'https://www.youtube.com/playlist?list=PLFgc6YpWugUoNwZydn3HYNBIe1_LUkJq1', price: 'مجاني', cert: false, note: '٣٣ فيديو: تجهيز البيئة، المتغيرات، الشروط والتكرار، والدوال — أساس اللغة اللي Flutter مكتوب بيها.', group: 'مجاني · عربي' },
+      { name: 'Object-Oriented Programming (OOP) in Dart', provider: 'خالد كمال', url: 'https://www.youtube.com/playlist?list=PLblVOSDy_kO0', price: 'مجاني', cert: false, note: '٧ فيديوهات في الكلاسات والكائنات ومفاهيم OOP بلغة Dart — الخطوة بين اللغة وFlutter.', group: 'مجاني · عربي' },
+      { name: 'Learn Flutter from Zero to Hero', provider: 'خالد كمال', url: 'https://www.youtube.com/playlist?list=PLFgc6YpWugUpdjirdOR2NcxQk8wIJu0O9', price: 'مجاني', cert: false, note: '٥٤ درس في أهم الـ Widgets لبناء أي تطبيق موبايل من الصفر.', group: 'مجاني · عربي' },
+      { name: 'Flutter Apps for Beginners — Figma to Flutter', provider: 'خالد كمال', url: 'https://www.youtube.com/playlist?list=PLFgc6YpWugUpEZ98_JQU-tgT1zvCiiClJ', price: 'مجاني', cert: false, note: '٦ فيديوهات مشاريع: تحويل تصميم Figma لتطبيق Flutter كامل خطوة بخطوة، زي شغل الشركات.', group: 'مجاني · عربي' },
+      { name: 'Flutter — مسار التعلّم الرسمي', provider: 'Flutter', url: 'https://docs.flutter.dev/learn/pathway', price: 'مجاني', cert: false, note: 'الدليل الرسمي مرتب كمسار: من التثبيت للواجهات والحالة والنشر.', group: 'مجاني' },
+      { name: 'Dart language tour', provider: 'Dart', url: 'https://dart.dev/language', price: 'مجاني', cert: false, note: 'المرجع الرسمي للغة — ترجعله وأنت بتكتب، مش تقرا منه مرة وتنسى.', group: 'مجاني' },
+      { name: 'Flutter testing & debugging', provider: 'Flutter', url: 'https://docs.flutter.dev/testing', price: 'مجاني', cert: false, note: 'إزاي تكتب اختبارات وتستخدم أدوات التشخيص قبل ما تنشر.', group: 'مجاني' },
+      { name: 'Firebase for Flutter', provider: 'Google', url: 'https://firebase.google.com/docs/flutter/setup', price: 'مجاني', cert: false, note: 'ربط التطبيق بـ Firebase: مصادقة وقاعدة بيانات وإشعارات — أسرع طريق لتطبيق فيه حسابات.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'Flutter in Action', author: 'Eric Windmill', url: 'https://www.manning.com/books/flutter-in-action', note: 'شرح عملي لبناء تطبيقات Flutter كاملة: الواجهات، الحالة، والبيانات. مدفوع.', free: false },
+      { title: 'Flutter — التوثيق الرسمي (كتب وأدلة)', author: 'Flutter Team', url: 'https://docs.flutter.dev/', note: 'أدق مصدر وأحدثه، ومجاني بالكامل — أي إجابة قديمة على يوتيوب لازم تتأكد منها هنا.', free: true }
+    ]
+  });
+
+  NEWFIELD({
+    id: 'os',
+    name: 'أساسيات نظام التشغيل',
+    en: 'Operating Systems',
+    icon: 'gear',
+    tagline: 'العمليات والخيوط والذاكرة والملفات والجدولة والـ syscalls — الأساس اللي بيتبني عليه لينكس وprivilege escalation.',
+    level: 'بعد أساسيات البرمجة ولينكس',
+    duration: 'من شهرين لـ ٣ شهور',
+    tools: ['calculator', 'json', 'datetime'],
+    templates: ['readme', 'project-plan', 'security-checklist'],
+    outline: ['العملية والخيط', 'الذاكرة', 'الملفات', 'الجدولة والـ syscalls', 'من الأساس للأمن'],
+    phases: [
+      { title: 'العملية والخيط', note: 'كل حاجة في النظام عملية أو خيط جوه عملية. لو فهمت ده، فهمت نص النظام.', steps: [
+        { title: 'العملية إيه بالظبط', desc: 'البرنامج ملف على القرص، والعملية هي البرنامج وهو شغال: كود + ذاكرة + ملفات مفتوحة + صلاحيات + حالة. اتعلم تشوفها بـ ps وtop وتقرا /proc.', time: '٤ أيام', links: [{ name: 'OSTEP — العمليات', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'ps(1) — man page', url: 'https://man7.org/linux/man-pages/man1/ps.1.html' }] },
+        { title: 'الخيط (Thread) والفرق عن العملية', desc: 'الخيوط بتشارك نفس الذاكرة، فالتواصل أسرع والخطر أكبر: race conditions. افهم mutex والعمليات الذرية (atomic) وإمتى تحتاج قفل.', time: 'أسبوع', links: [{ name: 'OSTEP — الخيوط والأقفال', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
+        { title: 'الاتصال بين العمليات (IPC)', desc: 'pipes وsockets والذاكرة المشتركة والإشارات. ده اللي بيخلي الأمر | في اللينكس يشتغل، وده اللي بيخلي الخدمات تتكلم مع بعض.', time: 'أسبوع', links: [{ name: 'OSTEP — IPC', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'Linux Journey — دروس لينكس', url: 'https://labex.io/linuxjourney' }] }
+      ] },
+      { title: 'الذاكرة', note: 'أغلب أعطال البرامج وأغلب ثغرات الذاكرة بتيجي من هنا.', steps: [
+        { title: 'الذاكرة الافتراضية', desc: 'كل عملية شايفة مساحة كبيرة وهمية، والـ MMU بيحوّلها لعناوين حقيقية. ده اللي بيمنع أي برنامج يقرا ذاكرة غيره — وده أساس العزل الأمني.', time: 'أسبوع', links: [{ name: 'OSTEP — الذاكرة الافتراضية', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
+        { title: 'Paging وSegmentation', desc: 'الذاكرة بتتقسم لصفحات، والـ page table بتحوّل العناوين. افهم page fault، وإمتى النظام بيبطأ بسبب الـ swapping.', time: 'أسبوع', links: [{ name: 'OSTEP — Paging', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
+        { title: 'Stack وHeap وأخطاء الذاكرة', desc: 'المتغيرات المحلية على الستاك، والـ malloc/new على الهيب. overflow وuse-after-free وdouble free بتيجي من الحدود دي — ودي نفسها أساس ثغرات كتير.', time: 'أسبوع', links: [{ name: 'OSTEP', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'How Linux Works (كتاب)', url: 'https://nostarch.com/howlinuxworks3' }] }
+      ] },
+      { title: 'الملفات ونظام الملفات', note: 'لينكس كله ملفات: الجهاز ملف، الشبكة ملف، والعمليات ملفات في /proc.', steps: [
+        { title: 'inode والأذونات', desc: 'كل ملف ليه inode فيه الميتاداتا، والاسم مجرد لينك ليه. وrwx للأونر والجروب والناس. اتعلم chmod وchown بالمعنى مش بالأرقام بس.', time: 'أسبوع', links: [{ name: 'OSTEP — الملفات', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'The Linux Command Line (كتاب مجاني)', url: 'https://linuxcommand.org/tlcl.php' }] },
+        { title: 'التخزين والـ mount', desc: 'إزاي قرص بيتوصل في شجرة الملفات الواحدة، والفرق بين الأنظمة (ext4 وxfs) والـ journaling اللي بيحمي الملفات من انقطاع الكهرباء.', time: '٤ أيام', links: [{ name: 'How Linux Works', url: 'https://nostarch.com/howlinuxworks3' }] }
+      ] },
+      { title: 'الجدولة والـ syscalls', note: 'هنا بتشوف إزاي برنامجك بيطلب من النظام، وإزاي النظام بيوزّع الوقت.', steps: [
+        { title: 'جدولة الـ CPU', desc: 'مين بيشتغل ومين بيستنى: round robin، أولويات، وCFS في لينكس. اتعلم تقرا load average وtimes وتفهم معناها.', time: 'أسبوع', links: [{ name: 'OSTEP — الجدولة', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
+        { title: 'syscalls: الباب بين برنامجك والنظام', desc: 'open وread وwrite وfork وexec وwait. أي حاجة بتعملها بلغة عالية بتتحول في الآخر لـ syscall — وstrace بيوريك كل واحد فيهم.', time: 'أسبوع', links: [{ name: 'syscalls(2) — قائمة لينكس', url: 'https://man7.org/linux/man-pages/man2/syscalls.2.html' }] },
+        { title: 'لينكس عملي', desc: 'الأوامر اللي هتحتاجها فعلًا: ps وtop وlsof وss وdf وdu وfind وgrep وchmod وsystemctl. وBandit للتدريب في بيئة آمنة.', time: 'أسبوعين', links: [{ name: 'OverTheWire: Bandit', url: 'https://overthewire.org/wargames/bandit/' }, { name: 'Linux Journey', url: 'https://labex.io/linuxjourney' }] }
+      ] },
+      { title: 'من الأساس للأمن', note: 'ده الرابط اللي بيفصل بين اللي بيحفظ أوامر واللي بيفهم ليه الأمر ده خطير.', steps: [
+        { title: 'الصلاحيات وsetuid وcapabilities', desc: 'ليه بعض البرامج بتشتغل بصلاحيات أعلى (sudo وpasswd)، وإيه خطر setuid root، وإيه اللي بتعمله capabilities بدل root كامل.', time: 'أسبوع', links: [{ name: 'How Linux Works', url: 'https://nostarch.com/howlinuxworks3' }, { name: 'OSTEP', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
+        { title: 'إزاي ده بيتبني عليه privilege escalation', desc: 'لما تلاقي خدمة شغالة بصلاحيات عالية، أو ملف setuid، أو cron قابل للتعديل — ده الطريق للترقية. اتعلمه على جهازك أو في lab، وأي نظام مش ملكك محتاج إذن مكتوب من صاحبه.', time: 'أسبوع', links: [{ name: 'GTFOBins — أوامر بتفتح صلاحيات', url: 'https://gtfobins.github.io/' }, { name: 'HackTricks — مرجع الاختبار', url: 'https://hacktricks.wiki/' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'Operating Systems — نظم التشغيل (شرح عربي)', provider: 'يوتيوب', url: 'https://www.youtube.com/playlist?list=PLMm8EjqH1EFV-jECqtMxeVMDoVkV_kJDY', price: 'مجاني', cert: false, note: 'بلاي ليست عربية كاملة في نظم التشغيل: العمليات، الجدولة، الذاكرة، والملفات.', group: 'مجاني · عربي' },
+      { name: 'نظم التشغيل | Operating Systems — هندسة حاسب جامعة جدة', provider: 'si-manual', url: 'https://si-manual.com/courses/uj-operating-systems/', price: 'مجاني', cert: false, note: 'مادة جامعية عربية كاملة في نظم التشغيل، مرتبة على محاضرات وفصول.', group: 'مجاني · عربي' },
+      { name: 'نظم التشغيل: العمليات والذاكرة وإدارة الموارد', provider: 'البوصلة', url: 'https://elposla.com/course/operating-system-concepts-arabic/', price: 'مدفوع', cert: false, note: 'دورة عربية منظمة في مفاهيم نظم التشغيل. السعر على صفحة الدورة وقت الفحص (ديسمبر ٢٠٢٦).', group: 'مدفوع · عربي' },
+      { name: 'Operating Systems: Three Easy Pieces', provider: 'Remzi & Andrea Arpaci-Dusseau', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', price: 'مجاني', cert: false, note: 'الكتاب المجاني الأشهر في المجال: عمليات، ذاكرة، وتخزين، بشرح بسيط وتمارين — الكورس والكتاب في مكان واحد.', group: 'مجاني' },
+      { name: 'MIT 6.1810 — Operating System Engineering', provider: 'MIT', url: 'https://pdos.csail.mit.edu/6.1810/2023/index.html', price: 'مجاني', cert: false, note: 'كورس MIT اللي بيبني نظام تشغيل صغير (xv6) خطوة خطوة — أقوى تدريب عملي في المجال.', group: 'مجاني' },
+      { name: 'The Linux Command Line', provider: 'William Shotts', url: 'https://linuxcommand.org/tlcl.php', price: 'مجاني', cert: false, note: 'كتاب مجاني كامل للينكس من الطرفية للأوامر — الأساس العملي اللي كل حاجة بعده بتقف عليه.', group: 'مجاني' },
+      { name: 'OverTheWire: Bandit', provider: 'OverTheWire', url: 'https://overthewire.org/wargames/bandit/', price: 'مجاني', cert: false, note: 'تدريب عملي على لينكس في مستويات متتابعة — أفضل مكان تطبق فيه اللي اتعلمته من غير أي خطر.', group: 'مجاني' },
+      { name: 'Linux Journey', provider: 'Linux Journey · LabEx', url: 'https://labex.io/linuxjourney', price: 'مجاني', cert: false, note: 'دروس لينكس مرتبة من الصفر (الموقع اتنقل لـ LabEx) — كويسة كمراجعة سريعة للأوامر.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'Operating Systems: Three Easy Pieces', author: 'Remzi & Andrea Arpaci-Dusseau', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', note: 'الكتاب اللي بيشرح المجال كله بالبساطة دي — مجاني أونلاين، وبيتستخدم في جامعات كتير.', free: true },
+      { title: 'How Linux Works', author: 'Brian Ward', url: 'https://nostarch.com/howlinuxworks3', note: 'بيربط نظريات نظام التشغيل بلينكس الحقيقي: الإقلاع، العمليات، الشبكة، والتخزين. مدفوع.', free: false },
+      { title: 'Linux Kernel Development', author: 'Robert Love', url: 'https://www.informit.com/store/linux-kernel-development-9780672329463', note: 'لما تحب تشوف الكود نفسه: الجدولة والذاكرة والـ syscalls جوه kernel لينكس. مدفوع، ومتقدم.', free: false }
+    ]
+  });
+
+  NEWFIELD({
+    id: 'bugbounty',
+    name: 'الباج باونتي',
+    en: 'Bug Bounty Hunting',
+    icon: 'flag',
+    tagline: 'من اختيار البرنامج وقراءة الـ scope للتقرير اللي بيتقبل — وإزاي تحوّله لدخل قانوني من غير ما تخرج عن القانون.',
+    level: 'بعد أساسيات الأمن السيبراني والويب',
+    duration: 'من ٣ لـ ٦ شهور',
+    tools: ['calculator', 'json', 'datetime'],
+    templates: ['pentest-report', 'security-checklist', 'cv'],
+    outline: ['القانون والحدود', 'تختار برنامج', 'تقرا الـ scope', 'المنهجية والتقرير', 'أول باونتي'],
+    phases: [
+      { title: 'القانون والحدود', note: 'الباج باونتي مش اختراق بإذن شفهي — هو اختراق بإذن مكتوب ومحدد. المرحلة دي أهم من أي أداة.', steps: [
+        { title: 'الـ scope هو القانون', desc: 'مسموحلك تختبر بس اللي مكتوب في الـ scope. أي دومين أو خدمة برّه — حتى لو نفس الشركة — مش مسموح، والاختبار فيه جريمة مش مكافأة.', time: 'يومين', links: [{ name: 'HackerOne — قواعد الإفصاح', url: 'https://www.hackerone.com/terms/disclosure-guidelines' }] },
+        { title: 'safe harbor: إيه اللي بيحميك', desc: 'البرامج بتحط تعهد إنهم مش هيقاضوك لو التزمت بالشروط. اقرا التعهد قبل أي اختبار، واحفظ نسخة منه وقت الاختبار.', time: 'يوم', links: [{ name: 'HackerOne', url: 'https://www.hackerone.com/' }] },
+        { title: 'اللي ممنوع تعمله مهما كان', desc: 'DoS، social engineering، لمس بيانات مستخدمين حقيقيين، أو تخزين أسرار. لو ظهرتلك بيانات حساسة بالغلط: بلّغ فورًا وامسحها.', time: 'يوم', links: [{ name: 'OWASP WSTG — قواعد الاختبار', url: 'https://owasp.org/www-project-web-security-testing-guide/' }] }
+      ] },
+      { title: 'تختار برنامج', note: 'البرنامج الغلط بيضيع شهور: قواعد غامضة، نطاق ضخم، ومكافآت مش واضحة.', steps: [
+        { title: 'المنصات الكبيرة', desc: 'HackerOne وBugcrowd وIntigriti وYesWeHack: كل واحدة فيها برامج شركات وقواعد ومكافآت. اعمل حساب مجاني على واحدة وابدأ منها.', time: 'يوم', links: [{ name: 'HackerOne', url: 'https://www.hackerone.com/' }, { name: 'Bugcrowd', url: 'https://www.bugcrowd.com/' }] },
+        { title: 'VDP مقابل برنامج بمكافأة', desc: 'VDP بيقبل بلاغات من غير فلوس وبيبقى أسهل وأهدأ للمبتدئ، والبرامج بمكافأة بتدفع حسب الخطورة. ابدأ VDP وانتقل.', time: 'يومين', links: [{ name: 'Intigriti', url: 'https://www.intigriti.com/' }, { name: 'YesWeHack', url: 'https://www.yeswehack.com/' }] },
+        { title: 'تختار برنامج يناسب مستواك', desc: 'برنامج جديد، نطاق صغير، وقواعد واضحة أحسن من شركة ضخمة. واقرا الـ hacktivity: البلاغات المقبولة بتقولك إيه اللي بيتدفع فيه فعلًا.', time: 'أسبوع', links: [{ name: 'HackerOne Hacktivity', url: 'https://hackerone.com/hacktivity/overview' }] }
+      ] },
+      { title: 'تقرا الـ scope صح', note: '٩٠٪ من البلاغات المرفوضة سببها إن الباحث اختبر حاجة برّه النطاق أو خالف قاعدة.', steps: [
+        { title: 'in-scope وout-of-scope', desc: 'الأصول المسموحة (دومينات، APIs، تطبيقات)، واللي برّه. خد بالك من الـ wildcard: *.example.com مش معناها كل حاجة تحت الشركة.', time: 'يومين', links: [{ name: 'HackerOne — قواعد البرامج', url: 'https://www.hackerone.com/' }] },
+        { title: 'قيود الاختبار', desc: 'معدل الطلبات، أوقات الاختبار، حسابات تجريبية، وإمتى توقف وتتواصل. سجّل كل خطوة عشان تقدر تثبت إنك التزمت.', time: 'يومين', links: [{ name: 'OWASP WSTG', url: 'https://owasp.org/www-project-web-security-testing-guide/' }] }
+      ] },
+      { title: 'المنهجية والتقرير', note: 'الثغرة اللي مش قادر تشرحها مش ثغرة في نظر الشركة.', steps: [
+        { title: 'recon: اجمع قبل ما تختبر', desc: 'subdomains وendpoints وتقنيات ونسخ قديمة. Recon كويس = نص الشغل، وبيوفر عليك وقت في أصول محدش لمسها.', time: 'أسبوعين', links: [{ name: 'Bug Bounty Cheatsheet', url: 'https://github.com/EdOverflow/bugbounty-cheatsheet' }] },
+        { title: 'أنواع الثغرات اللي بتتقبل', desc: 'IDOR، XSS، SSRF، access control، business logic. اتعلم كل نوع في lab الأول — PortSwigger Academy هي المكان.', time: 'شهر', links: [{ name: 'PortSwigger Web Security Academy', url: 'https://portswigger.net/web-security' }, { name: 'OWASP WSTG', url: 'https://owasp.org/www-project-web-security-testing-guide/' }] },
+        { title: 'شكل التقرير', desc: 'عنوان واضح، ملخص، خطوات إعادة إنتاج، إثبات (screenshot أو curl)، الأثر على العمل، والإصلاح المقترح. تقرير واضح بيتقبل أسرع من ثغرة خطيرة مشروحة وحش.', time: 'أسبوع', links: [{ name: 'HackerOne — دليل الإفصاح', url: 'https://www.hackerone.com/terms/disclosure-guidelines' }] }
+      ] },
+      { title: 'أول باونتي', note: 'البداية الحقيقية مش أول ثغرة، البداية هي إنك تفضل بعد أول رفض.', steps: [
+        { title: 'خطة ٣٠ يوم', desc: 'أسبوع تقرا بلاغات منشورة، أسبوع تتعلم نوع ثغرة واحد بجد، وأسبوعين recon واختبار على برنامج واحد بس.', time: 'شهر', links: [{ name: 'HackerOne Hacktivity', url: 'https://hackerone.com/hacktivity/overview' }, { name: 'Hacker101 — تدريب مجاني', url: 'https://www.hacker101.com/' }] },
+        { title: 'بعد أول رفض', desc: 'الرفض عادي وحصل لكل واحد في المجال. اقرا السبب، اسأل لو مش واضح، وارجع لنوع تاني أو برنامج تاني. الثبات هو الفرق.', time: 'مستمر', links: [{ name: 'Hacker101', url: 'https://www.hacker101.com/' }, { name: 'Bugcrowd', url: 'https://www.bugcrowd.com/' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'Bug Bounty بالعربي | Web Penetration Testing', provider: 'Udemy', url: 'https://www.udemy.com/course/bug-bounty-web-penetration-testing/', price: 'مدفوع', cert: false, note: 'كورس عربي في اختبار اختراق الويب وصيد الثغرات. السعر على صفحة Udemy وقت الفحص (ديسمبر ٢٠٢٦)، وفيه تخفيضات متكررة.', group: 'مدفوع · عربي' },
+      { name: 'اختبار اختراق واكتشاف ثغرات الويب والحصول على مكافآت مالية', provider: 'Udemy', url: 'https://www.udemy.com/course/bug-bounty-hunting-arabic/', price: 'مدفوع', cert: false, note: 'كورس عربي تاني في نفس المسار، بيغطي اكتشاف الثغرات والتقرير. السعر على صفحة Udemy.', group: 'مدفوع · عربي' },
+      { name: 'Hacker101', provider: 'HackerOne', url: 'https://www.hacker101.com/', price: 'مجاني', cert: false, note: 'كورس مجاني من HackerOne بفيديوهات وCTF، ونقاطه بتفتح برامج خاصة على المنصة.', group: 'مجاني' },
+      { name: 'Web Security Academy', provider: 'PortSwigger', url: 'https://portswigger.net/web-security', price: 'مجاني', cert: false, note: 'أفضل لابات ويب مجانية: كل نوع ثغرة بشرح ولاب تطبيقي — ده اللي بتتعلم عليه قبل أي برنامج.', group: 'مجاني' },
+      { name: 'Vulnerability Disclosure Guidelines', provider: 'HackerOne', url: 'https://www.hackerone.com/terms/disclosure-guidelines', price: 'مجاني', cert: false, note: 'الدليل الرسمي لإزاي تبلّغ عن ثغرة بشكل صح — اقراه قبل أول بلاغ.', group: 'مجاني' },
+      { name: 'Hacktivity', provider: 'HackerOne', url: 'https://hackerone.com/hacktivity/overview', price: 'مجاني', cert: false, note: 'بلاغات منشورة من باحثين حقيقيين — اقراها زي ما بتقرا كتاب، وده أسرع طريق تفهم إيه اللي بيتقبل.', group: 'مجاني' },
+      { name: 'Bugcrowd — المنصة والبرامج', provider: 'Bugcrowd', url: 'https://www.bugcrowd.com/', price: 'مجاني', cert: false, note: 'منصة باونتي كبيرة، والبرامج بتختلف في المكافآت والقواعد — قارن قبل ما تختار.', group: 'مجاني' },
+      { name: 'Intigriti', provider: 'Intigriti', url: 'https://www.intigriti.com/', price: 'مجاني', cert: false, note: 'منصة أوروبية ببرامج كتير وقواعد واضحة، وكتير من برامجها بتبدأ بمكافآت صغيرة مناسبة للمبتدئ.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'Real-World Bug Hunting', author: 'Peter Yaworski', url: 'https://nostarch.com/bughunting', note: 'ثغرات حقيقية اتقبلت في برامج باونتي واتدفع فيها فلوس، وإزاي تلاقي زيها. مدفوع.', free: false },
+      { title: 'Bug Bounty Bootcamp', author: 'Vickie Li', url: 'https://nostarch.com/bug-bounty-bootcamp', note: 'منهج كامل للباحث المبتدئ: recon، أنواع الثغرات، والتقرير. مدفوع.', free: false },
+      { title: 'Web Security Testing Guide', author: 'OWASP', url: 'https://owasp.org/www-project-web-security-testing-guide/', note: 'المرجع العملي المجاني لاختبار أمن تطبيق ويب — تستخدمه كقائمة تحقق في كل برنامج.', free: true }
+    ]
+  });
+
+  NEWFIELD({
+    id: 'opensource',
+    name: 'المساهمة في مفتوح المصدر',
+    en: 'Open Source Contribution',
+    icon: 'net',
+    tagline: 'تلاقي مشروع يناسب مستواك، تختار issue، تعمل fork وPR، وتعدي الـ review — وتدخل المجتمع وتفضل فيه.',
+    level: 'بعد أساسيات Git وGitHub',
+    duration: 'من شهر لـ ٣ شهور',
+    tools: ['json', 'datetime', 'calculator'],
+    templates: ['readme', 'project-plan', 'cv'],
+    outline: ['الأساسيات', 'تختار مشروع', 'من issue لـ PR', 'الـ review', 'تدخل المجتمع'],
+    phases: [
+      { title: 'الأساسيات', note: 'قبل أي كود: تفهم إيه مفتوح المصدر، وإزاي المشروع بيشتغل، ومين بياخد القرار.', steps: [
+        { title: 'إيه مفتوح المصدر والرخص', desc: 'الكود متاح ومسموح تستخدمه وتعدله وتنشره حسب الرخصة (MIT وApache وGPL). اختار مشروع رخصته واضحة عشان تعرف حقوقك وواجباتك.', time: 'يومين', links: [{ name: 'Open Source Guides', url: 'https://opensource.guide/' }, { name: 'Choose a License', url: 'https://choosealicense.com/' }] },
+        { title: 'المشروع بيشتغل إزاي', desc: 'Issues للطلبات والأخطاء، Pull Requests للتغييرات، وmaintainers بيراجعوا ويقبلوا. اقرا README وCONTRIBUTING قبل أي حاجة — ده اللي بيفرق.', time: 'يومين', links: [{ name: 'GitHub Docs — المساهمة', url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-open-source' }] }
+      ] },
+      { title: 'تختار مشروع يناسب مستواك', note: 'اختيار المشروع الصح بيوفر عليك أسابيع إحباط.', steps: [
+        { title: 'معايير الاختيار', desc: 'مشروع بتستخدمه فعلًا، حجم متوسط، فيه issues مفتوحة، وفيه ردود على المساهمين في آخر شهرين. المشروع المهجور = وقت ضايع مهما كان حلو.', time: 'أسبوع', links: [{ name: 'Open Source Guides — How to Contribute', url: 'https://opensource.guide/how-to-contribute/' }] },
+        { title: 'مواقع بتلاقي فيها issues للمبتدئين', desc: 'goodfirstissue.dev وup-for-grabs وcodetriage بيفلترولك issues مفتوحة للمبتدئين — بدل ما تدور في مشاريع ضخمة.', time: 'يوم', links: [{ name: 'Good First Issue', url: 'https://goodfirstissue.dev/' }, { name: 'Up For Grabs', url: 'https://up-for-grabs.net/' }, { name: 'CodeTriage', url: 'https://www.codetriage.com/' }] },
+        { title: 'اقرا CONTRIBUTING وبيئة التطوير', desc: 'إزاي تشغل المشروع محليًا، أنهي branch، وإيه شكل الاختبارات. ده اللي بيمنع PR مرفوض من أول سطر.', time: 'يومين', links: [{ name: 'GitHub Docs — إيجاد طريقة للمساهمة', url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/finding-ways-to-contribute-to-open-source-on-github' }] }
+      ] },
+      { title: 'من issue لـ PR', note: 'الشغل التقني هنا بسيط. الصعوبة في الالتزام بقواعد المشروع.', steps: [
+        { title: 'fork وbranch', desc: 'اعمل fork للمستودع، وbranch باسم واضح، وخلي كل PR لتغيير واحد. متخلطش إصلاحين في PR واحد — ده بيأخر المراجعة.', time: 'يوم', links: [{ name: 'GitHub Docs — Creating a pull request', url: 'https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request' }] },
+        { title: 'اكتب الكود والاختبار', desc: 'اتبع ستايل المشروع (lint)، واكتب اختبار لو المشروع فيه اختبارات، وشغّل الاختبارات كلها قبل ما ترفع. متغيّرش حاجة مش طالبها الـ issue.', time: 'أسبوع', links: [{ name: 'first contributions — تمرين عملي', url: 'https://github.com/firstcontributions/first-contributions' }] },
+        { title: 'commit message ووصف الـ PR', desc: 'الـ commit بيقول إيه اللي اتغير وليه. ووصف الـ PR بيشرح المشكلة، الحل، إزاي تجربه، ويربط الـ issue برقمه.', time: 'يومين', links: [{ name: 'How to Write a Git Commit Message', url: 'https://cbea.ms/git-commit/' }, { name: 'Conventional Commits', url: 'https://www.conventionalcommits.org/' }] }
+      ] },
+      { title: 'الـ review', note: 'المراجعة هي المكان اللي بتتعلم فيه أكتر من الكود نفسه — لو خدتها صح.', steps: [
+        { title: 'ردود المراجعة', desc: 'المراجعة مش هجوم. رد على كل ملاحظة، واسأل لو مش فاهم، وعدّل في نفس الـ branch — الـ PR بيتحدث لوحده.', time: 'مستمر', links: [{ name: 'Open Source Guides — How to Contribute', url: 'https://opensource.guide/how-to-contribute/' }] },
+        { title: 'لما الاختبارات تفشل (CI)', desc: 'افتح اللوج، صلّح السبب، وادفع تاني. غالبًا مشكلة بيئة أو ستايل مش منطق — ومكتوب في اللوج.', time: 'يومين', links: [{ name: 'GitHub Docs — PR', url: 'https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request' }] },
+        { title: 'لما الـ maintainer يتأخر', desc: 'من حقهم يكونوا مشغولين. استنى أسبوع، وبعدها تعليق مهذب، ومتفتحش PR تاني لنفس الحاجة — ده بيضايق.', time: 'مستمر', links: [{ name: 'Open Source Guides', url: 'https://opensource.guide/' }] }
+      ] },
+      { title: 'تدخل المجتمع', note: 'المساهمة مش كود بس، والاستمرار هو اللي بيبني السمعة.', steps: [
+        { title: 'المجتمع مش بس كود', desc: 'Discussions وissues وتوثيق وترجمة كلها مساهمات. ابدأ بحاجة صغيرة وكررها — الناس بتفتكر اللي بييجي كل أسبوع.', time: 'مستمر', links: [{ name: 'GitHub Docs — المساهمة', url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-open-source' }] },
+        { title: 'إزاي تفضل مساهم', desc: 'اختار ٢-٣ مشاريع وكمّل فيهم بدل ما تنط من مشروع لمشروع. العلاقات والثقة بتتبني بالتكرار، والفرص بتيجي من جوه المجتمع.', time: 'مستمر', links: [{ name: 'Hacktoberfest', url: 'https://hacktoberfest.com/' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'Open Source 101', provider: 'منصة سطر (أكاديمية طويق)', url: 'https://satr.tuwaiq.edu.sa/course/jiirfXpNZB/view', price: 'مجاني', cert: 'وسام', note: 'دورة عربية مجانية في أساسيات المصدر المفتوح، والمنصة بتديك وسام على ملفك الشخصي بعد الإتمام مش شهادة PDF.', group: 'مجاني · عربي' },
+      { name: 'المساهمة في مشروع مفتوح المصدر على GitHub', provider: 'Microsoft Learn', url: 'https://learn.microsoft.com/ar-sa/training/modules/contribute-open-source/', price: 'مجاني', cert: false, note: 'وحدة تدريب عربية من مايكروسوفت في خطوات المساهمة على GitHub، من غير تسجيل معقد.', group: 'مجاني · عربي' },
+      { name: 'How to Contribute to Open Source', provider: 'Open Source Guides', url: 'https://opensource.guide/how-to-contribute/', price: 'مجاني', cert: false, note: 'الدليل الأشمل: من أول مساهمة لحد إدارة مشروع — المرجع الأساسي في المجال.', group: 'مجاني' },
+      { name: 'Contributing to open source — GitHub Docs', provider: 'GitHub', url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-open-source', price: 'مجاني', cert: false, note: 'الدليل الرسمي من GitHub: تلاقي مشروع، تعمل fork، وتفتح PR بالخطوات.', group: 'مجاني' },
+      { name: 'first contributions', provider: 'GitHub', url: 'https://github.com/firstcontributions/first-contributions', price: 'مجاني', cert: false, note: 'تمرينك الأول: PR حقيقي على مستودع تعليمي خطوة بخطوة، من غير أي خطر.', group: 'مجاني' },
+      { name: 'Good First Issue', provider: 'goodfirstissue.dev', url: 'https://goodfirstissue.dev/', price: 'مجاني', cert: false, note: 'issues مفتوحة للمبتدئين في مشاريع مفتوحة، متجمعة في مكان واحد ومحدثة.', group: 'مجاني' },
+      { name: 'Up For Grabs', provider: 'up-for-grabs.net', url: 'https://up-for-grabs.net/', price: 'مجاني', cert: false, note: 'قائمة مشاريع بتعلّم issues مناسبة للمبتدئين، مع وصف لكل مشروع.', group: 'مجاني' },
+      { name: 'CodeTriage', provider: 'CodeTriage', url: 'https://www.codetriage.com/', price: 'مجاني', cert: false, note: 'بيوصلك issues من مشاريع بتختارها في إيميلك كل يوم — طريقة عملية تبدأ بيها من غير ما تدور.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'Producing Open Source Software', author: 'Karl Fogel', url: 'https://producingoss.com/', note: 'كتاب مجاني عن إزاي المشاريع المفتوحة بتشتغل فعلًا: القرارات، المجتمع، والتوقعات. مجاني بالكامل.', free: true },
+      { title: 'The Cathedral & the Bazaar', author: 'Eric S. Raymond', url: 'https://www.catb.org/~esr/writings/cathedral-bazaar/', note: 'المقال الكلاسيكي اللي فسّر ليه المفتوح المصدر بينجح — مجاني أونلاين.', free: true },
+      { title: 'Working in Public', author: 'Nadia Eghbal', url: 'https://stripe.press/book/working-in-public', note: 'عن اقتصاد المشاريع المفتوحة وحياة الـ maintainers — بيغيّر نظرتك للمجال. مدفوع.', free: false }
+    ]
+  });
+
+
+
+  /* ============================================================
+     ١٠٢) مسارات دفعة الفجوات (٢) — ديسمبر ٢٠٢٦
+     Next.js · Laravel · الذكاء الاصطناعي في التطوير
+     نفس شكل باقي المجالات: مراحل وخطوات وكورسات، وامتحاناتهم في exams.js.
+     ============================================================ */
+
+  NEWFIELD({
+    id: 'nextjs',
+    name: 'Next.js',
+    en: 'Next.js',
+    icon: 'globe',
+    tagline: 'مسار Next.js كامل: App Router، سيرفر وكلاينت، جلب البيانات، Route handlers، والنشر على Vercel — من React لموقع شغال.',
+    level: 'بعد React · JavaScript',
+    duration: 'من ٣ لـ ٥ شهور',
+    tools: ['json', 'calculator', 'datetime'],
+    templates: ['project-plan', 'readme', 'api-spec'],
+    outline: ['قبل ما تبدأ', 'App Router', 'سيرفر وكلاينت', 'جلب البيانات والكاش', 'Route handlers', 'النشر', 'المشروع'],
+    phases: [
+      { title: 'قبل ما تبدأ', note: 'Next.js إطار فوق React. لو React نفسه مش ثابت، المشاكل هتبان إنها مشاكل Next.js وهي مش كده.', steps: [
+        { title: 'React الأساسي اللي Next.js مبني عليه', desc: 'Components · props · state · hooks. وافهم الفرق بين ما بيتركب في السيرفر وما بيتركب في المتصفح — ده أساس كل حاجة جاية.', time: 'أسبوعين', links: [{ name: 'React — Learn', url: 'https://react.dev/learn' }, { name: 'Next.js — Learn (المسار الرسمي)', url: 'https://nextjs.org/learn' }] },
+        { title: 'هيكل مشروع App Router', desc: 'مجلد app، ملفات page · layout · route، والـ route groups. أول ما تفهم الشجرة دي، كل حاجة بعدها بتبقى واضحة.', time: '٣ أيام', links: [{ name: 'Next.js — Project structure', url: 'https://nextjs.org/docs/app/getting-started/project-structure' }, { name: 'Next.js Docs', url: 'https://nextjs.org/docs' }] }
+      ] },
+      { title: 'App Router', note: 'الراوتر الجديد بيعتمد على الملفات مش على إعدادات. الشجرة هي اللي بتحدد المسارات.', steps: [
+        { title: 'layouts · pages', desc: 'الـ layout بيلف مجموعة صفحات وبيحافظ على حالته، والـ page هي الشاشة. اتعلم إزاي تعمل layout مشترك (نافبار/فوتر) من غير تكرار.', time: 'أسبوع', links: [{ name: 'Next.js — Layouts and Pages', url: 'https://nextjs.org/docs/app/getting-started/layouts-and-pages' }] },
+        { title: 'المسارات الديناميكية وparams', desc: 'مجلد [id] و[id]/edit، وقراءة الـ params في page. ده اللي بيخلي /courses/42 يشتغل من غير ما تعمل صفحة لكل كورس.', time: 'أسبوع', links: [{ name: 'Next.js — page.js', url: 'https://nextjs.org/docs/app/api-reference/file-conventions/page' }] },
+        { title: 'loading · error · not-found', desc: 'ملفات loading.js · error.js · not-found.js بتدي المستخدم حالة واضحة بدل شاشة فاضية. جرّبها بسيرفر بطيء عمدًا.', time: '٤ أيام', links: [{ name: 'Next.js Docs', url: 'https://nextjs.org/docs' }] }
+      ] },
+      { title: 'سيرفر وكلاينت', note: 'أكتر حاجة بتلخبط المبتدئين: كود بيشتغل في السيرفر وكود في المتصفح. الفرق ده هو قوة Next.js.', steps: [
+        { title: 'Server Components', desc: 'بتشتغل في السيرفر، بتوصل للداتابيز مباشرة، ومش بتبعت JavaScript للمتصفح. استخدمها افتراضيًا.', time: 'أسبوع', links: [{ name: 'Next.js — Server and Client Components', url: 'https://nextjs.org/docs/app/getting-started/server-and-client-components' }] },
+        { title: 'Client Components و"use client"', desc: 'لما تحتاج حالة أو أحداث أو APIs المتصفح، تحط "use client". وحدود الاستخدام هي اللي بتحمي الأداء.', time: 'أسبوع', links: [{ name: 'Next.js — Server and Client Components', url: 'https://nextjs.org/docs/app/getting-started/server-and-client-components' }] }
+      ] },
+      { title: 'جلب البيانات والكاش', note: 'أغلب أخطاء Next.js في الإنتاج سببها الكاش: بيانات قديمة أو طلبات مكررة.', steps: [
+        { title: 'fetch في Server Component', desc: 'اجلب البيانات في السيرفر قبل الرندر، ومرّرها كـ props. متجيبش في المتصفح حاجة السيرفر يقدر يجيبها.', time: 'أسبوع', links: [{ name: 'Next.js — Fetching Data', url: 'https://nextjs.org/docs/app/getting-started/fetching-data' }] },
+        { title: 'الكاش وإعادة التحقق', desc: 'افهم إمتى الصفحة بتتكاش، وإزاي تجبر تحديثها (revalidate). غلطة الكاش بتخلي المستخدم يشوف بيانات قديمة ويقول الموقع بايظ.', time: 'أسبوع', links: [{ name: 'Next.js — Caching', url: 'https://nextjs.org/docs/app/getting-started/caching' }] },
+        { title: 'الفورم وتحديث البيانات', desc: 'Server Actions بتخلي الفورم يبعت للسيرفر من غير API منفصل. اتعلمها بعد ما تفهم الكاش، مش قبلها.', time: 'أسبوع', links: [{ name: 'Next.js Docs', url: 'https://nextjs.org/docs' }] }
+      ] },
+      { title: 'Route handlers والـ API', note: 'مش كل حاجة لازم API، بس لما تحتاجه Next.js بيديك route.js.', steps: [
+        { title: 'route.js · GET/POST', desc: 'بناء endpoint داخل app/api، وقراءة الـ request والرد بـ JSON مع الحالات الصح.', time: 'أسبوع', links: [{ name: 'Next.js — route.js', url: 'https://nextjs.org/docs/app/api-reference/file-conventions/route' }] },
+        { title: 'المصادقة والجلسات', desc: 'جلسات وكوكيز وحماية الصفحات. اتعلم النمط الرسمي قبل ما تركّب مكتبة.', time: 'أسبوعين', links: [{ name: 'Next.js — Authentication', url: 'https://nextjs.org/docs/app/guides/authentication' }] }
+      ] },
+      { title: 'النشر', note: 'الموقع اللي على النت هو اللي بيتحسب. النشر جزء من المسار مش خطوة أخيرة.', steps: [
+        { title: 'النشر على Vercel', desc: 'اربط الريبو، وكل push بيتنشر لوحده. جرّب preview deployment قبل ما تعمل merge.', time: '٣ أيام', links: [{ name: 'Next.js — Deploying', url: 'https://nextjs.org/docs/app/getting-started/deploying' }, { name: 'Vercel Docs', url: 'https://vercel.com/docs' }] },
+        { title: 'متغيرات البيئة والأداء', desc: 'المفاتيح في Environment Variables مش في الكود، وقياس الأداء من Vercel Analytics قبل أي تحسين.', time: '٤ أيام', links: [{ name: 'Vercel Docs', url: 'https://vercel.com/docs' }] }
+      ] },
+      { title: 'المشروع + الامتحان', note: 'المسار بيقفل بمشروع منشور وامتحان المجال.', steps: [
+        { title: 'مشروع كامل منشور', desc: 'موقع فيه صفحات، صفحة تفاصيل ديناميكية، بحث، جلسة مستخدم، وبيانات من API أو داتابيز — منشور على Vercel بلينك وREADME.', time: 'شهر', links: [{ name: 'Next.js — Learn', url: 'https://nextjs.org/learn' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'دورة Next.js بالعربية: من الأساسيات إلى التطبيق العملي', provider: 'أديب الصلوي', url: 'https://adeebalsilwy.com/course/nextjs', price: 'راجع الموقع', cert: false, note: 'دورة عربية منظمة في Next.js من الأساسيات لمشروع كامل. السعر على صفحة الدورة وقت الفحص (ديسمبر ٢٠٢٦).', group: 'عربي' },
+      { name: 'Next.js: تطبيقات جاهزة للإنتاج في 11 يوم', provider: 'Yehia Tech', url: 'https://yehia.tech/ar/course/nextjs-production-ready', price: 'راجع الموقع', cert: false, note: 'دورة عربية مركزة على بناء تطبيق Full-Stack جاهز للنشر، السعر على الصفحة.', group: 'عربي' },
+      { name: 'تعلّم Next.js — دروس تفاعلية مجانية', provider: 'Coddy', url: 'https://coddy.tech/landing/ar/nextjs', price: 'مجاني', cert: false, note: 'دروس عربية تفاعلية في المتصفح من غير تثبيت — كويسة كبداية سريعة.', group: 'مجاني · عربي' },
+      { name: 'بناء مدونة بسيطة باستخدام Strapi · Next.js', provider: 'أكاديمية الزيرو · البوصلة', url: 'https://elposla.com/course/elzero-strapi-nextjs-blog/', price: 'راجع الموقع', cert: false, note: 'مشروع عربي كامل: مدونة بـ Next.js · Strapi — بيوريك الفكرة في تطبيق حقيقي.', group: 'عربي' },
+      { name: 'Next.js — التعلّم الرسمي', provider: 'Vercel', url: 'https://nextjs.org/learn', price: 'مجاني', cert: false, note: 'المسار الرسمي المجاني: من أول تطبيق للـ App Router والبيانات والنشر.', group: 'مجاني' },
+      { name: 'Next.js Docs — App Router', provider: 'Vercel', url: 'https://nextjs.org/docs', price: 'مجاني', cert: false, note: 'المرجع الرسمي — أي إجابة قديمة لازم تتأكد منها هنا.', group: 'مجاني' },
+      { name: 'Vercel Documentation', provider: 'Vercel', url: 'https://vercel.com/docs', price: 'مجاني', cert: false, note: 'النشر ومتغيرات البيئة والـ preview deployments.', group: 'مجاني' },
+      { name: 'Tailwind CSS Docs', provider: 'Tailwind Labs', url: 'https://tailwindcss.com/docs', price: 'مجاني', cert: false, note: 'التنسيق اللي بيستخدمه أغلب مشاريع Next.js الحديثة.', group: 'مجاني' }
+    ]
+  });
+
+  NEWFIELD({
+    id: 'laravel',
+    name: 'Laravel',
+    en: 'Laravel (PHP)',
+    icon: 'toolbox',
+    tagline: 'مسار Laravel كامل: PHP حديث، Routing، Eloquent، Migrations، Auth، APIs، والاختبار والنشر — بالعربي الأول.',
+    level: 'بعد أساسيات البرمجة',
+    duration: 'من ٣ لـ ٦ شهور',
+    tools: ['json', 'calculator', 'datetime'],
+    templates: ['api-spec', 'readme', 'project-plan'],
+    outline: ['PHP حديث', 'أساسيات Laravel', 'قاعدة البيانات', 'Auth والصلاحيات', 'الـ APIs', 'الاختبار والنشر', 'المشروع'],
+    phases: [
+      { title: 'PHP حديث', note: 'Laravel بيكتب PHP حديث. لو اللغة نفسها مش واضحة، هتحفظ كود من غير ما تفهمه.', steps: [
+        { title: 'الأساسيات والأنواع', desc: 'المتغيرات والدوال والأنواع (type declarations) والـ arrays. PHP النهارده فيها أنواع صارمة اختيارية، واستخدامها بيقلل الأخطاء.', time: 'أسبوعين', links: [{ name: 'PHP Manual — Type declarations', url: 'https://www.php.net/manual/en/language.types.declarations.php' }, { name: 'PHP: The Right Way', url: 'https://phptherightway.com/' }] },
+        { title: 'OOP في PHP', desc: 'الكلاسات والـ interfaces والـ traits والـ namespaces. Laravel كله مبني على المفاهيم دي.', time: 'أسبوعين', links: [{ name: 'PHP Manual — Classes and Objects', url: 'https://www.php.net/manual/en/language.oop5.php' }] },
+        { title: 'Composer والاعتماديات', desc: 'Composer هو مدير حزم PHP. اتعلم install · require · autoload وملف composer.json.', time: '٣ أيام', links: [{ name: 'Composer Docs', url: 'https://getcomposer.org/doc/' }] }
+      ] },
+      { title: 'أساسيات Laravel', note: 'هنا بتشوف ليه Laravel أسرع في بناء تطبيق كامل من الصفر.', steps: [
+        { title: 'التثبيت والهيكل', desc: 'إنشاء مشروع جديد، وفهم مجلدات app · routes · resources · config. شغّل php artisan serve وشوف أول صفحة.', time: '٣ أيام', links: [{ name: 'Laravel Docs', url: 'https://laravel.com/docs' }] },
+        { title: 'Routing · Controllers', desc: 'المسارات، الـ route parameters، والـ middleware. والـ controller بيجمع منطق الصفحة في مكان واحد.', time: 'أسبوع', links: [{ name: 'Laravel — Routing', url: 'https://laravel.com/docs/routing' }] },
+        { title: 'Blade', desc: 'قوالب Laravel: layouts · sections · components. اتعلمها عشان تبني واجهات من غير تكرار.', time: 'أسبوع', links: [{ name: 'Laravel — Blade Templates', url: 'https://laravel.com/docs/blade' }] }
+      ] },
+      { title: 'قاعدة البيانات', note: 'أهم جزء في Laravel. Eloquent هو اللي بيخلي الشغل مع الداتابيز ممتع أو كابوس.', steps: [
+        { title: 'Migrations', desc: 'تعريف جداولك في كود، وتشغيلها على أي جهاز بنفس النتيجة. مفيش SQL يدوي في الإنتاج.', time: 'أسبوع', links: [{ name: 'Laravel — Migrations', url: 'https://laravel.com/docs/migrations' }] },
+        { title: 'Eloquent', desc: 'الموديلز والاستعلامات: find · where · create · update. وافهم N+1 عشان الأداء.', time: 'أسبوعين', links: [{ name: 'Laravel — Eloquent', url: 'https://laravel.com/docs/eloquent' }] },
+        { title: 'العلاقات', desc: 'hasMany · belongsTo · many-to-many. العلاقة الصح بتوفر استعلامات وتمنع أخطاء.', time: 'أسبوعين', links: [{ name: 'Laravel — Eloquent Relationships', url: 'https://laravel.com/docs/eloquent-relationships' }] }
+      ] },
+      { title: 'Auth والصلاحيات', note: 'المصادقة والصلاحيات هما أول حاجة بتتسأل في أي نظام حقيقي.', steps: [
+        { title: 'المصادقة', desc: 'تسجيل ودخول وخروج وجلسات. Laravel فيه بدايات جاهزة، بس لازم تفهم اللي بيحصل تحتها.', time: 'أسبوع', links: [{ name: 'Laravel — Authentication', url: 'https://laravel.com/docs/authentication' }] },
+        { title: 'الصلاحيات وSanctum', desc: 'Gates · Policies للصلاحيات، وSanctum للتوكنز والـ APIs.', time: 'أسبوع', links: [{ name: 'Laravel — Authorization', url: 'https://laravel.com/docs/authorization' }, { name: 'Laravel — Sanctum', url: 'https://laravel.com/docs/sanctum' }] }
+      ] },
+      { title: 'الـ APIs', note: 'معظم شغل Laravel اليوم APIs لتطبيقات موبايل أو واجهات منفصلة.', steps: [
+        { title: 'API resources والتحقق', desc: 'Resources لشكل الرد، وForm Requests للتحقق من المدخلات. أي حاجة جاية من المستخدم مش موثوقة.', time: 'أسبوعين', links: [{ name: 'Laravel — API Resources', url: 'https://laravel.com/docs/eloquent-resources' }, { name: 'Laravel — Validation', url: 'https://laravel.com/docs/validation' }] },
+        { title: 'الطوابير والمهام', desc: 'Queues للمهام البطيئة (إيميل، صور، تقارير) عشان الطلب ميتعلقش.', time: 'أسبوع', links: [{ name: 'Laravel — Queues', url: 'https://laravel.com/docs/queues' }] }
+      ] },
+      { title: 'الاختبار والنشر', note: 'الكود اللي مش متختبر بيبقى خوف مع كل تعديل.', steps: [
+        { title: 'الاختبارات', desc: 'Feature · Unit tests، واختبار الـ API بالكامل. ابدأ بأهم ٥ مسارات.', time: 'أسبوعين', links: [{ name: 'Laravel — Testing', url: 'https://laravel.com/docs/testing' }] },
+        { title: 'النشر', desc: 'السيرفر، متغيرات البيئة، والـ migrations وقت النشر. وجرّب rollback قبل ما تحتاجه.', time: 'أسبوع', links: [{ name: 'Laravel — Deployment', url: 'https://laravel.com/docs/deployment' }] }
+      ] },
+      { title: 'المشروع + الامتحان', note: 'المسار بيقفل بمشروع منشور وامتحان المجال.', steps: [
+        { title: 'مشروع كامل منشور', desc: 'تطبيق فيه مستخدمين وصلاحيات وجداول مترابطة وAPI، منشور بلينك، والكود على GitHub مع README.', time: 'شهر', links: [{ name: 'Laravel Docs', url: 'https://laravel.com/docs' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'Mastering Laravel — أكاديمية الزيرو', provider: 'Osama Elzero', url: 'https://elzero.org/category/mastering-laravel/', price: 'مجاني', cert: false, note: 'سلسلة عربية مجانية من الزيرو في Laravel، مرتبة على فصول — أشهر بداية عربية في المجال.', group: 'مجاني · عربي' },
+      { name: 'تطوير تطبيقات الويب باستخدام Laravel مع الزيرو', provider: 'البوصلة', url: 'https://elposla.com/course/elzero-laravel-development/', price: 'راجع الموقع', cert: false, note: 'نسخة منظمة على منصة البوصلة لكورس Laravel بالزيرو، السعر على الصفحة.', group: 'عربي' },
+      { name: 'Laravel in Arabic — شرح لارافل بالمشروع', provider: 'يوتيوب', url: 'https://www.youtube.com/playlist?list=PLCm7ZeRfGSP4NNEikwx3wUAskQHB3p-LK', price: 'مجاني', cert: false, note: 'بلاي ليست عربية كاملة بتبني مشروع متجر خطوة خطوة.', group: 'مجاني · عربي' },
+      { name: 'كورس Laravel — م. علي جمال', provider: 'TeraCourses', url: 'https://teracourses.com/ar/course/PHP-laravel-course2', price: 'راجع الموقع', cert: false, note: 'كورس عربي منظم على منصة TeraCourses، السعر على الصفحة.', group: 'عربي' },
+      { name: 'دورة Laravel من الصفر إلى API بالعربي', provider: 'مساقات', url: 'https://msaaqat.com/courses/652-laravel-mn-alsfr-al-bnaaa-api', price: 'راجع الموقع', cert: false, note: 'دورة عربية بتبني API كامل بـ Laravel من الصفر.', group: 'عربي' },
+      { name: 'Laravel Docs', provider: 'Laravel', url: 'https://laravel.com/docs', price: 'مجاني', cert: false, note: 'المرجع الرسمي، وفيه Laravel Bootcamp اللي بيبني تطبيق كامل.', group: 'مجاني' },
+      { name: 'Laracasts', provider: 'Laracasts', url: 'https://laracasts.com', price: 'مجاني جزئيًا', cert: false, note: 'أشهر منصة شروحات Laravel: سلسلة مجانية كبيرة والاشتراك بيدي الباقي.', group: 'مجاني' },
+      { name: 'PHP: The Right Way', provider: 'PHP community', url: 'https://phptherightway.com/', price: 'مجاني', cert: false, note: 'مرجع مجاني لأفضل ممارسات PHP الحديثة — يخليك تكتب PHP صح مش PHP قديمة.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'Laravel Best Practices', author: 'Alexey Mezenin', url: 'https://github.com/alexeymezenin/laravel-best-practices', note: 'قائمة ممارسات عملية في Laravel بمقارنة «غلط/صح» — مجانية ومحدثة، ومفيدة كمرجع يومي.', free: true }
+    ]
+  });
+
+  NEWFIELD({
+    id: 'aidev',
+    name: 'الذكاء الاصطناعي في التطوير',
+    en: 'AI-Assisted Development',
+    icon: 'spark',
+    tagline: 'تستخدم الـAI كمساعد شغل حقيقي: أدوات الكود، بناء واجهات، RAG · endpoints، واختبار الكود المولّد ومخاطره.',
+    level: 'بعد أساسيات البرمجة',
+    duration: 'من شهرين لـ ٤ شهور',
+    tools: ['json', 'calculator', 'datetime'],
+    templates: ['context-doc', 'api-spec', 'project-plan'],
+    outline: ['أدوات الكود', 'بناء واجهات بالـAI', 'RAG · endpoints', 'اختبار الكود المولّد ومخاطره', 'شغل منظم مع الـAI', 'المشروع'],
+    phases: [
+      { title: 'أدوات الكود', note: 'الـAI مش بديل عن الفهم. هو مسرّع للي فاهم، ومضاعف أخطاء للي مش فاهم.', steps: [
+        { title: 'Copilot · Cursor · Claude Code', desc: 'كل أداة ليها مكان: إكمال داخل المحرر، وكيل بيعدّل ملفات، وأداة طرفية. جرّب واحدة منهم على مشروع صغير.', time: 'أسبوع', links: [{ name: 'GitHub Copilot Docs', url: 'https://docs.github.com/en/copilot' }, { name: 'Cursor', url: 'https://cursor.com/' }, { name: 'Claude Code Docs', url: 'https://code.claude.com/docs/en/overview' }] },
+        { title: 'إزاي تكتب مهمة برمجية للـAI', desc: 'المهمة الواضحة: الملف، المطلوب، القيود، وشكل النتيجة. «صلّح الكود» مش مهمة، «ضيف تحقق من الإيميل في form التسجيل وارجع رسالة عربية» مهمة.', time: 'أسبوع', links: [{ name: 'Prompt Engineering Guide', url: 'https://www.promptingguide.ai/' }] },
+        { title: 'مراجعة الفرق (diff) قبل القبول', desc: 'اقرا كل سطر قبل ما تقبله. الـAI بيكتب كود مقنع وهو غلط. لو مش فاهم سطر، متقبلوش.', time: 'مستمر', links: [{ name: 'Google — How to do a code review', url: 'https://google.github.io/eng-practices/review/reviewer/' }] }
+      ] },
+      { title: 'بناء واجهات بالـAI', note: 'أسرع استخدام عملي: تحويل فكرة أو تصميم لواجهة شغالة — بشرط مراجعة الجودة.', steps: [
+        { title: 'من وصف لمكوّن', desc: 'اطلب مكوّن React/Flutter بمواصفات: العناصر، الحالات (فاضي/تحميل/خطأ)، والمقاسات. وبعدها عدّل بإيدك.', time: 'أسبوع', links: [{ name: 'React — Learn', url: 'https://react.dev/learn' }, { name: 'AI SDK by Vercel', url: 'https://ai-sdk.dev/docs/introduction' }] },
+        { title: 'حدود الجودة: إمكانية الوصول والتصميم', desc: 'الكود المولّد غالبًا ناقص: labels، تباين، أزرار بحجم كفاية، وحالات error. راجعهم بنفسك قبل التسليم.', time: 'أسبوع', links: [{ name: 'AI SDK Docs', url: 'https://ai-sdk.dev/docs/introduction' }] }
+      ] },
+      { title: 'RAG · endpoints', note: 'ده الجزء اللي بيحوّل الـAI من «شات» لميزة جوه منتجك.', steps: [
+        { title: 'Embeddings: تحويل النص لأرقام', desc: 'الـembedding بيمثل معنى النص كمتجه، والبحث بيبقى بالتشابه مش بالكلمة الحرفية. ده أساس أي RAG.', time: 'أسبوع', links: [{ name: 'OpenAI — Embeddings', url: 'https://developers.openai.com/api/docs/guides/embeddings' }, { name: 'Cohere — LLM University', url: 'https://cohere.com/llmu' }] },
+        { title: 'قاعدة بيانات متجهات', desc: 'خزّن المتجهات في Postgres (pgvector) أو خدمة مخصصة، وابحث فيها. Supabase بتديك الاتنين في مكان واحد.', time: 'أسبوعين', links: [{ name: 'Supabase — AI & Vectors', url: 'https://supabase.com/docs/guides/ai' }, { name: 'Pinecone — RAG', url: 'https://www.pinecone.io/learn/retrieval-augmented-generation/' }] },
+        { title: 'endpoint بيرجع إجابة من مستنداتك', desc: 'المستخدم يسأل → تدوّر على أقرب مقاطع → تبعتهم للموديل مع السؤال → ترجع إجابة بمصادر. جرّب تبنيها بـ AI SDK.', time: 'أسبوعين', links: [{ name: 'AI SDK Docs', url: 'https://ai-sdk.dev/docs/introduction' }, { name: 'mini-rag — مشروع تعليمي', url: 'https://github.com/bakrianoo/mini-rag' }] }
+      ] },
+      { title: 'اختبار الكود المولّد ومخاطره', note: 'أي كود من موديل بيتعامل معاه زي كود من غريب: بتراجعه وتختبره قبل ما تدخله.', steps: [
+        { title: 'اختبارات قبل الثقة', desc: 'اكتب اختبارات للحالات الحدية (فاضي، خطأ، مدخل غريب). الكود اللي بيشتغل في الحالة العادية بس مش كفاية.', time: 'أسبوع', links: [{ name: 'Google — Code review', url: 'https://google.github.io/eng-practices/review/reviewer/' }] },
+        { title: 'مخاطر تطبيقات LLM', desc: 'Prompt injection، تسريب بيانات، وصول لأدوات بأكثر من اللازم. OWASP Top 10 for LLM هي قائمة المخاطر اللي لازم تعرفها.', time: 'أسبوع', links: [{ name: 'OWASP — Top 10 for LLM Applications', url: 'https://owasp.org/projects/top-10-for-large-language-model-applications' }] },
+        { title: 'تسريب البيانات والهلاوس', desc: 'متتحطش مفاتيح أو بيانات مستخدمين في البرومبت، وخلي الموديل يقول «مش عارف» بدل ما يخترع. وحدد مصادر الإجابة.', time: 'أسبوع', links: [{ name: 'OWASP — LLM Top 10', url: 'https://owasp.org/projects/top-10-for-large-language-model-applications' }] }
+      ] },
+      { title: 'شغل منظم مع الـAI', note: 'الفرق بين واحد الـAI بيوفرله ساعات وواحد بيضيعله أيام هو التنظيم.', steps: [
+        { title: 'سياق المشروع وقواعد ثابتة', desc: 'ملف قواعد (conventions) ووصف معماري بسيط بتديه للأداة كل مرة: الستاك، الأسلوب، واللي ممنوع. ده بيقلل الردود العشوائية.', time: 'أسبوع', links: [{ name: 'Claude Code Docs', url: 'https://code.claude.com/docs/en/overview' }] },
+        { title: 'إمتى تسيبه وإمتى تتدخل', desc: 'المهمة الكبيرة قسّمها، والملفات الحساسة راجعها سطر سطر، ولما الأداة تلف في نفس المشكلة ارجع للوثائق.', time: 'مستمر', links: [{ name: 'Prompt Engineering Guide', url: 'https://www.promptingguide.ai/' }] }
+      ] },
+      { title: 'المشروع + الامتحان', note: 'المسار بيقفل بمشروع منشور وامتحان المجال.', steps: [
+        { title: 'مشروع: مساعد على مستنداتك', desc: 'ارفع مستندات (PDF/نصوص)، وابني endpoint بيرجع إجابة بمصادر، وواجهة صغيرة ليها، ومنشور بلينك — مع اختبارات وحماية للمفاتيح.', time: 'شهر', links: [{ name: 'AI SDK Docs', url: 'https://ai-sdk.dev/docs/introduction' }, { name: 'Supabase — AI', url: 'https://supabase.com/docs/guides/ai' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'من الصفر كيف تبني AI Agent', provider: 'يوتيوب', url: 'https://www.youtube.com/watch?v=Zha_WTPDckI', price: 'مجاني', cert: false, note: 'فيديو عربي عملي في بناء وكيل AI من الصفر — مدخل سريع للفكرة.', group: 'مجاني · عربي' },
+      { name: 'mini-rag — مشروع تعليمي خطوة بخطوة', provider: 'أحمد بكري (GitHub)', url: 'https://github.com/bakrianoo/mini-rag', price: 'مجاني', cert: false, note: 'مشروع عربي مفتوح بيبني RAG بخطوات واضحة — أفضل مرجع عملي عربي في الموضوع.', group: 'مجاني · عربي' },
+      { name: 'شرح نظام RAG بالعربي — من الصفر للاحتراف', provider: 'n8nar', url: 'https://n8nar.com/rag-tutorial/', price: 'مجاني', cert: false, note: 'شرح عربي مفصل لفكرة RAG وخطواتها ومكوناتها.', group: 'مجاني · عربي' },
+      { name: 'بناء تطبيق RAG من التجربة إلى التشغيل', provider: 'البوصلة', url: 'https://elposla.com/course/production-rag-applications/', price: 'راجع الموقع', cert: false, note: 'دورة عربية في تشغيل RAG في الإنتاج مش مجرد تجربة. السعر على الصفحة.', group: 'عربي' },
+      { name: 'GitHub Copilot Docs', provider: 'GitHub', url: 'https://docs.github.com/en/copilot', price: 'مجاني', cert: false, note: 'الدليل الرسمي لأداة الكود، من الإكمال للوكيل داخل المحرر.', group: 'مجاني' },
+      { name: 'AI SDK by Vercel', provider: 'Vercel', url: 'https://ai-sdk.dev/docs/introduction', price: 'مجاني', cert: false, note: 'بناء ميزات AI في تطبيقك: streaming، أدوات، وواجهات — بأمثلة كود جاهزة.', group: 'مجاني' },
+      { name: 'Pinecone — RAG Guide', provider: 'Pinecone', url: 'https://www.pinecone.io/learn/retrieval-augmented-generation/', price: 'مجاني', cert: false, note: 'شرح منظم لمكونات RAG: تقسيم المستندات، embeddings، والبحث.', group: 'مجاني' },
+      { name: 'OWASP Top 10 for LLM Applications', provider: 'OWASP', url: 'https://owasp.org/projects/top-10-for-large-language-model-applications', price: 'مجاني', cert: false, note: 'أهم ١٠ مخاطر في تطبيقات الـLLM — لازم قبل ما تنشر أي ميزة AI.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'AI Engineering', author: 'Chip Huyen', url: 'https://www.oreilly.com/library/view/ai-engineering/9781098166298/', note: 'بناء تطبيقات فوق موديلات جاهزة: التقييم، RAG، والكلفة والأداء. مدفوع.', free: false },
+      { title: 'AI-Powered Search', author: 'Trey Grainger, Doug Turnbull & Max Irwin', url: 'https://www.manning.com/books/ai-powered-search', note: 'البحث الذكي من الداخل: embeddings، ترتيب النتائج، وRAG — مدفوع، ومتقدم.', free: false }
+    ]
+  });
+
   /* --- الملخصات: نفس محتوى الكروت، بس نص حقيقي جوه الموقع --- */
   const SUMMARIES = {
  "langs": [
@@ -18005,7 +18465,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.__swAdded = true;
   var T = 'مكونات السويتش وأهم وظائف كل مكون';
   var items = [
-    ['منافذ الإيثرنت (Ethernet Ports)', 'المنافذ اللي بيتم توصيل الأجهزة بها. الأنواع: RJ-45 للكابل النحاسي، وSFP وSFP+ وSFP28 وQSFP+ للألياف والسرعات الأعلى.'],
+    ['منافذ الإيثرنت (Ethernet Ports)', 'المنافذ اللي بيتم توصيل الأجهزة بها. الأنواع: RJ-45 للكابل النحاسي، وSFP · SFP+ وSFP28 وQSFP+ للألياف والسرعات الأعلى.'],
     ['جدول عناوين الـ MAC (MAC Address Table / CAM)', 'جدول بيخزن عناوين الـ MAC ويربطها بالمنفذ المقابل لها، فالسويتش يعرف يبعت الفريم من أنهي منفذ من غير ما يسأل كل المنافذ.'],
     ['شريحة التبديل (Switching ASIC)', 'المعالج الرئيسي المسؤول عن عمليات الـ Switching بسرعة عالية: MAC Lookup، Forwarding، VLAN، ACL، QoS.'],
     ['الذاكرة المؤقتة (Buffer Memory)', 'مساحة تخزين مؤقتة للـ Frames وقت ازدحام الشبكة، عشان الفريمات متضيعش لو المنفذ مشغول لحظة.'],
@@ -19157,7 +19617,7 @@ window.VOLTHUB_DATA.quickRefs = {
     id: 'run-commands',
     kind: 'keys',
     title: 'أوامر Run',
-    sub: 'أوامر تكتبها في نافذة Run (Win + R). صحّحنا شرح البوستر: debug مش لعرض كارت الشاشة، وmsiexec مش معلومات عن ويندوز، وcliconfg خاصة بشبكة SQL Server. شيلنا icwscript وimgstart وTips.txt لأنهم مش أوامر ويندوز قياسية.',
+    sub: 'أوامر تكتبها في نافذة Run (Win + R). صحّحنا شرح البوستر: debug مش لعرض كارت الشاشة، وmsiexec مش معلومات عن ويندوز، وcliconfg خاصة بشبكة SQL Server. شيلنا icwscript · imgstart · Tips.txt لأنهم مش أوامر ويندوز قياسية.',
     cols: ['الأمر', 'اللي بيعمله'],
     rows: [
       ['dxdiag', 'تقرير كامل بمواصفات الجهاز وكارت الشاشة والصوت (DirectX Diagnostic)'],
@@ -19253,7 +19713,7 @@ window.VOLTHUB_DATA.quickRefs = {
       mk('Unique Coderz Academy', 1, '@UniqueCoderzAcademy', 'برمجة وتطوير', 'دروس ويب وNext.js وجافاسكريبت بالعربي.'),
       mk('Coder Shiyar — كودر شيار', 1, '@codershiyar', 'برمجة وتطوير', 'بايثون ودورات برمجة كاملة بالعربي للمبتدئين.'),
       mk('Clever Programmer', 0, '@CleverProgrammer', null, 'تعلم البرمجة عمليًا وبناء مشاريع ومسارات للمبتدئين.'),
-      mk('The Net Ninja', 0, '@NetNinja', null, 'سلسلات ويب طويلة منظمة: JS وReact وNode.'),
+      mk('The Net Ninja', 0, '@NetNinja', null, 'سلسلات ويب طويلة منظمة: JS · React · Node.'),
       mk('freeCodeCamp.org', 0, '@freecodecamp', null, 'كورسات كاملة مجانية بالمجان لكل تقنيات الويب والبيانات.')
     ],
     merchant: [
@@ -19352,13 +19812,13 @@ window.VOLTHUB_DATA.quickRefs = {
       'udemy.com: كورسات مدفوعة رخيصة في كل حاجة. coursera.org: كورسات جامعات بشهادة. edx.org: كورسات أكاديمية مجانية ومدفوعة. udacity.com: مسارات تقنية بمشاريع. online.stanford.edu: كورسات ستانفورد أونلاين. cybrary.it: مسارات أمن سيبراني معتمدة. sans.org: مراجع وأبحاث وقراءة SANS. w3schools.com: أساسيات الويب والبرمجة (الصح .com مش .co).',
       [[ 'udemy', 'https://www.udemy.com' ], [ 'Coursera', 'https://www.coursera.org' ], [ 'edX', 'https://www.edx.org' ], [ 'Udacity', 'https://www.udacity.com' ], [ 'Stanford Online', 'https://online.stanford.edu' ], [ 'Cybrary', 'https://www.cybrary.it' ], [ 'SANS', 'https://www.sans.org' ], [ 'W3Schools', 'https://www.w3schools.com' ]]],
     ['تطبيقات موبايل',
-      'تطبيقات بتذاكر منها على الموبايل: Learn Cybersecurity وLearn Hacking (محتوى تعليمي مبسط للمبتدئين)، Cybrary (نسخة الموبايل من المنصة)، Ethical Hacking University (شرح مفاهيم الاختبار الأخلاقي)، HackerX (دروس وتمارين قصيرة)، Learn Kali Linux (أساسيات كالي لينكس). دي مصادر مراجعة وتعلم بس — الاختبار الحقيقي بيبقى على جهاز.',
+      'تطبيقات بتذاكر منها على الموبايل: Learn Cybersecurity · Learn Hacking (محتوى تعليمي مبسط للمبتدئين)، Cybrary (نسخة الموبايل من المنصة)، Ethical Hacking University (شرح مفاهيم الاختبار الأخلاقي)، HackerX (دروس وتمارين قصيرة)، Learn Kali Linux (أساسيات كالي لينكس). دي مصادر مراجعة وتعلم بس — الاختبار الحقيقي بيبقى على جهاز.',
       []],
     ['منصات تدريب عملي',
       'Cybrary: مسارات ودروس نظرية. TryHackMe (الاسم الصح، مش RealTryHackMe): غرف تعليمية موجهة خطوة بخطوة، أحسن بداية. TCM Security (tcm-sec.com): كورسات بنتست عملية وشهادات. OverTheWire: ألعاب حرب Bandit وغيرها لتعلم لينكس والأمن. Hack The Box: ماكينات وتحديات بمستوى أصعب. PentesterLab: تمارين اختبار اختراق تطبيقات الويب بمراجعة كود. Root-Me: تحديات متدرجة بالفرنسي والإنجليزي. LetsDefend: تدريب الفريق الأزرق (تحليل تنبيهات وسجلات). Vulnmachines: مختبرات ثغرات جاهزة.',
       [[ 'TryHackMe', 'https://tryhackme.com' ], [ 'TCM Security', 'https://tcm-sec.com' ], [ 'OverTheWire', 'https://overthewire.org/wargames/' ], [ 'Hack The Box', 'https://www.hackthebox.com' ], [ 'PentesterLab', 'https://pentesterlab.com' ], [ 'Root-Me', 'https://www.root-me.org' ], [ 'LetsDefend', 'https://letsdefend.io' ], [ 'Vulnmachines', 'https://www.vulnmachines.com' ]]],
     ['إزاي تختار من القائمة',
-      'الترتيب اللي بيفرق: تبدأ بـ Professor Messer أو Cyberspatial للأساسيات، بعدين TryHackMe للتمرين الموجه، وبعدها OverTheWire للينكس. لما تحس إنك مستعد: Hack The Box وPentesterLab للتحدي الحقيقي. LetsDefend لو هدفك الفريق الأزرق (SOC) مش الاختراق. ومتشتريش كورس مدفوع قبل ما تخلص مسار مجاني كامل — الفرق مش في المحتوى، في الالتزام.']
+      'الترتيب اللي بيفرق: تبدأ بـ Professor Messer أو Cyberspatial للأساسيات، بعدين TryHackMe للتمرين الموجه، وبعدها OverTheWire للينكس. لما تحس إنك مستعد: Hack The Box · PentesterLab للتحدي الحقيقي. LetsDefend لو هدفك الفريق الأزرق (SOC) مش الاختراق. ومتشتريش كورس مدفوع قبل ما تخلص مسار مجاني كامل — الفرق مش في المحتوى، في الالتزام.']
   ];
   var steps = items.map(function (it, si) {
     return { title: it[0], desc: it[1], time: 'مرجع', links: it[2] || [],
@@ -19840,7 +20300,7 @@ window.VOLTHUB_DATA.quickRefs = {
       'رسالة الخطأ خريطة للنظام من جوه: المفروض تقول للمستخدم يعمل إيه وتقول للمهاجم ولا حاجة. الردود تكون عامة مع correlation id والتفاصيل في اللوج بس، وممنوع stack trace أو أجزاء SQL أو مسارات ملفات أو أسماء سيرفرات داخلية، وأي فحص صلاحيات فاشل يقفل الطلب مش يكمل، والكتابة الفاشلة بترجع (rollback) مش بتسيب حالة ناقصة.',
       'assets/security/card-09.png'],
     ['10 SECURITY HEADERS & TRANSPORT',
-      'اقفل القناة والرد: HTTPS في كل حاجة مع HSTS، وكوكيز الجلسة بـSecure وHttpOnly وSameSite، وCSP بيمنع السكربت الإنلاين والطرف التالت. ضيف X-Content-Type-Options وX-Frame-Options (أو frame-ancestors) وReferrer-Policy وPermissions-Policy، وشيل أي CORS wildcard بيوصل لنقاط محتاجة تسجيل دخول.',
+      'اقفل القناة والرد: HTTPS في كل حاجة مع HSTS، وكوكيز الجلسة بـSecure · HttpOnly · SameSite، وCSP بيمنع السكربت الإنلاين والطرف التالت. ضيف X-Content-Type-Options · X-Frame-Options (أو frame-ancestors) وReferrer-Policy · Permissions-Policy، وشيل أي CORS wildcard بيوصل لنقاط محتاجة تسجيل دخول.',
       'assets/security/card-10.png']
   ];
   var steps = cards.map(function (c, si) {
@@ -20416,7 +20876,7 @@ window.VOLTHUB_DATA.quickRefs = {
     add('student', { name: 'OpenLearn — كورسات جامعة Open University', provider: 'The Open University', url: 'https://www.open.edu/openlearn/', price: 'مجاني', cert: 'وسام', note: 'كل حاجة على OpenLearn مجانية: كورسات في مواد كتير، وأغلبها بيطلع ببادج رقمي أو إفادة مشاركة مجانية.', group: 'مجاني' });
     add('student', { name: 'Saylor Academy — كورسات جامعية بدون رسوم', provider: 'Saylor Academy', url: 'https://www.saylor.org/', price: 'مجاني', cert: false, note: 'كورسات جامعية مجانية بالكامل وبتذاكرها في وقتك من غير رسوم دراسية — بتفيدك لو عايز تبني أساس أكاديمي في موضوع مش في منهجك.', group: 'مجاني' });
     add('student', { name: 'GitHub Student Developer Pack', provider: 'GitHub Education', url: 'https://education.github.com/pack', price: 'مجاني', cert: false, note: 'باقة أدوات وخطط مدفوعة من شركات كتير بتتحول مجانية للطلبة، بشرط إثبات إنك طالب (بريد جامعي أو إثبات تسجيل).', group: 'مجاني' });
-    add('student', { name: 'JetBrains Student Pack — أدوات JetBrains مجانًا للطلبة', provider: 'JetBrains', url: 'https://www.jetbrains.com/academy/student-pack/', price: 'مجاني', cert: false, note: 'تراخيص مجانية للطلبة على IntelliJ وPyCharm وWebStorm وغيرهم، بتتفعّل بالبريد الجامعي أو إثبات تسجيل.', group: 'مجاني' });
+    add('student', { name: 'JetBrains Student Pack — أدوات JetBrains مجانًا للطلبة', provider: 'JetBrains', url: 'https://www.jetbrains.com/academy/student-pack/', price: 'مجاني', cert: false, note: 'تراخيص مجانية للطلبة على IntelliJ · PyCharm · WebStorm وغيرهم، بتتفعّل بالبريد الجامعي أو إثبات تسجيل.', group: 'مجاني' });
     add('student', { name: 'Azure for Students — رصيد وخدمات مجانية للطلبة', provider: 'Microsoft', url: 'https://azure.microsoft.com/en-us/free/students', price: 'مجاني', cert: false, note: 'رصيد مجاني في Azure وخدمات مجانية دايمة، بيتفعّل ببريد الجامعة — مفيد لو عايز تستضيف مشروع أو تجرب خدمات سحابية.', group: 'مجاني' });
     add('student', { name: 'Canva for Education — Canva مجانًا للفصل والطلبة', provider: 'Canva', url: 'https://www.canva.com/education/', price: 'مجاني', cert: false, note: 'مجاني ١٠٠٪ لمدرسي المرحلة الأساسية والثانوية وطلبتهم والمدارس المؤهلة: أدوات تصميم كاملة وقوالب دروس وسبورات تفاعلية.', group: 'مجاني' });
     add('student', { name: 'Open Yale Courses — كورسات ييل مجانية', provider: 'Yale University', url: 'https://oyc.yale.edu/', price: 'مجاني', cert: false, note: 'كورسات تمهيدية من جامعة ييل بمحاضرات ومواد كاملة، متاحة مجانًا وبمفتوح للكل.', group: 'مجاني' });
@@ -20431,21 +20891,21 @@ window.VOLTHUB_DATA.quickRefs = {
     add('uiux', { name: 'Excalidraw — سبورة رسم سريعة', provider: 'Excalidraw', url: 'https://excalidraw.com/', price: 'مجاني', cert: false, note: 'سبورة أونلاين للرسم والشرح، من غير تسجيل ولا تحميل — أسرع طريقة ترسم فكرة أو workflow وتشاركها بلينك.', group: 'أدوات' });
     add('freelance', { name: 'Forage — محاكاة شغل من شركات حقيقية', provider: 'Forage', url: 'https://www.theforage.com/', price: 'مجاني', cert: false, note: 'محاكاة لمهام شغل حقيقية (مالية، تحليل بيانات، تسويق…) من شركات كبيرة، مجانية ١٠٠٪ وبمجهودك وفي وقتك، وفيه حاجة بتعرضها في الآخر.', group: 'مجاني' });
     add('programming', { name: 'Visual Studio Code — محرر الكود', provider: 'Microsoft', url: 'https://code.visualstudio.com/', price: 'مجاني', cert: false, note: 'محرر الكود الأكتر استخدامًا: إضافات لكل لغة، وتيرمنال مدمج، وديبج — مجاني على ويندوز وماك ولينكس.', group: 'أدوات' });
-    add('office', { name: 'LibreOffice — حزمة أوفيس مجانية', provider: 'The Document Foundation', url: 'https://www.libreoffice.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'بديل مجاني ومفتوح المصدر لـ Word وExcel وPowerPoint: Writer وCalc وImpress، بيفتح ملفات الأوفيس وبيصدّر PDF.', group: 'أدوات مفتوحة المصدر' });
+    add('office', { name: 'LibreOffice — حزمة أوفيس مجانية', provider: 'The Document Foundation', url: 'https://www.libreoffice.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'بديل مجاني ومفتوح المصدر لـ Word · Excel · PowerPoint: Writer · Calc · Impress، بيفتح ملفات الأوفيس وبيصدّر PDF.', group: 'أدوات مفتوحة المصدر' });
     add('office', { name: '7-Zip — ضغط وفك الملفات', provider: '7-Zip', url: 'https://www.7-zip.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج ضغط مجاني ومفتوح المصدر بيدعم ZIP و7z وفك RAR، وبيشتغل على ويندوز — بديل خفيف للبرامج المدفوعة.', group: 'أدوات مفتوحة المصدر' });
     add('office', { name: 'ShareX — تصوير الشاشة والتسجيل', provider: 'ShareX', url: 'https://getsharex.com/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج ويندوز مجاني ومفتوح المصدر لتصوير الشاشة وتسجيلها ورفع الملفات — بيغطي أغلب اللي محتاجه في شرح أو تسليم شغل.', group: 'أدوات مفتوحة المصدر' });
-    add('office', { name: 'SumatraPDF — قارئ PDF خفيف', provider: 'SumatraPDF', url: 'https://www.sumatrapdfreader.org/free-pdf-reader', price: 'مجاني · مفتوح المصدر', cert: false, note: 'قارئ PDF وeBook مجاني ومفتوح المصدر، خفيف وسريع وبدون إعلانات ولا اشتراك.', group: 'أدوات مفتوحة المصدر' });
+    add('office', { name: 'SumatraPDF — قارئ PDF خفيف', provider: 'SumatraPDF', url: 'https://www.sumatrapdfreader.org/free-pdf-reader', price: 'مجاني · مفتوح المصدر', cert: false, note: 'قارئ PDF · eBook مجاني ومفتوح المصدر، خفيف وسريع وبدون إعلانات ولا اشتراك.', group: 'أدوات مفتوحة المصدر' });
     add('office', { name: 'Thunderbird — بريد إلكتروني على جهازك', provider: 'Mozilla', url: 'https://www.thunderbird.net/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج بريد مجاني ومفتوح المصدر من Mozilla: حسابات متعددة وتقويم ومهام، من غير إعلانات في بريدك.', group: 'أدوات مفتوحة المصدر' });
     add('office', { name: 'VLC — مشغّل وسائط لكل الصيغ', provider: 'VideoLAN', url: 'https://www.videolan.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'مشغّل فيديو وصوت مجاني بيفتح كل الصيغ تقريبًا على أي نظام، وبيشتغل من غير ما تنزّل كوديكات.', group: 'أدوات مفتوحة المصدر' });
     add('office', { name: 'Notepad++ — محرر نصوص للأكواد', provider: 'Notepad++', url: 'https://notepad-plus-plus.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'محرر نصوص مجاني ومفتوح المصدر لويندوز، بتمييز ألوان لأكتر من لغة برمجة وبحث في الملفات — خفيف وسريع.', group: 'أدوات مفتوحة المصدر' });
-    add('office', { name: 'ONLYOFFICE Desktop Editors — حزمة أوفيس مجانية', provider: 'ONLYOFFICE', url: 'https://www.onlyoffice.com/', price: 'مجاني', cert: false, note: 'حزمة مكتبية مجانية على ويندوز وماك ولينكس، بتفتح وتعدّل ملفات Word وExcel وPowerPoint وتصدّر PDF.', group: 'أدوات' });
+    add('office', { name: 'ONLYOFFICE Desktop Editors — حزمة أوفيس مجانية', provider: 'ONLYOFFICE', url: 'https://www.onlyoffice.com/', price: 'مجاني', cert: false, note: 'حزمة مكتبية مجانية على ويندوز وماك ولينكس، بتفتح وتعدّل ملفات Word · Excel · PowerPoint وتصدّر PDF.', group: 'أدوات' });
     add('office', { name: 'PDF24 Tools — أدوات PDF أونلاين', provider: 'PDF24', url: 'https://tools.pdf24.org/en/', price: 'مجاني', cert: false, note: 'مجموعة أدوات PDF مجانية في المتصفح: دمج وتقسيم وضغط وتحويل وOCR، من غير تسجيل.', group: 'أدوات' });
-    add('office', { name: 'FreeOffice — حزمة أوفيس مجانية', provider: 'SoftMaker', url: 'https://www.freeoffice.com/en/', price: 'مجاني', cert: false, note: 'حزمة مكتبية مجانية على ويندوز ولينكس وماك: Texts وPlanmaker وPresentations، وبتفتح ملفات الأوفيس وتصدّر PDF.', group: 'أدوات' });
+    add('office', { name: 'FreeOffice — حزمة أوفيس مجانية', provider: 'SoftMaker', url: 'https://www.freeoffice.com/en/', price: 'مجاني', cert: false, note: 'حزمة مكتبية مجانية على ويندوز ولينكس وماك: Texts · Planmaker · Presentations، وبتفتح ملفات الأوفيس وتصدّر PDF.', group: 'أدوات' });
     add('graphic', { name: 'Photopea — محرر صور في المتصفح', provider: 'Photopea', url: 'https://www.photopea.com/', price: 'مجاني', cert: false, note: 'محرر صور شبه Photoshop بيشتغل في المتصفح وبيعمل فتح لملفات PSD، من غير تحميل ولا تسجيل.', group: 'أدوات' });
     add('graphic', { name: 'Inkscape — رسم فيكتور مجاني', provider: 'Inkscape', url: 'https://inkscape.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج فيكتور مجاني ومفتوح المصدر للشعارات والرسومات والـ SVG، بديل للرسوم المتجهة في Illustrator.', group: 'أدوات مفتوحة المصدر' });
     add('drawing', { name: 'Krita — رسم وديجيتال آرت', provider: 'Krita Foundation', url: 'https://krita.org/en/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج رسم وديجيتال آرت مجاني ومفتوح المصدر، بفرش مخصصة وأدوات أنيميشن — بيستخدمه رسامين محترفين فعلًا.', group: 'أدوات مفتوحة المصدر' });
     add('drawing', { name: 'Pencil2D — أنيميشن 2D مجاني', provider: 'Pencil2D', url: 'https://www.pencil2d.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج أنيميشن 2D مجاني ومفتوح المصدر، بيشتغل على ويندوز وماك ولينكس، ومبني على الرسم إطار بإطار.', group: 'أدوات مفتوحة المصدر' });
-    add('drawing', { name: 'Piskel — محرر بكسل آرت أونلاين', provider: 'Piskel', url: 'https://www.piskelapp.com/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'محرر بكسل آرت وسبرايت مجاني في المتصفح، وبيعمل تصدير GIF وPNG — مناسب لألعاب 2D.', group: 'أدوات مفتوحة المصدر' });
+    add('drawing', { name: 'Piskel — محرر بكسل آرت أونلاين', provider: 'Piskel', url: 'https://www.piskelapp.com/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'محرر بكسل آرت وسبرايت مجاني في المتصفح، وبيعمل تصدير GIF · PNG — مناسب لألعاب 2D.', group: 'أدوات مفتوحة المصدر' });
     add('drawing', { name: 'OpenToonz — أنيميشن 2D احترافي', provider: 'OpenToonz', url: 'https://opentoonz.github.io/e/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج أنيميشن 2D مفتوح المصدر، مجاني للاستخدام الشخصي والتجاري — النسخة اللي اتطوّرت منها نسخة الأستوديوهات.', group: 'أدوات مفتوحة المصدر' });
     add('drawing', { name: 'Synfig Studio — أنيميشن فيكتور', provider: 'Synfig', url: 'https://www.synfig.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج أنيميشن 2D مفتوح المصدر يعتمد على الفيكتور، مناسب للأنيميشن والموشن برسم نقي بدون بكسلة.', group: 'أدوات مفتوحة المصدر' });
     add('drawing', { name: 'Ctrl+Paint — تعلّم الرسم الرقمي مجانًا', provider: 'Ctrl+Paint', url: 'https://www.ctrlpaint.com/', price: 'مجاني', cert: false, note: 'مكتبة فيديوهات مجانية لتعلّم الرسم الرقمي من الأساسيات، بدروس قصيرة من غير اشتراك.', group: 'مجاني' });
@@ -21084,7 +21544,7 @@ window.VOLTHUB_DATA.library = {
           title: 'الفهارس والأداء',
           panels: [
             P('Database Indexing', 'الفهرسة',
-              'الفهرس هيكل إضافي بيخلي البحث بالعمود سريع بدل ما يمر على كل الصفوف (full scan). بياخد مساحة وبيبّطئ الكتابة شوية، فبتضيفه على الأعمدة اللي بتستعملها في WHERE وJOIN وORDER BY.',
+              'الفهرس هيكل إضافي بيخلي البحث بالعمود سريع بدل ما يمر على كل الصفوف (full scan). بياخد مساحة وبيبّطئ الكتابة شوية، فبتضيفه على الأعمدة اللي بتستعملها في WHERE · JOIN · ORDER BY.',
               'جدول عليه مليون مستخدم: البحث بـ `WHERE email = ?` من غير فهرس ثواني، ومع فهرس milliseconds.'),
             P('N+1 Queries', 'مشكلة الاستعلامات المتكررة',
               'لما تجيب قايمة من 100 صف وتعمل لكل صف استعلام لوحده، فتبقى 101 استعلام بدل 2. الحل: join أو استعلام واحد بـ `IN` أو تحميل مسبق (eager loading).',
@@ -21295,7 +21755,7 @@ window.VOLTHUB_DATA.library = {
           panels: [
             P('Environment Variables', 'متغيرات البيئة',
               'إعدادات بتختلف بين البيئات (مفاتيح، روابط داتابيز، مفاتيح API) بتتقرأ من البيئة مش من الكود. الملف اللي فيه القيم الحقيقية ما يترفعش على Git.',
-              'نفس الكود بيشتغل على staging وproduction والفرق بس في `.env`.'),
+              'نفس الكود بيشتغل على staging · production والفرق بس في `.env`.'),
             P('Concurrency', 'التزامن',
               'تنفيذ أكتر من مهمة في نفس الوقت — إما توازي حقيقي (threads/processes) أو تبديل بين مهام (async). المسابقة على موارد مشتركة هي مصدر معظم أخطاء التزامن.',
               'سيرفر بيخدم 100 طلب في نفس الوقت لازم يبقى آمن على العدادات والملفات المشتركة.'),
