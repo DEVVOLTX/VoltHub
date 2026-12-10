@@ -21859,3 +21859,24 @@ window.VOLTHUB_DATA.library = {
 })();
 
 })();
+
+/* ===== إضافة: مرحلة «تخطي الحماية (Bypass)» — مجال الأمن السيبراني =====
+   بتتزاد في آخر مراحل المجال (مش في النص) عشان مؤشرات المراحل والخطوات
+   المحفوظة عند المستخدمين (cyber:pi:si) ما تتزحلقش، وكل اللينكات اتفتحت
+   واتأكد منها ١٠ ديسمبر ٢٠٢٦. النطاق ويب بس. */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f) return;
+  if (!f.phases) f.phases = [];
+  if (f.phases.some(function (p) { return p && p.title === 'تخطي الحماية (Bypass)'; })) return;
+  f.phases.push({"title": "تخطي الحماية (Bypass)", "note": "تخطي الحماية مش استغلال ثغرة جديدة، ده تجاوز آلية موجودة بالفعل: فلتر، صلاحية، مصادقة، أو حد طلبات. اللي بيفرق بين تقرير قوي وتقرير ضعيف إنك تقول الآلية اللي اتخطّت وإزاي تتسد. المرحلة دي متقدمة — الأحسن تيجي بعد أمن تطبيقات الويب.", "steps": [{"title": "الفكرة: تجاوز آلية مش اكتشاف ثغرة", "desc": "تخطي الحماية مش استغلال ثغرة جديدة — ده تجاوز آلية موجودة بالفعل. أول حاجة في أي تست: إيه الآلية اللي المفروض تمنعك؟ لو عرفتها تعرف تختبر تخطيها. النطاق هنا ويب بس: فلاتر، صلاحيات، مصادقة، وحدود طلبات.", "time": "أسبوع", "links": [{"name": "Access control vulnerabilities — PortSwigger", "url": "https://portswigger.net/web-security/access-control"}, {"name": "OWASP WSTG: Authorization Testing", "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/README"}]}, {"title": "تخطي فلاتر المدخلات و WAF", "desc": "encoding مختلف، تغيير حالة الحروف، تعليقات جوه الـ payload، وتقسيمه على أكتر من مكان. الدفاع: تحقق مركزي على السيرفر، ترميز للمخرجات، وallowlist بدل blocklist.", "time": "٢ أسابيع", "links": [{"name": "Obfuscating attacks using encodings — PortSwigger", "url": "https://portswigger.net/web-security/essential-skills/obfuscating-attacks-using-encodings"}, {"name": "OWASP Input Validation Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"}]}, {"title": "تخطي التحكم في الوصول", "desc": "تعديل المسار مباشرة، IDOR (تبديل id بواحد تاني)، و mass assignment (تبعت حقل مش المفروض يتبعت زي is_admin). الدفاع: فحص الصلاحية على السيرفر لكل طلب، مش في الواجهة.", "time": "٢ أسابيع", "links": [{"name": "IDOR — PortSwigger", "url": "https://portswigger.net/web-security/access-control/idor"}, {"name": "OWASP Authorization Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"}]}, {"title": "تخطي المصادقة (2FA و OTP)", "desc": "تخطي خطوة التحقق التانية، أو مسار استعادة كلمة السر. الدفاع: حدود على المحاولات، انتهاء صلاحية للكود، وربط الجلسة بالجهاز.", "time": "أسبوعين", "links": [{"name": "Authentication — PortSwigger", "url": "https://portswigger.net/web-security/authentication"}, {"name": "OWASP WSTG: Authentication Testing", "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/04-Authentication_Testing/README"}]}, {"title": "تخطي حدود الطلبات (Rate limit)", "desc": "تلف حول الحد بـ IP تاني، header مزوّر، أو تقسيم المحاولات. الدفاع: حدود على السيرفر لكل حساب ولكل IP، ومراقبة للسلوك الغريب.", "time": "أسبوع", "links": [{"name": "Lab: broken brute-force protection — PortSwigger", "url": "https://portswigger.net/web-security/authentication/password-based/lab-broken-brute-force-protection-multiple-credentials-per-request"}, {"name": "HackTricks: Web vulnerabilities methodology", "url": "https://book.hacktricks.wiki/en/pentesting-web/web-vulnerabilities-methodology.html"}]}]});
+  var pi = f.phases.length - 1;
+  f.phases[pi].steps.forEach(function (st, si) {
+    st.id = 'cyber:' + pi + ':' + si;
+    st.fieldId = 'cyber';
+    st.phaseTitle = f.phases[pi].title;
+    st.phaseIndex = pi;
+    st.order = pi * 100 + si;
+  });
+})();
