@@ -3215,18 +3215,18 @@
     btn.dataset.wired = '1';
     const items = () => Array.from(box.querySelectorAll('a'));
 
+    /* setOpen بتلمس منيو «المزيد» بس. أي عنصر تاني (زي #navDD بتاع
+       «المسارات») مش من حقها تقفله — ده كان بيخلي زرار «المسارات» يفتح
+       ويقفل في نفس الضغطة. */
     const setOpen = (on, focusFirst) => {
       box.hidden = !on;
       btn.setAttribute('aria-expanded', on ? 'true' : 'false');
       if (on && focusFirst) { const f = items()[0]; if (f) f.focus(); }
-      if (!on) {
-        const dd = document.getElementById('navDD');
-        if (dd) dd.hidden = true;
-      }
     };
 
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
+    /* من غير stopPropagation: سيبه يوصل لليستنر بتاع «المسارات» على
+       document، وهو اللي بيقفل #navDD لما تضغط برّه. */
+    btn.addEventListener('click', () => {
       setOpen(box.hidden, false);
     });
     btn.addEventListener('keydown', (e) => {
@@ -3249,9 +3249,12 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !box.hidden) { setOpen(false); btn.focus(); }
     });
-    /* لو «المسارات» اتفتحت، نقفل «المزيد» */
+    /* لو «المسارات» اتفتحت، نقفل «المزيد» بس — من غير ما نلمس #navDD */
     const menuBtn = document.getElementById('navMenuBtn');
-    if (menuBtn) menuBtn.addEventListener('click', () => { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); });
+    if (menuBtn) menuBtn.addEventListener('click', () => {
+      box.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    });
   }
 
   function buildNavMenu() {
