@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VoltHub ⚡ Playground — جرّب كودك في المتصفح</title>
+<title>محرر · VoltHub — جرّب كودك في المتصفح</title>
 <meta name="description" content="بيئة تجربة كود جوه VoltHub: HTML و CSS و JS، معاينة حية، وكونسول بيوريك النتيجة والأخطاء.">
 <meta name="theme-color" content="#06040f">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -156,6 +156,30 @@
     .btn{flex:1;justify-content:center}
     .btn .kbd{display:none}
   }
+  .langbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+  .langbar label{font-size:.82rem;font-weight:800;color:var(--muted-2)}
+  .langbar select{
+    font:inherit;font-size:.85rem;font-weight:700;color:var(--text);
+    background:#140d33;border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:190px;
+  }
+  .langbar select:focus{outline:none;border-color:rgba(167,139,250,.6);box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+  .langhint{font-size:.78rem;color:var(--muted-2);line-height:1.7}
+  .single{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px}
+  .single[hidden]{display:none}
+  body.lang-mode .editors{display:none}
+  body.lang-mode #previewCard{display:none}
+  body.lang-mode .bottom{grid-template-columns:1fr}
+  .pane textarea#edCode{min-height:320px}
+  .pane.stdin textarea{min-height:120px}
+  .btn[disabled]{opacity:.65;cursor:progress}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.35);
+    border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-inline-end:6px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (max-width:820px){
+    .single{grid-template-columns:1fr}
+    .langbar select{min-width:0;width:100%}
+    .langhint{width:100%}
+  }
 </style>
 </head>
 <body>
@@ -163,7 +187,7 @@
 
   <div class="bar">
     <a class="brand" href="index.html"><span class="mark">⚡</span><b>Volt<span class="hub">Hub</span></b></a>
-    <span class="sub">Playground</span>
+    <span class="sub">محرر</span>
     <span class="spacer"></span>
     <a class="back" href="index.html">رجوع للموقع</a>
   </div>
@@ -177,6 +201,23 @@
       <button class="btn primary" id="runBtn" type="button">▶ شغّل <span class="kbd">Ctrl+Enter</span></button>
       <button class="btn" id="saveBtn" type="button">احفظ</button>
       <button class="btn ghost" id="resetBtn" type="button">نظّف</button>
+    </div>
+  </div>
+
+  <div class="langbar">
+    <label for="langSel">اللغة</label>
+    <select id="langSel" aria-label="اختار لغة التشغيل"></select>
+    <span class="langhint" id="langHint">HTML/CSS/JS بيشتغلوا محلي في المتصفح — من غير نت.</span>
+  </div>
+
+  <div class="single" id="singlePane" hidden>
+    <div class="pane code">
+      <div class="pane-top"><span class="dot"></span><span class="name" id="codeName">Python</span><span class="tag">main</span></div>
+      <textarea id="edCode" spellcheck="false" aria-label="محرر الكود"></textarea>
+    </div>
+    <div class="pane stdin">
+      <div class="pane-top"><span class="dot"></span><span class="name">stdin</span><span class="tag">اختياري</span></div>
+      <textarea id="edStdin" spellcheck="false" aria-label="مدخلات البرنامج" placeholder="لو البرنامج بياخد input، اكتبه هنا سطر ورا سطر"></textarea>
     </div>
   </div>
 
@@ -196,7 +237,7 @@
   </div>
 
   <div class="bottom">
-    <div class="card">
+    <div class="card" id="previewCard">
       <div class="card-top">
         <span class="name">المعاينة</span>
         <span class="status" id="status">لسه ما شغّلتش</span>
@@ -224,9 +265,50 @@
   'use strict';
 
   var KEY = 'vh.playground.v1';
+  var KEY_LANG = 'vh.pg.lang.v1';
+
+  /* ============================================================
+     اللغات: HTML/CSS/JS بيشتغلوا محلي في المتصفح (أوفلاين).
+     أي لغة تانية بتتنفّذ أونلاين على Wandbox (مفيش مفاتيح ولا سيرفر)،
+     وكل لغة ليها حفظ لوحدها في localStorage.
+     ============================================================ */
+  var LANGS = [
+    { id: 'web', label: 'الويب: HTML / CSS / JS', local: true },
+    { id: 'python', label: 'Python', compiler: 'cpython-3.12.16',
+      sample: '# اكتب كود بايثون هنا\nname = input()\nprint("أهلاً يا " + name)\nprint(2 + 3)' },
+    { id: 'c', label: 'C', compiler: 'gcc-13.2.0-c',
+      sample: '#include <stdio.h>\n\nint main(void) {\n    printf("أهلاً من C\\n");\n    return 0;\n}' },
+    { id: 'cpp', label: 'C++', compiler: 'gcc-13.2.0',
+      sample: '#include <iostream>\n\nint main() {\n    std::cout << "أهلاً من C++" << std::endl;\n    return 0;\n}' },
+    { id: 'java', label: 'Java', compiler: 'openjdk-jdk-22+36',
+      sample: 'class Main {\n    public static void main(String[] args) {\n        System.out.println("أهلاً من Java");\n    }\n}' },
+    { id: 'js', label: 'JavaScript (Node)', compiler: 'nodejs-20.17.0',
+      sample: 'const nums = [1, 2, 3, 4];\nconsole.log("المجموع:", nums.reduce((a, b) => a + b, 0));' },
+    { id: 'ts', label: 'TypeScript', compiler: 'typescript-5.6.2',
+      sample: 'const greet = (name: string): string => `أهلاً يا ${name}`;\nconsole.log(greet("VoltHub"));' },
+    { id: 'csharp', label: 'C#', compiler: 'mono-6.12.0.199',
+      sample: 'using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("أهلاً من C#");\n    }\n}' },
+    { id: 'go', label: 'Go', compiler: 'go-1.22.8',
+      sample: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tfmt.Println("أهلاً من Go")\n}' },
+    { id: 'rust', label: 'Rust', compiler: 'rust-1.100.0',
+      sample: 'fn main() {\n    println!("أهلاً من Rust");\n}' },
+    { id: 'php', label: 'PHP', compiler: 'php-8.3.12',
+      sample: '<?php\necho "أهلاً من PHP\\n";\necho 7 * 6;' },
+    { id: 'ruby', label: 'Ruby', compiler: 'ruby-3.4.9',
+      sample: 'puts "أهلاً من Ruby"\nputs (1..5).sum' },
+    { id: 'sql', label: 'SQL (SQLite)', compiler: 'sqlite-3.46.1',
+      sample: 'CREATE TABLE students(name TEXT, grade INTEGER);\nINSERT INTO students VALUES ("مريم", 95), ("كريم", 88);\nSELECT name, grade FROM students ORDER BY grade DESC;' },
+    { id: 'bash', label: 'Bash', compiler: 'bash',
+      sample: 'echo "أهلاً من Bash"\nfor i in 1 2 3; do echo "سطر $i"; done' },
+    { id: 'lua', label: 'Lua', compiler: 'lua-5.4.7',
+      sample: 'print("أهلاً من Lua")\nprint(10 * 4)' }
+  ];
+  var LANG_BY_ID = {};
+  LANGS.forEach(function (l) { LANG_BY_ID[l.id] = l; });
+  var WANDBOX = 'https://wandbox.org/api/compile.json';
 
   var DEFAULT = {
-    html: '<div class="card">\n  <h2>أهلاً في Playground ⚡</h2>\n  <p>دوس على الزر وشوف اللون بيتغيّر.</p>\n  <button id="btn">غيّر اللون</button>\n</div>',
+    html: '<div class="card">\n  <h2>أهلاً في محرر VoltHub ⚡</h2>\n  <p>دوس على الزر وشوف اللون بيتغيّر.</p>\n  <button id="btn">غيّر اللون</button>\n</div>',
     css: 'body{\n  font-family: system-ui, sans-serif;\n  display: grid;\n  place-items: center;\n  min-height: 100vh;\n  margin: 0;\n  background: #f4f2ff;\n}\n.card{\n  background: #fff;\n  border-radius: 16px;\n  padding: 24px 28px;\n  box-shadow: 0 20px 40px -24px rgba(60, 30, 120, .45);\n  text-align: center;\n}\nh2{ margin: 0 0 6px; }\np{ color: #5b5573; margin: 0 0 16px; }\nbutton{\n  border: 0;\n  border-radius: 10px;\n  padding: 10px 18px;\n  font: inherit;\n  font-weight: 700;\n  color: #fff;\n  background: #7c3aed;\n  cursor: pointer;\n}',
     js: 'const colors = ["#7c3aed", "#0ea5e9", "#16a34a", "#f97316"];\nlet i = 0;\nconst btn = document.getElementById("btn");\n\nbtn.addEventListener("click", () => {\n  i = (i + 1) % colors.length;\n  btn.style.background = colors[i];\n  console.log("اللون بقى", colors[i]);\n});\n\nconsole.log("الصفحة جاهزة ✅");'
   };
@@ -243,7 +325,17 @@
   var runToken = null;
   var counts = { all: 0, err: 0 };
 
-  function load() {
+  var langSel = document.getElementById('langSel');
+  var edCode = document.getElementById('edCode');
+  var edStdin = document.getElementById('edStdin');
+  var singlePane = document.getElementById('singlePane');
+  var previewCard = document.getElementById('previewCard');
+  var langHint = document.getElementById('langHint');
+  var codeName = document.getElementById('codeName');
+  var runBtn = document.getElementById('runBtn');
+  var curLang = 'web';
+
+  function loadWeb() {
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
     var src = (saved && typeof saved.html === 'string') ? saved : DEFAULT;
@@ -252,9 +344,44 @@
     edJS.value = src.js;
   }
 
+  function langKey(id) { return 'vh.pg.code.' + id; }
+
+  function loadLang(id) {
+    var L = LANG_BY_ID[id];
+    if (!L || L.local) return;
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(langKey(id)) || 'null'); } catch (e) { saved = null; }
+    edCode.value = (saved && typeof saved.code === 'string') ? saved.code : L.sample;
+    edStdin.value = (saved && typeof saved.stdin === 'string') ? saved.stdin : '';
+  }
+
+  function setLang(id) {
+    curLang = LANG_BY_ID[id] ? id : 'web';
+    var L = LANG_BY_ID[curLang];
+    var isWeb = !!L.local;
+    document.body.classList.toggle('lang-mode', !isWeb);
+    singlePane.hidden = isWeb;
+    previewCard.hidden = !isWeb;
+    if (isWeb) {
+      langHint.textContent = 'HTML/CSS/JS بيشتغلوا محلي في المتصفح — من غير نت.';
+    } else {
+      codeName.textContent = L.label;
+      langHint.textContent = 'اللغة دي بتتنفّذ أونلاين — محتاجة نت. الكود والـstdin بيتبعتوا للخدمة اللي بتشغّل الكود لما تدوس «شغّل» — متحطش فيهم باسوردات ولا مفاتيح ولا بيانات شخصية ولا كود خاص.';
+      loadLang(curLang);
+    }
+    try { localStorage.setItem(KEY_LANG, curLang); } catch (e) {}
+    clearConsole(true);
+    statusEl.className = 'status';
+    statusEl.textContent = isWeb ? 'جاهز' : ('جاهز — ' + L.label);
+  }
+
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ html: edHTML.value, css: edCSS.value, js: edJS.value }));
+      if (curLang === 'web') {
+        localStorage.setItem(KEY, JSON.stringify({ html: edHTML.value, css: edCSS.value, js: edJS.value }));
+      } else {
+        localStorage.setItem(langKey(curLang), JSON.stringify({ code: edCode.value, stdin: edStdin.value }));
+      }
       statusEl.textContent = 'اتحفظ ✓';
       statusEl.className = 'status ok';
       setTimeout(function () {
@@ -267,13 +394,23 @@
   }
 
   function reset() {
-    edHTML.value = DEFAULT.html;
-    edCSS.value = DEFAULT.css;
-    edJS.value = DEFAULT.js;
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    statusEl.textContent = 'رجعت للمثال الافتراضي';
-    statusEl.className = 'status';
-    run();
+    if (curLang === 'web') {
+      edHTML.value = DEFAULT.html;
+      edCSS.value = DEFAULT.css;
+      edJS.value = DEFAULT.js;
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      statusEl.textContent = 'رجعت للمثال الافتراضي';
+      statusEl.className = 'status';
+      runWeb();
+    } else {
+      var L = LANG_BY_ID[curLang];
+      edCode.value = L.sample;
+      edStdin.value = '';
+      try { localStorage.removeItem(langKey(curLang)); } catch (e) {}
+      clearConsole(true);
+      statusEl.textContent = 'رجعت للمثال الافتراضي';
+      statusEl.className = 'status';
+    }
   }
 
   function clearConsole(showEmpty) {
@@ -359,7 +496,88 @@
       + '</body></html>';
   }
 
+  function setBusy(on, label) {
+    if (!runBtn) return;
+    runBtn.disabled = !!on;
+    runBtn.innerHTML = on
+      ? ('<span class="spin"></span>' + (label || 'بيشتغل…'))
+      : ('▶ شغّل <span class="kbd">Ctrl+Enter</span>');
+  }
+
   function run() {
+    if (curLang === 'web') { runWeb(); return; }
+    runRemote();
+  }
+
+  /* تشغيل اللغات التانية: نداء مباشر من المتصفح لـ Wandbox (CORS مفتوح،
+     من غير مفاتيح). مفيش سيرفر ولا دالة Vercel. */
+  function runRemote() {
+    var L = LANG_BY_ID[curLang];
+    if (!L || L.local) return;
+    clearConsole(false);
+    var code = String(edCode.value || '');
+    if (!code.trim()) {
+      addRow('warn', 'مفيش كود — اكتب حاجة الأول.');
+      return;
+    }
+    if (!navigator.onLine) {
+      addRow('error', 'التشغيل أونلاين محتاج نت. HTML/CSS/JS شغالين أوفلاين من غير نت.');
+      statusEl.textContent = 'مفيش نت';
+      statusEl.className = 'status err';
+      return;
+    }
+    var t0 = Date.now();
+    setBusy(true, 'بيترجم ويشتغل…');
+    statusEl.textContent = 'بيشتغل…';
+    statusEl.className = 'status';
+
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 70000);
+
+    fetch(WANDBOX, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ compiler: L.compiler, code: code, stdin: String(edStdin.value || '') }),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      return r.text().then(function (txt) { return { status: r.status, txt: txt }; });
+    }).then(function (res) {
+      clearTimeout(timer);
+      var j = null;
+      try { j = JSON.parse(res.txt); } catch (e) { j = null; }
+      if (!j) {
+        throw new Error(res.txt ? res.txt.slice(0, 200) : ('HTTP ' + res.status));
+      }
+      var ms = Date.now() - t0;
+      var out = String(j.program_output || '');
+      var err = String(j.program_error || '');
+      var cerr = String(j.compiler_error || '');
+      if (cerr) {
+        cerr.split('\n').forEach(function (ln) { if (ln.trim()) addRow('error', ln); });
+        addRow('info', 'فشل الترجمة (' + ms + 'ms)');
+      } else {
+        if (out) out.replace(/\s+$/, '').split('\n').forEach(function (ln) { addRow('log', ln); });
+        if (err) err.replace(/\s+$/, '').split('\n').forEach(function (ln) { addRow('error', ln); });
+        if (!out && !err) addRow('info', 'الكود خلص من غير أي ناتج.');
+        addRow('info', 'خلص في ' + ms + 'ms' + (j.status === 0 ? '' : ' (كود الخروج ' + j.status + ')'));
+      }
+      statusEl.textContent = cerr || err ? (counts.err + ' خطأ') : 'اتشغّل ✓';
+      statusEl.className = cerr || err ? 'status err' : 'status ok';
+    }).catch(function (e) {
+      clearTimeout(timer);
+      var aborted = e && (e.name === 'AbortError');
+      addRow('error', aborted
+        ? 'التشغيل أخد وقت أطول من ٧٠ ثانية واتلغى. جرّب تاني أو كود أقصر.'
+        : 'التشغيل أونلاين مش شغال دلوقتي (ممكن النت قطع أو الخدمة مش متاحة). HTML/CSS/JS شغالين أوفلاين من غير نت.');
+      if (!aborted && e && e.message) addRow('info', String(e.message).slice(0, 180));
+      statusEl.textContent = 'فشل التشغيل';
+      statusEl.className = 'status err';
+    }).then(function () {
+      setBusy(false);
+    });
+  }
+
+  function runWeb() {
     clearConsole(false);
     runToken = 'vh' + Date.now() + Math.floor(Math.random() * 100000);
     frame.srcdoc = buildDoc(runToken);
@@ -380,6 +598,7 @@
     addRow(level, String(d.text == null ? '' : d.text));
   });
 
+  langSel.addEventListener('change', function () { setLang(langSel.value); });
   document.getElementById('runBtn').addEventListener('click', run);
   document.getElementById('saveBtn').addEventListener('click', save);
   document.getElementById('resetBtn').addEventListener('click', reset);
@@ -390,7 +609,7 @@
   });
 
   /* Tab جوه المحرر يزوّد مسافة بدل ما ينقل التركيز */
-  [edHTML, edCSS, edJS].forEach(function (ta) {
+  [edHTML, edCSS, edJS, edCode, edStdin].forEach(function (ta) {
     ta.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab') return;
       e.preventDefault();
@@ -400,8 +619,17 @@
     });
   });
 
-  load();
-  run();
+  langSel.innerHTML = LANGS.map(function (l) {
+    return '<option value="' + l.id + '">' + l.label + '</option>';
+  }).join('');
+
+  loadWeb();
+  var lastLang = 'web';
+  try { lastLang = localStorage.getItem(KEY_LANG) || 'web'; } catch (e) { lastLang = 'web'; }
+  if (!LANG_BY_ID[lastLang]) lastLang = 'web';
+  langSel.value = lastLang;
+  setLang(lastLang);
+  if (lastLang === 'web') runWeb();
 })();
 </script>
 </body>
