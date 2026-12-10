@@ -3251,7 +3251,7 @@
     });
     /* لو «المسارات» اتفتحت، نقفل «المزيد» */
     const menuBtn = document.getElementById('navMenuBtn');
-    if (menuBtn) menuBtn.addEventListener('click', () => setOpen(false));
+    if (menuBtn) menuBtn.addEventListener('click', () => { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); });
   }
 
   function buildNavMenu() {
