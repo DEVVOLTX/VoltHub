@@ -398,7 +398,6 @@
             ${CATEGORIES.map(catCardHTML).join('')}
           </div>
 </section>
-        ${(window.VHL_GAMES && window.VHL_GAMES.breakCardHTML) ? window.VHL_GAMES.breakCardHTML() : ''}
       </div>`;
 
     const hero = document.getElementById('heroSearch');
@@ -2982,48 +2981,6 @@
     setTimeout(() => keyInp.focus({ preventScroll: true }), 60);
   }
 
-  /* ---------- مجموعات قائمة المسارات (عمود واحد، ٦ مجموعات) ---------- */
-  const NAV_GROUPS = [
-    { title: 'برمجة وتقنية', items: [
-      { f: 'programming', t: 'البرمجة' }, { f: 'cyber', t: 'الأمن السيبراني' }, { f: 'ai', t: 'الذكاء الاصطناعي' },
-      { f: 'prompt', t: 'هندسة البرومبت' }
-    ] },
-    { title: 'طب وهندسة', items: [
-      { f: 'doctor', t: 'الطب' }, { f: 'engineer', t: 'الهندسة' }, { f: 'eng-petr', t: 'البترول والتعدين' }
-    ] },
-    { title: 'فلوس وشغل', items: [
-      { f: 'employee', t: 'الشغل' }, { f: 'marketing', t: 'التسويق' }, { h: 'all.html#money', i: 'calc', t: 'الفلوس' }
-    ] },
-    { title: 'دراسة', items: [
-      { f: 'student', t: 'مذاكرة' }, { f: 'languages', t: 'اللغات' }, { f: 'skills', t: 'مهارات' }
-    ] },
-    { title: 'حياة يومية', items: [
-      { f: 'fitness', t: 'صحة وتمرين' }, { f: 'cooking', t: 'أكل' },
-      { h: 'all.html#daily', i: 'toolbox', t: 'بيت' }, { h: 'all.html#daily', i: 'globe', t: 'سفر' }
-    ] },
-    { title: 'ترفيه', items: [
-      { f: 'games', t: 'ألعاب' }, { h: 'all.html#fun', i: 'brain', t: 'كويزات' }, { h: 'all.html#fun', i: 'smile', t: 'أدوات مضحكة' }
-    ] }
-  ];
-
-  function ensureNavCSS() {
-    if (document.getElementById('navGroupStyles')) return;
-    const st = document.createElement('style');
-    st.id = 'navGroupStyles';
-    st.textContent = [
-      '.dd-col.dd-fields{display:block;min-width:240px}',
-      '#navDD{max-height:calc(100vh - 72px);overflow-y:auto}',
-      '.dd-groups{padding-inline-end:6px}',
-      '.dd-group+.dd-group{margin-top:20px;padding-top:18px;border-top:1px solid rgba(128,128,128,.18)}',
-      '.dd-col.dd-fields .dd-ghead{font-size:1.05rem;font-weight:800;color:#22c55e;margin:0 0 8px;letter-spacing:-.01em}',
-      '.dd-col.dd-fields .dd-item{padding:7px 8px;gap:8px}',
-      '.dd-col.dd-fields .dd-item b{font-weight:500;font-size:.9rem}',
-      '.dd-col.dd-fields .dd-item:hover{background:rgba(34,197,94,.1)}'
-    ].join('');
-    document.head.appendChild(st);
-  }
-
-  /* ---------- قائمة المسارات في الشريط ---------- */
   /* ============================================================
      الحساب، Supabase: إنشاء حساب / دخول / خروج / باسورد جديد / رستر التطبيق
      ============================================================ */
@@ -3206,127 +3163,82 @@
   }
 
   /* ---------- منيو «المزيد» في الشريط ----------
-     بتفتح بالضغط، وبتقفل بالضغط برّه أو Esc (والفوكس بيرجع للزرار).
-     كيبورد: Enter/Space يفتح، والأسهم/HOME/END بيتنقلوا بين العناصر. */
+     بقت هي القائمة الوحيدة في الشريط: عمود «صفحات» وعمود «المسارات».
+     بتفتح بالضغط، وبتقفل بالضغط برّه أو Esc (والفوكس بيرجع للزرار). */
+  function closeMoreMenu() {
+    const box = document.getElementById('navMore');
+    const btn = document.getElementById('navMoreBtn');
+    if (box) box.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
   function buildMoreMenu() {
     const btn = document.getElementById('navMoreBtn');
     const box = document.getElementById('navMore');
-    if (!btn || !box || btn.dataset.wired === '1') return;
-    btn.dataset.wired = '1';
-    const items = () => Array.from(box.querySelectorAll('a'));
+    if (!btn || !box) return;
+    const burger = document.getElementById('navBurger');
 
-    /* setOpen بتلمس منيو «المزيد» بس. أي عنصر تاني (زي #navDD بتاع
-       «المسارات») مش من حقها تقفله — ده كان بيخلي زرار «المسارات» يفتح
-       ويقفل في نفس الضغطة. */
     const setOpen = (on, focusFirst) => {
       box.hidden = !on;
       btn.setAttribute('aria-expanded', on ? 'true' : 'false');
-      if (on && focusFirst) { const f = items()[0]; if (f) f.focus(); }
+      if (burger) burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on && focusFirst) {
+        const first = box.querySelector('a, button');
+        if (first) first.focus();
+      }
     };
 
-    /* من غير stopPropagation: سيبه يوصل لليستنر بتاع «المسارات» على
-       document، وهو اللي بيقفل #navDD لما تضغط برّه. */
-    btn.addEventListener('click', () => {
-      setOpen(box.hidden, false);
-    });
-    btn.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true, true); }
-    });
-    box.addEventListener('keydown', (e) => {
-      const list = items();
-      const i = list.indexOf(document.activeElement);
-      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); btn.focus(); return; }
-      if (e.key === 'ArrowDown') { e.preventDefault(); (list[i + 1] || list[0]).focus(); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); (list[i - 1] || list[list.length - 1]).focus(); }
-      else if (e.key === 'Home') { e.preventDefault(); list[0].focus(); }
-      else if (e.key === 'End') { e.preventDefault(); list[list.length - 1].focus(); }
-    });
-    box.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    if (btn.dataset.wired !== '1') {
+      btn.dataset.wired = '1';
+      btn.addEventListener('click', () => setOpen(box.hidden, false));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true, true); }
+      });
+    }
+
+    if (burger && burger.dataset.wired !== '1') {
+      burger.dataset.wired = '1';
+      burger.addEventListener('click', (e) => { e.stopPropagation(); setOpen(box.hidden, false); });
+    }
+
+    if (box.dataset.wired !== '1') {
+      box.dataset.wired = '1';
+      box.addEventListener('keydown', (e) => {
+        const list = Array.from(box.querySelectorAll('a, button')).filter((el) => el.offsetParent !== null);
+        const i = list.indexOf(document.activeElement);
+        if (e.key === 'Escape') { e.preventDefault(); closeMoreMenu(); btn.focus(); return; }
+        if (e.key === 'ArrowDown') { e.preventDefault(); (list[i + 1] || list[0]).focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); (list[i - 1] || list[list.length - 1]).focus(); }
+        else if (e.key === 'Home') { e.preventDefault(); list[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); list[list.length - 1].focus(); }
+      });
+      box.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeMoreMenu()));
+    }
+
     document.addEventListener('click', (e) => {
       if (box.hidden) return;
-      if (!box.contains(e.target) && e.target !== btn) setOpen(false);
+      if (box.contains(e.target) || e.target === btn || (burger && e.target === burger)) return;
+      closeMoreMenu();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !box.hidden) { setOpen(false); btn.focus(); }
+      if (e.key === 'Escape' && !box.hidden) { closeMoreMenu(); btn.focus(); }
     });
-    /* لو «المسارات» اتفتحت، نقفل «المزيد» بس — من غير ما نلمس #navDD */
-    const menuBtn = document.getElementById('navMenuBtn');
-    if (menuBtn) menuBtn.addEventListener('click', () => {
-      box.hidden = true;
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  }
 
-  function buildNavMenu() {
-    ensureNavCSS();
-    const dd = document.getElementById('navDD');
-    const btn = document.getElementById('navMenuBtn');
-    if (!dd) return;
-    const box = document.getElementById('navFields') || dd;
-
-    const tech = D.fields.filter(f => !f.soon);
-    box.innerHTML = `
-      <div class="dd-col dd-fields">
-        <div class="dd-head">المسارات الكاملة</div>
-        <div class="dd-groups">
-          ${NAV_GROUPS.map(g => {
-            const rows = g.items.map(it => {
-              if (it.h) {
-                return `<a class="dd-item" href="${esc(it.h)}">
-              <span class="dd-ico">${svgIcon(it.i || '')}</span>
-              <span class="dd-txt"><b>${esc(it.t)}</b></span>
-            </a>`;
-              }
-              const f = D.fields.find(x => x.id === it.f);
-              if (!f) return '';
-              return `<a class="dd-item" href="#/f/${f.id}/roadmap">
-              <span class="dd-ico">${svgIcon(f.icon)}</span>
-              <span class="dd-txt"><b>${esc(it.t)}</b></span>
-            </a>`;
-            }).join('');
-            if (!rows) return '';
-            return `<div class="dd-group"><div class="dd-ghead">${esc(g.title)}</div>${rows}</div>`;
-          }).join('')}
-        </div>
-      </div>
-      <div class="dd-col dd-pages">
-        <div class="dd-head">صفحات</div>
-        <a class="dd-item" href="#/"><span class="dd-txt"><b>الرئيسية</b><i>كل المجالات</i></span></a>
-        <a class="dd-item" href="all.html"><span class="dd-txt"><b>كل الأدوات</b><i>١٣٧ أداة ببحث وفلاتر</i></span></a>
-        <a class="dd-item" href="#/dl"><span class="dd-txt"><b>مدير التحميل</b><i>قياس سرعة · لاقط روابط · تحميل مباشر</i></span></a>
-        <a class="dd-item" href="#/ref"><span class="dd-txt"><b>مرجع الأمراض والأدوية</b><i>للتعلم بس</i></span></a>
-        <a class="dd-item" href="#/plan"><span class="dd-txt"><b>خطتي</b><i>جدول أسبوعي وتقدمك</i></span></a>
-        <a class="dd-item" href="/request"><span class="dd-txt"><b>اطلب شهادتك</b><i>بعد ما تخلّص مسار أو مرحلة</i></span></a>
-        <a class="dd-item" href="#/challenges"><span class="dd-txt"><b>التحديات</b><i>تحدي ٧ أيام لكل مجال</i></span></a>
-        <a class="dd-item" href="#/quickrefs"><span class="dd-txt"><b>مراجع سريعة</b><i>اختصارات ومفاتيح BIOS</i></span></a>
-        <a class="dd-item" href="#/playbook"><span class="dd-txt"><b>٥٠ حاجة تعملها</b><i>من المسار لشغل فعلي</i></span></a>
-        <a class="dd-item" href="#/favorites"><span class="dd-txt"><b>المفضلة</b><i>أدوات ومسارات حفظتها</i></span></a>
-        <a class="dd-item" href="#/stats"><span class="dd-txt"><b>إحصائيات</b><i>أرقام الموقع لايف</i></span></a>
-        <button class="dd-item dd-btn" type="button" id="ddInstall"><span class="dd-txt"><b>ثبّت الموقع</b><i>يشتغل بدون نت</i></span></button>
-        <a class="dd-item" href="#/account"><span class="dd-txt"><b>حسابي</b><i>دخول ومزامنة تقدمك</i></span></a>
-        <a class="dd-item" href="#/about"><span class="dd-txt"><b>من أنا</b><i>الشهادات والبورتفوليو</i></span></a>
-        <button class="dd-item dd-btn" type="button" id="ddSettings"><span class="dd-txt"><b>إعدادات المساعد</b><i>مفتاح Gemini</i></span></button>
-      </div>`;
-
-    const open = (on) => {
-      dd.hidden = !on;
-      if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
-    };
-    if (btn) btn.addEventListener('click', (e) => { e.stopPropagation(); open(dd.hidden); });
-    const burger = document.getElementById('navBurger');
-    if (burger) burger.addEventListener('click', (e) => { e.stopPropagation(); open(dd.hidden); });
+    const st = box.querySelector('#ddSettings');
+    if (st && st.dataset.wired !== '1') {
+      st.dataset.wired = '1';
+      st.addEventListener('click', () => { closeMoreMenu(); openAISettings(); });
+    }
+    const inst = box.querySelector('#ddInstall');
+    if (inst && inst.dataset.wired !== '1') {
+      inst.dataset.wired = '1';
+      inst.addEventListener('click', () => { closeMoreMenu(); doInstall(); });
+    }
     const gear = document.getElementById('navGear');
-    if (gear) gear.addEventListener('click', () => openAISettings());
-    document.addEventListener('click', (e) => {
-      if (dd.hidden) return;
-      if (!dd.contains(e.target)) open(false);
-    });
-    dd.querySelectorAll('a').forEach(a => a.addEventListener('click', () => open(false)));
-    const st = dd.querySelector('#ddSettings');
-    if (st) st.addEventListener('click', () => { open(false); openAISettings(); });
-    const inst = dd.querySelector('#ddInstall');
-    if (inst) inst.addEventListener('click', () => { open(false); doInstall(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
+    if (gear && gear.dataset.wired !== '1') {
+      gear.dataset.wired = '1';
+      gear.addEventListener('click', () => openAISettings());
+    }
   }
 
   /* ============================================================
@@ -5058,7 +4970,6 @@
     ensurePWAHead();
     if (window.VHAuth) { try { VHAuth.init(); } catch (e) {} }
     registerSW();
-    buildNavMenu();
     buildMoreMenu();
     buildAIFab();
     route();

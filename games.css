@@ -186,59 +186,6 @@
 .gm-note{margin:22px 0 0;display:flex;align-items:center;gap:9px;justify-content:center;
   font-size:12px;color:var(--muted-2);text-align:center}
 
-/* ============================================================
-   كارت «خد بريك» في الرئيسية
-   ============================================================ */
-.bk{
-  position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr;gap:22px;
-  align-items:center;padding:24px 26px;border-radius:24px;margin-top:26px;
-  background:
-    radial-gradient(520px 220px at 0% 0%,rgba(0,212,232,.16),transparent 70%),
-    radial-gradient(520px 260px at 100% 100%,rgba(167,139,250,.20),transparent 72%),
-    linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.028));
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 30px 80px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.18);
-}
-.bk-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
-  background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:#fcd34d;
-  font-size:11.5px;font-weight:800}
-.bk h3{margin:11px 0 6px;font-family:var(--font-dis);font-weight:900;font-size:29px;line-height:1.25;
-  background:linear-gradient(180deg,#fff 30%,#c9bfff 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.bk p{margin:0 0 15px;font-size:13px;line-height:1.85;color:var(--muted);max-width:40ch}
-.bk-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:13px;
-  font-size:13px;font-weight:800;color:#fff;text-decoration:none;
-  background:linear-gradient(135deg,#8b5cf6,#6d28d9);
-  box-shadow:0 16px 36px -16px rgba(124,58,237,1), inset 0 1px 0 rgba(255,255,255,.28)}
-.bk-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.bk-tile{position:relative;overflow:hidden;border-radius:16px;height:104px;
-  background:radial-gradient(120% 110% at 50% 0%,#191140,#08061b 74%);
-  border:1px solid rgba(255,255,255,.12);display:grid;place-items:end center;padding-bottom:9px}
-.bk-tile>span{position:relative;z-index:4;font-size:11px;font-weight:800;color:#e6e1ff;
-  text-shadow:0 2px 8px rgba(0,0,0,.9)}
-
-/* مصغّرات */
-.bk-mini{position:absolute;inset:0 0 18px 0;display:grid;place-items:center;z-index:2}
-.bk-blocks{display:grid;grid-template-columns:repeat(4,13px);gap:3px}
-.bk-blocks i{width:13px;height:13px;border-radius:3px;display:block}
-.bk-blocks .c{background:linear-gradient(160deg,#5eead4,#0e7490)}
-.bk-blocks .p{background:linear-gradient(160deg,#c4b5fd,#6d28d9)}
-.bk-blocks .f{background:linear-gradient(160deg,#f0abfc,#a21caf)}
-.bk-cards{position:relative;width:62px;height:56px}
-.bk-cards i{position:absolute;width:30px;height:42px;border-radius:5px;display:block}
-.bk-cards .bk1{inset-inline-start:2px;top:6px;transform:rotate(-8deg);
-  background:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 2px,transparent 2px 5px),linear-gradient(160deg,#8b5cf6,#4c1d95);
-  border:1px solid rgba(255,255,255,.2)}
-.bk-cards .bk2{inset-inline-start:18px;top:3px;transform:rotate(2deg);
-  background:linear-gradient(170deg,#fbf9ff,#ded6ff);color:#7c3aed;
-  display:grid;place-items:center;font:900 13px/1 'Cairo',sans-serif;font-style:normal}
-.bk-tiles-mini{display:flex;gap:6px}
-.bk-tiles-mini i{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;
-  font:800 11px/1 'Anton',sans-serif;font-style:normal}
-.bk-tiles-mini .t2{background:linear-gradient(160deg,#4b3a86,#2a1f52);color:#dcd3ff}
-.bk-tiles-mini .t8{background:linear-gradient(160deg,#8b5cf6,#6d28d9);color:#fff}
-.bk-tiles-mini .t16{background:linear-gradient(160deg,#22d3ee,#0891b2);color:#04121a}
-
 /* ---------- موبايل ---------- */
 @media (max-width:760px){
   .arcade{padding:18px 12px 80px}
@@ -250,9 +197,6 @@
   .tf-b i{width:34px;height:34px;font-size:12px}
   .ch-b{width:150px;height:150px;background-size:37.5px 37.5px}
   .wd-r i{width:32px;height:32px;font-size:15px}
-  .bk{grid-template-columns:1fr;gap:16px;padding:19px 18px;border-radius:20px}
-  .bk h3{font-size:25px}
-  .bk-tile{height:84px}
 }
 
 /* ---- سنايك ---- */

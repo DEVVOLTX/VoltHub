@@ -174,31 +174,5 @@
     });
   }
 
-  /* ---------- كارت «خد بريك» في الرئيسية ---------- */
-  function breakCardHTML() {
-    return '<a class="bk" href="#/games" style="text-decoration:none;color:inherit">' +
-      '<div>' +
-        '<span class="bk-badge">☕ ٥ دقايق</span>' +
-        '<h3>خد بريك؟</h3>' +
-        '<p>' + GAMES.length + ' ألعاب صغيرة جوه الموقع. تلعب دقيقتين وترجع تكمّل، من غير ما تسيب الصفحة ولا تحمّل حاجة.</p>' +
-        '<span class="bk-cta">افتح قاعة الأركيد ←</span>' +
-      '</div>' +
-      '<div class="bk-tiles">' +
-        '<div class="bk-tile"><div class="bk-mini"><div class="bk-blocks">' +
-          '<i class="p"></i><i class="p"></i><i></i><i></i>' +
-          '<i></i><i class="p"></i><i></i><i></i>' +
-          '<i class="c"></i><i class="c"></i><i class="c"></i><i></i>' +
-          '<i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i>' +
-        '</div></div><span>تترس</span></div>' +
-        '<div class="bk-tile"><div class="bk-mini"><div class="bk-cards">' +
-          '<i class="bk1"></i><i class="bk2">♥</i>' +
-        '</div></div><span>سوليتير</span></div>' +
-        '<div class="bk-tile"><div class="bk-mini"><div class="bk-tiles-mini">' +
-          '<i class="t2">2</i><i class="t8">8</i><i class="t16">16</i>' +
-        '</div></div><span>٢٠٤٨</span></div>' +
-      '</div>' +
-    '</a>';
-  }
-
-  window.VHL_GAMES = { render: render, breakCardHTML: breakCardHTML, games: GAMES };
+  window.VHL_GAMES = { render: render, games: GAMES };
 })();
