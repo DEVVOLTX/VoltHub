@@ -4994,6 +4994,124 @@
     bind(root, calc);
   }
 
+  /* 8-ب) مقاسات البانر والأفاتار */
+  const BS_L = (s) => '\u2066' + s + '\u2069';
+  const BS_SIZES = {
+    banner: [
+      { id: 'yt', name: 'يوتيوب — بانر القناة', w: 2560, h: 1440, safe: [1546, 423], max: '٦ ميجا', fmt: 'JPG · PNG · GIF · BMP', src: 'https://support.google.com/youtube/answer/10456525',
+        note: 'الحد الأدنى ' + BS_L('2048×1152') + '. المنطقة الآمنة ' + BS_L('1546×423') + ' في وسط الصورة — اللي برّاها بيتقص على التلفزيون والموبايل.' },
+      { id: 'x', name: 'إكس (تويتر) — هيدر', w: 1500, h: 500, safe: [1500, 380], max: '٥ ميجا', fmt: 'JPG · PNG · GIF', src: 'https://help.x.com/en/managing-your-account/common-issues-when-uploading-profile-photo',
+        note: '٦٠ بكسل من فوق وتحت بتتقص على الموبايل، فخلي الكلام في الـ' + BS_L('1500×380') + ' الوسط.' },
+      { id: 'li', name: 'لينكدإن — غلاف شخصي', w: 1584, h: 396, safe: [1584, 396], max: '٨ ميجا', fmt: 'PNG · JPG', src: 'https://www.linkedin.com/help/linkedin/answer/a563309',
+        note: 'المقاس القديم ' + BS_L('1128×191') + ' بقى تحت الحد الأدنى.' },
+      { id: 'lipage', name: 'لينكدإن — غلاف صفحة شركة', w: 1512, h: 256, safe: [1512, 256], max: '٣ ميجا', fmt: 'PNG · JPG', src: 'https://www.linkedin.com/help/linkedin/answer/a568217',
+        note: 'أقل من كده بيترفض الرفع.' },
+      { id: 'fb', name: 'فيسبوك — غلاف', w: 851, h: 315, safe: [851, 315], max: '١٠٠ كيلو', fmt: 'JPG (sRGB)', src: 'https://www.facebook.com/help/125379114252045',
+        note: 'الحد الأدنى ' + BS_L('400×150') + '. على الموبايل بيتقص لنسبة ' + BS_L('2.4:1') + '، والأفاتار بيغطي حوالي ٤٠ بكسل من تحت.' },
+      { id: 'dc', name: 'ديسكورد — بانر سيرفر', w: 960, h: 540, safe: [960, 540], max: '٨ ميجا', fmt: 'PNG · JPG · GIF', src: '',
+        note: 'مقاس شغّال ومستخدم على نطاق واسع، مش مواصفة معلنة في مركز مساعدة ديسكورد.' },
+      { id: 'story', name: 'ستوري / ريلز', w: 1080, h: 1920, safe: [1080, 1420], max: 'حسب المنصة', fmt: 'PNG · JPG', src: '',
+        note: 'سيب ٢٥٠ بكسل فوق وتحت برّا الكلام — هناك بتظهر أزرار المنصة.' },
+      { id: 'post', name: 'بوست مربع', w: 1080, h: 1080, safe: [1080, 1080], max: 'حسب المنصة', fmt: 'PNG · JPG', src: '',
+        note: 'المقاس المربع اللي بيشتغل على إنستجرام ولينكدإن وفيسبوك من غير قص.' }
+    ],
+    avatar: [
+      { id: 'yt', name: 'يوتيوب', w: 800, h: 800, max: '١٥ ميجا', fmt: 'JPG · PNG · GIF · BMP', src: 'https://support.google.com/youtube/answer/10456525',
+        note: 'بيتعرض على الشاشة ' + BS_L('98×98') + ' — أي تفصيلة صغيرة بتضيع.' },
+      { id: 'x', name: 'إكس (تويتر)', w: 400, h: 400, max: '٢ ميجا', fmt: 'JPG · PNG · GIF', src: 'https://help.x.com/en/managing-your-account/common-issues-when-uploading-profile-photo',
+        note: 'بيتقص دايرة، فخلي وشك في النص.' },
+      { id: 'li', name: 'لينكدإن', w: 400, h: 400, max: '٨ ميجا', fmt: 'PNG · JPG', src: 'https://www.linkedin.com/help/linkedin/answer/a549049',
+        note: 'الحد الأدنى ' + BS_L('400×400') + '، والأفضل ترفع أكبر من كده.' },
+      { id: 'fb', name: 'فيسبوك', w: 320, h: 320, max: 'حسب الصيغة', fmt: 'PNG · JPG', src: '',
+        note: 'بيتعرض ' + BS_L('176×176') + ' على الكمبيوتر و' + BS_L('196×196') + ' على الموبايل.' },
+      { id: 'ig', name: 'إنستجرام', w: 320, h: 320, max: 'حسب الصيغة', fmt: 'PNG · JPG', src: '',
+        note: 'بيتعرض ' + BS_L('110×110') + ' جوه البروفايل.' },
+      { id: 'tt', name: 'تيك توك', w: 200, h: 200, max: 'حسب الصيغة', fmt: 'PNG · JPG', src: '',
+        note: 'مقاس شغّال — المنصة بتضغط أي حاجة أكبر.' },
+      { id: 'wa', name: 'واتساب', w: 500, h: 500, max: 'حسب الصيغة', fmt: 'PNG · JPG', src: '',
+        note: 'رقم شغّال ومعروف، مش مواصفة معلنة من واتساب.' },
+      { id: 'tg', name: 'تيليجرام', w: 640, h: 640, max: 'حسب الصيغة', fmt: 'PNG · JPG', src: '',
+        note: 'رقم شغّال ومعروف، مش مواصفة معلنة من تيليجرام.' },
+      { id: 'dc', name: 'ديسكورد', w: 512, h: 512, max: '٨ ميجا', fmt: 'PNG · JPG · GIF', src: '',
+        note: 'رقم شغّال — ديسكورد بيضغط الصورة لو أكبر.' },
+      { id: 'gh', name: 'جيت هاب', w: 460, h: 460, max: 'حسب الصيغة', fmt: 'PNG · JPG', src: '',
+        note: 'بيتعرض ' + BS_L('460×460') + ' في صفحة البروفايل.' }
+    ]
+  };
+
+  function bannersize(root) {
+    root.appendChild(el(`<div>
+      <div class="field-row">
+        <select class="inp mode" aria-label="نوع الصورة"><option value="banner">بانر / غلاف</option><option value="avatar">أفاتار</option></select>
+        <select class="inp plat" aria-label="المنصة"></select>
+      </div>
+      <div class="out">
+        <div class="spec"></div>
+        <div class="frame" style="margin-top:12px;display:flex;align-items:center;justify-content:center"></div>
+        <div style="margin-top:12px"><a class="btn dl" href="#" download style="white-space:nowrap">⬇️ نزّل قالب PNG</a></div>
+      </div>
+      <p class="hint">المقاسات متأخدة من صفحات المنصات نفسها، واللي منها مش مواصفة معلنة مكتوب جنبه. القالب بينزّل صورة فاضية بالمقاس الحقيقي وعليها خطوط المنطقة الآمنة — تفتحها في فوتوشوب أو كانفا وتشتغل فوقها.</p></div>`));
+    const q = (s) => root.querySelector(s);
+    let lastMode = null;
+    function fillList() {
+      const mode = q('.mode').value;
+      q('.plat').innerHTML = BS_SIZES[mode].map((p, i) => '<option value="' + i + '">' + p.name + '</option>').join('');
+    }
+    function calc() {
+      const mode = q('.mode').value;
+      if (mode !== lastMode) { lastMode = mode; fillList(); }
+      const p = BS_SIZES[mode][parseInt(q('.plat').value, 10) || 0];
+      if (!p) return;
+      const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+      const d = gcd(p.w, p.h);
+      const ratio = (p.w / d) + ':' + (p.h / d);
+      let html = '<b>' + p.name + '</b>';
+      html += '<div style="margin-top:6px;font-size:13px;line-height:1.9">';
+      html += 'المقاس: <b dir="ltr">' + p.w + '×' + p.h + '</b> بكسل · النسبة ' + ratio + '<br>';
+      html += 'أقصى حجم ملف: ' + p.max + ' · الصيغ: ' + p.fmt + '<br>';
+      html += p.safe ? 'المنطقة الآمنة: <b dir="ltr">' + p.safe[0] + '×' + p.safe[1] + '</b>' : 'المنطقة الآمنة: دايرة في نص الصورة';
+      html += '</div>';
+      if (p.note) html += '<div style="margin-top:6px;font-size:12.5px;opacity:.85">' + p.note + '</div>';
+      if (p.src) html += '<div style="margin-top:6px;font-size:12px"><a href="' + p.src + '" target="_blank" rel="noopener noreferrer">المصدر الرسمي ↗</a></div>';
+      q('.spec').innerHTML = html;
+      const safeBox = p.safe
+        ? '<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:' + (p.safe[0] / p.w * 100) + '%;height:' + (p.safe[1] / p.h * 100) + '%;border:1px dashed #5b8cff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9db4ff">المنطقة الآمنة</div>'
+        : '<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88%;aspect-ratio:1/1;border:1px dashed #5b8cff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9db4ff">دايرة الأفاتار</div>';
+      q('.frame').innerHTML = '<div style="position:relative;width:100%;max-width:420px;aspect-ratio:' + p.w + '/' + p.h + ';background:#101a33;border:1px solid rgba(255,255,255,.14);border-radius:8px;overflow:hidden">' + safeBox + '</div>';
+      const dl = q('.dl');
+      dl.onclick = function (e) {
+        e.preventDefault();
+        const cv = document.createElement('canvas');
+        cv.width = p.w; cv.height = p.h;
+        const cx = cv.getContext('2d');
+        cx.fillStyle = '#0b1226'; cx.fillRect(0, 0, p.w, p.h);
+        cx.strokeStyle = 'rgba(255,255,255,.35)';
+        cx.lineWidth = Math.max(2, Math.round(p.w / 400));
+        cx.strokeRect(0, 0, p.w, p.h);
+        cx.strokeStyle = '#5b8cff';
+        cx.lineWidth = Math.max(2, Math.round(p.w / 500));
+        cx.setLineDash([Math.round(p.w / 40), Math.round(p.w / 70)]);
+        if (p.safe) cx.strokeRect((p.w - p.safe[0]) / 2, (p.h - p.safe[1]) / 2, p.safe[0], p.safe[1]);
+        else { cx.beginPath(); cx.arc(p.w / 2, p.h / 2, p.w * 0.44, 0, Math.PI * 2); cx.stroke(); }
+        cx.setLineDash([]);
+        cx.fillStyle = 'rgba(255,255,255,.8)';
+        cx.font = '700 ' + Math.round(p.w / 24) + 'px Tahoma, Arial, sans-serif';
+        cx.textAlign = 'center';
+        cx.fillText(p.w + ' x ' + p.h, p.w / 2, p.h / 2 + Math.round(p.w / 70));
+        cv.toBlob(function (b) {
+          const u = URL.createObjectURL(b);
+          const a = document.createElement('a');
+          a.href = u;
+          a.download = (mode === 'avatar' ? 'avatar-' : 'banner-') + p.id + '-' + p.w + 'x' + p.h + '.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }, 'image/png');
+      };
+    }
+    bind(root, calc);
+  }
+
   /* 9) أفاتار حرفي */
   function avatarsvg(root) {
     root.appendChild(el(`<div>
@@ -8508,9 +8626,14 @@
 
   META.statlab = { title: 'إحصائي للباحثين', icon: '📊', desc: 'تحليل بيانات البحث: وصف وt وANOVA وارتباط وكاي تربيع وألفا كرونباخ، وتصدير Word وExcel' };
 
+  /* أداة مقاسات البانر والأفاتار — سجل الميتا */
+  Object.assign(META, {
+    bannersize: { title: 'مقاسات البانر والأفاتار', icon: '📐', desc: 'مقاس جاهز لكل منصة + المنطقة الآمنة + قالب PNG تنزّله' }
+  });
+
   const BUILDERS = { clincalc, refranges, bmi, calories, water, labs, flashcards, quiz, sites, sportapp, skillsapp, calculator, converter, percentage, datetime, subnet, json: jsonTool, cipher: cipherTool, schoolcards, schoolquiz, pwgen, pwstrength, regex: regexTool, color: colorTool, ohm, stress: stressTool, concrete: concreteTool, vocab, wordcount, legaldates, marketing, prayer, zakat, tasbih, exposure, flight, gpa, pomodoro, studyplan, breakeven, margin, projectname, loan, qr, currency, titles, ideas, sizechart, fabric, outfitpalette, palette, contrast, gradient, gramcup, scaler, bodyfat, worktimer, tuner, metronome, notes, cvmaker, wifipass, age, imgzip };
 
-  Object.assign(BUILDERS, { gradecalc, attendance, weighted, jwt, unixtime, textdiff, jsoncsv, cronexplain, tafqeet, hijri, digits, fuel, aesenc, keygen, uuidgen, hashes, curl2fetch, uaparse, gitignore, pxrem, avatarsvg, favicon, bgsvg, elecbill, splitbill, egunits, sqlgen, mockdata, imgbase64, svgmin, pwastarter, shadowgen, glassneon, blobwave, studytime, examtimer, citytime, lottery, salarycalc, savings, barcode, flatbudget, thanaweya, linkcheck, netspeed, imgzip: imgzip2, goldprice, formalemail, cssgen, fitr, ramadan, eidcard, tripcost, salarynet, invoice, wedding, pricing, mcq, doom, docxconv, nameglyph, caption, whoquiz, fuelmonth, username, million, appliance, walletfee, vat, unitprice, bizcard, sleepcalc, seomap, salaryworth });
+  Object.assign(BUILDERS, { gradecalc, attendance, weighted, jwt, unixtime, textdiff, jsoncsv, cronexplain, tafqeet, hijri, digits, fuel, aesenc, keygen, uuidgen, hashes, curl2fetch, uaparse, gitignore, pxrem, avatarsvg, favicon, bgsvg, elecbill, splitbill, egunits, sqlgen, mockdata, imgbase64, svgmin, pwastarter, shadowgen, glassneon, blobwave, studytime, examtimer, citytime, lottery, salarycalc, savings, barcode, flatbudget, thanaweya, linkcheck, netspeed, imgzip: imgzip2, goldprice, formalemail, cssgen, fitr, ramadan, eidcard, tripcost, salarynet, invoice, wedding, pricing, mcq, doom, docxconv, nameglyph, caption, whoquiz, fuelmonth, username, million, appliance, walletfee, vat, unitprice, bizcard, sleepcalc, seomap, salaryworth, bannersize });
 
 
   Object.assign(BUILDERS, { statlab });
