@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.devvoltx.volthub",
+      "sha256_cert_fingerprints": [
+        "3E:9F:EC:BA:B9:1C:07:ED:3B:28:4F:09:FE:75:E1:E3:7B:4F:93:23:47:52:33:A7:74:F8:CD:72:FC:73:FD:B7"
+      ]
+    }
+  }
+]
