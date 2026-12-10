@@ -6510,7 +6510,24 @@ https://api.example.com/v1
     ],
     cyber: [
       B('Web Security Testing Guide', 'OWASP', 'https://owasp.org/www-project-web-security-testing-guide/', 'المرجع العملي لاختبار أمن تطبيق ويب.'),
-      B('CyBOK', 'CyBOK Project', 'https://www.cybok.org/', 'خريطة المعرفة الأمنية كاملة، مجانية.')
+      B('CyBOK', 'CyBOK Project', 'https://www.cybok.org/', 'خريطة المعرفة الأمنية كاملة، مجانية.'),
+      B('Black Hat Python', 'Justin Seitz & Tim Arnold', 'https://nostarch.com/black-hat-python2E', 'لما تحتاج تكتب الأداة بنفسك بدل ما تدور على أداة جاهزة: سكانر شبكة، sniffer، أو C2 سري ببايثون.', false),
+      B('Pentesting Azure Applications', 'Matt Burrough', 'https://nostarch.com/azure', 'اختبار أمان بيئة Azure من برّه: إيه اللي بيتسرّب من الاشتراكات والـ VMs والتخزين، وإزاي تفحصه.', false),
+      B('Serious Cryptography', 'Jean-Philippe Aumasson', 'https://nostarch.com/serious-cryptography-2nd-edition', 'بتفكلك التشفير اللي بتستخدمه كل يوم (HTTPS، الباسوردات، التوقيعات) من غير رياضة زيادة، وتخليك تعرف ليه حاجة آمنة وحاجة لأ.', false),
+      B('Cybersecurity Tabletop Exercises', 'Robert Lelewski & John Hollenberger', 'https://nostarch.com/cybersecurity-tabletop-exercises', 'إزاي تعمل تمرين طاولة لفريق: سيناريو اختراق وتناقش الرد خطوة خطوة قبل ما يحصل فعلًا.', false),
+      B('Real-World Bug Hunting', 'Peter Yaworski', 'https://nostarch.com/bughunting', 'أقرب كتاب للفلوس: ثغرات حقيقية اتلقطت في مواقع شركات واتدفع فيها مكافآت، وإزاي تلاقي زيها في مواقع تانية.', false),
+      B('Metasploit: The Penetration Tester\'s Guide', 'David Kennedy, Mati Aharoni, Devon Kearns, Jim O\'Gorman & Daniel Graham', 'https://nostarch.com/metasploit', 'المرحلة اللي بعد ما تلاقي الثغرة: تشغّلها وتوصل للجلسة وتشوف أثرها، مش توقف عند الفحص.', false),
+      B('Malware Data Science', 'Joshua Saxe & Hillary Sanders', 'https://nostarch.com/malwaredatascience', 'بيربط الداتا بالأمن: تصنّف ملف مشبوه بالإحصاء وتعلّم الآلة بدل ما تفتحه وتشوفه بعينك.', false),
+      B('Cyberjutsu', 'Ben McCarty', 'https://nostarch.com/cyberjutsu', 'بياخد تكتيكات النينجا القديمة (التمويه، الكمين، الاستطلاع) ويحوّلها لمبادئ دفاع شبكات، وده اللي بيفتح الدماغ في التفكير الأمني.', false),
+      B('Practical IoT Hacking', 'Fotios Chantzis, Ioannis Stais, Paulino Calderon, Evangelos Deirmentzoglou & Beau Woods', 'https://nostarch.com/practical-iot-hacking', 'الوحيد اللي محتاج عتاد: راوتر قديم أو كاميرا IP أو أردوينو تجرب عليهم فعليًا، مش لابتوب وبس.', false),
+      B('Evading EDR', 'Matt Hand', 'https://nostarch.com/evading-edr', 'إزاي أنظمة الحماية على الجهاز (EDR) بتشوف اللي بيحصل، وإزاي المهاجم بيحاول يختفي منها، فتفهم الدفاع من جوه.', false),
+      B('Designing Secure Software', 'Loren Kohnfelder', 'https://nostarch.com/designing-secure-software', 'أنفعهم ليك إنت: إزاي تكتب كود VoltHub من الأول بحيث ميبقاش فيه ثغرة، بدل ما تصلّح بعد ما يحصل.', false),
+      B('Black Hat Bash', 'Dolev Farhi & Nick Aleks', 'https://nostarch.com/black-hat-bash', 'سكريبتات Bash للاستطلاع والأتمتة: تختصر خطوات بتعملها بإيدك كل مرة في سطر واحد.', false),
+      B('Evasive Malware', 'Kyle Cucci', 'https://nostarch.com/evasive-malware', 'إزاي البرمجيات الخبيثة بتختبي من التحليل (تشفير، فحص بيئة وهمية)، وإزاي تفككها في معمل معزول.', false),
+      B('iOS Application Security', 'David Thiel', 'https://nostarch.com/iossecurity', 'اختبار أمان تطبيقات iOS: الكود والتخزين والشبكة، ومحتاج جهاز آيفون مفتوح (jailbreak) عشان تجرب بجد.', false),
+      B('The Android Malware Handbook', 'Qian Han, Salvador Mandujano, Sebastian Porst, V.S. Subrahmanian, Sai Deep Tetali & Yanhai Xiong', 'https://nostarch.com/androidmalwarehandbook', 'تحليل برمجيات أندرويد خبيثة بالكود والتفكيك، ومحتاج جهاز أندرويد أو محاكي معزول تجرب عليه.', false),
+      B('The Car Hacker\'s Handbook', 'Craig Smith', 'https://nostarch.com/carhacking', 'أمان العربيات: شبكة CAN ومدخل OBD وإزاي تقرا بيانات العربية، ومحتاج كابل OBD وعربية تجرب عليها.', false),
+      B('منهج Security+ SY0-601 (النسخة العربية)', 'ترجمة عربية لمنهج CompTIA Security+ SY0-601', 'https://www.comptia.org/en-us/certifications/security/', 'منهج الأساسيات كامل بالعربي: الشبكات والتشفير وإدارة المخاطر، ونقطة البداية لو عايز شهادة تدخل بيها سوق الشغل.', true)
     ],
     ai: [
       B('Dive into Deep Learning', 'Zhang et al.', 'https://d2l.ai/', 'كتاب ديب ليرنينج تفاعلي بالكود، مجاني.'),
@@ -6685,6 +6702,12 @@ https://api.example.com/v1
     C('[امتحانات أمريكية] USMLE: جهز للامتحان', 'USMLE', 'https://www.usmle.org/prepare-your-exam', 'مجاني', false, 'الموقع الرسمي: مواد التحضير ومحتوى الامتحان.'),
     C('[امتحانات بريطانية] PLAB', 'GMC (المجلس الطبي العام)', 'https://www.gmc-uk.org/registration-and-licensing/join-the-register/plab', 'المعلومات مجانية والامتحان برسوم', false, 'المصدر الرسمي لشروط وخطوات امتحان PLAB.'),
     C('[حفظ] Anki', 'Anki', 'https://apps.ankiweb.net/', 'مجاني', false, 'برنامج بطاقات مراجعة متباعدة. تلاقي ديكات جاهزة لكل مادة.')
+  ];
+  /* كتب مجال الجرافيك ديزاين */
+  BOOKS.graphic = [
+      B('Logo Design Love', 'David Airey', 'https://www.peachpit.com/store/logo-design-love-a-guide-to-creating-iconic-brand-identities-9780133812794', 'إزاي اللوجو يتحول لهوية كاملة: بريف العميل، الفكرة، التنفيذ، وتسليم الملفات، وده اللي بيتطبق على لوجو VoltHub.', false),
+      B('50 Logo Design Tips from the Pros', 'Ian Paget (Logo Geek)', 'https://logogeek.uk/logo-design-tips/50-tips/', '٥٠ نصيحة قصيرة من مصممين شغالين، تقراها في نص ساعة وتصلّح بيها لوجو النهاردة مش بعد كورس.', true),
+      B('نظرية الألوان', 'غير محدد (ملزمة مترجمة)', '', 'أساس الألوان: العجلة والتباين وإيه اللي يخلي مجموعة ألوان تحس إنها متناسقة، وده اللي بيتحكم في ثيمات VoltHub.', true)
   ];
   BOOKS.islam = [
       B('أذكار الوضوء والمسجد', 'الدرر السنية — dorar.net', 'https://dorar.net/azkar/mukhtasar/227', 'PDF 7 صفحة'),
@@ -10298,7 +10321,7 @@ https://api.example.com/v1
     },
     'office': {
       level: 'من الصفر — للشغل والدراسة',
-      duration: '٣ مراحل · ١٢ خطوة',
+      duration: '٤ مراحل · ٢٨ خطوة',
       tagline: 'Excel و Word و PowerPoint وجوجل شيتس ودوكس: من أول صيغة لحد ملف منظم بيخلص شغل في نص الوقت.',
       phases: [
       { title: 'Excel من الأساس', note: 'Excel أقوى أداة إنتاجية في أي شغل — وأكتر حاجة بتتوظف بيها.', steps: [
@@ -10318,6 +10341,169 @@ https://api.example.com/v1
         { title: 'Docs و Slides', desc: 'التعليقات والاقتراحات وتاريخ النسخ بتخلي المراجعة أسهل. القوالب بتوفر وقت في التقارير والعروض المتكررة.', time: 'أسبوع', links: [{ name: 'Google Workspace Learning Center', url: 'https://support.google.com/a/users' }] },
         { title: 'تنظيم الملفات والاختصارات', desc: 'تسمية موحدة للملفات + مجلدات بالمشروع، واختصارات الكيبورد (Ctrl+C/V/Z/F، Alt+Tab) بتوفر ساعات على مدار الشهر.', time: 'أسبوع', links: [{ name: 'Microsoft Learn — تدريب مجاني', url: 'https://learn.microsoft.com/en-us/training/' }] },
         { title: 'مشروع: تقرير أو جدول متابعة', desc: 'اعمل ملف واحد فيه: جدول بيانات، ٣ صيغ على الأقل، تنسيق شرطي، ومخطط. ده اللي بيعرض في أي انترفيو.', time: 'أسبوعين', links: [{ name: 'Exceljet — دوال وصيغ Excel', url: 'https://exceljet.net' }] }
+      ] },
+      { title: 'صيغ الملفات', note: 'الصيغة = طريقة تخزين + طريقة ضغط. المرحلة دي بتشرح كل صيغة هتقابلها في شغلك: إيه هي، امتى تستخدمها، وإيه اللي بيفتحها.', steps: [
+        { title: 'الفكرة اللي بتفرق: تخزين وضغط', desc: 'أي ملف هو بايتات مرتّبة بطريقة معينة، والصيغة هي الاتفاق على الترتيب ده وعلى الضغط. يعني الصيغة = طريقة تخزين + طريقة ضغط، والامتداد زي png مثلاً مجرد اسم بيعرّف البرنامج يفتحه إزاي. الحاجتين اللي بيفرقوا فعلاً: الضغط بيفقد ولا لأ، والملف ستريم واحد ولا حاوية جواها كذا ستريم.', time: 'أسبوع',
+          explain: { lines: [
+            'ضغط بفقدان (lossy): بيشيل تفاصيل مش العين أو الودن هتلاحظها، فالحجم ينزل بكتير، بس اللي راح مش بيرجع. تحويل MP3 لـ WAV بيديك ملف أكبر بنفس الجودة، مش الأصل.',
+            'ضغط من غير فقدان (lossless): الملف بيصغر وبيرجع بالحرف زي ما كان. زي PNG و FLAC و ZIP: حجم أقل، والجودة زي ما هي.',
+            'الحاوية (container) مش صيغة واحدة: MP4 و MKV و MOV علب جواها فيديو (H.264 أو HEVC أو AV1) وصوت (AAC أو Opus) وترجمة. عشان كده ملفين MP4 ممكن واحد يفتح وواحد لأ.',
+            'الامتداد مش دليل على المحتوى: تغيير اسم صورة من jpg لـ png مش بيحولها. وملفات docx و xlsx و pptx هي أرشيف ZIP جواه XML، فغيّر الامتداد لـ zip وشوف بنفسك.',
+            'التحويل مش بيرجع الجودة: لو الأصل اتضغط بفقدان، أي تحويل بعده بيكمّل من النسخة المضغوطة. ارجع للأصل (RAW أو WAV أو ملف المشروع) قبل أي تصدير جديد.'
+          ] },
+          links: [{ name: 'MDN — دليل صيغ الملفات', url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats' }, { name: 'IANA — سجل أنواع الوسائط', url: 'https://www.iana.org/assignments/media-types/media-types.xhtml' }] },
+        { title: 'صور الكاميرا: JPG و HEIC و RAW و TIFF و BMP', desc: 'الصور اللي بتطلع من موبايل أو كاميرا. أهم سؤال فيها: بتضغط بفقدان ولا لأ، وهل هي جاهزة للنشر ولا محتاجة معالجة الأول.', time: 'مرجع',
+          explain: { lines: [
+            'JPG (JPEG): ضغط بفقدان، 8-بت، من غير شفافية. بتفتح في أي حاجة وبتشتغل في أي مكان، فمناسبة للصور الفوتوغرافية للنشر، مش للوجوه ولا للنصوص الحادة. بيفتحها: أي متصفح، أي عارض صور، Photoshop.',
+            'HEIC: الصيغة الافتراضية لصور الآيفون. حاوية HEIF جواها HEVC، حوالي نص حجم JPG بنفس الشكل. المشكلة إن ويندوز والمتصفحات مش بتفتحها من غير كوديك أو تحويل. بيفتحها: آيفون وماك، ومتصفحات قليلة. حوّلها لـ JPG أو WebP قبل ما تبعتها لأي حد.',
+            'RAW (CR2 و NEF و ARW و DNG): بيانات السنسور زي ما هي من غير معالجة، فيها مجال أوسع لتعديل التعريض والألوان. للتصوير الاحترافي والمعالجة. بيفتحها: Lightroom و Camera Raw و darktable. و DNG نسخة مفتوحة من الصيغة دي.',
+            'TIFF: من غير فقدان (أو بضغط LZW)، بيشيل طبقات وقنوات وألوان 16-بت. للطباعة والنشر والاسكان والأرشفة. حجمه ضخم ومش للويب. بيفتحها: Photoshop و Affinity و GIMP.',
+            'BMP: صورة نقطية من غير ضغط، حجمها ضخم. صيغة ويندوز قديمة، لسه بتظهر في برامج قديمة وسكرين شوتس ويندوز. بيفتحها: Paint وأي عارض صور.'
+          ] },
+          links: [{ name: 'MDN — صيغ الصور', url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types' }] },
+        { title: 'صور الويب والشاشة: PNG و WebP و AVIF و GIF', desc: 'الصور اللي بتتحط في موقع أو تطبيق. هنا الحجم والشفافية والسرعة هما اللي بيحكموا، مش أعلى جودة ممكنة.', time: 'مرجع',
+          explain: { lines: [
+            'PNG: من غير فقدان وبدعم شفافية (alpha). للأيقونات واللوجوهات والسكرين شوتس والصور اللي فيها نص أو حواف حادة. حجمه كبير في الصور الفوتوغرافية. بيفتحها: أي متصفح وأي برنامج.',
+            'WebP: من جوجل، بيدعم الضغط بفقدان ومن غير فقدان، وشفافية، وأنيميشن. أصغر من JPG و PNG بحوالي الربع لنفس الشكل، ومدعوم في كل المتصفحات الحديثة. الاختيار الافتراضي لصور الموقع.',
+            'AVIF: مبني على كوديك AV1، أفضل ضغط في السوق حاليًا وبيدعم HDR وشفافية. عيبه إن الضغط بياخد وقت أطول، والمتصفحات القديمة مش بتفتحه. استخدمه مع WebP كبديل.',
+            'GIF: ٢٥٦ لون بس، واشتهر بالأنيميشن. لسه شغال للصور المتحركة البسيطة، بس WebP المتحرك أو فيديو MP4 أخف وأحسن في الجودة. بيفتحها: أي حاجة.'
+          ] },
+          links: [{ name: 'MDN — صيغ الصور', url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types' }, { name: 'Can I use — دعم المتصفحات', url: 'https://caniuse.com/' }] },
+        { title: 'المتجهات وملفات البرامج: SVG و ICO و PSD و AI و XCF', desc: 'ملفات التصميم. الفرق الأساسي هنا إن في ملفات بتخزّن الشكل كمعادلات (متجهات)، وملفات بتخزّنه كنقط (نقطية)، وملفات بتخزّن الشغل نفسه بطبقاته.', time: 'مرجع',
+          explain: { lines: [
+            'SVG: صورة متجهة مكتوبة XML، يعني أشكال ومعادلات مش بكسل. بتكبر لأي مقاس من غير ما تفقد جودة، وبتتعدل بالكود وبالبرامج. للأيقونات واللوجوهات والرسومات التوضيحية والشارتس في الويب. بيفتحها: أي متصفح، Illustrator، Figma، Inkscape.',
+            'ICO: أيقونة ويندوز، جواها أكتر من مقاس (16 و32 و48 و256) في ملف واحد. بتستخدم كـ favicon للمواقع كمان. بيفتحها: أي متصفح، GIMP، وبرامج تحويل الأيقونات.',
+            'PSD: ملف فوتوشوب بطبقاته وأقنعته وتعديلاته. ده ملف الشغل نفسه مش ملف تسليم، وللويب بتصدّر منه PNG أو JPG أو WebP. بيفتحها: Photoshop، Photopea (مجاني في المتصفح)، Affinity Photo، وGIMP بشكل جزئي.',
+            'AI: ملف Illustrator، متجهات وطبقات. للتعديل والطباعة، وبتصدّر منه SVG أو PDF أو EPS. بيفتحها: Illustrator، Affinity Designer، Inkscape (جزئي).',
+            'XCF: ملف GIMP الأصلي بطبقاته. مفيش برنامج تاني بيفتحه كامل، فصدّر منه PNG أو PSD لو هتسلّمه لحد. بيفتحها: GIMP بس.'
+          ] },
+          links: [{ name: 'Adobe Learn — Photoshop', url: 'https://helpx.adobe.com/photoshop/tutorials.html' }, { name: 'Adobe Learn — Illustrator', url: 'https://helpx.adobe.com/illustrator/tutorials.html' }] },
+        { title: 'الخطوط: TTF و OTF و TTC و WOFF و WOFF2 و EOT', desc: 'الخط ملف بيانات زي أي حاجة تانية، والصيغة بتحدد فين يشتغل: على الجهاز ولا على الويب، ومعاه إيه من ميزات طباعية.', time: 'مرجع',
+          explain: { lines: [
+            'TTF: TrueType، الصيغة القديمة اللي شغالة على ويندوز وماك ولينكس. للتصميم والاستخدام على الجهاز، ومش مطلوبة على الويب.',
+            'OTF: OpenType، نفس الفكرة بميزات طباعية أكتر (حروف بديلة، روابط حروف، لغات أكتر). لو في اختيار بين TTF و OTF للتصميم، OTF أوسع.',
+            'TTC: مجموعة خطوط في ملف واحد (زي عائلات كاملة أو خطوط اللغات الآسيوية). بيفتحها: أنظمة التشغيل وبرامج التصميم.',
+            'WOFF: نسخة الويب من الخط، مضغوطة بـ zlib. الجيل الأول، لسه شغال.',
+            'WOFF2: نسخة الويب الحديثة، مضغوطة بـ Brotli وأصغر من WOFF بحوالي التلت. دي اللي تتحط في الموقع، و TTF و OTF مش بيتحطوا في الويب خالص.',
+            'EOT: صيغة إنترنت إكسبلورر القديمة. ميتة، متستخدمهاش.',
+            'Variable Font: ملف واحد فيه مدى كامل من الأوزان والمقاسات بدل ملف لكل وزن. Inter و Roboto Flex أمثلة، وبتوفر حجم ومرونة في الويب.'
+          ] },
+          links: [{ name: 'W3C — WOFF2', url: 'https://www.w3.org/TR/WOFF2/' }, { name: 'Google Fonts — الأسئلة الشائعة والترخيص', url: 'https://developers.google.com/fonts/faq' }] },
+        { title: 'المستندات: PDF و DOCX و ODT و RTF و TXT و MD و EPUB و TEX', desc: 'كلها ملفات كلام، والفرق بينها في حاجة واحدة: هل الملف بيتحكم في شكل الصفحة، ولا بيسيب الشكل للبرنامج اللي بيفتحه.', time: 'مرجع',
+          explain: { lines: [
+            'PDF: شكل ثابت، بيطلع زي ما هو على أي جهاز وأي طابعة، وبيدعم الفورمات والتوقيع الرقمي. للتسليم النهائي والطباعة والسيرة الذاتية. بيفتحه: أي متصفح، Acrobat، Preview. التعديل محتاج Acrobat Pro أو Affinity أو أدوات زي Sejda.',
+            'DOCX: ملف Word، جواه XML في أرشيف ZIP. للتعديل والتعاون، بس الشكل بيتحرك من برنامج لبرنامج. بيفتحه: Word، Google Docs، LibreOffice، Pages (جزئي).',
+            'ODT: صيغة OpenDocument المفتوحة، بتاعة LibreOffice Writer. معيار ISO وبتفتحها Google Docs. بديل مجاني لـ DOCX.',
+            'RTF: نص منسّق قديم، بيتفتح في أي حاجة تقريبًا. مفيد للتبادل السريع، مفيش فيه ميزات حديثة.',
+            'TXT: نص خالص من غير أي تنسيق، UTF-8 وخلاص. بيفتحه أي جهاز وأي محرر، وأضمن طريقة تنقل بيها كلام.',
+            'MD: Markdown، نص عادي بعلامات بسيطة (# للعنوان، - للقايمة). بيترندر على GitHub وNotion وفي محررات الكود. صيغة الـ README والتوثيق.',
+            'EPUB: كتاب إلكتروني بيكبر ويصغر حسب الشاشة (reflowable). بيفتحه Apple Books و Calibre و Kobo و Google Play Books. مش صيغة طباعة.',
+            'TEX: كود LaTeX للكتب والأبحاث اللي فيها رياضيات. بيتحوّل لـ PDF بالكومبايل (TeX Live أو Overleaf).'
+          ] },
+          links: [{ name: 'Microsoft Learn — تدريب مجاني', url: 'https://learn.microsoft.com/en-us/training/' }, { name: 'LibreOffice', url: 'https://www.libreoffice.org/' }] },
+        { title: 'الجداول والعروض: XLSX و CSV و PPTX', desc: 'الملفات اللي فيها بيانات أو شرائح. الفرق بين XLSX و CSV هو الفرق بين ملف فيه منطق وملف فيه أرقام بس.', time: 'مرجع',
+          explain: { lines: [
+            'XLSX: شغل Excel: شيتات وصيغ وتنسيق ومخططات. بيفتحه Excel و Google Sheets و LibreOffice. ده اللي بتسلّمه كشغل، بس مش اللي بتتبادله بين أنظمة.',
+            'CSV: نص عادي، صفوف وقيم مفصولة بفاصلة. أخف صيغة لتبادل البيانات بين أي برنامجين، بس مفيش فيها تنسيق ولا صيغ ولا أكتر من شيت. لو فيه عربي، احفظه UTF-8 واتأكد من الترميز في Excel.',
+            'PPTX: شرائح PowerPoint بصورها وخطوطها. بيفتحه PowerPoint و Google Slides و LibreOffice Impress و Keynote (جزئي). للتسليم أو الطباعة صدّره PDF.'
+          ] },
+          links: [{ name: 'Exceljet — دوال وصيغ Excel', url: 'https://exceljet.net' }, { name: 'Google Workspace Learning Center', url: 'https://support.google.com/a/users' }] },
+        { title: 'الصوت: WAV و AIFF و MP3 و AAC و FLAC و OGG و OPUS و WMA و MIDI', desc: 'الصوت بيتقاس بمعدل العينات وعمق البت، وبعدهم الضغط. الفرق بين صيغ الصوت هو الفرق بين تسجيل بيتعدل وتسجيل بيتسمع.', time: 'مرجع',
+          explain: { lines: [
+            'WAV: صوت من غير ضغط (PCM). للتسجيل والمونتاج والمعالجة، والدقيقة فيه حوالي ١٠ ميجا بجودة CD. بيفتحه أي برنامج وأي محرر صوت.',
+            'AIFF: نفس فكرة WAV بس من آبل، من غير ضغط. شغال في Logic و Pro Tools وعلى الماك.',
+            'MP3: الضغط بفقدان الأشهر. شغال في أي حاجة وفي أي جهاز، من 128 لـ 320 كيلوبت. للاستماع مش للأرشيف.',
+            'AAC / M4A: ضغط بفقدان أحدث من MP3 وبيوصل لنفس الجودة بحجم أقل. M4A هو AAC جوه حاوية MP4، وهو الافتراضي في الآيفون ويوتيوب. بيفتحه أي مشغل حديث.',
+            'FLAC: ضغط من غير فقدان، حوالي نص حجم WAV وبيرجع الأصل بالحرف. لأرشيف الموسيقى والمكتبات الصوتية.',
+            'OGG: حاوية مفتوحة (غالبًا Vorbis)، شغالة في الألعاب والمتصفحات. جودة كويسة ومفيش رسوم ترخيص.',
+            'OPUS: أفضل كوديك ضغط بفقدان دلوقتي، خصوصًا للكلام وبت ريت منخفض. هو اللي شغال في واتساب و WebRTC ويوتيوب.',
+            'WMA: صيغة مايكروسوفت القديمة، وفيها حماية حقوق على بعض الملفات. حوّلها MP3 أو AAC لو محتاج تشغّلها بره ويندوز.',
+            'MIDI (MID): مش صوت خالص، دي نوتات وتعليمات للآلة، حجمها كيلوبايتات، وبتسمعها ببرنامج بيحوّلها لصوت. بتتعدل في أي DAW.'
+          ] },
+          links: [{ name: 'MDN — صيغ الصوت والفيديو', url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats' }, { name: 'FFmpeg — التوثيق', url: 'https://ffmpeg.org/documentation.html' }] },
+        { title: 'الفيديو والكوديكس: MP4 و MOV و MKV و AVI و WebM و WMV و FLV', desc: 'ملف الفيديو حاوية جواها ستريم صورة وستريم صوت. الامتداد اللي بتشوفه هو الحاوية، والكوديك اللي جواها هو اللي بيحدد الجودة والحجم.', time: 'مرجع',
+          explain: { lines: [
+            'MP4: أشهر حاوية وأكترها توافقًا (عادة H.264 + AAC). للويب والسوشيال والمشاركة. بيفتحه أي جهاز وأي متصفح.',
+            'MOV: حاوية QuickTime من آبل، بتحمل نفس كوديكس MP4 غالبًا. للشغل على الماك والمونتاج. مش مضمون في متصفحات غير Safari.',
+            'MKV: حاوية مفتوحة بتشيل أي كوديك وأكتر من مسار صوت وترجمة. للنسخ والأرشيف والأنمي. بيفتحه VLC و PotPlayer، ومش بيشتغل في المتصفحات ولا QuickTime.',
+            'AVI: حاوية مايكروسوفت قديمة من عصر DivX. حجمها كبير وميزاتها محدودة. بيفتحه VLC.',
+            'WebM: حاوية مفتوحة (VP9 أو AV1 + Opus) معمولة للويب وأوسمة الفيديو. يوتيوب بيستخدمها.',
+            'WMV: مايكروسوفت القديمة، وبتحمّل حماية حقوق على بعض الملفات. VLC بيفتحها.',
+            'FLV: فيديو فلاش، ميت بس لسه في أرشيفات قديمة. VLC و ffmpeg بيفتحوه.',
+            'الكوديكس: H.264 (AVC) الأشهر وأوسع توافق؛ HEVC (H.265) بيوفر حوالي نص البت ريت بنفس الجودة بس ترخيصه معقّد وآبل بتدعمه؛ AV1 مفتوح ومجاني من الترخيص وبيوفر أحسن ضغط، ومدعوم في Chrome و Firefox و Edge و Safari الجديد.'
+          ] },
+          links: [{ name: 'MDN — صيغ الصوت والفيديو', url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats' }, { name: 'FFmpeg — التوثيق', url: 'https://ffmpeg.org/documentation.html' }] },
+        { title: 'الأرشيف: ZIP و RAR و 7Z و TAR و GZ و ISO', desc: 'ملف الأرشيف بيجمع ملفات كتير في ملف واحد، وبعدها بيضغطهم. الاتنين مش حاجة واحدة: في صيغ بتجمع بس، وفي صيغ بتضغط.', time: 'مرجع',
+          explain: { lines: [
+            'ZIP: الأشهر، ومدعوم في ويندوز وماك من غير أي برنامج. ضغط من غير فقدان، وبيدعم كلمة سر (تشفيرها ضعيف في النسخ القديمة).',
+            'RAR: ضغط أقوى من ZIP، بس إنشاء ملف RAR محتاج WinRAR المدفوع. الفك بيشتغل بـ 7-Zip و WinRAR.',
+            '7Z: أقوى ضغط في القايمة وتشفير AES-256. بيفتحه 7-Zip و PeaZip. اختياره بيوفر مساحة على حساب سرعة الضغط.',
+            'TAR: بيجمع الملفات من غير أي ضغط، وبيستخدم على لينكس مع ضغط منفصل زي tar.gz أو tar.xz.',
+            'GZ: ضغط ملف واحد بس (gzip). عشان كده بتلاقيه مع TAR مش لوحده.',
+            'ISO: صورة قرص كامل (CD أو DVD أو فلاشة). ويندوز 11 وماك بيفتحوها كدرايف، وبرامج زي Rufus بتعمل منها فلاشة إقلاع.'
+          ] },
+          links: [{ name: '7-Zip', url: 'https://www.7-zip.org/' }] },
+        { title: 'البيانات المنظمة: JSON و XML و YAML و TOML و CSV و PARQUET', desc: 'الملفات اللي بتقراها البرامج أكتر من الناس. الاختيار بينها بيتحدد بحاجتين: هل الإنسان لازم يقراها، وهل البيانات كتير.', time: 'مرجع',
+          explain: { lines: [
+            'JSON: مفاتيح وقيم، أشهر صيغة في الـ APIs وإعدادات الويب. مقروء وبيتقرا في أي لغة برمجة، بس مفيش فيه تعليقات.',
+            'XML: وسوم متداخلة، أقدم وأطول من JSON، لسه مستخدم في الأنظمة المؤسسية وملفات الأوفيس نفسها. بيفتحه أي محرر وأي متصفح.',
+            'YAML: مسافات بادئة بدل الأقواس، مقروء جدًا لإعدادات المشاريع (Docker و GitHub Actions). مشكلته إن تاب واحد بيبوّظ الملف كله.',
+            'TOML: أقسام ومفاتيح واضحة، أبسط من YAML وأقل عرضة للغلط. مستخدم في Cargo.toml و pyproject.toml.',
+            'CSV: (شرحناها في خطوة الجداول) أخف صيغة لجدول بيانات، بس مفيش فيها أنواع ولا هيكل.',
+            'PARQUET: ملف عمودي مضغوط للبيانات الكبيرة، بيقراه Spark و DuckDB و pandas بسرعة. مش للقراءة بعينك، ده ملف تحليل.'
+          ] },
+          links: [{ name: 'IANA — سجل أنواع الوسائط', url: 'https://www.iana.org/assignments/media-types/media-types.xhtml' }] },
+        { title: 'الكود وقواعد البيانات: SQL و SQLite و HTML و CSS و JS و TS و PY', desc: 'دي ملفات نصية، كلها بتتفتح في أي محرر نصوص، والفرق بينها إن اللي بيقراها برنامج معين أو محرك معين.', time: 'مرجع',
+          explain: { lines: [
+            'SQL: نص فيه استعلامات أو تعريف جداول، بيتنفذ جوه قاعدة بيانات (MySQL أو PostgreSQL أو SQL Server). بيتفتح بأي محرر، بس مينفذوش غير السيرفر.',
+            'SQLite (بامتداد db أو sqlite): قاعدة بيانات كاملة في ملف واحد من غير سيرفر. موجودة في كل موبايل وكل متصفح تقريبًا. بيفتحها DB Browser for SQLite أو سطر أوامر sqlite3.',
+            'HTML: هيكل الصفحة (عناصر ووسوم). بيفتحه المتصفح ومحررات الكود.',
+            'CSS: التنسيق والألوان والتخطيط للصفحة. المتصفح هو اللي بيقراه.',
+            'JS: كود الصفحة اللي بيتنفذ في المتصفح، وبيشتغل على السيرفر بـ Node.js.',
+            'TS: JavaScript بأنواع (types)، بيتحوّل لـ JS بالكومبايل قبل ما يشتغل.',
+            'PY: كود بايثون، بيتنفذ بمفسّر Python. بيتفتح في أي محرر أو VS Code أو PyCharm.'
+          ] },
+          links: [{ name: 'Python — التوثيق', url: 'https://www.python.org/doc/' }, { name: 'SQLite', url: 'https://www.sqlite.org/' }] },
+        { title: 'التنفيذية: EXE و MSI و DMG و PKG و APK و AAB و DEB و RPM و AppImage', desc: 'ملفات بتثبّت برنامج أو بتشغّله. كل نظام ليه صيغته، وفتح الملف الصح في النظام الغلط مش هيعمل حاجة، وده أهم سبب لملفات مش بتفتح.', time: 'مرجع',
+          explain: { lines: [
+            'EXE: برنامج أو مثبّت ويندوز. دوس عليه بيشتغل. مبني لمعمارية معينة (x64 مثلًا)، وملف EXE من مصدر مش معروف خطر، فافحصه قبل ما تشغله.',
+            'MSI: حزمة تثبيت ويندوز الرسمية. بتسجّل نفسها في النظام فبتتشال نضيف، وبتتوزع في الشبكات بالسياسات. بتفتح بـ msiexec أو بدوسة.',
+            'DMG: صورة قرص ماك جواها التطبيق. بتفتحها وتجرّ التطبيق على Applications. لازم تكون موقّعة وموثّقة عشان Gatekeeper يسمح بيها.',
+            'PKG: مثبّت ماك بيشغّل خطوات تثبيت. بيفتحه Installer.',
+            'APK: تطبيق أندرويد، بيتثبت بالتحميل المباشر (بعد السماح بالمصادر غير المعروفة). للتجربة والتوزيع بره المتجر.',
+            'AAB: صيغة الرفع لمتجر Google Play بس، ومش بتتثبت على الموبايل مباشرة، المتجر هو اللي بيطلع منها APK مناسب للجهاز.',
+            'DEB: حزمة دبيان وأوبونتو، بتتثبت بـ apt أو dpkg.',
+            'RPM: حزمة ريدهات وفيدورا وسوزي، بتتثبت بـ dnf أو rpm.',
+            'AppImage: ملف لينكس واحد شغّال لوحده: بتديله صلاحية تنفيذ وبيشتغل من غير تثبيت.'
+          ] },
+          links: [{ name: 'Android — حزمة التطبيق AAB', url: 'https://developer.android.com/guide/app-bundle' }] },
+        { title: 'تلاتي الأبعاد: OBJ و FBX و glTF/GLB و STL و BLEND و C4D', desc: 'الفرق هنا بين ملف بيتنقل بين البرامج وملف المشروع نفسه. لو هتسلّم موديل، سلّمه بصيغة تبادل مش ملف مشروع.', time: 'مرجع',
+          explain: { lines: [
+            'OBJ: هندسة (نقط وواجهات) بصيغة نصية، وملف MTL جانبها للمواد. مقروء في كل برنامج تقريبًا، بس مفيش أنيميشن ولا ريج.',
+            'FBX: صيغة أوتوديسك للتبادل، بتشيل الريج والأنيميشن والمواد. المعيار في الألعاب و Unity و Blender و 3ds Max.',
+            'glTF / GLB: معيار الويب الحديث للـ 3D (JSON + بيانات ثنائية)، بمواد PBR. GLB هو نفس الملف في ملف واحد. بيشتغل في three.js و model-viewer.',
+            'STL: ميش للطباعة ثلاثية الأبعاد بس، من غير ألوان ولا وحدات قياس. بيفتحه أي برنامج طباعة أو Slicer.',
+            'BLEND: مشروع Blender بكل حاجة جواه (موديل ومواد وأنيميشن وإضاءة). بيتفتح في Blender، والإصدارات بتفرق.',
+            'C4D: مشروع Cinema 4D، بيتفتح في Cinema 4D بس. للتسليم صدّر FBX أو OBJ أو glTF.'
+          ] },
+          links: [{ name: 'Khronos — glTF', url: 'https://www.khronos.org/gltf/' }] },
+        { title: 'الإعدادات: INI و CONF و ENV و PLIST و REG', desc: 'ملفات صغيرة بتضبط برنامج أو نظام. أخطرها اللي بيتنفذ مباشرة، وأهمها اللي فيه أسرار.', time: 'مرجع',
+          explain: { lines: [
+            'INI: أقسام ومفاتيح وقيم، بسيطة ومقروءة. لسه مستخدمة في برامج وألعاب كتير.',
+            'CONF: امتداد عام لملفات إعداد نصية (nginx وخدمات لينكس). المحتوى هو اللي بيحدد، مش الامتداد.',
+            'ENV: متغيرات بيئة، غالبًا أسرار ومفاتيح (توكنات API وباسوردات). عمره ما يترفع على GitHub ولا يتشارك.',
+            'PLIST: إعدادات تطبيقات ماك و iOS، XML أو ثنائي. بيتفتح بـ Xcode أو PlistEdit Pro.',
+            'REG: تصدير من ريجستري ويندوز. دوسة عليه بتدمجه في النظام مباشرة، فمتشغّلش ملف REG مش عارف مصدره.'
+          ] },
+          links: [{ name: 'The Twelve-Factor App — الإعدادات في متغيرات بيئة', url: 'https://12factor.net/config' }] },
+        { title: 'قواعد عملية: الويب، الطباعة، الترخيص، و ffx', desc: 'القرارات اللي بتوفر وقت وتمنع مشاكل بعد التسليم. الأربعة دول أكتر حاجات بتتلخبط في الشغل الحقيقي.', time: 'أسبوع',
+          explain: { lines: [
+            'الويب: SVG للأيقونات واللوجوهات، WebP (و AVIF لو محتاج) للصور، WOFF2 للخطوط. TTF و OTF مش بيتحطوا في موقع، لأن حجمهم أكبر بكتير والمتصفح مش محتاجهم.',
+            'الطباعة: متجه (SVG أو PDF أو AI) مش صورة نقطية. لو مضطر لصورة نقطية للطباعة، متقلش عن 300 DPI، وخد بالك من CMYK مقابل RGB والـ bleed.',
+            'الترخيص بيفرق زي الصيغة: مش كل خط مجاني للاستخدام التجاري. فيه خطوط مجانية للاستخدام الشخصي بس، وفيه اللي ترخيصه ما بيسمحش بالتضمين في تطبيق. راجع الترخيص (زي SIL OFL) قبل ما تستخدمه في شغل مدفوع.',
+            'ffx مش صورة ولا إفكت: دي Animation Preset في أفتر إفكتس، يعني إعدادات مؤثرات وكي فريمات محفوظة بتتطبق على لاير. بتتفتح في After Effects بس، ولو محتاج تسلّم شغل كامل سلّم ملف المشروع بامتداد aep.'
+          ] },
+          links: [{ name: 'After Effects — الإفكتات والـ presets', url: 'https://helpx.adobe.com/after-effects/using/effects-animation-presets-overview.html' }, { name: 'SIL Open Font License', url: 'https://openfontlicense.org/' }] }
       ] }
       ],
       courses: [
@@ -10408,7 +10594,7 @@ https://api.example.com/v1
         note: ph.note,
         steps: ph.steps.map(function (st, si) {
           return {
-            title: st.title, desc: st.desc, time: st.time, links: st.links,
+            title: st.title, desc: st.desc, time: st.time, links: st.links, explain: st.explain,
             id: id + ':' + pi + ':' + si, fieldId: id,
             phaseTitle: ph.title, phaseIndex: pi, order: pi * 100 + si
           };
@@ -10759,6 +10945,16 @@ https://api.example.com/v1
         { name: 'Blender — مجاني', provider: 'Blender', url: 'https://www.blender.org', price: 'مجاني', cert: false, note: 'مودلينج مجاني لأصول اللعبة.' },
         { name: 'Godot Docs — ابدأ مع Godot', provider: 'Godot', url: 'https://docs.godotengine.org/en/stable/getting_started/step_by_step/index.html', price: 'مجاني', cert: false, note: 'دليل رسمي مجاني: من الصفر لأول لعبة.' },
         { name: 'Epic — توثيق Unreal الرسمي', provider: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine', price: 'مجاني', cert: false, note: 'توثيق رسمي مجاني للمحرك بالكامل.' },
+        { name: 'Jolt Physics', provider: 'GitHub · jrouwe', url: 'https://github.com/jrouwe/JoltPhysics', price: 'مجاني · مفتوح المصدر', cert: false, level: 'C++', group: 'ريبوهات مفتوحة المصدر لتطوير الألعاب (GitHub)', note: 'محرك فيزيكس وتصادم صلب متعدد الأنوية، مستخدم في Horizon Forbidden West و Death Stranding 2 · MIT · ★ 13,018 · آخر تحديث ١٠ ديسمبر ٢٠٢٦' },
+        { name: 'Terrain3D', provider: 'GitHub · TokisanGames', url: 'https://github.com/TokisanGames/Terrain3D', price: 'مجاني · مفتوح المصدر', cert: false, level: 'Godot 4', group: 'ريبوهات مفتوحة المصدر لتطوير الألعاب (GitHub)', note: 'تضاريس ضخمة قابلة للتعديل بجودة عالية لمحرك Godot 4 · MIT · ★ 5,175 · آخر تحديث ٢١ نوفمبر ٢٠٢٦' },
+        { name: 'Effekseer', provider: 'GitHub · effekseer', url: 'https://github.com/effekseer/Effekseer', price: 'مجاني · مفتوح المصدر', cert: false, level: 'محرر مؤثرات', group: 'ريبوهات مفتوحة المصدر لتطوير الألعاب (GitHub)', note: 'محرر مؤثرات جزيئية (انفجارات وسحر وضرب) بيرن في يونتي وأنريل وGodot · MIT · ★ 2,496 · آخر تحديث ٣٠ أكتوبر ٢٠٢٦' },
+        { name: 'Voxel Tools (godot_voxel)', provider: 'GitHub · Zylann', url: 'https://github.com/Zylann/godot_voxel', price: 'مجاني · مفتوح المصدر', cert: false, level: 'Godot 4', group: 'ريبوهات مفتوحة المصدر لتطوير الألعاب (GitHub)', note: 'موديول فوكسل لـ Godot: اللاعب يحفر ويكسر في العالم · MIT · ★ 4,290 · آخر تحديث ٤ ديسمبر ٢٠٢٦' },
+        { name: 'Recast Navigation', provider: 'GitHub · recastnavigation', url: 'https://github.com/recastnavigation/recastnavigation', price: 'مجاني · مفتوح المصدر', cert: false, level: 'C++', group: 'ريبوهات مفتوحة المصدر لتطوير الألعاب (GitHub)', note: 'الـ navmesh القياسي في الصناعة: مسارات الأعداء وزحمة من غير تصادم · zlib · ★ 8,619 · آخر تحديث ٢٧ فبراير ٢٠٢٦' },
+        { name: 'Material Maker', provider: 'GitHub · RodZill4', url: 'https://github.com/RodZill4/material-maker', price: 'مجاني · مفتوح المصدر', cert: false, level: 'Godot 4', group: 'ريبوهات مفتوحة المصدر لتطوير الألعاب (GitHub)', note: 'خامات إجرائية (procedural) ورسم على الموديلز بعقد ووصلات · MIT · ★ 6,458 · آخر تحديث ٥ ديسمبر ٢٠٢٦' },
+        { name: 'ozz-animation', provider: 'GitHub · guillaumeblanc', url: 'https://github.com/guillaumeblanc/ozz-animation', price: 'مجاني · مفتوح المصدر', cert: false, level: 'C++', group: 'ريبوهات مفتوحة المصدر لتطوير الألعاب (GitHub)', note: 'مكتبة أنيميشن هيكلي (skeletal) بأداء عالي وأدوات تحويل · MIT · ★ 3,295 · آخر تحديث ١ أغسطس ٢٠٢٦' },
+        { name: 'meshoptimizer', provider: 'GitHub · zeux', url: 'https://github.com/zeux/meshoptimizer', price: 'مجاني · مفتوح المصدر', cert: false, level: 'C++', group: 'ريبوهات مفتوحة المصدر لتطوير الألعاب (GitHub)', note: 'تصغير الميش وتسريع الرندر: ضغط وتبسيط للمجسمات · MIT · ★ 9,438 · آخر تحديث ٨ ديسمبر ٢٠٢٦' },
+        { name: 'FastNoise2', provider: 'GitHub · Auburn', url: 'https://github.com/Auburn/FastNoise2', price: 'مجاني · مفتوح المصدر', cert: false, level: 'C++', group: 'ريبوهات مفتوحة المصدر لتطوير الألعاب (GitHub)', note: 'توليد ضوضاء (noise) بجراف نودز و SIMD للتضاريس والخامات · MIT · ★ 1,671 · آخر تحديث ١٠ نوفمبر ٢٠٢٦' },
+        { name: 'The Forge', provider: 'GitHub · ConfettiFX', url: 'https://github.com/ConfettiFX/The-Forge', price: 'مجاني · مفتوح المصدر', cert: false, level: 'C++', group: 'ريبوهات مفتوحة المصدر لتطوير الألعاب (GitHub)', note: 'فريمورك جرافيكس متعدد المنصات: Vulkan و DX12 و Metal وراي ترايسنج · Apache-2.0 · ★ 5,897 · آخر تحديث ٢٧ أغسطس ٢٠٢٦' },
       ],
       videos: [
         [1, 0, 'XtQMytORBmM', 'The Unity Tutorial For Complete Beginners', "Game Maker's Toolkit"],
@@ -14092,7 +14288,16 @@ https://api.example.com/v1
     ],
     books: [
       { title: 'Python for Data Analysis', author: 'Wes McKinney', url: 'https://wesmckinney.com/book/', note: 'مرجع pandas الرسمي، منشور كامل مجانًا أونلاين — تنظيف وتحليل ودمج بيانات.', free: true },
-      { title: 'storytelling with data', author: 'Cole Nussbaumer Knaflic', url: 'https://www.storytellingwithdata.com/books', note: 'إزاي تعرض الأرقام بشكل يخلي القرار يتاخد: اختيار الرسمة، تبسيطها، وتحديد الرسالة.', free: false }
+      { title: 'storytelling with data', author: 'Cole Nussbaumer Knaflic', url: 'https://www.storytellingwithdata.com/books', note: 'إزاي تعرض الأرقام بشكل يخلي القرار يتاخد: اختيار الرسمة، تبسيطها، وتحديد الرسالة.', free: false },
+      B('Excel Formulas Bible', 'Vijay A. Verma', 'https://excelbianalytics.com/excel-formulas-bible-v2/', '١٣٨ معادلة جاهزة تنسخها وتحل بيها شغل حقيقي بدل ما تفتكر المعادلة، مرجع تفتحه وقت الحاجة مش كتاب يتقري من أوله.', true),
+      B('Data Analytics', 'Arthur Zhang', 'https://books.google.com/books/about/Data_Analytics.html?id=jvrbAQAACAAJ', 'مدخل سريع للمجال كله: الفرق بين تحليل البيانات وعلوم البيانات والتنقيب والبيانات الضخمة، ومصطلح كل جزء في سطر.', false),
+      B('Foundations for Analytics with Python', 'Clinton W. Brownley', 'https://www.oreilly.com/library/view/foundations-for-analytics/9781491922521/', 'أول كتاب يخليك تعمل حاجة بنفسك: تقرا Excel و CSV ببايثون وتجمع وتفلتر وتطلع تقرير، قبل pandas وقبل أي حاجة متقدمة.', false),
+      B('Financial Analysis using Excel', 'غير محدد (مستند مجاني)', '', 'تحليل مالي على Excel: القوائم المالية والنسب والتوقّعات، يفيدك لو دخلت شغل محاسبة أو تحليل شركات.', true),
+      B('Learning SQL', 'Alan Beaulieu', 'https://www.oreilly.com/library/view/learning-sql-3rd/9781492057604/', 'SQL من الصفر لحد joins و subqueries نضيفة، وده الأساس اللي أي شغل داتا بيقف عليه.', false),
+      B('Data Analysis Expressions (DAX) Reference', 'Microsoft', 'https://learn.microsoft.com/en-us/dax/', 'مرجع دوال DAX الرسمي، تفتحه وقت ما تحتاج دالة في Power BI مش تقراه من أوله.', true),
+      B('SQL For Dummies', 'Allen G. Taylor', 'https://www.wiley.com/en-gb/SQL+For+Dummies%2C+7th+Edition-p-9780470557419', 'شرح SQL بأسلوب مبسط مع تمارين، بديل أخف من Learning SQL لو حسّيت إن الأخير تقيل عليك في البداية.', false),
+      B('Data Analysis and Decision Making with Microsoft Excel', 'S. Christian Albright, Wayne L. Winston & Christopher Zappe', 'https://faculty.cengage.com/works/9781133629603', 'مش تعليم دوال، ده تعليم قرار: إزاي تحط نموذج وتحلل سيناريوهات وتختار، وهو الأساس النظري اللي Power Query و Power BI بيخدموه.', false),
+      B('Excel 2016 Formulas and Functions', 'Paul McFedries', 'https://paulmcfedries.com/books/excel-2016-formulas-and-functions/', 'أعمق من أي كتاب Excel تاني عندك في الدوال: يخليك تبني معادلات مركبة بدل ما تلف حولها بخطوات زيادة.', false)
     ],
     creators: [
       { name: 'مدرسة تحليل البيانات', ar: true, logo: 'https://yt3.googleusercontent.com/5UuFVqQ9nf4E3MaXUDY7_F-p76Y_ngRF1iIOnLIOMpJvhy00ktho3AKh1WtD9mEQ1tkwEyUt=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Omar.shaaban88' }], sec: 'تحليل بيانات و Power BI' },
@@ -14476,6 +14681,64 @@ https://api.example.com/v1
       'كورس مجاني من مؤسسة HP في حدود ساعة: يعني إيه AI، وتعلم الآلة، والـ Generative AI، والنماذج اللغوية الكبيرة، وتأثيرها على الشغل والتعليم. بشهادة إتمام مجانية.',
       'مجاني · شهادة'
     )]);
+  })();
+  /* --- شهادات AI مجانية من ريل محمد العادلي «أهم شهادات AI» ---
+     الفيديو إعلان، فمفيش حاجة اتاخدت من كلامه: الاتنين اتأكدوا من الصفحة الرسمية
+     ١٠ ديسمبر ٢٠٢٦ — مجانيين، ومفتوحين للتسجيل، والبادج بيتاخد بعد إتمام الكورس. */
+  (function () {
+    const f = FIELDS.find(function (x) { return x.id === 'ai'; });
+    if (!f) return;
+    f.courses = (f.courses || []).concat([
+      C(
+        'AI Foundations — OpenAI Academy',
+        'OpenAI Academy',
+        'https://academy.openai.com/public/courses/ai-foundations-juzjs',
+        'مجاني · شهادة', true,
+        'كورس مجاني ٦٠–٧٥ دقيقة من OpenAI Academy: أساسيات AI والنماذج اللغوية واستخدام ChatGPT في شغلك. بادج إتمام بعد التقييم بـ٨٠٪، بحساب ChatGPT بس.',
+        'مجاني · شهادة'
+      ),
+      C(
+        'AWS Cloud Quest: Generative AI Practitioner',
+        'AWS',
+        'https://skillbuilder.aws/learn/5YB3FCEE1H/aws-cloud-quest--ai-/3RUSUW1AV4',
+        'مجاني · شهادة', true,
+        'كورس على شكل لعبة: ١٠ ساعات و١٠ مهام عملية على Bedrock و Amazon Q، وآخره بادج AWS على Credly. مجاني بحساب Skill Builder عادي.',
+        'مجاني · شهادة'
+      )
+    ]);
+  })();
+  /* --- شهادات AI من ريل aiwithhazim «7 شهادات AI مجانية» ---
+     الفيديو إعلان: كل واحدة اتفتحت صفحتها الرسمية ١٠ ديسمبر ٢٠٢٦.
+     النوع مكتوب صريح في الملاحظة: شهادة إتمام / بادج، مش شهادة معتمدة. */
+  (function () {
+    const f = FIELDS.find(function (x) { return x.id === 'ai'; });
+    if (!f) return;
+    f.courses = (f.courses || []).concat([
+      C(
+        'Claude Code in Action',
+        'Anthropic (Claude Academy)',
+        'https://academy.claude.com/courses/claude-code-in-action',
+        'مجاني · شهادة', true,
+        'كورس مجاني: ٩ دروس في حدود ساعة + كويز أخير، وبادج إتمام من Claude Academy — مش شهادة معتمدة. عن جلسات Claude Code الطويلة.',
+        'مجاني · شهادة'
+      ),
+      C(
+        'Artificial Intelligence Free Course',
+        'Simplilearn SkillUp',
+        'https://www.simplilearn.com/free-ai-program-skillup',
+        'مجاني · شهادة', true,
+        'كورس مجاني في حدود ساعة على SkillUp: أساسيات AI وتعلم الآلة والأخلاقيات والتطبيقات. شهادة إتمام من Simplilearn — إتمام مش اعتماد.',
+        'مجاني · شهادة'
+      ),
+      C(
+        'Generative AI Basics',
+        'Salesforce Trailhead',
+        'https://trailhead.salesforce.com/content/learn/modules/generative-ai-basics',
+        'مجاني', 'وسام',
+        'وحدة مجانية ١٠ دقايق على Trailhead: إيه هو الـ Generative AI والتقنيات اللي وراه. بتاخد بادج على بروفايل Trailhead — مش شهادة.',
+        'مجاني · شهادة'
+      )
+    ]);
   })();
   /* --- Canva Design School: كورسات مجانية بشهادة رقمية في مجال الجرافيك ---
      الشهادة رقمية وبادج قابل للمشاركة، من غير اعتماد خارجي — فمتتحسبش شهادة معتمدة. */
@@ -22045,3 +22308,106 @@ window.VOLTHUB_DATA.library = {
   var nSteps = f.phases.reduce(function (n, ph) { return n + (ph.steps || []).length; }, 0);
   f.duration = f.phases.length + ' مراحل · ' + nSteps + ' خطوة';
 })();
+
+/* ==== VOLTHUB SHELF UI ==== */
+(function(){
+  if(window.__VH_SHELF)return; window.__VH_SHELF=1;
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CSS=".books-block .book-list{display:block!important;grid-template-columns:none!important;gap:0!important;padding:0!important}\n.vh-shelf-unit{position:relative;width:100%;border:1px solid var(--line);border-radius:16px;background:radial-gradient(720px 260px at 50% -6%,rgba(0,212,232,.09),transparent 68%),linear-gradient(180deg,var(--panel-2),var(--panel));padding:20px 18px 6px;overflow:hidden;box-shadow:var(--shadow)}\n.vh-level{position:relative}\n.vh-row{display:flex;align-items:flex-end;gap:9px;padding:0 6px;min-height:266px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}\n.vh-row::-webkit-scrollbar{display:none}\n.vh-spine{position:relative;flex:0 0 auto;width:var(--w,62px);height:var(--h,220px);border-radius:6px 6px 2px 2px;cursor:pointer;border:0;padding:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(255,255,255,.13) 9%,rgba(255,255,255,.03) 30%,rgba(0,0,0,.18) 62%,rgba(0,0,0,.46) 90%,rgba(0,0,0,.62) 100%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.22)),var(--sp,var(--panel-3));box-shadow:inset 1px 0 0 rgba(255,255,255,.16),inset -1px 0 0 rgba(0,0,0,.55),0 16px 18px -14px rgba(0,0,0,.95),0 2px 4px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease,filter .18s ease;transform-origin:bottom center;will-change:transform,opacity}\n.vh-spine::after{content:'';position:absolute;inset:-4px;border-radius:8px;pointer-events:none;box-shadow:0 26px 30px -18px rgba(0,0,0,.95),0 0 24px -6px var(--accent);opacity:0;transition:opacity .18s ease}\n.vh-spine:hover{transform:translateY(-10px);filter:brightness(1.14)}\n.vh-spine:hover::after{opacity:.85}\n.vh-spine.vh-lean-l{transform:rotate(-8deg) translateY(-2px);margin-inline-end:-2px}\n.vh-spine.vh-lean-r{transform:rotate(7deg) translateY(-2px);margin-inline-start:-2px}\n.vh-spine::before{content:'';position:absolute;left:0;right:0;height:7px;top:9px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.28));border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(0,0,0,.4)}\n.vh-stxt{writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);font-size:13.5px;font-weight:800;letter-spacing:.045em;line-height:1.15;color:#f2fbfd;text-shadow:0 1px 2px rgba(0,0,0,.85);max-height:calc(var(--h,220px) - 46px);overflow:hidden;padding:0 1px;pointer-events:none}\n.vh-hw{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:var(--warn);box-shadow:0 0 9px var(--warn);z-index:2}\n.vh-plank{position:relative;height:14px;margin:0 -18px;background:linear-gradient(180deg,#1d3038 0%,#0d1a20 48%,#050a0d 100%);border-top:1px solid rgba(0,212,232,.26);box-shadow:0 -10px 22px -10px rgba(0,212,232,.30) inset,0 10px 18px -12px #000}\n.vh-plank::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,212,232,.10) 18%,transparent 42%,rgba(0,212,232,.07) 70%,transparent)}\n@media(min-width:561px){.vh-row .vh-spine{flex-grow:1;flex-shrink:1;min-width:46px}}\n.vh-tip{position:fixed;z-index:2147483000;pointer-events:none;padding:7px 11px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(6,20,25,.97);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 14px 30px -14px #000;opacity:0}\n.vh-stage{position:fixed;inset:0;z-index:2147482000;pointer-events:none;display:none}\n.vh-stage.on{display:block}\n.vh-scrim{position:absolute;inset:0;background:radial-gradient(70% 90% at 50% 45%,rgba(2,8,12,.74),rgba(2,8,12,.95));opacity:0}\n.vh-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 34px;max-width:100vw}\n.vh-book{position:relative;flex:0 0 auto;width:380px;height:262px;perspective:1500px;transform-style:preserve-3d;transform-origin:25% 50%;will-change:transform,opacity;opacity:0}\n.vh-half{position:absolute;top:0;height:100%;width:50%}\n.vh-left{left:0;border-radius:4px 0 0 4px;overflow:hidden;background:linear-gradient(170deg,#f2fafb 0%,#e2eff3 60%,#cfe1e8 100%);box-shadow:inset -18px 0 26px -18px rgba(4,22,26,.65),0 26px 44px -26px #000}\n.vh-right{right:0;border-radius:0 4px 4px 0;opacity:0;background:linear-gradient(200deg,#0c222a,#07161b 70%);box-shadow:inset 18px 0 26px -18px rgba(0,0,0,.9),0 26px 44px -26px #000;border:1px solid rgba(255,255,255,.06);border-inline-start:0}\n.vh-right::after{content:'';position:absolute;inset:12px;border:1px solid rgba(0,212,232,.14);border-radius:3px}\n.vh-lines{position:absolute;inset:20px 22px 18px 20px;background:repeating-linear-gradient(180deg,rgba(4,22,26,.17) 0 1px,transparent 1px 14px);opacity:.6}\n.vh-gutter{position:absolute;left:calc(50% - 13px);width:26px;top:0;bottom:0;z-index:3;opacity:0;background:linear-gradient(90deg,transparent,rgba(2,12,16,.55),transparent);pointer-events:none}\n.vh-cover{position:absolute;left:0;top:0;width:50%;height:100%;transform-origin:right center;transform-style:preserve-3d;will-change:transform}\n.vh-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:4px 0 0 4px;overflow:hidden}\n.vh-front{background:linear-gradient(90deg,rgba(0,0,0,.42) 0%,rgba(255,255,255,.11) 9%,rgba(255,255,255,.02) 34%,rgba(0,0,0,.20) 74%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(0,0,0,.32)),var(--sp,var(--panel-3));box-shadow:0 30px 50px -28px #000,inset 0 0 0 1px rgba(255,255,255,.10);display:flex;flex-direction:column;justify-content:space-between;padding:16px 15px 18px}\n.vh-back{transform:rotateY(180deg);background:linear-gradient(200deg,#0e252d,#08181d 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}\n.vh-back::after{content:'';position:absolute;inset:11px;border:1px solid rgba(0,212,232,.13);border-radius:3px}\n.vh-band{position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--accent),rgba(0,212,232,.12));box-shadow:0 0 16px -2px var(--accent)}\n.vh-k{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.2em;color:rgba(255,255,255,.6);margin-top:10px}\n.vh-front h4{margin:0;font-size:16px;line-height:1.35;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7);direction:ltr;text-align:left}\n.vh-a{display:block;font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,.7);direction:ltr;text-align:left;margin-top:6px}\n.vh-panel{flex:1 1 auto;min-width:0;max-width:540px;opacity:0;transform-origin:right center;will-change:transform,opacity}\n.vh-pin{border:1px solid var(--line-strong);border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,rgba(9,26,32,.97),rgba(6,18,23,.97));box-shadow:0 30px 60px -30px #000,inset 0 1px 0 rgba(255,255,255,.06)}\n.vh-panel .vh-kk{font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;color:var(--accent)}\n.vh-panel h4{margin:3px 0 0;font-size:17px;font-weight:800;color:#fff;line-height:1.35;direction:ltr;text-align:right}\n.vh-panel .vh-au{display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--muted-2);margin-top:4px;direction:ltr;text-align:right}\n.vh-panel p{margin:9px 0 0;color:var(--muted);font-size:12.5px;line-height:1.65}\n.vh-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}\n.vh-chip{font-family:var(--font-mono);font-size:9.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-strong);color:var(--accent);background:rgba(4,18,22,.55)}\n.vh-chip.g{border-color:rgba(255,255,255,.16);color:var(--muted)}\n.vh-chip.w{border-color:rgba(255,182,72,.45);color:var(--warn);background:rgba(24,16,4,.5)}\n.vh-go{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:11px;margin-top:12px;background:var(--accent);color:#04161a;font-weight:800;font-size:13px;box-shadow:0 10px 26px -14px var(--accent);white-space:nowrap;text-decoration:none}\n.vh-nolink{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:11px;margin-top:12px;border:1px solid var(--line-strong);color:var(--muted);font-size:12.5px}\n@media(max-width:560px){\n.vh-shelf-unit{padding:14px 12px 4px}\n.vh-row{min-height:206px;gap:7px;padding:0 2px}\n.vh-spine{width:calc(var(--w,62px) * .82);height:calc(var(--h,220px) * .82)}\n.vh-stxt{font-size:12px;max-height:calc(var(--h,220px) * .82 - 40px)}\n.vh-plank{margin:0 -12px}\n.vh-inner{flex-direction:column;justify-content:center;gap:20px;padding:24px 18px}\n.vh-book{width:264px;height:184px}\n.vh-front h4{font-size:12.5px}\n.vh-k{font-size:7.5px}\n.vh-panel{max-width:100%;width:100%;transform-origin:center top}\n.vh-panel h4{font-size:15.5px}\n.vh-panel p{font-size:12px}\n.vh-go,.vh-nolink{width:100%;justify-content:center}\n}\n";
+  function inject(){if(document.getElementById('vh-shelf-css'))return;var s=document.createElement('style');s.id='vh-shelf-css';s.textContent=CSS;(document.head||document.documentElement).appendChild(s);}
+  var PUB={'nostarch.com':'No Starch Press','oreilly.com':"O'Reilly",'peachpit.com':'Peachpit','wiley.com':'Wiley','cengage.com':'Cengage','microsoft.com':'Microsoft Learn','comptia.org':'CompTIA','wesmckinney.com':'wesmckinney.com','logogeek.uk':'Logo Geek','excelbianalytics.com':'Excel BI Analytics','paulmcfedries.com':'Paul McFedries','books.google.com':'Google Books','manning.com':'Manning','packtpub.com':'Packt','apress.com':'Apress','springer.com':'Springer','pearson.com':'Pearson','ciscopress.com':'Cisco Press','github.com':'GitHub','developer.mozilla.org':'MDN','w3.org':'W3C','owasp.org':'OWASP'};
+  var COLORS=['#123039','#1b3326','#301c22','#1a2436','#22262e','#1b3a2c','#132a26','#152a3a','#2b2a17','#2a1f3d','#0d2e2a','#0f2b33','#1a2334','#241a2e','#1d2a1a','#2b2117','#301c1c','#12303a'];
+  function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
+  function pubOf(u){try{var h=new URL(u).hostname.replace(/^www\./,'');return PUB[h]||h;}catch(e){return '';}}
+  var EASE={out:function(t){return 1-Math.pow(1-t,3);},outQuint:function(t){return 1-Math.pow(1-t,5);},in:function(t){return t*t*t;}};
+  function M(el,t0,dur,e,from,to,only){var b={x:0,y:0,z:0,s:1,rx:0,ry:0,o:1},f={},tt={};for(var k in b){f[k]=(from&&from[k]!==undefined)?from[k]:b[k];tt[k]=(to&&to[k]!==undefined)?to[k]:b[k];}return{el:el,t0:t0,dur:dur,e:e,from:f,to:tt,only:only||null};}
+  function write(el,st,only){if(!only||only.indexOf('o')>-1)el.style.opacity=st.o;if(only&&only.indexOf('o')>-1&&only.length===1)return;el.style.transform='translate3d('+st.x.toFixed(2)+'px,'+st.y.toFixed(2)+'px,'+st.z.toFixed(2)+'px) rotateX('+st.rx.toFixed(2)+'deg) rotateY('+st.ry.toFixed(2)+'deg) scale('+st.s.toFixed(4)+')';}
+  function applyScene(scene,t){var last=new Map(),first=new Map();scene.forEach(function(m){if(!first.has(m.el))first.set(m.el,m);if(t>=m.t0)last.set(m.el,m);});first.forEach(function(m0,el){var cur=last.get(el)||m0;var p=(t<cur.t0)?0:Math.min(1,(t-cur.t0)/cur.dur);var e=EASE[cur.e||'out'](p),st={};for(var k in cur.to)st[k]=cur.from[k]+(cur.to[k]-cur.from[k])*e;write(el,st,cur.only);});}
+  function playScene(scene,dur){if(RM){applyScene(scene,dur);return;}var t0=performance.now();(function tick(now){var t=now-t0;applyScene(scene,t);if(t<dur)requestAnimationFrame(tick);})(t0);}
+  var S=null,tip=null,curBlock=null,curIdx=-1;
+  function stage(){
+    if(S)return S;
+    var el=document.createElement('div');el.className='vh-stage';
+    el.innerHTML='<div class="vh-scrim"></div><div class="vh-inner"><div class="vh-book"><div class="vh-half vh-left"><div class="vh-lines"></div></div><div class="vh-half vh-right"></div><div class="vh-gutter"></div><div class="vh-cover"><div class="vh-face vh-front"><span class="vh-band"></span><span class="vh-k">VOLTHUB &middot; BOOKS</span><div><h4></h4><span class="vh-a"></span></div></div><div class="vh-face vh-back"></div></div></div><div class="vh-panel"><div class="vh-pin"></div></div></div>';
+    document.body.appendChild(el);
+    S={el:el,scrim:el.querySelector('.vh-scrim'),book:el.querySelector('.vh-book'),cover:el.querySelector('.vh-cover'),right:el.querySelector('.vh-right'),gutter:el.querySelector('.vh-gutter'),panel:el.querySelector('.vh-panel'),pin:el.querySelector('.vh-pin'),h4:el.querySelector('.vh-front h4'),au:el.querySelector('.vh-a')};
+    return S;
+  }
+  function getTip(){if(tip)return tip;tip=document.createElement('div');tip.className='vh-tip';document.body.appendChild(tip);return tip;}
+  function setContent(bk){
+    var s=stage();
+    s.pin.innerHTML='<span class="vh-kk">الكتاب المختار</span><h4>'+esc(bk.t)+'</h4><span class="vh-au">'+esc(bk.a)+'</span><p>'+esc(bk.n)+'</p><div class="vh-chips">'+(bk.pub?'<span class="vh-chip">'+esc(bk.pub)+'</span>':'')+(bk.lvl?'<span class="vh-chip g">'+esc(bk.lvl)+'</span>':'')+(bk.hw?'<span class="vh-chip w">محتاج عتاد</span>':'')+'</div>'+(bk.url?'<a class="vh-go" href="'+esc(bk.url)+'" target="_blank" rel="noopener noreferrer">افتح المرجع ←</a>':'<span class="vh-nolink">الملف عندك</span>');
+    s.h4.textContent=bk.t;s.au.textContent=bk.a;s.cover.style.setProperty('--sp',bk.c);
+  }
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function measure(sp){var s=stage(),keep=s.book.style.transform;s.book.style.transform='';var b=s.book.getBoundingClientRect(),r=sp.getBoundingClientRect();s.book.style.transform=keep;var w=b.width/2;return{dx:(r.left+r.width/2)-(b.left+w/2),dy:(r.top+r.height/2)-(b.top+b.height/2),s:Math.max(.10,r.width/w)};}
+  function openScene(sp,bk,t0){
+    var d=measure(sp),s=stage(),sc=[],D=RM?300:1000;
+    sc.push(M(sp,t0,130,'out',{o:1},{o:0},['o']));
+    sc.push(M(s.scrim,t0,300,'out',{o:0},{o:1},['o']));
+    if(RM){sc.push(M(s.book,t0,280,'out',{o:0,s:.97},{o:1,s:1}));sc.push(M(s.cover,t0,1,'out',{ry:178},{ry:178}));sc.push(M(s.right,t0,1,'out',{o:1},{o:1},['o']));sc.push(M(s.gutter,t0,1,'out',{o:1},{o:1},['o']));sc.push(M(s.panel,t0+60,240,'out',{o:0},{o:1},['o']));}
+    else{sc.push(M(s.book,t0,340,'outQuint',{x:d.dx,y:d.dy,z:-150,s:d.s,o:1},{x:0,y:0,z:0,s:1,o:1}));sc.push(M(s.right,t0+300,320,'out',{o:0},{o:1},['o']));sc.push(M(s.gutter,t0+400,280,'out',{o:0},{o:1},['o']));sc.push(M(s.cover,t0+300,470,'outQuint',{ry:0},{ry:178}));sc.push(M(s.panel,t0+620,380,'out',{x:46,s:.84,o:0},{x:0,s:1,o:1}));}
+    return{scene:sc,end:t0+D};
+  }
+  function closeScene(sp,t0){
+    var d=measure(sp),s=stage(),sc=[],D=RM?280:640;
+    if(RM){sc.push(M(s.book,t0,260,'out',{o:1},{o:0}));sc.push(M(s.panel,t0,200,'out',{o:1},{o:0},['o']));sc.push(M(s.scrim,t0,260,'out',{o:1},{o:0},['o']));sc.push(M(sp,t0,220,'out',{o:0},{o:1},['o']));}
+    else{sc.push(M(s.panel,t0,200,'in',{x:0,s:1,o:1},{x:30,s:.9,o:0}));sc.push(M(s.cover,t0+40,300,'outQuint',{ry:178},{ry:0}));sc.push(M(s.right,t0+200,120,'out',{o:1},{o:0},['o']));sc.push(M(s.gutter,t0+180,120,'out',{o:1},{o:0},['o']));sc.push(M(s.book,t0+240,340,'in',{x:0,y:0,z:0,s:1,o:1},{x:d.dx,y:d.dy,z:-130,s:d.s,o:0}));sc.push(M(s.scrim,t0+260,320,'in',{o:1},{o:0},['o']));sc.push(M(sp,t0+480,150,'out',{o:0},{o:1},['o']));}
+    return{scene:sc,end:t0+D};
+  }
+  function openBook(block,i){
+    var st=block.__vh,s=stage();s.el.classList.add('on');
+    var sc=[],dur,swap=-1;
+    if(curBlock===block&&curIdx>-1&&curIdx!==i){var c=closeScene(st.spines[curIdx],0);sc=sc.concat(c.scene);var o=openScene(st.spines[i],st.books[i],c.end+20);sc=sc.concat(o.scene);dur=o.end;swap=c.end+20;}
+    else{var a=openScene(st.spines[i],st.books[i],0);sc=sc.concat(a.scene);dur=a.end;}
+    if(swap<0)setContent(st.books[i]);else setTimeout(function(){setContent(st.books[i]);},swap);
+    curBlock=block;curIdx=i;applyScene(sc,0);playScene(sc,dur);
+  }
+  function resetStage(){if(!S)return;S.el.classList.remove('on');S.book.style.opacity=0;S.panel.style.opacity=0;S.scrim.style.opacity=0;curBlock=null;curIdx=-1;}
+  function enhance(block){
+    var list=block.querySelector('.book-list');if(!list){return;}
+    var cards=[].slice.call(list.querySelectorAll('.book'));
+    if(!cards.length)return;
+    var books=cards.map(function(el){
+      var h=el.querySelector('h3'),p=el.querySelector('p'),au=el.querySelector('.book-author'),a=el.querySelector('a.res');
+      var t=(h?h.textContent:'').trim(),u=a?a.getAttribute('href'):'';
+      var s=t.replace(/\s*\(.*?\)\s*/g,' ').trim();
+      if(s.length>26){var cut=s.slice(0,26);var sp=cut.lastIndexOf(' ');if(sp>9)cut=cut.slice(0,sp);s=cut.replace(/[\s:\-\u2013,]+$/,'')+'\u2026';}
+      var hh=hash(t);
+      return{t:t,a:(au?au.textContent:'').trim(),n:(p?p.textContent:'').trim(),url:u,pub:pubOf(u),lvl:'',hw:false,s:s,c:COLORS[hh%COLORS.length],w:50+(hh%5)*6,h:206+(hh%8)*7};
+    });
+    var unit=document.createElement('div');unit.className='vh-shelf-unit';
+    var half=Math.ceil(books.length/2);
+    var top=books.slice(0,half),bot=books.slice(half);
+    function rowHTML(arr,off){
+      return arr.map(function(b,i){
+        var lean=(i===1?' vh-lean-l':(i===6?' vh-lean-r':''));
+        return '<button class="vh-spine'+lean+'" data-i="'+(off+i)+'" style="--h:'+b.h+'px;--w:'+b.w+'px;--sp:'+b.c+'" title="'+esc(b.t)+'">'+(b.hw?'<span class="vh-hw"></span>':'')+'<span class="vh-stxt">'+esc(b.s)+'</span></button>';
+      }).join('');
+    }
+    unit.innerHTML='<div class="vh-level"><div class="vh-row" data-r="0">'+rowHTML(top,0)+'</div></div><div class="vh-plank"></div><div class="vh-level"><div class="vh-row" data-r="1">'+rowHTML(bot,half)+'</div></div><div class="vh-plank"></div>';
+    list.parentNode.replaceChild(unit,list);
+    block.__vh={books:books,spines:[].slice.call(unit.querySelectorAll('.vh-spine'))};
+    block.__vh.spines.forEach(function(sp,i){
+      sp.addEventListener('mouseenter',function(){
+        if(RM||window.innerWidth<561)return;
+        var tp=getTip(),r=sp.getBoundingClientRect();
+        tp.textContent=books[i].t;
+        tp.style.left=Math.max(8,Math.min(window.innerWidth-tp.offsetWidth-8,r.left+r.width/2-tp.offsetWidth/2))+'px';
+        tp.style.top=(r.top-tp.offsetHeight-10)+'px';
+        tp.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:170,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+      });
+      sp.addEventListener('mouseleave',function(){var tp=getTip();tp.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(4px)'}],{duration:120,easing:'ease-out',fill:'forwards'});});
+      sp.addEventListener('click',function(){openBook(block,i);});
+    });
+  }
+  function scan(){
+    inject();
+    var blocks=document.querySelectorAll('.books-block');
+    for(var i=0;i<blocks.length;i++){if(!blocks[i].__vh)enhance(blocks[i]);}
+    if(curBlock&&!document.body.contains(curBlock))resetStage();
+  }
+  function start(){inject();scan();new MutationObserver(function(){scan();}).observe(document.body,{childList:true,subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
