@@ -3205,6 +3205,55 @@
     draw();
   }
 
+  /* ---------- منيو «المزيد» في الشريط ----------
+     بتفتح بالضغط، وبتقفل بالضغط برّه أو Esc (والفوكس بيرجع للزرار).
+     كيبورد: Enter/Space يفتح، والأسهم/HOME/END بيتنقلوا بين العناصر. */
+  function buildMoreMenu() {
+    const btn = document.getElementById('navMoreBtn');
+    const box = document.getElementById('navMore');
+    if (!btn || !box || btn.dataset.wired === '1') return;
+    btn.dataset.wired = '1';
+    const items = () => Array.from(box.querySelectorAll('a'));
+
+    const setOpen = (on, focusFirst) => {
+      box.hidden = !on;
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on && focusFirst) { const f = items()[0]; if (f) f.focus(); }
+      if (!on) {
+        const dd = document.getElementById('navDD');
+        if (dd) dd.hidden = true;
+      }
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(box.hidden, false);
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true, true); }
+    });
+    box.addEventListener('keydown', (e) => {
+      const list = items();
+      const i = list.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); btn.focus(); return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); (list[i + 1] || list[0]).focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); (list[i - 1] || list[list.length - 1]).focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); list[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); list[list.length - 1].focus(); }
+    });
+    box.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', (e) => {
+      if (box.hidden) return;
+      if (!box.contains(e.target) && e.target !== btn) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !box.hidden) { setOpen(false); btn.focus(); }
+    });
+    /* لو «المسارات» اتفتحت، نقفل «المزيد» */
+    const menuBtn = document.getElementById('navMenuBtn');
+    if (menuBtn) menuBtn.addEventListener('click', () => setOpen(false));
+  }
+
   function buildNavMenu() {
     ensureNavCSS();
     const dd = document.getElementById('navDD');
@@ -4988,20 +5037,26 @@
       });
     }
     (function addQuickNav() {
+      /* الروابط دي بقت جوه منيو «المزيد» في الشريط؛ لو المنيو مش موجودة
+         (نسخة قديمة من index.html) بنرجع نحطها في الشريط نفسه. */
+      const more = document.getElementById('navMore');
       const nav = document.querySelector('.topbar-nav');
-      if (!nav || document.getElementById('navQR')) return;
+      if (!more && !nav) return;
+      if (document.getElementById('navQR')) return;
+      const host = more || nav;
+      const plan = host.querySelector('a[href="#/plan"]');
       const a = document.createElement('a');
       a.id = 'navQR'; a.href = '#/quickrefs'; a.textContent = 'مراجع سريعة';
-      const plan = nav.querySelector('a[href="#/plan"]');
-      nav.insertBefore(a, plan || null);
+      host.insertBefore(a, plan || null);
       const am = document.createElement('a');
       am.id = 'navMemes'; am.href = '#/memes'; am.textContent = 'ميمز المبرمجين';
-      nav.insertBefore(am, plan || null);
+      host.insertBefore(am, plan || null);
     })();
     ensurePWAHead();
     if (window.VHAuth) { try { VHAuth.init(); } catch (e) {} }
     registerSW();
     buildNavMenu();
+    buildMoreMenu();
     buildAIFab();
     route();
   });

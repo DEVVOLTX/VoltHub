@@ -39,7 +39,8 @@ A 6-question quiz that suggests 3 fields, a side-by-side comparison of any two f
 
 ### Playground
 
-Write HTML, CSS and JavaScript in the browser and run it in a sandboxed frame, with the console and errors under the preview.
+- HTML, CSS and JavaScript run in the browser, inside a sandboxed frame, with the console and errors under the preview. They work offline.
+- Python, C, C++, Java, C#, Go, Rust, PHP, Ruby, TypeScript, SQL, Bash and Lua run through a free public compile service, so those need a connection.
 
 ### Tools
 
