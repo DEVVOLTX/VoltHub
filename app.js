@@ -436,11 +436,19 @@
     im.remove();
   };
 
+  /* كارت الفيديو: الصورة هي الكارت، العنوان فوقها من تحت، وشريط تحتها فيه القناة
+     والرقم (مشاهدات لو موجودة) وخط سماوي رفيع في الآخر.
+     المدة/عدد الدروس بتظهر في الشريحة لو الفيديو معاه dur أو lessons في data.js. */
+  const VH_BOLT = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.6H11l-1 8.4L19.5 10H13z"/></svg>';
   function videoCard(v) {
     const url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
+    const dur = v.dur || v.lessons || '';
+    const chip = dur ? `<span class="vid-chip">${esc(dur)}</span>` : '';
+    const num = v.views ? `<span class="vid-num">${esc(v.views)}</span>` : '<span class="vid-num">يوتيوب</span>';
     return `<a class="vid" href="${url}" target="_blank" rel="noopener noreferrer">
-      <span class="vid-thumb">${ytThumbHTML(v.id)}<span class="vid-play">▶</span></span>
-      <span class="vid-info"><b>${esc(v.title)}</b><small>${esc(v.channel)} · YouTube</small></span></a>`;
+      <span class="vid-shot">${ytThumbHTML(v.id)}<span class="vid-scrim"></span><span class="vid-play">▶</span>${chip}<b class="vid-title" dir="auto">${esc(v.title)}</b></span>
+      <span class="vid-strip"><span class="vid-av">${VH_BOLT}</span><span class="vid-ch">${esc(v.channel)}</span>${num}</span>
+      <span class="vid-line"><i></i></span></a>`;
   }
 
   function cardHTML(f) {
@@ -1112,10 +1120,7 @@
     const v = x.v;
     const chs = (x.ch || []).map(c => `<a class="fx-chip${c.ar ? ' ar' : ''}" href="${esc(c.u)}" target="_blank" rel="noopener noreferrer">${esc(c.n)}</a>`).join('');
     const tks = (x.tk || []).map(t => `<a class="fx-chip" href="${esc(t.u)}" target="_blank" rel="noopener noreferrer">${esc(t.n)}</a>`).join('');
-    const vid = v ? `<a class="fx-vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer">
-        <span class="fx-thumb">${ytThumbHTML(v.id)}<span class="fx-play">▶</span></span>
-        <span class="fx-info"><b>${esc(v.title)}</b><small>${esc(v.channel)} · يوتيوب</small></span>
-      </a>` : '';
+    const vid = v ? videoCard(v) : '';
     return `<div class="fx">
       ${vid}
       ${chs ? `<div class="fx-line"><span class="fx-k">قنوات</span>${chs}</div>` : ''}
@@ -1816,10 +1821,129 @@
   }
 
   /* ---------- تاب الكورسات والكتب ---------- */
-  function priceClass(p) {
-    if (p === 'مجاني') return 'free';
-    if (p === 'مدفوع') return 'paid';
-    return 'part';
+  /* كارت الكورس وكارت الشهادة: نفس لغة كارت الفيديو (غلاف، عنوان فوقه، شريط تحته)
+     لكن الاتنين شكلهم مختلف. الكورس: حرف المزوّد على الغلاف + شارات السعر.
+     الشهادة الاحترافية: خاتم على الغلاف + شارة «شهادة احترافية» + شريط ذهبي.
+     السعر في data.js نص حر زي «مدفوع · شهادة معتمدة»، فبنقسّمه على · ونطلع كل جزء
+     شارة لوحده — من غير ما نفسّر أو نغيّر أي كلمة. */
+  /* ---------- أغلفة VoltHub لكل كورس ----------
+     كل غلاف بيتولّد من بيانات الكورس نفسها (المجال + المزوّد + الاسم)، فمفيش صور
+     خارجية ولا حقوق حد: سداسية فيها أيقونة المجال، وخط إشارة بيتغيّر مع كل كورس،
+     وكود المجال في الركن — نفس لغة بوسترات الموقع (خلفية داكنة، شبكة نقط، سُمك
+     خطوط رفيع، ولمسة سماوي). الشهادة الاحترافية بنفس العيلة بس دهبي وبإطار
+     مستدير وشرطات حواليه، عشان تفضل مختلفة من أول نظرة. */
+  function courseSeed(s) {
+    const str = String(s || '');
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h % 100000;
+  }
+  function hexPoints(cx, cy, r) {
+    const p = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (-90 + i * 60) * Math.PI / 180;
+      p.push(Math.round((cx + r * Math.cos(a)) * 10) / 10 + ' ' + Math.round((cy + r * Math.sin(a)) * 10) / 10);
+    }
+    return 'M' + p.join('L') + 'Z';
+  }
+  function glyphPaths(iconKey) {
+    const raw = (D.icons || {})[iconKey] || '';
+    const m = raw.match(/<svg[^>]*>([\s\S]*)<\/svg>/);
+    return m ? m[1] : '';
+  }
+  function coverArt(c, f, isCert) {
+    const seed = courseSeed((c.name || '') + '|' + (c.provider || ''));
+    const glyph = glyphPaths(f && f.icon);
+    const CX = isCert ? 152 : 136;
+    const CY = isCert ? 100 : 96;
+    const rot = (seed % 23) - 11;
+    let art = '';
+    if (isCert) {
+      /* الشهادة: إطار مستدير + شرطات شعاعية حواليه */
+      let ticks = '', fine = '';
+      for (let i = 0; i < 8; i++) {
+        const a = (i * 45) * Math.PI / 180;
+        const x1 = CX + Math.cos(a) * 94, y1 = CY + Math.sin(a) * 94;
+        const x2 = CX + Math.cos(a) * 105, y2 = CY + Math.sin(a) * 105;
+        ticks += 'M' + Math.round(x1) + ' ' + Math.round(y1) + 'L' + Math.round(x2) + ' ' + Math.round(y2);
+      }
+      for (let i = 0; i < 24; i++) {
+        const a = (i * 15 + 7) * Math.PI / 180;
+        const x1 = CX + Math.cos(a) * 66, y1 = CY + Math.sin(a) * 66;
+        const x2 = CX + Math.cos(a) * 71, y2 = CY + Math.sin(a) * 71;
+        fine += 'M' + Math.round(x1) + ' ' + Math.round(y1) + 'L' + Math.round(x2) + ' ' + Math.round(y2);
+      }
+      art = `<g class="cv-ticks"><path d="${ticks}"/><path d="${fine}" class="fine"/></g>
+        <g class="cv-ring"><circle cx="${CX}" cy="${CY}" r="86" class="dash"/><circle cx="${CX}" cy="${CY}" r="74"/><circle cx="${CX}" cy="${CY}" r="58" class="dash2"/></g>
+        <circle class="cv-plate" cx="${CX}" cy="${CY}" r="52"/>`;
+    } else {
+      /* الكورس: سداسيات + خط إشارة بيتغيّر مع كل كورس */
+      const n = 3 + (seed % 3);
+      const amp = 14 + (seed % 30);
+      const phase = (seed % 29) / 4;
+      let d = '', dots = '';
+      for (let i = 0; i <= n; i++) {
+        const x = 24 + Math.round((352 / n) * i);
+        const y = Math.round((96 + Math.sin(phase + i * 1.55) * amp) * 10) / 10;
+        d += (i ? 'L' : 'M') + x + ' ' + y;
+        if (i === 1 || i === n - 1) dots += `<circle cx="${x}" cy="${y}" r="3"/>`;
+      }
+      art = `<g class="cv-sig"><path d="${d}"/>${dots}</g>
+        <g class="cv-ring" transform="rotate(${rot} ${CX} ${CY})"><path d="${hexPoints(CX, CY, 86)}" class="dash"/><path d="${hexPoints(CX, CY, 72)}"/></g>
+        <path class="cv-plate" d="${hexPoints(CX, CY, 58)}"/>`;
+    }
+    return `<span class="cv${isCert ? ' gold' : ''}" aria-hidden="true">
+      <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+        ${art}
+        <g class="cv-glyph" transform="translate(${CX} ${CY}) scale(2.2) translate(-12 -12)">${glyph}</g>
+      </svg>
+    </span>`;
+  }
+
+  const COURSE_HUES = [262, 232, 196, 286, 214];
+  function courseHue(s) {
+    const str = String(s || '');
+    let h = 0;
+    for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 997;
+    return COURSE_HUES[h % COURSE_HUES.length];
+  }
+  function priceTags(p) {
+    return String(p || '').split('·').map(t => t.trim()).filter(Boolean).map(t => {
+      /* الجزء الطويل جملة مش حالة (زي «المعلومات مجانية والامتحان برسوم»)، فبيفضل رمادي */
+      let cls = 'unk';
+      if (t.length <= 22) {
+        if (/شهاد/.test(t)) cls = 'cert';
+        else if (/جزئي/.test(t)) cls = 'part';
+        else if (/مجاني/.test(t)) cls = 'free';
+        else if (/مدفوع/.test(t)) cls = 'paid';
+      }
+      return `<span class="course-badge ${cls}${t.length > 22 ? ' long' : ''}">${esc(t)}</span>`;
+    }).join('');
+  }
+  const VH_SEAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 12.6 4.2 4.2 8.8-9"/></svg>';
+  function courseCard(c, f) {
+    /* كارت الشهادة الاحترافية: اللي متجمّع تحت «شهادات احترافية» أو c.kind === 'cert' */
+    const isCert = c.kind === 'cert' || (!c.kind && /شهادات احترافية/.test(String(c.group || '')));
+    const priceTxt = String(c.price || '');
+    const mentionsCert = /شهاد/.test(priceTxt);
+    /* شارة «شهادة» مش بتتكرر: لا فوق كارت شهادة احترافية، ولا لو السعر نفسه مكتوب فيه شهادة */
+    const certMark = isCert ? ''
+      : (c.cert === 'وسام'
+        ? '<span class="course-badge gold">وسام</span>'
+        : (c.cert && !mentionsCert ? '<span class="course-badge cert">شهادة</span>' : ''));
+    const lvl = c.level ? `<span class="course-badge lvl">${esc(c.level)}</span>` : '';
+    const kind = isCert ? '<span class="course-badge kind">شهادة احترافية</span>' : '';
+    const cover = coverArt(c, f, isCert);
+    return `<a class="course${isCert ? ' cert' : ''}" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="--ch:${courseHue(c.provider || c.name)}">
+      <span class="course-cover">
+        ${cover}
+        <span class="course-tags">${kind}${priceTags(c.price)}${certMark}${lvl}</span>
+        <h3 dir="auto">${esc(c.name)}</h3>
+      </span>
+      <span class="course-strip"><span class="course-av">${isCert ? VH_SEAL : VH_BOLT}</span><span class="course-prov">${esc(c.provider)}</span><span class="course-go">افتح ←</span></span>
+      ${c.note ? `<span class="course-note">${esc(c.note)}</span>` : ''}
+      <span class="course-line"><i></i></span>
+    </a>`;
   }
 
   /* ---------- الملخصات (محتوى الكروت كنص حقيقي) ---------- */
@@ -2024,17 +2148,7 @@
         <div class="sec-head"><h2>أحسن كورسات وشهادات</h2><p>${cs.length} اختيار · كلهم لينكات متأكدين منها</p><div class="rule"></div></div>
         ${runs.map(r => `${r.group ? `<div class="sec-head"><h2>${esc(r.group)}</h2><div class="rule"></div></div>` : ''}
         <div class="course-grid">
-          ${r.items.map(c => `
-            <a class="course" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">
-              <div class="course-top">
-                <span class="course-badge ${priceClass(c.price)}">${esc(c.price)}</span>
-                ${c.cert === 'وسام' ? '<span class="course-cert" style="color:#e0b341;border-color:rgba(224,179,65,.55);background:rgba(224,179,65,.12)">وسام</span>' : (c.cert ? '<span class="course-cert">شهادة</span>' : '')}
-              </div>
-              <h3>${esc(c.name)}</h3>
-              <div class="course-prov">${esc(c.provider)}</div>
-              <p>${esc(c.note)}</p>
-              <span class="course-go">افتح ←</span>
-            </a>`).join('')}
+          ${r.items.map(c => courseCard(c, f)).join('')}
         </div>`).join('')}
       </section>` : '';
 

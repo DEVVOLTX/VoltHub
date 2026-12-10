@@ -663,16 +663,24 @@ select.inp{appearance:none;background-image:none;cursor:pointer}
 .fh-ico svg{width:28px;height:28px}
 .chip-ico{display:inline-grid;place-items:center}.chip-ico svg{width:16px;height:16px}
 /* videos */
-.vid{display:flex;gap:12px;align-items:center;margin:10px 0 4px;padding:8px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);color:var(--text);text-decoration:none;max-width:460px;transition:border-color .2s,background .2s}
-.vid:hover{border-color:var(--line-strong);background:rgba(0,212,232,.06)}
-.vid-thumb{position:relative;flex:0 0 128px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0d1419;display:grid;place-items:center}
-.vid-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid-play{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;background:rgba(7,11,14,.78);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-size:11px}
-.vid-info{display:flex;flex-direction:column;gap:3px;min-width:0}
-.vid-info b{font-size:12.5px;line-height:1.45;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;direction:ltr;text-align:left}
-.vid-info small{font-size:11px;color:var(--muted-2);font-family:var(--font-mono);direction:ltr;text-align:left}
+/* كارت الفيديو: الصورة هي الكارت، العنوان فوقها من تحت، وشريط تحتها */
+.vid{display:flex;flex-direction:column;width:100%;margin:12px 0 6px;max-width:520px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02);color:var(--text);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.vid:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:0 24px 46px -34px var(--accent)}
+.vid-shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b1116}
+.vid-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,14,.10) 0%,rgba(5,8,14,.55) 50%,rgba(5,8,14,.94) 100%)}
+.vid-play{position:absolute;top:10px;inset-inline-start:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:9px;color:#fff;background:rgba(0,212,232,.16);border:1px solid rgba(0,212,232,.5);box-shadow:0 0 16px rgba(0,212,232,.3)}
+.vid-chip{position:absolute;top:10px;inset-inline-end:10px;font-family:var(--font-mono);font-size:10.5px;padding:2px 7px;border-radius:6px;color:#eaf9ff;background:rgba(6,10,16,.72);border:1px solid rgba(255,255,255,.18)}
+.vid-title{position:absolute;inset-inline:13px;bottom:10px;margin:0;font-size:14.5px;font-weight:800;line-height:1.5;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.75);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid-strip{display:flex;align-items:center;gap:7px;padding:10px 13px 11px;min-width:0}
+.vid-av{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:0 0 auto;background:linear-gradient(145deg,#a78bfa,#7c3aed);box-shadow:0 0 10px rgba(124,58,237,.55)}
+.vid-av svg{width:10px;height:10px;display:block}
+.vid-ch{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vid-num{font-size:10.5px;color:var(--muted-2);margin-inline-start:auto;white-space:nowrap;flex:0 0 auto}
+.vid-line{display:block;height:2px;background:rgba(255,255,255,.07)}
+.vid-line i{display:block;height:100%;width:38%;background:linear-gradient(to left,var(--accent),rgba(124,58,237,.85));box-shadow:0 0 10px rgba(0,212,232,.45)}
 .featured{margin-bottom:22px}.feat-label{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:2px}
-@media(max-width:560px){.vid{max-width:100%}.vid-thumb{flex-basis:104px}}
+@media(max-width:560px){.vid{max-width:100%}.vid-title{font-size:13px}}
 
 /* ============================================================
    v2 — قائمة المسارات، الكورسات، من أنا، المساعد، خطتي
@@ -743,24 +751,72 @@ select.inp{appearance:none;background-image:none;cursor:pointer}
 /* ===== كورسات وكتب ===== */
 .course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
 .course{
-  display:flex;flex-direction:column;gap:6px;padding:15px 15px 13px;
+  display:flex;flex-direction:column;overflow:hidden;
   background:linear-gradient(170deg,var(--panel-2),var(--panel));
   border:1px solid var(--line);border-radius:16px;
   transition:transform .18s,border-color .18s,box-shadow .18s;
 }
 .course:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 22px 40px -30px var(--accent)}
-.course-top{display:flex;gap:6px;align-items:center;margin-bottom:2px}
+.course-cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;
+  background:
+    radial-gradient(125% 100% at 84% 0%,hsl(var(--ch,262) 82% 56% / .70),transparent 60%),
+    radial-gradient(115% 95% at 2% 100%,rgba(0,212,232,.30),transparent 64%),
+    linear-gradient(158deg,#1e1749 0%,#0b0920 100%)}
+.course-cover::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:12px 12px;opacity:.45;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95),transparent 78%);mask-image:linear-gradient(180deg,rgba(0,0,0,.95),transparent 78%)}
+/* الغلاف المتولّد: الرسمة تحت طبقة التعتيم (::after) عشان العنوان يفضل مقروء */
+.cv{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.cv svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-sig path{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:.62;stroke-linecap:round;stroke-linejoin:round}
+.cv-sig circle{fill:var(--accent);opacity:.75}
+.cv-ring path,.cv-ring circle{fill:none;stroke:#fff;stroke-width:1;opacity:.36}
+.cv-ring .dash{stroke-dasharray:3 8;opacity:.24}
+.cv-plate{fill:rgba(6,10,18,.46);stroke:rgba(255,255,255,.36);stroke-width:1}
+.cv-glyph{fill:none;stroke:#fff;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.96;filter:drop-shadow(0 4px 14px rgba(0,0,0,.65))}
+.cv::before{content:'';position:absolute;left:34%;top:42%;width:54%;height:84%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(0,212,232,.20),rgba(0,212,232,0) 68%)}
+.cv.gold .cv-ring path,.cv.gold .cv-ring circle{stroke:#f0c66a;opacity:.62}
+.cv.gold .cv-ring .dash2{stroke-dasharray:2 6;opacity:.4}
+.cv.gold .cv-ticks path{fill:none;stroke:#f0c66a;stroke-width:1;opacity:.55;stroke-linecap:round}
+.cv.gold .cv-ticks path.fine{stroke-width:.7;opacity:.3}
+.cv.gold .cv-plate{fill:rgba(26,19,5,.42);stroke:rgba(240,198,106,.78);stroke-width:1.4}
+.cv.gold .cv-glyph{stroke:#f0c66a;filter:drop-shadow(0 0 14px rgba(224,179,65,.45))}
+.cv.gold::before{background:radial-gradient(circle,rgba(224,179,65,.18),rgba(224,179,65,0) 68%)}
+
+.course-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,14,.05) 0%,rgba(5,8,14,.45) 52%,rgba(5,8,14,.92) 100%)}
+.course-tags{position:absolute;top:9px;inset-inline:9px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;z-index:2}
 .course-badge{
   font-size:10px;font-weight:700;border-radius:99px;padding:1px 8px;border:1px solid;
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.course-badge.free{color:var(--ok);border-color:rgba(57,229,140,.35);background:rgba(57,229,140,.1)}
-.course-badge.paid{color:var(--warn);border-color:rgba(255,182,72,.35);background:rgba(255,182,72,.1)}
-.course-badge.part{color:var(--accent);border-color:rgba(0,212,232,.3);background:rgba(0,212,232,.09)}
-.course-cert{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
-.course h3{margin:0;font-size:14.5px;font-weight:700;line-height:1.45}
-.course-prov{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);letter-spacing:.03em}
-.course p{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;flex:1}
-.course-go{font-size:11.5px;color:var(--muted-2);margin-top:6px}
+.course-badge.long{white-space:normal;line-height:1.5;border-radius:8px}
+.course-badge.free{color:var(--ok);border-color:rgba(57,229,140,.4);background:rgba(6,20,14,.6)}
+.course-badge.paid{color:var(--warn);border-color:rgba(255,182,72,.4);background:rgba(24,16,4,.6)}
+.course-badge.part{color:var(--accent);border-color:rgba(0,212,232,.35);background:rgba(4,18,22,.6)}
+.course-badge.cert{color:#e7e2ff;border-color:rgba(167,139,250,.45);background:rgba(26,17,48,.72)}
+.course-badge.kind{color:#f6edff;border-color:rgba(167,139,250,.7);background:rgba(45,26,86,.85)}
+.course-badge.lvl{color:var(--accent);border-color:rgba(0,212,232,.3);background:rgba(4,14,20,.6)}
+.course-badge.gold{color:#f0c66a;border-color:rgba(224,179,65,.55);background:rgba(24,18,4,.62)}
+.course-badge.unk{color:var(--muted-2);border-color:rgba(255,255,255,.18);background:rgba(8,10,16,.62)}
+.course h3{position:absolute;inset-inline:12px;bottom:9px;margin:0;z-index:2;font-size:14px;font-weight:800;line-height:1.5;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.course-strip{display:flex;align-items:center;gap:7px;padding:9px 12px;min-width:0}
+.course-av{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:0 0 auto;background:linear-gradient(145deg,#a78bfa,#7c3aed);box-shadow:0 0 10px rgba(124,58,237,.55)}
+.course-av svg{width:10px;height:10px;display:block}
+.course-prov{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course-go{font-size:11px;color:var(--muted-2);margin-inline-start:auto;white-space:nowrap;flex:0 0 auto}
+.course-note{display:block;margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--muted);line-height:1.65}
+.course-line{display:block;height:2px;margin-top:auto;background:rgba(255,255,255,.07)}
+.course-line i{display:block;height:100%;width:38%;background:linear-gradient(to left,var(--accent),rgba(124,58,237,.85));box-shadow:0 0 10px rgba(0,212,232,.45)}
+/* كارت الشهادة الاحترافية: غلاف أعرض (زي وثيقة) وخاتم ذهبي في النص، والشريط ذهبي */
+.course.cert .course-cover{aspect-ratio:4/3;background:
+  radial-gradient(120% 92% at 50% -6%,rgba(224,179,65,.30),transparent 62%),
+  radial-gradient(130% 100% at 50% 116%,rgba(124,58,237,.50),transparent 72%),
+  linear-gradient(158deg,#1a1330 0%,#08060f 100%)}
+.course.cert .course-cover::before{opacity:.16}
+.course-seal{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.course-seal svg{position:relative;z-index:1;width:34px;height:34px;color:#f0c66a;filter:drop-shadow(0 0 12px rgba(224,179,65,.55))}
+.course-seal::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:1.5px solid rgba(224,179,65,.5);background:radial-gradient(circle,rgba(224,179,65,.15),transparent 72%);box-shadow:inset 0 0 0 1px rgba(224,179,65,.16)}
+.course-seal::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:108px;height:108px;border-radius:50%;border:1px dashed rgba(224,179,65,.22)}
+.course.cert .course-av{color:#1a1204;background:linear-gradient(145deg,#f0c66a,#a97a1e);box-shadow:0 0 10px rgba(224,179,65,.45)}
+.course.cert .course-line i{background:linear-gradient(to left,#f0c66a,rgba(224,179,65,.6));box-shadow:0 0 10px rgba(224,179,65,.4)}
 .book-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .book{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 .book-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:4px}
