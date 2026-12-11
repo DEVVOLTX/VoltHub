@@ -8631,12 +8631,314 @@
     bannersize: { title: 'مقاسات البانر والأفاتار', icon: '📐', desc: 'مقاس جاهز لكل منصة + المنطقة الآمنة + قالب PNG تنزّله' }
   });
 
+  /* ============================================================
+     CRM — إدارة العملاء (أداة كاملة في المتصفح)
+     عملاء ومصادر · خط حالة (محتمل → تواصل → عرض سعر → عميل → متابعة)
+     · آخر تواصل وتذكير · قيمة الصفقة · ملاحظات · تصدير واستيراد JSON.
+     التخزين: localStorage بمفتاح واحد، مفيش أي سيرفر.
+     ============================================================ */
+  function crm(root) {
+    const KEY = 'volthub_crm_v1';
+    const STATUS = [
+      { id: 'lead', label: 'عميل محتمل', color: '#8ba3ad' },
+      { id: 'contacted', label: 'تم التواصل', color: '#6cf3ff' },
+      { id: 'quote', label: 'عرض سعر', color: '#ffb648' },
+      { id: 'client', label: 'عميل', color: '#39e58c' },
+      { id: 'follow', label: 'متابعة', color: '#c58bff' }
+    ];
+    const SOURCES = ['فيسبوك', 'إنستجرام', 'واتساب', 'توصية', 'جوجل', 'معرض', 'أخرى'];
+
+    let db;
+    try { db = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { db = []; }
+    if (!Array.isArray(db)) db = [];
+    db = db.filter(x => x && typeof x === 'object');
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { } };
+
+    const p2 = (n) => String(n).padStart(2, '0');
+    const ymd = (d) => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+    const today = () => ymd(new Date());
+    const fmtDay = (s) => {
+      if (!s) return '—';
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s));
+      return m ? (+m[3]) + '/' + (+m[2]) : String(s);
+    };
+    const money = (n) => Number(n || 0).toLocaleString('en-US');
+    const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const statusOf = (id) => STATUS.filter(s => s.id === id)[0] || STATUS[0];
+
+    function ensureCSS() {
+      if (document.getElementById('crmCSS')) return;
+      const st = document.createElement('style');
+      st.id = 'crmCSS';
+      st.textContent = [
+        '.crm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}',
+        '.crm-st{background:#061014;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}',
+        '.crm-st b{display:block;font-size:18px;color:var(--accent-2);line-height:1.3}',
+        '.crm-st span{font-size:11px;color:var(--muted-2)}',
+        '.crm-st.warn b{color:#ffb648}',
+        '.crm-card{border:1px solid var(--line);border-radius:12px;background:#081014;padding:11px 13px;margin-bottom:9px}',
+        '.crm-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}',
+        '.crm-top b{font-size:14px}',
+        '.crm-badge{font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid currentColor;color:var(--c,#8ba3ad)}',
+        '.crm-meta{font-size:11.5px;color:var(--muted);line-height:1.9;display:flex;gap:10px;flex-wrap:wrap}',
+        '.crm-meta i{font-style:normal;color:var(--muted-2)}',
+        '.crm-late{color:#ff8fa3}',
+        '.crm-notes{font-size:11.5px;color:var(--muted-2);margin:6px 0 0;border-inline-start:2px solid var(--line);padding-inline-start:8px;white-space:pre-wrap}',
+        '.crm-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}',
+        '.crm-acts .inp{padding:6px 9px;font-size:12px;flex:0 1 auto}',
+        '.crm-mini{font:inherit;font-size:11.5px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}',
+        '.crm-mini:hover{color:var(--text);border-color:var(--line-strong)}',
+        '.crm-mini.del:hover{color:#ff8fa3;border-color:rgba(255,77,109,.5)}',
+        '.crm-form{border:1px solid var(--line-strong);border-radius:12px;padding:11px 12px;margin-bottom:12px;background:rgba(0,212,232,.04)}',
+        '.crm-form h4{margin:0 0 8px;font-size:13px}',
+        '.crm-form .inp{font-size:13px;padding:8px 10px}',
+        '.crm-empty{text-align:center;color:var(--muted-2);font-size:12px;padding:22px 8px;border:1px dashed var(--line);border-radius:12px}',
+        '.crm-lbl{font-size:11px;color:var(--muted-2);display:block;margin-bottom:4px}',
+        '@media (max-width:520px){.crm-stats{grid-template-columns:1fr 1fr}.crm-meta{font-size:11px}}'
+      ].join('\n');
+      document.head.appendChild(st);
+    }
+    ensureCSS();
+
+    root.appendChild(el(`<div class="crm">
+      <div class="crm-stats">
+        <div class="crm-st"><b class="s-total">0</b><span>عميل في القايمة</span></div>
+        <div class="crm-st"><b class="s-open">0</b><span>قيمة الصفقات المفتوحة (ج)</span></div>
+        <div class="crm-st warn"><b class="s-late">0</b><span>تذكيرات متأخرة</span></div>
+      </div>
+      <div class="field-row">
+        <input class="inp crm-q" type="search" placeholder="ابحث بالاسم أو التليفون أو الملاحظة">
+        <select class="inp crm-f"><option value="all">كل الحالات</option>${STATUS.map(s => `<option value="${s.id}">${s.label}</option>`).join('')}</select>
+      </div>
+      <div class="field-row">
+        <button class="btn crm-new" type="button">+ عميل جديد</button>
+        <button class="btn ghost crm-exp" type="button">تصدير JSON</button>
+        <label class="btn ghost crm-imp" style="display:inline-flex;align-items:center;cursor:pointer">استيراد JSON<input class="crm-file" type="file" accept="application/json,.json" hidden></label>
+      </div>
+      <div class="crm-form" hidden></div>
+      <div class="crm-list"></div>
+      <p class="hint">كل حاجة محفوظة على جهازك بس (مفيش سيرفر). التصدير بينزّل ملف JSON تقدر تستورد منه على أي جهاز.</p>
+    </div>`));
+
+    const q = (s) => root.querySelector(s);
+    let editing = null;
+
+    function late(x) {
+      return !!(x.remind && x.remind < today() && x.status !== 'client');
+    }
+    function openValue() {
+      return db.filter(x => x.status !== 'client').reduce((n, x) => n + (Number(x.value) || 0), 0);
+    }
+
+    function drawStats() {
+      q('.s-total').textContent = db.length;
+      q('.s-open').textContent = money(openValue());
+      q('.s-late').textContent = db.filter(late).length;
+    }
+
+    function drawList() {
+      const term = String(q('.crm-q').value || '').trim().toLowerCase();
+      const f = q('.crm-f').value;
+      const list = db.filter(x => {
+        if (f !== 'all' && x.status !== f) return false;
+        if (!term) return true;
+        return [x.name, x.phone, x.note, x.source].join(' ').toLowerCase().indexOf(term) !== -1;
+      }).sort((a, b) => {
+        const la = late(a) ? 0 : 1, lb = late(b) ? 0 : 1;
+        if (la !== lb) return la - lb;
+        return (b.touched || '').localeCompare(a.touched || '');
+      });
+
+      const box = q('.crm-list');
+      if (!list.length) {
+        box.innerHTML = '<div class="crm-empty">' + (db.length ? 'مفيش عميل مطابق للفلتر ده.' : 'لسه مفيش عملاء — اضغط «+ عميل جديد» وابدأ.') + '</div>';
+        return;
+      }
+      box.innerHTML = list.map(x => {
+        const st = statusOf(x.status);
+        return '<article class="crm-card" data-id="' + escH(x.id) + '">'
+          + '<div class="crm-top"><b>' + escH(x.name) + '</b>'
+          + '<span class="crm-badge" style="--c:' + st.color + '">' + escH(st.label) + '</span></div>'
+          + '<div class="crm-meta">'
+          + (x.phone ? '<span dir="ltr">' + escH(x.phone) + '</span>' : '')
+          + (x.source ? '<span><i>المصدر:</i> ' + escH(x.source) + '</span>' : '')
+          + (Number(x.value) ? '<span><i>القيمة:</i> ' + money(x.value) + ' ج</span>' : '')
+          + '</div>'
+          + '<div class="crm-meta">'
+          + '<span><i>آخر تواصل:</i> ' + fmtDay(x.touched) + '</span>'
+          + (x.remind ? '<span class="' + (late(x) ? 'crm-late' : '') + '"><i>تذكير:</i> ' + fmtDay(x.remind) + (late(x) ? ' · متأخر' : '') + '</span>' : '<span><i>تذكير:</i> —</span>')
+          + '</div>'
+          + (x.note ? '<p class="crm-notes">' + escH(x.note) + '</p>' : '')
+          + '<div class="crm-acts">'
+          + '<select class="inp" data-st>' + STATUS.map(s => '<option value="' + s.id + '"' + (s.id === x.status ? ' selected' : '') + '>' + s.label + '</option>').join('') + '</select>'
+          + '<button class="crm-mini" type="button" data-edit>تعديل</button>'
+          + '<button class="crm-mini" type="button" data-touch>سجلت تواصل النهارده</button>'
+          + '<button class="crm-mini del" type="button" data-del>حذف</button>'
+          + '</div></article>';
+      }).join('');
+
+      box.querySelectorAll('.crm-card').forEach(card => {
+        const id = card.getAttribute('data-id');
+        const item = db.filter(x => x.id === id)[0];
+        if (!item) return;
+        card.querySelector('[data-st]').addEventListener('change', (e) => {
+          item.status = e.target.value;
+          item.updated = new Date().toISOString();
+          save(); drawStats(); drawList();
+        });
+        card.querySelector('[data-edit]').addEventListener('click', () => openForm(item));
+        card.querySelector('[data-del]').addEventListener('click', () => {
+          if (!confirm('تحذف «' + item.name + '» من القايمة؟')) return;
+          db = db.filter(x => x.id !== id);
+          save(); drawStats(); drawList();
+        });
+        card.querySelector('[data-touch]').addEventListener('click', () => {
+          item.touched = today();
+          item.updated = new Date().toISOString();
+          save(); drawStats(); drawList();
+        });
+      });
+    }
+
+    function openForm(item) {
+      editing = item ? item.id : null;
+      const f = q('.crm-form');
+      const v = item || { name: '', phone: '', source: SOURCES[0], status: 'lead', value: '', touched: today(), remind: '', note: '' };
+      f.hidden = false;
+      f.innerHTML = '<h4>' + (item ? 'تعديل: ' + escH(item.name) : 'عميل جديد') + '</h4>'
+        + '<div class="field-row"><span style="flex:1 1 100%"><span class="crm-lbl">الاسم *</span><input class="inp f-name" value="' + escH(v.name) + '" placeholder="اسم العميل أو الشركة"></span></div>'
+        + '<div class="field-row"><span style="flex:1 1 45%"><span class="crm-lbl">التليفون</span><input class="inp f-phone" dir="ltr" value="' + escH(v.phone) + '" placeholder="01xxxxxxxxx"></span>'
+        + '<span style="flex:1 1 45%"><span class="crm-lbl">المصدر</span><select class="inp f-source">' + SOURCES.map(s => '<option' + (s === v.source ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></span></div>'
+        + '<div class="field-row"><span style="flex:1 1 45%"><span class="crm-lbl">الحالة</span><select class="inp f-status">' + STATUS.map(s => '<option value="' + s.id + '"' + (s.id === v.status ? ' selected' : '') + '>' + s.label + '</option>').join('') + '</select></span>'
+        + '<span style="flex:1 1 45%"><span class="crm-lbl">قيمة الصفقة (ج)</span><input class="inp f-value" type="number" min="0" step="any" value="' + (v.value === 0 || v.value ? escH(v.value) : '') + '" placeholder="0"></span></div>'
+        + '<div class="field-row"><span style="flex:1 1 45%"><span class="crm-lbl">آخر تواصل</span><input class="inp f-touched" type="date" value="' + escH(v.touched || '') + '"></span>'
+        + '<span style="flex:1 1 45%"><span class="crm-lbl">تذكير في</span><input class="inp f-remind" type="date" value="' + escH(v.remind || '') + '"></span></div>'
+        + '<div class="field-row"><span style="flex:1 1 100%"><span class="crm-lbl">ملاحظات</span><textarea class="inp f-note" rows="2" placeholder="اتكلمتوا على إيه؟ الخطوة الجاية؟">' + escH(v.note || '') + '</textarea></span></div>'
+        + '<div class="field-row" style="margin-bottom:0"><button class="btn f-save" type="button">' + (item ? 'احفظ التعديل' : 'أضف العميل') + '</button>'
+        + '<button class="btn ghost f-cancel" type="button">إلغاء</button></div>';
+
+      q('.f-name').focus();
+      q('.f-cancel').addEventListener('click', () => { f.hidden = true; f.innerHTML = ''; editing = null; });
+      q('.f-save').addEventListener('click', () => {
+        const name = q('.f-name').value.trim();
+        if (!name) { q('.f-name').focus(); q('.f-name').style.borderColor = '#ff8fa3'; return; }
+        const rec = {
+          name: name,
+          phone: q('.f-phone').value.trim(),
+          source: q('.f-source').value,
+          status: q('.f-status').value,
+          value: Number(q('.f-value').value) || 0,
+          touched: q('.f-touched').value || '',
+          remind: q('.f-remind').value || '',
+          note: q('.f-note').value.trim(),
+          updated: new Date().toISOString()
+        };
+        if (editing) {
+          const cur = db.filter(x => x.id === editing)[0];
+          if (cur) Object.assign(cur, rec);
+        } else {
+          rec.id = uid();
+          rec.created = new Date().toISOString();
+          db.unshift(rec);
+        }
+        save();
+        f.hidden = true; f.innerHTML = ''; editing = null;
+        drawStats(); drawList();
+      });
+    }
+
+    q('.crm-new').addEventListener('click', () => openForm(null));
+    q('.crm-q').addEventListener('input', drawList);
+    q('.crm-f').addEventListener('change', drawList);
+
+    q('.crm-exp').addEventListener('click', () => {
+      const payload = { app: 'VoltHub', kind: 'crm-backup', version: 1, exportedAt: new Date().toISOString(), clients: db };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'volthub-crm-' + today() + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    });
+
+    q('.crm-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        let data = null;
+        try { data = JSON.parse(String(rd.result)); } catch (err) { alert('الملف مش JSON صالح.'); return; }
+        const arr = Array.isArray(data) ? data : (data && Array.isArray(data.clients) ? data.clients : null);
+        if (!arr) { alert('الملف مش نسخة عملاء من الأداة دي.'); return; }
+        const clean = arr.filter(x => x && typeof x === 'object' && x.name).map(x => ({
+          id: x.id || uid(), name: String(x.name).slice(0, 120), phone: String(x.phone || ''), source: String(x.source || ''),
+          status: STATUS.some(s => s.id === x.status) ? x.status : 'lead', value: Number(x.value) || 0,
+          touched: String(x.touched || ''), remind: String(x.remind || ''), note: String(x.note || ''),
+          created: x.created || '', updated: x.updated || ''
+        }));
+        if (!clean.length) { alert('مفيش عملاء في الملف.'); return; }
+        if (!confirm('هيتم استبدال القايمة الحالية (' + db.length + ' عميل) باللي في الملف (' + clean.length + ' عميل). تكمل؟')) return;
+        db = clean;
+        save(); drawStats(); drawList();
+      };
+      rd.readAsText(file);
+    });
+
+    drawStats();
+    drawList();
+  }
+
+  META.crm = {
+    title: 'إدارة العملاء CRM',
+    icon: '🤝',
+    desc: 'عملاء ومصادر وحالة كل صفقة وتذكيرات وقيمة — وتصدير/استيراد JSON'
+  };
+
   const BUILDERS = { clincalc, refranges, bmi, calories, water, labs, flashcards, quiz, sites, sportapp, skillsapp, calculator, converter, percentage, datetime, subnet, json: jsonTool, cipher: cipherTool, schoolcards, schoolquiz, pwgen, pwstrength, regex: regexTool, color: colorTool, ohm, stress: stressTool, concrete: concreteTool, vocab, wordcount, legaldates, marketing, prayer, zakat, tasbih, exposure, flight, gpa, pomodoro, studyplan, breakeven, margin, projectname, loan, qr, currency, titles, ideas, sizechart, fabric, outfitpalette, palette, contrast, gradient, gramcup, scaler, bodyfat, worktimer, tuner, metronome, notes, cvmaker, wifipass, age, imgzip };
 
   Object.assign(BUILDERS, { gradecalc, attendance, weighted, jwt, unixtime, textdiff, jsoncsv, cronexplain, tafqeet, hijri, digits, fuel, aesenc, keygen, uuidgen, hashes, curl2fetch, uaparse, gitignore, pxrem, avatarsvg, favicon, bgsvg, elecbill, splitbill, egunits, sqlgen, mockdata, imgbase64, svgmin, pwastarter, shadowgen, glassneon, blobwave, studytime, examtimer, citytime, lottery, salarycalc, savings, barcode, flatbudget, thanaweya, linkcheck, netspeed, imgzip: imgzip2, goldprice, formalemail, cssgen, fitr, ramadan, eidcard, tripcost, salarynet, invoice, wedding, pricing, mcq, doom, docxconv, nameglyph, caption, whoquiz, fuelmonth, username, million, appliance, walletfee, vat, unitprice, bizcard, sleepcalc, seomap, salaryworth, bannersize });
 
 
   Object.assign(BUILDERS, { statlab });
+  Object.assign(BUILDERS, { crm });
+
+  /* ============================================================
+     أدوات خارجية (بتفتح على موقع الشركة) — بتتسجّل في الكتالوج
+     عشان تقدر تتربط بمجال زي أي أداة تانية.
+     ============================================================ */
+  const EXT_TOOLS = {
+    hubspot_crm: { title: 'HubSpot CRM', icon: '🧲', desc: 'جهات اتصال وصفقات وقوالب بريد ومتابعة — بحساب مجاني',
+      url: 'https://www.hubspot.com/products/crm',
+      note: 'أفضل بداية مجانية: جهات اتصال وصفقات وقوالب بريد ومتابعة، بحساب مجاني.' },
+    zoho_crm: { title: 'Zoho CRM', icon: '🧩', desc: 'نظام كامل للشركات الصغيرة بنسخة مجانية محدودة',
+      url: 'https://www.zoho.com/crm/',
+      note: 'أرخص نظام كامل للشركات الصغيرة، وفيه نسخة مجانية محدودة.' },
+    salesforce: { title: 'Salesforce', icon: '☁️', desc: 'الأقوى والأكثر تخصيصًا — للشركات اللي بتكبر',
+      url: 'https://www.salesforce.com/',
+      note: 'الأقوى والأكثر تخصيصًا (والأغلى) — مناسب للشركات اللي بتكبر.' },
+    pipedrive: { title: 'Pipedrive', icon: '🔀', desc: 'أبسط نظام قمع بيعي بصري',
+      url: 'https://www.pipedrive.com/',
+      note: 'أبسط نظام قمع بيعي بصري، سهل على الفريق الصغير.' },
+    notion_crm: { title: 'Notion (قاعدة عملاء)', icon: '📓', desc: 'قاعدة عملاء بسيطة على Notion',
+      url: 'https://www.notion.so/templates/category/crm',
+      note: 'لو مش عايز نظام كامل: قاعدة عملاء بسيطة على Notion بقوالب جاهزة.' }
+  };
+
+  function extTool(root, id) {
+    const m = EXT_TOOLS[id];
+    if (!m) return;
+    root.appendChild(el(`<div>
+      <div class="out" style="font-family:var(--font-ar);font-size:13px;line-height:1.9">${escH(m.note)}</div>
+      <div class="field-row" style="margin-top:10px"><a class="btn" href="${escH(m.url)}" target="_blank" rel="noopener noreferrer">افتح ${escH(m.title)} ←</a></div>
+      <p class="hint">أداة خارجية بتفتح على موقع الشركة — حسابك وبياناتك هناك، مش محفوظة على الجهاز ده.</p>
+    </div>`));
+  }
+  Object.keys(EXT_TOOLS).forEach(function (id) {
+    META[id] = { title: EXT_TOOLS[id].title, icon: EXT_TOOLS[id].icon, desc: EXT_TOOLS[id].desc };
+    BUILDERS[id] = function (root) { extTool(root, id); };
+  });
 
   window.VOLTHUB_TOOLS = {
     meta: META,

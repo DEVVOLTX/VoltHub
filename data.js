@@ -26883,3 +26883,722 @@ window.VOLTHUB_DATA.library = {
     }
   }
 })();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var T = {
+ "graphic": [
+  "اتعلم الأساسيات الأربعة (محاذاة، تباين، تكرار، تقارب) وطبّقها على ١٠ بوسترات قبل أي تريند أو مؤثر.",
+  "اختار خطين بس في المشروع (عنوان + نص) واضبط المسافات (leading/tracking)؛ الفرق بيبان من أول نظرة.",
+  "اشتغل بالمقاسات ونظام الألوان الصح من الأول: CMYK للطبع وRGB للشاشة، مش تحويل في الآخر.",
+  "اعمل ملف براند لأي مشروع (لوجو، ألوان، خطوط، استخدامات) — ده اللي بيتطلب منك في الشغل الحقيقي.",
+  "سلّم ملفاتك منظّمة: طبقات مسمّاة + PDF للعرض + نسخة قابلة للتعديل؛ التنظيم نص الاحتراف."
+ ],
+ "uiux": [
+  "ابدأ من المشكلة والمستخدم مش من الشكل: اكتب مين المستخدم وإيه المهمة اللي عايز يخلصها قبل ما تفتح فيجما.",
+  "اعمل wireframe رمادي بدون ألوان في الأول؛ الألوان بتخبي مشاكل التخطيط والترتيب.",
+  "اختبر مع ٥ مستخدمين حقيقيين بدل التخمين؛ ٥ بيكشفوا أغلب المشاكل الكبيرة.",
+  "التزم بشبكة ٨ بكسل ومسافات متسقة؛ الاتساق بيفرق في الإحساس أكتر من أي لمسة بصرية.",
+  "صمّم حالات التحميل والفشل والفراغ (loading / error / empty) — دي اللي بتنسى في الملفات وبتفرق في الشغل."
+ ],
+ "linkedin": [
+  "اكتب العنوان الوظيفي بنتيجة مش بمسمى: «أساعد [نوع الشركات] في [حاجة]» أقوى من «طالب هندسة».",
+  "الـAbout في ٣ فقرات: مين أنت، إيه اللي بتعمله، وإيه اللي بتدور عليه — وحط الكلمات المفتاحية اللي بيتفلتر بيها.",
+  "انشر مشروع كل أسبوعين بصورة أو لينك، مش بوستات تحفيزية؛ الشغل المعروض هو اللي بيجيب الفرص.",
+  "ابعت ٥ رسائل تواصل مخصصة في الأسبوع بسبب واضح للتواصل، بدل ٥٠ دعوة عامة.",
+  "فعّل Open to work وحدّث المهارات اللي بتستخدمها فعلًا؛ الريكروترز بيفلتروا بالكلمات مش بالنوايا."
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in T) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.tips = f.tips || [];
+    for (var a = 0; a < T[fid].length; a++) {
+      var t = T[fid][a];
+      if (f.tips.indexOf(t) === -1) f.tips.push(t);
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var B = {
+ "tailoring": [
+  {
+   "title": "Teaching Apparel Production",
+   "author": "Sheri Deaton (Open Textbook Library)",
+   "url": "https://open.umn.edu/opentextbooks/textbooks/1509",
+   "note": "كتاب جامعي مجاني في تنفيذ الملابس: القص والتجميع والتشطيب وخطوات الإنتاج، مناسب للي بيبدأ خياطة بشكل منظم.",
+   "free": true
+  },
+  {
+   "title": "Introduction to Apparel Production Workbook",
+   "author": "Open Textbook Library",
+   "url": "https://open.umn.edu/opentextbooks/textbooks/995",
+   "note": "دفتر تمارين مجاني يمشي مع أساسيات إنتاج الملابس — تمارين عملية بدل قراءة بس.",
+   "free": true
+  }
+ ],
+ "freelance": [
+  {
+   "title": "Freelancing as Entrepreneurship and Consulting as Business Models",
+   "author": "Media Innovation and Entrepreneurship (Rebus Community)",
+   "url": "https://press.rebus.community/media-innovation-and-entrepreneurship/part/freelancing-as-entrepreneurship-and-consulting-as-business-models/",
+   "note": "فصل مجاني من كتاب مفتوح عن الفريلانس كموديل شغل: التسعير والعقود وإدارة العميل. مش كتاب كامل، بس ده الجزء اللي بيهم اللي بيبدأ.",
+   "free": true
+  }
+ ],
+ "linkedin": [
+  {
+   "title": "LinkedIn For Dummies",
+   "author": "Donna Serdula (Wiley)",
+   "url": "https://www.dummies.com/book/technology/social-media/linkedin/linkedin-for-dummies-281754/",
+   "note": "دليل عملي في البروفايل والبحث عن شغل والتواصل على لينكدإن، بخطوات مصورة. مدفوع من صفحة الناشر.",
+   "free": false
+  }
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in B) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.books = f.books || [];
+    for (var a = 0; a < B[fid].length; a++) {
+      var nb = B[fid][a], dup = false;
+      for (var b = 0; b < f.books.length; b++) { if (f.books[b].url === nb.url || f.books[b].title === nb.title) dup = true; }
+      if (!dup) f.books.push({ title: nb.title, author: nb.author, url: nb.url, note: nb.note, free: !!nb.free });
+    }
+  }
+})();
+
+/* ===== أداة إدارة العملاء (CRM) جوه أدوات مجال البيزنس =====
+   الأداة نفسها في tools.js؛ ده بس بيربطها بالمجال عشان تفتح من صفحة
+   «كل الأدوات» ومن تاب الأدوات. */
+;(function () {
+  var D = window.VOLTHUB_DATA;
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    if (fs[i].id !== 'business') continue;
+    fs[i].tools = fs[i].tools || [];
+    if (fs[i].tools.indexOf('crm') === -1) fs[i].tools.push('crm');
+  }
+})();
+
+/* ===== مجال جديد: أنظمة إدارة العملاء (CRM) — قسم الدراسة والشغل =====
+   المحتوى من دفعة الباحث (١١ ديسمبر ٢٠٢٦): ٦ مراحل · ٢٨ خطوة · كورسات
+   وشهادات · كتاب · أدوات · قنوات · نصايح. فيديو مرحلة لكل مرحلة، كلهم
+   عربي ومتأكدين بالـoEmbed، ومش مستخدمين في أي مكان تاني في الملف. ===== */
+;(function () {
+  var D = window.VOLTHUB_DATA;
+  if (!D || !D.fields) return;
+  for (var i = 0; i < D.fields.length; i++) { if (D.fields[i].id === 'crm') return; }
+  var F = {
+ "id": "crm",
+ "name": "أنظمة إدارة العملاء",
+ "en": "Customer Relationship Management",
+ "icon": "🤝",
+ "tagline": "من أول ليد لحد عميل متكرر: النظام اللي بيمسك علاقة العميل بدل ما تضيع في إكسل وواتساب.",
+ "level": "مبتدئ → شغل فعلي",
+ "duration": "٦-٨ أسابيع",
+ "phases": [
+  {
+   "title": "الأساس: يعني إيه CRM وإزاي بيشتغل",
+   "note": "الـCRM مش برنامج أسماء وتليفونات — ده سجل لكل تعامل مع العميل وكل خطوة في رحلته.",
+   "steps": [
+    {
+     "title": "إيه الفرق بين CRM وملف إكسل",
+     "desc": "الإكسل بيخزن بيانات، الـCRM بيخزن علاقة: مين اتكلم مع العميل، إمتى، وإيه اللي بعده. الفرق ده هو سبب إن الشغل ما بيضيعش لما موظف يمشي.",
+     "time": "يومين",
+     "links": [
+      {
+       "name": "HubSpot CRM — نظرة عامة",
+       "url": "https://www.hubspot.com/products/crm"
+      }
+     ],
+     "id": "crm:0:0",
+     "fieldId": "crm",
+     "phaseTitle": "الأساس: يعني إيه CRM وإزاي بيشتغل",
+     "phaseIndex": 0,
+     "order": 0
+    },
+    {
+     "title": "الكيانات الأربعة الأساسية",
+     "desc": "جهة اتصال (Contact) وشركة (Company) وصفقة (Deal) ونشاط (Activity). كل نظام محترم بيتبني على الأربعة دول، ولو فهمتهم تقدر تشتغل على أي CRM.",
+     "time": "٣ أيام",
+     "links": [
+      {
+       "name": "Trailhead — Admin Beginner",
+       "url": "https://trailhead.salesforce.com/content/learn/trails/force_com_admin_beginner"
+      }
+     ],
+     "id": "crm:0:1",
+     "fieldId": "crm",
+     "phaseTitle": "الأساس: يعني إيه CRM وإزاي بيشتغل",
+     "phaseIndex": 0,
+     "order": 1
+    },
+    {
+     "title": "مراحل رحلة العميل",
+     "desc": "من أول زيارة لحد التجديد: ليد ← مؤهل ← عرض سعر ← تفاوض ← عميل ← عميل متكرر. اكتب المراحل دي لشركتك بنفسك قبل ما تفتح أي نظام.",
+     "time": "يومين",
+     "links": [],
+     "id": "crm:0:2",
+     "fieldId": "crm",
+     "phaseTitle": "الأساس: يعني إيه CRM وإزاي بيشتغل",
+     "phaseIndex": 0,
+     "order": 2
+    },
+    {
+     "title": "مين بيستخدم الـCRM",
+     "desc": "مبيعات وتسويق وخدمة عملاء وإدارة. كل دور شايف حاجة مختلفة، ولو النظام مش مقسّم بالأدوار الناس هتسيبه وترجع للإكسل.",
+     "time": "يوم",
+     "links": [
+      {
+       "name": "HubSpot Academy — Frictionless Sales",
+       "url": "https://academy.hubspot.com/courses/frictionless-sales"
+      }
+     ],
+     "id": "crm:0:3",
+     "fieldId": "crm",
+     "phaseTitle": "الأساس: يعني إيه CRM وإزاي بيشتغل",
+     "phaseIndex": 0,
+     "order": 3
+    },
+    {
+     "title": "جرّب نظام مجاني بإيدك",
+     "desc": "افتح حساب مجاني (HubSpot أو Zoho) وأضف ١٠ عملاء وهميين وحرّك صفقة واحدة من البداية للنهاية. ساعة تطبيق بتفهمك أكتر من ١٠ فيديوهات.",
+     "time": "يوم",
+     "links": [
+      {
+       "name": "HubSpot CRM — الحساب المجاني",
+       "url": "https://www.hubspot.com/products/crm"
+      },
+      {
+       "name": "Zoho CRM",
+       "url": "https://www.zoho.com/crm/"
+      }
+     ],
+     "id": "crm:0:4",
+     "fieldId": "crm",
+     "phaseTitle": "الأساس: يعني إيه CRM وإزاي بيشتغل",
+     "phaseIndex": 0,
+     "order": 4
+    }
+   ],
+   "video": {
+    "id": "m8CnuIYeZWI",
+    "title": "ماهو نظام ادارة علاقات العملاء CRM",
+    "channel": "E-Accounting & ERP"
+   }
+  },
+  {
+   "title": "العميل المحتمل والقمع البيعي",
+   "note": "الشغل الحقيقي كله هنا: مين عميل محتمل جاهز، وإزاي بيتحرك في القمع.",
+   "steps": [
+    {
+     "title": "تعريف العميل المثالي (ICP)",
+     "desc": "اكتب مواصفات العميل اللي الشركة بتكسب منه فعلًا: الحجم، القطاع، المشكلة، الميزانية. الـICP هو الفلتر اللي بيوفر نص وقت المبيعات.",
+     "time": "٣ أيام",
+     "links": [],
+     "id": "crm:1:0",
+     "fieldId": "crm",
+     "phaseTitle": "العميل المحتمل والقمع البيعي",
+     "phaseIndex": 1,
+     "order": 100
+    },
+    {
+     "title": "مصادر الليدز وتقييمها",
+     "desc": "كل ليد لازم يتسجل من فين جاي (إعلان، توصية، موقع) ويتقيّم بمقياس واضح (Lead Score) بدل الإحساس.",
+     "time": "أسبوع",
+     "links": [],
+     "id": "crm:1:1",
+     "fieldId": "crm",
+     "phaseTitle": "العميل المحتمل والقمع البيعي",
+     "phaseIndex": 1,
+     "order": 101
+    },
+    {
+     "title": "بناء القمع (Pipeline)",
+     "desc": "حدّد ٥-٦ مراحل بس، ولكل مرحلة شرط خروج واضح (مثال: «العرض اتبعت واتقري»). القمع اللي مراحله كتير بيتقفل ومحدش بيمشيه.",
+     "time": "أسبوع",
+     "links": [
+      {
+       "name": "Trailhead — Admin Beginner",
+       "url": "https://trailhead.salesforce.com/content/learn/trails/force_com_admin_beginner"
+      }
+     ],
+     "id": "crm:1:2",
+     "fieldId": "crm",
+     "phaseTitle": "العميل المحتمل والقمع البيعي",
+     "phaseIndex": 1,
+     "order": 102
+    },
+    {
+     "title": "متابعة يومية مش أسبوعية",
+     "desc": "لكل صفقة «الخطوة الجاية» وتاريخ. أي صفقة من غير خطوة جاية تعتبر ميتة — النظام لازم يجبرك تكتبها.",
+     "time": "مستمر",
+     "links": [],
+     "id": "crm:1:3",
+     "fieldId": "crm",
+     "phaseTitle": "العميل المحتمل والقمع البيعي",
+     "phaseIndex": 1,
+     "order": 103
+    },
+    {
+     "title": "التأهيل والخسارة",
+     "desc": "سجّل سبب كل خسارة (سعر، منافس، توقيت). بيانات الخسارة هي أغلى بيانات في الشركة وبتوجه المنتج نفسه.",
+     "time": "مستمر",
+     "links": [
+      {
+       "name": "HubSpot Academy — Inbound Sales",
+       "url": "https://academy.hubspot.com/courses/inbound-sales"
+      }
+     ],
+     "id": "crm:1:4",
+     "fieldId": "crm",
+     "phaseTitle": "العميل المحتمل والقمع البيعي",
+     "phaseIndex": 1,
+     "order": 104
+    }
+   ],
+   "video": {
+    "id": "slJ4Ja9xyTg",
+    "title": "ايه هو خط تدفق المبيعات Pipe Line؟",
+    "channel": "Sales Academy - Nasser Talaat"
+   }
+  },
+  {
+   "title": "تخصيص الـCRM للشركة",
+   "note": "النظام الجاهز بيشتغل ٧٠٪، والـ٣٠٪ الباقية هي اللي بتخليه يستخدم فعلًا.",
+   "steps": [
+    {
+     "title": "الحقول المخصصة",
+     "desc": "أضف الحقول اللي شركتك بتحتاجها فعلًا (مصدر الليد، القطاع، حجم الشركة) وامنع الحقول الاختيارية الزيادة. كل حقل مش مستخدم = إدخال ناقص.",
+     "time": "٣ أيام",
+     "links": [],
+     "id": "crm:2:0",
+     "fieldId": "crm",
+     "phaseTitle": "تخصيص الـCRM للشركة",
+     "phaseIndex": 2,
+     "order": 200
+    },
+    {
+     "title": "الصلاحيات والأدوار",
+     "desc": "مين يشوف إيه: مندوب بيشوف صفقاته، مدير بيشوف الفريق، مالية بتشوف الفواتير. الصلاحيات الغلط بتخلي الناس تخاف تدخل بيانات.",
+     "time": "يومين",
+     "links": [],
+     "id": "crm:2:1",
+     "fieldId": "crm",
+     "phaseTitle": "تخصيص الـCRM للشركة",
+     "phaseIndex": 2,
+     "order": 201
+    },
+    {
+     "title": "قوالب البريد والمكالمات",
+     "desc": "جهّز قوالب للردود المتكررة وقوالب مكالمة (سكريبت) جوه النظام، عشان المندوب الجديد يبدأ بسرعة.",
+     "time": "أسبوع",
+     "links": [
+      {
+       "name": "HubSpot Academy — Frictionless Sales",
+       "url": "https://academy.hubspot.com/courses/frictionless-sales"
+      }
+     ],
+     "id": "crm:2:2",
+     "fieldId": "crm",
+     "phaseTitle": "تخصيص الـCRM للشركة",
+     "phaseIndex": 2,
+     "order": 202
+    },
+    {
+     "title": "ربط البريد والتقويم",
+     "desc": "وصّل إيميل الشركة والتقويم بالـCRM؛ التسجيل التلقائي للمكالمات والإيميلات هو الفرق بين نظام حي ونظام ميت.",
+     "time": "يوم",
+     "links": [],
+     "id": "crm:2:3",
+     "fieldId": "crm",
+     "phaseTitle": "تخصيص الـCRM للشركة",
+     "phaseIndex": 2,
+     "order": 203
+    },
+    {
+     "title": "تنظيف البيانات",
+     "desc": "قبل التطبيق: احذف المكرر، وحّد أرقام التليفون والإيميلات، واعمل قاعدة تسمية واحدة للشركات.",
+     "time": "أسبوع",
+     "links": [],
+     "id": "crm:2:4",
+     "fieldId": "crm",
+     "phaseTitle": "تخصيص الـCRM للشركة",
+     "phaseIndex": 2,
+     "order": 204
+    }
+   ],
+   "video": {
+    "id": "GOU34aXKL6A",
+    "title": "عربى | دليل HubSpot CRM للمبتدئين (مُحدَّث 2026)",
+    "channel": "Metics Media"
+   }
+  },
+  {
+   "title": "التقارير والتحليلات",
+   "note": "اللي مش بيتقاس مش بيتحسن، والـCRM هو مصدر الأرقام.",
+   "steps": [
+    {
+     "title": "لوحة المبيعات الأساسية",
+     "desc": "٤ أرقام تكفي: عدد الصفقات، قيمة القمع، نسبة التحويل، ومتوسط مدة الإغلاق.",
+     "time": "٣ أيام",
+     "links": [],
+     "id": "crm:3:0",
+     "fieldId": "crm",
+     "phaseTitle": "التقارير والتحليلات",
+     "phaseIndex": 3,
+     "order": 300
+    },
+    {
+     "title": "نسبة التحويل بين المراحل",
+     "desc": "اعرف كل مرحلة بتسقط فيها كام صفقة؛ ده يوريك مشكلة حقيقية (تأهيل ضعيف أو عرض سعر غالي).",
+     "time": "أسبوع",
+     "links": [],
+     "id": "crm:3:1",
+     "fieldId": "crm",
+     "phaseTitle": "التقارير والتحليلات",
+     "phaseIndex": 3,
+     "order": 301
+    },
+    {
+     "title": "تقارير النشاط",
+     "desc": "مكالمات واجتماعات وإيميلات لكل مندوب أسبوعيًا — مش للمراقبة، لكن لمعرفة إذا كانت المشكلة في الكمية ولا المهارة.",
+     "time": "مستمر",
+     "links": [],
+     "id": "crm:3:2",
+     "fieldId": "crm",
+     "phaseTitle": "التقارير والتحليلات",
+     "phaseIndex": 3,
+     "order": 302
+    },
+    {
+     "title": "التوقعات (Forecast)",
+     "desc": "توقع الشهر مبني على مرحلة كل صفقة واحتمالها، مش على كلام المندوبين. راجع التوقع مع الفعلي كل شهر.",
+     "time": "شهري",
+     "links": [],
+     "id": "crm:3:3",
+     "fieldId": "crm",
+     "phaseTitle": "التقارير والتحليلات",
+     "phaseIndex": 3,
+     "order": 303
+    }
+   ],
+   "video": {
+    "id": "k__iEVhb1V8",
+    "title": "كيفية عمل قسم التقارير في ZOHO CRM: اتخاذ قرارات قائمة على البيانات",
+    "channel": "1كليك توتوريالز"
+   }
+  },
+  {
+   "title": "الأتمتة والتكاملات",
+   "note": "الأتمتة بتشيل الشغل المكرر، مش بتشيل التفكير.",
+   "steps": [
+    {
+     "title": "أتمتة المهام المتكررة",
+     "desc": "قواعد بسيطة: ليد جديد ← مهمة متابعة بعد يومين؛ صفقة اتقفلت ← مهمة فاتورة. ابدأ بـ٣ قواعد بس.",
+     "time": "أسبوع",
+     "links": [],
+     "id": "crm:4:0",
+     "fieldId": "crm",
+     "phaseTitle": "الأتمتة والتكاملات",
+     "phaseIndex": 4,
+     "order": 400
+    },
+    {
+     "title": "تسلسل المتابعة (Sequences)",
+     "desc": "سلسلة إيميلات ومهام لمتابعة الليدز اللي مبتسيبش رد، مع توقف تلقائي أول ما يرد.",
+     "time": "أسبوع",
+     "links": [],
+     "id": "crm:4:1",
+     "fieldId": "crm",
+     "phaseTitle": "الأتمتة والتكاملات",
+     "phaseIndex": 4,
+     "order": 401
+    },
+    {
+     "title": "التكاملات المهمة",
+     "desc": "الموقع (نماذج التسجيل)، الواتساب والإيميل، الفواتير (نظام محاسبة)، والدعم. كل تكامل بيوفر إدخال يدوي.",
+     "time": "٢-٣ أسابيع",
+     "links": [],
+     "id": "crm:4:2",
+     "fieldId": "crm",
+     "phaseTitle": "الأتمتة والتكاملات",
+     "phaseIndex": 4,
+     "order": 402
+    },
+    {
+     "title": "اختبار وتوثيق",
+     "desc": "جرّب كل أتمتة على بيانات تجريبية، واكتب سطر توثيق لكل قاعدة: بتعمل إيه وإمتى تتوقف.",
+     "time": "أسبوع",
+     "links": [],
+     "id": "crm:4:3",
+     "fieldId": "crm",
+     "phaseTitle": "الأتمتة والتكاملات",
+     "phaseIndex": 4,
+     "order": 403
+    }
+   ],
+   "video": {
+    "id": "hwFII9JXLh8",
+    "title": "Hubspot tutorial شرح تفصيلي لعملاق خدمة العملاء والمبيعات وادارة المشاريع",
+    "channel": "عبدالرحمن فاروق | Growth & Marketing"
+   }
+  },
+  {
+   "title": "اختيار النظام والتطبيق في شركة صغيرة",
+   "note": "الاختيار مش «أقوى نظام» — الاختيار هو الأنسب لحجم الفريق والميزانية.",
+   "steps": [
+    {
+     "title": "حدد المطلوب قبل ما تقارن",
+     "desc": "اكتب ١٠ متطلبات إلزامية (عدد المستخدمين، اللغة العربية، الواتساب، الفواتير، التقارير) وقارن الأنظمة على الأساس ده بس.",
+     "time": "٣ أيام",
+     "links": [
+      {
+       "name": "Zoho CRM",
+       "url": "https://www.zoho.com/crm/"
+      },
+      {
+       "name": "Pipedrive",
+       "url": "https://www.pipedrive.com/"
+      }
+     ],
+     "id": "crm:5:0",
+     "fieldId": "crm",
+     "phaseTitle": "اختيار النظام والتطبيق في شركة صغيرة",
+     "phaseIndex": 5,
+     "order": 500
+    },
+    {
+     "title": "مقارنة سريعة بين الأنظمة",
+     "desc": "HubSpot أقوى مجاني للبداية، Zoho أرخص وأوسع، Pipedrive أبسط للفريق البيعي، Salesforce للأكبر والأكثر تخصيصًا. ابدأ بالتجربة المجانية.",
+     "time": "أسبوع",
+     "links": [
+      {
+       "name": "HubSpot CRM",
+       "url": "https://www.hubspot.com/products/crm"
+      },
+      {
+       "name": "Salesforce",
+       "url": "https://www.salesforce.com/"
+      }
+     ],
+     "id": "crm:5:1",
+     "fieldId": "crm",
+     "phaseTitle": "اختيار النظام والتطبيق في شركة صغيرة",
+     "phaseIndex": 5,
+     "order": 501
+    },
+    {
+     "title": "خطة تطبيق ٣٠ يوم",
+     "desc": "أسبوع ١ تنظيف البيانات، أسبوع ٢ الإعداد، أسبوع ٣ تدريب الفريق، أسبوع ٤ تشغيل كامل مع مراجعة يومية.",
+     "time": "شهر",
+     "links": [],
+     "id": "crm:5:2",
+     "fieldId": "crm",
+     "phaseTitle": "اختيار النظام والتطبيق في شركة صغيرة",
+     "phaseIndex": 5,
+     "order": 502
+    },
+    {
+     "title": "تدريب الفريق",
+     "desc": "جلسة عملية واحدة على بياناتهم الحقيقية، وقاعدة واحدة: «مفيش صفقة بره النظام».",
+     "time": "يوم",
+     "links": [],
+     "id": "crm:5:3",
+     "fieldId": "crm",
+     "phaseTitle": "اختيار النظام والتطبيق في شركة صغيرة",
+     "phaseIndex": 5,
+     "order": 503
+    },
+    {
+     "title": "المراجعة بعد شهر",
+     "desc": "قِس نسبة استخدام النظام، عدد الصفقات المسجلة، والوقت الموفّر. لو الفريق رجع للإكسل، المشكلة في التطبيق مش في النظام.",
+     "time": "شهري",
+     "links": [],
+     "id": "crm:5:4",
+     "fieldId": "crm",
+     "phaseTitle": "اختيار النظام والتطبيق في شركة صغيرة",
+     "phaseIndex": 5,
+     "order": 504
+    }
+   ],
+   "video": {
+    "id": "M9qRx_0kAIU",
+    "title": "ما هي أنظمة CRM شركتي وكيف تفيد شركتك؟ hubspot أفضل أم zoho",
+    "channel": "عبدالرحمن فاروق | Growth & Marketing"
+   }
+  }
+ ],
+ "courses": [
+  {
+   "name": "HubSpot Academy — Inbound Sales Certification",
+   "provider": "HubSpot",
+   "url": "https://academy.hubspot.com/courses/inbound-sales",
+   "price": "مجاني",
+   "cert": true,
+   "note": "كورس مجاني بشهادة من HubSpot في البيع الداخلي وبناء القمع — أفضل بداية مجانية في المجال.",
+   "group": "شهادة مجانية"
+  },
+  {
+   "name": "HubSpot Academy — Frictionless Sales",
+   "provider": "HubSpot",
+   "url": "https://academy.hubspot.com/courses/frictionless-sales",
+   "price": "مجاني",
+   "cert": true,
+   "note": "إزاي تشيل الاحتكاك من عملية البيع وتظبط خطوات الفريق — بشهادة مجانية.",
+   "group": "شهادة مجانية"
+  },
+  {
+   "name": "Salesforce Trailhead — Admin Beginner",
+   "provider": "Salesforce",
+   "url": "https://trailhead.salesforce.com/content/learn/trails/force_com_admin_beginner",
+   "price": "مجاني",
+   "cert": false,
+   "note": "مسار مجاني تفاعلي في إدارة Salesforce (بادجات ونقاط، مش شهادة). أقوى تدريب عملي مجاني على CRM حقيقي.",
+   "group": "مسار تعليمي"
+  },
+  {
+   "name": "Zoho Certification Training Courses",
+   "provider": "Zoho",
+   "url": "https://www.zoho.com/spark/training-certification.html",
+   "price": "مدفوع",
+   "cert": true,
+   "note": "تدريب وشهادات Zoho الرسمية (Spark) — الرسوم حسب المسار، بتتأكد من صفحة كل شهادة.",
+   "group": "شهادة مدفوعة"
+  },
+  {
+   "name": "Salesforce Certified Platform Administrator",
+   "provider": "Salesforce",
+   "url": "https://trailhead.salesforce.com/credentials/administrator",
+   "price": "مدفوع",
+   "cert": true,
+   "note": "أشهر شهادة CRM في سوق العمل؛ الامتحان مدفوع وبيتحجز من Trailhead.",
+   "group": "شهادة"
+  },
+  {
+   "name": "Microsoft Certified: Dynamics 365 Fundamentals (CRM)",
+   "provider": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/d365-fundamentals-customer-engagement-apps-crm/",
+   "price": "مدفوع",
+   "cert": true,
+   "note": "شهادة أساسيات Dynamics 365 للـCRM — امتحان MB-910 مدفوع.",
+   "group": "شهادة"
+  }
+ ],
+ "books": [
+  {
+   "title": "Customer Relationship Management: Concepts and Technologies",
+   "author": "Francis Buttle, Stan Maklan (Routledge)",
+   "url": "https://www.taylorfrancis.com/books/mono/10.4324/9781351016551/customer-relationship-management-francis-buttle-stan-maklan",
+   "note": "المرجع الأكاديمي الأشهر في الـCRM: استراتيجية العميل والقيمة والتقنية — بيبني الفهم مش الشرح البرامجي. مدفوع من الناشر.",
+   "free": false
+  }
+ ],
+ "tools": [
+  "crm",
+  "hubspot_crm",
+  "zoho_crm",
+  "salesforce",
+  "pipedrive",
+  "notion_crm"
+ ],
+ "creators": [
+  {
+   "name": "Mazen Moustafa",
+   "ar": true,
+   "logo": "https://yt3.googleusercontent.com/6H-WyBKhEg_ZX2fy3Hx9SlrusMrN_W8wrimrR9Zr3dKoF8D5_MCx5ANPihnjr8FV4f8okmNg0Q=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@CX_Maze"
+    }
+   ],
+   "desc": "قناة عربية في تجربة العميل والـCRM: مقارنة أنظمة (Salesforce / Zoho / Odoo) وأتمتة خدمة العملاء."
+  },
+  {
+   "name": "HubSpot",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/d4AOUA8QLQAIUu5LxmeqN4cYHBfyIPB0Ovme0J99aIZKCbgwDQqqLFvuRHnUZt4CzCGMh8MH=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@HubSpot-CRM"
+    }
+   ],
+   "desc": "القناة الرسمية لـHubSpot: شروحات عملية للـCRM والقمع والتقارير."
+  },
+  {
+   "name": "Zoho CRM",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/Mc36Lwyv1TKJp-BNZyjN8ANKnNlWAySxP2MJnGH1-dr98Y70s0rMwBf3Kyf0Br8jPKnCtMIl=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@ZohoCRMOfficial"
+    }
+   ],
+   "desc": "القناة الرسمية لـZoho CRM: إعداد الحقول والأتمتة والتقارير خطوة بخطوة."
+  },
+  {
+   "name": "Salesforce",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/SKr3mPUNranWHFTCwwNl2CoT4M7KObm4MlVuFVz5pQisd26ZLMQ6yXGdRyZSOLRYtSGmc85OLHQ=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@salesforce"
+    }
+   ],
+   "desc": "القناة الرسمية لـSalesforce: إصدارات وشروحات ودموس من الشركة نفسها."
+  }
+ ],
+ "tips": [
+  "ابدأ بتسجيل ١٠ صفقات حقيقية في النظام قبل ما تظبط أي حقل أو تقرير؛ النظام اللي بيتظبط قبل الاستخدام عمره ما بيتظبط صح.",
+  "لكل صفقة اكتب «الخطوة الجاية + تاريخ»؛ أي صفقة من غيرهم اعتبرها ميتة.",
+  "قلل مراحل القمع لـ٥ أو ٦ بشرط خروج واضح لكل مرحلة؛ المراحل الكتير هي أشهر سبب لتوقف الفريق عن استخدام النظام.",
+  "سجّل سبب كل خسارة (سعر / منافس / توقيت) — دي أغلى بيانات في الشركة وبتحدد المنتج اللي تبنيه بعد كده.",
+  "خلّي التسجيل تلقائي: وصّل الإيميل والتقويم والواتساب بالنظام من أول أسبوع، لأن الإدخال اليدوي أول حاجة بتنهار."
+ ]
+};
+  D.fields.push(F);
+})();
+
+/* ===== فيديو المجال المميز لمجال CRM =====
+   فيديو عربي من قناة Zoho الرسمية للشرق الأوسط (٦٦ ألف مشاهدة)،
+   متأكد بالـoEmbed ومش مستخدم في أي مكان تاني في الملف. */
+;(function () {
+  var D = window.VOLTHUB_DATA;
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    if (fs[i].id !== 'crm') continue;
+    if (fs[i].featured) return;
+    fs[i].featured = {
+      id: 'AgjOmvGXyss',
+      title: 'ZOHO CRM اساسيات برنامج',
+      channel: 'Zoho Middle East & Africa',
+      views: '٦٦ ألف'
+    };
+  }
+})();
+
+/* ===== أيقونة مجال CRM =====
+   الأيقونات في المنصة مفاتيح من ICONS مش إيموجي، فبنأكد إن المجال
+   واخد أيقونة موجودة فعلًا (store) بدل ما يطلع مربع فاضي. */
+;(function () {
+  var D = window.VOLTHUB_DATA;
+  if (!D || !D.icons) return;
+  var fs = D.fields || [];
+  for (var i = 0; i < fs.length; i++) {
+    if (fs[i].id !== 'crm') continue;
+    if (!D.icons[fs[i].icon]) fs[i].icon = 'store';
+  }
+})();

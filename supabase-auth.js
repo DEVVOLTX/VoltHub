@@ -33,7 +33,9 @@
     'volthub.roadmaps.recent.v1',
     'volthub.plan.v1',
     'volthub.activity.v1',
-    'volthub.tools.cat.v1'
+    'volthub.tools.cat.v1',
+    'volthub.roadmaps.focus.v1',
+    'volthub.roadmaps.game.v1'
   ];
   var KEEP_ON_RESET = ['volthub.ai.settings.v1'];
   var ENVELOPE = '__volthub';
