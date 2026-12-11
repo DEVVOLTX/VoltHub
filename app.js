@@ -182,23 +182,24 @@
   const CATEGORIES = [
     { id: 'tech', en: 'Technology', name: 'البرمجة والتقنية', icon: 'code',
       desc: 'كل حاجة ليها علاقة بالبرمجة: مسارات كاملة، لغات، أمن، شبكات، ذكاء اصطناعي، ومصادر مفتوحة.',
-      fields: ['computerbasics', 'programming', 'algs', 'langs', 'mobile', 'backend', 'nextjs', 'laravel', 'apidesign', 'sysdesign', 'devops', 'opensource', 'cyber', 'bugbounty', 'networks', 'os', 'ctf', 'ai', 'ml', 'data', 'prompt', 'claude', 'aidev', 'automation', 'seo', 'vibe'],
+      fields: ['computerbasics', 'programming', 'algs', 'langs', 'mobile', 'backend', 'nextjs', 'laravel', 'apidesign', 'sysdesign', 'devops', 'opensource', 'cyber', 'bugbounty', 'networks', 'os', 'ctf', 'ai', 'ml', 'data', 'prompt', 'claude', 'aidev', 'automation', 'seo', 'vibe', 'cloud', 'qa', 'iot'],
       groups: [
         { id: 'basics', label: 'الأساسيات', fields: ['computerbasics', 'programming', 'algs', 'langs', 'mobile'] },
         { id: 'web', label: 'الويب والباك إند', fields: ['backend', 'nextjs', 'laravel', 'apidesign', 'sysdesign', 'devops', 'opensource'] },
         { id: 'security', label: 'الأمن', fields: ['cyber', 'bugbounty', 'networks', 'os', 'ctf'] },
         { id: 'aidata', label: 'الذكاء الاصطناعي والبيانات', fields: ['ai', 'ml', 'data', 'prompt', 'claude', 'aidev', 'automation'] },
-        { id: 'toolswork', label: 'أدوات وشغل', fields: ['seo', 'vibe'] }
+        { id: 'toolswork', label: 'أدوات وشغل', fields: ['seo', 'vibe'] },
+        { id: 'infra', label: 'السحابة والاختبار', fields: ['cloud', 'qa', 'iot'] }
       ] },
     { id: 'trades', en: 'Trades', name: 'المهن والحرف', icon: 'briefcase',
       desc: 'مهن وحرف: الهندسة (١٢ تخصص جوه مجال المهندس)، الطب (١٢ تخصص جوه مجال الدكتور)، قانون، طيران، خياطة، زراعة، سباكة، نجارة، تجارة، وظيفة، وتدريب لياقة وتغذية.',
-      fields: ['engineer', 'doctor', 'law', 'teacher', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro'] },
+      fields: ['engineer', 'doctor', 'law', 'teacher', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro', 'electrician'] },
     { id: 'creative', en: 'Creative', name: 'الإبداع والتصميم', icon: 'palette',
       desc: 'تصميم وصورة وصوت: جرافيك، مصمم مرئي وأنظمة تصميم، تصوير فوتوغرافي وفيديو، موشن، مونتاج، تعديل صور، رسم، 3D، موسيقى، وكتابة وصحافة.',
       fields: ['graphic', 'visual', 'uiux', 'photography', 'motion', 'editing', 'photoedit', 'drawing', 'art3d', 'music', 'writing'] },
     { id: 'study', en: 'Study & Work', name: 'الدراسة والشغل', icon: 'cap',
       desc: 'منهج البكالوريا مادة مادة، وبيزنس، وتسويق رقمي وريادة أعمال، ولغات، وشغل المكتب.',
-      fields: ['student', 'business', 'marketing', 'freelance', 'softskills', 'languages', 'dialects', 'linkedin', 'office'] },
+      fields: ['student', 'business', 'marketing', 'freelance', 'softskills', 'languages', 'dialects', 'linkedin', 'office', 'accounting', 'pm', 'sales', 'product', 'crm'] },
     { id: 'fun', en: 'Entertainment', name: 'الترفيه والهوايات', icon: 'gamepad',
       desc: 'ألعاب الفيديو، الأنمي والمانجا والمانهوا، الطبخ، وجيم وتمرين.',
       fields: ['games', 'anime', 'cooking', 'fitness', 'sport', 'skills'] },

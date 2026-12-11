@@ -28130,3 +28130,3569 @@ window.VOLTHUB_DATA.library = {
     steps: steps
   });
 })();
+
+/* ===== مجالات دفعة الفجوات — أُضيفت ديسمبر ٢٠٢٦ ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  if (!D || !D.fields) return;
+  var NEW = [
+ {
+  "id": "cloud",
+  "name": "الحوسبة السحابية",
+  "en": "Cloud Computing",
+  "icon": "server",
+  "tagline": "من «إيه الفرق بين السيرفر والسحابة» لأول حساب AWS وشهادة CLF-C02: مسار مبني على الشهادات اللي بتوظّف فعلًا، ومش محتاج جهاز قوي.",
+  "level": "مبتدئ → شهادة + مشروع",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "subnet",
+   "curl2fetch",
+   "jwt",
+   "uuidgen",
+   "netspeed",
+   "json"
+  ],
+  "phases": [
+   {
+    "title": "السحابة يعني إيه — والموديلات التلاتة",
+    "note": "السحابة مش «كمبيوتر في السما»: هي سيرفرات مستأجرة بالساعة وخدمات جاهزة فوقها. الفرق الحقيقي إنك بتدفع على اللي بتستخدمه، ومش شايل صيانة الجهاز ولا استبداله.",
+    "steps": [
+     {
+      "title": "من سيرفر في الأوضة للسحابة",
+      "desc": "قبل السحابة كنت بتشتري جهاز، تستنى التوصيل، تركّبه، وتصلّحه. السحابة بدّلت الشراء بالإيجار: بتطلب سيرفر بيقوم في دقايق، وبعد ما تخلص بتقفله وبتوقف الدفع. اللي بيتغيّر مش التقنية — اللي بيتغيّر مين شايل المسؤولية.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "AWS — What is cloud computing",
+        "url": "https://aws.amazon.com/what-is-cloud-computing/"
+       }
+      ],
+      "id": "cloud:0:0",
+      "fieldId": "cloud",
+      "phaseTitle": "السحابة يعني إيه — والموديلات التلاتة",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "IaaS وPaaS وSaaS — وانت واقف فين",
+      "desc": "IaaS = سيرفر فاضي بتديره بنفسك (EC2). PaaS = منصة بتشغّل كودك من غير ما تلمس نظام تشغيل (App Engine وHeroku). SaaS = برنامج جاهز بتستخدمه زي Gmail. كل خدمة بتختارها بتقع في واحد من التلاتة، وده اللي بيحدد انت مسؤول عن إيه.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Microsoft Learn — أنواع خدمات السحابة",
+        "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/"
+       }
+      ],
+      "id": "cloud:0:1",
+      "fieldId": "cloud",
+      "phaseTitle": "السحابة يعني إيه — والموديلات التلاتة",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "المسؤولية المشتركة — أهم جدول في المجال",
+      "desc": "المزوّد مسؤول عن الأجهزة والشبكة والمراكز، وانت مسؤول عن البيانات والهوية والصلاحيات والإعدادات. أغلب حوادث السحابة سببها إعداد من العميل مش عطل من المزوّد — وده اللي بيخلي الـIAM أهم من أي خدمة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "AWS — Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+       }
+      ],
+      "id": "cloud:0:2",
+      "fieldId": "cloud",
+      "phaseTitle": "السحابة يعني إيه — والموديلات التلاتة",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "nlZunZM92_A",
+     "title": "شرح تفصيلي لل Cloud Computing وازاي تبدأ فيه",
+     "channel": "IT Dose"
+    }
+   },
+   {
+    "title": "الحساب والهوية: IAM والتكلفة من أول يوم",
+    "note": "أول حاجة بعد ما تفتح حساب: مين يقدر يعمل إيه. الـIAM هو باب الأمان، والـBudget Alarm هو اللي بيمنع فاتورة مفاجئة في أول شهر.",
+    "steps": [
+     {
+      "title": "root ومستخدم ودور — الفرق اللي بيحميك",
+      "desc": "الـroot بيتفتح مرة واحدة للإعداد، وبعدها بيتقفل بـMFA وخلاص. كل شغل حقيقي بمستخدم أو دور بصلاحيات محددة. القاعدة: محدش يشتغل بالـroot، ولا حتى انت.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "AWS — Best practices for the root user",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+       }
+      ],
+      "id": "cloud:1:0",
+      "fieldId": "cloud",
+      "phaseTitle": "الحساب والهوية: IAM والتكلفة من أول يوم",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "سياسة IAM: مين يعمل إيه على أنهي مورد",
+      "desc": "السياسة ملف JSON فيه Effect وAction وResource. ابدأ بأقل صلاحية ممكنة (least privilege)، ووسّع بس لما الشغل يطلب. الصلاحية الزيادة مش بتظهر في أي مكان — بتبان يوم الحادثة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "AWS — IAM policy elements",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html"
+       }
+      ],
+      "id": "cloud:1:1",
+      "fieldId": "cloud",
+      "phaseTitle": "الحساب والهوية: IAM والتكلفة من أول يوم",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "التكلفة: ميزانية وتنبيه قبل أي خدمة",
+      "desc": "حدّد ميزانية شهرية وحط تنبيه على ٥٠٪ و١٠٠٪، وشغّل تقرير التكلفة الأسبوعي. أغلب اللي بيسيبوا السحابة بيوقفوا عند فاتورة مش متوقعة، مش عند صعوبة تقنية.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "AWS — Creating a budget",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html"
+       }
+      ],
+      "id": "cloud:1:2",
+      "fieldId": "cloud",
+      "phaseTitle": "الحساب والهوية: IAM والتكلفة من أول يوم",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "LeW-Cx0toQ8",
+     "title": "IAM — إدارة الهوية والوصول في AWS (كورس SAA بالعربي)",
+     "channel": "CloudKode"
+    }
+   },
+   {
+    "title": "الحوسبة: EC2 وLambda وأنواع الدفع",
+    "note": "EC2 سيرفر بتتحكم فيه بالكامل، وLambda كود بيشتغل عند الطلب من غير سيرفر. الفرق بينهم في المسؤولية وحجم الشغل، مش في «مين أحدث».",
+    "steps": [
+     {
+      "title": "أول EC2: النوع والنظام ومفتاح SSH",
+      "desc": "اختار النوع حسب الحمل (t3.micro للتجربة)، والنظام، وحدّد Security Group يفتح البورت اللي محتاجه بس. اتصل بـSSH، ثبّت اللي محتاجه، واعمل Snapshot قبل أي تجربة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "AWS — Get started with EC2",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html"
+       }
+      ],
+      "id": "cloud:2:0",
+      "fieldId": "cloud",
+      "phaseTitle": "الحوسبة: EC2 وLambda وأنواع الدفع",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "أنواع الدفع: On-Demand وReserved وSpot",
+      "desc": "On-Demand بالساعة وبدون التزام، Reserved بخصم مقابل سنة أو تلاتة، وSpot رخيص جدًا بس ممكن يتسحب في أي لحظة. القرار هنا مالي أكتر منه تقني — والفهم ده بيفرق في الامتحان وفي الشغل.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "AWS — EC2 pricing",
+        "url": "https://aws.amazon.com/ec2/pricing/"
+       }
+      ],
+      "id": "cloud:2:1",
+      "fieldId": "cloud",
+      "phaseTitle": "الحوسبة: EC2 وLambda وأنواع الدفع",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "Lambda: أول فنكشن من غير سيرفر",
+      "desc": "اكتب دالة صغيرة بتشتغل لما يحصل حدث (رفع ملف، طلب HTTP) وبتدفع على وقت التنفيذ بس. جرّب فنكشن بتحوّل صورة أو ترد على طلب، وشوف اللوج في CloudWatch.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "AWS — What is AWS Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+       }
+      ],
+      "id": "cloud:2:2",
+      "fieldId": "cloud",
+      "phaseTitle": "الحوسبة: EC2 وLambda وأنواع الدفع",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "0q5GFeSaXhk",
+     "title": "EC2 — كورس AWS Cloud Practitioner بالعربي",
+     "channel": "CloudKode"
+    }
+   },
+   {
+    "title": "التخزين والشبكة: S3 وEBS وVPC",
+    "note": "تخزين السحابة مش فلدر: كل نوع ليه استخدام. والشبكة هي اللي بتحدد مين يوصل للسيرفر من فين — وأغلب مشاكل الأمان بتتولد هنا.",
+    "steps": [
+     {
+      "title": "S3: مساحة تخزين مش فلدر",
+      "desc": "الـBucket مساحة عالمية الاسم، والـObject ملف بمفتاح. اقفل الـBlock Public Access لو مش محتاج نشر، وشغّل الـVersioning، واعرف إن الـStatic Website ممكن يتعمل منه على طول.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "AWS — What is Amazon S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+       }
+      ],
+      "id": "cloud:3:0",
+      "fieldId": "cloud",
+      "phaseTitle": "التخزين والشبكة: S3 وEBS وVPC",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "EBS وEFS: قرص للسيرفر ولا مشاركة",
+      "desc": "EBS قرص مربوط بسيرفر واحد في نفس المنطقة، وEFS ملفات مشتركة بين سيرفرات كتير. اختار EFS لو أكتر من سيرفر بيقرا نفس الملفات، وEBS لو الأداء والقرص المحلي هو المطلوب.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "AWS — Storage services overview",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html"
+       }
+      ],
+      "id": "cloud:3:1",
+      "fieldId": "cloud",
+      "phaseTitle": "التخزين والشبكة: S3 وEBS وVPC",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "VPC: شبكتك الخاصة في السحابة",
+      "desc": "الـVPC شبكة بتعرّفها بنفسك: Subnets عامة وخاصة، Route Table، Internet Gateway، وSecurity Groups. القاعدة العملية: الداتابيز في Subnet خاصة، والـLoad Balancer هو اللي في العامة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "AWS — What is Amazon VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+       }
+      ],
+      "id": "cloud:3:2",
+      "fieldId": "cloud",
+      "phaseTitle": "التخزين والشبكة: S3 وEBS وVPC",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "F6RB4X6dLw4",
+     "title": "Amazon S3 — تخزين الكائنات بالعربي",
+     "channel": "Cloud Simplified"
+    }
+   },
+   {
+    "title": "الشهادة والخطة: CLF-C02 ثم SAA",
+    "note": "الشهادة مش هدف في حد ذاتها — هي طريقة منظمة إنك تغطي المجال كله وتثبت إنك عارفه. الخطة اللي بتنجح بتقيس أسابيع مش شهور.",
+    "steps": [
+     {
+      "title": "خطة ٦ أسابيع لـCLF-C02",
+      "desc": "٤ أسابيع محتوى (السحابة، الأمان، التكلفة، الخدمات الأساسية)، أسبوعين امتحانات تجريبية. المطلوب ٧٠٪ للنجاح، والامتحان ٦٥ سؤال في ٩٠ دقيقة. ذاكر بالـExam Guide الرسمي مش بفيديوهات عشوائية.",
+      "time": "٦ أسابيع",
+      "links": [
+       {
+        "name": "AWS — Certified Cloud Practitioner (CLF-C02)",
+        "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+       }
+      ],
+      "id": "cloud:4:0",
+      "fieldId": "cloud",
+      "phaseTitle": "الشهادة والخطة: CLF-C02 ثم SAA",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "من CLF لـSAA: الفرق في العمق",
+      "desc": "CLF بيسأل «إيه الخدمة دي»، وSAA بيسأل «اختار التصميم الصح للمشكلة دي». لو ناوي تشتغل cloud engineer، SAA هي اللي بتتقري في الـCV، والطريق ليها بعد CLF بشهرين مذاكرة جدية.",
+      "time": "شهرين",
+      "links": [
+       {
+        "name": "AWS — Solutions Architect Associate (SAA-C03)",
+        "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+       }
+      ],
+      "id": "cloud:4:1",
+      "fieldId": "cloud",
+      "phaseTitle": "الشهادة والخطة: CLF-C02 ثم SAA",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "أول مشروع يتحط في البورتفوليو",
+      "desc": "انشر موقع ستاتيك على S3 + CloudFront، واربط دومين، وحط فنكشن Lambda واحدة، وسجّل التكلفة الشهرية. مشروع زي ده بيثبت إنك عملت حاجة بإيدك — وده اللي بيتسأل عنه في المقابلة.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "AWS — Host a static website on S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html"
+       }
+      ],
+      "id": "cloud:4:2",
+      "fieldId": "cloud",
+      "phaseTitle": "الشهادة والخطة: CLF-C02 ثم SAA",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "KaIKf0N4lkc",
+     "title": "Cloud Career Roadmap — مصادر مجانية بالعربي",
+     "channel": "Crafting the Cloud - بالعربي"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "AWS Skill Builder — Cloud Practitioner Essentials",
+    "provider": "AWS",
+    "url": "https://skillbuilder.aws/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "الكورس الرسمي المجاني من AWS على أساسيات السحابة والخدمات — نفس مستوى محتوى الامتحان. أفضل نقطة بداية، والجزء التفاعلي منه مدفوع.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "AWS Cloud Quest: Cloud Practitioner",
+    "provider": "AWS",
+    "url": "https://aws.amazon.com/training/digital/aws-cloud-quest/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "تعلّم بالتجربة: بتدخل مدينة افتراضية وبتحل مهام حقيقية على الكونسول. مجاني بحساب Skill Builder.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "AWS Cloud Practitioner Essentials",
+    "provider": "Coursera — AWS",
+    "url": "https://www.coursera.org/learn/aws-cloud-practitioner-essentials",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "نسخة منظمة بمدة محددة واختبارات في الآخر، بشهادة Coursera. نفس محتوى Skill Builder بس بمتابعة أسبوعية.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "Microsoft Azure Fundamentals (AZ-900)",
+    "provider": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
+    "price": "مجاني للمحتوى · الامتحان مدفوع",
+    "cert": true,
+    "note": "لو شغلك في شركات بتستخدم Azure، المسار ده مطلوب. المحتوى كله مجاني على Microsoft Learn والامتحان مدفوع.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Google Cloud Digital Leader",
+    "provider": "Google Cloud",
+    "url": "https://www.cloudskillsboost.google/paths/9",
+    "price": "مدفوع",
+    "cert": true,
+    "note": "مدخل Google Cloud للأدوار غير التقنية والتقنية الخفيفة. مفيد لو السوق اللي بتستهدفه بيستخدم GCP.",
+    "group": "شهادة مدفوعة"
+   },
+   {
+    "name": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "provider": "AWS Certification",
+    "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+    "price": "مدفوع (١٠٠ دولار)",
+    "cert": true,
+    "note": "شهادة الدخول للمجال: ٦٥ سؤال و٩٠ دقيقة و٧٠٪ للنجاح. أرخص وأسرع شهادة AWS وأكترها انتشارًا في الـCV.",
+    "group": "شهادة"
+   },
+   {
+    "name": "AWS Certified Solutions Architect — Associate (SAA-C03)",
+    "provider": "AWS Certification",
+    "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+    "price": "مدفوع (١٥٠ دولار)",
+    "cert": true,
+    "note": "الشهادة اللي بتتقري في السوق لمهندس سحابة. أعمق بكتير من CLF وبتطلب تصميم مش حفظ.",
+    "group": "شهادة"
+   },
+   {
+    "name": "freeCodeCamp — AWS for Beginners",
+    "provider": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/news/tag/aws/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "مقالات وكورسات مجانية بالإنجليزي بتغطي الأساسيات خطوة بخطوة — كويسة كمرجع سريع مش كمسار كامل.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "AWS Certified Cloud Practitioner Study Guide (CLF-C02)",
+    "author": "Ben Piper & David Clinton — Sybex",
+    "url": "https://www.wiley.com/en-us/AWS+Certified+Cloud+Practitioner+Study+Guide%3A+Foundational+%28CLF-C02%29+Exam-p-9781394219520",
+    "note": "الكتاب اللي بيغطي أهداف الامتحان نقطة نقطة، وفيه أسئلة تدريب في آخر كل فصل. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Cloud Computing: Concepts, Technology & Architecture",
+    "author": "Thomas Erl — Pearson",
+    "url": "https://www.pearson.com/en-us/subject-catalog/p/cloud-computing-concepts-technology-architecture/P200000009303",
+    "note": "المرجع الأكاديمي لفهم الموديلات والمعمارية من غير ارتباط بمزوّد واحد. مدفوع، وتقيل — للحاجات اللي مش هتلاقيها في الدوكيومنتيشن.",
+    "free": false
+   },
+   {
+    "title": "AWS Certified Solutions Architect Study Guide (SAA-C03)",
+    "author": "Ben Piper & David Clinton — Sybex",
+    "url": "https://www.wiley.com/en-us/AWS+Certified+Solutions+Architect+Study+Guide%3A+Associate+%28SAA-C03%29+Exam-p-9781119982623",
+    "note": "بعد CLF، ده الكتاب اللي بيمشي معاك في SAA: تصاميم وحالات وأسئلة. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "AWS Well-Architected Framework",
+    "author": "AWS (مجاني)",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+    "note": "مش كتاب بالمعنى الحرفي — دليل رسمي مجاني للستة أعمدة اللي بيتقيم بيها أي تصميم سحابي. أهم مصدر مجاني في المسار.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "CloudKode",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@Cloud-Kode"
+     }
+    ],
+    "desc": "كورس AWS Cloud Practitioner وSAA كامل بالعربي، مرتّب على امتحانات حقيقية — أقرب حاجة لمنهج مرتب بالعربي.",
+    "sec": "كورسات بالعربي"
+   },
+   {
+    "name": "Cloud Simplified",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@rafiksolimancloudsimplified"
+     }
+    ],
+    "desc": "شرح خدمات AWS واحدة واحدة بالعربي (S3 وVPC وEBS وCloudFront) بمهندس رفيق سليمان.",
+    "sec": "كورسات بالعربي"
+   },
+   {
+    "name": "Crafting the Cloud",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@CraftingtheCloud"
+     }
+    ],
+    "desc": "خرايط طريق وموارد مجانية للسحابة بالعربي — كويس للبداية وتحديد المسار.",
+    "sec": "كورسات بالعربي"
+   },
+   {
+    "name": "IT Dose",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@ITDose22"
+     }
+    ],
+    "desc": "فيديوهات تأسيسية قصيرة في السحابة والشبكات للمبتدئين بالعربي.",
+    "sec": "تأسيس بالعربي"
+   },
+   {
+    "name": "AWS Events",
+    "ar": false,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@AWSEventsChannel"
+     }
+    ],
+    "desc": "جلسات AWS الرسمية (re:Invent وغيره) بالإنجليزي — للمعمّقين والتصاميم الحقيقية.",
+    "sec": "رسمي"
+   }
+  ],
+  "tips": [
+   "افتح حساب AWS وحدّد ميزانية وتنبيه قبل أي حاجة تانية؛ أول شهر من غير Alarm هو أشهر سبب لفاتورة مش متوقعة.",
+   "شغّل كل تجربة في صغير: t3.micro أو Free Tier، واقفل كل مورد بعد ما تخلص — التكلفة بتيجي من اللي نسيته شغال.",
+   "ذاكر للشهادة من الـExam Guide الرسمي: كل دومين في الدليل بيتقابل بسؤال في الامتحان، والفيديوهات العشوائية بتضيع وقت.",
+   "الـIAM والصلاحيات بياخدوا أكبر وزن في CLF وفي الشغل الحقيقي؛ لو هتذاكر حاجة زيادة، ذاكرهم.",
+   "اعمل مشروع صغير منشور (S3 + CloudFront + Lambda) قبل ما تحط الشهادة في الـCV — الشهادة بتفتح الباب والمشروع هو اللي بيثبّت."
+  ]
+ },
+ {
+  "id": "qa",
+  "name": "اختبار البرمجيات",
+  "en": "Software QA & Testing",
+  "icon": "search",
+  "tagline": "أول باب شغل فعلي في البرمجة: تكتب حالات اختبار، تجرّب API، وتأتمت بـPytest — من غير ما تحتاج شهادة جامعية.",
+  "level": "مبتدئ → شغل فعلي",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "regex",
+   "json",
+   "textdiff",
+   "linkcheck",
+   "mockdata",
+   "curl2fetch"
+  ],
+  "phases": [
+   {
+    "title": "أول خطوة: حالات الاختبار",
+    "note": "الـQA مش «اللي بيدوس على الزراير»: هو اللي بيحوّل المتطلبات لأسئلة ليها إجابة (نجح/فشل) قبل ما الكود يتكتب.",
+    "steps": [
+     {
+      "title": "أنواع الاختبار — وانت بتعمل إيه بالظبط",
+      "desc": "اختبار وظيفي (الخدمة شغالة صح؟) وغير وظيفي (سرعة، أمان، حمل)، ودخاني (unit) وتكامل وقبول. المبتدئ بيبدأ من الوظيفي والـsmoke، وبعدها يتوسّع.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "ISTQB — Glossary (المصطلحات الرسمية)",
+        "url": "https://glossary.istqb.org/en_US/search"
+       }
+      ],
+      "id": "qa:0:0",
+      "fieldId": "qa",
+      "phaseTitle": "أول خطوة: حالات الاختبار",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "حالة اختبار مكتوبة صح",
+      "desc": "كل حالة: شرط مسبق، خطوات، بيانات، نتيجة متوقعة. الحالة الكويسة أي حد يقدر ينفذها ويطلع نفس النتيجة — مش «جرّب اللوجين وشوف».",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Atlassian — Writing test cases",
+        "url": "https://www.atlassian.com/software/jira/testing/test-case"
+       }
+      ],
+      "id": "qa:0:1",
+      "fieldId": "qa",
+      "phaseTitle": "أول خطوة: حالات الاختبار",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "تقرير باج يفهمه المطوّر",
+      "desc": "عنوان واضح، خطوات إعادة الإنتاج، النتيجة الفعلية والمتوقعة، ولقطة أو فيديو. الباج اللي مش قابل للتكرار مش هيتصلّح — والحل إنك تختصره لأصغر خطوات.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Mozilla — Bug writing guidelines",
+        "url": "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html"
+       }
+      ],
+      "id": "qa:0:2",
+      "fieldId": "qa",
+      "phaseTitle": "أول خطوة: حالات الاختبار",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "BtruT-GCHTQ",
+     "title": "كيفية كتابة Test Cases",
+     "channel": "Software Quality Academy"
+    }
+   },
+   {
+    "title": "اختبار الـAPI بـPostman",
+    "note": "أغلب الشغل الحقيقي بقى على الـAPI مش على الشاشة: تطلب، تتحقق من الرد، وتجرّب حالات حدية.",
+    "steps": [
+     {
+      "title": "HTTP من عين المختبر",
+      "desc": "GET وPOST وPUT وDELETE، وكودات الحالة (200 و201 و400 و401 و404 و500). لو مش عارف الفرق بين 400 و401 مش هتعرف تكتب حالة صح.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "MDN — HTTP response status codes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+       }
+      ],
+      "id": "qa:1:0",
+      "fieldId": "qa",
+      "phaseTitle": "اختبار الـAPI بـPostman",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "Postman: أول Collection",
+      "desc": "نظّم الطلبات في Collection، حط متغيرات للبيئة (baseUrl وtoken)، واكتب Tests بسيطة تتحقق من الكود والحقول المطلوبة. ده اللي بيتسأل عنه في أول مقابلة QA.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Postman — Learning center",
+        "url": "https://learning.postman.com/docs/introduction/overview/"
+       }
+      ],
+      "id": "qa:1:1",
+      "fieldId": "qa",
+      "phaseTitle": "اختبار الـAPI بـPostman",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "الحالات الحدية والبيانات الغلط",
+      "desc": "فاضي، طويل جدًا، رموز، تاريخ في المستقبل، صلاحية مستخدم تاني. جرّب السيناريوهات دي على نفس الـendpoint وسجّل النتيجة — هنا بيظهر الفرق بين مختبر ومستخدم عادي.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "OWASP — API Security Top 10",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0x00-header/"
+       }
+      ],
+      "id": "qa:1:2",
+      "fieldId": "qa",
+      "phaseTitle": "اختبار الـAPI بـPostman",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "ZgScZAS3MSg",
+     "title": "شرح استخدام Postman بشكل احترافي",
+     "channel": "BraaSite براسايت"
+    }
+   },
+   {
+    "title": "الأتمتة: Pytest وأساسيات البرمجة",
+    "note": "الأتمتة مش بديل للاختبار اليدوي — هي اللي بتخليك تعيد نفس الفحوصات مية مرة من غير تعب. وبتطلب منك تعرف تقرا كود.",
+    "steps": [
+     {
+      "title": "أقل قدر من بايثون تحتاجه",
+      "desc": "متغيرات وشروط ودوال واستيراد. مش محتاج تبقى مبرمج محترف، بس لازم تقرا كود وتكتب دالة صغيرة بتقارن نتيجة متوقعة بفعلية.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "Python — Tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+       }
+      ],
+      "id": "qa:2:0",
+      "fieldId": "qa",
+      "phaseTitle": "الأتمتة: Pytest وأساسيات البرمجة",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "أول اختبار بـPytest",
+      "desc": "دالة assert واحدة جوه ملف test_، وشغّلها. بعدها fixtures للبيانات وparametrize للحالات المتكررة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Pytest — Get started",
+        "url": "https://docs.pytest.org/en/stable/getting-started.html"
+       }
+      ],
+      "id": "qa:2:1",
+      "fieldId": "qa",
+      "phaseTitle": "الأتمتة: Pytest وأساسيات البرمجة",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "متى تأتمت ومتى لأ",
+      "desc": "أتمت اللي بيتكرر وثابت (regression وAPI)، وسيب الاستكشافي والـUX لإيدك. الأتمتة الغلط بتضيف صيانة أكتر من اللي بتوفرّه.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Martin Fowler — Test pyramid",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+       }
+      ],
+      "id": "qa:2:2",
+      "fieldId": "qa",
+      "phaseTitle": "الأتمتة: Pytest وأساسيات البرمجة",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "y_j4TqS-I6A",
+     "title": "كورس اختبار البرمجيات في بايثون (Pytest)",
+     "channel": "Codezilla"
+    }
+   },
+   {
+    "title": "الشهادة: ISTQB — تستاهل ولا لأ",
+    "note": "ISTQB مش شرط للشغل، بس بترتب المصطلحات وبتفرق في أول فلترة للـCV في شركات كبيرة.",
+    "steps": [
+     {
+      "title": "ISTQB Foundation: الشكل والتكلفة",
+      "desc": "٤٠ سؤال في ٦٠ دقيقة، والنجاح ٢٦. الامتحان متاح أونلاين أو في مركز، والرسوم بتختلف حسب الدولة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "ISTQB — Certified Tester Foundation Level",
+        "url": "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0"
+       }
+      ],
+      "id": "qa:3:0",
+      "fieldId": "qa",
+      "phaseTitle": "الشهادة: ISTQB — تستاهل ولا لأ",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "خطة مذاكرة ٣ أسابيع",
+      "desc": "سيلابس رسمي أول أسبوع، أسئلة نموذجية تاني أسبوع، امتحانات تجريبية تالت أسبوع. السيلابس هو المصدر — أي ملخص بيجيله ناقص.",
+      "time": "٣ أسابيع",
+      "links": [
+       {
+        "name": "ISTQB — Syllabus downloads",
+        "url": "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/ctfl-syllabus"
+       }
+      ],
+      "id": "qa:3:1",
+      "fieldId": "qa",
+      "phaseTitle": "الشهادة: ISTQB — تستاهل ولا لأ",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "إمتى تسيب الشهادة وتشتغل",
+      "desc": "الشهادة لوحدها مش هتوظّفك. portfolio فيه ٣ حالات اختبار و٢ bug reports حقيقيين على مشروع مفتوح المصدر بيسبق أي شهادة.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "GitHub — Good first issue",
+        "url": "https://github.com/topics/good-first-issue"
+       }
+      ],
+      "id": "qa:3:2",
+      "fieldId": "qa",
+      "phaseTitle": "الشهادة: ISTQB — تستاهل ولا لأ",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "4ZZOHjj2tUI",
+     "title": "ISTQB في 2026 — تستاهل ولا مضيعة وقت",
+     "channel": "Inside STLC"
+    }
+   },
+   {
+    "title": "الشغل: أول وظيفة QA",
+    "note": "السوق المصري مليان وظايف QA مبتدئين في شركات outsourcing ومنتجات. اللي بيفرق: تقرير باج واضح وفهم للـAPI.",
+    "steps": [
+     {
+      "title": "الـCV والportfolio",
+      "desc": "سطرين لكل مشروع: إيه اللي اختبرته، بأنهي أدوات، وإيه اللي لقيته. حط لينك لـCollection أو repo فيه test cases — ده اللي بيتفتح فعلًا.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Ministry of Testing — Portfolio guide",
+        "url": "https://www.ministryoftesting.com/articles"
+       }
+      ],
+      "id": "qa:4:0",
+      "fieldId": "qa",
+      "phaseTitle": "الشغل: أول وظيفة QA",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "أسئلة المقابلة المتكررة",
+      "desc": "«إزاي تكتب حالة اختبار لـ…»، «الفرق بين severity وpriority»، «إزاي تتعامل مع مطوّر رافض الباج». جهّز مثال حقيقي لكل واحدة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Guru99 — QA interview questions",
+        "url": "https://www.guru99.com/qa-interview-questions.html"
+       }
+      ],
+      "id": "qa:4:1",
+      "fieldId": "qa",
+      "phaseTitle": "الشغل: أول وظيفة QA",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "أول ٩٠ يوم في الشغل",
+      "desc": "افهم المنتج، اقرا الباجز القديمة، واسأل عن أعلى ٣ مناطق بتتكسر. المبتدئ اللي بيسأل أسئلة صح بيكسب ثقة أسرع من اللي بيسكت.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "Ministry of Testing — 30-60-90 plan",
+        "url": "https://www.ministryoftesting.com/"
+       }
+      ],
+      "id": "qa:4:2",
+      "fieldId": "qa",
+      "phaseTitle": "الشغل: أول وظيفة QA",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "ZgUoNoG_nws",
+     "title": "هل من الجيد الحصول على العديد من شهادات ISTQB في البداية؟",
+     "channel": "Tarek Roshdy"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Software Testing and Automation",
+    "provider": "Coursera — Board Infinity",
+    "url": "https://www.coursera.org/specializations/software-testing-automation",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "تخصص كامل من الاختبار اليدوي للأتمتة بـSelenium، بشهادة Coursera.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "Postman Learning Center",
+    "provider": "Postman",
+    "url": "https://learning.postman.com/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "مرجع رسمي مجاني لاختبار الـAPI من أول طلب لحد Newman في الـCI.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Pytest Documentation",
+    "provider": "Pytest",
+    "url": "https://docs.pytest.org/en/stable/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "التوثيق الرسمي هو أفضل مصدر لأتمتة الاختبارات ببايثون — أمثلة قابلة للتشغيل.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "ISTQB Certified Tester Foundation Level (CTFL)",
+    "provider": "ISTQB",
+    "url": "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0",
+    "price": "مدفوع (حسب الدولة)",
+    "cert": true,
+    "note": "الشهادة الدولية الأشهر في المجال: ٤٠ سؤال و٦٠ دقيقة و٢٦ للنجاح.",
+    "group": "شهادة"
+   },
+   {
+    "name": "Playwright — Test Automation",
+    "provider": "Microsoft",
+    "url": "https://playwright.dev/docs/intro",
+    "price": "مجاني",
+    "cert": false,
+    "note": "أداة أتمتة المتصفح الحديثة من مايكروسوفت، توثيق مجاني وأمثلة جاهزة.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Ministry of Testing — Essentials",
+    "provider": "Ministry of Testing",
+    "url": "https://www.ministryoftesting.com/",
+    "price": "مجاني/مدفوع",
+    "cert": false,
+    "note": "مجتمع محترفين فيه مقالات ودورات قصيرة في أساسيات الاختبار والتفكير النقدي.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "Lessons Learned in Software Testing",
+    "author": "Cem Kaner, James Bach, Bret Pettichord",
+    "url": "https://www.wiley.com/en-us/Lessons+Learned+in+Software+Testing%3A+A+Context-Driven+Approach-p-9780471081128",
+    "note": "٢٩٣ درس قصير في التفكير ك مختبر محترف — أفضل كتاب للمبتدئ. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Foundations of Software Testing (ISTQB)",
+    "author": "Dorothy Graham, Rex Black, Erik van Veenendaal",
+    "url": "https://www.pearson.com/en-us/subject-catalog/p/foundations-of-software-testing-istqb-certification/P200000009269",
+    "note": "الكتاب المرتبط بسيلابس ISTQB — بيغطي أهداف الامتحان بالتفصيل. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "The Art of Software Testing",
+    "author": "Glenford Myers",
+    "url": "https://www.wiley.com/en-us/The+Art+of+Software+Testing%2C+3rd+Edition-p-9781118031964",
+    "note": "الكلاسيكي في تصميم الحالات وأساليب الاختبار — لسه بيتقري لحد اليوم. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "ISTQB Glossary",
+    "author": "ISTQB (مجاني)",
+    "url": "https://glossary.istqb.org/en_US/search",
+    "note": "مرجع مجاني لكل مصطلح في المجال — استخدمه بدل ما تخمّن معنى كلمة.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "Software Quality Academy",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@SoftwareQualityAcademy"
+     }
+    ],
+    "desc": "شروحات عربية في كتابة حالات الاختبار ومفاهيم الجودة.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "QA بالعربي — Ecod",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@Ecod"
+     }
+    ],
+    "desc": "سلسلة عربية عملية عن شغل الـQA من الصفر: حالات، checklists، وأدوات.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Tarek Roshdy",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@TarekRoshdy"
+     }
+    ],
+    "desc": "محتوى عربي عن شهادات ISTQB والمسار المهني في الاختبار.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Codezilla",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@Codezilla"
+     }
+    ],
+    "desc": "كورسات برمجة واختبار ببايثون بالعربي — مفيد لمرحلة الأتمتة.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "ابدأ بالاختبار اليدوي والـAPI قبل الأتمتة: الأتمتة من غير فهم للسيناريو بتنتج سكربتات بتفشل وبتضيّع وقت.",
+   "اكتب الباج كأن مطوّر مش شايف الشاشة: خطوات مرقّمة ونتيجة متوقعة وفعلية — ده اللي بيفرق في أول شغل.",
+   "اتعلّم Postman من أول أسبوع: أغلب وظايف QA المبتدئين بتسأل عن اختبار الـAPI أكتر من الـUI.",
+   "خد مشروع مفتوح المصدر وجرّب تلاقي باج وتكتبه صح — ده أقوى من أي شهادة في الـCV.",
+   "متقدمش على وظيفة «Senior» بأول سنة؛ قدّم على Junior/Intern وابنِ خبرة حقيقية من أول ٦ شهور."
+  ]
+ },
+ {
+  "id": "accounting",
+  "name": "المحاسبة والمالية",
+  "en": "Accounting & Finance",
+  "icon": "calc",
+  "tagline": "من القيد المزدوج للقوائم المالية والضرائب في مصر: أكبر حجم وظايف غير تقنية في السوق، وأساس أي بيزنس بتحاول تبنيه.",
+  "level": "مبتدئ → شغل فعلي",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "vat",
+   "invoice",
+   "margin",
+   "breakeven",
+   "salarynet",
+   "loan"
+  ],
+  "phases": [
+   {
+    "title": "المحاسبة يعني إيه — والقيد المزدوج",
+    "note": "المحاسبة مش جمع أرقام: نظام بيسجل كل حركة مرتين (من فين وراحت فين) عشان الميزان يظبط في أي لحظة.",
+    "steps": [
+     {
+      "title": "المعادلة اللي كل حاجة بتقوم عليها",
+      "desc": "أصول = خصوم + حقوق ملكية. كل قيد بيحافظ على المعادلة؛ لو اختلت يبقى فيه غلط في التسجيل مش في الدنيا.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "IFRS — Conceptual Framework",
+        "url": "https://www.ifrs.org/issued-standards/list-of-standards/conceptual-framework/"
+       }
+      ],
+      "id": "accounting:0:0",
+      "fieldId": "accounting",
+      "phaseTitle": "المحاسبة يعني إيه — والقيد المزدوج",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "القيد المزدوج عمليًا",
+      "desc": "كل عملية: طرف مدين وطرف دائن بنفس القيمة. شراء جهاز نقدًا = أصل يزيد وأصل يقل. اتدرب على ٢٠ عملية يومية لحد ما تبقى تلقائية.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Investopedia — Double Entry",
+        "url": "https://www.investopedia.com/terms/d/double-entry.asp"
+       }
+      ],
+      "id": "accounting:0:1",
+      "fieldId": "accounting",
+      "phaseTitle": "المحاسبة يعني إيه — والقيد المزدوج",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "اليومية والأستاذ وميزان المراجعة",
+      "desc": "اليومية بتسجل زمنيًا، والأستاذ بيجمع كل حساب، وميزان المراجعة بيتأكد إن المدين = الدائن. ده تسلسل الشغل اليومي في أي شركة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Investopedia — General Ledger",
+        "url": "https://www.investopedia.com/terms/g/generalledger.asp"
+       }
+      ],
+      "id": "accounting:0:2",
+      "fieldId": "accounting",
+      "phaseTitle": "المحاسبة يعني إيه — والقيد المزدوج",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "MYqywq04rsA",
+     "title": "تسجيل قيود اليومية بطريقة سهلة",
+     "channel": "محاسبة تيوب"
+    }
+   },
+   {
+    "title": "القوائم المالية التلاتة",
+    "note": "كل اللي بتعمله بينتهي في تلات قوائم. لو فهمتهم تقرا أي شركة — وتفهم شركتك.",
+    "steps": [
+     {
+      "title": "قائمة الدخل: الربح منين",
+      "desc": "إيرادات ناقص تكاليف ومصروفات = صافي ربح. الفرق بين التكلفة المباشرة والمصروف التشغيلي أول حاجة بتفرق في القراءة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "IFRS — IAS 1",
+        "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/"
+       }
+      ],
+      "id": "accounting:1:0",
+      "fieldId": "accounting",
+      "phaseTitle": "القوائم المالية التلاتة",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "الميزانية العمومية: الصورة في لحظة",
+      "desc": "أصول مقابل خصوم وحقوق ملكية في تاريخ محدد. بتبان فيها السيولة والمخزون والديون — وده اللي بيقراه البنك قبل أي تمويل.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Investopedia — Balance Sheet",
+        "url": "https://www.investopedia.com/terms/b/balancesheet.asp"
+       }
+      ],
+      "id": "accounting:1:1",
+      "fieldId": "accounting",
+      "phaseTitle": "القوائم المالية التلاتة",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "التدفقات النقدية: الشركة بتتنفس إزاي",
+      "desc": "شركة رابحة على الورق ومفلسة نقديًا حاجة عادية. قائمة التدفقات بتفصل التشغيل عن الاستثمار عن التمويل.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Investopedia — Cash Flow Statement",
+        "url": "https://www.investopedia.com/terms/c/cashflowstatement.asp"
+       }
+      ],
+      "id": "accounting:1:2",
+      "fieldId": "accounting",
+      "phaseTitle": "القوائم المالية التلاتة",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "FKBrv_OGZV8",
+     "title": "تمرين شامل على قائمة الدخل والمركز المالي",
+     "channel": "Mahmoud Kamal Eid"
+    }
+   },
+   {
+    "title": "Excel والبرامج — الشغل الحقيقي",
+    "note": "المحاسب اللي بيعرف Excel بيعمل في ساعة اللي غيره بيعمله في يوم، والبرامج المحاسبية بتبني على نفس المنطق.",
+    "steps": [
+     {
+      "title": "ثماني دوال تكفي",
+      "desc": "XLOOKUP وSUMIFS وIF وPivot Table والتنسيق الشرطي — دول اللي بيغطوا أغلب شغل المحاسب اليومي.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "Microsoft — Excel training",
+        "url": "https://support.microsoft.com/en-us/office/excel-video-training-9bc05390-e94c-46af-a5b3-d7c22f6990bb"
+       }
+      ],
+      "id": "accounting:2:0",
+      "fieldId": "accounting",
+      "phaseTitle": "Excel والبرامج — الشغل الحقيقي",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "دفتر يومية كامل على Excel",
+      "desc": "شيت للقيود وشيت للأستاذ وشيت لميزان المراجعة مربوطين بالمعادلات. لما تعمله بإيدك البرامج بتبقى واضحة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Microsoft — PivotTable basics",
+        "url": "https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576"
+       }
+      ],
+      "id": "accounting:2:1",
+      "fieldId": "accounting",
+      "phaseTitle": "Excel والبرامج — الشغل الحقيقي",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "برنامج محاسبي عملي",
+      "desc": "جرّب Odoo Community المجاني: دورة كاملة من فاتورة شراء لدفعة لميزان مراجعة. الفهم هنا بيساوي شهور نظرية.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Odoo — Accounting docs",
+        "url": "https://www.odoo.com/documentation/17.0/applications/finance/accounting.html"
+       }
+      ],
+      "id": "accounting:2:2",
+      "fieldId": "accounting",
+      "phaseTitle": "Excel والبرامج — الشغل الحقيقي",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "83CBdsoP9VA",
+     "title": "دورة Excel للمحاسبين",
+     "channel": "rabie hodab"
+    }
+   },
+   {
+    "title": "الضرائب والتزامات مصر",
+    "note": "المحاسب في مصر لازم يعرف ض.ق.م وكسب العمل والتأمينات — الشغل مش تسجيل قيود بس، ده التزامات بتتأخر بغرامات.",
+    "steps": [
+     {
+      "title": "ضريبة القيمة المضافة: ١٤٪ ومتى تسجل",
+      "desc": "حد التسجيل والفترة الشهرية والفرق بين المدخلات والمخرجات. اتعلمها بالأرقام على فاتورة حقيقية.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "مصلحة الضرائب المصرية",
+        "url": "https://www.eta.gov.eg/"
+       }
+      ],
+      "id": "accounting:3:0",
+      "fieldId": "accounting",
+      "phaseTitle": "الضرائب والتزامات مصر",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "ضريبة كسب العمل والتأمينات",
+      "desc": "خصم من الأجر الشهري والشريحة المعفاة وتأمينات العامل وصاحب العمل. الشركات الصغيرة بتدفع غرامات هنا أكتر من أي بند.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "الهيئة القومية للتأمين الاجتماعي",
+        "url": "https://www.nosi.gov.eg/"
+       }
+      ],
+      "id": "accounting:3:1",
+      "fieldId": "accounting",
+      "phaseTitle": "الضرائب والتزامات مصر",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "الإقرارات والاحتفاظ بالمستندات",
+      "desc": "مواعيد الإقرار وملحقاته والاحتفاظ بالمستندات خمس سنين. حط تقويم التزامات بدل الذاكرة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "مصلحة الضرائب — الخدمات",
+        "url": "https://www.eta.gov.eg/ar/services"
+       }
+      ],
+      "id": "accounting:3:2",
+      "fieldId": "accounting",
+      "phaseTitle": "الضرائب والتزامات مصر",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "BBCI0rJt5_8",
+     "title": "المحاسبة الضريبية — ضريبة القيمة المضافة",
+     "channel": "AMS للمحاسبة والضرائب"
+    }
+   },
+   {
+    "title": "الشهادة والوظيفة: CMA",
+    "note": "CMA بتفرق في السوق المصري والخليج للمحاسب الإداري، وبتتطلب خبرة عملية للتأهيل النهائي.",
+    "steps": [
+     {
+      "title": "CMA: الأجزاء والتكلفة",
+      "desc": "جزئين (مالية وتخطيط + استراتيجي وإدارة)، كل جزء ٤ ساعات، والتحضير ٦-٩ شهور للجزء.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "IMA — CMA certification",
+        "url": "https://www.imanet.org/cma-certification"
+       }
+      ],
+      "id": "accounting:4:0",
+      "fieldId": "accounting",
+      "phaseTitle": "الشهادة والوظيفة: CMA",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "بدائل أسرع للبداية",
+      "desc": "في أول سنة: محاسب مبتدئ + Excel قوي + فهم ضرائب. سيب CMA لما يكون عندك خبرة، وACCA أطول وأغلى وأقوى في التدقيق.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "ACCA — Qualifications",
+        "url": "https://www.accaglobal.com/gb/en/qualifications.html"
+       }
+      ],
+      "id": "accounting:4:1",
+      "fieldId": "accounting",
+      "phaseTitle": "الشهادة والوظيفة: CMA",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "أول وظيفة محاسب: اللي بيتسأل فعلًا",
+      "desc": "قيود وتسوية بنك وميزان مراجعة وExcel وبرنامج محاسبي. المقابلة بتبدأ بمثال عملي مش بتعريف.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Investopedia — Accounting basics",
+        "url": "https://www.investopedia.com/terms/a/accounting.asp"
+       }
+      ],
+      "id": "accounting:4:2",
+      "fieldId": "accounting",
+      "phaseTitle": "الشهادة والوظيفة: CMA",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "-2S81_TNaUU",
+     "title": "كل اللي محتاج تعرفه عن شهادة CMA",
+     "channel": "Mohamed Al Assaal - اتعلم مع العسال"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Financial Accounting",
+    "provider": "Coursera — University of Illinois",
+    "url": "https://www.coursera.org/learn/financial-accounting",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "أساس متين في القيد والقوائم بشهادة Coursera — من أفضل مداخل المحاسبة أونلاين.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "Excel Skills for Business",
+    "provider": "Coursera — Macquarie",
+    "url": "https://www.coursera.org/specializations/excel",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "أقوى تخصص Excel للمحاسبين: صيغ وجداول محورية ولوحات.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "Odoo Accounting (Community)",
+    "provider": "Odoo",
+    "url": "https://www.odoo.com/documentation/17.0/applications/finance/accounting.html",
+    "price": "مجاني",
+    "cert": false,
+    "note": "برنامج محاسبي كامل مجاني تتدرب عليه بدل ترخيص مدفوع.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "CMA Certification",
+    "provider": "IMA",
+    "url": "https://www.imanet.org/cma-certification",
+    "price": "مدفوع",
+    "cert": true,
+    "note": "شهادة المحاسب الإداري المعتمد — الأشهر في مصر والخليج.",
+    "group": "شهادة"
+   },
+   {
+    "name": "منصة إدراك — المحاسبة",
+    "provider": "إدراك",
+    "url": "https://www.edraak.org/",
+    "price": "مجاني",
+    "cert": true,
+    "note": "كورسات عربية مجانية في أساسيات المحاسبة بشهادة إتمام.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "Financial Accounting: An Introduction",
+    "author": "Pauline Weetman — Pearson",
+    "url": "https://www.pearson.com/en-us/subject-catalog/p/financial-accounting/P200000009279",
+    "note": "مرجع جامعي متدرّج بأمثلة محلولة — الأفضل للبداية الأكاديمية. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Accounting Made Simple",
+    "author": "Mike Piper",
+    "url": "https://obliviousinvestor.com/accounting-made-simple/",
+    "note": "شرح مختصر لأساسيات القيد والقوائم في ساعات — مناسب لغير المتخصص. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "IFRS — Standards",
+    "author": "IFRS Foundation (مجاني)",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/",
+    "note": "المعايير الرسمية المجانية اللي بتتحكم في التقارير المالية عالميًا.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "محاسبة تيوب",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@mo7asbaTube"
+     }
+    ],
+    "desc": "سلسلة عربية مرتبة في المحاسبة المالية من أول قيد لحد القوائم.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Mahmoud Kamal Eid",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MahmoudKamalEid"
+     }
+    ],
+    "desc": "تمارين محلولة في القوائم المالية — أفضل تدريب عملي عربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "AMS للمحاسبة والضرائب",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@AMSAccounting"
+     }
+    ],
+    "desc": "شرح ضرائب مصرية بأمثلة عملية.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "اتعلم مع العسال",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MohamedAlAssaal"
+     }
+    ],
+    "desc": "محتوى عربي عن شهادات المحاسبة ومسار المهنة.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "اتقن القيد المزدوج قبل أي برنامج: البرامج بتغيّر الشكل والمنطق واحد في كل مكان.",
+   "اعمل دفاتر شركة وهمية بإيدك على Excel لمدة شهر — أسرع طريقة تفهم بيها القوائم.",
+   "الضرائب في مصر بتتغير بالقوانين والحدود، فتحقق من مصلحة الضرائب ومتعتمدش على فيديو قديم.",
+   "CMA مفيدة بعد سنة خبرة؛ في الأولوية اتعلّم Excel وبرنامج محاسبي وضرائب.",
+   "أي رقم في القوائم لازم يكون ليه مستند — الشغل من غير مستندات بيوقف عند أول مراجعة."
+  ]
+ },
+ {
+  "id": "pm",
+  "name": "إدارة المشاريع",
+  "en": "Project Management",
+  "icon": "route",
+  "tagline": "من النطاق والجدول والمخاطر لأجايل وسكرم: الشغل اللي بيحوّل فكرة لمنتج في وقت، وأي حد بيبني منصة محتاجه.",
+  "level": "مبتدئ → شهادة CAPM/PMP",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "projectname",
+   "pomodoro",
+   "worktimer",
+   "studyplan",
+   "notes",
+   "mockdata"
+  ],
+  "phases": [
+   {
+    "title": "المشروع يعني إيه — ودورة حياته",
+    "note": "المشروع شغل مؤقت ليه بداية ونهاية ونتيجة محددة. الفرق بينه وبين التشغيل اليومي هو اللي بيحدد انت بتدير إيه.",
+    "steps": [
+     {
+      "title": "المشروع مقابل العمل التشغيلي",
+      "desc": "المشروع بينتهي وبيطلع منتج أو خدمة، والعمل التشغيلي مستمر. لو مش عارف انت في أنهي واحد، مش هتعرف تقيس نجاحك.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "PMI — What is a project",
+        "url": "https://www.pmi.org/about/learn-about-pmi/what-is-project-management"
+       }
+      ],
+      "id": "pm:0:0",
+      "fieldId": "pm",
+      "phaseTitle": "المشروع يعني إيه — ودورة حياته",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "الخمس مراحل: بدء وتخطيط وتنفيذ ومراقبة وإغلاق",
+      "desc": "كل مرحلة ليها مخرج مكتوب. أغلب المشاريع اللي بتفشل بتفشل في التخطيط مش في التنفيذ.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "ProjectManager — Project life cycle",
+        "url": "https://www.projectmanager.com/blog/project-life-cycle"
+       }
+      ],
+      "id": "pm:0:1",
+      "fieldId": "pm",
+      "phaseTitle": "المشروع يعني إيه — ودورة حياته",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "المثلث: نطاق ووقت وتكلفة",
+      "desc": "تلات قيود بتتحرك مع بعض: زوّد النطاق هيزيد الوقت والتكلفة. أي طلب تغيير لازم يتقال فيه إيه اللي هيتأجل.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Atlassian — Project management guide",
+        "url": "https://www.atlassian.com/agile/project-management"
+       }
+      ],
+      "id": "pm:0:2",
+      "fieldId": "pm",
+      "phaseTitle": "المشروع يعني إيه — ودورة حياته",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "JXEXdbS5tsI",
+     "title": "إدارة المشاريع في 15 دقيقة",
+     "channel": "PMCORNERKSA"
+    }
+   },
+   {
+    "title": "النطاق والجدول: WBS والجانت",
+    "note": "اللي مش مكتوب مش موجود. الـWBS بيقسّم الشغل لحاجات صغيرة تقدر تقدّرها وتتابعها.",
+    "steps": [
+     {
+      "title": "هيكل تجزئة العمل WBS",
+      "desc": "قسّم المشروع لتسليمات ثم مهام أقل من ٨ ساعات. المهمة اللي أطول من كده مش هتقدر تقيس تقدمها.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "PMI — WBS practice standard",
+        "url": "https://www.pmi.org/pmbok-guide-standards/foundational/wbs"
+       }
+      ],
+      "id": "pm:1:0",
+      "fieldId": "pm",
+      "phaseTitle": "النطاق والجدول: WBS والجانت",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "الجدول والمسار الحرج",
+      "desc": "حط المهام بمددها وتوابعها، واعرف المسار الحرج (أطول سلسلة). أي تأخير عليه بيأخر المشروع كله.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Microsoft — Project scheduling basics",
+        "url": "https://support.microsoft.com/en-us/office/project-management-quick-start-6c1f9a5e-3f8e-4f2a-9d3b-1b1b0c3c7a0f"
+       }
+      ],
+      "id": "pm:1:1",
+      "fieldId": "pm",
+      "phaseTitle": "النطاق والجدول: WBS والجانت",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "تقدير الوقت اللي مبيغلبش",
+      "desc": "التقدير بثلاث نقاط (متفائل/واقعي/متشائم) أدق من رقم واحد، وحط هامش ٢٠٪ للشغل غير المتوقع.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Atlassian — Estimation techniques",
+        "url": "https://www.atlassian.com/agile/project-management/estimation"
+       }
+      ],
+      "id": "pm:1:2",
+      "fieldId": "pm",
+      "phaseTitle": "النطاق والجدول: WBS والجانت",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "oqPpNd67Mus",
+     "title": "فهم هيكل تجزئة العمل WBS بالعربي",
+     "channel": "Al-Manahel Computer Services Center"
+    }
+   },
+   {
+    "title": "المخاطر وأصحاب المصلحة",
+    "note": "المشروع بيتعطل بأسباب متوقعة أكتر من اللي مش متوقعة — لو كتبتها بدري بتقدر تتصرف.",
+    "steps": [
+     {
+      "title": "سجل المخاطر: احتمال وتأثير",
+      "desc": "لكل خطر: الاحتمال، التأثير، وخطة استجابة (تجنّب/تخفيف/نقل/قبول). راجع السجل كل أسبوع.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "PMI — Risk management",
+        "url": "https://www.pmi.org/learning/library/risk-management-essential-project-8154"
+       }
+      ],
+      "id": "pm:2:0",
+      "fieldId": "pm",
+      "phaseTitle": "المخاطر وأصحاب المصلحة",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "مصفوفة أصحاب المصلحة",
+      "desc": "مين بيهمّه المشروع ومين بيأثر فيه، وإيه مستوى التواصل مع كل واحد. تجاهل واحد منهم بيكلّف تأخير.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "ProjectManager — Stakeholder analysis",
+        "url": "https://www.projectmanager.com/blog/stakeholder-analysis"
+       }
+      ],
+      "id": "pm:2:1",
+      "fieldId": "pm",
+      "phaseTitle": "المخاطر وأصحاب المصلحة",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "تقرير الحالة الأسبوعي",
+      "desc": "إيه اللي خلص، إيه اللي متأخر، إيه اللي محتاج قرار. صفحة واحدة تكفي — الطويلة محدش بيقراها.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Atlassian — Status reports",
+        "url": "https://www.atlassian.com/software/confluence/templates/status-report"
+       }
+      ],
+      "id": "pm:2:2",
+      "fieldId": "pm",
+      "phaseTitle": "المخاطر وأصحاب المصلحة",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "9Z7PcTOF6yU",
+     "title": "إدارة المخاطر في أقل من 5 دقائق",
+     "channel": "Safety Clinic"
+    }
+   },
+   {
+    "title": "أجايل وسكرم عمليًا",
+    "note": "أجايل مش «مفيش خطة» — هي خطة بتتظبط كل أسبوعين بناءً على اللي اتعلمته.",
+    "steps": [
+     {
+      "title": "الأدوار: Product Owner وScrum Master والفريق",
+      "desc": "الـPO بيحدد إيه الأهم، والـSM بيشيل العوائق، والفريق بينفذ. خلط الأدوار هو أشهر سبب لتعطّل سكرم.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Scrum Guide",
+        "url": "https://scrumguides.org/scrum-guide.html"
+       }
+      ],
+      "id": "pm:3:0",
+      "fieldId": "pm",
+      "phaseTitle": "أجايل وسكرم عمليًا",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "السبرنت والاجتماعات الخمسة",
+      "desc": "تخطيط، يومي ١٥ دقيقة، مراجعة، استرجاع، وتخطيط اللي بعده. كل اجتماع ليه مخرج مكتوب.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Atlassian — Scrum",
+        "url": "https://www.atlassian.com/agile/scrum"
+       }
+      ],
+      "id": "pm:3:1",
+      "fieldId": "pm",
+      "phaseTitle": "أجايل وسكرم عمليًا",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "Backlog وترتيب الأولويات",
+      "desc": "اكتب الطلبات كـuser stories صغيرة، ورتّبها بالقيمة والتكلفة. الـbacklog اللي فيه ٢٠٠ بند معناه إن مفيش أولويات.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Mountain Goat — User stories",
+        "url": "https://www.mountaingoatsoftware.com/agile/user-stories"
+       }
+      ],
+      "id": "pm:3:2",
+      "fieldId": "pm",
+      "phaseTitle": "أجايل وسكرم عمليًا",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "pl9l4YS9AT0",
+     "title": "ماهو سكرم وعلاقته بالأجايل",
+     "channel": "Agile بالعربي"
+    }
+   },
+   {
+    "title": "الشهادة والأدوات: CAPM ثم PMP",
+    "note": "CAPM مدخل للمبتدئ وPMP بتحتاج خبرة موثقة. الشهادة بتفتح باب، والأدوات هي اللي بتخليك تشتغل.",
+    "steps": [
+     {
+      "title": "CAPM: الشكل والمتطلبات",
+      "desc": "امتحان ١٥٠ سؤال، وبيتقبل من غير خبرة إدارة مشاريع موثقة بعد دورة تدريبية. أرخص وأسرع مدخل من PMI.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "PMI — CAPM",
+        "url": "https://www.pmi.org/certifications/certified-associate-capm"
+       }
+      ],
+      "id": "pm:4:0",
+      "fieldId": "pm",
+      "phaseTitle": "الشهادة والأدوات: CAPM ثم PMP",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "PMP: الخبرة المطلوبة",
+      "desc": "٣ سنين خبرة مع مؤهل جامعي (أو ٥ من غير مؤهل) + ٣٥ ساعة تدريب. الامتحان ١٨٠ سؤال في ٢٣٠ دقيقة.",
+      "time": "٣ شهور",
+      "links": [
+       {
+        "name": "PMI — PMP",
+        "url": "https://www.pmi.org/certifications/project-management-pmp"
+       }
+      ],
+      "id": "pm:4:1",
+      "fieldId": "pm",
+      "phaseTitle": "الشهادة والأدوات: CAPM ثم PMP",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "الأدوات: Jira وTrello وNotion",
+      "desc": "اختار أداة واحدة والتزم بيها: Trello للبسيط، Jira للفرق التقنية، Notion للتوثيق. الأداة مش هتصلّح عملية فاسدة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Atlassian — Jira basics",
+        "url": "https://www.atlassian.com/software/jira/guides/getting-started/overview"
+       }
+      ],
+      "id": "pm:4:2",
+      "fieldId": "pm",
+      "phaseTitle": "الشهادة والأدوات: CAPM ثم PMP",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "ZvelbNSxxQY",
+     "title": "تعرف على دورة CAPM — مساعد معتمد في إدارة المشاريع",
+     "channel": "Bakkah Learning"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Google Project Management",
+    "provider": "Coursera — Google",
+    "url": "https://www.coursera.org/professional-certificates/google-project-management",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "أشهر شهادة مهنية للمبتدئين: أجايل وتقليدية بمشاريع عملية وشهادة Google.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "CAPM Certification",
+    "provider": "PMI",
+    "url": "https://www.pmi.org/certifications/certified-associate-capm",
+    "price": "مدفوع",
+    "cert": true,
+    "note": "مدخل PMI للمبتدئين — ١٥٠ سؤال ومن غير خبرة موثقة.",
+    "group": "شهادة"
+   },
+   {
+    "name": "Scrum Guide",
+    "provider": "Scrum.org (مجاني)",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "price": "مجاني",
+    "cert": false,
+    "note": "الدليل الرسمي لسكرم — ١٣ صفحة بتغطي كل حاجة، وأي شرح تاني مشروع منه.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Atlassian Agile Coach",
+    "provider": "Atlassian (مجاني)",
+    "url": "https://www.atlassian.com/agile",
+    "price": "مجاني",
+    "cert": false,
+    "note": "مرجع مجاني ممتاز في الأجايل وسكرم وإدارة المتطلبات.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "Making Things Happen",
+    "author": "Scott Berkun",
+    "url": "https://scottberkun.com/books/making-things-happen/",
+    "note": "عن إدارة المشاريع الحقيقية بعيدًا عن النظريات — أفضل كتاب للمبتدئ. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "PMBOK Guide",
+    "author": "PMI",
+    "url": "https://www.pmi.org/pmbok-guide-standards",
+    "note": "المرجع الرسمي اللي عليه امتحان PMP — تقيل بس مرجع. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Scrum Guide",
+    "author": "Ken Schwaber & Jeff Sutherland (مجاني)",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "note": "الدليل الرسمي المجاني لسكرم — أقصر وأدق مصدر.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "PMCORNERKSA",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@PMCORNERKSA"
+     }
+    ],
+    "desc": "شروحات عربية مختصرة في أساسيات إدارة المشاريع.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "SAYED MOHSEN PMP",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@sayedmohsen"
+     }
+    ],
+    "desc": "محتوى عربي عملي في WBS وسكرم والتحضير لـPMP.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Agile بالعربي",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@AgileArabic"
+     }
+    ],
+    "desc": "شرح عربي لمنهجيات الأجايل وسكرم.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Bakkah Learning",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@BakkahLearning"
+     }
+    ],
+    "desc": "تعريفات وشهادات PMI بالعربي (CAPM وPMP).",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "اكتب النطاق قبل أي جدول: المشروع اللي مفيش فيه «إيه اللي مش داخل» بيتمدد لحد ما الوقت يخلص.",
+   "قسّم أي مهمة لأقل من ٨ ساعات؛ المهام الكبيرة بتخفي التأخير لحد آخر أسبوع.",
+   "راجع سجل المخاطر أسبوعيًا — الخطر اللي مش بيتكتب مش بيتدارك.",
+   "متخلطش الأدوار في سكرم: PO بيحدد إيه، والفريق بينفذ إزاي.",
+   "الشهادة مش بديل عن مشروع حقيقي: أدر مشروع صغير (حتى تطوعي) وسجّل النتايج."
+  ]
+ },
+ {
+  "id": "electrician",
+  "name": "الكهرباء المنزلية والصناعية",
+  "en": "Electrical Work",
+  "icon": "plug",
+  "tagline": "من قانون أوم للوحة الشقة والأعطال والكونتاكتور: أكتر حرفة مطلوبة في السوق، وتعلّمها رخيص وبتشتغل بيها بسرعة.",
+  "level": "من الصفر → شغل فعلي",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "elecbill",
+   "ohm",
+   "egunits",
+   "unitprice",
+   "appliance",
+   "netspower"
+  ],
+  "phases": [
+   {
+    "title": "أساسيات الكهرباء والسلامة",
+    "note": "قبل أي سلك: تعرف الجهد والتيار والمقاومة، وتعرف إيه اللي بيقتل. الكهرباء مش مجال تجربة وغلط.",
+    "steps": [
+     {
+      "title": "الجهد والتيار والمقاومة",
+      "desc": "قانون أوم: V = I × R. جهد ٢٢٠ فولت في بيتك، والتار موقّع بالحمل. لو فهمت التلاتة تقدر تحسب أي حمل.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Khan Academy — Electric current",
+        "url": "https://www.khanacademy.org/science/electrical-engineering"
+       }
+      ],
+      "id": "electrician:0:0",
+      "fieldId": "electrician",
+      "phaseTitle": "أساسيات الكهرباء والسلامة",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "السلامة: اللي بيقتل التيار مش الجهد",
+      "desc": "١٠٠ مللي أمبير ممكن تقتل. افصل المصدر، استخدم قفاز وأداة معزولة، واختبر بالمفك النيون قبل ما تلمس.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "OSHA — Electrical safety",
+        "url": "https://www.osha.gov/electrical"
+       }
+      ],
+      "id": "electrician:0:1",
+      "fieldId": "electrician",
+      "phaseTitle": "أساسيات الكهرباء والسلامة",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "قراءة الأجهزة: الأفوميتر",
+      "desc": "قياس جهد وتيار ومقاومة واستمرارية. التدريب على أفوميتر واحد بيغطي أغلب التشخيص اليومي.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Fluke — Multimeter basics",
+        "url": "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-use-a-digital-multimeter"
+       }
+      ],
+      "id": "electrician:0:2",
+      "fieldId": "electrician",
+      "phaseTitle": "أساسيات الكهرباء والسلامة",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "aJYeTXHSOUg",
+     "title": "تعليم الكهرباء للمبتدئين شرح عملي ونظري",
+     "channel": "صولو مان Solo Man"
+    }
+   },
+   {
+    "title": "تركيبات المنزل: من العداد للوحة",
+    "note": "اللوحة هي قلب الشقة: توزيع الأحمال والقواطع والكابل المناسب لكل دايرة.",
+    "steps": [
+     {
+      "title": "الدايرات والتوزيع",
+      "desc": "كل دايرة (إضاءة/مقابس/تكييف) ليها قاطع وكابل بمقاس مناسب. التكييف دايرة مستقلة، والسخان كمان.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "التمديدات الكهربائية — دليل عملي",
+        "url": "https://www.electricaltechnology.org/"
+       }
+      ],
+      "id": "electrician:1:0",
+      "fieldId": "electrician",
+      "phaseTitle": "تركيبات المنزل: من العداد للوحة",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "القواطع والـRCD",
+      "desc": "القاطع بيحمي الكابل من التحميل الزائد، والـRCD بيحميك انت من التسريب. متستخدمش قاطع أكبر من مقاس الكابل.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Schneider — Protection basics",
+        "url": "https://www.se.com/ww/en/work/support/"
+       }
+      ],
+      "id": "electrician:1:1",
+      "fieldId": "electrician",
+      "phaseTitle": "تركيبات المنزل: من العداد للوحة",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "التأسيس العملي: مواسير وأسلاك",
+      "desc": "تأسيس الشقة قبل المحارة: مسارات، علب، تقاطع الأسلاك، وترقيم الدواير. الغلط هنا بيتصلّح بالتكبير.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "Electronics Tutorials — Wiring",
+        "url": "https://www.electronics-tutorials.ws/)"
+       }
+      ],
+      "id": "electrician:1:2",
+      "fieldId": "electrician",
+      "phaseTitle": "تركيبات المنزل: من العداد للوحة",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "rA1Kb9cTIus",
+     "title": "الطريقة الصحيحة لتوزيع الكهرباء في المنازل",
+     "channel": "احترف الكهرباء العامة"
+    }
+   },
+   {
+    "title": "الأعطال والتشخيص",
+    "note": "الشغل الحقيقي فلوسه في التشخيص: تعرف تقرا العَرَض وتوصل للسبب في أقل وقت.",
+    "steps": [
+     {
+      "title": "أعراض شائعة وأسبابها",
+      "desc": "قاطع بيفصل بعد فترة = تحميل زايد أو كابل ضعيف. لمبة بترعش = وصلة مرتخية. اتعلّم تربط العَرَض بالسبب.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Electrical Technology — Fault finding",
+        "url": "https://www.electricaltechnology.org/"
+       }
+      ],
+      "id": "electrician:2:0",
+      "fieldId": "electrician",
+      "phaseTitle": "الأعطال والتشخيص",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "تسريب الأرضي والأمان",
+      "desc": "أفوميتر على وضع الاستمرارية + اختبار الـRCD. التسريب أخطر من القطع لأنه مش باين.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Fluke — Earth leakage testing",
+        "url": "https://www.fluke.com/en-us/learn/blog"
+       }
+      ],
+      "id": "electrician:2:1",
+      "fieldId": "electrician",
+      "phaseTitle": "الأعطال والتشخيص",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "توثيق الشغل",
+      "desc": "ارسم مخطط الدواير ورقّمها، وسلّم العميل نسخة. المخطط بيوفر ساعات في أي صيانة جاية.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Electrical drawings basics",
+        "url": "https://www.electricaltechnology.org/)"
+       }
+      ],
+      "id": "electrician:2:2",
+      "fieldId": "electrician",
+      "phaseTitle": "الأعطال والتشخيص",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "c1qpSlkSG0s",
+     "title": "تتبع الأعطال الكهربائية وكيفية حلها",
+     "channel": "م محمد الشرقاوى"
+    }
+   },
+   {
+    "title": "التحكم الصناعي: الكونتاكتور والحماية",
+    "note": "من الشقة للمصنع: التحكم في موتور وحماية الدواير هي اللي بتفرق في الشغل الصناعي.",
+    "steps": [
+     {
+      "title": "الكونتاكتور والريلاي",
+      "desc": "الكونتاكتور بيفصل ويوصل حمل كبير بملف تحكم صغير. افهم دائرة الحفظ (self-holding) وهي أساس كل لوحة تحكم.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Electrical4U — Contactor",
+        "url": "https://www.electrical4u.com/contactor/"
+       }
+      ],
+      "id": "electrician:3:0",
+      "fieldId": "electrician",
+      "phaseTitle": "التحكم الصناعي: الكونتاكتور والحماية",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "الحماية: أوفرلود وفاز",
+      "desc": "الأوفرلود بيحمي الموتور من التحميل، وفقد الفاز بيمنع تشغيل الموتور على فازين.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Schneider — Motor protection",
+        "url": "https://www.se.com/ww/en/work/support/"
+       }
+      ],
+      "id": "electrician:3:1",
+      "fieldId": "electrician",
+      "phaseTitle": "التحكم الصناعي: الكونتاكتور والحماية",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "قراءة المخطط الكهربائي",
+      "desc": "مخطط التحكم بيربط الأزرار والحساسات بالكونتاكتور. اتعلم تقراه وانت بتوصل.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Electrical4U — Control diagrams",
+        "url": "https://www.electrical4u.com/"
+       }
+      ],
+      "id": "electrician:3:2",
+      "fieldId": "electrician",
+      "phaseTitle": "التحكم الصناعي: الكونتاكتور والحماية",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "T_-aC1EgkQI",
+     "title": "ما هو الكونتاكتور وكيف يعمل",
+     "channel": "هشام للتقنية - Hicham Tech"
+    }
+   },
+   {
+    "title": "الشغل والترخيص والسلامة المهنية",
+    "note": "الحرفة بتتوظّف بالسيرة والصور مش بالشهادة — بس السلامة هي اللي بتخليك تكمل.",
+    "steps": [
+     {
+      "title": "البداية: مساعد فني",
+      "desc": "ابدأ مساعد مع فني خبرة ٦-١٢ شهر، وسجّل صور شغلك (لوحات، تمديدات، تشخيص) في ألبوم. ده الـCV الحقيقي.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "مهن مصر — التسجيل المهني",
+        "url": "https://www.manpower.gov.eg/"
+       }
+      ],
+      "id": "electrician:4:0",
+      "fieldId": "electrician",
+      "phaseTitle": "الشغل والترخيص والسلامة المهنية",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "التسعير والتكاليف",
+      "desc": "سعّر بالمهمة مش بالساعة، واحسب المواد + وقت + تنقل + هامش. الفواتير المكتوبة بتمنع ٩٠٪ من الخلافات.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Invoice template — حاسبة الفاتورة",
+        "url": "https://www.electricaltechnology.org/"
+       }
+      ],
+      "id": "electrician:4:1",
+      "fieldId": "electrician",
+      "phaseTitle": "الشغل والترخيص والسلامة المهنية",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "السلامة المهنية والشهادات",
+      "desc": "شهادة السلامة (OSHA/NEBOSH) بتفتح شغل المصانع والمواقع، وبتفرق في الخليج. ابدأ بدورة السلامة الأساسية.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "OSHA — Training",
+        "url": "https://www.osha.gov/training"
+       }
+      ],
+      "id": "electrician:4:2",
+      "fieldId": "electrician",
+      "phaseTitle": "الشغل والترخيص والسلامة المهنية",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "PzSyX8sRNA4",
+     "title": "الأمن والسلامة المهنية | قواعد السلامة في بيئة العمل",
+     "channel": "بشمهندس أمان - Safe Engineer"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Basic Electrical Theory",
+    "provider": "Alison",
+    "url": "https://alison.com/course/basic-electrical-theory",
+    "price": "مجاني · شهادة مدفوعة",
+    "cert": true,
+    "note": "أساس نظري مجاني في الجهد والتيار والدواير — مناسب للبداية.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Electrical Safety",
+    "provider": "OSHA",
+    "url": "https://www.osha.gov/training",
+    "price": "مجاني",
+    "cert": false,
+    "note": "مواد تدريب السلامة الكهربائية الرسمية — مرجع ومتطلب في المواقع.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Schneider Electric University",
+    "provider": "Schneider",
+    "url": "https://www.se.com/ww/en/work/services/training/",
+    "price": "مجاني",
+    "cert": true,
+    "note": "كورسات مجانية بشهادات من شركة معدات كهربائية عالمية في الحماية والتوزيع.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "فني كهرباء — تدريب مهني",
+    "provider": "وزارة التربية والتعليم (مصر)",
+    "url": "https://moe.gov.eg/",
+    "price": "مجاني/رمزي",
+    "cert": true,
+    "note": "مسارات التعليم الفني والفني الماهر بتمنح شهادة معتمدة في مصر — أسرع طريق للترخيص.",
+    "group": "شهادة محلية"
+   }
+  ],
+  "books": [
+   {
+    "title": "Electrical Installation Work",
+    "author": "Brian Scaddan — Routledge",
+    "url": "https://www.routledge.com/Electrical-Installation-Work/Scaddan/p/book/9781138603240",
+    "note": "مرجع التركيبات الكهربائية الأساسي: دواير وحماية وتأريض. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Practical Electricity",
+    "author": "T. Rosenberg",
+    "url": "https://openlibrary.org/",
+    "note": "شرح عملي مبسّط للكهرباء المنزلية — متاح في المكتبات العامة.",
+    "free": false
+   },
+   {
+    "title": "OSHA Electrical Safety — Handbook",
+    "author": "OSHA (مجاني)",
+    "url": "https://www.osha.gov/sites/default/files/publications/3078.pdf",
+    "note": "دليل السلامة الكهربائية الرسمي المجاني — أهم مستند في المسار.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "صولو مان Solo Man",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@soloman"
+     }
+    ],
+    "desc": "شرح عربي عملي في أساسيات الكهرباء للمبتدئين.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "احترف الكهرباء العامة",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@ElectricitePro"
+     }
+    ],
+    "desc": "تمديدات وتوزيع الكهرباء في المنازل بالعربي خطوة بخطوة.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "هشام للتقنية",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@HichamTech"
+     }
+    ],
+    "desc": "شرح عربي للكونتاكتور ولوحات التحكم والتمديدات.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "بشمهندس أمان",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@SafeEngineer"
+     }
+    ],
+    "desc": "السلامة والصحة المهنية بالعربي — مهم قبل أي شغل موقع.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "افصل الكهرباء واختبر بالمفك قبل أي لمس — ولا تعتمد على القاطع لوحده.",
+   "اتعلم حساب الحمل على الكابل والقاطع: أغلب حرايق الشقق بتبدأ من كابل أقل من الحمل.",
+   "صوّر كل شغل بتعمله؛ السيرة اللي فيها صور شغل بتتوظّف أسرع من أي شهادة.",
+   "ابدأ مساعد فني مع حد خبرة قبل ما تشتغل لوحدك — الغلط في الكهرباء مش بيتصلّح بالفلوس بس.",
+   "السلامة المهنية (OSHA/NEBOSH) بتفتح باب المصانع والخليج، وخدها من أول سنة."
+  ]
+ },
+ {
+  "id": "sales",
+  "name": "المبيعات وخدمة العملاء",
+  "en": "Sales & Customer Service",
+  "icon": "briefcase",
+  "tagline": "إقناع وتعامل مع العميل وأرقام: أعلى حجم توظيف للمبتدئين في مصر، ومهارة لازمة لأي مشروع بتعمله.",
+  "level": "من الصفر → شغل فعلي",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "margin",
+   "invoice",
+   "salarycalc",
+   "linkcheck",
+   "pricing",
+   "mcq"
+  ],
+  "phases": [
+   {
+    "title": "البيع يعني إيه — والقمع",
+    "note": "البيع مش إقناع بالكلام: هو تشخيص حاجة العميل وحل ليها. والقمع هو الخريطة اللي بتوريك انت واقف فين.",
+    "steps": [
+     {
+      "title": "الفرق بين التسويق والبيع",
+      "desc": "التسويق بيجيب المهتم، والبيع بيحوّله لعميل. الخلط بينهم أشهر سبب لفشل البائع الجديد.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "HubSpot — Sales vs marketing",
+        "url": "https://blog.hubspot.com/sales/sales-vs-marketing"
+       }
+      ],
+      "id": "sales:0:0",
+      "fieldId": "sales",
+      "phaseTitle": "البيع يعني إيه — والقمع",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "القمع: من ليد لعميل",
+      "desc": "ليد ← مؤهل ← عرض ← تفاوض ← إغلاق ← عميل متكرر. اعرف معدل التحويل بين كل مرحلتين عندك.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "HubSpot — Sales funnel",
+        "url": "https://blog.hubspot.com/sales/sales-funnel"
+       }
+      ],
+      "id": "sales:0:1",
+      "fieldId": "sales",
+      "phaseTitle": "البيع يعني إيه — والقمع",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "ICP: مين عميلك المناسب",
+      "desc": "لو بتبيع لأي حد، مش بتبيع لحد. اكتب مواصفات العميل اللي بيشتري منك أسرع وبيرجع.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "HubSpot — Ideal customer profile",
+        "url": "https://blog.hubspot.com/sales/ideal-customer-profile-framework"
+       }
+      ],
+      "id": "sales:0:2",
+      "fieldId": "sales",
+      "phaseTitle": "البيع يعني إيه — والقمع",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "Av5w271QMB0",
+     "title": "كيف تتقن مهارة البيع — الجزء الأول",
+     "channel": "Waleedov Monim"
+    }
+   },
+   {
+    "title": "اكتشاف الاحتياج: الأسئلة",
+    "note": "البائع الضعيف بيتكلم ٨٠٪ من الوقت. المحترف بيسأل ويعرف يسمع.",
+    "steps": [
+     {
+      "title": "أسئلة مفتوحة ومغلقة",
+      "desc": "المفتوحة تكشف المشكلة («إيه أصعب حاجة في شغلكم حاليًا؟»)، والمغلقة تأكد («يعني الحل ده يفيدكم؟»).",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "HubSpot — Discovery questions",
+        "url": "https://blog.hubspot.com/sales/discovery-questions"
+       }
+      ],
+      "id": "sales:1:0",
+      "fieldId": "sales",
+      "phaseTitle": "اكتشاف الاحتياج: الأسئلة",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "SPIN: الموقف والمشكلة والتبعات والمنفعة",
+      "desc": "اسأل عن الوضع، بعدين المشكلة، بعدين تبعاتها، وبعدين المنفعة. البيع بيحصل في سؤال التبعات.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Huthwaite — SPIN Selling",
+        "url": "https://www.huthwaiteinternational.com/spin-selling"
+       }
+      ],
+      "id": "sales:1:1",
+      "fieldId": "sales",
+      "phaseTitle": "اكتشاف الاحتياج: الأسئلة",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "الاستماع النشط",
+      "desc": "لخّص كلام العميل قبل ما ترد. «يعني اللي فهمته إن…» بتقلل الاعتراضات للنص.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "MindTools — Active listening",
+        "url": "https://www.mindtools.com/CommSkll/ActiveListening.htm"
+       }
+      ],
+      "id": "sales:1:2",
+      "fieldId": "sales",
+      "phaseTitle": "اكتشاف الاحتياج: الأسئلة",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "8a-HIhwuaOI",
+     "title": "الأسئلة المؤهلة: سر البائع المحترف",
+     "channel": "Growth Engine"
+    }
+   },
+   {
+    "title": "الاعتراضات والإغلاق",
+    "note": "الاعتراض مش رفض — هو طلب توضيح. واللي بيعرف يرد عليه بيسدل الصفقة.",
+    "steps": [
+     {
+      "title": "أنواع الاعتراضات",
+      "desc": "السعر والوقت والثقة والبديل. كل نوع ليه رد مختلف؛ الرد على السعر بخصم بيخسّرك الاتنين.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "HubSpot — Handling objections",
+        "url": "https://blog.hubspot.com/sales/handling-objections"
+       }
+      ],
+      "id": "sales:2:0",
+      "fieldId": "sales",
+      "phaseTitle": "الاعتراضات والإغلاق",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "تقنيات الإغلاق",
+      "desc": "إغلاق بالسؤال («تحب نبدأ بأي باقة؟»)، وإغلاق بالتلخيص، وإغلاق بالتجربة. واحد منهم بس مناسب لكل موقف.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "HubSpot — Closing techniques",
+        "url": "https://blog.hubspot.com/sales/closing-techniques"
+       }
+      ],
+      "id": "sales:2:1",
+      "fieldId": "sales",
+      "phaseTitle": "الاعتراضات والإغلاق",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "متى تسيب الصفقة",
+      "desc": "لو العميل مش مؤهل، الإصرار بيضيّع وقتك. سجّله في متابعة وارجع له بعد شهر.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "HubSpot — Sales qualification",
+        "url": "https://blog.hubspot.com/sales/sales-qualification"
+       }
+      ],
+      "id": "sales:2:2",
+      "fieldId": "sales",
+      "phaseTitle": "الاعتراضات والإغلاق",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "40YKhxVpzOw",
+     "title": "الرد على الاعتراضات وفن البيع الناجح",
+     "channel": "الدكتور ثابت حجازي"
+    }
+   },
+   {
+    "title": "خدمة العملاء والاحتفاظ",
+    "note": "العميل الحالي أرخص من عميل جديد ٥ مرات. الاحتفاظ شغل خدمة مش شغل بيع.",
+    "steps": [
+     {
+      "title": "معايير الخدمة والرد السريع",
+      "desc": "وقت أول رد، ووقت الحل، ونسبة الحل من أول مرة. قِسهم بدل ما تحسّنهم بالكلام.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Zendesk — Customer service metrics",
+        "url": "https://www.zendesk.com/blog/customer-service-metrics/"
+       }
+      ],
+      "id": "sales:3:0",
+      "fieldId": "sales",
+      "phaseTitle": "خدمة العملاء والاحتفاظ",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "التعامل مع العميل الغاضب",
+      "desc": "اسمع، اعتذر عن التجربة مش عن الحق، وحدد الخطوة والوقت. التصعيد السريع بيكسر الثقة أكتر من التأخير.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Zendesk — Angry customers",
+        "url": "https://www.zendesk.com/blog/dealing-with-angry-customers/"
+       }
+      ],
+      "id": "sales:3:1",
+      "fieldId": "sales",
+      "phaseTitle": "خدمة العملاء والاحتفاظ",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "القيمة العمرية للعميل",
+      "desc": "CLV = متوسط قيمة الشراء × عدد مرات الشراء × مدة العلاقة. بتخليك تعرف تصرف كام على الاحتفاظ.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Investopedia — Customer lifetime value",
+        "url": "https://www.investopedia.com/terms/c/customer-lifetime-value.asp"
+       }
+      ],
+      "id": "sales:3:2",
+      "fieldId": "sales",
+      "phaseTitle": "خدمة العملاء والاحتفاظ",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "kVElm4a-Y2U",
+     "title": "رضا العملاء والقيمة العمرية للعميل",
+     "channel": "Ehab Mesallum"
+    }
+   },
+   {
+    "title": "الوظيفة: كول سنتر وأول شغل",
+    "note": "أكبر باب توظيف للمبتدئين في مصر: كول سنتر ومبيعات هاتفية. المقابلة ليها أسئلة متكررة ومعروفة.",
+    "steps": [
+     {
+      "title": "أنواع الوظايف والقنوات",
+      "desc": "إنباند (خدمة) وأوتباند (بيع)، وشات وإيميل وتليفون. الأوتباند أعلى دخل وأصعب أداءً.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Wuzzuf — وظايف خدمة العملاء",
+        "url": "https://wuzzuf.net/"
+       }
+      ],
+      "id": "sales:4:0",
+      "fieldId": "sales",
+      "phaseTitle": "الوظيفة: كول سنتر وأول شغل",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "المقابلة: أسئلة متكررة",
+      "desc": "ليه المجال ده؟ إزاي تتعامل مع عميل غاضب؟ موقف ضغط اتعاملت معاه إزاي؟ جهّز مثال حقيقي لكل واحدة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Glassdoor — Interview questions",
+        "url": "https://www.glassdoor.com/Interview/index.htm"
+       }
+      ],
+      "id": "sales:4:1",
+      "fieldId": "sales",
+      "phaseTitle": "الوظيفة: كول سنتر وأول شغل",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "الأرقام اللي بيتقاس بيها شغلك",
+      "desc": "AHT وCSAT وFCR والالتزام بالجدول. عرفهم قبل المقابلة — السؤال عنهم بيبيّن إنك فاهم الشغل.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Zendesk — Call center metrics",
+        "url": "https://www.zendesk.com/blog/call-center-metrics/"
+       }
+      ],
+      "id": "sales:4:2",
+      "fieldId": "sales",
+      "phaseTitle": "الوظيفة: كول سنتر وأول شغل",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "diKcJa1aB7A",
+     "title": "أبرز أسئلة مقابلات وظيفة خدمة العملاء",
+     "channel": "Mostafa Attia"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Inbound Sales",
+    "provider": "HubSpot Academy",
+    "url": "https://academy.hubspot.com/courses/inbound-sales",
+    "price": "مجاني · شهادة",
+    "cert": true,
+    "note": "كورس مجاني بشهادة في البيع الداخلي وبناء القمع — أفضل بداية مجانية.",
+    "group": "شهادة مجانية"
+   },
+   {
+    "name": "Sales Management",
+    "provider": "HubSpot Academy",
+    "url": "https://academy.hubspot.com/courses/sales-management",
+    "price": "مجاني · شهادة",
+    "cert": true,
+    "note": "إدارة فريق مبيعات ومؤشرات الأداء، بشهادة مجانية.",
+    "group": "شهادة مجانية"
+   },
+   {
+    "name": "Customer Service Fundamentals",
+    "provider": "Coursera — IBM",
+    "url": "https://www.coursera.org/learn/customer-service-fundamentals",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "أساسيات خدمة العملاء والتعامل مع الشكاوى بشهادة Coursera.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "Sales Training",
+    "provider": "Google Digital Garage",
+    "url": "https://learndigital.withgoogle.com/digitalgarage",
+    "price": "مجاني · شهادة",
+    "cert": true,
+    "note": "كورسات مجانية بشهادة في البيع الرقمي والتسويق — مفيدة لأول شغل.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "SPIN Selling",
+    "author": "Neil Rackham",
+    "url": "https://www.mcgrawhill.ca/",
+    "note": "الكتاب المبني على أبحاث حقيقية في أسئلة الاكتشاف — أهم كتاب في البيع الاستشاري. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Never Split the Difference",
+    "author": "Chris Voss",
+    "url": "https://www.blackswanltd.com/never-split-the-difference",
+    "note": "تفاوض وتعامُل مع الاعتراضات من منظور مفاوض FBI — عملي جدًا. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "How to Win Friends and Influence People",
+    "author": "Dale Carnegie",
+    "url": "https://www.dalecarnegie.com/",
+    "note": "أساس التعامل مع الناس — قديم بس لسه بيفرق في أول شغل. مدفوع.",
+    "free": false
+   }
+  ],
+  "creators": [
+   {
+    "name": "Waleedov Monim",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@Waleedov"
+     }
+    ],
+    "desc": "مهارات البيع بالعربي بأسلوب عملي ومباشر.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Growth Engine",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@GrowthEngine"
+     }
+    ],
+    "desc": "أسئلة التأهيل والكولد كول والإغلاق بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "الدكتور ثابت حجازي",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@ThabitHejazi"
+     }
+    ],
+    "desc": "محتوى عربي في فن البيع والاعتراضات ومهارات التواصل.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Mostafa Attia",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MostafaAttia"
+     }
+    ],
+    "desc": "أسئلة مقابلات العمل بالعربي — مفيد لأول وظيفة.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "اسأل أكتر ما تتكلم: البائع المحترف بيسمع ٧٠٪ من المكالمة.",
+   "اعرف أرقامك: معدل التحويل وAHT وCSAT — الأرقام هي اللي بترفعك في الشغل.",
+   "متخصمش في أول اعتراض على السعر؛ اعرف القيمة اللي العميل شايفها الأول.",
+   "العميل الحالي أرخص من الجديد ٥ مرات — الاحتفاظ جزء من شغلك مش شغل فريق تاني.",
+   "جهّز ٣ قصص حقيقية (نجاح، عميل غاضب، هدف عدّيته) لكل مقابلة."
+  ]
+ },
+ {
+  "id": "product",
+  "name": "إدارة المنتجات الرقمية",
+  "en": "Product Management",
+  "icon": "route",
+  "tagline": "تحديد المشكلة وترتيب الميزات وقراءة الأرقام: الشغل اللي بيحوّل منصة زي فولتهب لمنتج بيكسب.",
+  "level": "مبتدئ → شغل فعلي",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "ideas",
+   "mockdata",
+   "pricing",
+   "studyplan",
+   "mcq",
+   "notes"
+  ],
+  "phases": [
+   {
+    "title": "مدير المنتج مين — والفرق عن التانيين",
+    "note": "مدير المنتج مش مدير بيقول للناس تعمل إيه؛ هو اللي بيمسك ليه المنتج موجود وإيه اللي بعده.",
+    "steps": [
+     {
+      "title": "المسؤولية: ليه نبني ده",
+      "desc": "الـPM بيسأل ليه قبل إزاي: ليه الميزة دي، لمين، وإيه اللي هيتأجل عشانها. مسؤوليته النتيجة مش التسليم.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Product School — What is a PM",
+        "url": "https://productschool.com/blog/product-fundamentals/what-is-a-product-manager"
+       }
+      ],
+      "id": "product:0:0",
+      "fieldId": "product",
+      "phaseTitle": "مدير المنتج مين — والفرق عن التانيين",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "الفرق عن PM والتصميم والتطوير",
+      "desc": "إدارة المشروع بتمسك الوقت، والتصميم بيمسك الشكل، والتطوير بيمسك التنفيذ. مدير المنتج بيمسك القيمة.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Atlassian — Product management",
+        "url": "https://www.atlassian.com/agile/product-management"
+       }
+      ],
+      "id": "product:0:1",
+      "fieldId": "product",
+      "phaseTitle": "مدير المنتج مين — والفرق عن التانيين",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "أنواع المنتجات والفريق",
+      "desc": "B2B وB2C ومنصات. كل نوع ليه إيقاع تعلم مختلف، والفرق بيظهر في الأولوية والبحث.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Reforge — Product blog",
+        "url": "https://www.reforge.com/blog"
+       }
+      ],
+      "id": "product:0:2",
+      "fieldId": "product",
+      "phaseTitle": "مدير المنتج مين — والفرق عن التانيين",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "awKUa5a4iWY",
+     "title": "ما هي مهام مدير المنتج",
+     "channel": "Haitham Fouad"
+    }
+   },
+   {
+    "title": "اكتشاف المشكلة وأبحاث المستخدم",
+    "note": "أغلى غلطة في المنتج إنك تبني حاجة محدش محتاجها — والبحث أرخص طريقة تتأكد.",
+    "steps": [
+     {
+      "title": "مشكلة قبل حل",
+      "desc": "اكتب المشكلة في جملة واحدة: مين، بيحصل إمتى، وبيكلّف إيه. لو مش قادر تكتبها، مش جاهز تبني حل.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Atlassian — Product discovery",
+        "url": "https://www.atlassian.com/agile/product-management"
+       }
+      ],
+      "id": "product:1:0",
+      "fieldId": "product",
+      "phaseTitle": "اكتشاف المشكلة وأبحاث المستخدم",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "مقابلات المستخدم: ٥ أسئلة",
+      "desc": "اسأل عن آخر مرة حصلت فيها المشكلة وإيه اللي عملوه — مش هتستخدم كده؟",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "NN/g — User interviews",
+        "url": "https://www.nngroup.com/articles/user-interviews/"
+       }
+      ],
+      "id": "product:1:1",
+      "fieldId": "product",
+      "phaseTitle": "اكتشاف المشكلة وأبحاث المستخدم",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "الوظيفة اللي بيحاول يخلصها (JTBD)",
+      "desc": "JTBD بيسأل إيه الشغل اللي المستخدم بيحاول يخلصه — أنفع من شخصيات ديموغرافية بلا قرار.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Christensen — Jobs to be done",
+        "url": "https://www.christenseninstitute.org/theory/jobs-to-be-done/"
+       }
+      ],
+      "id": "product:1:2",
+      "fieldId": "product",
+      "phaseTitle": "اكتشاف المشكلة وأبحاث المستخدم",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "H66HsOfioJU",
+     "title": "كل شيء عن بحث تجربة المستخدم",
+     "channel": "UX Five"
+    }
+   },
+   {
+    "title": "الـRoadmap والأولويات",
+    "note": "الـroadmap مش جدول مواعيد — هو ترتيب فرضيات، والأولوية بتحسم بالقيمة والتكلفة والثقة.",
+    "steps": [
+     {
+      "title": "رؤية المنتج في جملة",
+      "desc": "بنساعد [مين] يعمل [إيه] عن طريق [إيه]. أي ميزة مش بتخدم الجملة دي بتتأجل.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Atlassian — Product vision",
+        "url": "https://www.atlassian.com/agile/product-management/product-vision"
+       }
+      ],
+      "id": "product:2:0",
+      "fieldId": "product",
+      "phaseTitle": "الـRoadmap والأولويات",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "ترتيب الأولويات بـRICE",
+      "desc": "Reach وImpact وConfidence وEffort. الرقم مش مقدس بس بيجبرك تقارن بنفس المعايير.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Intercom — RICE",
+        "url": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/"
+       }
+      ],
+      "id": "product:2:1",
+      "fieldId": "product",
+      "phaseTitle": "الـRoadmap والأولويات",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "مواصفات مكتوبة بلا هلس",
+      "desc": "مشكلة + هدف + سلوك متوقع + حدود. صفحة واحدة تكفي؛ الوثيقة الطويلة محدش بيقراها.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Atlassian — Requirements",
+        "url": "https://www.atlassian.com/agile/product-management/requirements"
+       }
+      ],
+      "id": "product:2:2",
+      "fieldId": "product",
+      "phaseTitle": "الـRoadmap والأولويات",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "2EXIKxKJoNE",
+     "title": "تحديد رؤية المنتج وصياغة خريطة الطريق",
+     "channel": "Explained Hub"
+    }
+   },
+   {
+    "title": "المقاييس والتجارب",
+    "note": "اللي مش مقاس مش بيتحسّن. المؤشرات بتحكي الحقيقة، والتجربة بتثبت السبب.",
+    "steps": [
+     {
+      "title": "مؤشر واحد أساسي",
+      "desc": "اختار مؤشر واحد بيمثل القيمة (تفعيل أو احتفاظ أو تحويل) و٤ مساعدة. تعدد الأساسية = مفيش مؤشر.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Amplitude — North star metric",
+        "url": "https://amplitude.com/blog/north-star-metric"
+       }
+      ],
+      "id": "product:3:0",
+      "fieldId": "product",
+      "phaseTitle": "المقاييس والتجارب",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "الاحتفاظ أهم من الاشتراك",
+      "desc": "نسبة اللي رجعوا بعد ٧ و٣٠ يوم. اشتراك عالي باحتفاظ ضعيف معناه قمع مكسور.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Mixpanel — Retention",
+        "url": "https://mixpanel.com/blog/retention-analysis/"
+       }
+      ],
+      "id": "product:3:1",
+      "fieldId": "product",
+      "phaseTitle": "المقاييس والتجارب",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "اختبار A/B صح",
+      "desc": "فرضية + عينة كافية + مدة كافية. التغيير الصغير محتاج عينة أكبر؛ متحكمش قبل ما تكفي البيانات.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Optimizely — A/B testing",
+        "url": "https://www.optimizely.com/optimization-glossary/ab-testing/"
+       }
+      ],
+      "id": "product:3:2",
+      "fieldId": "product",
+      "phaseTitle": "المقاييس والتجارب",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "65OAtE_0PUg",
+     "title": "ما هو الـKPI؟ تعريف لفهم مؤشر قياس الأداء",
+     "channel": "Hisham Bakraki"
+    }
+   },
+   {
+    "title": "التنفيذ مع الفريق والبورتفوليو",
+    "note": "المنتج بيتعمل بفريق، والـPM بيمشي على خط رفيع بين إيه الممكن وإيه المطلوب.",
+    "steps": [
+     {
+      "title": "قصة المستخدم ومعايير القبول",
+      "desc": "بصفتي… عايز… عشان…، ومعاها معايير قبول قابلة للاختبار. ده اللي يمنع إعادة الشغل.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Mountain Goat — User stories",
+        "url": "https://www.mountaingoatsoftware.com/agile/user-stories"
+       }
+      ],
+      "id": "product:4:0",
+      "fieldId": "product",
+      "phaseTitle": "التنفيذ مع الفريق والبورتفوليو",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "مراجعة الإصدار والاسترجاع",
+      "desc": "بعد كل إصدار: إيه اللي اتحقق من الفرضية وإيه اللي هيتغير. المنتج بيتحسن بالدورة دي.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Atlassian — Sprint reviews",
+        "url": "https://www.atlassian.com/agile/scrum/sprint-reviews"
+       }
+      ],
+      "id": "product:4:1",
+      "fieldId": "product",
+      "phaseTitle": "التنفيذ مع الفريق والبورتفوليو",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "بورتفوليو بلا شركة",
+      "desc": "اختار منتج موجود واكتب: المشكلة والمستخدمين والرحلة وأهم ٣ ميزات ومؤشر النجاح. ٣ تحليلات أقوى من شهادة.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "Product School — Portfolio",
+        "url": "https://productschool.com/blog/product-management-2/product-management-portfolio"
+       }
+      ],
+      "id": "product:4:2",
+      "fieldId": "product",
+      "phaseTitle": "التنفيذ مع الفريق والبورتفوليو",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "Frd6qPKp4hI",
+     "title": "أشهر أسئلة الانترفيو",
+     "channel": "Dr. Attia - د. عطية"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Digital Product Management",
+    "provider": "Coursera — University of Virginia",
+    "url": "https://www.coursera.org/specializations/uva-darden-digital-product-management",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "تخصص كامل في إدارة المنتج الرقمي بالأجايل بشهادة.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "Google Project Management",
+    "provider": "Coursera — Google",
+    "url": "https://www.coursera.org/professional-certificates/google-project-management",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "أساس تنفيذي قوي في الأجايل والمراحل — مكمل طبيعي.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "Atlassian Agile Coach",
+    "provider": "Atlassian (مجاني)",
+    "url": "https://www.atlassian.com/agile",
+    "price": "مجاني",
+    "cert": false,
+    "note": "مرجع مجاني في إدارة المنتج والأجايل والمتطلبات.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Reforge — Product Strategy",
+    "provider": "Reforge",
+    "url": "https://www.reforge.com/",
+    "price": "مدفوع",
+    "cert": false,
+    "note": "أقوى محتوى متقدم في استراتيجية المنتج — للمتقدمين وغالي.",
+    "group": "مدفوع"
+   }
+  ],
+  "books": [
+   {
+    "title": "Inspired",
+    "author": "Marty Cagan",
+    "url": "https://www.svpg.com/inspired-how-to-create-products-customers-love/",
+    "note": "أهم كتاب في إدارة المنتج: كيف تُبنى المنتجات اللي الناس بتحبها. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Continuous Discovery Habits",
+    "author": "Teresa Torres",
+    "url": "https://www.producttalk.org/",
+    "note": "طريقة عملية للاكتشاف المستمر ومقابلات أسبوعية. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "The Lean Startup",
+    "author": "Eric Ries",
+    "url": "https://theleanstartup.com/",
+    "note": "بناء-قياس-تعلم وأقل منتج قابل للاختبار — أساس التفكير التجريبي. مدفوع.",
+    "free": false
+   }
+  ],
+  "creators": [
+   {
+    "name": "Haitham Fouad",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@HaithamFouad"
+     }
+    ],
+    "desc": "سلسلة عربية إدارة المنتجات في كبسولة — الأوضح في المجال.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Explained Hub",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@ExplainedHub"
+     }
+    ],
+    "desc": "شرح عربي لرؤية المنتج وخريطة الطريق والأولويات.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "UX Five",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@UXFive"
+     }
+    ],
+    "desc": "أبحاث المستخدم وتجربة المستخدم بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Hisham Bakraki",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@HishamBakraki"
+     }
+    ],
+    "desc": "مؤشرات الأداء والقياس بالعربي بشكل مبسط.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "ابدأ بمشكلة مكتوبة في جملة؛ أي حل قبل المشكلة بيكلّف وقت الفريق.",
+   "اعمل ٥ مقابلات مستخدمين قبل أول مواصفات — أرخص من إعادة بناء ميزة.",
+   "اختار مؤشر واحد أساسي؛ تعدد المؤشرات الأساسية معناه مفيش اتجاه.",
+   "الـroadmap ترتيب فرضيات مش مواعيد — أي تاريخ لازم يكون معاه نطاق.",
+   "بورتفوليو من ٣ تحليلات لمنتجات موجودة بيفتح باب أكتر من أي شهادة."
+  ]
+ },
+ {
+  "id": "iot",
+  "name": "إنترنت الأشياء والأنظمة المدمجة",
+  "en": "IoT & Embedded Systems",
+  "icon": "net",
+  "tagline": "متحكمات وحساسات واتصال: تحويل الأجهزة العادية لأجهزة ذكية — من ESP32 وشوية أسلاك لمشروع شغال على السحابة.",
+  "level": "مبتدئ → مشروع منشور",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "subnet",
+   "ohm",
+   "egunits",
+   "json",
+   "curl2fetch",
+   "uuidgen"
+  ],
+  "phases": [
+   {
+    "title": "إنترنت الأشياء يعني إيه — والمعمارية",
+    "note": "الأجهزة بتحس، والمتحكم بيفكر، والشبكة بتنقل، والسحابة بتخزن وتعرض: أربع طبقات بتشرح أي نظام IoT.",
+    "steps": [
+     {
+      "title": "الطبقات الأربع",
+      "desc": "جهاز ← اتصال ← منصة ← تطبيق. أي مشروع IoT بيقع في الطبقات دي، ولو ضاعت طبقة المشروع بيقف.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "AWS — What is IoT",
+        "url": "https://aws.amazon.com/what-is/iot/"
+       }
+      ],
+      "id": "iot:0:0",
+      "fieldId": "iot",
+      "phaseTitle": "إنترنت الأشياء يعني إيه — والمعمارية",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "Edge وCloud: الشغل يحصل فين",
+      "desc": "حساس بيقيس كل ثانية مش لازم يبعت كل قراءة للسحابة؛ خلي المتحكم يفلتر ويبعت الملخص.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Microsoft — IoT architecture",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot/"
+       }
+      ],
+      "id": "iot:0:1",
+      "fieldId": "iot",
+      "phaseTitle": "إنترنت الأشياء يعني إيه — والمعمارية",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "MQTT والاتصال الخفيف",
+      "desc": "publish/subscribe مبني للأجهزة الضعيفة: جهاز بينشر على topic والسحابة بتشترك.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "MQTT — Specification",
+        "url": "https://mqtt.org/mqtt-specification/"
+       }
+      ],
+      "id": "iot:0:2",
+      "fieldId": "iot",
+      "phaseTitle": "إنترنت الأشياء يعني إيه — والمعمارية",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "lFdaJPl249g",
+     "title": "إنترنت الأشياء IoT",
+     "channel": "أكاديمية حسوب"
+    }
+   },
+   {
+    "title": "المتحكمات والحساسات: ESP32",
+    "note": "ESP32 لوحة بواي فاي مدمج بسعر بسيط — أفضل بداية عملية في المجال.",
+    "steps": [
+     {
+      "title": "اللوحة والمنافذ",
+      "desc": "GPIO رقمية وتناظرية ومنطق ٣.٣ فولت. متوصلش ٥ فولت على منفذ تناظري — أشهر إتلاف للمتحكم.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Random Nerd — Get started ESP32",
+        "url": "https://randomnerdtutorials.com/getting-started-with-esp32/"
+       }
+      ],
+      "id": "iot:1:0",
+      "fieldId": "iot",
+      "phaseTitle": "المتحكمات والحساسات: ESP32",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "الحساسات: DHT22 وHC-SR04",
+      "desc": "حرارة ورطوبة ومسافة: تلاتة يغطوا أول ٣ مشاريع. اقرأ الداتاشيت قبل التوصيل.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Random Nerd — DHT22",
+        "url": "https://randomnerdtutorials.com/esp32-dht11-dht22-temperature-humidity-sensor-arduino-ide/"
+       }
+      ],
+      "id": "iot:1:1",
+      "fieldId": "iot",
+      "phaseTitle": "المتحكمات والحساسات: ESP32",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "أول مشروع: قياس وإرسال",
+      "desc": "اقرا الحساس واطبعه على السيريال، وبعدها ابعت قراءة واحدة لمكان خارجي. لو الخطوتين شغالين الباقي تفاصيل.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Arduino — Language reference",
+        "url": "https://www.arduino.cc/reference/en/"
+       }
+      ],
+      "id": "iot:1:2",
+      "fieldId": "iot",
+      "phaseTitle": "المتحكمات والحساسات: ESP32",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "gOKIeuuQI44",
+     "title": "ESP32 (01) مقدمة وعمل أول مشروع",
+     "channel": "Arabic Developer"
+    }
+   },
+   {
+    "title": "البرمجة والاتصال بالشبكة",
+    "note": "البرمجة نفسها بسيطة؛ اللي بيوقف الناس هو الواي فاي والأخطاء الصامتة.",
+    "steps": [
+     {
+      "title": "الواي فاي وإعادة الاتصال",
+      "desc": "متعتمدش على اتصال دايم: كل دالة اتصال معاها إعادة محاولة من غير ما توقف باقي الكود.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Random Nerd — WiFi functions",
+        "url": "https://randomnerdtutorials.com/esp32-useful-wi-fi-functions-arduino/"
+       }
+      ],
+      "id": "iot:2:0",
+      "fieldId": "iot",
+      "phaseTitle": "البرمجة والاتصال بالشبكة",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "قراءة JSON وتحليلها",
+      "desc": "الأجهزة بتتبعت JSON؛ اتعلم تركيبه وتفكيكه على المتحكم وعلى السيرفر.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "ArduinoJson",
+        "url": "https://arduinojson.org/"
+       }
+      ],
+      "id": "iot:2:1",
+      "fieldId": "iot",
+      "phaseTitle": "البرمجة والاتصال بالشبكة",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "إدارة الطاقة",
+      "desc": "deep sleep بيقلل الاستهلاك لدرجة شهور على بطارية — أي مشروع على بطارية محتاجها.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Random Nerd — Deep sleep",
+        "url": "https://randomnerdtutorials.com/esp32-deep-sleep-arduino-ide-wake-up-sources/"
+       }
+      ],
+      "id": "iot:2:2",
+      "fieldId": "iot",
+      "phaseTitle": "البرمجة والاتصال بالشبكة",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "Urse1G25uqw",
+     "title": "تعلم تشغيل خاصية WiFi مع ESP32",
+     "channel": "Arabic Developer"
+    }
+   },
+   {
+    "title": "السحابة ولوحة المتابعة",
+    "note": "القراءات لازم تتحول لحاجة تتشاف: لوحة أو تنبيه أو تقرير.",
+    "steps": [
+     {
+      "title": "منصة مجانية للبداية",
+      "desc": "ThingSpeak أو Blynk أو Adafruit IO: تبعت القراءة وتشوف رسم بياني في دقايق.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "ThingSpeak — Getting started",
+        "url": "https://www.mathworks.com/help/thingspeak/getting-started-with-thingspeak.html"
+       }
+      ],
+      "id": "iot:3:0",
+      "fieldId": "iot",
+      "phaseTitle": "السحابة ولوحة المتابعة",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "خادم محلي بسيط",
+      "desc": "ESP32 نفسه يقدر يشغّل Web Server بسيط يعرض القراءات — مفيد للتجربة بدون إنترنت.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Random Nerd — Web server",
+        "url": "https://randomnerdtutorials.com/esp32-web-server-arduino-ide/"
+       }
+      ],
+      "id": "iot:3:1",
+      "fieldId": "iot",
+      "phaseTitle": "السحابة ولوحة المتابعة",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "التنبيهات والحدود",
+      "desc": "حدّد حد للقراءة وابعت تنبيه عند تجاوزه. ده اللي بيحوّل المشروع من عرض لاستخدام حقيقي.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Blynk — Docs",
+        "url": "https://docs.blynk.io/"
+       }
+      ],
+      "id": "iot:3:2",
+      "fieldId": "iot",
+      "phaseTitle": "السحابة ولوحة المتابعة",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "zS8YFB1QmBA",
+     "title": "ESP32 DHT Server — عرض الحرارة والرطوبة عبر الويب",
+     "channel": "Arabic Developer"
+    }
+   },
+   {
+    "title": "مشروع كامل وأمن الأجهزة",
+    "note": "مشروع منشور واحد بيفتح باب الشغل أكتر من عشر كورسات.",
+    "steps": [
+     {
+      "title": "اختيار المشروع",
+      "desc": "مشروع بيحل مشكلة في بيتك (ري النبات، مراقبة غرفة، عدّاد) وبيوصل للنت. وثّق الكود والمخطط والنتايج.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "Hackster — IoT projects",
+        "url": "https://www.hackster.io/"
+       }
+      ],
+      "id": "iot:4:0",
+      "fieldId": "iot",
+      "phaseTitle": "مشروع كامل وأمن الأجهزة",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "أمن الأجهزة",
+      "desc": "غيّر الباسورد الافتراضي، استخدم TLS، ومتخزّنش مفاتيح في الكود. أجهزة IoT من أكتر الحاجات اللي بتتخترق.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OWASP — IoT Top 10",
+        "url": "https://owasp.org/www-project-internet-of-things/"
+       }
+      ],
+      "id": "iot:4:1",
+      "fieldId": "iot",
+      "phaseTitle": "مشروع كامل وأمن الأجهزة",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "التوثيق والتكلفة",
+      "desc": "مخطط توصيل + كود + صور + تكلفة القطع + التحديات. ده اللي بيتقري في المقابلة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "GitHub — README guide",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+       }
+      ],
+      "id": "iot:4:2",
+      "fieldId": "iot",
+      "phaseTitle": "مشروع كامل وأمن الأجهزة",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "dVBJuahkFxc",
+     "title": "أفضل 3 مشاريع إنترنت الأشياء ESP32",
+     "channel": "Arabic Developer"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Introduction to the Internet of Things",
+    "provider": "Coursera — Cisco",
+    "url": "https://www.coursera.org/learn/internet-of-things",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "مدخل منظم للمجال من سيسكو: معمارية وأجهزة وشبكات.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "An Introduction to Programming the IoT",
+    "provider": "Coursera — UC Irvine",
+    "url": "https://www.coursera.org/specializations/internet-of-things",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "تخصص كامل بيغطي البرمجة والأجهزة والراسبيري باي.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "Random Nerd Tutorials — ESP32",
+    "provider": "Random Nerd Tutorials",
+    "url": "https://randomnerdtutorials.com/getting-started-with-esp32/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "أفضل مرجع مجاني عملي لـESP32 — أمثلة شغالة لكل حساس.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Arduino Documentation",
+    "provider": "Arduino",
+    "url": "https://docs.arduino.cc/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "التوثيق الرسمي للغة واللوحات — مرجع أساسي.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "Make: Getting Started with Arduino",
+    "author": "Massimo Banzi",
+    "url": "https://www.oreilly.com/library/view/getting-started-with/9781680452333/",
+    "note": "أفضل بداية للأنظمة المدمجة بلغة بسيطة وأمثلة. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Designing the Internet of Things",
+    "author": "Adrian McEwen & Hakim Cassimally",
+    "url": "https://www.wiley.com/en-us/Designing+the+Internet+of+Things-p-9781118430620",
+    "note": "تصميم أنظمة IoT من الفكرة للتنفيذ. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "ESP32 Documentation",
+    "author": "Espressif (مجاني)",
+    "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/",
+    "note": "التوثيق الرسمي للشريحة — المرجع الأدق لأي سلوك غريب.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "Arabic Developer",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@ArabicDeveloper"
+     }
+    ],
+    "desc": "سلسلة ESP32 عربية متدرجة من أول مشروع للواي فاي والمشاريع.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "أكاديمية حسوب",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@HsoubAcademy"
+     }
+    ],
+    "desc": "مقالات وفيديوهات عربية في إنترنت الأشياء والأساسيات.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Naadi Tech",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@NaadiTech"
+     }
+    ],
+    "desc": "شرح ESP32 والمنافذ والمشاريع بالعربي للمبتدئين.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Random Nerd Tutorials",
+    "ar": false,
+    "links": [
+     {
+      "p": "موقع",
+      "u": "https://randomnerdtutorials.com/"
+     }
+    ],
+    "desc": "أضخم مرجع إنجليزي عملي في ESP32 — أمثلة كود جاهزة.",
+    "sec": "مراجع"
+   }
+  ],
+  "tips": [
+   "ابدأ بـESP32 مش Arduino Uno: واي فاي مدمج وبنفس السعر تقريبًا.",
+   "كل مشروع يبدأ بقراءة حساس وطبعه على السيريال قبل أي اتصال بالشبكة.",
+   "غيّر أي باسورد افتراضي في أول ٥ دقايق — أجهزة IoT من أكتر الحاجات اللي بتتخترق.",
+   "متوصلش ٥ فولت على منفذ تناظري في ESP32؛ المدى ٣.٣ فولت.",
+   "مشروع واحد موثّق بكود ومخطط وتكلفة يساوي أكتر من عشر كورسات في الـCV."
+  ]
+ }
+];
+  NEW.forEach(function (f) {
+    if (!D.fields.some(function (x) { return x.id === f.id; })) D.fields.push(f);
+  });
+})();
+
+/* ===== مرحلة Sass (١٣) في مجال البرمجة — ديسمبر ٢٠٢٦ ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  if (!D || !D.fields) return;
+  var f = D.fields.filter(function (x) { return x.id === 'programming'; })[0];
+  if (!f) return;
+  var P = {"title": "Sass وSCSS: من CSS مكرر لنظام ستايل محترم", "note": "Sass مش بديل عن CSS — هو طبقة كتابة بتتحول لـCSS. اللي بيكسبك: متغيرات وmixins وتقسيم ملفات، عشان تغيير لون واحد ميعملش ٤٠ تعديل.", "steps": [{"title": "Sass يعني إيه — والفرق عن CSS", "desc": "المتصفح مش بيفهم Sass: بيتبعتله CSS عادي. Sass (وSCSS) ملف مصدر بيتحوّل لـCSS بأداة، والفرق الحقيقي إنك بتكتب قواعد قابلة لإعادة الاستخدام بدل تكرار.", "time": "٣ أيام", "links": [{"name": "Sass — Documentation", "url": "https://sass-lang.com/documentation/"}, {"name": "Sass — Playground", "url": "https://sass-lang.com/playground/"}], "id": "programming:12:0", "fieldId": "programming", "phaseTitle": "Sass وSCSS: من CSS مكرر لنظام ستايل محترم", "phaseIndex": 12, "order": 0}, {"title": "المتغيرات: $color و@use", "desc": "$primary: #7c3aed; بعدين تستخدمها في أي مكان. متغير Sass بيتم وقت الترجمة، ومتغير CSS (--primary) بيتم وقت التشغيل — الاتنين مش بديل لبعض.", "time": "٣ أيام", "links": [{"name": "Sass — Variables", "url": "https://sass-lang.com/documentation/variables/"}], "id": "programming:12:1", "fieldId": "programming", "phaseTitle": "Sass وSCSS: من CSS مكرر لنظام ستايل محترم", "phaseIndex": 12, "order": 1}, {"title": "التداخل و&", "desc": "التداخل بيخلي الـCSS يشبه شكل الـHTML، و& بيرجع للـselector الأب (زي &:hover). التداخل الزيادة بيطلع CSS أطول وأصعب في التعديل — القاعدة: متتعداش ٣ مستويات.", "time": "أسبوع", "links": [{"name": "Sass — Nesting", "url": "https://sass-lang.com/documentation/style-rules/declarations/#nesting"}], "id": "programming:12:2", "fieldId": "programming", "phaseTitle": "Sass وSCSS: من CSS مكرر لنظام ستايل محترم", "phaseIndex": 12, "order": 2}, {"title": "Mixins و@include", "desc": "@mixin بيجمع خصائص بتتكرر (زرار أو ظل) و@include بينفذها. الفرق عن @function إن الـmixin بيرجّع خصائص والـfunction بترجّع قيمة.", "time": "أسبوع", "links": [{"name": "Sass — Mixins", "url": "https://sass-lang.com/documentation/at-rules/mixin/"}], "id": "programming:12:3", "fieldId": "programming", "phaseTitle": "Sass وSCSS: من CSS مكرر لنظام ستايل محترم", "phaseIndex": 12, "order": 3}, {"title": "تقسيم الملفات: partials و@use", "desc": "_variables.scss و_button.scss وmain.scss بيجمعهم. @use أحسن من @import القديم لأنه بيمنع التكرار وبيعمل نطاق للمتغيرات.", "time": "أسبوع", "links": [{"name": "Sass — @use", "url": "https://sass-lang.com/documentation/at-rules/use/"}], "id": "programming:12:4", "fieldId": "programming", "phaseTitle": "Sass وSCSS: من CSS مكرر لنظام ستايل محترم", "phaseIndex": 12, "order": 4}, {"title": "الترجمة: أمر sass والأخطاء الشائعة", "desc": "sass src/main.scss dist/main.css أو --watch للتطوير. أشهر الأخطاء: نسيان امتداد .scss، الاعتماد على @import، متغير معرّف بعد الاستخدام، وعدم الترجمة قبل الرفع.", "time": "٣ أيام", "links": [{"name": "Sass — Command line", "url": "https://sass-lang.com/documentation/cli/dart-sass/"}], "id": "programming:12:5", "fieldId": "programming", "phaseTitle": "Sass وSCSS: من CSS مكرر لنظام ستايل محترم", "phaseIndex": 12, "order": 5}], "video": {"id": "hO8jhNTJNlY", "title": "Sass Crash Course — كورس تعلم SASS", "channel": "Codv Academy"}};
+  if (!f.phases.some(function (p) { return p.title === P.title; })) f.phases.push(P);
+})();
