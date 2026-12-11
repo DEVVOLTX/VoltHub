@@ -14821,59 +14821,42 @@ https://api.example.com/v1
 
   /* ============================================================
      قسم أخبار وثغرات الأمن السيبراني
-     التحديث: ٩ ديسمبر ٢٠٢٦ — القايمة الاحتياطية متجددة من كتالوج
-     CISA KEV الحقيقي (إصدار 2026.12.08 — ١٨١٥ ثغرة)، وأحدث ١٠ ثغرات
+     التحديث: ١١ ديسمبر ٢٠٢٦ — القايمة الاحتياطية متجددة من كتالوج
+     CISA KEV الحقيقي (إصدار 2026.12.10 — ١٨٢٥ ثغرة)، وأحدث ٩ ثغرات
      اتضافت فيه. كل عنصر جوه static موجود فعلًا في الكتالوج، والدرجات
      من NVD — مش مكتوبة بالإيد.
-     featured: أهم ثغرات الأسبوع اللي لسه مش في الكتالوج (NemesIIS
-     و iis2bleed)، بتفاصيل من MSRC و CERT-EU.
+     featured: iis2bleed — مهمة ولسه مش في الكتالوج.
      ملاحظة مهمة: app.js الحالي بيجيب العناصر من assets/cyber-news.json
      وبستخدم من البلوك ده حقل sources بس — فلو عايز العناصر الجديدة
-     تبان على الصفحة، لازم تتحدّث في الملف ده كمان.
+     تبان على الصفحة، لازم يتحدّث الملف ده كمان.
      ============================================================ */
   const CYBER_NEWS = {
-    asOf: '2026-12-08', /* إصدار الكتالوج 2026.12.08 — اتسحب ٩ ديسمبر ٢٠٢٦ */
+    asOf: '2026-12-10', /* إصدار الكتالوج 2026.12.10 — اتسحب ١١ ديسمبر ٢٠٢٦ */
     source: 'CISA KEV',
     static: [
       /* الدرجات من NVD: بعضها CVSS 4.0 وبعضها 3.1 أو 3.0 زي ما كل جهة نشرتها */
-      { id: 'CVE-2026-145693', date: '2026-12-07', title: 'CVE-2026-145693 — Microsoft Exchange Server', severity: 'عالي', score: 9.3, note: 'ثغرة XSS في Outlook على الويب (OWA) جوه Exchange: مهاجم بيبعت إيميل متصمم، وأول ما المستخدم يفتحه في OWA الكود بتاعه بيشتغل جوه جلسته — يعني يقدر يقرا بريده أو يبعت منه باسمه. المهاجم مش محتاج تسجيل دخول، بس الضحية لازم تفتح الإيميل.' },
-      { id: 'CVE-2026-139934', date: '2026-12-04', title: 'CVE-2026-139934 — Microsoft Azure API Management (APIM)', severity: 'عالي', score: 9.8, note: 'خطأ في الصلاحيات في نسخ APIM Classic على Azure: طلب متصمم من غير تسجيل دخول بينفّذ عمليات إدارية مش من حق المهاجم، منها عمليات على الأسرار (secrets). الخدمة سحابية عند مايكروسوفت، فالتحديث من عندهم + لازم تعمل rotate لأي مفاتيح أو أسرار كانت على الخدمة.' },
-      { id: 'CVE-2026-80325', date: '2026-12-04', title: 'CVE-2026-80325 — Ping Identity PingIDM', severity: 'عالي', score: 9.3, note: 'في PingIDM: مستخدم مسجّل دخول عادي يقدر يستغل فاليديشن الـpolicy objects عشان يشغّل سكربتات على سيرفر الـIDM — يعني من مستخدم عادي لتحكم كامل في التطبيق.' },
-      { id: 'CVE-2026-80326', date: '2026-12-04', title: 'CVE-2026-80326 — Ping Identity PingIDM', severity: 'عالي', score: 9.3, note: 'نفس المنتج وثغرة تانية في نفس التحديث: مستخدم بصلاحيات أقل بيتخطى التحكم في الوصول على مستوى الحقول عن طريق نسخ managed objects، فيوصل لصلاحيات أعلى من حقه.' },
-      { id: 'CVE-2026-87887', date: '2026-12-03', title: 'CVE-2026-87887 — Acronis Acronis Backup', severity: 'عالي', score: 7.5, note: 'خطأ في الصلاحيات في إضافة Acronis Backup لـ cPanel/WHM ولـ Plesk: بيسمح بقراءة معلومات حساسة من غير إذن. متأثر بس اللي مركّب الإضافة على سيرفر استضافة.' },
-      { id: 'CVE-2026-125160', date: '2026-11-30', title: 'CVE-2026-125160 — TYPO3 CMS', severity: 'متوسط', score: 6.3, note: 'رسالة خطأ في TYPO3 بتكشف مسار التخزين على السيرفر، فمهاجم يعرف اللينك العام لملف رفعه، وفي إعدادات معينة يوصل لـ XSS. مش تنفيذ كود مباشر، بس بتفتح الباب.' },
-      { id: 'CVE-2026-61500', date: '2026-11-30', title: 'CVE-2026-61500 — Rejetto HTTP File Server (HFS)', severity: 'عالي', score: 9.3, note: 'سيرفر الملفات HFS بيولّد قيم عشوائية ضعيفة في ردود تسجيل الدخول، فمهاجم يستنتج مفتاح توقيع كوكي الجلسة، يزوّر كوكي أدمن، ويشغّل كود عن طريق إعداد server_code — كله من غير تسجيل دخول.' },
-      { id: 'CVE-2026-120705', date: '2026-11-27', title: 'CVE-2026-120705 — OSGeo GeoServer', severity: 'عالي', score: 8.6, note: 'XML injection في GeoServer: طلب واحد من غير تسجيل دخول بيخلي السيرفر يقرا ملفات نصية محلية أو يجيب لينك خارجي، وده بيتسلسل مع ثغرات تانية في نفس المنتج لتنفيذ كود عن بعد.' },
-      { id: 'CVE-2026-129243', date: '2026-11-27', title: 'CVE-2026-129243 — OSGeo GeoServer', severity: 'عالي', score: 8.8, note: 'تخطي لفحص الصلاحيات في GeoServer: باراميتر الخدمة لما يبدأ ببادئة معينة بيعدّي الفحص وينفّذ عمليات المفروض تكون محمية. جزء من نفس سلسلة الـGeoServer اللي بتوصل لتنفيذ كود عن بعد.' },
-      { id: 'CVE-2026-136716', date: '2026-11-27', title: 'CVE-2026-136716 — Drupal Core', severity: 'عالي', score: 9.8, note: 'Drupal Core: لو الموقع في حالة تثبيت ناقصة أو غير معتادة، الـinstaller المكشوف بيسمح لأي حد من غير تسجيل دخول إنه يسيطر على الموقع. الحل تحديث الـcore والتأكد إن التثبيت مكتمل.' }
+      { id: 'CVE-2026-142748', date: '2026-12-09', title: 'NemesIIS: تنفيذ كود عن بعد من غير تسجيل دخول في IIS و ASP.NET — في كتالوج CISA KEV', severity: 'عالي', score: 9.8, note: 'خطأ في ASP.NET dynamic compilation: حروف متشفّرة في مسار الطلب بتكسر تعليمات المترجِم فيتنفّذ كود المهاجم. طلب HTTP واحد، إعداد افتراضي، من غير تسجيل دخول، ودخلت كتالوج CISA KEV يعني استغلال فعلي في البرية.' },
+      { id: 'CVE-2026-147577', date: '2026-12-10', title: 'مهاجم من غير تسجيل دخول بينفّذ أوامر إدارية على FortiAnalyzer و FortiManager', severity: 'عالي', score: 9.8, note: 'طلب HTTP أو HTTPS متصمم من غير تسجيل دخول بينفّذ أوامر إدارية على FortiAnalyzer و FortiManager — تحكم كامل في أداة إدارة الشبكة.' },
+      { id: 'CVE-2026-136858', date: '2026-12-10', title: 'تسريب أسرار الـbuilds في TeamCity عن طريق انتحال build agent', severity: 'عالي', score: 9.1, note: 'انتحال build agent من غير تسجيل دخول، فيعترض الـbuilds ويوصل لأسرارها ويعدّل المخرجات — يعني كود الـCI ممكن يتغيّر.' },
+      { id: 'CVE-2026-0342', date: '2026-12-10', title: 'تخطي توقيع SAML في PAN-OS بيوقف الفايروول أو يخليه يبعت طلبات داخلية', severity: 'عالي', score: 8.3, note: 'توقيع SAML مش بيتحقق صح، فمهاجم من غير تسجيل دخول يقدر يوقف الفايروول أو يخليه يبعت طلبات لخدمات داخلية. محتاجة SAML مفعّل.' },
+      { id: 'CVE-2026-105519', date: '2026-12-10', title: 'ثغرة تانية في IIS: تنفيذ كود من غير تسجيل دخول (تحديث خارج جدول مايكروسوفت)', severity: 'عالي', score: 8.1, note: 'تكافؤ المسارات في IIS بيسمح بتنفيذ كود من غير تسجيل دخول، بس محتاج ASP.NET Forms authentication وقيود وصول من الكونفيج على endpoint محمي. تانية في IIS بعد NemesIIS.' },
+      { id: 'CVE-2026-145717', date: '2026-12-09', title: 'تنفيذ كود على F5 BIG-IP APM من غير تسجيل دخول', severity: 'عالي', score: 9.3, note: 'طلبات متصممة بتخلي الـTMM ينفّذ كود المهاجم على BIG-IP لما الـAPM مفعّل وعليه VDI profile — من غير تسجيل دخول.' },
+      { id: 'CVE-2026-144435', date: '2026-12-09', title: 'SSRF في F5 AI Guardrails بيخلي النظام يبعت طلبات للشبكة الداخلية', severity: 'عالي', score: 8.5, note: 'SSRF عبر إعداد غير افتراضي (CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL): أدمن بصلاحيات عالية يخلي النظام يبعت طلبات لخدمات الشبكة الداخلية.' },
+      { id: 'CVE-2026-52910', date: '2026-12-09', title: 'ثغرة في Linux kernel بتخلي مستخدم محلي يوصل لصلاحيات root', severity: 'عالي', score: 7.8, note: 'race condition في BPF reuseport بتعمل use-after-free، ومستخدم محلي يقدر يرفع صلاحياته لـroot. محتاجة وصول محلي مش من الإنترنت.' },
+      { id: 'CVE-2026-131530', date: '2026-12-09', title: 'إيميل واحد بينفّذ أوامر root على Cisco Secure Email Gateway', severity: 'متوسط', score: 6.5, note: 'إيميل متصمم بهيدرات SMTP معينة بينفّذ أوامر root على AsyncOS في Secure Email Gateway — من غير تسجيل دخول.' }
     ],
-    /* أهم ثغرات الأسبوع — لسه مش في كتالوج KEV، وكل رقم هنا من MSRC و CERT-EU */
+    /* أهم ثغرة لسه مش في الكتالوج — كل رقم هنا من MSRC و CERT-EU */
     featured: [
-      {
-        cve: 'CVE-2026-142748',
-        date: '2026-12-08',
-        severity: 'عالي',
-        score: 9.8,
-        product: 'Microsoft IIS / ASP.NET on .NET Framework',
-        title: 'NemesIIS — تنفيذ كود عن بعد من غير تسجيل دخول في IIS و ASP.NET',
-        problem: 'خطأ في طريقة ASP.NET وهو بيبني كود الصفحات على الطاير (dynamic compilation): حروف متشفّرة في مسار الطلب — زي علامات تنصيص أو فواصل أسطر — بتكسر سطر تعليمات المترجِم، فالكود اللي المهاجم كتبه بيتحوّل لكود شغّال على السيرفر. طلب HTTP واحد كفاية، من غير تسجيل دخول ومن غير إعداد خاص، لأن السلسلة بتستخدم ملفات `.aspx` موجودة في أي ويندوز عادي.',
-        affected: 'أي IIS مع ASP.NET على .NET Framework، من Windows Server 2012 لـ 2025 (كل النسخ الحالية). التحديث الرسمي بيغطي .NET Framework 3.5 و 4.6.2–4.8.1 على Windows 10 و 11 و Server 2016–2025. Exchange و SharePoint محميين بتحديث .NET Framework نفسه، وأي تطبيق تالت بيستخدم نفس طريقة الترجمة معرّض. ASP.NET Core و .NET 5+ مش متأثرين.',
-        action: 'نزّل تحديث .NET Framework لشهر ديسمبر ٢٠٢٦ — تحديث ويندوز لوحده مش كفاية — واعمل ريستارت. لو مش قادر تصلّح فورًا: قواعد WAF من مايكروسوفت لـ Azure Front Door و Application Gateway، وقواعد جاهزة من Cloudflare و Akamai. بعد التحديث: دوّر على web shells أو عمليات فرعية غريبة من `w3wp.exe`، وغيّر الـmachine keys وأي أسرار في `web.config`.',
-        details: 'اتصلحت ٨ ديسمبر ٢٠٢٦. مايكروسوفت وقت النشر قالت إنها مش مستغلة، بس البحث اللي كتشفها (Searchlight Cyber مع OpenAI) أبلغ إن PoC نزل من VulnCheck وإن GreyNoise سجّلت استغلال فعلي في البرية — فالقصة بتتحرك بسرعة. نسخ Server 2012 و 2012 R2 مالهاش تحديث لأنها خلص دعم، فالأحسن تعزلها. علامات للبحث في اللوجز: مسارات طويلة فيها `/.../` أو `\\..\\`، توكنات زي `(X(A))`، أو `%E2%80%A8` وأمثاله.',
-        source_name: 'Microsoft MSRC — CVE-2026-142748',
-        source_url: 'https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748'
-      },
       {
         cve: 'CVE-2026-145705',
         date: '2026-12-08',
         severity: 'عالي',
         score: 7.5,
         product: 'Microsoft HTTP.sys (IIS)',
-        title: 'iis2bleed — تسريب `web.config` من HTTP.sys وبيتسلسل لتنفيذ كود',
+        title: 'iis2bleed: تسريب web.config من HTTP.sys وبيتسلسل لتنفيذ كود',
         problem: 'خطأ في http.sys — درايفر ويندوز اللي بيستقبل الطلبات قبل IIS — في التعامل مع الـrange requests على HTTP/2 و HTTP/3: لما رينج مش ممكن تنفيذها، الدرايفر بيرميها بس بيفضل محتفظ بالعدد القديم، فالرد بياخد جزء زيادة من الذاكرة اللي بعد نهاية الملف. النتيجة إن اللي بيطلب يقدر يقرا ذاكرة السيرفر، وعلى IIS الملف اللي ورا ملف عام ممكن يكون `web.config` بمفتاح `machineKey` وكلمات سر قواعد البيانات.',
-        affected: 'Windows 10 (1809 و 21H2 و 22H2)، Windows 11 (24H2 و 25H2 و 26H1 و 26H2)، Windows Server 2019 و 2022 و 2025 بما فيها Server Core — دي قايمة مايكروسوفت، والنسخ اللي مش فيها مش معناها سليمة. أي خدمة بتقدّم HTTP/2 أو HTTP/3 عن طريق http.sys ممكن تتأثر، مش IIS بس. ASP.NET Core بره الموضوع لأنه مفيش عنده machineKey.',
-        action: 'نزّل تحديث ويندوز لشهر ديسمبر ٢٠٢٦ (تحديث .NET Framework لوحده مش كفاية، والعكس صحيح). لو مش قادر تصلّح: قفل HTTP/2 و HTTP/3 في http.sys — ده الحل الوحيد اللي بيوقف التسريب والكراش، بس بيوقف gRPC ومحتاج ريستارت. وبعد التحديث غيّر الـmachineKey وأي باسوردات في `web.config`، لأن المفتاح اللي اتسرب يفضل شغّال لحد ما يتغيّر.',
-        details: 'مايكروسوفت حاطّاها 7.5 كتسريب معلومات بس، والفريق اللي كتشفها (HWG Sababa و Equixly) بيقول لو الشروط اتحققت اعتبرها تنفيذ كود خطير. الشروط: HTTP/2 أو HTTP/3 شغّال (HTTP/2 افتراضي على IIS 10 للـHTTPS)، واسم 8.3 قصير موجود لـ `web.config` زي `WEB~1.CON`، و `runAllManagedModulesForAllRequests` مش `true`، وكمان `machineKey` مكتوب صريح جوه الملف — المفاتيح المتولدة تلقائيًا مش مكشوفة. طلب واحد كمان ممكن يعمل كراش للسيستم. اتصلحت ٨ ديسمبر ٢٠٢٦، ومفيش استغلال معروف وقت النشر.',
+        affected: 'Windows 10 (1809 و 21H2 و 22H2)، Windows 11 (24H2 و 25H2 و 26H1 و 26H2)، Windows Server 2019 و 2022 و 2025 بما فيها Server Core. أي خدمة بتقدّم HTTP/2 أو HTTP/3 عن طريق http.sys ممكن تتأثر، مش IIS بس.',
+        action: 'نزّل تحديث ويندوز لشهر ديسمبر ٢٠٢٦ — تحديث .NET Framework لوحده مش كفاية والعكس. لو مش قادر تصلّح: اقفل HTTP/2 و HTTP/3 في http.sys، وده الحل الوحيد اللي بيوقف التسريب والكراش. وبعد التحديث غيّر الـ`machineKey` وأي باسوردات في `web.config`. للكشف: 404 على أسماء 8.3 زي `WEB~1.CON` وبعدها 206 لنفس العميل.',
         source_name: 'Microsoft MSRC — CVE-2026-145705',
         source_url: 'https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705'
       }
@@ -23543,5 +23526,3360 @@ window.VOLTHUB_DATA.library = {
   for (var i = 0; i < fs.length; i++) {
     var f = fs[i];
     if (!f.featured && PICK[f.id]) f.featured = PICK[f.id];
+  }
+})();
+
+/* ===== فيديو المرحلة: الدفعة الأولى — الـ١٢ مجال الأصليين (١٠٥ مرحلة) =====
+   فيديو واحد لكل مرحلة، عن موضوع المرحلة نفسها مش فيديو المجال العام.
+   كل واحد اتفتح واتأكد من يوتيوب (oEmbed): العنوان والقناة من الفيديو نفسه، والمشاهدات تقريبية.
+   مفيش ID متكرر: لا مع فيديو مجال، ولا مع فيديو خطوة، ولا بين مرحلتين.
+   اللي مالوش فيديو عربي كويس اتساب فاضي عن قصد — الأسماء في تقرير الشغل. */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var V = {
+    'programming|0': { id: 'LdJbP0NbFRw', title: 'إزاي تتعلم برمجة', channel: 'Elzero Web School', views: '888 ألف مشاهدة' },
+    'programming|1': { id: 'mLU8BT2x8j0', title: 'كورس أساسيات الكمبيوتر | الحلقة الرابعة | شرح النظام الثنائي وأهميته | Binary System', channel: 'غريب الشيخ || Ghareeb Elshaikh', views: '143 ألف مشاهدة' },
+    'programming|2': { id: 'Pwatx1n1Ws0', title: 'كورس شرح اساسيات بناء صفحات الويب - ابدأ من الصفر - HTML & CSS in 90 Mins From Scratch (Arabic)', channel: 'Yehia Tech يحيى تك', views: '866 ألف مشاهدة' },
+    'programming|3': { id: 'gIGGhFlGgLI', title: '[Arabic] Learn JavaScript In One Video - Part One', channel: 'Elzero Web School', views: '643 ألف مشاهدة' },
+    'programming|4': { id: '-Kq4jo_jFeY', title: 'Front End or Back End Or Full Stack?!', channel: 'Programming Advices', views: '55 ألف مشاهدة' },
+    'programming|5': { id: '_C_jeBVmH3E', title: 'يعني إيه إستضافة و دومين و سيرفرات ورفع موقع للإنترنت', channel: 'Elzero Web School', views: '258 ألف مشاهدة' },
+    'programming|6': { id: 'EB_9bmDrK0k', title: 'مقدمة عن البرمجة #04 - مسار تعلم مجال ال Front-End Development', channel: 'Elzero Web School', views: '545 ألف مشاهدة' },
+    'programming|7': { id: 'E8frRxyaLO8', title: 'تصميم صفحة تسجيل الدخول بأستخدام  CSS & HTML', channel: ' محمود وحيد | Mahmoud Wahid', views: '10 ألف مشاهدة' },
+    'programming|8': { id: 'lm971CbDkVY', title: 'كراش كورس فيجوال ستوديو كود في ساعة | VSCode Crash Course', channel: 'غريب الشيخ || Ghareeb Elshaikh', views: '95 ألف مشاهدة' },
+    'programming|11': { id: 'HyqMUXtX1jk', title: 'الخطايا العشر للمبرمجين المبتدئين - سلسلة تعلم كيف تتعلم البرمجة', channel: 'Codezilla', views: '152 ألف مشاهدة' },
+    'cyber|0': { id: 'XsIb_qmo_rk', title: 'ازاي تبدأ في الأمن السيبراني من الصفر؟ | Cybersecurity Roadmap 2026', channel: 'IT Dose', views: '137 ألف مشاهدة' },
+    'cyber|1': { id: 'F6jvnsKW1Hs', title: 'CIA Triad - الدرس الأول - دورة أساسيات الأمن السيبراني', channel: 'Secure The Humans', views: '342 ألف مشاهدة' },
+    'cyber|2': { id: '2G5EiZq8O4E', title: 'مقدمة دورة اكتشاف ثغرات المواقع للمبتدئين | تعلم الامن السيبراني - Bug Bounty', channel: 'GenTiL Security | Ahmed Hamdy', views: '115 ألف مشاهدة' },
+    'cyber|3': { id: 'tJ4m64pEPEQ', title: 'شرح أداة Nmap 🔍 اكتشاف المنافذ والخدمات | أساس اختبار الاختراق 🔓', channel: 'NOUR_TECH', views: '38 ألف مشاهدة' },
+    'cyber|4': { id: '84iX48zUvUw', title: 'شرح كامل: تثبيت Kali Linux على VirtualBox خطوة بخطوة للمبتدئين | إعداد نظام الاختبار الشامل', channel: 'Tarek Salama Tech', views: '152 ألف مشاهدة' },
+    'cyber|5': { id: 'Ap7wpDmzGL0', title: 'تقييم شهادات الأمن السيبراني | OSCP و CEH و CISSP و Security+ تستاهل؟', channel: ' MrLimbo | أمن سيبراني واختراق أخلاقي', views: '32 ألف مشاهدة' },
+    'cyber|6': { id: 'gmOaz5WbBt8', title: 'انواع الهجمات الإلكترونية - شرح عبدالله للتقنية  Cyber Security Attack', channel: 'عبدالله للتقنية', views: '45 ألف مشاهدة' },
+    'cyber|7': { id: 'vrYCXNKtdSQ', title: 'شرح أوامر لينكس الأساسية | Linux Commands', channel: 'Root-IT - جذور التقنية', views: '122 ألف مشاهدة' },
+    'cyber|8': { id: 'v6I2tMncKnc', title: 'كيفية عمل مصيدة للمخترقين وحماية نفسك وعائلتك من الاختراق | شرح عملي  - HoneyPot', channel: 'SECstien - سكشتــاين', views: '8 آلاف مشاهدة' },
+    'cyber|9': { id: 'ZEcWHjLDuDg', title: 'عشرات المصادر والكورسات المجانية لتعلم الأمن السيبراني!', channel: 'تيك سيكيورد', views: '26 ألف مشاهدة' },
+    'cyber|10': { id: 'bhOX6Ah-bRA', title: 'CHC v2 - 12 Secure Coding  البرمجة الآمنة', channel: 'Yaser Alosefer | ياسر العصيفير', views: '12 ألف مشاهدة' },
+    'cyber|11': { id: 'hIZtJqLJHvw', title: 'شرح أساسيات Termux للمبتدئين من الصفر !!!', channel: 'AhmedOOZ Hacks', views: '517 ألف مشاهدة' },
+    'cyber|13': { id: 'YMin91IaC6Y', title: 'لو بدأت الأمن السيبراني من الصفر اليوم... شو كنت رح أعمل؟', channel: 'تيك سيكيورد', views: '150 ألف مشاهدة' },
+    'cyber|14': { id: 'b_EGEerEqvA', title: 'BUG BOUNTY | دورة اكتشاف ثغرات المواقع', channel: 'صحيح ', views: '883 ألف مشاهدة' },
+    'cyber|15': { id: 'aanOygFD4Fo', title: 'Web Auth: Sessions and Tokens بالعربي', channel: 'pragma', views: '34 ألف مشاهدة' },
+    'cyber|16': { id: 'UAyfy5yOOyg', title: 'شرح WAF بالكامل + تخطي الحماية (Bypass) عمليًا | SQL Injection - Bug Bounty', channel: 'GenTiL Security | Ahmed Hamdy', views: '28 ألف مشاهدة' },
+    'ai|0': { id: '-DH3pv3bGEQ', title: 'دليلك الشامل لتعلم الذكاء الاصطناعي من الصفر | كورس أساسيات الـ AI في 7 ساعات', channel: 'Beta3 Elcyber', views: '46 ألف مشاهدة' },
+    'ai|1': { id: '0I9qt2YQlvM', title: 'تعلم الذكاء الاصطناعي و تعلم الالة', channel: 'Ali Shahin', views: '1.6 مليون مشاهدة' },
+    'ai|2': { id: 'p93xuOXP1jI', title: '01 - الدورة الكاملة للتعلم العميق : ما هو التعلم العميق , الشبكات العصبية الاصطناعية', channel: 'Hesham Asem', views: '113 ألف مشاهدة' },
+    'ai|3': { id: '5kjo-WFaDEM', title: 'أساسيات نماذج اللغات الكبيرة Large Language Models (LLMs) Basics', channel: 'Mustafa Othman', views: '8 آلاف مشاهدة' },
+    'ai|4': { id: 'OwVeqp1GerQ', title: 'المواجهة الشرسة: Ollama ضد LM Studio.. مين أفضل برنامج لتشغيل الذكاء الاصطناعي على جهازك؟', channel: 'عبداللطيف سعيد Abdellatif Said', views: '9 آلاف مشاهدة' },
+    'ai|5': { id: 'IApfYw2uTEw', title: 'تدريب نموذج ذكاء اصطناعي خاص بك: عملية ال Fine-Tuning', channel: 'Eslam Younis إسلام يونس', views: '147 ألف مشاهدة' },
+    'ai|6': { id: 'sW5tWARLNoI', title: 'انشاء الصور بالذكاء الاصطناعي: أفضل 300 برومبت (أمر) لـ Google Gemini | صور شبابية احترافية', channel: 'مخبر الذكاء الاصطناعي', views: '23 ألف مشاهدة' },
+    'ai|7': { id: 'CfVgE0Dawa8', title: 'طريقة سرية لعمل الموشن جرافيكس بالذكاء الاصطناعي', channel: 'مدرسة الذكاء الاصطناعي', views: '30 ألف مشاهدة' },
+    'ai|8': { id: 'XtkLdD329A4', title: 'شرح أقوي موقع لتوليد نماذج ثلاثية الأبعاد بالذكاء الاصطناعي 🤯🤯|| رهيييب بجد لازم تجربه Rodin🔥', channel: 'Omar Bakr عمر بكر', views: '20 ألف مشاهدة' },
+    'ai|9': { id: 'sFVYR_KalBI', title: 'دليلك الشامل لــ ChatGPT من الصفر | كيفية استخدام تشات جي بي تي للمبتدئين', channel: 'Rawaa | رواء', views: '455 ألف مشاهدة' },
+    'ai|10': { id: 'RziJU4Ggb-o', title: 'أفضل 5 أدوات AI لتوليد الصور في 2026 | مقارنة عملية وشرح شامل', channel: 'Ramzy Abdelaziz رمزي عبدالعزيز', views: '16 ألف مشاهدة' },
+    'ai|11': { id: '4Pe4HgvtcJk', title: 'أفضل 7 مواقع ذكاء اصطناعي في 2026 - عمل فيديو بالذكاء الاصطناعي مجانا - بلا حدود', channel: 'أفكار تيوب - Ideas Tube', views: '46 ألف مشاهدة' },
+    'ai|12': { id: 'QBCq4lQK0H8', title: 'Suno AI كيف تعمل موسيقى على ', channel: 'Emsallam', views: '62 ألف مشاهدة' },
+    'ai|13': { id: 'E4VhNnfaC2M', title: 'أفضل نماذج ذكاء اصطناعي مجانية لكتابة الأكواد البرمجية بمهارة عالية', channel: 'Mohammed Essam', views: '46 ألف مشاهدة' },
+    'ai|14': { id: 'H_GuSPfsbh8', title: 'تعلم 80% من Perplexity في أقل من 14 دقيقة!', channel: 'Jaddara - منصة جدارة التعليمية', views: '67 ألف مشاهدة' },
+    'ai|15': { id: 'iP7aQ073vLw', title: 'العروض التقديمية تقدر تعملها الان في غمضة عين مجانا بالذكاء الاصطناعي', channel: 'Infology', views: '32 ألف مشاهدة' },
+    'ai|16': { id: 'pNVkW8RxEIY', title: 'وظف جيشاً من الذكاء الاصطناعي مجانا! شرح N8N AI Agents', channel: 'Codezilla', views: '559 ألف مشاهدة' },
+    'networks|0': { id: '_wHhV6Suo6E', title: 'اساسيات الشبكات : كيف الكمبيوترات يتواصلون ؟', channel: 'AlBrmagawi | البرمجاوي', views: '26 ألف مشاهدة' },
+    'networks|1': { id: 'GIQaWN9UoBY', title: 'شرح البنية التحتية للشبكات والسيرفرات  | 1 |  lecture  1 Lab Infrastructure By Ahmad H AL Mashaikh', channel: 'Ahmad Al-Mashaikh', views: '58 ألف مشاهدة' },
+    'networks|2': { id: 'sPevWU0O7bI', title: 'شرح أنواع الشبكات LAN, WAN, PAN, CAN, MAN, SAN', channel: 'IT Dose', views: '310 ألف مشاهدة' },
+    'networks|3': { id: 'Nnv36wG_iCI', title: 'شرح مفصل لل IP Address وال Subnet Mask, الفرق بين Public IP Vs Private IP', channel: 'IT Dose', views: '812 ألف مشاهدة' },
+    'networks|4': { id: 'yX_1Yit53Lc', title: 'شرح تفصيلي لل VLAN بطريقة مبسطة وجرافيك احترافي', channel: 'IT Dose', views: '238 ألف مشاهدة' },
+    'networks|5': { id: 'geQS8wLq9IA', title: 'شرح تفصيلي للفايروول - Firewall وأنواعه (جدار الحماية) بجرافيك احترافي', channel: 'IT Dose', views: '218 ألف مشاهدة' },
+    'networks|6': { id: '03MsMSTjjvo', title: 'كل شئ عن شهادة CCNA ومقارنة مع network+', channel: 'IT Dose', views: '341 ألف مشاهدة' },
+    'networks|7': { id: 'adP8NPQJWKI', title: 'ما هو المبدل Switch في الشبكات Networks', channel: 'أكاديمية حسوب', views: '14 ألف مشاهدة' },
+    'vibe|0': { id: 'VSQ5JBH3dVw', title: 'البرمجة بدون كتابة سطر كود | VIBE CODING', channel: 'Codezilla', views: '130 ألف مشاهدة' },
+    'vibe|1': { id: 'nptfdHbehUg', title: 'شرح Vibe Coding و أحسن الأدوات لإحترافه من الصفر 2026', channel: 'Arabic Marketing', views: '4 آلاف مشاهدة' },
+    'vibe|2': { id: '2_3WuekEg4s', title: 'أساسيات هندسة أوامر الذكاء الاصطناعي - PROMPT ENGINEERING BASICS | وليد طه', channel: 'Walid Taha', views: '402 ألف مشاهدة' },
+    'vibe|3': { id: 'CnzCXtvDLzA', title: 'هل لازم أراجع ورا كود الذكاء الاصطناعي؟ | ?Do I Need to Review AI Code', channel: 'Yehia Tech يحيى تك', views: '23 ألف مشاهدة' },
+    'vibe|4': { id: 'N35ucqBS-yE', title: 'قبل ما تنشر مشروعك! إزاي تفحص وتصلح أكواد الذكاء الاصطناعي أوتوماتيك | TestSprite', channel: 'عبداللطيف سعيد Abdellatif Said', views: '7 آلاف مشاهدة' },
+    'ml|0': { id: 'zDBT0tLrZoU', title: '07 -  الدورة الكاملة لتعلم الآلة - الجبر الخطي , الجزء الأول', channel: 'Hesham Asem', views: '22 ألف مشاهدة' },
+    'ml|1': { id: 'szVK9A5rcAo', title: 'الحلقه الثامنه :  Pandas in Python | شرح مكتبة Pandas لتحليل البيانات في Machine Learning للمبتدئين', channel: 'Mohamed Al Assaal - اتعلم مع العسال', views: '14 ألف مشاهدة' },
+    'ml|2': { id: '7lSKqK1vfeQ', title: '33- الدورة الكاملة لتعلم الآلة - مكتبة sklearn , الجزء الأول', channel: 'Hesham Asem', views: '11 ألف مشاهدة' },
+    'ml|3': { id: 'xuTLxXpQt4E', title: 'All Machine Learning Models in 9 Minutes | كل انواع التعلم الالي في 9 دقائق', channel: 'Data Joy | متعة البيانات', views: '9 آلاف مشاهدة' },
+    'ml|4': { id: '582fTjJd1pk', title: 'Precision, Recall, F1 Score & Confusion Matrix | شرح عربي', channel: 'Ahmad Alseirafi', views: '20 ألف مشاهدة' },
+    'ctf|0': { id: 'ulGr98J_0lY', title: '‏كل شيء تحتاج تعرفه عن الـCTF !', channel: 'AlBrmagawi | البرمجاوي', views: '39 ألف مشاهدة' },
+    'ctf|1': { id: 'CkoVipC4D3o', title: 'شرح كل أدوات الإختراق في 5 دقائق', channel: 'PT110', views: '28 ألف مشاهدة' },
+    'ctf|3': { id: 'oRujWyZiCUw', title: 'ابدأ CTF من الصفر 2026 | حل أول تحديات Web خطوة بخطوة', channel: ' MrLimbo | أمن سيبراني واختراق أخلاقي', views: '33 ألف مشاهدة' },
+    'backend|0': { id: '99yxGabo-XE', title: 'الانترنت - كيف يعمل الانترنت؟ من الذي اخترع الانترنت؟ من يملك الانترنت؟', channel: 'Codezilla', views: '835 ألف مشاهدة' },
+    'backend|1': { id: 'N7qWNQxFq90', title: 'Git & GitHub in 45 mins 🟠| كورس أساسيات جيت وجيتهاب في 45 دقيقة للمبتدئين', channel: 'Yehia Tech يحيى تك', views: '201 ألف مشاهدة' },
+    'backend|2': { id: 'kt0bYdAu38U', title: 'شرح أساسيات لغة SQL للتحكم بقواعد البيانات في أقل من 15 دقيقة.', channel: 'Algorithmiat - خوارزميات', views: '398 ألف مشاهدة' },
+    'backend|3': { id: 'rq7DvjN1Gco', title: 'ما هو الـ API و ما فائدته في البرمجة؟ و كيف يعمل؟', channel: 'أكاديمية ترميز', views: '396 ألف مشاهدة' },
+    'backend|4': { id: 'I5ba6jpRNh8', title: 'Learn Jest JS Unit Testing in Arabic #01 - Introduction And Whats Unit Testing ?', channel: 'Elzero Web School', views: '73 ألف مشاهدة' },
+    'backend|5': { id: 'C7aooGtKq8Y', title: 'Production Deployment on VPS using Docker | رفع تطبيق على استضافة باستخدام دوكر', channel: 'Yehia Tech يحيى تك', views: '86 ألف مشاهدة' },
+    'apidesign|0': { id: 'pi4gaFDBtMc', title: 'شرح http protocol بالتفصيل', channel: 'EraaSoft', views: '17 ألف مشاهدة' },
+    'apidesign|1': { id: 't7A_KaMV8Q0', title: 'ما هي تقنية GraphQL؟ وما الذي يميزها عن REST API؟', channel: 'أكاديمية حسوب', views: '8 آلاف مشاهدة' },
+    'apidesign|2': { id: '5ANZOB1S-fE', title: '10 اسرار لتصميم API احترافية و سهلة الاستخدام', channel: 'Ali Shahin', views: '12 ألف مشاهدة' },
+    'apidesign|3': { id: '8LwodvRgyLE', title: 'كل اللي محتاج تعرفه عن JWT لتأمين الـ API | من الصفر للاحتراف', channel: 'Ali Shahin', views: '12 ألف مشاهدة' },
+    'apidesign|4': { id: 'j_-0p4VSitk', title: '05 ماهو السواجر What is Swagger', channel: 'ahmed mohamady', views: '13 ألف مشاهدة' },
+    'sysdesign|0': { id: 'zAy7ytGlRdI', title: 'Distributed Software Architecture - مقدمة', channel: 'pragma', views: '14 ألف مشاهدة' },
+    'sysdesign|1': { id: 'p8ASXWXqY2Q', title: 'Scalability | System Design Fundamentals | بالعربي', channel: 'Mahmoud Youssef - محمود يوسف', views: '3 آلاف مشاهدة' },
+    'sysdesign|2': { id: 'MuR3y6uILMk', title: 'Software Scalability - Load Balancer | سبب نجاح البرامج التي تخدم ملايين المستخدمين', channel: 'Yehia Tech يحيى تك', views: '53 ألف مشاهدة' },
+    'sysdesign|3': { id: 'IjGbxl-ubLs', title: 'ايه هو الكاشينج ؟ Redis Cache', channel: 'Yehia Tech يحيى تك', views: '69 ألف مشاهدة' },
+    'sysdesign|4': { id: 'GBeWKa1Lc6I', title: 'Database Roadmap 2024 | الدليل الشامل لقواعد البيانات', channel: 'Yehia Tech يحيى تك', views: '213 ألف مشاهدة' },
+    'sysdesign|5': { id: 'X79IjgIUDzU', title: 'Kafka - كافكا بالعربي', channel: 'pragma', views: '61 ألف مشاهدة' },
+    'sysdesign|6': { id: 'RpqqX6mkSNQ', title: 'Why distributed systems are hard: CAP Theorem - بالعربي', channel: 'pragma', views: '13 ألف مشاهدة' },
+    'sysdesign|7': { id: '1aESGIdci7U', title: 'API Rate Limiting | شرح الخوارزميات (Fixed, Sliding, Token, Leaky) + Redis Example', channel: 'Khalid Elshafie', views: '1 آلاف مشاهدة' },
+    'sysdesign|8': { id: 'iNO1bNaYAAU', title: 'Monitoring & Observability - تيك بودكاست بالعربي', channel: 'Ahmed Elemam - أحمد الإمام', views: '14 ألف مشاهدة' },
+    'sysdesign|9': { id: 'Ip7KgwR2FGU', title: 'Temporary Reservation System Design | إزاي تصمم نظام حجز تذاكر؟', channel: 'Amr Lotfy', views: '505 مشاهدة' },
+    'sysdesign|10': { id: 'hh4V5eAunRU', title: 'System Design for YoutTube', channel: 'Abd AbuGhazaleh - عبد ابوغزالة', views: '5 آلاف مشاهدة' },
+    'sysdesign|11': { id: 'DauMd--SyaY', title: 'System Design Interview بالعربي with Ahmed Soliman & Ahmed Elemam - Tech Podcast بالعربي', channel: 'Ahmed Elemam - أحمد الإمام', views: '33 ألف مشاهدة' },
+    'sysdesign|12': { id: 'rDdvajGUrBk', title: 'إزاي عديت انترفيو في شركة تابي؟ (نصائح من تجربتي الحقيقية)', channel: 'Yehia Tech يحيى تك', views: '110 ألف مشاهدة' },
+    'sysdesign|13': { id: 'zPKyL8mnSkA', title: 'كلام في البرمجة (47) | DevOps & Infrastructure | كيف تصبح ديف اوبس ناجح ؟ - محمد موسى', channel: 'Yehia Tech يحيى تك', views: '31 ألف مشاهدة' },
+    'sysdesign|14': { id: '47LRmjo3xow', title: 'Chaos Engineering Course - Arabic - Part1', channel: 'Khaled Eldesouky', views: '2 آلاف مشاهدة' },
+    'devops|0': { id: 'OxL0B1F65W8', title: 'تعلم لينكس من الصفر | سطر الأوامر وواجهة المستخدم | كراش كورس', channel: 'غريب الشيخ || Ghareeb Elshaikh', views: '358 ألف مشاهدة' },
+    'devops|1': { id: 'XtLyL8J5qvw', title: 'Networking للـDevOps ببساطة 🔥 افهم IP وPorts وDNS وRouting من الصفر', channel: 'سعيد يتعلم | Saeed Learns', views: '381 مشاهدة' },
+    'devops|2': { id: '7gJFHjXscr8', title: 'كورس GitHub Actions كامل بالعربي من الصفر للاحتراف (3 ساعات)', channel: 'Ahmed Elfakharany', views: '70 ألف مشاهدة' },
+    'devops|3': { id: '4898h96pTa8', title: 'شرح Docker  في ١٠ دقايق | نظام الحاويات Containers', channel: 'غريب الشيخ || Ghareeb Elshaikh', views: '35 ألف مشاهدة' },
+    'devops|4': { id: 'nlZunZM92_A', title: 'شرح تفصيلي لل Cloud Computing  وازاي تبدأ فيه في أقل من 20 دقيقة', channel: 'IT Dose', views: '364 ألف مشاهدة' },
+    'seo|0': { id: 'jLbyQo7i0-w', title: '01 كورس SEO للمبتدئين | التعريف بالكورس وتعريف محركات البحث', channel: 'Walid Taha', views: '279 ألف مشاهدة' },
+    'seo|1': { id: '0Sb-ymPUHBw', title: 'جوجل - تحسين ترتيب ظهور موقعك في محركات البحث SEO كيف تتصدر نتائج البحث علي جوجل ال', channel: 'Yasser Seleem', views: '121 ألف مشاهدة' },
+    'seo|2': { id: '9S4E80gFcik', title: 'شرح الـ Technical SEO || كورس سيو عملي مجاني', channel: 'Abader Saber', views: '2 آلاف مشاهدة' },
+    'seo|3': { id: '3bIEWszFj6s', title: 'أدوات البحث عن الكلمات المفتاحية المجانية 100% لعام 2026', channel: 'الصباغ للمعلوميات', views: '3 آلاف مشاهدة' },
+    'seo|4': { id: 'GNskjX5CALI', title: 'تعلم اساسيات السيو | الطريقة الصحيحة من اجل عمل الباك لينك لموقعك الالكتروني | backlink seo', channel: 'Amine Raghib Live - Unofficial', views: '6 آلاف مشاهدة' }
+  };
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var f = fs[i];
+    var ph = f.phases || [];
+    for (var j = 0; j < ph.length; j++) {
+      var v = V[f.id + '|' + j];
+      if (v && !ph[j].video) ph[j].video = v;
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var V = {
+    'langs|0': { id: 'EMtLNglSDGk', title: 'افضل لغة برمجة تبتدي بها', channel: 'Ali Shahin', views: '228 ألف مشاهدة' },
+    'langs|1': { id: 'B6npc_sPt7w', title: 'أنهي لغة برمجة أبدأ بيها؟ | الإجابة من 12 سنة خبرة', channel: 'Yehia Tech يحيى تك', views: '75 ألف مشاهدة' },
+    'langs|2': { id: '-OrazUKrZq0', title: 'أفضل مجال ولغة لل Backend هل Python ولا NodeJS ولا PHP ؟ مقارنة بين لغات الباك إند', channel: 'Simple as DUCK', views: '14 ألف مشاهدة' },
+    'langs|3': { id: 'ECb8Gf1h578', title: 'تختار Flutter ولا Java, Kotlin, Swift ؟', channel: 'غريب الشيخ || Ghareeb Elshaikh', views: '104 ألف مشاهدة' },
+    'langs|4': { id: 'WBhTDoZxpCk', title: 'Rust vs C++', channel: 'conaticus', views: '236 ألف مشاهدة' },
+    'langs|5': { id: 'pYBZIZdWWKE', title: 'Python and R Programming: Which One Should You Learn For Data Analysis?', channel: 'Mo Chen', views: '8.1 ألف مشاهدة' },
+    'langs|6': { id: '5JHoTiETsFQ', title: 'البرمجة الوظيفية - استخدامتها و مميزاتها و عيوبها - شرح كامل Functional programming', channel: 'GeekHood', views: '8.4 ألف مشاهدة' },
+    'langs|7': { id: 'RQEh8XW0wLk', title: 'Python or Bash for scripting? Which is best?', channel: 'Mashed', views: '16 ألف مشاهدة' },
+    'langs|8': { id: '12S2uTjeIUc', title: 'برمجة الألعاب على محرك يونتي - شرح اول كود Script - C# Unity - #1', channel: 'مشكاة | MISHKAT Games', views: '270 ألف مشاهدة' },
+    'langs|9': { id: 'bnKKPrOIiyg', title: 'كورس اساسيات لغة العقود الذكية Solidity ⭐البرمجة في الجزائر', channel: 'UltrasDzCoder', views: '5.5 ألف مشاهدة' },
+    'langs|10': { id: '43vqDzXBHJg', title: 'COBOL: The Language Your Bank Is Afraid to Touch', channel: 'THE NET JOURNAL', views: '50 ألف مشاهدة' },
+    'langs|11': { id: 'dYGSPyp41vY', title: 'How to Actually Learn Zig (2027 Edition)', channel: 'tony', views: '75 ألف مشاهدة' },
+    'langs|12': { id: 'bPUESPB7KWw', title: 'تاريخ لغات البرمجة', channel: 'Ali Shahin', views: '50 ألف مشاهدة' },
+    'langs|13': { id: '3DlvX8u-dgU', title: 'توب 5 اغبى لغات برمجة (اوعى تفكر تتعلمهم)', channel: 'Abdo Tech', views: '150 ألف مشاهدة' },
+    'langs|14': { id: '_CA60-VhRis', title: 'الفرق بين JDK و JRE و JVM | الجافا بتشتغل إزاي من الداخل؟ | Java Backend #03', channel: 'كود على مهلك | Code 3ala Mahlak', views: '32 مشاهدة' },
+    'langs|15': { id: 'snecW2mhhwM', title: 'VHDL للمبتدئين - الدرس 1', channel: 'Ahmad AlAttar', views: '158 ألف مشاهدة' },
+    'langs|16': { id: 'UFsTJ1zanXU', title: 'SQL Beginner to Advanced in 2 Hours in (Arabic)', channel: 'Moataz Bellah Darwish  معتز بالله درويش', views: '89 ألف مشاهدة' },
+    'langs|17': { id: 'UK0I6MP2TIU', title: 'شرح أفضل لغات البرمجه في 6 دقائق', channel: 'تبسيط الفكرة', views: '6.3 ألف مشاهدة' },
+    'langs|18': { id: '7l7Es3ftHzY', title: 'اختيار لغة البرمجة المناسبة (مقارنة بين لغات البرمجة المشهورة) | How to choose programming language', channel: 'Yehia Tech يحيى تك', views: '203 ألف مشاهدة' },
+    'algs|0': { id: 'cU1xXfgBv2A', title: 'هياكل البيانات بالعربي | Stacks & Queues Data Structures', channel: 'أحمد مجدي - MagdyBytes', views: '2.7 ألف مشاهدة' },
+    'algs|1': { id: 'mZFuZHOESEY', title: '#032 [Data Structures] - Hashing (Hash Table)', channel: 'Adel Nasim', views: '215 ألف مشاهدة' },
+    'algs|2': { id: 'Zt54zJmrAzs', title: 'Breadth First Search (BFS), Depth First Search  (DFS) شرح نظرى', channel: 'Dr. Ahmed Yousry', views: '154 ألف مشاهدة' },
+    'algs|3': { id: 'nrSVRPYy76c', title: '#2.4- شرح مفهوم الـ Big O - Notation', channel: 'محمود سامي Hard-Code l', views: '242 ألف مشاهدة' },
+    'algs|4': { id: 'CB6I-DJ0BDg', title: '💡 حل مسألة Two Sum بأسهل طريقة ممكنة! | شرح LeetCode Top 150', channel: 'MaTb3a', views: '1.1 ألف مشاهدة' },
+    'mobile|0': { id: 'g4BqS4E2sXI', title: 'كورس Dart | ١٢٠ دقيقة', channel: 'اتعلم ببساطة', views: '37 ألف مشاهدة' },
+    'mobile|1': { id: 'p4vsTv1v8Sw', title: 'دبلومة flutter كاملة 2025 || تبداء من الصفر الى الاحتراف || الجزء الاول', channel: 'adham saber', views: '112 ألف مشاهدة' },
+    'mobile|2': { id: '2WqUB2JI6lc', title: 'Custom Widget in Flutter | Arabic Tutorial', channel: 'Khaled Kamal', views: '445 مشاهدة' },
+    'mobile|3': { id: 'xcSG-qddbCM', title: 'Flutter Provider - State Management using PROVIDER ( A BLoC Alternative)', channel: 'RetroPortal Studio', views: '61 ألف مشاهدة' },
+    'mobile|4': { id: 'TFBy-IPyKSs', title: '48 - تخزين البيانات في Flutter | قاعدة بيانات SQLite', channel: 'Muhammed Essa', views: '1.2 ألف مشاهدة' },
+    'mobile|5': { id: 'JLgnbUy44kI', title: '55  - HTTP & API ( flutter 2023 )', channel: 'Wael abo hamza', views: '37 ألف مشاهدة' },
+    'mobile|6': { id: '_enL3bRiHVI', title: 'كيفية نشر وتحميل تطبيق فلاتر على متجر تطبيقات جوجل - Flutter & Google Play Store', channel: 'Ammar Alkhatib', views: '53 ألف مشاهدة' },
+    'mobile|7': { id: '3lCfiYc4zqM', title: 'Flutter project E-commerce app  🔥 | مشروع فلاتر كامل  من البداية خطوة بخطوة', channel: 'Courses 4 Arab || اتعلم فى ساعة', views: '90 ألف مشاهدة' },
+    'os|0': { id: 'WLLGYtnMzDU', title: '08–Operating Systems | Ch4-1 | Threads | نظم التشغيل | الخيوط', channel: 'Dr. Ahmed Hagag', views: '120 ألف مشاهدة' },
+    'os|1': { id: 'EUku2AmRZIs', title: 'Operating systems in Arabic - Memory Management introduction - chapter 8 part 1 - نظم التشغيل', channel: 'Mohamed Alnaqid | محمد الناقد', views: '36 ألف مشاهدة' },
+    'os|2': { id: 'JCDdAgQON9Q', title: 'Operating systems in Arabic - File systems -chapter 11 part 1 -نظم التشغيل', channel: 'Mohamed Alnaqid | محمد الناقد', views: '10 ألف مشاهدة' },
+    'os|3': { id: 'papOeLaPDy0', title: 'شرح مسائل نظم تشغيل - جدولة العمليات داخل المعالج - Operating System', channel: 'Dr. Aya Nasser - د. آية ناصر', views: '176 ألف مشاهدة' },
+    'os|4': { id: 'd3YgZ9OLZ44', title: '1.8  Security and Protection [نظم تشغيل]', channel: 'si-manual', views: '2.2 ألف مشاهدة' },
+    'bugbounty|0': { id: 'W4JT8xw8RcQ', title: '🚀 البداية الصح في مجال Bug Bounty | شرح الأساسيات اللي لازم تعرفها قبل ما تبدأ!', channel: '0xNotNull', views: '7.1 ألف مشاهدة' },
+    'bugbounty|1': { id: 'nlHCFnh449g', title: 'How to Pick your bug bounty program | ازاي تختار بروجرام عشان تهانت عليه❤️', channel: 'Raccoon راكون', views: '12 ألف مشاهدة' },
+    'bugbounty|2': { id: 'CpHYduffU-4', title: 'قبل ما تبدأ Bug Bounty اسمع الفيديو دا', channel: 'سايبر عرب | Cyber 3rb', views: '38 ألف مشاهدة' },
+    'bugbounty|3': { id: 'N2rZCoiPNgc', title: '[AR] My bug bounty methodology - طريقتي في اكتشاف الثغرات', channel: 'HackerEnv', views: '91 ألف مشاهدة' },
+    'bugbounty|4': { id: 'sJjD0czW-Fo', title: 'طريقة اكتشافي لأول ثغرة Bug Bounty', channel: 'سايبر عرب | Cyber 3rb', views: '29 ألف مشاهدة' },
+    'opensource|0': { id: 'LN1x4IcW7zU', title: 'ما هي البرمجيات مفتوحة المصدر open source؟', channel: 'أكاديمية حسوب', views: '24 ألف مشاهدة' },
+    'opensource|1': { id: 'VHrh0IeH8Ag', title: 'ازاي تساهم في مشاريع مفتوحة المصدر؟ | opensource', channel: 'Yallacode', views: '8.1 ألف مشاهدة' },
+    'opensource|2': { id: 'n43bagVuJPU', title: '[Arabic] Learn Git & GitHub #10 - Learn Pull Request With Real Examples', channel: 'Elzero Web School', views: '118 ألف مشاهدة' },
+    'opensource|3': { id: 'ovSGK5Zpx1g', title: 'Code Reviews - معاينة الكود', channel: 'Mohamed Elsherif', views: '18 ألف مشاهدة' },
+    'opensource|4': { id: 'CMq4larj8_0', title: 'ما هو المصدر المفتوح و كيف يمكنك المساهمة به بشكل عملي؟ | What is Open Source', channel: 'أكاديمية ترميز', views: '19 ألف مشاهدة' },
+    'nextjs|0': { id: 'gKB1Wc7tsW8', title: 'إيه حكاية نيكست وإيه علاقته برياكت ؟ Next 15 + React 19', channel: 'Yehia Tech يحيى تك', views: '44 ألف مشاهدة' },
+    'nextjs|1': { id: 'Y7GF5vWni1c', title: 'Next.js App Router - شرح كامل ومبسط ✅', channel: 'كورسات في البرمجة - Korsat X Parmaga', views: '3.3 ألف مشاهدة' },
+    'nextjs|2': { id: 'hLYRoquNQ4Y', title: 'NEXT JS 14 بالعربي :  PART 04 - Server & Client Component', channel: 'Youssef Abbas', views: '6 ألف مشاهدة' },
+    'nextjs|3': { id: '8j92mitQEnU', title: '07. Data Fetching | سلسلة تعلم Next.js بالعربي', channel: 'كورسات في البرمجة - Korsat X Parmaga', views: '4.2 ألف مشاهدة' },
+    'nextjs|4': { id: 'cTNbmYbEa9w', title: 'كورس Next.JS الشامل | بناء API Routes وربط المشروع بالبيانات', channel: 'سعد السطوف - Saad Al-Sattouf', views: '1 ألف مشاهدة' },
+    'nextjs|5': { id: 'ix2NA-gwQtI', title: 'Deploying to Vercel | رفع الموقع على سيرفر فيرسيل reactjs', channel: 'Mohammad Mansour', views: '11 ألف مشاهدة' },
+    'nextjs|6': { id: '4qN_0K_HUPg', title: 'كورس Next.js كامل بالعربي | تعلم Next.js من الصفر وبناء مشروع Full Stack | اكثر من 7 ساعات', channel: 'سعد السطوف - Saad Al-Sattouf', views: '5.3 ألف مشاهدة' },
+    'laravel|0': { id: 'qmvjwRbtNww', title: 'كورس شرح بي اتش بي متكامل في 6 ساعات | PHP Full Course in 6 Hours (Arabic)', channel: 'Yehia Tech يحيى تك', views: '175 ألف مشاهدة' },
+    'laravel|1': { id: 'Q4z6U23cTVc', title: 'PHP Laravel Course - Build a Blog Website | كورس تعلم لارافيل من الصفر', channel: 'Codezilla Academy', views: '215 ألف مشاهدة' },
+    'laravel|2': { id: 'anOuDOFsQ88', title: '16-  Orm eloquent , model et migrations laravel  darija', channel: 'Jamaoui Mouad', views: '21 ألف مشاهدة' },
+    'laravel|3': { id: 'vEBn461MfUM', title: 'Laravel #24 - Authentication With Sanctum Laravel 11 (Register,Login,Logout)', channel: 'Mohamed Qatish | محمد قطيش', views: '13 ألف مشاهدة' },
+    'laravel|4': { id: '9s8d0v577Ls', title: '137 - مقدمة API في Laravel 12 | إنشاء api.php بالطريقة الصحيحة لارافيل 12', channel: 'AtefSoft | Eng Atef Diab', views: '1.3 ألف مشاهدة' },
+    'laravel|5': { id: 'xkyWbN-rKzM', title: 'Laravel Unit Testing and feature testing in arabic', channel: 'يوميات مطور مواقع', views: '3.4 ألف مشاهدة' },
+    'laravel|6': { id: 'iMERbhK82vk', title: 'PHP Laravel Ecommerce Project | مشروع متجر الكترونى متكامل لارافيل', channel: 'Spicy Coding', views: '52 ألف مشاهدة' },
+    'aidev|0': { id: 'P9KkrsqpSY8', title: 'شرح Cursor AI من الصفر - أقوى أداة لكتابة أي كود برمجي بالذكاء الاصطناعي', channel: 'Loai Khalidi', views: '10 ألف مشاهدة' },
+    'aidev|1': { id: 'JFiE9zXVQvc', title: 'شرح Lovable AI من الصفر و كيفية استعماله مجانا – لوفابل 2026', channel: 'Loai Khalidi', views: '31 ألف مشاهدة' },
+    'aidev|2': { id: 'sNLbKNMa6zI', title: 'Retrieval-Augmented Generation (RAG) | شرح عربي', channel: 'Ahmad Alseirafi', views: '11 ألف مشاهدة' },
+    'aidev|3': { id: 'N35ucqBS-yE', title: 'قبل ما تنشر مشروعك! إزاي تفحص وتصلح أكواد الذكاء الاصطناعي أوتوماتيك | TestSprite', channel: 'عبداللطيف سعيد Abdellatif Said', views: '7.3 ألف مشاهدة' },
+    'aidev|4': { id: 'qGR7Uh1_tPE', title: 'البرمجة بالذكاء الأصطناعي وبشكل مجاني تماما مع Gemini Code Assist في Visual Studio Code', channel: 'التقنية من ا إلى ي A2ZTec', views: '32 ألف مشاهدة' },
+    'aidev|5': { id: 'yEP7VnVo1dk', title: 'تعلم صناعة تطبيقات الموبايل باستخدام Clauude | كورس كامل (2026)', channel: 'Syntax', views: '25 ألف مشاهدة' },
+    'claude|0': { id: 'T-5AMwyvrw4', title: 'كلود من الصفر: شرح شامل للمبرمج وغير المبرمج في ساعتين | Claude', channel: 'أكاديمية ترميز', views: '271 ألف مشاهدة' },
+    'claude|1': { id: '1OTBidv5mMw', title: 'Claude Projects: بطّلت أتنطط بين الشاتات', channel: 'Yehia Tech يحيى تك', views: '61 ألف مشاهدة' },
+    'claude|2': { id: 'HwQVZDOOIK4', title: 'دليلك الشامل لكتابة برومبت احترافي في Claude | اساسيات كلود (للمبتدئين)', channel: 'دليلك المهني', views: '19 ألف مشاهدة' },
+    'claude|3': { id: 'Vnp-xBZrWSk', title: 'العصر الجديد من الواجهة البرمجية | API New Age - MCP 🧡', channel: 'Yehia Tech يحيى تك', views: '158 ألف مشاهدة' },
+    'claude|4': { id: '6vNOQIAJr2w', title: 'Claude vs ChatGPT: If I Could Only Keep One (2027)', channel: 'The AI Productivity Coach', views: '68 ألف مشاهدة' },
+    'claude|5': { id: 'iy3h4wqyEYQ', title: 'ابنِ أول تطبيق كامل باستخدام Claude في أقل من 100 دقيقة | بدون خبرة برمجية', channel: 'Syntax', views: '87 ألف مشاهدة' },
+    'computerbasics|0': { id: 'Ht87FThvKuc', title: 'مكونات الكمبيوتر من الداخل ووظائفها 🧐 شرح عملي للمبتدئين.', channel: 'محمود ادريس | Matrix219', views: '1.3 مليون مشاهدة' },
+    'computerbasics|1': { id: '5ctLHqcW8Yc', title: 'تعلم أساسيات الكمبيوتر في فيديو واحد من الصفر | تعلم ويندوز 10 | Computer for Beginners', channel: 'إسلام سليمان - Islam Soliman', views: '215 ألف مشاهدة' },
+    'computerbasics|2': { id: 'cI97ZNYcpDk', title: 'عمل نسخة احتياطية لويندوز 11 بالتعريفات بأقل حجم ممكن وطريقة استعادتها بدون برامج بأكثر من طريقة', channel: 'احمد الجرنوسي Elgarnosy', views: '81 ألف مشاهدة' },
+    'computerbasics|3': { id: 'wmZMMcm7zWA', title: 'كورس أساسيات Command Line | تعلم التيرمنال من الصفر', channel: 'غريب الشيخ || Ghareeb Elshaikh', views: '210 ألف مشاهدة' },
+    'computerbasics|4': { id: 'jN3Rx3VyvdU', title: 'كيف يعمل الإنترنت :  خلف الكواليس : تعلم البرمجة للمبتدئين من الصفر', channel: 'OctuCode', views: '378 ألف مشاهدة' },
+    'computerbasics|5': { id: 'geQS8wLq9IA', title: 'شرح تفصيلي للفايروول - Firewall وأنواعه (جدار الحماية) بجرافيك احترافي', channel: 'IT Dose', views: '218 ألف مشاهدة' },
+    'computerbasics|6': { id: 'wQ1PFm3Zepc', title: 'طريقة تجميع و تركيب قطع الكمبيوتر خطوة بخطوة من الصفر للمبتدئين 💪🔥', channel: 'اكتشف العالم التقني - DTW4TECH', views: '96 ألف مشاهدة' },
+    'data|0': { id: '9Z5MPeyuLhg', title: 'مبادئ تحليل البيانات باستخدام إكسل (الدورة الكاملة) | Excel Data Analysis Basics (Full Course)', channel: 'Mustafa Othman', views: '313 ألف مشاهدة' },
+    'data|1': { id: '0vyXvLDHskM', title: 'تعلم SQL لتحليل البيانات من المبتدئ للاحتراف في 3 ساعات', channel: 'Mazen Analytics', views: '70 ألف مشاهدة' },
+    'data|2': { id: 'szVK9A5rcAo', title: 'الحلقه الثامنه :  Pandas in Python | شرح مكتبة Pandas لتحليل البيانات في Machine Learning للمبتدئين', channel: 'Mohamed Al Assaal - اتعلم مع العسال', views: '14 ألف مشاهدة' },
+    'data|3': { id: 'ZN-0YucK2f0', title: 'شرح برنامج power BI من البداية حتى الاحتراف', channel: 'rabie hodab', views: '485 ألف مشاهدة' },
+    'automation|0': { id: 'TzqdemwITWg', title: 'يعني إيه Automation؟ شرح الأتمتة وn8n من الصفر', channel: 'Ibrahem | AI بالعربي', views: '16 ألف مشاهدة' },
+    'automation|1': { id: 'WiwaPWF64Dg', title: 'تعلم n8n في 61 دقيقة: دليل المبتدئين الكامل', channel: 'Abd Althawabteh', views: '69 ألف مشاهدة' },
+    'automation|2': { id: '0mBxbBfRUxc', title: 'كورس n8n الكامل | تعلم الاوتوميشن في 5 ساعات (من الصفر للأحتراف)', channel: 'Mohamed Salah', views: '231 ألف مشاهدة' },
+    'automation|3': { id: '7T-ep3xplkw', title: 'أساسيات Zapier للأتمتة: وفّر وقتك وخلّي الشغل يتم تلقائيًا بدون برمجة!', channel: 'ePreneurs حسام الدين حسن', views: '62 ألف مشاهدة' },
+    'automation|4': { id: '0KxvawHQ5bM', title: 'Webhooks and REST API introduction | مقدمة عن ال Webhooks و ال APIs', channel: 'Mohamed Eraky محمد عراقي', views: '11 ألف مشاهدة' },
+    'automation|5': { id: 'KypdPnkgy1A', title: 'عيادة طبية ذكية كاملة بـ n8n + AI (مواعيد – ملفات – تنبيهات)| مشروع مجاني', channel: 'Abdulhameed Shaheen | عبد الحميد شاهين', views: '14 ألف مشاهدة' },
+    'prompt|0': { id: '2_3WuekEg4s', title: 'أساسيات هندسة أوامر الذكاء الاصطناعي - PROMPT ENGINEERING BASICS | وليد طه', channel: 'Walid Taha', views: '402 ألف مشاهدة' },
+    'prompt|1': { id: 'uta55awUxs4', title: '٤ أسرار محدش بيقولها لكتابة البرومبت زي المحترفين', channel: 'Smart Tech Arabic', views: '137 ألف مشاهدة' },
+    'prompt|2': { id: 'JI3JbE25B-Q', title: '11. Few Shot Prompting - Ollama with LangChain بالعربى', channel: 'عمرو عبداللطيف', views: '215 مشاهدة' },
+    'prompt|3': { id: 'IaJhgkCosm4', title: 'ما هي هندسة السياق (Context Engineering)؟ المهارة الأهم في 2025.', channel: 'Python Arabic Community', views: '45 ألف مشاهدة' },
+    'prompt|4': { id: '7F11Oi0khSw', title: '44 - اختبار البرومبت ومكتبة الأوامر | Prompt Testing & Library', channel: 'ومض', views: '10 مشاهدة' },
+    'prompt|5': { id: 'Ohr_Wbdlr9I', title: 'أسهل طريقة لإنشاء فيديوهات بالذكاء الاصطناعي مجانًا! تعلّم كتابة Prompt وطرق الربح من المحتوى', channel: 'Niro Asrir', views: '169 ألف مشاهدة' },
+    'prompt|6': { id: 'sW5tWARLNoI', title: 'انشاء الصور بالذكاء الاصطناعي: أفضل 300 برومبت (أمر) لـ Google Gemini | صور شبابية احترافية', channel: 'مخبر الذكاء الاصطناعي', views: '23 ألف مشاهدة' }
+  };
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var f = fs[i];
+    var ph = f.phases || [];
+    for (var j = 0; j < ph.length; j++) {
+      var vv = V[f.id + '|' + j];
+      if (vv && !ph[j].video) ph[j].video = vv;
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var CR = {
+ "english": [
+  {
+   "name": "EnglishPT",
+   "ar": true,
+   "logo": "https://yt3.googleusercontent.com/m980nFzDED8QwdQmsdBDsfvQPJYaF_vPsOnqywDD2repQ1iHbfGkWT-OHKuRnxof8zsDCmHdcQ=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@EngPT"
+    },
+    {
+     "p": "قائمة B1",
+     "u": "https://www.youtube.com/playlist?list=PLxvwHyf8kMuAmT4-dgOMf17h-2xloLlcu"
+    },
+    {
+     "p": "قائمة B2",
+     "u": "https://www.youtube.com/playlist?list=PLxvwHyf8kMuBk3Ze3N1h79tfU_WiAC3o4"
+    }
+   ],
+   "desc": "قناة عربية مقسّمة على مستويات CEFR: قوائم أكسفورد للمفردات من A1 لـC1، ومعاها قوائم للنطق والاستماع والقراءة واختبار المستوى."
+  },
+  {
+   "name": "دليلك للانجليزي",
+   "ar": true,
+   "logo": "https://yt3.googleusercontent.com/2wCor6B2oa72zMoewM_B6s7k6UYt0iPfiTrdoocJq7wGUqYGaJlTj162gWN6aFxmjAk74CPU=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@dalilk4english"
+    },
+    {
+     "p": "حروف الجر في ١٥ دقيقة",
+     "u": "https://www.youtube.com/watch?v=vrhRjekPkDA"
+    }
+   ],
+   "desc": "شرح عربي مكثّف للقواعد والمحادثة؛ فيديو حروف الجر في ١٥ دقيقة بيحل أشهر غلطة في الكلام، وعنده سلسلة تأسيس من الصفر."
+  },
+  {
+   "name": "English Speaking Course",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/uvGdipGmsGelv7oYz8KFid6RDnVChmdRIwjNzKhQZzKreKuzKSnfOk05NxpXwoJMvXw1r4y76sM=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@EnglishSpeakingCourses"
+    },
+    {
+     "p": "قائمة المحادثات الكاملة",
+     "u": "https://www.youtube.com/playlist?list=PLOCvbe7RB9fZMMtLM5IP-1oBVxjYownyc"
+    }
+   ],
+   "desc": "قائمة ٨٠١ فيديو محادثات يومية بمواقف حقيقية وترجمة، مناسبة للتدريب على الكلام والاستماع من A2 لـB2."
+  },
+  {
+   "name": "MSA (My Story Animated)",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/KsZapiJQrDwoR-jdfFfPx37_WPDP3T03P_FfNc9pJSKTWEHv6b1SA6WGPYx9whoS0LGCXjv8xQ=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@MSA.official"
+    }
+   ],
+   "desc": "قصص أنيمي متحركة بالإنجليزي بمشاهدات بالملايين؛ استماع طويل وممتع بمستوى B1–B2 من غير ما تحس إنك بتذاكر."
+  }
+ ],
+ "german": [
+  {
+   "name": "Deutsch mit Mira",
+   "ar": true,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_lygUKn1PlAadf6bvV4-IZS8edsZEk9pny0HEkPoQHVaw=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@DeutschmitMira"
+    },
+    {
+     "p": "كورس B1",
+     "u": "https://www.youtube.com/playlist?list=PLawKOZJF6P4bjm9Iq1Xm4ZWUmRrHpctyp"
+    },
+    {
+     "p": "قائمة امتحان B1",
+     "u": "https://www.youtube.com/playlist?list=PLawKOZJF6P4YZOm7VMsJGw2GHNDP5E52Y"
+    }
+   ],
+   "desc": "ألمانية بالعربي بمستويات مرتبة: كورسات A2.1 وA2.2 وB1 وB2، وكورسات استماع ونطق وكتابة، وقائمة مخصصة لامتحان B1."
+  },
+  {
+   "name": "Shehata Deutsch — الألمانية مع مستر شحاته",
+   "ar": true,
+   "logo": "https://yt3.googleusercontent.com/5ZRPvDCowoFM6dgntTu_CthkCQmXM9jxoQv-QSQImH9W7clQLo51ivzSi7j2G0QSmaokYih5hA=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@MohammadShehata-Official"
+    }
+   ],
+   "desc": "مدرس مصري بيشرح مناهج Goethe بالتفصيل وخطة مذاكرة لكل مستوى، ومعاه تحضير مباشر لامتحانات A1 وA2 وB1 وB2."
+  },
+  {
+   "name": "Easy German",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/fZh2MSYmL5x_RXsVIcbQf62vQRi6AfX7GTn8WbWhmb6MclKTn83qnya71d0JBb6ia594NHuWVg=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@EasyGerman"
+    }
+   ],
+   "desc": "مقابلات وجولات في الشارع الألماني بألماني بطيء وترجمة — أفضل تدريب استماع على الكلام الحقيقي من B1."
+  }
+ ],
+ "spanish": [
+  {
+   "name": "learn spanish with asmae",
+   "ar": true,
+   "logo": "https://yt3.googleusercontent.com/qCdK_BRTNCjEnSM6Doo9RqaGk9jbuxLbadrTPxu64QjPCxwk-NvmTvsNAfflg05BFoeGikvfbQ=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@learnspanishwithasmae"
+    },
+    {
+     "p": "المنهج الكامل بالترتيب",
+     "u": "https://www.youtube.com/playlist?list=PLRx3xAaEX9pyN8suFXKhlboJYRgw75Biv"
+    }
+   ],
+   "desc": "كورس عربي من الصفر: قواعد ونطق ومحادثة، وفي قائمة «المنهج الكامل بالترتيب» كل الدروس مرتبة تمشي عليها بالدور."
+  },
+  {
+   "name": "learn spanish — تعلم الإسبانية مع جلال",
+   "ar": true,
+   "logo": "https://yt3.googleusercontent.com/XH7h2K4XYtAGVcnm9-TQt--uBFc0OWM3Girptp0J1x3wirNc7cZM6rK4Uh5_bakzOgiTsHyBIA=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@jalal_spanish"
+    },
+    {
+     "p": "دروس الإسبانية",
+     "u": "https://www.youtube.com/playlist?list=PLO0TwC-96XbAyNtOnDyxM_zLOlKdb1yYh"
+    }
+   ],
+   "desc": "مفردات وجمل يومية بالعربي والإسباني (٢٠٠ و٣٠٠ كلمة أساسية وتصريف أفعال) — أسرع طريقة لبناء رصيد كلمات في A1–A2."
+  },
+  {
+   "name": "Dreaming Spanish",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/7lhgWliLbYOvUOKhk7FVmSxUHaEcdeonmBhXnkMPbfI8M7w3nCG-8yaMC7WEEybLxfdO83zJow=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@DreamingSpanish"
+    },
+    {
+     "p": "Superbeginner",
+     "u": "https://www.youtube.com/playlist?list=PLlpPf-YgbU7GbOHc3siOGQ5KmVSngZucl"
+    },
+    {
+     "p": "Beginner",
+     "u": "https://www.youtube.com/playlist?list=PLlpPf-YgbU7HWrrenMs3-nuhxgzyAiA-C"
+    },
+    {
+     "p": "Intermediate",
+     "u": "https://www.youtube.com/playlist?list=PLlpPf-YgbU7Gssxi9f72cZktgOb4Vpdoy"
+    }
+   ],
+   "desc": "مدخل مفهوم (comprehensible input) مقسّم رسميًا لمستويات Superbeginner وBeginner وIntermediate — استماع من غير ترجمة من أول يوم."
+  },
+  {
+   "name": "Butterfly Spanish",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_mTnjLEffXjL6P_k0TXjSFVmZbglVLdoL9A2p4DVo8hqg=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@ButterflySpanish"
+    }
+   ],
+   "desc": "شرح بالإنجليزي لأهم الأفعال والتعبيرات اليومية؛ مفيد لما تحتاج تفهم قاعدة أو فعل بسرعة في A2–B1."
+  }
+ ]
+};
+  var SRC = {
+ "english|1|1": [
+  {
+   "name": "EnglishPT — قائمة أكسفورد A1",
+   "url": "https://www.youtube.com/playlist?list=PLxvwHyf8kMuB8kqnm80IVWKIVjj79djaA"
+  },
+  {
+   "name": "EnglishPT — قائمة أكسفورد A2",
+   "url": "https://www.youtube.com/playlist?list=PLxvwHyf8kMuAocXe6weP2NB2bPsKrR7yk"
+  }
+ ],
+ "english|2|0": [
+  {
+   "name": "EnglishPT — قائمة أكسفورد B1 (٢٨ فيديو)",
+   "url": "https://www.youtube.com/playlist?list=PLxvwHyf8kMuAmT4-dgOMf17h-2xloLlcu"
+  },
+  {
+   "name": "دليلك للانجليزي — حروف الجر في ١٥ دقيقة",
+   "url": "https://www.youtube.com/watch?v=vrhRjekPkDA"
+  },
+  {
+   "name": "English Speaking Course — قائمة المحادثات الكاملة",
+   "url": "https://www.youtube.com/playlist?list=PLOCvbe7RB9fZMMtLM5IP-1oBVxjYownyc"
+  }
+ ],
+ "english|3|0": [
+  {
+   "name": "EnglishPT — قائمة أكسفورد B2 (٥٦ فيديو)",
+   "url": "https://www.youtube.com/playlist?list=PLxvwHyf8kMuBk3Ze3N1h79tfU_WiAC3o4"
+  },
+  {
+   "name": "MSA — My Story Animated",
+   "url": "https://www.youtube.com/@MSA.official"
+  }
+ ],
+ "german|1|0": [
+  {
+   "name": "Goethe-Institut — تمارين مجانية لكل المستويات",
+   "url": "https://www.goethe.de/de/spr/ueb.html"
+  },
+  {
+   "name": "Deutsch mit Mira — الألمانية للمبتدئين في ٨ دقايق",
+   "url": "https://www.youtube.com/playlist?list=PLawKOZJF6P4a_onDrFbLSEFd0hUVf-FUA"
+  }
+ ],
+ "german|2|0": [
+  {
+   "name": "Deutsch mit Mira — مستوى A2.1",
+   "url": "https://www.youtube.com/playlist?list=PLawKOZJF6P4Yx3AxEmb7wY-w-WJxuLQ5t"
+  },
+  {
+   "name": "Deutsch mit Mira — مستوى A2.2",
+   "url": "https://www.youtube.com/playlist?list=PLawKOZJF6P4Ybam8nwOiWRMIHXWCqORAt"
+  }
+ ],
+ "german|3|0": [
+  {
+   "name": "Deutsch mit Mira — مستوى B1",
+   "url": "https://www.youtube.com/playlist?list=PLawKOZJF6P4bjm9Iq1Xm4ZWUmRrHpctyp"
+  }
+ ],
+ "german|3|2": [
+  {
+   "name": "Deutsch mit Mira — كورس الاستماع",
+   "url": "https://www.youtube.com/playlist?list=PLawKOZJF6P4bJrbPkeK6B0RSYrs-W-lPa"
+  }
+ ],
+ "german|4|0": [
+  {
+   "name": "Deutsch mit Mira — إمتحان B1",
+   "url": "https://www.youtube.com/playlist?list=PLawKOZJF6P4YZOm7VMsJGw2GHNDP5E52Y"
+  }
+ ],
+ "spanish|1|0": [
+  {
+   "name": "asmae — المنهج الكامل بالترتيب",
+   "url": "https://www.youtube.com/playlist?list=PLRx3xAaEX9pyN8suFXKhlboJYRgw75Biv"
+  },
+  {
+   "name": "Dreaming Spanish — Superbeginner",
+   "url": "https://www.youtube.com/playlist?list=PLlpPf-YgbU7GbOHc3siOGQ5KmVSngZucl"
+  }
+ ],
+ "spanish|2|0": [
+  {
+   "name": "asmae — اساسيات اللغة الاسبانية",
+   "url": "https://www.youtube.com/playlist?list=PLRx3xAaEX9pxPMRYYYZ9MAds1kmtVxWYI"
+  },
+  {
+   "name": "Dreaming Spanish — Beginner",
+   "url": "https://www.youtube.com/playlist?list=PLlpPf-YgbU7HWrrenMs3-nuhxgzyAiA-C"
+  }
+ ],
+ "spanish|3|1": [
+  {
+   "name": "Dreaming Spanish — Intermediate",
+   "url": "https://www.youtube.com/playlist?list=PLlpPf-YgbU7Gssxi9f72cZktgOb4Vpdoy"
+  }
+ ],
+ "spanish|4|0": [
+  {
+   "name": "Instituto Cervantes — DELE",
+   "url": "https://examenes.cervantes.es/es/dele/que-es"
+  }
+ ]
+};
+  var TIPS = {
+ "computerbasics": [
+  "اتعلم ١٠ اختصارات كيبورد بتستعملها كل يوم (Ctrl+C/V/Z، Alt+Tab، Win+L) — بتوفر ساعات على المدى الطويل.",
+  "لما الجهاز يبطّل، افتح Task Manager الأول وشوف مين بياكل CPU أو RAM — بتحل أغلب المشاكل من غير فورمات.",
+  "خد نسخة من ملفاتك على مكانين (درايف + هارد خارجي)، واعملها قبل أي تحديث كبير مش بعده.",
+  "الفرق اللي بتحسه في السرعة بييجي من SSD ومن مساحة فاضية على C: — مش من معالج أغلى.",
+  "نضّف المروحة من التراب كل ٦ شهور، وشيل البرامج اللي بتفتح مع الويندوز — أرخص ترقية للجهاز."
+ ],
+ "programming": [
+  "اكتب الكود بإيدك ومتنسخش: النسخ بيخلي عينك تعرف الشكل والمخ ميفهمش المنطق.",
+  "لو قعدت ٢٠ دقيقة في باج، اشرحه بصوت عالي لحد — هتكتشف الغلطة وإنت بتشرح.",
+  "git من أول أسبوع، وcommit صغير برسالة بتقول إيه اللي اتغير — الرجوع لنسخة قديمة هينقذك.",
+  "اقرا رسالة الخطأ من فوق لتحت: رقم السطر ونوع الغلط بيحلوا أغلب المشكلة قبل ما تسأل حد.",
+  "قبل ما تكتب دالة جديدة، دوّر في المشروع: نص الدوال اللي هتكتبها موجودة بالفعل."
+ ],
+ "algs": [
+  "٢ لـ٣ مسائل كل يوم بمؤقت أحسن من ٢٠ مسألة يوم الجمعة.",
+  "قبل الكود: اكتب على ورقة إيه هيكل البيانات وإيه التعقيد المتوقع — بيوفر نص وقت التنفيذ.",
+  "راجع المسألة بعد يومين من غير ما تبص على الحل؛ اللي مش قادر تعيده مش متعلمه.",
+  "اربط كل نمط بمشكلة حقيقية: Hash map = عدّ التكرار في لوج، Heap = أعلى ١٠ نتايج، Two pointers = مقارنة قائمتين.",
+  "قدّر Big-O قبل ما تجرّب وقيس بعدين — الفرق بين O(n) وO(n²) بيبان عند ١٠ آلاف صف."
+ ],
+ "langs": [
+  "اتقن لغة واحدة لحد ما تعمل بيها مشروع كامل، وبعدين انتقل — التنقل بدري بيخليك بتعرف عن كل حاجة حاجة صغيرة.",
+  "المفاهيم متشابهة بين اللغات؛ ركّز على اللي بيختلف: إدارة الذاكرة، نظام الأنواع، والمكتبات.",
+  "الـdocs الرسمية بتوصلك لآخر ٤٠٪ الفيديوهات مش بتوصلهم — افتحها وإنت بتكتب مش بعد ما تخلص.",
+  "اعمل نفس المشروع الصغير (تودو أو API بسيط) بلغتين مختلفتين؛ الفرق هيبقى واضح في يوم واحد."
+ ],
+ "mobile": [
+  "اختار إطار واحد (Flutter أو React Native) وامشي عليه لحد أول تطبيق منشور، مش الاتنين بالتبادل.",
+  "جرّب على موبايل حقيقي من أول يوم — المحاكي بيخبي مشاكل الأداء والبطارية.",
+  "أول تشغيل وحجم التطبيق هما اللي بيقيّموا التجربة، مش عدد الشاشات.",
+  "خطّط لحالة أوفلاين ونت ضعيف من البداية: تحميل + رسالة خطأ واضحة + إعادة محاولة."
+ ],
+ "backend": [
+  "كل endpoint بيعدّل بيانات لازم يتحقق من الصلاحية مش بس من صحة المدخلات.",
+  "كلمات السر بـbcrypt أو argon2، ورسالة الخطأ في تسجيل الدخول واحدة («بيانات غلط») مش «الإيميل مش موجود».",
+  "migrations من أول جدول؛ التعديل اليدوي على قاعدة البيانات بيتنسى وبيكسر البيئة التانية.",
+  "log منظم فيه request id من أول يوم — من غيره تشخيص مشكلة البرودكشن بيبقى تخمين.",
+  "قبل النشر: شوف خطة الاستعلام (EXPLAIN) على أكبر جدول عندك؛ مشكلة N+1 هي أشهر سبب لبُطء الباك إند."
+ ],
+ "nextjs": [
+  "خليك Server Components افتراضيًا، و'use client' على أصغر مكوّن محتاج تفاعل مش على الصفحة كلها.",
+  "next/image وnext/font بيفرقوا في Core Web Vitals أكتر من أي تحسين CSS.",
+  "أي متغير من غير NEXT_PUBLIC_ بيتقرا على السيرفر بس — متحطش مفتاح API في الكلاينت.",
+  "افهم الكاش: fetch الافتراضي بيتخزن؛ للبيانات اللحظية قول cache: 'no-store' صريح بدل ما تستغرب نتيجة قديمة."
+ ],
+ "laravel": [
+  "with() للعلاقات دايمًا لما تعرض قائمة — بيمنع N+1 وبيوفر استعلامات كتير.",
+  "migrations وseeders = بيئة تانية في دقيقة؛ متعملش جداول بإيدك في phpMyAdmin.",
+  "validation في FormRequest والمنطق في Service، والكونترولر يفضل صغير.",
+  "في البرودكشن فعّل config:cache وroute:cache وOPcache — الفرق في زمن الاستجابة ملحوظ من أول قياس."
+ ],
+ "apidesign": [
+  "حط النسخة في المسار من أول يوم (/api/v1) — التغيير الجاي مش هيكسر العملاء.",
+  "أكواد HTTP صح: 201 للإنشاء، 401 مش مصادق، 403 مش مصرح، 422 مدخلات غلط. ممنوع 200 وجواها error.",
+  "ترقيم بالـcursor (limit + starting_after) مش offset؛ الـoffset بيبطأ وبيكرر نتايج على البيانات المتغيرة.",
+  "اكتب OpenAPI قبل الكود، وحدد rate limit وidempotency key للعمليات اللي بتنشئ أو بتدفع."
+ ],
+ "sysdesign": [
+  "ابدأ بالأرقام: كام مستخدم، كام طلب في الثانية، وحجم البيانات قد إيه — قبل أي رسمة.",
+  "ارسم أبسط نسخة (سيرفر + قاعدة بيانات) وزوّد مكوّنات بس لما رقم من الأرقام يحتاجها.",
+  "كل حل ليه تمن: الكاش بيحل السرعة وبيضيف مشكلة الاتساق — قول التمن في التصميم.",
+  "افترض إن الشبكة بتقع: timeout، retry بـbackoff، وطابور للعمليات اللي مينفعش تضيع."
+ ],
+ "devops": [
+  "لينكس والطرفية الأول — كل أداة سحابية بتقف على أساسياتهم.",
+  "كل حاجة كود: Dockerfile وworkflow وTerraform. اللي اتعمل بإيد في الكونسول هيتنسى.",
+  "CI بسيط من أول يوم: build + test + lint، حتى لو ٣ خطوات.",
+  "متخزنش أسرار في git؛ استخدم secrets أو vault حتى في المشاريع الصغيرة.",
+  "المراقبة على أعراض المستخدم (زمن استجابة، نسبة أخطاء) مش على الـCPU بس."
+ ],
+ "opensource": [
+  "أول مساهمة تكون صغيرة وحقيقية: تصحيح توثيق أو رسالة خطأ غلط — مش ميزة كبيرة.",
+  "اقرا CONTRIBUTING وطريقة التشغيل المحلي قبل ما تفتح issue أو PR.",
+  "دوّر على good first issue وhelp wanted، واقرا النقاش كله قبل ما تكتب كود.",
+  "PR صغير بيتم دمج أسرع بكتير: غيّر حاجة واحدة واشرح السبب في الوصف."
+ ],
+ "cyber": [
+  "2FA بـauthenticator مش SMS، ومدير كلمات سر — دول بيقفلوا أغلب الهجمات على الحسابات.",
+  "متشغّلش أداة على شبكة أو نظام مش بتاعك؛ الـscope المكتوب هو الفرق بين pentester ومجرم.",
+  "snapshot أو VM معزولة قبل أي اختبار — الرجوع لورا بيبقى مستحيل من غيره.",
+  "افهم الثغرة من المصدر (PortSwigger أو OWASP) قبل الأداة؛ أداة مش فاهمها بتضلّعك.",
+  "الـblue side مطلوب زي الـred: اتعلم تقرا اللوج وتلاقي السلوك الغريب."
+ ],
+ "bugbounty": [
+  "اقرا policy البرنامج كلها قبل أول طلب؛ الخروج عنها بيقفل حسابك ومش بياخد مكافأة.",
+  "ابدأ بأصول أقل ازدحامًا (subdomains قديمة، staging) بدل الـmain domain اللي عليه ألف واحد.",
+  "الـrecon نص الشغل: subfinder + httpx + أرشيف Wayback بيكشفوا مداخل محدش شافها.",
+  "التقرير الواضح (خطوات إعادة + تأثير على البيزنس + إثبات) بياخد مكافأة أعلى من ثغرة أصعب بتقرير مبهم.",
+  "متجربش تثبت الثغرة بخطوة خارج القواعد — حتى «للتأكيد بس» بتتلغي التقرير."
+ ],
+ "networks": [
+  "subnetting بإيدك (تحويل IP لـbinary) قبل أي أداة — هي أساس كل حاجة بعدها.",
+  "افهم TCP وUDP من wireshark على trafic بسيط؛ ده أسرع من ١٠ صفحات نظري.",
+  "قبل ما تقول النت واقع: ping للجيت واي، بعدين nslookup، بعدين لموقع خارجي — الترتيب بيحدد المشكلة.",
+  "الـDNS سبب نص مشاكل الشبكة: اتعلم A وAAAA وCNAME وMX وTXT.",
+  "خد backup للـconfig قبل أي تعديل على راوتر أو سويتش."
+ ],
+ "os": [
+  "اتعلم ps وtop وkill وsystemd — دي اللي بتخليك تتحكم في الجهاز مش بس تستخدمه.",
+  "صلاحيات الملفات (chmod/chown) ومبدأ أقل صلاحية: root للحاجات اللي لازم root بس.",
+  "أول مكان تدور فيه لما حاجة تفشل هو اللوج: journalctl و/var/log.",
+  "shell script بسيط (loop + شرط + pipe) بيوفر وقت كل يوم — ابدأ بأتمتة النسخ الاحتياطي.",
+  "نصّب distro في VM، اكسرها، وصلّحها — التعلّم من الفشل أسرع من أي كورس."
+ ],
+ "ctf": [
+  "ابدأ بـpicoCTF وحاول قبل ما تقرا الـwriteup، وبعدين اقراه للمقارنة.",
+  "حدد فئتك القوية (web أو crypto أو forensics) قبل مسابقة كبيرة وذاكرها بعمق.",
+  "Python للـscripting مش رفاهية: أغلب تحديات crypto وforensics محتاجة سكريبت سريع.",
+  "العب في فريق: توزيع الفئات بيرفع النتيجة، وشرح الحل لزميلك بيثبّت فهمك.",
+  "احتفظ بـcheat sheet لأوامرك وأدواتك — هتستعملها في كل مسابقة."
+ ],
+ "ai": [
+  "افهم إن الموديل بيتنبأ بالكلمة التالية — ده بيفسّر الهلوسة وبيغيّر طريقة استخدامك ليه.",
+  "استخدم API لموديل جاهز بدل تدريب من الصفر في أول مشروع؛ التكلفة والوقت مش مستاهلين.",
+  "الـevaluation أهم من الـprompt: ٢٠ لـ٣٠ حالة اختبار تقيس عليها أي تغيير.",
+  "أي مخرج بيتعرض للمستخدم محتاج تحقق وguardrail، خصوصًا في الصحة والفلوس.",
+  "اتابع docs المزوّدين الرسمية مش الترندات — المجال بيتغير كل شهرين."
+ ],
+ "ml": [
+  "شوف البيانات قبل الموديل: التوزيع، القيم الناقصة، وتسريب (leakage) من عمود مش المفروض تعرفه.",
+  "ابدأ بخط أساس بسيط (mean أو logistic)؛ لو الموديل المعقد مش أحسن منه، المشكلة في البيانات مش في الموديل.",
+  "افصل train/validation/test صح، ومتعملش tuning على الـtest أبدًا.",
+  "اختار المقياس على حسب كلفة الغلط: precision وrecall مش accuracy في الحالات غير المتوازنة.",
+  "سجّل كل تجربة (hyperparameters + النتيجة) في شيت أو MLflow؛ من غير كده هتعيد نفس التجربة."
+ ],
+ "data": [
+  "قبل أي رسمة: عدد الصفوف، أنواع الأعمدة، والقيم الفاضية والمكررة — ده بيقلب نتايج كتير.",
+  "ابدأ من السؤال والقرار اللي التحليل هيغيّره، مش من الجدول اللي في إيدك.",
+  "SQL أهم من أي أداة رسم: JOIN وGROUP BY وwindow functions هما ٨٠٪ من الشغل.",
+  "كل رقم في تقرير لازم معاه تعريفه ومصدره؛ رقم من غير تعريف بيضلل أكتر ما بيفيد.",
+  "أبسط رسمة توصل الفكرة (بار أو لاين) أحسن من إنفوجرافيك ملون مش مفهوم."
+ ],
+ "prompt": [
+  "حدد الدور والمطلوب والشكل والمثال — الوضوح بيقلل التخمين أكتر من أي «trick».",
+  "اطلب مخرج منظم (JSON أو جدول) لما تحتاج نتيجة قابلة للفحص أو للدمج في كود.",
+  "عدّل متغير واحد في المرة وقارن على نفس الحالات؛ غير كده مش هتعرف إيه اللي حسّن النتيجة.",
+  "قول صريح: «لو المعلومة مش موجودة في النص قول مش موجودة» — بيقلل الهلوسة بشكل واضح.",
+  "خزّن البرومبتات الناجحة في مكتبة بنسخة وتاريخ؛ هتحتاجها تاني."
+ ],
+ "claude": [
+  "حط المستندات الطويلة الأول والسؤال في الآخر، مع تعليمات واضحة في آخر الرسالة.",
+  "استخدم Projects وArtifacts لتنظيم السياق والملفات بدل ما تلزق كل حاجة كل مرة.",
+  "للمهام المتكررة حدد مخرج منظم (JSON أو schema) عشان تربطه بكود.",
+  "راجع الكود اللي بيطلع قبل ما تشغله؛ الموديل بيثق في افتراضاته.",
+  "راقب التوكنات والتكلفة: موديل أصغر للمهام البسيطة بيفرق في الفاتورة."
+ ],
+ "aidev": [
+  "استخدم AI في الممل (boilerplate، tests، refactor) وسيبه بعيد عن قرارات الأمان الحساسة.",
+  "راجع كل سطر: الكود بيبان صح وأحيانًا بينادي دالة مش موجودة أصلًا.",
+  "الاختبارات اكتبها أو راجعها بنفسك؛ كود من غير اختبار مش موثوق حتى لو شكله حلو.",
+  "حط README أو ملف architecture في المشروع عشان الأداة تفهم النمط وتكتب زي باقي الكود.",
+  "متبعتش أسرار أو كود خاص لخدمة AI من غير إذن."
+ ],
+ "automation": [
+  "أتمت اللي بتكرره ٣ مرات في الأسبوع، مش اللي بيحصل مرة في الشهر.",
+  "خلي الأتمتة idempotent: تشغيلها مرتين ميعملش تكرار ولا ضرر.",
+  "حط إشعار فشل؛ الأتمتة الصامتة اللي بتفشل من غير ما حد يعرف أخطر من الشغل اليدوي.",
+  "جرّب الـworkflow على بيانات تجريبية الأول وبعدين على الحقيقي.",
+  "اتعلم webhook وHTTP request node — بيغطوا أغلب حالات n8n وZapier."
+ ],
+ "seo": [
+  "استهدف كلمة ليها نية واضحة (سؤال أو شراء) مش أعلى حجم بحث.",
+  "العنوان وH1 فيهم الكلمة الأساسية بشكل طبيعي، وmeta description بيبيع الضغط.",
+  "السرعة والموبايل بيأثروا في الترتيب فعليًا: قيس Core Web Vitals مش تخمّن.",
+  "Search Console بيديك فرص جاهزة: استعلامات ليها ظهور وضغطات قليلة = صفحة محتاجة تحسين.",
+  "لينكات داخلية من صفحات قوية للصفحات الجديدة بتسرّع الفهرسة."
+ ],
+ "vibe": [
+  "اطلب ميزة واحدة في المرة بوصف واضح (الملفات، السلوك، القيود) — الطلبات الكبيرة بتطلع كود مش فاهمه.",
+  "commit قبل أي تجربة كبيرة: git هو شبكة الأمان في الشغل السريع.",
+  "اقرا الكود اللي اتولد حتى لو مش هتعدله؛ لازم تعرف إيه اللي بيشتغل في مشروعك.",
+  "جرّب الحالات الحدية بنفسك (فاضي، خطأ، بيانات كبيرة) قبل ما تقول خلص."
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var cid in CR) {
+    var cf = byId[cid];
+    if (!cf) continue;
+    cf.creators = cf.creators || [];
+    for (var a = 0; a < CR[cid].length; a++) {
+      var nc = CR[cid][a], dup = false;
+      for (var b = 0; b < cf.creators.length; b++) { if (cf.creators[b].name === nc.name) dup = true; }
+      if (!dup) cf.creators.push(nc);
+    }
+  }
+  for (var key in SRC) {
+    var kp = key.split('|');
+    var sf = byId[kp[0]]; if (!sf) continue;
+    var sph = (sf.phases || [])[+kp[1]]; if (!sph) continue;
+    var sst = (sph.steps || [])[+kp[2]]; if (!sst) continue;
+    sst.links = sst.links || [];
+    for (var s = 0; s < SRC[key].length; s++) {
+      var nl = SRC[key][s], have = false;
+      for (var l = 0; l < sst.links.length; l++) { if (sst.links[l].url === nl.url || sst.links[l].name === nl.name) have = true; }
+      if (!have) sst.links.push({ name: nl.name, url: nl.url });
+    }
+  }
+  for (var tid in TIPS) {
+    var tf = byId[tid];
+    if (!tf) continue;
+    if (tf.tips && tf.tips.length) continue;
+    tf.tips = TIPS[tid].slice();
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var B = {
+ "computerbasics": [
+  {
+   "title": "Computer Science from the Bottom Up",
+   "author": "Ian Wienand",
+   "url": "https://www.bottomupcs.com/",
+   "note": "يشرح إيه اللي بيحصل تحت الكيبورد: نظام التشغيل، الذاكرة، والملفات — بعد ما تخلص أساسيات الاستخدام.",
+   "free": true
+  },
+  {
+   "title": "Introduction to Computing — Explorations in Language, Logic, and Machines",
+   "author": "David Evans",
+   "url": "https://computingbook.org/",
+   "note": "مدخل أكاديمي مجاني بيفرق بين اللي بيعرف يستخدم الجهاز واللي فاهم إزاي بيشتغل.",
+   "free": true
+  },
+  {
+   "title": "The Missing Semester of Your CS Education",
+   "author": "MIT",
+   "url": "https://missing.csail.mit.edu/",
+   "note": "الأدوات اللي مفيش حد بيعلّمها في الكلية: الطرفية، git، والدebugging — عملي من أول محاضرة.",
+   "free": true
+  },
+  {
+   "title": "How Computers Really Work",
+   "author": "Matthew Justice",
+   "url": "https://nostarch.com/how-computers-really-work",
+   "note": "من الكهرباء للكود: بيبني الفهم من تحت لفوق. مدفوع، السعر الحالي على صفحة الناشر.",
+   "free": false
+  }
+ ],
+ "programming": [
+  {
+   "title": "Composing Programs",
+   "author": "John DeNero (UC Berkeley)",
+   "url": "https://composingprograms.com/",
+   "note": "مدخل برمجة أكاديمي مجاني بيعتمد على Python، وبيعلّم التفكير بال abstractions مش حفظ سينتاكس.",
+   "free": true
+  }
+ ],
+ "nextjs": [
+  {
+   "title": "Learn Next.js (الدورة الرسمية)",
+   "author": "Vercel",
+   "url": "https://nextjs.org/learn/",
+   "note": "الدورة الرسمية خطوة بخطوة على App Router — تبدأ بيها قبل أي كتاب تاني.",
+   "free": true
+  },
+  {
+   "title": "Next.js Docs",
+   "author": "Vercel",
+   "url": "https://nextjs.org/docs",
+   "note": "المرجع الرسمي؛ اللي بتقراه هنا بيفضل مطابق لآخر إصدار، عكس كتب الـframework اللي بتقدم.",
+   "free": true
+  },
+  {
+   "title": "React Learn",
+   "author": "React Team",
+   "url": "https://react.dev/learn",
+   "note": "Next مبني على React — من غير أساس React قوي هتحفظ أنماط مش هتفهمها.",
+   "free": true
+  },
+  {
+   "title": "Full Stack Open",
+   "author": "University of Helsinki",
+   "url": "https://fullstackopen.com/en/",
+   "note": "كورس مجاني بيغطي React وNode وAPI وtesting بمشاريع حقيقية — أقرب حاجة لشغل فعلي.",
+   "free": true
+  }
+ ],
+ "mobile": [
+  {
+   "title": "React Native — Docs",
+   "author": "Meta / React Native",
+   "url": "https://reactnative.dev/docs/getting-started",
+   "note": "المرجع الرسمي لبناء تطبيق واحد لأندرويد وiOS بـJavaScript — أسرع طريق لو خلفيتك ويب.",
+   "free": true
+  },
+  {
+   "title": "Android Basics with Compose",
+   "author": "Google",
+   "url": "https://developer.android.com/courses/android-basics-compose/course",
+   "note": "دورة جوجل الرسمية المجانية: من أول شاشة لحد تطبيق كامل بـKotlin وCompose.",
+   "free": true
+  },
+  {
+   "title": "The Swift Programming Language",
+   "author": "Apple",
+   "url": "https://docs.swift.org/swift-book/",
+   "note": "الكتاب الرسمي للغة لو اخترت طريق iOS الأصلي.",
+   "free": true
+  }
+ ],
+ "laravel": [
+  {
+   "title": "Laravel Documentation",
+   "author": "Laravel",
+   "url": "https://laravel.com/docs",
+   "note": "المرجع الرسمي، وأفضل من أي كتاب لأن Laravel بيتحدث بسرعة.",
+   "free": true
+  },
+  {
+   "title": "PHP: The Right Way",
+   "author": "Josh Lockhart وآخرون",
+   "url": "https://phptherightway.com/",
+   "note": "قبل Laravel: إزاي تكتب PHP حديثة صح (composer، PSR، أمان) بدل أنماط قديمة.",
+   "free": true
+  },
+  {
+   "title": "Laracasts",
+   "author": "Jeffrey Way",
+   "url": "https://laracasts.com/",
+   "note": "أشهر مصدر فيديو لـLaravel وPHP؛ اشتراك مدفوع بس فيه سلسلة مجانية تبدأ بيها.",
+   "free": false
+  }
+ ],
+ "apidesign": [
+  {
+   "title": "API Design Patterns",
+   "author": "JJ Geewax",
+   "url": "https://www.manning.com/books/api-design-patterns",
+   "note": "أنماط جاهزة لمشاكل التصميم الحقيقية (pagination، versioning، long-running operations). مدفوع، السعر على صفحة الناشر.",
+   "free": false
+  },
+  {
+   "title": "OpenAPI Specification",
+   "author": "OpenAPI Initiative",
+   "url": "https://spec.openapis.org/oas/latest.html",
+   "note": "المواصفة نفسها — المرجع اللي كل أدوات التوثيق والاختبار بتشتغل عليه.",
+   "free": true
+  },
+  {
+   "title": "API Improvement Proposals (AIP)",
+   "author": "Google",
+   "url": "https://google.aip.dev/",
+   "note": "قواعد تصميم API من جوجل: تسمية، ترقيم صفحات، أخطاء — مرجع عملي جاهز.",
+   "free": true
+  }
+ ],
+ "devops": [
+  {
+   "title": "The DevOps Handbook (2nd Edition)",
+   "author": "Kim, Debois, Willis & Humble",
+   "url": "https://itrevolution.com/product/the-devops-handbook-second-edition/",
+   "note": "المرجع الإداري والعملي لثقافة النشر والـCI/CD. مدفوع، السعر على صفحة الناشر.",
+   "free": false
+  },
+  {
+   "title": "Google SRE Workbook",
+   "author": "Google",
+   "url": "https://sre.google/workbook/table-of-contents/",
+   "note": "الجزء العملي بعد كتاب SRE: إزاي تطبق SLO وتقلل الحِمل التشغيلي بأمثلة.",
+   "free": true
+  },
+  {
+   "title": "Kubernetes Documentation",
+   "author": "CNCF / Kubernetes",
+   "url": "https://kubernetes.io/docs/home/",
+   "note": "المرجع الرسمي للحاويات والتنسيق — اقرا الـconcepts بالترتيب.",
+   "free": true
+  }
+ ],
+ "opensource": [
+  {
+   "title": "First Contributions",
+   "author": "Roshan Jossey",
+   "url": "https://github.com/firstcontributions/first-contributions",
+   "note": "مستودع تدريبي بتعمل فيه أول PR حقيقي في نص ساعة — أحسن من قراءة نظرية عن المساهمة.",
+   "free": true
+  }
+ ],
+ "bugbounty": [
+  {
+   "title": "PayloadsAllTheThings",
+   "author": "Swissky",
+   "url": "https://github.com/swisskyrepo/PayloadsAllTheThings",
+   "note": "مرجع payloads وbypass لكل نوع ثغرة — بتستخدمه وقت الاختبار نفسه مش للمذاكرة بس.",
+   "free": true
+  }
+ ],
+ "networks": [
+  {
+   "title": "Beej's Guide to Network Programming",
+   "author": "Brian Hall",
+   "url": "https://beej.us/guide/bgnet/",
+   "note": "sockets عملي بلغة C: أول مرة تفهم إزاي البرنامج بيتكلم على الشبكة فعليًا.",
+   "free": true
+  },
+  {
+   "title": "High Performance Browser Networking",
+   "author": "Ilya Grigorik",
+   "url": "https://hpbn.co/",
+   "note": "TCP/TLS/HTTP2 من ناحية الأداء — اللي بيفرق لما موقعك يبقى بطيء.",
+   "free": true
+  },
+  {
+   "title": "The TCP/IP Guide",
+   "author": "Charles Kozierok",
+   "url": "http://www.tcpipguide.com/free/index.htm",
+   "note": "مرجع شامل للبروتوكولات بالتفصيل، مجاني أونلاين.",
+   "free": true
+  }
+ ],
+ "os": [
+  {
+   "title": "The Linux Command Line",
+   "author": "William Shotts",
+   "url": "https://linuxcommand.org/tlcl.php",
+   "note": "أفضل كتاب مجاني للطرفية: من ls لحد scripts — تقرا جزء وتطبق على طول.",
+   "free": true
+  }
+ ],
+ "ctf": [
+  {
+   "title": "CTF Field Guide",
+   "author": "Trail of Bits",
+   "url": "https://trailofbits.github.io/ctf/",
+   "note": "دليل بيشرح فئات المسابقات وإزاي تبدأ كل فئة — مدخل منظم قبل ما تتوه في writeups.",
+   "free": true
+  }
+ ],
+ "ai": [
+  {
+   "title": "Speech and Language Processing (3rd ed. draft)",
+   "author": "Jurafsky & Martin",
+   "url": "https://web.stanford.edu/~jurafsky/slp3/",
+   "note": "المرجع الأكاديمي لمعالجة اللغة والموديلات اللغوية — مجاني كمسودة كاملة.",
+   "free": true
+  },
+  {
+   "title": "Hugging Face Course",
+   "author": "Hugging Face",
+   "url": "https://huggingface.co/learn/nlp-course",
+   "note": "تطبيق عملي على موديلات مفتوحة: fine-tuning وtokenizers وdatasets بكود جاهز.",
+   "free": true
+  }
+ ],
+ "prompt": [
+  {
+   "title": "Learn Prompting",
+   "author": "Learn Prompting",
+   "url": "https://learnprompting.org/",
+   "note": "منهج مجاني متدرج من الأساسيات للتقنيات المتقدمة، وبيعتمد على مصادر موثقة مش تخمين.",
+   "free": true
+  },
+  {
+   "title": "OpenAI Cookbook",
+   "author": "OpenAI",
+   "url": "https://cookbook.openai.com/",
+   "note": "أمثلة كود حقيقية لكل نمط برومبت — أفضل من أي «١٠ حيل».",
+   "free": true
+  },
+  {
+   "title": "Prompt engineering overview",
+   "author": "Anthropic",
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+   "note": "شرح رسمي لبنية البرومبت والمخرجات المنظمة والتحقق — مرجع المزوّد نفسه.",
+   "free": true
+  }
+ ],
+ "claude": [
+  {
+   "title": "Anthropic Cookbook",
+   "author": "Anthropic",
+   "url": "https://github.com/anthropics/anthropic-cookbook",
+   "note": "دفاتر عملية لكل حالة استخدام: tool use، تحليل مستندات، تقييم — كود بيتشغّل.",
+   "free": true
+  },
+  {
+   "title": "Model Context Protocol — Docs",
+   "author": "Anthropic / MCP",
+   "url": "https://modelcontextprotocol.io/",
+   "note": "البروتوكول اللي بيربط Claude بالأدوات والبيانات — أساس أي تكامل جدّي.",
+   "free": true
+  },
+  {
+   "title": "Anthropic Engineering",
+   "author": "Anthropic",
+   "url": "https://www.anthropic.com/engineering",
+   "note": "مقالات هندسية رسمية عن بناء أنظمة على الموديلات — محدثة أكتر من أي كتاب.",
+   "free": true
+  }
+ ],
+ "aidev": [
+  {
+   "title": "Best practices for Claude Code",
+   "author": "Anthropic",
+   "url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+   "note": "قواعد شغل واضحة مع أدوات الكود الذكي: سياق، مراجعة، حدود الثقة.",
+   "free": true
+  }
+ ],
+ "automation": [
+  {
+   "title": "Zapier Academy",
+   "author": "Zapier",
+   "url": "https://learn.zapier.com/",
+   "note": "دورات مجانية قصيرة على الأتمتة من غير كود، بمشاريع تطبيقية.",
+   "free": true
+  },
+  {
+   "title": "Make Academy",
+   "author": "Make",
+   "url": "https://academy.make.com/",
+   "note": "نفس الفكرة على Make: سيناريوهات وwebhooks وبيانات — مجاني.",
+   "free": true
+  },
+  {
+   "title": "n8n Courses",
+   "author": "n8n",
+   "url": "https://docs.n8n.io/courses/",
+   "note": "دورات رسمية على n8n من الأساسيات للـworkflows المتقدمة.",
+   "free": true
+  }
+ ],
+ "seo": [
+  {
+   "title": "SEO: The Complete Guide for Beginners",
+   "author": "Ahrefs",
+   "url": "https://ahrefs.com/seo",
+   "note": "دليل مجاني طويل ومنظم، مبني على بيانات أدوات حقيقية مش رأي.",
+   "free": true
+  },
+  {
+   "title": "Google Search Central Documentation",
+   "author": "Google",
+   "url": "https://developers.google.com/search/docs",
+   "note": "المصدر الرسمي لكل حاجة عن الفهرسة والترتيب — أي نصيحة تخالفها مش موثوقة.",
+   "free": true
+  }
+ ],
+ "vibe": [
+  {
+   "title": "12-Factor Agents",
+   "author": "HumanLayer",
+   "url": "https://github.com/humanlayer/12-factor-agents",
+   "note": "مبادئ بناء برمجيات مبنية على LLM بشكل ينفع يشتغل في البرودكشن — مش demos.",
+   "free": true
+  }
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in B) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.books = f.books || [];
+    for (var a = 0; a < B[fid].length; a++) {
+      var nb = B[fid][a], dup = false;
+      for (var b = 0; b < f.books.length; b++) {
+        if (f.books[b].url === nb.url || f.books[b].title === nb.title) dup = true;
+      }
+      if (!dup) f.books.push({ title: nb.title, author: nb.author, url: nb.url, note: nb.note, free: !!nb.free });
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var X = {"devops|1": 1, "langs|14": 1, "prompt|2": 1, "prompt|4": 1, "mobile|2": 1};
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var ph = fs[i].phases || [];
+    for (var j = 0; j < ph.length; j++) {
+      if (X[fs[i].id + '|' + j]) ph[j].video = null;
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var C = {
+ "english": [
+  {
+   "name": "IELTS",
+   "provider": "British Council / IDP / Cambridge",
+   "url": "https://ielts.org/",
+   "price": "مدفوع (رسوم امتحان)",
+   "cert": true,
+   "note": "أشهر شهادة إنجليزي للدراسة والسفر؛ النتيجة صالحة سنتين.",
+   "group": "certificate"
+  },
+  {
+   "name": "TOEFL iBT",
+   "provider": "ETS",
+   "url": "https://www.ets.org/toefl.html",
+   "price": "مدفوع (رسوم امتحان)",
+   "cert": true,
+   "note": "مطلوبة أكتر في الجامعات الأمريكية؛ امتحان كامل أونلاين.",
+   "group": "certificate"
+  },
+  {
+   "name": "Cambridge English Qualifications",
+   "provider": "Cambridge University Press & Assessment",
+   "url": "https://www.cambridgeenglish.org/",
+   "price": "مدفوع (رسوم امتحان)",
+   "cert": true,
+   "note": "B2 First وC1 Advanced — شهادات بتبقى معاك مدى الحياة مش سنتين.",
+   "group": "certificate"
+  },
+  {
+   "name": "Duolingo English Test",
+   "provider": "Duolingo",
+   "url": "https://englishtest.duolingo.com/",
+   "price": "مدفوع",
+   "cert": true,
+   "note": "امتحان أونلاين من البيت بنتيجة سريعة، ومقبول في جامعات كتير.",
+   "group": "certificate"
+  }
+ ],
+ "german": [
+  {
+   "name": "Goethe-Zertifikat (A1–C2)",
+   "provider": "Goethe-Institut",
+   "url": "https://www.goethe.de/en/spr/prf.html",
+   "price": "مدفوع (رسوم امتحان)",
+   "cert": true,
+   "note": "أهم شهادة ألماني معتمدة عالميًا، من A1 لـC2، ومطلوبة للسفر والدراسة في ألمانيا.",
+   "group": "certificate"
+  },
+  {
+   "name": "telc Deutsch B1 / B2",
+   "provider": "telc gGmbH",
+   "url": "https://www.telc.net/en.html",
+   "price": "مدفوع (رسوم امتحان)",
+   "cert": true,
+   "note": "شهادة معتمدة رسميًا في ألمانيا، ومطلوبة في Ausbildung وفيزا العمل.",
+   "group": "certificate"
+  },
+  {
+   "name": "ÖSD-Zertifikat",
+   "provider": "ÖSD",
+   "url": "https://www.osd.at/",
+   "price": "مدفوع (رسوم امتحان)",
+   "cert": true,
+   "note": "شهادة نمساوية معتمدة على نفس الإطار الأوروبي CEFR.",
+   "group": "certificate"
+  },
+  {
+   "name": "TestDaF",
+   "provider": "TestDaF-Institut",
+   "url": "https://www.testdaf.de/",
+   "price": "مدفوع (رسوم امتحان)",
+   "cert": true,
+   "note": "المطلوبة للدراسة في الجامعات الألمانية.",
+   "group": "certificate"
+  }
+ ],
+ "sport": [
+  {
+   "name": "Lifeguarding Certification",
+   "provider": "American Red Cross",
+   "url": "https://www.redcross.org/take-a-class/lifeguarding",
+   "price": "مدفوع (كورس + اختبار)",
+   "cert": true,
+   "note": "شهادة منقذ معتمدة دوليًا — شهادة حقيقية بتتاخد بكورس وإنقاذ عملي.",
+   "group": "certificate"
+  }
+ ],
+ "skills": [
+  {
+   "name": "First Aid / CPR / AED Certification",
+   "provider": "American Red Cross",
+   "url": "https://www.redcross.org/take-a-class/first-aid",
+   "price": "مدفوع (كورس + اختبار)",
+   "cert": true,
+   "note": "شهادة إسعافات أولية وإنعاش معتمدة، وصلاحيتها سنتين — أهم شهادة في مجال المهارات الحياتية.",
+   "group": "certificate"
+  }
+ ],
+ "photography": [
+  {
+   "name": "Photography Basics and Beyond: From Smartphone to DSLR",
+   "provider": "Michigan State University (Coursera)",
+   "url": "https://www.coursera.org/specializations/photography-basics",
+   "price": "مدفوع (اشتراك Coursera)",
+   "cert": true,
+   "note": "تخصص كامل بشهادة معتمدة من جامعة، من الكادر للتحرير.",
+   "group": "certificate"
+  }
+ ],
+ "writing": [
+  {
+   "name": "Creative Writing Specialization",
+   "provider": "Wesleyan University (Coursera)",
+   "url": "https://www.coursera.org/specializations/creative-writing",
+   "price": "مدفوع (اشتراك Coursera)",
+   "cert": true,
+   "note": "شهادة معتمدة من جامعة أمريكية في الكتابة الإبداعية والسرد.",
+   "group": "certificate"
+  }
+ ],
+ "aviation": [
+  {
+   "name": "IATA Training — Courses & Diplomas",
+   "provider": "IATA",
+   "url": "https://www.iata.org/en/training/courses/",
+   "price": "مدفوع",
+   "cert": true,
+   "note": "شهادات من اتحاد النقل الجوي الدولي — معترف بيها في شركات الطيران والمطارات.",
+   "group": "certificate"
+  }
+ ],
+ "freelance": [
+  {
+   "name": "Google Digital Marketing & E-commerce Certificate",
+   "provider": "Google (Coursera)",
+   "url": "https://grow.google/certificates/digital-marketing-ecommerce/",
+   "price": "مدفوع (اشتراك Coursera)",
+   "cert": true,
+   "note": "شهادة جوجل المهنية اللي بتفتح شغل فريلانس في التسويق والمتاجر.",
+   "group": "certificate"
+  },
+  {
+   "name": "HubSpot Academy Certifications",
+   "provider": "HubSpot",
+   "url": "https://academy.hubspot.com/",
+   "price": "مجاني",
+   "cert": true,
+   "note": "شهادات مجانية معتمدة في التسويق والمحتوى والمبيعات، وبتتحدث كل سنة.",
+   "group": "certificate"
+  }
+ ],
+ "prompt": [
+  {
+   "name": "Prompt Engineering Specialization",
+   "provider": "Vanderbilt University (Coursera)",
+   "url": "https://www.coursera.org/specializations/prompt-engineering",
+   "price": "مدفوع (اشتراك Coursera)",
+   "cert": true,
+   "note": "تخصص بشهادة من جامعة في هندسة البرومبت — أشمل من كورس قصير.",
+   "group": "certificate"
+  }
+ ],
+ "mobile": [
+  {
+   "name": "Meta React Native Specialization",
+   "provider": "Meta (Coursera)",
+   "url": "https://www.coursera.org/specializations/meta-react-native",
+   "price": "مدفوع (اشتراك Coursera)",
+   "cert": true,
+   "note": "شهادة من Meta في بناء تطبيق موبايل كامل بـReact Native.",
+   "group": "certificate"
+  }
+ ],
+ "os": [
+  {
+   "name": "LFCS — Linux Foundation Certified System Administrator",
+   "provider": "Linux Foundation",
+   "url": "https://training.linuxfoundation.org/certification/linux-foundation-certified-system-administrator-lfcs/",
+   "price": "مدفوع (امتحان)",
+   "cert": true,
+   "note": "شهادة أداء عملي (امتحان بمعمل حقيقي) — معترف بيها في سوق العمل.",
+   "group": "certificate"
+  },
+  {
+   "name": "CompTIA Linux+",
+   "provider": "CompTIA",
+   "url": "https://www.comptia.org/certifications/linux",
+   "price": "مدفوع (امتحان)",
+   "cert": true,
+   "note": "شهادة محايدة عن المزوّد، مطلوبة في الوظائف اللي بتشترط لينكس.",
+   "group": "certificate"
+  }
+ ],
+ "bugbounty": [
+  {
+   "name": "HTB Certified Penetration Testing Specialist (CPTS)",
+   "provider": "Hack The Box",
+   "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
+   "price": "مدفوع (امتحان عملي)",
+   "cert": true,
+   "note": "شهادة عملية بامتحان على بيئة حقيقية — من أقوى شهادات اختبار الاختراق.",
+   "group": "certificate"
+  },
+  {
+   "name": "PJPT — Practical Junior Penetration Tester",
+   "provider": "TCM Security",
+   "url": "https://certifications.tcm-sec.com/",
+   "price": "مدفوع (امتحان عملي)",
+   "cert": true,
+   "note": "شهادة عملية أرخص وأسرع من CPTS، مناسبة كأول شهادة.",
+   "group": "certificate"
+  }
+ ],
+ "nextjs": [
+  {
+   "name": "Meta Front-End Developer Professional Certificate",
+   "provider": "Meta (Coursera)",
+   "url": "https://www.coursera.org/professional-certificates/meta-front-end-developer",
+   "price": "مدفوع (اشتراك Coursera)",
+   "cert": true,
+   "note": "مفيش شهادة رسمية لـNext.js؛ دي أقرب شهادة حقيقية معتمدة بتغطي React اللي Next مبني عليه.",
+   "group": "certificate"
+  }
+ ],
+ "laravel": [
+  {
+   "name": "Zend PHP Certification",
+   "provider": "Zend / Perforce",
+   "url": "https://www.zend.com/training/php-certification",
+   "price": "مدفوع (امتحان)",
+   "cert": true,
+   "note": "شهادة PHP معتمدة من الشركة اللي بتبني اللغة نفسها — بتغطي أساس Laravel.",
+   "group": "certificate"
+  }
+ ],
+ "aidev": [
+  {
+   "name": "GitHub Certified: Copilot (GH-300)",
+   "provider": "GitHub / Microsoft",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/",
+   "price": "مدفوع (امتحان)",
+   "cert": true,
+   "note": "شهادة رسمية من GitHub في استخدام Copilot والكود المولّد — أحدث شهادة في المجال.",
+   "group": "certificate"
+  }
+ ]
+};
+  var PATCH = {"prompt": ["ChatGPT Prompt Engineering for Developers", "Building Systems with the ChatGPT API", "LangChain for LLM Application Development"]};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in C) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.courses = f.courses || [];
+    for (var a = 0; a < C[fid].length; a++) {
+      var nc = C[fid][a], dup = false;
+      for (var b = 0; b < f.courses.length; b++) {
+        if (f.courses[b].url === nc.url || f.courses[b].name === nc.name) dup = true;
+      }
+      if (!dup) f.courses.push(nc);
+    }
+  }
+  for (var pid in PATCH) {
+    var pf = byId[pid];
+    if (!pf) continue;
+    var names = PATCH[pid];
+    for (var c = 0; c < (pf.courses || []).length; c++) {
+      for (var n = 0; n < names.length; n++) {
+        if (pf.courses[c].name === names[n]) pf.courses[c].cert = true;
+      }
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var f = null;
+  for (var i = 0; i < (D.fields || []).length; i++) { if (D.fields[i].id === 'english') f = D.fields[i]; }
+  if (!f) return;
+  for (var c = 0; c < (f.courses || []).length; c++) {
+    var u = f.courses[c].url || '';
+    if (u === 'https://ielts.org/' || u === 'https://www.ets.org/toefl.html') f.courses[c].cert = true;
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var V = {
+    'graphic|0': { id: 'OOvH3bne72M', title: 'ما هي الهوية البصرية | هوية العلامة التجارية البصرية', channel: 'Saeed Designer7 | سعيد الرشيد', views: '77 ألف مشاهدة' },
+    'graphic|1': { id: '6YCVVqSfvtI', title: 'شغل بـ20 ألف جنيه عملته مجاناً! هوية بصرية كاملة بالذكاء الاصطناعي', channel: 'Amr Gaber - عمرو جابر', views: '12 ألف مشاهدة' },
+    'graphic|2': { id: '7gcFxWRuF70', title: '(عناصر التصميم) اتعلم اساسيات التصميم الجرافيك الاكاديمي ؟ المحاضره 1', channel: 'Aya Ebrahim', views: '130 ألف مشاهدة' },
+    'graphic|3': { id: 'F5dGNUy_fdM', title: 'شرح كل أدوات الإليستراتور بالتفصيل ( 87 أداة ) فى 50 دقيقة!', channel: 'Orange Square', views: '5.8 ألف مشاهدة' },
+    'graphic|4': { id: '6L1DR3UkwCs', title: '5 طرق للربح من تصميم الجرافيك حتي وانت نايم !', channel: 'عمر حسن - Omar Hasan', views: '129 ألف مشاهدة' },
+    'uiux|0': { id: 'w0x9nUB67hI', title: 'ما هو تجربة المستخدم؟ وماذا يعني سهولة الاستخدام؟ (الدرس الأول)', channel: 'Ahmad Sekmani', views: '25 ألف مشاهدة' },
+    'uiux|1': { id: '-8hP9M-EstY', title: 'كورس فيجما بالعربي للمبتدئين | الجزء الأول | Figma Crash Course 2022', channel: 'Anas Rafaat | أنس رأفت', views: '196 ألف مشاهدة' },
+    'uiux|2': { id: 'Qjw4fREOl9M', title: '14. طريقة ربط الصفحات وإنشاء بروتوتايب - Prototype  | صمم باستعمال Figma', channel: 'أصيل | uxAseel', views: '54 ألف مشاهدة' },
+    'uiux|3': { id: 'XlMCW2yN554', title: 'What is Usability Testing? | إزاي أعمل إختبار قابلية الأستخدم؟', channel: 'Cradis | كراديس', views: '6.6 ألف مشاهدة' },
+    'uiux|4': { id: 'RFTDpl5sGiQ', title: 'لو بتستخدم كانفا لازم تشوف الادوات دي | مستواك هيتغير', channel: 'Ahmed Nabil - أحمد نبيل', views: '69 ألف مشاهدة' },
+    'uiux|5': { id: 'j2t4UKDOL2s', title: 'دليلك الكامل لتعلم موقع Behance | ازاي تعمل Portfolio احترافي كمصمم 🎨', channel: 'Omar Atef', views: '25 ألف مشاهدة' },
+    'uiux|6': { id: '2ENsRKUlfqs', title: 'أدوات تصميم UI/UX جديدة لعام 2025 - كل ما تحتاجه كمصمم!', channel: 'Y7ia UIUX', views: '3.8 ألف مشاهدة' },
+    'photography|0': { id: '3vyD_3M3OgM', title: 'أساسيات التصوير للمبتدئين | Photography Basics | ورشة تصوير - الحلقة الأولى', channel: 'Walid Taha', views: '101 ألف مشاهدة' },
+    'photography|1': { id: 'DzylO8EQkZk', title: 'اعدادات كاميرا ايفون 17 برو ماكس الصح لاحتراف التصوير', channel: 'Migo Magdi I ميجو مجدي', views: '132 ألف مشاهدة' },
+    'photography|2': { id: 's0euCd2EUjk', title: 'كورس تعليم تصوير الفيديو  للمبتدئين - انا بتاع الفيديو', channel: 'CPC TV', views: '73 ألف مشاهدة' },
+    'motion|0': { id: 'fe4By61NooY', title: 'لو بتفكر تتعلم الموشن جرافيك لازم تشوف الفيديو دا الاول !✅✅', channel: 'Mohamed Ismail - محمد إسماعيل', views: '210 ألف مشاهدة' },
+    'motion|1': { id: '_s2-ihKgnQk', title: 'كورس تعلم افتر إفكت (After Effects) للمبتدئين | من الصفر إلى أول فيديو احترافي', channel: 'Fathy Art', views: '28 ألف مشاهدة' },
+    'motion|2': { id: '_uk7tbNhrlc', title: 'كورس موشن جرافيك مجاني خطوات عمل مقطع موشن جرافيك ( من البداية حتى التسليم للعميل)', channel: 'محمد شحادة - Mohammed shehada', views: '7.7 ألف مشاهدة' },
+    'editing|0': { id: 'sm51PAGPPPM', title: 'تعلم أساسيات المونتاج | بريمير من الصفر في ١٥ دقيقة !', channel: 'دروس أونلاين', views: '3.3 مليون مشاهدة' },
+    'editing|1': { id: 'TaM15eWNY6o', title: 'أفضل كورس مونتاج بريمير برو Premiere Pro للمبتدئين - دورة شاملة خطوة بخطوة | أحمد حمدي', channel: 'Ahmed Hamdy', views: '24 ألف مشاهدة' },
+    'editing|2': { id: 'pC8n15SQPgs', title: 'دليلك الكامل لتعلم المونتاج في 2025 وازاي تجيب عملاء!', channel: 'محمد عادل Muhamad Adel', views: '321 ألف مشاهدة' },
+    'photoedit|0': { id: 'yD66BBLtcM8', title: 'تعليم الفوتوشوب فى ساعتين ونصف | كورس فوتوشوب كامل', channel: 'Amr Atallah - عمرو عطاالله', views: '3.5 مليون مشاهدة' },
+    'photoedit|1': { id: '28Q4tdxWVnA', title: 'وداعاً لساعات الفوتوشوب: تعديل الصور في أقل من دقيقة مع Evoto', channel: 'TechMission', views: '885 ألف مشاهدة' },
+    'photoedit|2': { id: 'WYthBWt_kHY', title: 'تصميم الصور بالذكاء الاصطناعى مجاناً | Google Ai Studio Nano Banana', channel: 'Bassem Magdy - Media Buyer', views: '153 ألف مشاهدة' },
+    'drawing|0': { id: 'Bw3_K3WvoJ8', title: 'اتعلم الرسم من الصفر للاحتراف (كورس كامل لتعليم الرسم في فديو واحد !! )', channel: 'Art Coach-MOUSA', views: '106 ألف مشاهدة' },
+    'drawing|1': { id: 'SEOKFbqmWtA', title: 'رسم الانسان بالنسب الصحيحة بطريقة سهلة | كيفية رسم الشخصيات', channel: 'Ismail Wahid', views: '114 ألف مشاهدة' },
+    'drawing|2': { id: '72Z5XPgcJHg', title: 'أسهل طريقة لتعليم الرسم الرقمي للمبتدئين، شرح مبسط ✨️✏️', channel: 'Sam Art', views: '39 ألف مشاهدة' },
+    'art3d|0': { id: 'Vsd8z3wcXCI', title: 'تعلم بليندر في ساعة ونص | كورس بليندر للمبتدئين', channel: 'RandomFuji', views: '11 ألف مشاهدة' },
+    'art3d|1': { id: 'hbbQgkhta_Q', title: 'تصميم غرفة على بلندر بالعربي للمبتدئين p1 BLENDER TUTORIAL| ISOMETRIC living room corner 3D MODELING', channel: 'Cupcake3D', views: '58 ألف مشاهدة' },
+    'art3d|2': { id: 'Rah9lng7w9s', title: 'تعلم كيفية عمل الإعلانات في Blender || الجزء 1', channel: 'AAA Academy', views: '84 ألف مشاهدة' },
+    'music|0': { id: '4A3LUxLBplk', title: 'دروس موسيقية - الحلقة الاولى - قواعد تعلم الموسيقى الاساسية', channel: 'CASIO MUSIC MEA', views: '334 ألف مشاهدة' },
+    'music|1': { id: 'R-evcxDg-D0', title: 'شرح برنامج FL Studio من الصفر للمبتدئين - اول beat مع نيكولاس عنتر', channel: 'Nicolas Antar', views: '105 ألف مشاهدة' },
+    'music|2': { id: 'isQskxLuSp8', title: '🔥 اتعلم FL Studio من الصفر في فيديو واحد! 🎹 اصنع أول موسيقى ليك بسهولة', channel: 'كيني _ keny', views: '4.6 ألف مشاهدة' },
+    'writing|0': { id: 'Tqap1TQ_BNY', title: 'عاوز تقدم محتوى ... بس معندكش أفكار !!!', channel: 'الماركتير - د. مصطفى فتحي', views: '3.7 ألف مشاهدة' },
+    'writing|1': { id: 'hiAzxvSBsy0', title: 'أعظم طريقة في التاريخ لتحسين الخط العربي بالقلم الجاف للكبار والصغـ.ـار | جربوها وعلموها لأولادكم', channel: 'عشاق الخط العربي', views: '3.4 مليون مشاهدة' },
+    'writing|2': { id: 'QVM6RRTM2AQ', title: 'عشر خطوات لبناء جمهورك المستهدف من خلال التسويق بالمحتوى - ثابت حجازي', channel: 'الدكتور ثابت حجازي Dr. Thabit Hejazi', views: '522 ألف مشاهدة' },
+    'games|0': { id: 'iDRWiVE2zzo', title: 'كيف تبدأ طريقك في مجال تطوير الألعاب ؟ - دليل تعلم تطوير العاب للمبتدئين', channel: 'M31', views: '34 ألف مشاهدة' },
+    'games|1': { id: 'IiPTE9OEpM0', title: 'كيف تصنع أول لعبة 3D لك اليوم ! (وبالجوال ايضا !!)', channel: 'سوب | Sop', views: '898 ألف مشاهدة' },
+    'games|2': { id: 'EBe8rxvFPk0', title: 'Godot 4 Course 2026 – Complete Godot Game Development for Beginners', channel: 'Codynn', views: '12 ألف مشاهدة' },
+    'games|3': { id: 'o5HSAdbj8x8', title: 'كورس Unreal Engine 5 للمبتدئين #1 | شرح واجهة المحرك بالكامل [User Interface]', channel: 'OtlzDev', views: '2.5 ألف مشاهدة' },
+    'games|4': { id: 'lyiEpr41u-M', title: 'كيف ترفع لعبتك على موقع itch io ( باقل من 5 دقائق )🤫🔥', channel: 'Zaid_Dev', views: '21 ألف مشاهدة' },
+    'anime|0': { id: 'bKaadWUev8M', title: '8 نصائح لمن يريد تعلم رسم الأنمي | رسم الأنمي للمبتدئين', channel: 'hastrom | هيستروم', views: '38 ألف مشاهدة' },
+    'anime|1': { id: 'm0xgCSDfeBs', title: 'كيف ترسم راس انمي ✍ طريقة رسم الراس 🔥🧐 !!! #درس_السبت', channel: 'Magdi l مجدي', views: '365 ألف مشاهدة' },
+    'anime|2': { id: 'yW70rYVM2CE', title: 'رسم صفحة المانجا', channel: 'Magdi l مجدي', views: '307 ألف مشاهدة' },
+    'cooking|0': { id: 'ScrtBFqwn3w', title: 'أساسيات الطبخ مع آدم | استخدام السكين | 02 |', channel: 'Sweet Hands / الشيف عبير منسي', views: '333 ألف مشاهدة' },
+    'cooking|1': { id: '3yCHzy_DrSk', title: 'كشف طريقة شوي لحم الخروف بالطريقة التركية المشهورة [Revealing The Method of Turkish Roasted Lamb]', channel: 'Abu Julia أبو جوليا', views: '3.2 مليون مشاهدة' },
+    'fitness|0': { id: 'vrrUNi0m9YQ', title: 'تعمل ايه اول يوم في الجيم ؟', channel: 'Yusuf Ashraf', views: '552 ألف مشاهدة' },
+    'fitness|1': { id: 'gvWldBLTKS8', title: 'جدول تمارين بشكل الجسم  ثلاثة ايام او اكثر \\ تمارين البطن \\ تمارين الجزء العلوي وتمارين الجزء السفلي', channel: 'Fitness Egypt', views: '289 ألف مشاهدة' },
+    'fitness|2': { id: 'nV4aQZ8gcSI', title: 'وجبات كمال الأجسام رخاص بزااف للمبتدئين 🍌🍖🥗 شنو تقدر تاكل كل نهار', channel: 'Fouad flex', views: '165 ألف مشاهدة' },
+    'fitness|4': { id: 'mXK5_S9ZvkQ', title: 'تمرينة صدر وظهر | بنظام ارنولد سبليت', channel: 'Yusuf Ashraf', views: '197 ألف مشاهدة' },
+    'fitness|5': { id: 'K847wB8J7RM', title: 'تمرينة كتف ودراع | بنظام ارنولد سبليت', channel: 'Yusuf Ashraf', views: '269 ألف مشاهدة' },
+    'fitness|6': { id: 'LKRzV6SEDGY', title: 'تمرين ارجل كامل مع الشرح لكل الفئات', channel: 'Big Jantee', views: '871 ألف مشاهدة' },
+    'sport|0': { id: '-VKcnTPanIk', title: 'عناصر اللياقة البدنية والفرق بينهم القوة والسرعه والتحمل #رياضة  #لياقة   #fitness #sportsshorts', channel: 'دكتور محمد الطويل  mohamed eltaweel', views: '11 ألف مشاهدة' },
+    'sport|1': { id: 'ClLmT8lFmG0', title: 'كيف تبدأ  رياضة الكالستنكس  من الصفر؟.. الشقيري عنده الطريقة', channel: 'MBC1', views: '241 ألف مشاهدة' },
+    'skills|0': { id: '360G9ChTUag', title: 'أتحداك تنسى اللي قرأته | اسهل طريقة للحفظ و تقوية الذاكرة', channel: 'Saed Younes', views: '5.8 مليون مشاهدة' },
+    'skills|1': { id: '-3ib4AyS8EU', title: 'في أعماق الأدغال | أساليب البقاء | ناشونال جيوغرافيك أبوظبي', channel: 'Nat Geo Abu Dhabi', views: '6.4 مليون مشاهدة' },
+    'skills|2': { id: 'LjhRBgPghGI', title: 'تعلم الشطرنج في 6 دقائق بكل سهولة', channel: 'عالم الثقافة والمعلومات', views: '718 ألف مشاهدة' },
+    'skills|3': { id: '8oywCFqDVSg', title: 'تعليم الشطرنج من الصفر | الحلقة 1 | تعرف على القطع', channel: 'AKRAMe4e5', views: '1.5 مليون مشاهدة' },
+    'skills|4': { id: 'RCE6YBwdHqg', title: 'أفضل 6 لغات يجب تعلمها لسوق العمل في 2025', channel: 'Mohamed Omar بتاع ترجمة', views: '44 ألف مشاهدة' },
+    'skills|5': { id: 'w1oN5lUTo6U', title: 'أفضل كروت الشاشة المستعملة من 50$ ل 350$', channel: 'سنكرة SANKARA', views: '581 ألف مشاهدة' },
+    'student|0': { id: 'Q1MeRTBthME', title: 'مراجعة الوحدة الاولى تاريخ تانية بكالوريا 2027 | هتقفل الوحدة الاولى بالكامل 🔥 | الدهبي', channel: 'مستر احمد الدهبي - mr. ahmed eldahaby', views: '352 ألف مشاهدة' },
+    'student|1': { id: 'mMa5yFpGrts', title: 'مراجعة النحو والصرف لليلة الامتحان للصف الثاني الإعدادي الأزهري 2025/ 2026', channel: 'محمد الأزهري', views: '23 ألف مشاهدة' },
+    'student|2': { id: 'vLzQpkxNa5c', title: 'الكورس التأسيسي في اللغه الانجليزيه | ثانويه عامه و جميع المراحل الدراسيه| تاسيس قراءة كتابه انجليزي', channel: 'More English - Mai Magedy', views: '2.2 مليون مشاهدة' },
+    'student|3': { id: '-6CSooIL9Lw', title: 'المحاضرة التأسيسية في البرمجة والذكاء الاصطناعي | تانية بكالوريا 2027 | مستر أحمد السقا', channel: 'أ/ أحمد السقا - Mr Ahmed Elsaka', views: '121 ألف مشاهدة' },
+    'student|4': { id: '7SKWh9pr4Bo', title: 'الثقافة المالية شرح الوحدة الاولى مراجعة الشهر اكتوبر | البكالوريا المصرية 2027', channel: 'Adham Samih', views: '58 ألف مشاهدة' },
+    'student|6': { id: 'QMYVNQqEOGQ', title: 'مراجعة التحليل الكيميائي (الباب الثاني) | شرح وحل 2027  | مستر خالد صقر', channel: 'Khaled Sakr', views: '130 ألف مشاهدة' },
+    'student|7': { id: 'UMVeUL1gs9M', title: 'الاختبار الأول في الرياضيات للسنة الأولى ثانوي جميع الأفكار ببساطة مقترح بقوة 20/20', channel: 'المعلم زكرياء', views: '132 ألف مشاهدة' },
+    'student|8': { id: 'DFynRA7q-UA', title: 'أول حصة جيولوجيا 2027 | فروع الجيولوجيا ومكونات كوكب الأرض | أحياء تالته ثانوي 2027', channel: 'مستر إسلام رمضان - Mr. Islam Ramadan', views: '14 ألف مشاهدة' },
+    'student|9': { id: 'Pg4UUHoe-WU', title: 'علم الفلك للمبتدئين: رحلة مذهلة في أعماق الكون', channel: 'كتاب بودكاست', views: '4.3 ألف مشاهدة' },
+    'student|10': { id: 'jIlHaHM92S4', title: 'كيف تبحث على المنح الدراسية وتجد المنحة المناسبة لك / طريقتي بايجاد المنح', channel: 'زكريا العيثاوي', views: '103 ألف مشاهدة' },
+    'business|0': { id: '83M-lcIPIoI', title: 'مفهوم ريادة الاعمال', channel: 'محمد الهتار', views: '48 ألف مشاهدة' },
+    'business|1': { id: 'CqWhavf4tk8', title: 'ازاي تعمل خطة عمل Business Plan - جامعة فاروس', channel: 'Dr. Attia - د. عطية', views: '24 ألف مشاهدة' },
+    'business|2': { id: 'nLbi1XRVUpg', title: 'خطوات بناء مشروع ناجح يحقق دخل ممتاز في سن العشرينات | بودكاست Money Secrets', channel: 'Money Secrets Podcast', views: '169 ألف مشاهدة' },
+    'marketing|0': { id: 'm83AEoiorZs', title: 'شرح التسويق الرقمي Digital Marketing للمبتدئين', channel: 'ياسين سرجاد', views: '495 ألف مشاهدة' },
+    'marketing|1': { id: '__Xu05v69n4', title: 'كيف تتعلم التسويق الرقمي من الصفر للاحتراف؟ | خارطة طريق كاملة', channel: 'عمر كمال - Omar Kamal', views: '22 ألف مشاهدة' },
+    'marketing|2': { id: 'cF0Ctzdy_to', title: 'شرح google analytics أو تحليلات جوجل للمبتدئين بالعربية (مهم جدا)', channel: 'انطلق أونلاين', views: '77 ألف مشاهدة' },
+    'marketing|3': { id: 'R_Ees5TeDos', title: 'أنشئ منتجك الرقمي الأول وابدأ البيع في أقل من 15 دقيقة', channel: 'خالد الدسوقي | Khaled El-Desouky', views: '255 ألف مشاهدة' },
+    'freelance|0': { id: 'nUjIpFpzCMo', title: 'Freelancer Course | تسعير خدماتك | 5 طرق لتحديد أتعابك', channel: 'Abdelnasser Eldeeb', views: '17 ألف مشاهدة' },
+    'freelance|1': { id: 'hfUlsol65RY', title: 'شرح موقع خمسات للمبتدئين ٢٠٢٦ بالكامل | دليلك للعمل الحر من الألف للعميل', channel: 'Ahmed El-Sebaey I أحمد السباعي', views: '273 ألف مشاهدة' },
+    'freelance|3': { id: '8ijsxKzgROM', title: 'الـ 10 نصائح الذهبية للفريلانسرز الجدد', channel: 'دروس أونلاين', views: '3.7 مليون مشاهدة' },
+    'softskills|0': { id: 'BYHA_yGDefU', title: 'مهارات التواصل كما لم تسمعها من قبل', channel: 'Mahmoud Abo Elmagd', views: '443 ألف مشاهدة' },
+    'softskills|1': { id: 'q4M6KaMOGkU', title: 'Presentation Skills  إزاي تحسن مهاراتك في التقديم والعرض', channel: 'Honest Content محتوى صادق', views: '88 ألف مشاهدة' },
+    'softskills|2': { id: 'VpQn48MV1Js', title: 'كيف تكون مبدع في ادارة الوقت ⏰ | اول شيء لازم تبدأ فيه بحياتك', channel: 'Mohammed Alnhet', views: '6.8 مليون مشاهدة' },
+    'softskills|3': { id: 'Z34hzSQzexU', title: 'التفكير المنطقى Vs التفكر عشوائى ؟! إيه الفرق #شخبطة', channel: 'شخبطة Sha5bata', views: '94 ألف مشاهدة' },
+    'softskills|4': { id: 'fIM7x2sdiWQ', title: 'بناء الفريق والعمل الجماعي', channel: 'Ezay-ازاي', views: '20 ألف مشاهدة' },
+    'softskills|5': { id: 'ycCYwWx9ixE', title: 'كورس اقوي اسرار الذكاء العاطفي💯', channel: 'Afrah Hamdy', views: '166 ألف مشاهدة' },
+    'languages|0': { id: 'wQZW8wgsHgY', title: 'اهم لغات المستقبل', channel: 'ARAM TV - آرام تي في', views: '424 ألف مشاهدة' },
+    'languages|2': { id: '4grJise6ybo', title: 'كيف تبنى عادات تدوم ؟!  - الحلقة 3 من #العادات_الذرية - #شخبطة_من_كتاب', channel: 'شخبطة Sha5bata', views: '83 ألف مشاهدة' },
+    'languages|3': { id: '4EED1czfSBs', title: '‏5 خطوات كبيرة هتفرق معاك وهتشوف بنفسك تحسنك في التحدث باللغة الإنجليزية!', channel: 'ZAmericanEnglish', views: '377 ألف مشاهدة' },
+    'languages|4': { id: 'f70I1-FYYZE', title: 'قصص إنجليزية بطيئة | استماع بطيء من أجل الطلاقة | الطلاقة في التحدث', channel: 'I Love English Tv', views: '273 ألف مشاهدة' },
+    'linkedin|0': { id: '1hTBD_3zSSs', title: 'إزاي تعمل حساب احترافي على LinkedIn في 10 خطوات بالتفصيل ؟ #سوق_العمل #نصائح #tips #شغل #linkedin', channel: 'سوق العمل', views: '406 ألف مشاهدة' },
+    'linkedin|1': { id: 'Gt_md5iG3wA', title: 'ازاي تبني بروفايل LinkedIn احترافي بالـ AI؟ (شرح عملي من الصفر)', channel: 'Ramzy Abdelaziz رمزي عبدالعزيز', views: '24 ألف مشاهدة' },
+    'linkedin|2': { id: 'WQkuWtnwK0A', title: 'كيف تبني حضورك في "لينكدإن" | بودكاست صوت', channel: 'Mics مايكس', views: '65 ألف مشاهدة' },
+    'linkedin|3': { id: 'iK8FFmFhrGs', title: 'كيف تبحث عن وظيفة في لينكد ان  Linkedin #لينكدان   2024 - شرح موقع لينكد ان', channel: 'Hamada Saad', views: '32 ألف مشاهدة' },
+    'linkedin|4': { id: '7IPx56uhoT8', title: 'كورس عملي عن LinkedIn هيغيّر مستقبلك المهني | خالد الأحمد | الخبير مع المدير - الموسم الثالث', channel: 'Madinet Masr', views: '580 ألف مشاهدة' },
+    'linkedin|5': { id: 'ntDBmc1mD-0', title: 'كـ مهندس... إزاي تضيف مشروع على LinkedIn بطريقة تعرض شغلك باحتراف؟', channel: 'Dot Design -  دوت ديزاين', views: '1.3 ألف مشاهدة' },
+    'office|0': { id: 'GuksIteHCNM', title: 'تعلم الإكسل من البداية إلى الإحتراف مع أمثلة شاملة مع واجهة عربي', channel: 'Tareq Shareef', views: '124 ألف مشاهدة' },
+    'office|1': { id: 'r3Ym6h-ppsc', title: 'شرح الوورد word  من الصفر حتى الاحتراف : 1 :', channel: 'rabie hodab', views: '1.1 مليون مشاهدة' },
+    'office|2': { id: 'rnOaB6t3oIw', title: 'شرح جوجل درايف google drive من الهاتف كامل وبسيط', channel: 'كيف؟', views: '123 ألف مشاهدة' },
+    'office|3': { id: 'nXPH536T7dY', title: 'الفرق بين FAT32 و NTFS و exFAT | شرح كامل وأيهم الأفضل للفلاشة والهارد 🚀', channel: 'IconovaTech | مصطفى', views: '8.3 ألف مشاهدة' },
+    'islam|0': { id: 'R58mZ29CWmI', title: 'دليلك لطلب العلم الشرعي (من الصفر)', channel: 'عبدالعزيز خالد', views: '258 ألف مشاهدة' },
+    'islam|1': { id: 'PUCgkJYaZ4M', title: 'مفاجأة: كل أحكام التجويد في فيديو واحد بدون حفظ أسهل وأسرع طريقة عملية 100%', channel: 'نور وبيان _ أحمد ناصر', views: '6.1 مليون مشاهدة' },
+    'islam|2': { id: 'hDAWpWnGaQU', title: 'ما هو المنهج الصحيح في تفسير القرآن الكريم؟ - السيد صباح شبر', channel: 'فوزان البطاط', views: '29 ألف مشاهدة' },
+    'islam|3': { id: 'pwqNCZzf4kM', title: 'تعلم مصطلح الحديث بطريقة مختصرة', channel: 'ياسر سلامة - Yasser Salama', views: '187 ألف مشاهدة' },
+    'islam|4': { id: '_6fKaamlYA4', title: '(1) مقدمة علم 1 / عقيدة أهل السنة / الشيخ أدهم العاسمي', channel: 'الشيخ أدهم العاسمي', views: '75 ألف مشاهدة' },
+    'islam|5': { id: 'nSRb4-vTBXY', title: 'دروس في أصول الفقه للمبتدئين  الدرس الأول   أحمد محمد الصادق النجار', channel: 'د.أحمد محمد النجار الليبي', views: '760 ألف مشاهدة' },
+    'islam|6': { id: 'PzVUqMYsfro', title: 'السيرة النبوية | الحلقة (1) | قصة دخول الأديان السماوية إلى الجزيرة العربية | د. طارق السويدان', channel: 'د. طارق السويدان', views: '1.2 مليون مشاهدة' },
+    'islam|7': { id: 'c8Ioa-FStkA', title: 'دور اللغة العربية في فهم النصوص الشرعية', channel: 'الدكتور عبد القادر الحسين Dr. Abdulkader Al Housien', views: '2 آلاف مشاهدة' },
+    'islam|8': { id: '40dvzBWqjUA', title: 'كتب نادرة يجب أن تكون في مكتبة الباحث الشرعي', channel: 'د. وسام العظمة', views: '49 ألف مشاهدة' },
+    'islam|9': { id: 'QfDl5si6yRA', title: 'كيفية صلاة الجنازة', channel: 'قناة إيمانيات', views: '173 ألف مشاهدة' },
+    'islam|10': { id: '_brWPpALvBo', title: 'شرح تطبيقي لكيفية الصلاة | فضيلة الشيخ محمد الحسن الددو', channel: 'القناة الرسمية للشيخ محمد الحسن الددو', views: '652 ألف مشاهدة' },
+    'islam|11': { id: 'LAieCL4k868', title: '279 - حكم صلاة الكسوف أو الخسوف - عثمان الخميس', channel: 'Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس', views: '86 ألف مشاهدة' },
+    'cooking|2': { id: 'jzwqPFOEcko', title: 'طريقة تنظيم جدول الأكل الأسبوعي في 3خطواتMeal planning👌 باركة مضيع وقتك صحتك وفلوسك📝', channel: 'Cuisine Inas مطبخ ايناس', views: '12 ألف مشاهدة' },
+    'student|5': { id: 'fLhP-C1Qh-w', title: 'اقوى مراجعة ليلة امتحان الفيزياء ثانية ثانوي | جميع الافكار لي تحتاجها للعلامة الكاملة 20/20', channel: 'الأستاذ حلفاوي فارس', views: '54 ألف مشاهدة' }
+  };
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var f = fs[i];
+    var ph = f.phases || [];
+    for (var j = 0; j < ph.length; j++) {
+      var vv = V[f.id + '|' + j];
+      if (vv && !ph[j].video) ph[j].video = vv;
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var X = {
+ "prompt|6": {
+  "id": "XW0Dkr-lyPE",
+  "title": "أسهل طريقة لاستخراج البرومبت من أي صورة – نتائج مذهلة لإنشاء تصاميم بالذكاء الاصطناعي!",
+  "channel": "محمود خضر - Mahmoud Khidr",
+  "views": "8.2 ألف مشاهدة"
+ },
+ "computerbasics|5": {
+  "id": "aaro8DrkP58",
+  "title": "افضل برنامج حماية ضد الفيروسات 2026 | أنواع برامج الحماية من الفيروسات الفعالة 🔥",
+  "channel": "Hesham Taha هشام طه",
+  "views": "127 ألف مشاهدة"
+ },
+ "prompt|0": {
+  "id": "SroOUEfSDdQ",
+  "title": "هندسه الاوامر للذكاء الاصطناعى كورس كامل AI Prompt Engineering Full Course",
+  "channel": "Yosoph Ahmed | يوسف أحمد",
+  "views": "26 ألف مشاهدة"
+ },
+ "aidev|3": {
+  "id": "jrdn_A4vj1o",
+  "title": "لو بتستخدم AI في البرمجة... لازم تعرف الكلام ده",
+  "channel": "Ali Shahin",
+  "views": "23 ألف مشاهدة"
+ },
+ "data|2": {
+  "id": "KeVlGtU8Zjs",
+  "title": "Exploratory Data Analysis using Python | تحليلات سوعبانية",
+  "channel": "بالعربي Big Data",
+  "views": "48 ألف مشاهدة"
+ }
+};
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var ph = fs[i].phases || [];
+    for (var j = 0; j < ph.length; j++) {
+      var k = fs[i].id + '|' + j;
+      if (X[k]) ph[j].video = X[k];
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var CR = {
+ "computerbasics": [
+  {
+   "name": "Kevin Stratvert",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/FHaircC3fnPqOhk3M4POJQlPF2_yVnCj5W60SNbFL_zK5jzmJ5mNyFVaoLKZufC4uPo4WP8gQw=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@KevinStratvert"
+    }
+   ],
+   "desc": "شروحات عملية للويندوز والأوفيس خطوة بخطوة — أفضل حاجة تبدأ بيها بعد ما تشتري لابتوب."
+  },
+  {
+   "name": "Computerphile",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ebHMyRfch3u2UTZN1WQJDp9J5U7o38T_WnGkd2QhAIQwBgvozdaOCOnfDMtngtoHWutJvLl4i0c=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@Computerphile"
+    }
+   ],
+   "desc": "مفاهيم علوم الحاسب من أكاديميين: ليه الكمبيوتر بيشتغل من جوه، بلغة مفهومة."
+  }
+ ],
+ "algs": [
+  {
+   "name": "Abdul Bari",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_mp0uj33BBfZ18_r1ZZxHHXMrfCvrVUzMmhe8tj7BAqlQ=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@abdul_bari"
+    }
+   ],
+   "desc": "أشهر شرح للخوارزميات وهياكل البيانات: التعقيد والـsorting والـgraphs ببطء وبأمثلة على السبورة."
+  },
+  {
+   "name": "NeetCode",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/25g11wkEmSb_ZTC6M5-uMklwAHmFa9rfZN7TzS9WLsfPgXFHoLaegwKwBqqah7pPhQhSafMx=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@NeetCode"
+    }
+   ],
+   "desc": "حل مسائل LeetCode بنمط متكرر + خريطة مسار للتحضير للمقابلات."
+  },
+  {
+   "name": "Arabic Competitive Programming",
+   "ar": true,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_l6m8r8t6zF3bHJuFacQL4SEgM9eEQZNTSnLl9xQt-06Q=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@ArabicCompetitiveProgramming"
+    }
+   ],
+   "desc": "خوارزميات ومسابقات بالعربي (ICPC) — شرح عربي للمنافسات وحل المسائل."
+  }
+ ],
+ "mobile": [
+  {
+   "name": "Flutter",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_nqx_sCd8ZIeIcodS0sfeMKJ8rVTslmQHUe_udwGNH2Pg=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@flutterdev"
+    }
+   ],
+   "desc": "القناة الرسمية لـFlutter: إعلانات وإصدارات وشروحات من فريق جوجل."
+  },
+  {
+   "name": "Rivaan Ranawat",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/WwCOXN9hePiORyMtnKhPrzsX0CVYeWsTxGhDXgaGSiDe_8MQsgCjcYIN_1gq_GsMI-G6rpLa_E0=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@RivaanRanawat"
+    }
+   ],
+   "desc": "مشاريع Flutter كاملة من الصفر (Firebase وAPIs) بكود حقيقي مش شرائح."
+  }
+ ],
+ "os": [
+  {
+   "name": "Learn Linux TV",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/1hI7BZrlfAWv4-L4CrRU_pDIsSx7onO6vJKGy9n3y4PQCdxiV3BAcXKf9jx0aJNW0CvWm1ngQw=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@LearnLinuxTV"
+    }
+   ],
+   "desc": "كورسات لينكس عملية: إدارة سيرفرات، bash، وتوزيعات مختلفة — من أول أمر لحد الإدارة."
+  },
+  {
+   "name": "The Linux Experiment",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_lAKf-vZLoTI-gZUoP5Y3gbdGd07E4eDHUhTee6aOzDCnU=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@TheLinuxEXP"
+    }
+   ],
+   "desc": "أخبار ومراجعات لينكس — بيساعدك تختار التوزيعة وتفهم السوق."
+  }
+ ],
+ "bugbounty": [
+  {
+   "name": "NahamSec",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/YPzpRtPcXEbVOoC9f9h44GthBHdtDf0LWTWp7zLy3zwp8R3E0tFxaYjmzsQq0MUCfHiZzHPx=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@NahamSec"
+    }
+   ],
+   "desc": "باج باونتي عملي: جلسات recon وlive hacking مع باحثين شغالين في المجال."
+  },
+  {
+   "name": "STÖK",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_l47wT6zQtlx2NmJ0g38z4BGirGMIxOShB2sbhm5p2olKI=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@STOKfredrik"
+    }
+   ],
+   "desc": "قصص ثغرات حقيقية وإزاي الباحث وصلها — أسلوب عملي مش نظري."
+  },
+  {
+   "name": "Ahmed Eid",
+   "ar": true,
+   "logo": "https://yt3.googleusercontent.com/0X47XmX9_ENWZAMQD97cdmrbkCOVN0W3vHgnbpLcPy4FavZ7LVckTqfn2jAy-6bn8EnG5c75rw=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@ahmedeidsec"
+    }
+   ],
+   "desc": "أمن سيبراني بالعربي: أدوات وثغرات وشرح بلغة بسيطة للمبتدئين."
+  }
+ ],
+ "opensource": [
+  {
+   "name": "GitHub",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/piFr0Dgv_ejscYs1FmFYk8MAoRGzvG56eBAmZ7RVmYrX8RH1nrpZziZdG9GbQFyJyOHeNyuVPQ=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@GitHub"
+    }
+   ],
+   "desc": "القناة الرسمية لـGitHub: إرشادات المساهمة وأدوات مفتوحة المصدر وإعلانات المنصة."
+  }
+ ],
+ "nextjs": [
+  {
+   "name": "Vercel",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_mzdwl3VkFwHuALGOV7ZFk4BHZFkm_sQpt4fFyR_IOuY9Y=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@VercelHQ"
+    }
+   ],
+   "desc": "القناة الرسمية: إصدارات Next.js وشروحات النشر من الفريق اللي بيبنيه."
+  },
+  {
+   "name": "Lee Robinson",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/oDcRpUB1QqqCk94ud3WfkUjbNc4EXBryaLI261_Bw2zmWeYF3iR_2L3LlmRUXl2fT74WawWwB9Y=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@leerob"
+    }
+   ],
+   "desc": "مهندس في Vercel — شروحات Next.js وApp Router والتطبيقات الكبيرة."
+  }
+ ],
+ "laravel": [
+  {
+   "name": "Laravel",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/PTfpt7NG6STitdtR43_rNZJfT1hvUiAjYeJbGgC6ucaKSwbYOrsRqDOhfgeiibYE13diVOYE6g=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@LaravelPHP"
+    }
+   ],
+   "desc": "القناة الرسمية لـLaravel: Laracon وإعلانات الإصدارات وميزات جديدة."
+  },
+  {
+   "name": "Elzero Web School",
+   "ar": true,
+   "logo": "https://yt3.googleusercontent.com/hgXbSgOaBmqVrhsS7w6qFEmwFfNOJ-V8AnURCU3XwvyQ_RKucgYW4VcV1auLeeEDA3rjAYTuzg=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@ElzeroWebSchool"
+    }
+   ],
+   "desc": "أشهر مرجع ويب بالعربي: HTML/CSS/JS وPHP وLaravel بشرح منظم خطوة بخطوة."
+  }
+ ],
+ "aidev": [
+  {
+   "name": "GitHub",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/piFr0Dgv_ejscYs1FmFYk8MAoRGzvG56eBAmZ7RVmYrX8RH1nrpZziZdG9GbQFyJyOHeNyuVPQ=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@GitHub"
+    }
+   ],
+   "desc": "القناة الرسمية لـGitHub: Copilot وGitHub Actions وأدوات الكود المولّد."
+  },
+  {
+   "name": "AI Jason",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/86g-eIpeFGtk4pcng5YfuVcOv72Ot3x3cOuSN44ty2cJ8rqBiOHDzmP34SMpRXRQiqQOuGpJkA=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@AIJasonZ"
+    }
+   ],
+   "desc": "بناء تطبيقات حقيقية على موديلات LLM: RAG وأدوات وworkflows بكود كامل."
+  }
+ ],
+ "linkedin": [
+  {
+   "name": "LinkedIn",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/i6KNxiy3gME-BulL4WnuGkTGqHuSYF8jl1WRn0rXftcJdSYK7dHKcJ3gLAaPc-KfhmLSYPwf824=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@linkedin"
+    }
+   ],
+   "desc": "القناة الرسمية: نصائح بروفايل وبحث عن شغل من المنصة نفسها."
+  },
+  {
+   "name": "Jeff Su",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/fHDMaIjQYS0XTz17AL-iIxdfyrGJfLliAJTQmJE931P1OareLsLIvFeJDcDtI3QpkD9HLnvI7Gw=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@JeffSu"
+    }
+   ],
+   "desc": "مهارات شغل وإنتاجية وLinkedIn — نصائح قصيرة قابلة للتطبيق فورًا."
+  }
+ ],
+ "claude": [
+  {
+   "name": "Anthropic",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ux-GXUpB4PkI-qXVOpj9gGEiCkytT0Q78ka4srlxOm_Y3m1gEh5qy8Vu6vTjGSDztMT0NybtC7I=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@anthropic-ai"
+    }
+   ],
+   "desc": "القناة الرسمية لـClaude: إصدارات ومحادثات ومحاضرات عن استخدام الموديل بأمان."
+  }
+ ],
+ "prompt": [
+  {
+   "name": "OpenAI",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/MopgmVAFV9BqlzOJ-UINtmutvEPcNe5IbKMmP_4vZZo3vnJXcZGtybUBsXaEVxkmxKyGqX9R=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@OpenAI"
+    }
+   ],
+   "desc": "القناة الرسمية: شروحات الموديلات وأمثلة استخدام وبنية البرومبت."
+  },
+  {
+   "name": "Matthew Berman",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/1X83USLZjNCWy21jOEP9rhsLujx6airwI-ANVsBhWMoErFuUkbx6-tDBjM-OAaIwxDv8MoUlHUk=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@matthew_berman"
+    }
+   ],
+   "desc": "تجارب عملية على الموديلات وتقنيات prompting جديدة — بيعرض النتيجة مش الكلام النظري."
+  }
+ ],
+ "softskills": [
+  {
+   "name": "Alexander Lyon",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/QtXlJNplGP3Z4r_NSbIJIjFTbipZD7dYoZYcjq5Jr7-SrTFwvzHEQmmCozBeRUOK5vTHt--HlLw=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@alexanderlyon"
+    }
+   ],
+   "desc": "مهارات التواصل والخطابة: إزاي تتكلم في اجتماع أو مقابلة أو تعرض فكرة."
+  },
+  {
+   "name": "Ali Abdaal",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_m2xx6mCZwsyjARnkwBKJxEv0FqGxGS2NwWNkjWH__Smw=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@aliabdaal"
+    }
+   ],
+   "desc": "إنتاجية ودراسة وتنظيم وقت — مهارات ناعمة بتفرق في الشغل والدراسة."
+  }
+ ],
+ "automation": [
+  {
+   "name": "n8n",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/eO27sAgFplik_44S3VX7vNSnBUqePeLo0zIymvJ3mHU5PUOEAFu8g7kYQq3ftJbSykRpB1liJq0=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@n8n-io"
+    }
+   ],
+   "desc": "القناة الرسمية لـn8n: workflows جاهزة وأفكار أتمتة من الفريق."
+  },
+  {
+   "name": "Zapier",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_kmxr4Gm2zB3Fj45CMBgTKlmavwj7vAQaja9g5dBws_kQ=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@zapier"
+    }
+   ],
+   "desc": "القناة الرسمية: أتمتة من غير كود بين التطبيقات اللي بتستخدمها كل يوم."
+  }
+ ],
+ "teacher": [
+  {
+   "name": "معلم المعلمين — Ahmed Hamed",
+   "ar": true,
+   "logo": "https://yt3.googleusercontent.com/VFyKr6BOAyyepAeTCe7vO_5UYyUm_Qi-ijZxakREuMeAYDdxeKGrcmXOGAU-DpowJHgg4u4O1Q=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@ahmed.hamed2100"
+    }
+   ],
+   "desc": "تدريب معلمين بالعربي: إدارة الفصل وطرق شرح وتقييم — من مدرس لمعلمين."
+  },
+  {
+   "name": "Edutopia",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_lG32NWsm6iOEdmkXTxcbBZh2Vf2kUkMpUhUDfgKMAc6l0=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@edutopia"
+    }
+   ],
+   "desc": "أفكار تدريس مبنية على أبحاث من مؤسسة George Lucas — استراتيجيات جاهزة للتطبيق."
+  }
+ ],
+ "dialects": [
+  {
+   "name": "Easy Arabic",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/ytc/AIdro_nhwj9Yel0kFklAqqjHEAw-yd9P0aGjD4Bte9zYqqy90Q=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@EasyArabic"
+    }
+   ],
+   "desc": "مقابلات في الشارع العربي بمستويات مختلفة — استماع للهجة الحقيقية زي ما بتتتكلم."
+  },
+  {
+   "name": "Learn Egyptian Arabic with MIMO",
+   "ar": false,
+   "logo": "https://yt3.googleusercontent.com/HtgdFwDYAKkqN_96TX2FaHs8-qAdbQtIUEfgibgLyshtAop1MKme7l3cCvngxsTYl-FrK6hybjA=s900-c-k-c0x00ffffff-no-rj",
+   "links": [
+    {
+     "p": "يوتيوب",
+     "u": "https://www.youtube.com/@EgyptianArabicMimo"
+    }
+   ],
+   "desc": "لهجة مصرية للمبتدئين: كلمات وجمل من الحياة اليومية بالنطق."
+  }
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in CR) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.creators = f.creators || [];
+    for (var a = 0; a < CR[fid].length; a++) {
+      var nc = CR[fid][a], dup = false;
+      for (var b = 0; b < f.creators.length; b++) { if (f.creators[b].name === nc.name) dup = true; }
+      if (!dup) f.creators.push(nc);
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var V = {
+    'engineer|0': { id: 'dyW10rBWtAg', title: 'اختار تخصص إيه في الهندسة المدنية؟ #بناء #عبد_الرحمن_الشرنوبي', channel: 'Benaa Online', views: '10 ألف مشاهدة' },
+    'engineer|2': { id: 'fb8wKCvGaZA', title: 'كيفية عمل portfolio للمهندسين', channel: 'Ali Nasser', views: '10 ألف مشاهدة' },
+    'doctor|0': { id: '9y4Nc01uOKc', title: 'طريق الطبيب بعد التخرج | MRCS والسفر لبريطانيا وأمريكا وأستراليا والخليج مع د. أحمد علي', channel: 'Medicine Way', views: '31 ألف مشاهدة' },
+    'doctor|1': { id: '_9M3QOoKncI', title: 'أول حلقة من كورس أساسيات علم الأنسجة والخلايا | Basic Histology | Introduction', channel: 'Dr Hero', views: '230 ألف مشاهدة' },
+    'doctor|2': { id: 'E77mKbgezZE', title: 'مرض قرحة المعدة والاثنى عشري شرح تفصيلي للاعراض  Peptic Ulcer', channel: 'Abdullah Mazin الدكتور عبدالله مازن', views: '163 ألف مشاهدة' },
+    'doctor|3': { id: 'gxHCTTrMG5Y', title: 'ربى زدنى علما - تعرف على أقسام تخصصات الطب مع الدكتور حسام موافي', channel: 'Sada Elbalad - صدى البلد', views: '64 ألف مشاهدة' },
+    'doctor|4': { id: 'g5ho6W7OXSw', title: 'كيف تعرف التخصص اللي يناسبك مع استشاري اختيار التخصص د.ياسر بكار | بودكاست زخم', channel: 'فراغ', views: '386 ألف مشاهدة' },
+    'doctor|5': { id: 'xmtqm7S60-Y', title: 'مقدمه هامه لماده الفارماكولوجى (1) 💊 د عمرو عبدالله ☝🏻 Absorption of drug🔥', channel: 'Dr. Amr Abdallah', views: '54 ألف مشاهدة' },
+    'doctor|7': { id: 'adw5T9PWNeA', title: 'أحسن طريقة مذاكرة في كليات الطب ✨🥼|لو بتذاكر كده في كلية طبية… فأنت بتضيع وقتك❌ |  ازاي بجيب امتياز✅', channel: 'Dr. Yasin Aladl', views: '119 ألف مشاهدة' },
+    'doctor|8': { id: 'HgN7JFV1AJo', title: 'طريق الطبيب بعد التخرج تكمل في مصر و لا تسافر امريكا ✈️🇺🇸', channel: 'Dr. Amr Abdallah', views: '38 ألف مشاهدة' },
+    'doctor|9': { id: 'VVMwQN2JiuQ', title: 'بعد التخرج من طب.. إيه أفضل طريق لمستقبلك كدكتور؟ 🚀', channel: 'Medisphere', views: '29 ألف مشاهدة' },
+    'doctor|10': { id: 'r8n3AoLkB5o', title: '🔬 كيف تقرأ تحليل CBC بسهولة؟ شرح مبسط لتحليل الدم الكامل لأي شخص!', channel: 'Dr-Rahaf Abdullah', views: '20 ألف مشاهدة' },
+    'farmer|0': { id: 'BnjORWpNcxA', title: 'وثائقي | استصلاح التربة  - زراعة تنفع المناخ | وثائقية دي دبليو', channel: 'DW Documentary وثائقية دي دبليو', views: '577 ألف مشاهدة' },
+    'farmer|1': { id: 'waOR0StY4Wk', title: 'شرح إعداد الأرض للزراعة وأنواع المحاريث | أساسيات إنتاج المحاصيل', channel: 'UNV', views: '1.2 ألف مشاهدة' },
+    'farmer|2': { id: 'IN6kjDkdJkw', title: 'كيف تدير مزرعتك باحتراف؟ شرح مبسّط لكتاب الإدارة المزرعية', channel: 'الاقتصاد الممتع - Iqtisad Mumti', views: '847 مشاهدة' },
+    'employee|0': { id: 'QmyCCOva6Uw', title: 'دليل الموظف العمومي بالمغرب: كل ما لك وما عليك (حقوق وواجبات) 🇲🇦', channel: 'الرائد في الحق و القانون', views: '1.4 ألف مشاهدة' },
+    'employee|1': { id: 'n9ku5_9Yvsg', title: 'شرح بالتفصيل أنواع رخص الموظف', channel: 'Marouane Heddaji', views: '48 ألف مشاهدة' },
+    'employee|2': { id: 'GUSmzUvFF6Q', title: 'سنة أولى شغل | ازاي تشتغل موظف خدمة عملاء مع اندرو أشرف', channel: 'FORASNA', views: '145 ألف مشاهدة' },
+    'plumber|0': { id: 'J-UiL1yMWbI', title: 'الفديو رقم ١ تعليم أساسيات السباكه للمبتدئين   ٠٥٦٣٨٧٠٠٤٩', channel: 'رمضان وعالم السباكه اليوم فوزي', views: '233 ألف مشاهدة' },
+    'plumber|1': { id: '4c-6baVTrrI', title: 'تعلم بنفسك | كل شيء فى اعمال السباكة | افكار لم تراه من قبل | سلبس عربى ( حلقة 2 )', channel: 'الجديد اليوم لاعمال السباكه', views: '107 ألف مشاهدة' },
+    'plumber|2': { id: '-YVde9D8DxA', title: '#إجراءات وإحتياطات السلامه في أعمال السباكه #الموضوع الثاني فى المهارات المهنية الترم الثانى', channel: 'ميس دعاء شاهين', views: '2.7 ألف مشاهدة' },
+    'carpenter|0': { id: '3zWtsVsfZcM', title: 'النجارة للمبتدأين كيف تكون صنايعى مقطع وأهم ميزة للمقطع السحاب', channel: 'أسرار فن النجارة', views: '12 ألف مشاهدة' },
+    'carpenter|1': { id: 'A247e-r6sPc', title: 'اشق شغلانه في العالم نجار المسلح', channel: '‫احمد عبد الله Abdalla ‬‏Ahmed', views: '8.6 ألف مشاهدة' },
+    'merchant|0': { id: 'L9OTTub8V5Y', title: 'مبادئ المحاسبه م/7     حساب المتاجره   الأول تجاري', channel: 'الاستاذ عماد الشحماني', views: '4.7 ألف مشاهدة' },
+    'merchant|1': { id: '4Tub-FygLX4', title: 'كيف تعمل جرد ناجح في نظام التاجر ؟ نصائح ذهبية وشرح كامل على النظام', channel: 'شركة ابداع سوفت', views: '2.2 ألف مشاهدة' },
+    'merchant|2': { id: 'loGAyJTbu88', title: 'افضل نظام لإدارة المال - كفيل بتغيير حياتك - دوباميكافين', channel: 'دوباميكافين Dupamicaffeine', views: '5.4 مليون مشاهدة' },
+    'law|0': { id: 'J87iOhonmw4', title: 'الموضوع الخامس : مصادر القانون (ملخص بسيط مع شرح مفصل لكل مصدر)', channel: 'العلم بين يديك', views: '172 ألف مشاهدة' },
+    'law|1': { id: 'O1HR_wcIpKM', title: '«أساسيات عمل المحامي» في محاضرة بمعهد محاماة القاهرة الكبرى', channel: 'نقابة المحامين المصرية', views: '74 ألف مشاهدة' },
+    'law|2': { id: 'hXC5HaHMMfY', title: 'تخطيط المسار المهني لطلبة الشريعة و القانون.', channel: 'قناة الدكتور أصيل الجعيد لمراجعات الكتب القانونية', views: '636 مشاهدة' },
+    'aviation|0': { id: 'wuc-4mcuFpo', title: 'أسرار الطيران , كيف تطير الطائرة', channel: 'MUSTAWA', views: '49 ألف مشاهدة' },
+    'aviation|1': { id: 'tN7W1XMs_4s', title: 'كيف تصبح طيار / اختيار الاكادمية/ نوع الرخصة/ كيفية التعيين', channel: 'Ali Jabbar', views: '95 ألف مشاهدة' },
+    'aviation|2': { id: '3qwfAtpx6uQ', title: 'Fluggerätmechaniker/in مهنة ميكانيكي طائرات/ راتب​ الآوسبيلدونغ مدة​ التدريب المهني', channel: 'Abdi Fettah', views: '33 ألف مشاهدة' },
+    'tailoring|0': { id: '1ljxwqfb9YY', title: 'اخذ المقاسات في الخياطة | ورسم الباترون الاساسي بطريقة سهله للمبتدئين | باترون الكورساج الأساسي', channel: 'الخياطة SEWING', views: '351 ألف مشاهدة' },
+    'tailoring|1': { id: '4Bq6bLh7IQY', title: 'تعليم الخياطة من البدايه للمبتدئين الدرس الاول', channel: 'مع بعض نتعلم الخياطه والتفصيل', views: '482 ألف مشاهدة' },
+    'tailoring|2': { id: 'EmdYIOl-3HY', title: 'تصميم الازياء - ما هو تصميم الازياء؟', channel: 'إدراك للتعليم الإلكتروني', views: '207 ألف مشاهدة' },
+    'fitpro|1': { id: '_tAdeMxBl0I', title: 'UNIT9: ISSA fitness nutrition  شرح بالعربي', channel: 'ISSArabic Personal Trainer Courses', views: '2.1 ألف مشاهدة' },
+    'fitpro|2': { id: 'QHJ2LPajXhQ', title: 'ISSA / NASM / AFPA / ACE / حقيقة شهادات التدريب و التغذية المعتمدة', channel: 'EvolveFitness', views: '65 ألف مشاهدة' },
+    'teacher|0': { id: 'rX6zVBLJgVI', title: 'أفضل استراتيجيات التدريس الحديثة - أكاديمية التدريس', channel: 'أكاديمية التدريس Teaching Academy', views: '444 ألف مشاهدة' },
+    'teacher|1': { id: 'zg4NBtrlTWY', title: 'طريقة تحضير الدرس على دفتر التحضير وفق النموذج الحديث... المعلم عبدالله الشيخ', channel: 'المعلم: عبدالله الشيخ', views: '20 ألف مشاهدة' },
+    'teacher|2': { id: 'ym13tSQcN7s', title: 'أدوات المعلم الرقمي: 15 أداة رقمية مجانية على كل معلم التعرف إليها (مع الشرح)', channel: 'Suha Aljamal', views: '30 ألف مشاهدة' },
+    'teacher|3': { id: 'WYGPKRVVa9o', title: 'التطوير المهني للمعلمين | ادخال الدورات في نظام فارس', channel: 'POWER IT', views: '96 ألف مشاهدة' },
+    'eng-civil|0': { id: 'pyJgNxPQ5rg', title: 'اساسيات الاستاتيكا لطلبة اعدادى هندسة (المتجهات - Vectors) -   الجزء الاول', channel: 'King of the Vectors', views: '116 ألف مشاهدة' },
+    'eng-civil|2': { id: 'Ktj3Lj4YxNo', title: 'الدرس الأول :"دراسة الأرضية" : الهيكلة الجيولوجية وميكانيك التربة مادة الهندسة المدنية سنة 2 ثانوي.', channel: 'منصة بن ثابت التعليمية 🎓', views: '9.1 ألف مشاهدة' },
+    'eng-civil|3': { id: 'LdOn3dhzV-4', title: 'التنفيذ أساس هندسة التشييد #عبد_الرحمن_الشرنوبي #benaa_academy', channel: 'Benaa Online', views: '1.1 ألف مشاهدة' },
+    'eng-mech|0': { id: 'cxVDF17tBwo', title: 'تقوية مادة إنتقال حرارة - ميد (ج1) - Conduction', channel: 'لجنة الميكانيك', views: '38 ألف مشاهدة' },
+    'eng-mech|2': { id: '8wz5MLg0lEU', title: 'الهندسة الميكانيكية - Mechanical Engineering', channel: 'KFUPM', views: '53 ألف مشاهدة' },
+    'eng-mech|3': { id: 'WuYrgTdppxE', title: 'ادوات و عمليات التشغيل لكل من  (المخارط ، المفارز ، المثاقب) ومراحل الحدادة بالقالب و القولبة بالرمل', channel: 'دروس الهندسة الميكانيكية', views: '16 ألف مشاهدة' },
+    'eng-elec|0': { id: 'plEi-XvqhAs', title: 'Electricity Basics Simply  -  شرح أساسيات الكهرباء ببساطة', channel: 'Biomedical Tablets أجهزة طبية بالعربي', views: '234 ألف مشاهدة' },
+    'eng-elec|1': { id: 'Lh6Py8Q6pMo', title: '🎓قسم هندسة تقنيات القدرة الكهربائية ⚡️ومجالات التعيين والعمل الوظيفي | كل ما يخص القسم', channel: 'Smart Gate | الدكــتور عــــلي', views: '52 ألف مشاهدة' },
+    'eng-elec|2': { id: 'l3niDDQTEzQ', title: 'Substation Automation Systems |  افهم أتمتة المحطات (SAS)  كيف تعمل شبكات الكهرباء', channel: 'Hossam Embaby', views: '35 ألف مشاهدة' },
+    'eng-elec|3': { id: 'EklGKsZJ5WQ', title: 'شرح OSHA والسلامة الكهربائية | أهم قواعد Safety لمهندس الكهرباء في الموقع', channel: 'Ramzy Mohamed', views: '764 مشاهدة' },
+    'eng-chem|0': { id: 'QUpOH4B02v4', title: 'المحاضرة الأولى | دورة العمليات الكيميائية introduction | من دبلومة الهندسة الكيميائية الشاملة', channel: 'الأكاديمية العربية للهندسة', views: '17 ألف مشاهدة' },
+    'eng-chem|1': { id: 'ThaXqSFc4LQ', title: 'مادة إنتقال الحرارة والكتلة ((المحاضرة الأولى))', channel: 'جامعة مروي التكنولوجية', views: '3.1 ألف مشاهدة' },
+    'eng-chem|2': { id: 'iYdsuReLexs', title: 'مبادئ الهندسه الكيميائيه |تحويل الوحدات ch 1', channel: 'حسين مرتضى', views: '2.2 ألف مشاهدة' },
+    'eng-arch|0': { id: 'm0T49z_RhwI', title: 'كلشي تحتاج تعرفه عن الهندسة المعمارية و التصميم الداخلي', channel: 'الأستاذ مصطفى الحافظ', views: '36 ألف مشاهدة' },
+    'eng-arch|1': { id: 'N6fadxTRTBY', title: 'الهندسة المعمارية: مهنة تُبنى على العزلة والإلهام | بودكاست مناقشة', channel: 'إذاعة مختلف', views: '71 ألف مشاهدة' },
+    'eng-arch|2': { id: 'SdJ27e5oZcw', title: 'المعمارجي_ عماره البيئه', channel: 'المعمارجي', views: '4.4 ألف مشاهدة' },
+    'eng-arch|3': { id: 'VhCTxj51kWU', title: 'نصائح لعمل بورتفوليو احترافي للمعماريين  || Architecture Portfolio', channel: 'ArchKhanah', views: '18 ألف مشاهدة' },
+    'eng-ind|0': { id: '8HqSmeIn3RA', title: '(1) ما هي بحوث العمليات ... (1) Operation Reseach', channel: 'Abderrazaq Bani Hani', views: '3.4 ألف مشاهدة' },
+    'eng-ind|1': { id: 'x87VRQSKNWg', title: 'ما هي الهندسة الصناعية وما مستقبل خريجيها وما هي رواتبهم ومجالات عملهم ؟', channel: 'أنا مهندس I am an Engineer', views: '89 ألف مشاهدة' },
+    'eng-ind|3': { id: 'bw8Dvy0Mej0', title: '(فيديو الهندسة الصناعية، جامعة قطر( فيلم ترويجي', channel: 'Qatar University Young Scientists Center', views: '949 مشاهدة' },
+    'eng-mecha|0': { id: 'U7qaTmkjgMg', title: 'اي هو قسم الميكاترونكس؟', channel: 'Technologists gang - عصابة التكنولوجيين', views: '4.5 ألف مشاهدة' },
+    'eng-mecha|1': { id: '2-X_vw7ZWfY', title: 'Intro to Mechatronics Systems شرح | Intro to Sensors & Sensors Specification', channel: 'MechaCourses', views: '1.4 ألف مشاهدة' },
+    'eng-mecha|2': { id: 'WwWTjQRpMSw', title: 'دورة الالكترونيات العملية :: 100- المجسات والمشغلات Sensors & Actuators', channel: 'Walid Issa', views: '123 ألف مشاهدة' },
+    'eng-aero|0': { id: '6k3wUJXGpfY', title: 'إزاي تبقي مهندس طيران؟ ... التدريبات وتخصصات هندسة المؤهلة', channel: 'طيران بالعربي', views: '52 ألف مشاهدة' },
+    'eng-aero|1': { id: 'TJlMr9tcBcM', title: 'هندسة الطيران والفضاء - Aerospace Engineering', channel: 'KFUPM', views: '56 ألف مشاهدة' },
+    'eng-aero|2': { id: 'vxac7qQI6rs', title: 'بتدرس إيه في علوم فلك وفي هندسة فضاء! إزاي أختار مابينهم #علوم_الفلك #هندسة_الفضاء', channel: 'Loay Gouda', views: '2.2 ألف مشاهدة' },
+    'eng-aero|3': { id: 'SRGB08RspuE', title: 'هندسة الطائرات المسيرة تخصص جديد وفرص واعدة للشباب | د. عامر الزبيدي | بودكاست منارة', channel: 'منارة MANARA', views: '3 آلاف مشاهدة' },
+    'eng-petr|0': { id: '06QzXPKTpO0', title: 'درس 1 | تكون الأرض ومعرفة الزمن الجيولوجي للصخور الرسوبية', channel: 'أكاديمية البترول الدولية', views: '1.3 ألف مشاهدة' },
+    'eng-petr|1': { id: 'us7YF-1GY8M', title: 'هندسة البترول - Petroleum Engineering', channel: 'KFUPM', views: '57 ألف مشاهدة' },
+    'eng-petr|2': { id: 'wt1ph4NNba4', title: 'هندسة بترول وتعدين || كلية الدولارات', channel: 'EdugramEg', views: '5.7 ألف مشاهدة' },
+    'eng-env|0': { id: 'WfdrsguZyOw', title: 'دورة معالجة و تحلية المياه - المعالجة الكيميائية و البيولوجية', channel: 'الأكاديمية العربية للهندسة', views: '9.6 ألف مشاهدة' },
+    'eng-env|1': { id: 'odywWdgl3A8', title: 'معالجة مياة الصرف الصحي - Wastewater Treatment', channel: 'المقررات المفتوحة - Open Courses', views: '255 ألف مشاهدة' },
+    'eng-env|2': { id: 'XcHYCrjBfuA', title: 'فيديو تعريفي لأفضل شرح للهندسه البيئيه وآلية دراستها 🔥| Efficiency', channel: 'Efficiency - Eng. Anas Al-Zo\'bi', views: '11 ألف مشاهدة' },
+    'eng-bio|0': { id: 'fpIhbl-ss0Q', title: 'تخصص الهندسة الطبية الحيوية | طبيب المهندسين', channel: 'بوصلة التخصّص', views: '21 ألف مشاهدة' },
+    'eng-bio|1': { id: 'kfcFpPF2UUk', title: 'ما علاقة الهندسة الطبية الحيوية بمجالي هندسة  الكهرباء والإلكترونيات؟ مجال السلامة الطبية وفرص العمل', channel: 'الهندسة الطبية الحيوية بالعربي', views: '755 مشاهدة' },
+    'eng-bio|2': { id: '8gzvi8x8NYg', title: 'قبل أن تدرس هندسة الطب الحيوي - إليك نصائح حول هذا التخصص', channel: 'قناة المهرية الفضائية', views: '26 ألف مشاهدة' },
+    'eng-bio|3': { id: 'fMx4yxh1JwY', title: 'الهندسة الطبية 🔬 | أ إياد أتاسي 👤 | التخصصات الجامعية مع لبيب 🎓', channel: 'منصة لبيب | Labib Platform', views: '12 ألف مشاهدة' },
+    'eng-mat|0': { id: 'pKgPrtnvGPk', title: '7.0 Fundamentals of Materials Science: Mechanical Testing & Properties | شرح هندسة و علوم المواد', channel: 'Innovate Academy', views: '20 ألف مشاهدة' },
+    'eng-mat|1': { id: '_E7ZiUtroTk', title: 'ما هي المعالجه الحرارية؟ heat treatment', channel: 'ali fathel-bab ali قناة المهندس للتعلم والافادة', views: '1.4 ألف مشاهدة' },
+    'med-internal|0': { id: 'zdUDylgIteg', title: 'أفضل وأمتع شرح لمادة الفسيولوجي سنة أولي معهد || Physiology', channel: 'Medology - الطب ببساطة', views: '3.4 ألف مشاهدة' },
+    'med-internal|1': { id: 'qnONlLRvMFA', title: 'أبرز الأمراض الباطنية الشائعة مع أخصائي الباطني د. سمير السرطاوي', channel: 'فضائية النجاح An-Najah Nbc', views: '27 ألف مشاهدة' },
+    'med-internal|2': { id: 'g0CflW2CVbo', title: 'شرح تفصيلي لمادة الباطنة للدكتور عبدالرؤوف عبداللطيف', channel: 'Edah Learning Platform', views: '15 ألف مشاهدة' },
+    'med-surg|0': { id: '8XA5RZDC5Zc', title: 'كورس الجراحة العامة | Wounds surgery', channel: 'Dr Osama Maghraby', views: '13 ألف مشاهدة' },
+    'med-surg|1': { id: 'b5VtChVFbM8', title: 'Dr.Aly Hassib - Clinical Surgery - Part 1 - History Taking & Swelling Sheet', channel: 'Ali Gamal', views: '53 ألف مشاهدة' },
+    'med-surg|2': { id: 'DlEpbDdNzX0', title: 'كورس الجراحة العامة المبسط | SHOCK', channel: 'Dr Osama Maghraby', views: '4.5 ألف مشاهدة' },
+    'med-peds|0': { id: 'Oou4Yxeo1oA', title: 'مقياس نمو الطفل / د.كمال الأخضر', channel: 'د.كمال الأخضر', views: '135 ألف مشاهدة' },
+    'med-peds|1': { id: '-idotOZ6sqE', title: 'Approach to respiratory problems in children | أمراض الجهاز التنفسي عند الأطفال', channel: 'Dr.Abdulaziz | د.عبدالعزيز', views: '12 ألف مشاهدة' },
+    'med-peds|2': { id: '1u03Kk_HtDQ', title: 'اساسيات الحضانات | (2) إزاي نقيم حالة الطفل حديث الولادة باستخدام APGAR Score؟ 👶🩺', channel: 'إيجي نيرسولوجي - EgyNursology', views: '45 ألف مشاهدة' },
+    'med-obgyn|0': { id: 'QDeQ0KcYNGI', title: 'إزاى تعرفى بداية التبويض ؟', channel: 'Dr. Ahmed Ezzat د. أحمد عزت', views: '1.5 مليون مشاهدة' },
+    'med-obgyn|1': { id: 'vBt0xw9oDKk', title: 'ادق طريقة لحساب الحمل - عمر الجنين وموعد الولادة في جدول', channel: 'Dr. Mohammed Ismail', views: '377 ألف مشاهدة' },
+    'med-obgyn|2': { id: 'n5VYEK6wgbA', title: 'راوند النسا و التوليد الرايق | نصايح لكلية الطب 🏩 Gynaecology and obstetrics', channel: 'Dr. Mostafa Elkhwaas - د. مصطفى الخواص', views: '23 ألف مشاهدة' },
+    'med-ortho|0': { id: 'uvEu1Gg6QEc', title: 'General anatomy-Bones chapter (skeletal system ) محاضرة تشريح العظام لكل الكليات الطبية', channel: 'DrHossamEissa', views: '642 ألف مشاهدة' },
+    'med-ortho|1': { id: 'uzNJB8z4pIg', title: 'مراحل التئام الكسر', channel: 'د. محمد الاجوه - Dr. Mohamad Alajoua', views: '716 ألف مشاهدة' },
+    'med-ortho|2': { id: 'CeD8TzAeeB8', title: 'Orthopedic in Arabic 40  ( Injuries of cruciate ligaments ) , by Dr.Wahdan', channel: 'Learn with Dr. Wahdan 2', views: '51 ألف مشاهدة' },
+    'med-eye-ent|0': { id: '3vgCQG6UDHU', title: 'ضياء العوضي و شرح مفصل للعين و النظر', channel: 'Altayebat System', views: '1.9 ألف مشاهدة' },
+    'med-eye-ent|1': { id: 'SG5hLcgYgLg', title: 'ليه في دكاترة تخصص أنف وأذن وحنجرة؟ اشمعنى التلاتة دول وليه مش الراس كلها؟', channel: 'أسئلة نص الليل', views: '140 ألف مشاهدة' },
+    'med-eye-ent|2': { id: 'pXqXkxkLMFA', title: 'شرح عملي الأنف والأذن والحنجرة 1.ear examination', channel: 'Dr. AlSayed Abdulmageed', views: '9.3 ألف مشاهدة' },
+    'med-neuro-psych|0': { id: '3Gru5rbv95s', title: 'CNS examination / كيف تفحص حالة مخ وأعصاب', channel: 'طبيب الباطنة العامة', views: '247 ألف مشاهدة' },
+    'med-neuro-psych|1': { id: '_74Ish9cfro', title: 'الأمراض العصبية - الدكتور نادر نسطة | Neurological conditions - Dr. Nader Nasta', channel: 'Almana Hospitals مستشفيات المانع', views: '56 ألف مشاهدة' },
+    'med-neuro-psych|2': { id: 'xgYSd3PsQlY', title: 'الصحة النفسية: كيف تفهم مشاعرك؟ | درس بي بي سي: الموسم الأول – الحلقة الأولى', channel: 'BBC News عربي', views: '5.7 ألف مشاهدة' },
+    'med-derm|0': { id: '_vjIDtJrccM', title: 'أسباب الطفح الجلدي وعلاجه', channel: 'سطور - Sotor', views: '363 ألف مشاهدة' },
+    'med-derm|1': { id: '027M8MVopy8', title: 'أسباب الطفح الجلدى  - الدكتور جودة محمد عواد', channel: 'Gooda Clinic عيادة جودة', views: '2.4 ألف مشاهدة' },
+    'med-derm|2': { id: 'BO1K1Zb2ip4', title: 'Cosmetic course the 1st episode-الحلقة الأولى من كورس التجميل', channel: 'Abdalla Hassan', views: '135 ألف مشاهدة' },
+    'med-rad-path|0': { id: 'wVKZqNxKKNw', title: 'ماهو التصوير الطبي؟ وماهي أنواعه؟', channel: 'INAS', views: '21 ألف مشاهدة' },
+    'med-rad-path|1': { id: 'L1PG7HvhkFw', title: 'ازاى تفهم تحاليل وظائف الكبد', channel: 'طبيب الباطنة العامة', views: '399 ألف مشاهدة' },
+    'med-rad-path|2': { id: 'PsRlk9Y4oE0', title: 'Lecture 1 (Introduction To Pathology) - د احمد النمر', channel: 'Pathology - د. أحمد النمر', views: '123 ألف مشاهدة' },
+    'med-anes-er|0': { id: 'DkO-jf_7ML4', title: 'التخدير النصفي Spinal anesthesia | خالد العايد |', channel: 'تخدير وفارما - خالد العايد', views: '31 ألف مشاهدة' },
+    'med-anes-er|1': { id: 'L6j3ZJeR9Po', title: 'كورس العناية المركزة للدكتور محمود - كورس العناية المركزة لطلاب التمريض - كورسات Dr-Mahmoud', channel: 'Dr. Mahmoud The Top', views: '34 ألف مشاهدة' },
+    'med-family|0': { id: 'Bl0G76JZWnE', title: 'كورس طب الأسرة | Family medicine (principles of family medicine)', channel: 'Dr Osama Maghraby', views: '3.6 ألف مشاهدة' },
+    'med-family|1': { id: 'c5NA7ShIg_Y', title: 'الصحة العامة | المحاضرة 1 | اللقاءات التعليمية | الفصل الأول 20251', channel: 'جامعة العلوم والتكنولوجيا التعليم الالكتروني والتعلم عن بُعد', views: '1.6 ألف مشاهدة' },
+    'med-family|2': { id: '3apYYBTfYyc', title: 'ماهو تخصص طب الاسره وماذا يعالج مع الدكتور عواد الذايدي', channel: 'د/ عواد الذايدي', views: '39 ألف مشاهدة' },
+    'med-allied|0': { id: 'fuAapt6cNGw', title: 'لا تدرس في كلية طب الأسنان إذا كانت لديك إحدى هذه الصفات!', channel: 'ضي بوارشي', views: '387 ألف مشاهدة' },
+    'med-allied|1': { id: 'A2l2_zGDcug', title: 'التمريض VS العلاج الطبيعي', channel: 'Hadi', views: '1 ألف مشاهدة' },
+    'med-allied|2': { id: '33D_DJF2574', title: 'مصادر موثوقة لدراسة التغذية العلاجية🍏 (كتب، مواقع، يوتيوب، وانستقرام)', channel: 'Dt. Karmen', views: '9 ألف مشاهدة' },
+    'english|0': { id: '_lASAu3Mae4', title: 'تعرف على مستواك في الإنجليزية من خلال 25 سؤال 👌| إختبار تحديد المستوى', channel: 'My English Sarah', views: '2.6 مليون مشاهدة' },
+    'english|1': { id: 'GMJlKB1aoxo', title: 'دليلك الكامل عشان تتعلم انجليزي🤩📚 (شامل جميع المصادر، الخطط و الطرق المجانية)', channel: 'Yassmin Khalid', views: '1.9 مليون مشاهدة' },
+    'english|2': { id: 'RxlbztVK-aM', title: 'بودكاست تعلم الإنجليزية B1–B2 – وصف يوم كامل باللغة الإنجليزية', channel: 'Avatar academy', views: '448 ألف مشاهدة' },
+    'english|3': { id: '5CiVaKCswRw', title: 'تعلم الإنجليزية 100 ساعة… ومجاني بالكامل!😳 من الصفر حتى B2 بدون معهد ولا دورة (كامل)', channel: 'تعلم الإنجليزية مع أحمد ياغي', views: '486 ألف مشاهدة' },
+    'english|4': { id: 'Uf4I2PMrSTw', title: 'كيف تبدأ مذاكراتك للايلتس؟ How to start with IELTS', channel: 'دليلك للايلتس', views: '340 ألف مشاهدة' },
+    'english|5': { id: 'KhWS99Z7hOE', title: 'خطة ال90 يوم لأتقان الانجليزية من المستوي صفر من البيت', channel: 'انجليزي شوارع مع samex', views: '212 ألف مشاهدة' },
+    'german|0': { id: 'kolo85cQdxo', title: 'أول درس لك في الألمانية (A1): قل "Hallo" وعرف بنفسك بسهولة!', channel: 'Nexa_Deutsch', views: '396 ألف مشاهدة' },
+    'german|1': { id: 'zQCELvOP5_0', title: 'تعلم الألمانية A1 في 8 ساعات | كل القواعد والمفردات في درس واحد', channel: 'Deutsch mit Ahmad Yaghi', views: '1.2 مليون مشاهدة' },
+    'german|2': { id: '_IaV0feCskg', title: 'شرح القواعد بالكامل في فيديو واحد : (مراجعة ليلة الامتحان)A2', channel: 'Deutsch Für Araber', views: '113 ألف مشاهدة' },
+    'german|3': { id: '5yXDX8Qw9uE', title: '370) أهم الأفعال اللى هتجيلك فى امتحان الـــ B1 بالأمثلة والمعنى', channel: 'best German', views: '12 ألف مشاهدة' },
+    'german|4': { id: 'dhToYjv8iTs', title: 'امتحان الألمانية B1 من الألف إلى الياء – خطة النجاح المضمونة!', channel: 'Deutsch mit Ahmad Yaghi', views: '11 ألف مشاهدة' },
+    'spanish|0': { id: 'Pc8TGdggjKk', title: 'تعلم جميع قواعد اللغة الاسبانية في فيديو واحد : أسرع طريقة لتعلم قواعد اللغة الإسبانية', channel: 'Yassine Academy | ياسين أكاديمي', views: '774 ألف مشاهدة' },
+    'spanish|1': { id: 'hlNmA1to5AQ', title: 'ازاي اتعلمت اسباني في ٤ شهور!', channel: 'Onsañol', views: '288 ألف مشاهدة' },
+    'spanish|3': { id: '4wfNZSgBtKY', title: 'اللغة الاسبانية للمستوى B1 | حان الوقت لترفع مستواك في اللغة الاسبانية | الدرس الأول', channel: 'Yassine Academy | ياسين أكاديمي', views: '48 ألف مشاهدة' },
+    'spanish|4': { id: '4a8evR2uQJ0', title: '🚨La estructura de - dele a2 - فيديو مهم جدا  تركيبة امتحان📚', channel: 'ArabMIM TV', views: '128 ألف مشاهدة' },
+    'spanish|5': { id: 'SrdrEdKdhFk', title: 'خطة تعلم اللغة الإسبانية في شهرين 🇪🇸', channel: 'الإسبانية مع عادل', views: '13 ألف مشاهدة' }
+  };
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var f = fs[i];
+    var ph = f.phases || [];
+    for (var j = 0; j < ph.length; j++) {
+      var vv = V[f.id + '|' + j];
+      if (vv && !ph[j].video) ph[j].video = vv;
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var B = {
+ "english": [
+  {
+   "title": "English Grammar in Use (5th Edition)",
+   "author": "Raymond Murphy",
+   "url": "https://www.cambridge.org/gb/cambridgeenglish/catalog/grammar-vocabulary-and-pronunciation/english-grammar-use-5th-edition",
+   "note": "المرجع الأساسي لقواعد الإنجليزي: شرح في صفحة وتمارين في الصفحة اللي بعدها، بمستوى B1-B2. مدفوع من صفحة Cambridge.",
+   "free": false
+  },
+  {
+   "title": "The Elements of Style",
+   "author": "William Strunk Jr.",
+   "url": "https://www.gutenberg.org/ebooks/37134",
+   "note": "كتاب صغير (أقل من ١٠٠ صفحة) في الكتابة الواضحة واختصار الجمل. مجاني وقانوني على Project Gutenberg.",
+   "free": true
+  }
+ ],
+ "german": [
+  {
+   "title": "Grammatik aktiv · A1-B1",
+   "author": "Jin, Voß (Cornelsen)",
+   "url": "https://www.cornelsen.de/produkte/grammatik-aktiv-verstehen-ueben-sprechen-uebungsgrammatik-a1-b1-9783061229641",
+   "note": "قواعد الألماني من A1 لـB1 بشرح وتمارين وصوتيات — الكتاب اللي بيعتمد عليه ناس كتير قبل Goethe B1. مدفوع من Cornelsen.",
+   "free": false
+  },
+  {
+   "title": "Deutsch im Blick",
+   "author": "Zsusanna Abrams et al. (UT Austin, COERLL)",
+   "url": "https://coerll.utexas.edu/dib/",
+   "note": "كتاب ألماني كامل أونلاين مجاني بفيديوهات وتمارين، من جامعة تكساس. مناسب لمستوى A1-A2.",
+   "free": true
+  }
+ ],
+ "spanish": [
+  {
+   "title": "Aula internacional Plus 1",
+   "author": "Corpas, García, Garmendia (Difusión)",
+   "url": "https://difusion.com/tienda/producto/aula-internacional-plus-1-edicion-hibrida-libro-del-alumno",
+   "note": "الكتاب المدرسي الأكثر استخدامًا للأسباني (A1) بمنهج محادثة من أول درس. مدفوع من صفحة Difusión.",
+   "free": false
+  },
+  {
+   "title": "Trayectos",
+   "author": "COERLL (UT Austin)",
+   "url": "https://coerll.utexas.edu/coerll/oer/trayectos/",
+   "note": "منهج أسباني مفتوح المصدر أونلاين مجانًا، مبني على مهام ومحادثات حقيقية.",
+   "free": true
+  }
+ ],
+ "dialects": [
+  {
+   "title": "Kallimni 'Arabi",
+   "author": "Samia Louis (AUC Press)",
+   "url": "https://aucpress.com/9789774249778/",
+   "note": "أشهر كتاب لتعليم اللهجة المصرية للأجانب: حوارات بالعامية وتمارين، بمستوى متوسط. مدفوع من AUC Press.",
+   "free": false
+  }
+ ],
+ "computerbasics": [
+  {
+   "title": "Computer Basics (GCFGlobal)",
+   "author": "GCFGlobal",
+   "url": "https://edu.gcfglobal.org/en/computerbasics/",
+   "note": "دروس مصورة من الصفر: الماوس والكيبورد والملفات والإنترنت — مجاني بالكامل ومقسّم لدروس قصيرة.",
+   "free": true
+  }
+ ],
+ "nextjs": [
+  {
+   "title": "Learn Next.js",
+   "author": "Vercel (الفريق الرسمي)",
+   "url": "https://nextjs.org/learn",
+   "note": "الكورس الرسمي التفاعلي: بتبني تطبيق كامل خطوة بخطوة على App Router. مجاني ومحدَّث مع كل إصدار.",
+   "free": true
+  },
+  {
+   "title": "The Next.js Handbook",
+   "author": "Flavio Copes (freeCodeCamp)",
+   "url": "https://www.freecodecamp.org/news/the-next-js-handbook/",
+   "note": "مرجع مكتوب مختصر لأساسيات Next.js — مناسب للمراجعة السريعة بدل الفيديوهات.",
+   "free": true
+  }
+ ],
+ "prompt": [
+  {
+   "title": "Prompt Engineering Guide",
+   "author": "DAIR.AI",
+   "url": "https://www.promptingguide.ai/",
+   "note": "أشمل مرجع مجاني لتقنيات البرومبت: few-shot وchain-of-thought وRAG، بأمثلة لكل موديل.",
+   "free": true
+  },
+  {
+   "title": "OpenAI Cookbook",
+   "author": "OpenAI",
+   "url": "https://cookbook.openai.com/",
+   "note": "مش كتاب بالمعنى الحرفي: دفتر وصفات كود جاهزة (structured outputs، أدوات، تقييم) محدَّثة مع كل إصدار.",
+   "free": true
+  }
+ ],
+ "engineer": [
+  {
+   "title": "Engineering Statics: Open and Interactive",
+   "author": "Daniel Baker, William Haynes",
+   "url": "https://engineeringstatics.org/",
+   "note": "كتاب ستاتيكا كامل مجاني أونلاين بتفاعل وتمارين — أساس أي كلية هندسة، وبيشتغل على الموبايل.",
+   "free": true
+  }
+ ],
+ "employee": [
+  {
+   "title": "The First 90 Days (Updated and Expanded)",
+   "author": "Michael D. Watkins",
+   "url": "https://store.hbr.org/product/the-first-90-days-updated-and-expanded-proven-strategies-for-getting-up-to-speed-faster-and-smarter/11323",
+   "note": "خطة أول ٩٠ يوم في أي شغل جديد: إزاي تفهم البنية وتكسب ثقة الفريق بسرعة. مدفوع من Harvard Business Review Press.",
+   "free": false
+  }
+ ],
+ "plumber": [
+  {
+   "title": "Modern Plumbing (10th Edition)",
+   "author": "Charles R. Koel (Goodheart-Willcox)",
+   "url": "https://www.g-w.com/modern-plumbing-2028",
+   "note": "مرجع مدرسي في السباكة: التمديدات والصرف والتركيبات والأكواد، بأسئلة وتمارين نهاية كل فصل. مدفوع من الناشر.",
+   "free": false
+  }
+ ],
+ "carpenter": [
+  {
+   "title": "Modern Carpentry (14th Edition)",
+   "author": "R. Jack Jones, Willis H. Wagner (Goodheart-Willcox)",
+   "url": "https://www.g-w.com/modern-carpentry-2026",
+   "note": "نجارة البناء من الأساسات للأسقف: قراءة المخططات والتنفيذ والسلامة. مدفوع من الناشر.",
+   "free": false
+  }
+ ],
+ "merchant": [
+  {
+   "title": "Entrepreneurship",
+   "author": "OpenStax (Rice University)",
+   "url": "https://openstax.org/details/books/entrepreneurship",
+   "note": "كتاب جامعي مجاني في بدء وإدارة مشروع: دراسة السوق وخطة العمل والتمويل، بأمثلة شركات حقيقية.",
+   "free": true
+  }
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in B) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.books = f.books || [];
+    for (var a = 0; a < B[fid].length; a++) {
+      var nb = B[fid][a], dup = false;
+      for (var b = 0; b < f.books.length; b++) { if (f.books[b].url === nb.url || f.books[b].title === nb.title) dup = true; }
+      if (!dup) f.books.push({ title: nb.title, author: nb.author, url: nb.url, note: nb.note, free: !!nb.free });
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var B = {
+ "engineer": [
+  {
+   "title": "Engineering Statics: Open and Interactive",
+   "author": "Daniel Baker, William Haynes",
+   "url": "https://engineeringstatics.org/",
+   "note": "كتاب ستاتيكا كامل مجاني أونلاين بتفاعل وتمارين — أساس أي كلية هندسة، وبيشتغل على الموبايل.",
+   "free": true
+  }
+ ],
+ "employee": [
+  {
+   "title": "The First 90 Days (Updated and Expanded)",
+   "author": "Michael D. Watkins",
+   "url": "https://store.hbr.org/product/the-first-90-days-updated-and-expanded-proven-strategies-for-getting-up-to-speed-faster-and-smarter/11323",
+   "note": "خطة أول ٩٠ يوم في أي شغل جديد: إزاي تفهم البنية وتكسب ثقة الفريق بسرعة. مدفوع من Harvard Business Review Press.",
+   "free": false
+  }
+ ],
+ "plumber": [
+  {
+   "title": "Modern Plumbing (10th Edition)",
+   "author": "Charles R. Koel (Goodheart-Willcox)",
+   "url": "https://www.g-w.com/modern-plumbing-2028",
+   "note": "مرجع مدرسي في السباكة: التمديدات والصرف والتركيبات والأكواد، بأسئلة وتمارين نهاية كل فصل. مدفوع من الناشر.",
+   "free": false
+  }
+ ],
+ "carpenter": [
+  {
+   "title": "Modern Carpentry (14th Edition)",
+   "author": "R. Jack Jones, Willis H. Wagner (Goodheart-Willcox)",
+   "url": "https://www.g-w.com/modern-carpentry-2026",
+   "note": "نجارة البناء من الأساسات للأسقف: قراءة المخططات والتنفيذ والسلامة. مدفوع من الناشر.",
+   "free": false
+  }
+ ],
+ "merchant": [
+  {
+   "title": "Entrepreneurship",
+   "author": "OpenStax (Rice University)",
+   "url": "https://openstax.org/details/books/entrepreneurship",
+   "note": "كتاب جامعي مجاني في بدء وإدارة مشروع: دراسة السوق وخطة العمل والتمويل، بأمثلة شركات حقيقية.",
+   "free": true
+  }
+ ],
+ "farmer": [
+  {
+   "title": "دليل المزارع للمعاملات الزراعية الجيدة لزراعة البطاطا",
+   "author": "منظمة الأغذية والزراعة (FAO)",
+   "url": "https://openknowledge.fao.org/items/f4a8d2b9-a4b9-4553-8460-6c6dfea1fec0",
+   "note": "دليل عربي مجاني من FAO لزراعة البطاطا خطوة بخطوة: تجهيز الأرض والتقاوي والري ومكافحة الآفات والحصاد.",
+   "free": true
+  }
+ ],
+ "med-internal": [
+  {
+   "title": "MSD Manual — Cardiology",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  },
+  {
+   "title": "MSD Manual — Gastroenterology",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/gastroenterology",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  }
+ ],
+ "med-surg": [
+  {
+   "title": "WebSurg (IRCAD)",
+   "author": "IRCAD",
+   "url": "https://websurg.com/en/",
+   "note": "مكتبة فيديو جراحي مجانية من IRCAD: عمليات كاملة بشرح خطوة بخطوة لكل تخصص جراحي.",
+   "free": true
+  },
+  {
+   "title": "StatPearls",
+   "author": "StatPearls Publishing",
+   "url": "https://www.statpearls.com/",
+   "note": "مرجع طبي مفتوح على شكل مراجعات قصيرة لكل موضوع + بنك أسئلة — مفيد قبل الامتحان وبعد المحاضرة.",
+   "free": true
+  }
+ ],
+ "med-peds": [
+  {
+   "title": "MSD Manual — Pediatrics",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/pediatrics",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  }
+ ],
+ "med-obgyn": [
+  {
+   "title": "MSD Manual — Gynecology and Obstetrics",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/gynecology-and-obstetrics",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  }
+ ],
+ "med-ortho": [
+  {
+   "title": "Orthobullets",
+   "author": "Orthobullets (مجتمع جراحي)",
+   "url": "https://www.orthobullets.com/",
+   "note": "مرجع العظام الأشهر بين طلبة وأطباء العظام: لكل حالة تشخيص وعلاج ومراجع، مع بنك أسئلة. مجاني.",
+   "free": true
+  }
+ ],
+ "med-eye-ent": [
+  {
+   "title": "MSD Manual — Ophthalmology",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/eye-disorders",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  },
+  {
+   "title": "MSD Manual — Otolaryngology",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  }
+ ],
+ "med-neuro-psych": [
+  {
+   "title": "MSD Manual — Neurology",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/neurologic-disorders",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  },
+  {
+   "title": "MSD Manual — Psychiatry",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/psychiatric-disorders",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  }
+ ],
+ "med-derm": [
+  {
+   "title": "MSD Manual — Dermatology",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/dermatologic-disorders",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  }
+ ],
+ "med-rad-path": [
+  {
+   "title": "Radiopaedia",
+   "author": "Radiopaedia.org",
+   "url": "https://radiopaedia.org/",
+   "note": "أكبر مرجع أشعة مجاني: حالات بصور وأشعة مع التشخيص التفريقي — بتحلّ محل أطلس الأشعة الورقي في المراجعة.",
+   "free": true
+  },
+  {
+   "title": "Pathology Outlines",
+   "author": "PathologyOutlines.com",
+   "url": "https://www.pathologyoutlines.com/",
+   "note": "مرجع باثولوجي مجاني منظّم حسب العضو: تشخيصات وأنسجة وصور مجهرية وملخصات سريعة.",
+   "free": true
+  }
+ ],
+ "med-anes-er": [
+  {
+   "title": "Life in the Fast Lane (LITFL)",
+   "author": "LITFL",
+   "url": "https://litfl.com/",
+   "note": "مرجع مجاني للطوارئ والرعاية المركزة: ECG وأدوية وبروتوكولات إنعاش بحالات حقيقية.",
+   "free": true
+  },
+  {
+   "title": "MSD Manual — Injuries; Poisoning",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/injuries-poisoning",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  }
+ ],
+ "med-family": [
+  {
+   "title": "MSD Manual — Geriatrics",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/geriatrics",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  },
+  {
+   "title": "MSD Manual — Special Subjects",
+   "author": "MSD Manual — Professional Edition (Merck)",
+   "url": "https://www.msdmanuals.com/professional/special-subjects",
+   "note": "قسم كامل مجاني أونلاين من دليل MSD المهني، محدَّث ومراجع طبياً، ومكتوب للممارس مش للعامة.",
+   "free": true
+  }
+ ],
+ "med-allied": [
+  {
+   "title": "Nursing Skills 2e",
+   "author": "Open RN (WTCS)",
+   "url": "https://wtcs.pressbooks.pub/nursingskills/",
+   "note": "كتاب مهارات تمريض مفتوح المصدر بصور وفيديوهات لكل مهارة سريرية — مجاني بالكامل.",
+   "free": true
+  },
+  {
+   "title": "Anatomy and Physiology 2e",
+   "author": "OpenStax (Rice University)",
+   "url": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+   "note": "كتاب تشريح وفسيولوجيا جامعي مجاني بأشكال توضيحية — أساس أي مجال صحي قريب.",
+   "free": true
+  }
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in B) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.books = f.books || [];
+    for (var a = 0; a < B[fid].length; a++) {
+      var nb = B[fid][a], dup = false;
+      for (var b = 0; b < f.books.length; b++) { if (f.books[b].url === nb.url || f.books[b].title === nb.title) dup = true; }
+      if (!dup) f.books.push({ title: nb.title, author: nb.author, url: nb.url, note: nb.note, free: !!nb.free });
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var B = {
+ "motion": [
+  {
+   "title": "The Animator's Survival Kit",
+   "author": "Richard Williams",
+   "url": "https://www.faber.co.uk/product-category/non-fiction/film/the-animators-survival-kit-all-editions/",
+   "note": "أشهر كتاب في مبادئ الحركة: التوقيت والـspacing والـwalk cycles — نفس المبادئ اللي الموشن جرافيك مبني عليها. مدفوع من Faber.",
+   "free": false
+  }
+ ],
+ "editing": [
+  {
+   "title": "DaVinci Resolve Training",
+   "author": "Blackmagic Design",
+   "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+   "note": "كتب تدريب رسمية مجانية بصيغة PDF (مبتدئ لمحترف) + مشاريع تمرين — أفضل مسار مونتاج وتصحيح ألوان مجاني.",
+   "free": true
+  }
+ ],
+ "photoedit": [
+  {
+   "title": "GIMP User Manual",
+   "author": "فريق GIMP",
+   "url": "https://docs.gimp.org/2.10/en/",
+   "note": "دليل رسمي مجاني لأقوى برنامج تعديل صور مفتوح المصدر: الطبقات والأقنعة والأدوات، بشرح لكل أداة.",
+   "free": true
+  }
+ ],
+ "drawing": [
+  {
+   "title": "Drawabox",
+   "author": "Irshad Karim",
+   "url": "https://drawabox.com/",
+   "note": "منهج رسم مجاني منظم بالتمارين والنقد: الخطوط والأشكال والمنظور — مش فيديوهات مبعثرة، مسار كامل بترتيب.",
+   "free": true
+  }
+ ],
+ "games": [
+  {
+   "title": "Game Programming Patterns",
+   "author": "Robert Nystrom",
+   "url": "https://gameprogrammingpatterns.com/",
+   "note": "كتاب مجاني أونلاين عن أنماط كود الألعاب: إدارة الحالة والحلقات والكيان-كومبوننت، بأمثلة عملية.",
+   "free": true
+  }
+ ],
+ "anime": [
+  {
+   "title": "Manga in Theory and Practice",
+   "author": "Hirohiko Araki (مؤلف JoJo)",
+   "url": "https://www.viz.com/manga-in-theory-and-practice",
+   "note": "مؤلف JoJo بيشرح بناء المانجا: الشخصيات واللوحة والزوايا وقواعد الرسم اللي بيشتغل بيها. مدفوع من VIZ.",
+   "free": false
+  }
+ ],
+ "art3d": [
+  {
+   "title": "Blender Manual",
+   "author": "Blender Foundation",
+   "url": "https://docs.blender.org/manual/en/latest/",
+   "note": "الدليل الرسمي المجاني لبلندر، محدَّث مع كل إصدار: المودلينج والرندر والأنيميشن خطوة بخطوة.",
+   "free": true
+  }
+ ],
+ "office": [
+  {
+   "title": "Excel help & learning",
+   "author": "Microsoft",
+   "url": "https://support.microsoft.com/en-us/office/excel-video-training-9bc05390-e94c-46af-a5b3-d7c22f6990bb",
+   "note": "تدريب مايكروسوفت الرسمي المجاني على إكسل: فيديوهات قصيرة من الأساسيات للجداول المحورية.",
+   "free": true
+  },
+  {
+   "title": "Google Workspace Learning Center",
+   "author": "Google",
+   "url": "https://support.google.com/a/users",
+   "note": "دليل جوجل الرسمي المجاني لـDocs وSheets وDrive — مفيد لو شغلك على جوجل مش أوفيس.",
+   "free": true
+  }
+ ],
+ "languages": [
+  {
+   "title": "Language Transfer",
+   "author": "Mihalis Eleftheriou",
+   "url": "https://languagetransfer.org/",
+   "note": "كورسات صوتية مجانية مبنية على التفكير مش الحفظ (عربي وإنجليزي وأسباني وألماني وغيرهم) — بتبدأ تتكلم من أول درس.",
+   "free": true
+  }
+ ],
+ "photography": [
+  {
+   "title": "Understanding Exposure (4th Edition)",
+   "author": "Bryan Peterson",
+   "url": "https://www.penguinrandomhouse.com/books/248820/understanding-exposure-fourth-edition-by-bryan-peterson/",
+   "note": "الكتاب اللي بيفهمك مثلث التعريض (فتحة العدسة والسرعة والـISO) بأمثلة وصور — أول كتاب لأي مبتدئ في التصوير. مدفوع من Penguin Random House.",
+   "free": false
+  }
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in B) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.books = f.books || [];
+    for (var a = 0; a < B[fid].length; a++) {
+      var nb = B[fid][a], dup = false;
+      for (var b = 0; b < f.books.length; b++) { if (f.books[b].url === nb.url || f.books[b].title === nb.title) dup = true; }
+      if (!dup) f.books.push({ title: nb.title, author: nb.author, url: nb.url, note: nb.note, free: !!nb.free });
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var B = {
+ "aviation": [
+  {
+   "title": "Pilot's Handbook of Aeronautical Knowledge",
+   "author": "FAA (إدارة الطيران الفيدرالية الأمريكية)",
+   "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+   "note": "المرجع الرسمي المجاني لأساسيات الطيران: الديناميكا والملاحة والأرصاد ولوائح الطيران. PDF مجاني من FAA.",
+   "free": true
+  },
+  {
+   "title": "Airplane Flying Handbook",
+   "author": "FAA",
+   "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+   "note": "الجزء العملي: المناورات والإقلاع والهبوط والطوارئ — مكمّل للـPHAK ومجاني برضه.",
+   "free": true
+  }
+ ],
+ "law": [
+  {
+   "title": "Business Law and the Legal Environment",
+   "author": "Open Textbook Library (Saylor)",
+   "url": "https://open.umn.edu/opentextbooks/textbooks/business-law-and-the-legal-environment",
+   "note": "كتاب جامعي مجاني في أساسيات القانون: العقود والمسؤولية والشركات — بيبني المصطلح القانوني، والقانون المصري بيتقرأ بعد كده من مصادره الرسمية.",
+   "free": true
+  }
+ ],
+ "fitpro": [
+  {
+   "title": "Human Nutrition (2020 Edition)",
+   "author": "Open Textbook Library",
+   "url": "https://open.umn.edu/opentextbooks/textbooks/human-nutrition",
+   "note": "كتاب تغذية جامعي مجاني: الماكروز والطاقة والفيتامينات والتقييم الغذائي — الأساس العلمي اللي أي مدرب محتاجه.",
+   "free": true
+  }
+ ],
+ "cooking": [
+  {
+   "title": "Basic Kitchen and Food Service Management",
+   "author": "BCcampus Open Textbooks",
+   "url": "https://opentextbc.ca/basickitchenandfoodservicemanagement/",
+   "note": "كتاب مجاني في إدارة المطبخ: تكاليف الأكل والتخزين والسلامة الغذائية وحساب التكلفة للطبق — مفيد للي بيفكر يشتغل في الأكل.",
+   "free": true
+  }
+ ],
+ "marketing": [
+  {
+   "title": "Principles of Marketing",
+   "author": "OpenStax (Rice University)",
+   "url": "https://openstax.org/details/books/principles-marketing",
+   "note": "كتاب تسويق جامعي مجاني: السلوك الشرائي والتسعير والترويج والقنوات، بأمثلة حديثة.",
+   "free": true
+  }
+ ],
+ "writing": [
+  {
+   "title": "Writing for Success",
+   "author": "Open Textbook Library",
+   "url": "https://open.umn.edu/opentextbooks/textbooks/writing-for-success",
+   "note": "كتاب مجاني في الكتابة: بناء الفقرة والجملة والتحرير والمقال — تمارين عملية في كل فصل.",
+   "free": true
+  }
+ ],
+ "business": [
+  {
+   "title": "Principles of Management",
+   "author": "OpenStax (Rice University)",
+   "url": "https://openstax.org/details/books/principles-management",
+   "note": "كتاب إدارة جامعي مجاني: التخطيط والتنظيم والقيادة والتحكم، بأمثلة شركات حقيقية.",
+   "free": true
+  },
+  {
+   "title": "The Personal MBA",
+   "author": "Josh Kaufman",
+   "url": "https://personalmba.com/",
+   "note": "ملخص عملي لأهم أفكار إدارة الأعمال والمالية والتسويق في كتاب واحد — بداية سريعة للي مش دارس إدارة. مدفوع.",
+   "free": false
+  }
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in B) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.books = f.books || [];
+    for (var a = 0; a < B[fid].length; a++) {
+      var nb = B[fid][a], dup = false;
+      for (var b = 0; b < f.books.length; b++) { if (f.books[b].url === nb.url || f.books[b].title === nb.title) dup = true; }
+      if (!dup) f.books.push({ title: nb.title, author: nb.author, url: nb.url, note: nb.note, free: !!nb.free });
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var T = {
+ "engineer": [
+  "متختارش التخصص بالمعدل أو بكلام الناس: اقعد مع مهندس شغال فعلًا في التخصص واسأله عن يومه، مش عن مستقبله.",
+  "أول سنة كلها أساسيات (رياضة، فيزيا، ستاتيكا) — ذاكرها عشان تفهم مش عشان تنجح، كل التخصص مبني عليها.",
+  "اتعلم AutoCAD أو Revit من أول سنة وطبّقهم في مشروع صغير: البرامج دي بتتسأل في المقابلات مش في المحاضرات.",
+  "احفظ وحدات القياس والتحويلات بينها بسرعة؛ أغلب الغلط في المشاريع غلطة وحدات مش غلطة معادلة.",
+  "تدريب صيفي في موقع أو مصنع أفيد من ٣ كورسات أونلاين: حد شافك بتشتغل بيفرّق أكتر من شهادة."
+ ],
+ "eng-civil": [
+  "ستاتيكا مش مادة تحفظها: حل ٣ مسائل يوميًا من كتاب واحد، وراجع غلطك قبل ما تبدأ مسائل جديدة.",
+  "اتعلم قراءة المخططات الإنشائية بدري (مقاطع، تفاصيل تسليح، شوب دروينج) — دي لغة الموقع كلها.",
+  "افتح الكود المصري واحسب عنصر واحد بإيدك قبل ما تفتح ETABS أو SAP؛ البرنامج مش بيفكر بدالك.",
+  "الخرسانة المسلحة اتعلمها من الكود + كتالوج حديد التسليح: أقطار الأسياخ وأطوال التماس مش تفاصيل صغيرة.",
+  "انزل موقع مرة في الشهر على الأقل؛ الفرق بين اللي في الكود واللي في الموقع هو اللي بيفرّق بين مهندس ومهندس."
+ ],
+ "eng-mech": [
+  "الديناميكا الحرارية والموائع بيفهموا بالرسم: ارسم الدورة أو المسار الأول، وبعدين افتح المعادلات.",
+  "نفّذ جزء ميكانيكي كامل على SolidWorks أو Fusion 360 (رسم + تجميعة + شدات) — ده اللي بيتشوف في البورتفوليو.",
+  "ثبّت نظام وحدات واحد (SI) في كل مسائلك؛ الغلط في الوحدات هو أشهر سبب لدرجة صفر في الامتحان.",
+  "اتعلم تقرا كتالوجات (بيرنج، موتور، مضخة): التصميم في الصناعة اختيار من كتالوج مش اختراع من الصفر.",
+  "اتعلم أساسيات التصنيع (خراطة/تفريز) ولو بمشاهدة ورشة؛ المهندس اللي يعرف إيه اللي يتنفّع بيتصمم أحسن."
+ ],
+ "eng-elec": [
+  "قانون أوم وكيرشوف: حل نفس الدايرة بطريقتين لحد ما النتيجتين تتطابقوا — كده بتتأكد إنك فهمت مش حفظت.",
+  "حاكي أي دايرة على LTspice أو Multisim قبل ما توصلها على بورد؛ بتوفر مكونات ووقت وحرق.",
+  "الـPLC مطلوب في المصانع أكتر من أي حاجة تانية: خد كورس واحد على TIA Portal في الإجازة.",
+  "اتقن قراءة الـSingle Line Diagram والقواطع والكابلات بأرقامها قبل أي شغل موقعي.",
+  "متلمسش دايرة قدرة غير بعد فصل المصدر وتأكيد المسؤول — دي مش نصيحة، دي شرط."
+ ],
+ "eng-chem": [
+  "ميزان المادة والطاقة هو نص المادة: ارسم الـflow sheet وحدد كل تيار ومركباته قبل أي حساب.",
+  "شغّل وحدة واحدة من محاضراتك على DWSIM (مجاني) أو Aspen؛ الفرق بين اللي بيحسب واللي بيفهم يبان هنا.",
+  "الترمو والميكانيكا بتوع الكيمياء أساس، متعديهمش بدرجة النجاح — كل حسابات المفاعلات مبنية عليهم.",
+  "اتعلم تحليل الأبعاد (dimensional analysis) بسرعة: بيحل نص مسائل الانتقال في نص الوقت."
+ ],
+ "eng-arch": [
+  "اتعلم ترسم perspective سريع بإيدك؛ أول حاجة بتتسأل عليها في أي مكتب تصميم.",
+  "Revit بدري مش متأخر: الشغل الحقيقي BIM، واللي بيتخرج وهو مش عارف Revit بيبدأ من تحت.",
+  "ابدأ كل مشروع من الموقع والمناخ (شمس، رياح، مداخل) قبل الشكل — ده الفرق بين تصميم ولوحة حلوة.",
+  "اجمع مكتبة تفاصيل تنفيذية (details) من مشاريع حقيقية؛ هتحتاجها في أول شغل قبل أي مهارة تانية.",
+  "صور وارسم مبانٍ حقيقية في مدينتك كل أسبوع — البورتفوليو بيبدأ من الملاحظة مش من برنامج."
+ ],
+ "eng-ind": [
+  "بحوث العمليات بتتحل بالورق الأول: صياغة النموذج والقبود ٧٠٪ من المسألة، والحل أسهل جزء.",
+  "اتعلم Excel متقدم + إحصاء (Minitab أو Python)؛ كل مصنع هيسألك عن تحليل بيانات خط الإنتاج.",
+  "طبّق Lean وValue Stream Mapping على عملية حقيقية (مطعم، مغسلة، ورشة) مش على حالة في كتاب.",
+  "خد ستوب ووتش وقيس زمن عملية فعلية مرة واحدة؛ حساب الوقت القياسي بيتعلم في الميدان."
+ ],
+ "eng-mecha": [
+  "الميكاترونيكس ٤ مهارات: ميكانيكا وإلكترونيات وتحكم وكود — ابدأ باردوينو ونفّذ روبوت بسيط كامل.",
+  "PID مش معادلة تحفظها: نفّذها على محرك أو سخان وشوف بعينك الفرق بين Kp وKd.",
+  "اتعلم Python وROS بعد ما تتقن أساسيات C؛ سوق الروبوتيكس ماشي كده.",
+  "مشروع صغير مخلّص (خط تتبع أو ذراع) أقوى من ٥ مشاريع مفتوحة على GitHub."
+ ],
+ "eng-aero": [
+  "ديناميكا الهوا بتبدأ من الطبقة الجانبية والـboundary layer: ارسمها قبل ما تفتح أي معادلة.",
+  "حلّل مقطع جناح على XFLR5 (مجاني) وشوف منحنى الرفع والمقاومة بنفسك — بيثبت الفهم أكتر من الحفظ.",
+  "اتعلم MATLAB/Simulink أو Python للتحكم والملاحة؛ أغلب شغل الأنظمة على الكود.",
+  "لو ناوي شغل صيانة أو تشغيل، اقرأ لوائح الطيران (FAA/EASA) مش الديناميكا بس."
+ ],
+ "eng-petr": [
+  "ابدأ من توصيف المكمن: المسامية والنفاذية والضغط هما اللي بيحددوا كل حاجة بعدهم.",
+  "افهم IPR ومنحنيات الأداء قبل أي برنامج مكمن؛ البرامج بتغلف الفهم مش بتمنحه.",
+  "اقرا تقارير حوادث الحفر (HSE) — دي أسرع طريقة تفهم مخاطر الشغل الحقيقية.",
+  "تدريب في حقل أو شركة خدمات بيساوي أكتر من كورس أونلاين بمراحل."
+ ],
+ "eng-env": [
+  "ابدأ من خصائص المياه (BOD، COD، TSS) قبل ما تختار أي وحدة معالجة.",
+  "صمّم وحدة واحدة بإيدك (clarifier أو فلتر) وبعدين شوفها على السوفتوير؛ الترتيب ده بيفرق.",
+  "الكود المصري للصرف والمعالجة هو مرجعك في الشغل المحلي — نزّله واقرا منه قبل أي مشروع.",
+  "اتعلم QGIS (مجاني): كل مشاريع المياه بتتقاس على خرائط وأحواض."
+ ],
+ "eng-bio": [
+  "افهم الفسيولوجيا الأول (قلب، كلى، تنفس) قبل ما تصمم أي جهاز؛ الجهاز بيخدم جسم مش رسمة.",
+  "اشتغل على إشارة حقيقية: ECG أو EMG بـArduino، الإشارة نفسها هي اللي بتعلّمك.",
+  "اقرا ISO 10993 للتوافق الحيوي قبل أي مشروع جهاز — ده اللي بيفرّق بين مشروع طالب وجهاز يدخل مستشفى.",
+  "اتعلم معالجة الإشارات (MATLAB/Python) لأن ده أغلب الشغل الفعلي في المجال."
+ ],
+ "eng-mat": [
+  "منحنى الإجهاد-الانفعال أساس المادة: ارسمه لحديد وألومنيوم وبوليمر وافهم الفرق بينهم.",
+  "اتعلم رموز اللحام (AWS) ونفّذ لحام واحد بإيدك؛ النظري لوحده مش بيكفي في الحقل ده.",
+  "اتعلم تقرا تقرير فحص غير متلف (UT/RT/PT) — ده اللي بيحدد إذا كان الشغل يتقبل أو يترفض.",
+  "المعالجة الحرارية بتتظبط بجدول وفرن ومعايرة، مش بتجربة عشوائية."
+ ],
+ "med-internal": [
+  "ابدأ من الشكوى والفحص مش من التحاليل: أغلب التشخيص في الهيستوري والفحص، والتحاليل بتأكد بس.",
+  "خد تاريخ مريض كامل بخط إيدك في أول سنة؛ السؤال المنظم مهارة بتتبني بالتكرار.",
+  "لكل عرض اعمل قائمة تشخيص تفريقي من ٣-٥ واعرف الـred flags اللي بتحوّل الحالة فورًا.",
+  "١٠ دقايق ECG كل يوم لمدة شهر أحسن من مذاكرة ليلة الامتحان؛ اتعلم تقرا الإيقاع بترتيب.",
+  "راجع أدوية المريض بنفسك (جرعة، تداخل، وظائف كلى وكبد) قبل ما تكتب روشتة."
+ ],
+ "med-surg": [
+  "اتعلم عقد الأدوات والخياطة على شيء بسيط قبل ما تدخل غرفة عمليات؛ إيدك بتتعلم بالتكرار.",
+  "التعقيم وgowning وgloving مش رفاهية: أي كسر فيهم خطر مباشر على المريض.",
+  "اقرا تقرير العملية قبلها وبعدها واربطه بالتشخيص — التفكير الجراحي بيتبني من الربط ده.",
+  "حمى بعد عملية = فكّر في العدوى والتسريب والجلطة بالترتيب قبل أي تفسير تاني.",
+  "اتعلم إخراج أنبوبة وضبط السوائل والمسكنات؛ دي الحاجات اللي بتتسأل عليها فعليًا في الشيفت."
+ ],
+ "med-peds": [
+  "الطفل مش بالغ صغير: الجرعات بالوزن والعلامات الحيوية بتتغير مع العمر.",
+  "وزّن وقيس الطفل بنفسك؛ منحنى النمو أهم من رقم واحد في يوم واحد.",
+  "الرضاعة والتغذية والتحصينات هي أغلب الشكاوى — اتعلم جدول التحصينات المصري غيبًا.",
+  "اتكلم مع الطفل الأول وبعدين مع الأهل؛ بتوفر نص الفحص وبتكسب ثقة الطفل.",
+  "الجفاف هو أهم حاجة تحددها في أي طفل عنده إسهال: اتعلم علاماته قبل ما تحسب أي حاجة."
+ ],
+ "med-obgyn": [
+  "احسب عمر الحمل من آخر دورة وقارنه بالألتراساوند؛ الغلط هنا بيغيّر قرارات كبيرة.",
+  "اتعلم رسم الـpartograph ومتابعة المخاض — أهم من حفظ التعريفات.",
+  "نزيف بعد الولادة أشهر سبب وفاة أم: اعرف خطوات السيطرة عليه بالترتيب عن ظهر قلب.",
+  "الخصوصية والموافقة في كل فحص نساء شرط، مش اختيار؛ من غيرهم الفحص مرفوض.",
+  "اتعلم متابعة ضغط وسكر الحمل في كل زيارة؛ مضاعفاتهم بتظهر متأخر."
+ ],
+ "med-ortho": [
+  "افحص العظام بترتيب (نظر، جس، حركة، ثم أعصاب وأوعية) قبل ما تطلب أشعة.",
+  "اقرا الكسر بترتيب: العظم، المفصل، الإزاحة، ثم الأنسجة حوله — مش بالحاجة الواضحة الأول.",
+  "افهم مبدأ التثبيت (شدة وميكانيكا وتوقيت) قبل أنواع الشرائح والمسامير.",
+  "إعادة التأهيل جزء من العلاج: مريض مش بيمشي بعد العملية = نتيجة فاشلة حتى لو الأشعة حلوة.",
+  "أي إصابة مع فقد إحساس أو نبض = طارئ جراحي، متستناش أشعة تانية."
+ ],
+ "med-eye-ent": [
+  "حدة الإبصار وفحص قاع العين مهارتين لازم تعملهم بإيدك مئات المرات مش تتفرج عليهم.",
+  "ألم أذن الطفل: افحص الأنف والزور الأول؛ الأذن غالبًا امتداد لمشكلة أعلى.",
+  "فقد سمع مفاجئ حالة طارئة: تحويل فوري، مش متابعة بعد أسبوع.",
+  "اتعلم تستخدم الأوتوسكوب والمنظار صح قبل ما تفسّر اللي شايفه؛ أداة غلط = تشخيص غلط."
+ ],
+ "med-neuro-psych": [
+  "الفحص العصبي بترتيب ثابت: وعي، أعصاب قحفية، حركة، حساس، منعكسات — متقفزش على المعجب.",
+  "وقت بداية الأعراض أهم معلومة في الجلطة: اسأل عنه قبل أي حاجة تانية.",
+  "في النفسية: اسأل عن الأفكار الانتحارية بصراحة ومباشرة؛ السؤال مش بيخلق الفكرة.",
+  "استبعد السبب العضوي بالأساسيات قبل تشخيص نفسي — الأعراض واحدة والطريق مختلف."
+ ],
+ "med-derm": [
+  "اوصف الجلد بدقة: الشكل والحدود واللون والتوزيع — الوصف المنظم بيوصلك للتشخيص.",
+  "صوّر الحالة بموافقة المريض وارجع للصورة في الزيارة الجاية؛ بتوفر وقت وتتابع أحسن.",
+  "أشهر غلطة في المجال: كورتيزون على عدوى فطرية — اتأكد من النوع قبل الكتابة.",
+  "اسأل عن أي دوا جديد وحساسية في كل حالة جلدية، مهما كانت بسيطة."
+ ],
+ "med-rad-path": [
+  "اقرا الأشعة بمنهجية ثابتة ومتبصش للحاجة الواضحة الأول؛ العين بتقفز وبتفوّت.",
+  "قارن دائمًا بفحص قديم: التغيّر مع الوقت أهم من الصورة الواحدة.",
+  "في الباثولوجي اربط الشكل المجهري بالصورة السريرية؛ التشخيص مش صورة على ميكروسكوب.",
+  "اتعلم تكتب تقرير منظّم: نوع الفحص، النتيجة، الاستنتاج، التوصية."
+ ],
+ "med-anes-er": [
+  "ABCDE بترتيب في أي طارئ، مهما كان المنظر مخيف؛ الترتيب هو اللي بينقذ.",
+  "جرعات أدوية الإنعاش والتخدير بالوزن لازم تكون محفوظة، مش محسوبة في اللحظة.",
+  "قبل أي تخدير: قيّم مجرى الهواء وجهّز خطة بديلة لو التنبيب فشل.",
+  "اتعلم تفسير المونيتور بسرعة (ECG، تشبع، ضغط)؛ في الشغل الوقت هو الفرق."
+ ],
+ "med-family": [
+  "أغلب زيارات الأسرة بتتحل بالتثقيف والوقاية مش بدوا جديد — اتعلم تتكلم مع المريض.",
+  "اعمل ملف لكل مريض مزمن (قياسات، أدوية، مواعيد)؛ الملف هو نصف العلاج.",
+  "اتعلم حساب المخاطر (سكر، ضغط، قلب) واستخدمها في قرارات الفحص المبكر.",
+  "اسأل عن البيت والشغل والضغوط؛ كتير من الأعراض بتبدأ هناك مش في العيادة."
+ ],
+ "med-allied": [
+  "اتقن الأساسيات (علامات حيوية، كانيولا، تعقيم) قبل أي تخصص فرعي.",
+  "التوثيق جزء من الرعاية: اللي مش مكتوب اعتبره محصلش.",
+  "غسل الإيدين والتعقيم أهم إجراء بتقلل بيه العدوى في أي مكان.",
+  "اتكلم مع المريض بلغة يفهمها؛ الالتزام بالعلاج بيزيد لما يفهم ليه.",
+  "اتعلم تطلب مساعدة بدري؛ في المجالات الصحية السكوت أخطر من السؤال."
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in T) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.tips = f.tips || [];
+    for (var a = 0; a < T[fid].length; a++) {
+      var t = T[fid][a];
+      if (f.tips.indexOf(t) === -1) f.tips.push(t);
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var T = {
+ "farmer": [
+  "اتعلم تربتك قبل البذرة: خد تحليل تربة مرة واحدة، هتوفر عليك سنين تجربة وغلط في التسميد.",
+  "اسأل عن سعر السوق قبل ما تزرع مش بعد الحصاد؛ الخطة الزراعية بتبدأ من السعر المستهدف.",
+  "دوّن كل موسم في دفتر: الصنف، التاريخ، الري، التسميد، النتيجة — الدفتر ده هو خبرتك الحقيقية.",
+  "الري بالتنقيط + جدولة الري بالاحتياج بيوفر مياه وأمراض فطرية في نفس الوقت.",
+  "أي آفة جديدة: صوّرها واسأل المرشد الزراعي أو مركز البحوث قبل ما ترش أي دوا."
+ ],
+ "plumber": [
+  "اتعلم تقرا مخطط التغذية والصرف قبل ما تبدأ تكسير؛ أغلب الخسارة بتبدأ من غير خطة.",
+  "اختبر الضغط قبل ما تقفل الحوائط: ساعة واحدة من الاختبار بتوفر تكسير أسبوع.",
+  "استخدم نفس مقاسات المواسير المطلوبة في الكود، ومتقللش القطر عشان توفر — ده بيعمل مشاكل سحب بعدين.",
+  "خد صورة لكل تمديد قبل الردم أو التغطية؛ هتحتاجها في أي صيانة أو تسليم.",
+  "اتفق على السعر والمدة كتابة مع العميل قبل البدء، وحدد مين بيجيب الخامات."
+ ],
+ "carpenter": [
+  "قيس مرتين وقص مرة؛ الغلط في النجارة مش بيتلحم، بيبدأ من جديد.",
+  "اتعلم تقرا المخطط التنفيذي والقطاعات قبل ما تبدأ تقطيع؛ التقطيع من غير قطاعات = هدر خشب.",
+  "اختار الخشب حسب الاستخدام (رطوبة، حشرات، تحمّل) مش حسب السعر بس.",
+  "اتعلم حساب الكميات (متر مسطح/مكعب) عشان تسعّر شغل صح ومتخسرش في المناقصة.",
+  "اتفق على التسليم والتشطيب (دهان/ورنيش) ومين مسؤول عن العيوب في أول شهر."
+ ],
+ "merchant": [
+  "احسب التكلفة الحقيقية للصنف (شراء + شحن + تخزين + تالف) قبل ما تحدد سعر البيع.",
+  "ابدأ بصنفين أو تلاتة بيدوروا بسرعة؛ التنويع الكبير بياكل رأس المال في المخزون.",
+  "دوّن كل عملية بيع وشراء من أول يوم؛ اللي مش محسوب مش ربح.",
+  "اتفق مع المورد على أجل ومرتجعات كتابة، وسجّل مواعيد السداد.",
+  "اسأل عملاءك عن اللي ناقصهم؛ الطلب الحقيقي بييجي من كلامهم مش من توقعاتك."
+ ],
+ "employee": [
+  "في أول أسبوع اسأل مديرك: إيه اللي يعتبر نجاح في شغلي خلال ٣ شهور؟ واكتب الإجابة.",
+  "وثّق شغلك في إيميلات أو ملف مشترك؛ الشغل اللي مش موثّق بيتنسى وقت التقييم.",
+  "اسأل عن التغذية الراجعة قبل نهاية التجربة، مش في آخر يوم.",
+  "اتعلم مهارة واحدة بتزيد قيمتك في شغلك الحالي وابدأ تطبقها في نفس الأسبوع.",
+  "احتفظ بسجل إنجازاتك بالأرقام؛ ده اللي هتحتاجه في مراجعة الراتب أو السيرة."
+ ],
+ "student": [
+  "ذاكر بالتكرار المتباعد: راجع بعد يوم، بعد أسبوع، بعد شهر — أحسن من مذاكرة ٦ ساعات مرة واحدة.",
+  "حل امتحان قديم قبل ما تقرا الفصل تاني؛ بيوريك الشكل اللي بيتسأل بيه فعلًا.",
+  "اكتب ملخص صفحة واحدة لكل موضوع بخط إيدك؛ لو مقدرتش تلخصه فأنت مش فاهمه.",
+  "نام ٧ ساعات في ليلة الامتحان؛ السهر بيدهب حاجات أكتر من اللي بيضيفه.",
+  "اختار تخصصك بعد ما تسأل ٣ ناس شغالين فيه، مش من مجموع الثانوية بس."
+ ],
+ "doctor": [
+  "اتعلم تكتب هيستوري كامل وفحص منظّم في أول سنتين؛ الباقي كله بيتولد من هنا.",
+  "اسأل نفسك بعد كل مريض: إيه اللي كنت ممكن أعمله أحسن؟ سؤال واحد كل يوم بيبني خبرة.",
+  "احفظ البروتوكولات المحلية (تسمم، سكتة، صدمة) قبل ما تحتاجها في شيفت.",
+  "التوثيق في الملف الطبي جزء من العلاج، وغيابه بيضر المريض وبيعرّضك للمساءلة.",
+  "اطلب مساعدة زميل أكبر بدري؛ في الطب التأخير في السؤال أخطر من السؤال."
+ ],
+ "tailoring": [
+  "خد المقاسات على الجسم أو على ملابس مريحة، وسجّل كل مقاس مرة واحدة في كراسة للعميل.",
+  "اعمل عينة (بروفة) من قماش رخيص قبل القص من القماش الأصلي.",
+  "اتعلم قراءة الباترون وإضافة مساحة الخياطة صح؛ أغلب المشاكل بتبدأ من هنا.",
+  "اختبر الغرزة والخيط على قطعة من نفس القماش قبل ما تخيط القطعة.",
+  "اتفق مع العميل على التاريخ والسعر وطريقة القياس كتابة قبل البدء."
+ ],
+ "fitpro": [
+  "اسأل عن التاريخ الصحي والأدوية والإصابات قبل أول تمرين؛ ده مش رفاهية قانونية.",
+  "ابدأ بالحركة الصحيحة قبل الوزن؛ إصابة واحدة بتوقف العميل شهور.",
+  "حدد هدف قابل للقياس مع العميل (مثلاً ٤ تمارين أسبوعيًا لمدة ٨ أسابيع) بدل «أخس».",
+  "النوم والبروتين والالتزام أهم من أي مكمل بيتباع.",
+  "متديش خطة غذائية علاجية لحالة مرضية؛ حوّل لاختصاصي تغذية إكلينيكي."
+ ],
+ "freelance": [
+  "اتفق على النطاق والتسليم وطريقة الدفع في رسالة واحدة قبل البدء، وده هيحميك أكتر من أي عقد طويل.",
+  "خد دفعة مقدمة (٣٠-٥٠٪) من أول عميل جديد؛ العملاء اللي بيرفضوا المقدمة غالبًا هيتعبوك.",
+  "سلّم على مراحل بميعاد محدد، مش شغل كامل في الآخر؛ بيقلل الخلافات.",
+  "احتفظ بمعرض أعمال لشغل حقيقي (ولو شخصي) وحدّثه كل شهر.",
+  "افصل فلوس الشغل في حساب لوحده، وجهّز ضريبة/مصروف تشغيلي من كل دفعة."
+ ],
+ "aviation": [
+  "ابدأ من الفحص الطبي (Class 1/2) قبل ما تدفع في أي كورس؛ متضيّعش فلوس على مسار مش هتكمله.",
+  "اتعلم الأرصاد والملاحة واللوائح من FAA PHAK المجاني قبل أي كورس مدفوع.",
+  "سجّل ساعات طيرانك أول بأول في logbook من أول رحلة؛ الفقدان بيأخر التراخيص.",
+  "اتعلم عبارات اللاسلكي (phraseology) بالإنجليزي غيبًا؛ الاتصال جزء من الاختبار.",
+  "اتأكد من ترخيص المدرسة والمدرب (EASA/FAA/الطيران المدني المحلي) قبل الدفع."
+ ],
+ "law": [
+  "اتعلم تقرا النص القانوني حرفيًا: الفاصلة والكلمة بتغير الحكم.",
+  "ابدأ من الوقائع وترتيبها الزمني قبل البحث عن المواد؛ الترتيب بيوريك الدفاع.",
+  "اتعلم صياغة عقد ومذكرة من نماذج حقيقية، مش من كتب النظرية.",
+  "احفظ مواعيد الطعون والإجراءات؛ القانون اللي بيضيع ميعاده مش قانون.",
+  "احترم سرية ملف العميل من أول يوم؛ ده أساس المهنة قبل أي مهارة."
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in T) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.tips = f.tips || [];
+    for (var a = 0; a < T[fid].length; a++) {
+      var t = T[fid][a];
+      if (f.tips.indexOf(t) === -1) f.tips.push(t);
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var T = {
+ "motion": [
+  "ابدأ من مبادئ الحركة (التوقيت، التباطؤ، anticipation) قبل أي بلجن؛ الفرق بين شغل احترافي ومبتدئ هو التوقيت.",
+  "اعمل أنيميشن ٣ ثواني كل يوم لمدة شهر؛ التمرين القصير المتكرر أسرع من كورس طويل بتتفرج عليه.",
+  "اتعلم الـgraph editor في After Effects؛ التحكم في الكيرفات هو أغلب الإحساس بالحركة.",
+  "ابنِ مكتبة أصوات وانتقالات خاصة بيك، هتوفر وقت في كل مشروع جديد.",
+  "اتفق على بريف واضح (مدة، ستايل، مقاس، صيغة تسليم) قبل ما تفتح البرنامج."
+ ],
+ "editing": [
+  "المونتاج حذف أكتر منه إضافة: لو المشهد مش محتاجها، اقطعها.",
+  "اعمل نسخة أولى كاملة بسرعة وبعدين راجع؛ القعدة على ٣٠ ثانية ساعة هي أكبر مضيع وقت.",
+  "ترتيب المشاهد بيغيّر المعنى أكتر من أي مؤثر أو ترانزيشن.",
+  "اهتم بالصوت قبل الصورة: صورة متوسطة بصوت نضيف أحسن من صورة حلوة بصوت وحش.",
+  "احفظ إصدارات (v1, v2, v3) واحتفظ بالملفات الأصلية على هارد تاني."
+ ],
+ "photoedit": [
+  "اشتغل غير متلف: طبقات ونسخ ذكية، ومتعدلش على الملف الأصلي أبدًا.",
+  "صحّح التعريض والتوازن اللوني قبل أي فلتر أو لوك.",
+  "اتعلم الأقنعة والـmasking؛ هي اللي بتفرق بين تعديل احترافي وتعديل على الصورة كلها.",
+  "ثبّت سطوع الشاشة أو عايرها قبل ما تحكم على الألوان؛ شاشة غلط = تعديل غلط.",
+  "صدّر نسخة لكل منصة بالمقاس والضغط المناسب؛ التصدير الغلط بيضيع الشغل."
+ ],
+ "drawing": [
+  "ارسم ١٥ دقيقة كل يوم بدل ٣ ساعات مرة في الأسبوع؛ اليد بتتعلم بالتكرار اليومي.",
+  "ابدأ من الأشكال الأساسية (مكعب، أسطوانة، كرة) قبل الوجه والجسم.",
+  "اتعلم المنظور بنقطة ونقطتين وطبّقه على غرفة أو شارع حقيقي مش على تمرين جاهز.",
+  "انسخ من الطبيعة والصور مش من رسومات تانية؛ النسخ من رسومات بينقل أخطاء غيرك.",
+  "خليك في sketchbook واحد وارجع له كل شهر؛ مقارنة القديم بالجديد هي وقود الاستمرار."
+ ],
+ "cooking": [
+  "اتعلم النسب الأساسية (أرز لماء، عجين لماء) قبل الوصفات؛ الوصفة بتتنسى والنسبة بتفضل.",
+  "جهّز كل المكونات قبل ما تشعل النار؛ الطبخ المنظم مش بيحرق.",
+  "اتذوق في كل مرحلة وعدّل الملح والحموضة قبل التقديم مش بعده.",
+  "احفظ حرارة الأمان للحوم والدواجن ونظافة الأسطح؛ السلامة الغذائية قبل الطعم.",
+  "اكتب كل تجربة نجحت بكمياتها فورًا؛ الوصفة اللي مش مكتوبة بتضيع."
+ ],
+ "games": [
+  "ابدأ بمشروع صغير تخلصه في أسبوع (مستوى واحد، لاعب واحد) قبل أي فكرة كبيرة.",
+  "اختار محرك واحد (Unity أو Godot) وكمّل عليه سنتين؛ التنقل بين المحركات بيقتل التقدم.",
+  "اتعلم المتجهات والمصفوفات وآلة الحالة قبل الأنظمة الكبيرة.",
+  "اللاعب بيحكم على اللعبة في أول ٣٠ ثانية: خلّص اللعب الأساسي قبل الجرافيك.",
+  "انشر prototype على itch.io وخد رأي لاعبين حقيقيين بدل التخمين."
+ ],
+ "anime": [
+  "اتعلم التشريح والمنظور قبل ستايل الأنمي؛ الستايل بيتبني على أساس مش بداله.",
+  "ارسم لوحة أو صفحة كل يوم واحفظها في أرشيف؛ التحسن هيبان بالأرقام مش بالإحساس.",
+  "ادرس صفحة مانجا بتعجبك وقيس نسب اللوحة والمسافات؛ النسب هي اللي بتخلي الشكل صح.",
+  "رتّب تدفق اللوحات (panel flow) قبل الرسم النهائي؛ عين القارئ لازم تمشي في الاتجاه الصح.",
+  "استخدم أدوات رقمية (Clip Studio أو Krita المجاني) بس متستبدلش أساس الرسم بالفلاتر."
+ ],
+ "art3d": [
+  "اتقن topology نظيف قبل الرندر؛ الموديل الوحش بيفضل وحش بأي إضاءة.",
+  "اتعلم الإضاءة والكاميرا في بلندر؛ الإضاءة هي أغلب شكل العمل النهائي.",
+  "نفّذ مشروع كامل (بيئة صغيرة) من المودلينج للتكستشر للرندر، مش تمارين مقطعة.",
+  "اتعلم UV unwrapping وكثافة التكستشر؛ دي أشهر مشكلة عند المبتدئين.",
+  "احفظ نسخ احتياطية؛ ملفات 3D بتضيع وبتضيع معاها أسابيع."
+ ],
+ "photography": [
+  "اتعلم مثلث التعريض (فتحة، سرعة، ISO) واشتغل على وضع M أسبوع؛ بيخليك تفهم الكاميرا.",
+  "صوّر في نور طبيعي (ساعة ذهبية) قبل ما تشتري فلاشات وإضاءة.",
+  "اقرا الصورة قبل ما تضغط: الخلفية والخطوط والضوء، وبعدين الكادر.",
+  "صوّر RAW وعدّل بحد بسيط؛ المبالغة في التعديل بتقتل الصورة.",
+  "اعمل مشروع واحد بموضوع محدد (٢٠ صورة) بدل صور مبعثرة؛ ده اللي بيتحول لبورتفوليو."
+ ],
+ "music": [
+  "ابدأ من النظرية الأساسية (سلالم، فترات، إيقاع) وطبّقها على آلة أو DAW فورًا.",
+  "اختار DAW واحد (FL Studio أو Ableton أو Reaper) وخلّص فيه أول ٣ تراكات قبل ما تجرب غيره.",
+  "حلّل تراك بتحبه: كام طبقة، إيه اللي بيدخل فين، وإزاي المبني بيتدرج — التحليل أسرع من الكورسات.",
+  "اتعلم الميكسنج الأساسي (levels وEQ وpanning) قبل أي بلجنز أو إضافات.",
+  "نظّم مكتبة الأصوات والعينات بالاسم والنوع؛ هتوفر وقت في كل مشروع."
+ ],
+ "office": [
+  "اتعلم ١٠ اختصارات في إكسل + الجداول المحورية؛ الجدول المحوري بيوفر أغلب وقت التقارير.",
+  "استخدم XLOOKUP أو INDEX/MATCH بدل VLOOKUP لو بتشتغل على بيانات كبيرة.",
+  "نسّق الملف من الأول: عمود لكل حقل، جدول واحد، بدون خلايا مدمجة — ده اللي بيخلي التحليل ممكن.",
+  "اتعلم أدوات التعليق والمراجعة في Docs/Slides لو شغلك مع فريق.",
+  "اشتغل على درايف أو خد نسخة بتاريخ إصدارات قبل أي شغل كبير."
+ ],
+ "languages": [
+  "حدد مستواك الحقيقي (A1-C1) بتقييم قصير، واختار المصادر على أساسه مش على أساس شهرتها.",
+  "اسمع ٢٠-٣٠ دقيقة يوميًا محتوى على مستواك؛ الاستماع هو أسرع طريق للنطق الصح.",
+  "اتكلم من أول أسبوع، ولو مع نفسك؛ الكلام المتأخر بيخلق خوف صعب يتكسر بعدين.",
+  "اتعلم أول ٥٠٠ كلمة الأكثر تكرارًا في اللغة؛ هتغطي أغلب الكلام اليومي.",
+  "اختبر مستواك بامتحان رسمي (Goethe / DELE / IELTS) لما تحس إنك جاهز، عشان تحوّل مجهودك لشهادة."
+ ],
+ "marketing": [
+  "ابدأ من العميل والمنتج: مين بيشتري وإيه المشكلة اللي بتحلها، قبل أي حملة.",
+  "حدد مقياس نجاح واحد لكل حملة (تكلفة عميل أو نسبة تحويل)، وإلا مش هتعرف تقيس.",
+  "اتعلم تحليل بيانات الإعلانات على ميزانية صغيرة قبل أي ميزانية كبيرة.",
+  "المحتوى المجاني (سيو ومحتوى قصير) أرخص على المدى الطويل من الإعلان المستمر.",
+  "غيّر عنصر واحد في كل اختبار؛ تغيير كذا حاجة مع بعض بيمنعك تعرف السبب."
+ ],
+ "writing": [
+  "اكتب مسودة سيئة بسرعة وعدّل بعدين؛ الكتابة والتحرير مرحلتين مش مرحلة واحدة.",
+  "اقرا اللي كتبته بصوت عالي؛ الجملة اللي بتتلخبط في بقك محتاجة تعديل.",
+  "اختصر: احذف أي كلمة مش بتضيف معنى، خصوصًا الظروف والصفات الزيادة.",
+  "اكتب أول جملة بعد ما تعرف آخر جملة؛ الهيكل بيوفر نص الوقت.",
+  "التزم بمصطلح واحد لكل معنى؛ تغيير الكلمة لنفس الشيء بيشوّش القارئ."
+ ],
+ "business": [
+  "اعرف رقم واحد في شغلك (هامش الربح أو تكلفة اكتساب العميل) وحدّثه أسبوعيًا.",
+  "اكتب خطة في صفحة واحدة: المشكلة، العميل، العرض، السعر، التكلفة.",
+  "ابدأ صغير واختبر السوق بمنتج أو خدمة واحدة قبل التوسع.",
+  "افصل فلوس الشركة عن فلوسك من أول يوم، واتعلم تقرا التدفق النقدي.",
+  "أول موظف أهم قرار: اختار على أساس المهارة والالتزام مش على أساس الرخص."
+ ],
+ "islam": [
+  "اتعلم التجويد بالتطبيق مع شيخ أو حلقة؛ التصحيح من إنسان مبيتعوضش بتطبيق.",
+  "اقرا مع كل جزء تفسيرًا مختصرًا عشان تفهم قبل ما تحفظ.",
+  "احفظ بمقدار ثابت صغير يوميًا، وراجع أمس قبل ما تبدأ الجديد.",
+  "اسأل أهل العلم في المسائل العملية بدل الاعتماد على منشورات السوشيال.",
+  "دوّن الأسئلة اللي بتقابلك في دفتر واسألها مجمّعة مرة واحدة."
+ ],
+ "fitness": [
+  "ابدأ ببرنامج قوة أساسي (Squat, Deadlift, Press) بتقدم أسبوعي واضح، مش تمارين عشوائية.",
+  "سجّل كل تمرين بالوزن والتكرار؛ اللي مش متسجل مش بيتقدم.",
+  "البروتين والنوم هما الفرق بين تمرين بيبني وتمرين بيستهلك.",
+  "الإحماء ٥-١٠ دقايق والتدرج في الوزن أهم من أي مكمل.",
+  "ألم حاد أو مستمر مش شد عضلي عادي: وقّف واستشير مختص."
+ ],
+ "german": [
+  "اتعلم ترتيب الجملة (الفعل في المكان الثاني) من أول أسبوع؛ القاعدة دي أساس كل جملة.",
+  "اتعلم الحالات (Nominativ/Akkusativ/Dativ) مع الأفعال والحروف، مش كجدول لوحده.",
+  "احفظ الاسم مع أداته (der/die/das) من أول يوم؛ الاسم بدون أداته مش مفيد في الألماني.",
+  "اسمع محتوى A1-A2 يوميًا (زي Nicos Weg) وكرر الجمل بصوت عالي.",
+  "Grammatik aktiv A1-B1 بيمشي بنفس ترتيب Goethe B1: فصل من الكتاب + اختبار قصير بعده."
+ ],
+ "spanish": [
+  "ابدأ بالنطق والحروف (r, ñ, ll) في أول أسبوع؛ النطق الغلط بيتثبت وصعب يتعدل بعدين.",
+  "افهم الفرق بين ser وestar من أول مستوى؛ أساس معظم الجمل.",
+  "اتعلم المضارع والماضي القريب الأول، والباقي بييجي بالممارسة.",
+  "اسمع بودكاست للمبتدئين ١٥ دقيقة يوميًا وكرر الجمل ورا المتحدث.",
+  "اختبر مستواك بامتحان DELE تجريبي A1/A2 عشان تعرف موقعك قبل الحجز الرسمي."
+ ],
+ "dialects": [
+  "اتعلم اللهجة بالسمع والتكرار: اسمع حوار طبيعي ١٠ دقايق وكرر الجمل بصوت عالي.",
+  "ابدأ بأشهر ٣٠٠ كلمة في اللهجة (أكل، سوق، بيت، شغل) قبل أي قواعد.",
+  "اتعلم فروق الأصوات بين الفصحى واللهجة (ق/ج/ث) واكتبها بطريقة تفهمها.",
+  "اتكلم مع متحدث أصلي أو في مجموعة أونلاين؛ اللهجة مش بتتعلم من كتاب لوحده.",
+  "اسأل عن معنى الكلمة في السياق مش ترجمتها الحرفية؛ كتير من كلمات اللهجة مالهاش مقابل واحد."
+ ],
+ "english": [
+  "حدد مستواك (A1-C1) بتقييم قصير واختار المصادر على مستواك: A1-A2 أساسيات، B1 محادثة، B2-C1 مقالات وأفلام.",
+  "اسمع ٢٠ دقيقة يوميًا محتوى بتفهم منه ٧٠-٨٠٪؛ ده المستوى اللي بيفيد فعلًا.",
+  "اتكلم أو اكتب ٣ جمل يوميًا عن يومك؛ الإنتاج هو اللي بيثبت المفردات.",
+  "اتعلم النطق بالرموز الصوتية والأصوات اللي مش في العربي (th, p, v) بدري.",
+  "خد IELTS/TOEFL تجريبي كامل قبل الامتحان الرسمي بفترة؛ بيوريك الفرق بين مستواك ودرجتك."
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in T) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.tips = f.tips || [];
+    for (var a = 0; a < T[fid].length; a++) {
+      var t = T[fid][a];
+      if (f.tips.indexOf(t) === -1) f.tips.push(t);
+    }
+  }
+})();
+
+;(function(){
+  var D = window.VOLTHUB_DATA;
+  var T = {
+ "softskills": [
+  "اتعلم تسمع قبل ما ترد: اسأل سؤال توضيحي واحد قبل أي إجابة في اجتماع.",
+  "اتدرب على عرض ٥ دقايق قدام كاميرا الموبايل واتفرج على الفيديو مرة؛ هتشوف حاجات مش بتحسها.",
+  "اكتب إيميلك في ٣ سطور: المطلوب، السبب، الموعد — والقرار في أول سطر.",
+  "قول «مش عارف، هتأكد وأرد عليك» بدل تخمين؛ الثقة بتتبني من الصدق مش من سرعة الرد.",
+  "اطلب تغذية راجعة محددة («إيه اللي كان ممكن يكون أحسن في العرض؟») بدل «رأيك إيه؟»."
+ ],
+ "automation": [
+  "ابدأ بأتمتة مهمة واحدة بتكررها كل أسبوع (تجميع بيانات أو إرسال تقرير) بدل بناء نظام كامل من أول مرة.",
+  "ارسم الـflow على ورق قبل ما تفتح n8n أو Zapier: المدخلات والخطوات والمخرجات.",
+  "اتعلم Webhooks وAPIs الأساسية؛ أغلب الأتمتة الحقيقية بتقف عند نقطة اتصال واحدة.",
+  "سجّل كل تشغيل وكل خطأ في log؛ الأتمتة اللي بتفشل بصمت أخطر من إنك متأتمتش.",
+  "اختبر على بيانات تجريبية قبل ما تخليها تشتغل على بيانات حقيقية أو ترسل إيميلات للناس."
+ ],
+ "teacher": [
+  "حضّر خطة درس بصيغة: هدف قابل للقياس، نشاط، تقييم سريع في آخر ٥ دقايق.",
+  "اسأل سؤال للفصل كله واستنى ٥ ثواني قبل ما تختار حد يجاوب؛ وقت الانتظار بيرفع المشاركة.",
+  "قيّم بسرعة (٣ أسئلة خروج) بدل انتظار الامتحان؛ بتعرف مستوى الفصل بدري.",
+  "اتعامل مع الطالب المشاغب على انفراد وبهدوء، مش قدام الفصل.",
+  "سجّل ملاحظة عن كل طالب مرة كل أسبوعين: نقطة قوة ونقطة محتاجة دعم."
+ ]
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var fid in T) {
+    var f = byId[fid];
+    if (!f) continue;
+    f.tips = f.tips || [];
+    for (var a = 0; a < T[fid].length; a++) {
+      var t = T[fid][a];
+      if (f.tips.indexOf(t) === -1) f.tips.push(t);
+    }
+  }
+})();
+
+/* ===== إصلاح تكرار معرّفات الخطوات (networks · automation) =====
+   خطوات في مرحلة متأخرة كانت واخدة نفس معرّف خطوات في مرحلة قبلها،
+   فتعليم خطوة كان بيعلم التانية معاها والعداد بيغلط. ده بيدي معرّف
+   فريد للخطوة المكررة بس، من غير ما يلمس أي محتوى. */
+;(function () {
+  var D = window.VOLTHUB_DATA;
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var f = fs[i], seen = {};
+    for (var a = 0; a < (f.phases || []).length; a++) {
+      var ph = f.phases[a];
+      for (var b = 0; b < (ph.steps || []).length; b++) {
+        var s = ph.steps[b];
+        if (!s || !s.id) continue;
+        if (!seen[s.id]) { seen[s.id] = 1; continue; }
+        var nid = s.id + '-p' + a + 's' + b, n = 2;
+        while (seen[nid]) { nid = s.id + '-p' + a + 's' + b + '-' + n; n++; }
+        s.id = nid;
+        seen[nid] = 1;
+      }
+    }
+  }
+})();
+
+/* ===== بدائل الفيديوهات المكررة (٩ أماكن) =====
+   كل فيديو هنا اتأكد بالـoEmbed (العنوان والقناة) وقبل الدمج اتأكد إنه
+   مش موجود أصلاً في أي مكان تاني في الملف. ===== */
+;(function () {
+  var D = window.VOLTHUB_DATA;
+  var M = {
+ "student:4:17": {
+  "id": "JwRh1hNGkaE",
+  "title": "كل ما تحتاج معرفته عن ريادة الأعمال للمبتدئين | وكيف تبدأ البيزنس الخاص بك من الصفر؟",
+  "channel": "White Board - وايت بورد",
+  "old": "-bP9qmmZfas",
+  "views": 3843
+ },
+ "doctor:4:4": {
+  "id": "-AjiuIjzaAU",
+  "title": "انواع مرض السكر / Types of DM",
+  "channel": "طبيب الباطنة العامة",
+  "old": "Fb-SuqKT3p4",
+  "views": 144416
+ },
+ "student:4:14": {
+  "id": "rmd59P1IVxs",
+  "title": "ثقافة مالية الدرس 11 العقود والشروط والمسئولية المالية",
+  "channel": "مستر مصطفى شلبى ||قناة تشفيربرمجة وذكاء الصطناعى",
+  "old": "JLpNw4_AYDA",
+  "views": 1004
+ },
+ "student:0:18": {
+  "id": "bpJmkTg04jE",
+  "title": "معركة السوم | هزيمة الحلفاء الكبرى في الحرب العالمية الاولى | المعركة التي غيرت وجه العالم",
+  "channel": "Nest Productions",
+  "old": "QYwrowgCquw",
+  "views": 264516
+ },
+ "student:0:19": {
+  "id": "tA1Kkb-TRIY",
+  "title": "الحرب العالمية الثانية الأسباب والنتائج",
+  "channel": "Ayo study",
+  "old": "QYwrowgCquw",
+  "views": 639067
+ },
+ "apidesign:4:3": {
+  "id": "mVwWpvLfVkw",
+  "title": "خلاصة الـ API Testing للمبتدئين | شرح Postman وكواليس الـ Backend 🌐",
+  "channel": " Testing with Manoona💞",
+  "old": "RWfbf6b2lCI",
+  "views": 642
+ },
+ "ctf:0:1": {
+  "id": "xcPtqnGB3uk",
+  "title": "شرح سطر الأوامر لنظام لينكس | Linux Terminal",
+  "channel": "FCIT Community",
+  "old": "ff2Au8BIy_A",
+  "views": 218988
+ },
+ "programming:4:3": {
+  "id": "cARGOrtiWt4",
+  "title": "Build a portfolio website using HTML & CSS - بناء موقع كامل",
+  "channel": "Codezilla",
+  "old": "MTc2CTYoszY",
+  "views": 1665538
+ },
+ "office:0:1": {
+  "id": "eUdxoFpBso4",
+  "title": "اهم 10 دوال فى برنامج الاكسيل للمبتدئين و المحترفين",
+  "channel": "Abanob eid - ابانوب عيد ",
+  "old": "uRs8_EJqTFo",
+  "views": 128756
+ }
+};
+  var fs = (D && D.fields) || [];
+  var byId = {};
+  for (var i = 0; i < fs.length; i++) byId[fs[i].id] = fs[i];
+  for (var sid in M) {
+    var m = M[sid], f = byId[sid.split(':')[0]];
+    if (!f) continue;
+    for (var a = 0; a < (f.phases || []).length; a++) {
+      var steps = f.phases[a].steps || [];
+      for (var b = 0; b < steps.length; b++) {
+        if (steps[b].id !== sid) continue;
+        if (steps[b].video && steps[b].video.id !== m.old) continue;
+        steps[b].video = { id: m.id, title: m.title, channel: m.channel };
+      }
+    }
   }
 })();

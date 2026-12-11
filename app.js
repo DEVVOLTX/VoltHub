@@ -566,7 +566,7 @@
       });
       (f.books || []).forEach(b => {
         if ((b.title + ' ' + b.author + ' ' + b.note).toLowerCase().indexOf(needle) !== -1) {
-          hits.push({ kind: 'مرجع', field: f, title: b.title, sub: b.author, href: `#/f/${f.id}/courses` });
+          hits.push({ kind: 'مرجع', field: f, title: b.title, sub: b.author, href: `#/f/${f.id}/books` });
         }
       });
       (f.tools || []).forEach(toolId => {
@@ -612,10 +612,39 @@
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
-    tab = ['roadmap', 'courses', 'library', 'summary', 'news', 'creators', 'tools', 'templates', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    tab = ['roadmap', 'videos', 'courses', 'books', 'library', 'summary', 'news', 'creators', 'tools', 'templates', 'files', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    /* لينكات قديمة: #/f/<id>/library بقت بتفتح تاب الكتب */
+    if (tab === 'library') tab = 'books';
     const p = fieldProgress(f);
     const steps = allSteps(f);
     const ico = `<div class="fh-ico">${svgIcon(f.icon)}</div>`;
+
+    /* التبويبات اللي وراها محتوى فعلي بس — أي تاب فاضي بيتخفي، ويرجع لوحده أول ما المحتوى يوصل */
+    const _vids = videosOf(f);
+    const _nBooks = (f.books || []).length + (((D.library || {})[f.id] || {}).books || []).length;
+    const _nSum = ((D.summaries || {})[f.id] || []).length;
+    const _nTips = (f.tips || []).length;
+    const _ownNote = !!(notes[f.id] || '').trim();
+    const TOOLS_ICO = '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 8.6h18v9.9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M8.6 8.6V6.2a1.6 1.6 0 0 1 1.6-1.6h3.6a1.6 1.6 0 0 1 1.6 1.6v2.4"/><path d="M3 13.2h18"/></svg></span>';
+    const tabList = [
+      { id: 'roadmap', label: 'المسار', ico: '<span class="ico">◈</span>', n: steps.length, show: steps.length > 0 },
+      { id: 'videos', label: 'فيديوهات', ico: '<span class="ico">▶</span>', n: _vids.length, show: _vids.length > 0 },
+      { id: 'courses', label: 'كورسات', ico: '<span class="ico">★</span>', n: (f.courses || []).length, show: (f.courses || []).length > 0 },
+      { id: 'books', label: 'كتب', ico: '<span class="ico">▤</span>', n: _nBooks, show: _nBooks > 0 },
+      { id: 'summary', label: 'الملخصات', ico: '<span class="ico">▤</span>', n: _nSum, show: _nSum > 0 },
+      { id: 'tools', label: 'أدوات', ico: TOOLS_ICO, n: (f.tools || []).length, show: (f.tools || []).length > 0 },
+      { id: 'templates', label: 'قوالب', ico: '<span class="ico">📄</span>', n: (f.templates || []).length, show: (f.templates || []).length > 0 },
+      { id: 'files', label: 'ملفات', ico: '<span class="ico">🗂</span>', n: (f.files || []).length, show: (f.files || []).length > 0 },
+      { id: 'notes', label: 'ملاحظات', ico: '<span class="ico">✎</span>', n: _nTips, show: _nTips > 0 || _ownNote },
+      { id: 'creators', label: 'صنّاع المحتوى', ico: '<span class="ico">▶</span>', n: (f.creators || []).length, show: (f.creators || []).length > 0 },
+      { id: 'news', label: 'أخبار وثغرات', ico: '<span class="ico">⚠</span>', n: 0, show: f.id === 'cyber' }
+    ];
+    const visibleTabs = tabList.filter(t => t.show);
+    if (visibleTabs.length && !visibleTabs.some(t => t.id === tab)) tab = visibleTabs[0].id;
+    const tabsHTML = `<nav class="tabs">` + visibleTabs.map(t =>
+      `<button class="tab ${tab === t.id ? 'active' : ''}" data-tab="${t.id}">
+            ${t.ico} ${t.label}${t.n ? ` <span class="count">${t.n}</span>` : ''}
+          </button>`).join('') + `</nav>`;
 
     app.innerHTML = `
       <div class="wrap">
@@ -658,35 +687,7 @@
           </section>`;
         })()}
 
-        <nav class="tabs">
-          <button class="tab ${tab === 'roadmap' ? 'active' : ''}" data-tab="roadmap">
-            <span class="ico">◈</span> المسار ${steps.length ? `<span class="count">${steps.length}</span>` : ''}
-          </button>
-          <button class="tab ${tab === 'courses' ? 'active' : ''}" data-tab="courses">
-            <span class="ico">★</span> كورسات وكتب ${(f.courses || []).length ? `<span class="count">${(f.courses || []).length}</span>` : ''}
-          </button>
-          ${((D.library || {})[f.id] ? `<button class="tab ${tab === 'library' ? 'active' : ''}" data-tab="library">
-            <span class="ico">▤</span> مكتبة <span class="count">${((D.library[f.id].books) || []).length}</span>
-          </button>` : '')}
-          ${f.id === 'cyber' ? `<button class="tab ${tab === 'news' ? 'active' : ''}" data-tab="news">
-            <span class="ico">⚠</span> أخبار وثغرات
-          </button>` : ''}
-          ${((D.summaries || {})[f.id] || []).length ? `<button class="tab ${tab === 'summary' ? 'active' : ''}" data-tab="summary">
-            <span class="ico">▤</span> الملخصات <span class="count">${(D.summaries[f.id] || []).length}</span>
-          </button>` : ''}
-          <button class="tab ${tab === 'creators' ? 'active' : ''}" data-tab="creators">
-            <span class="ico">▶</span> صنّاع المحتوى ${(f.creators || []).length ? `<span class="count">${(f.creators || []).length}</span>` : ''}
-          </button>
-          <button class="tab ${tab === 'tools' ? 'active' : ''}" data-tab="tools">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 8.6h18v9.9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M8.6 8.6V6.2a1.6 1.6 0 0 1 1.6-1.6h3.6a1.6 1.6 0 0 1 1.6 1.6v2.4"/><path d="M3 13.2h18"/></svg></span> الأدوات
-          </button>
-          <button class="tab ${tab === 'templates' ? 'active' : ''}" data-tab="templates">
-            <span class="ico">📄</span> ملفات وقوالب
-          </button>
-          <button class="tab ${tab === 'notes' ? 'active' : ''}" data-tab="notes">
-            <span class="ico">✎</span> ملاحظات
-          </button>
-        </nav>
+        ${tabsHTML}
 
         <div id="tabBody"></div>
       </div>`;
@@ -721,7 +722,10 @@
     if (tab === 'roadmap') {
       renderRoadmap(body, f, stepId);
       if (f.id === 'langs') mountToday(f);
-    } else if (tab === 'courses') renderCourses(body, f);
+    } else if (tab === 'videos') renderVideos(body, f);
+    else if (tab === 'courses') renderCourses(body, f);
+    else if (tab === 'books') renderBooks(body, f);
+    else if (tab === 'files') renderFiles(body, f);
     else if (tab === 'library') renderLibrary(body, f);
     else if (tab === 'summary') renderSummaries(body, f, stepId);
     else if (tab === 'news') renderNews(body, f);
@@ -1286,6 +1290,7 @@
           <span class="ph-meta">${phase.steps.length} خطوات</span>
         </div>
         ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
+        ${phase.video ? `<div class="featured ph-video"><div class="feat-label">فيديو المرحلة</div>${videoCard(phase.video)}</div>` : ''}
         ${(f.extras && f.extras[pi]) ? stageExtraHTML(f.extras[pi]) : ''}
         ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
         ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
@@ -2205,10 +2210,43 @@
     });
   }
 
+  /* ---------- فيديوهات: فيديو المجال + فيديو كل مرحلة ---------- */
+  function videosOf(f) {
+    const out = [];
+    if (f.featured) out.push({ label: 'أحسن فيديو تبدأ بيه في المجال', v: f.featured });
+    (f.phases || []).forEach(function (p) { if (p.video) out.push({ label: p.title, v: p.video }); });
+    return out;
+  }
+
+  function ensureVidListCSS() {
+    if (document.getElementById('vidListCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'vidListCSS';
+    st.textContent = [
+      '.vid-list{display:flex;flex-direction:column;gap:16px}',
+      '.vid-item{display:flex;flex-direction:column;gap:6px}',
+      '.vid-lbl{font-size:11.5px;color:#8b98a6;padding-inline-start:2px}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  function renderVideos(root, f) {
+    const items = videosOf(f);
+    if (!items.length) { root.innerHTML = `<div class="empty">مفيش فيديوهات للمجال ده لسه.</div>`; return; }
+    ensureVidListCSS();
+    root.innerHTML = `
+      <section class="courses-block">
+        <div class="sec-head"><h2>فيديوهات ${esc(f.name)}</h2><p>${items.length} فيديو · كلهم متأكدين من يوتيوب</p><div class="rule"></div></div>
+        <div class="vid-list">
+          ${items.map(it => `<div class="vid-item"><div class="vid-lbl">${esc(it.label)}</div>${videoCard(it.v)}</div>`).join('')}
+        </div>
+      </section>`;
+  }
+
+  /* ---------- كورسات ---------- */
   function renderCourses(root, f) {
     const cs = f.courses || [];
-    const bs = f.books || [];
-    if (!cs.length && !bs.length) {
+    if (!cs.length) {
       root.innerHTML = `<div class="empty">مفيش كورسات مضافة للمجال ده لسه.</div>`;
       return;
     }
@@ -2219,15 +2257,25 @@
       if (last && last.group === g) last.items.push(c);
       else runs.push({ group: g, items: [c] });
     });
-    const coursesHTML = cs.length ? `
+    root.innerHTML = `
       <section class="courses-block">
         <div class="sec-head"><h2>أحسن كورسات وشهادات</h2><p>${cs.length} اختيار · كلهم لينكات متأكدين منها</p><div class="rule"></div></div>
         ${runs.map(r => `${r.group ? `<div class="sec-head"><h2>${esc(r.group)}</h2><div class="rule"></div></div>` : ''}
         <div class="course-grid">
           ${r.items.map(c => courseCard(c, f)).join('')}
         </div>`).join('')}
-      </section>` : '';
+      </section>`;
+  }
 
+  /* ---------- كتب (+ مكتبة المجال لو موجودة) ---------- */
+  function renderBooks(root, f) {
+    const bs = f.books || [];
+    const lib = (D.library || {})[f.id];
+    const hasLib = !!(lib && (lib.books || []).length);
+    if (!bs.length && !hasLib) {
+      root.innerHTML = `<div class="empty">مفيش كتب للمجال ده لسه.</div>`;
+      return;
+    }
     const booksHTML = bs.length ? `
       <section class="books-block">
         <div class="sec-head"><h2>كتب ومراجع</h2><p>${bs.length} مرجع · أغلبهم مجاني أونلاين</p><div class="rule"></div></div>
@@ -2246,8 +2294,37 @@
             </article>`).join('')}
         </div>
       </section>` : '';
+    root.innerHTML = booksHTML + (hasLib ? '<div id="libSlot"></div>' : '');
+    if (hasLib) renderLibrary(document.getElementById('libSlot'), f);
+  }
 
-    root.innerHTML = coursesHTML + booksHTML;
+  /* ---------- ملفات ---------- */
+  function renderFiles(root, f) {
+    const fl = f.files || [];
+    if (!fl.length) { root.innerHTML = `<div class="empty">مفيش ملفات للمجال ده لسه.</div>`; return; }
+    root.innerHTML = `
+      <section class="books-block">
+        <div class="sec-head"><h2>ملفات ${esc(f.name)}</h2><p>${fl.length} ملف</p><div class="rule"></div></div>
+        <div class="book-list">
+          ${fl.map((x, i) => `
+            <article class="book" data-file="${i}">
+              <div class="book-head">
+                <h3>${esc(x.title || x.filename || 'ملف')}</h3>
+                <span class="book-author">${esc(x.filename || '')}</span>
+              </div>
+              ${x.note ? `<p>${esc(x.note)}</p>` : ''}
+              ${x.url
+                ? `<a class="res" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">افتح الملف</a>`
+                : (x.body ? `<button class="btn" type="button" data-dl="${i}">تحميل</button>` : '')}
+            </article>`).join('')}
+        </div>
+      </section>`;
+    root.querySelectorAll('[data-dl]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const x = fl[Number(btn.dataset.dl)];
+        download(x.filename || (f.id + '-file.txt'), x.body || '');
+      });
+    });
   }
 
   /* ---------- أدوات الأمن الجديدة (ملف JSON لوحده) ---------- */
@@ -4080,7 +4157,7 @@
       const f = fieldById(parts[1]);
       if (f) {
         const st = allSteps(f);
-        const tabs = { roadmap: 'المسار', courses: 'كورسات وكتب', library: 'مكتبة', creators: 'صنّاع المحتوى', tools: 'أدوات', templates: 'قوالب', notes: 'ملاحظات' };
+        const tabs = { roadmap: 'المسار', videos: 'فيديوهات', courses: 'كورسات', books: 'كتب', library: 'كتب', summary: 'الملخصات', creators: 'صنّاع المحتوى', tools: 'أدوات', templates: 'قوالب', files: 'ملفات', notes: 'ملاحظات', news: 'أخبار وثغرات' };
         const tabName = tabs[parts[2]] || 'المسار';
         title = f.name + ' · ' + tabName + ' — ' + SITE_NAME;
         desc = (f.tagline ? f.tagline + ' ' : '') + st.length + ' خطوة و' + ((f.courses || []).length + (f.books || []).length) + ' كورس وكتاب و' + (f.tools || []).length + ' أداة في مسار ' + f.name + '.';
