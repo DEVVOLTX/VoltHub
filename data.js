@@ -7288,7 +7288,7 @@ https://api.example.com/v1
   "icon": "globe",
   "tagline": "من اختيار اللغة والهدف، لعادة يومية واستماع وكلام، لمستوى موثق بشهادة معترف بها.",
   "level": "من الصفر — لغة واحدة لحد مستوى محادثة شغل",
-  "duration": "٥ مراحل · ١٧ خطوة",
+  "duration": "٦ مراحل · ٢٣ خطوة",
   "tools": [
    "datetime",
    "percentage",
@@ -7353,6 +7353,142 @@ https://api.example.com/v1
       "url": "https://www.cervantes.es/"
      }
     ]
+   }
+  ]
+ },
+{
+  "title": "الطريقة: إزاي تتعلم أي لغة",
+  "note": "المرحلة دي مش عن لغة معينة — هي الطريقة اللي تنقلها لأي لغة. لو فهمت الفرق بين إنك تعرف اللغة وإنك تستخدمها، وعرفت تبني يومك حوالين مدخلات مفهومة ومخرجات، اللغة الجديدة بعد كده بتاخد أسابيع مش سنين.",
+  "steps": [
+   {
+    "title": "تعرف اللغة ≠ تستخدمها",
+    "desc": "المعرفة إنك تفهم لما تسمع أو تقرا، والاستخدام إنك تطلع الكلام بنفسك من غير ترجمة. الاتنين مهارتين مختلفتين وكل واحدة بتتبني بطريقة مختلفة: الفهم بيجي من الاستماع والقراءة، والاستخدام من الكلام والكتابة. عشان كده ناس بتفهم أفلام كاملة وتقف في أول جملة.",
+    "time": "يوم",
+    "links": [
+     {
+      "name": "Antimoon — إزاي تتعلم إنجليزي فعّال",
+      "url": "https://www.antimoon.com/how/howtolearn.htm"
+     },
+     {
+      "name": "Fluent in 3 Months — اتكلم من أول يوم",
+      "url": "https://www.fluentin3months.com/"
+     }
+    ],
+    "video": {
+     "id": "ASSRVzYDbIg",
+     "title": "تفهم إنجليزي لكن ما تقدر تتكلم؟ الحل ببساطة",
+     "channel": "دليلك للانجليزي",
+     "lang": "ar"
+    }
+   },
+   {
+    "title": "المدخلات المفهومة والمخرجات",
+    "desc": "المدخلات المفهومة: محتوى أعلى من مستواك بشوية، بس بتفهم منه أغلب المعنى من غير ترجمة كلمة كلمة — دي اللي بتبني الأذن والمخ. المخرجات: إنك تطلع كلام أو كتابة، ودي اللي بتثبّت اللي فهمته. استماع لوحده بيخليك تفهم ومش بتتكلم، وكلام لوحده من غير مدخلات بيخليك تكرر نفس الغلط. عمليًا: مدخلات كل يوم، ومخرجات ٣ مرات في الأسبوع على الأقل.",
+    "time": "أسبوعين",
+    "links": [
+     {
+      "name": "The Linguist — المدخلات المفهومة",
+      "url": "https://blog.thelinguist.com/comprehensible-input/"
+     },
+     {
+      "name": "BBC Learning English — استماع بمستويات",
+      "url": "https://www.bbc.co.uk/learningenglish"
+     }
+    ],
+    "video": {
+     "id": "MVq7CxWBisg",
+     "title": "كيف تكتسب اللغة بأسرع طريقة؟ نظرية ستيفن كراشن",
+     "channel": "Be Happy",
+     "lang": "ar"
+    }
+   },
+   {
+    "title": "التكرار المتباعد للمفردات",
+    "desc": "المخ بينسى بسرعة لو راجعت مرة واحدة، وبينسى أبطأ بكتير لو راجعت قبل ما ينسى بالظبط. التكرار المتباعد (SRS) بيعمل ده لوحده: كل كلمة بترجع لك في اليوم اللي هتنساها فيه. القاعدة: بطاقة واحدة = كلمة واحدة في جملة + الصوت، مش قايمة كلمات. ١٠ دقايق مراجعة يوميًا كفاية.",
+    "time": "أسبوع",
+    "links": [
+     {
+      "name": "Anki — دليل البرنامج",
+      "url": "https://docs.ankiweb.net/"
+     },
+     {
+      "name": "شرح التكرار المتباعد بالرسم",
+      "url": "https://ncase.me/remember/"
+     }
+    ],
+    "video": {
+     "id": "Z-0OpHiw5DU",
+     "title": "كيف تتذكر كل ما تقرأه؟ استراتيجية التكرار المتباعد",
+     "channel": "دروس أونلاين",
+     "lang": "ar"
+    }
+   },
+   {
+    "title": "روتين بيعيش مع المدرسة",
+    "desc": "الروتين اللي محتاج ساعة كل يوم مش هيكمل مع الدراسة. حدد حد أدنى مش مسموح يتعدى (١٠ دقايق) ووقت كامل (٣٠–٤٥ دقيقة)، واربطهم بحاجة ثابتة في يومك: بعد الفطار، أو في المواصلات، أو قبل النوم. في أسابيع الامتحانات نزّل للحد الأدنى بس — ٥ دقايق مراجعة بتحافظ على العادة، ويوم فايت مش نهاية الروتين.",
+    "time": "شهر",
+    "links": [
+     {
+      "name": "تقنية بومودورو",
+      "url": "https://en.wikipedia.org/wiki/Pomodoro_Technique"
+     },
+     {
+      "name": "The Linguist — مدونة تعلّم اللغات",
+      "url": "https://blog.thelinguist.com/"
+     }
+    ],
+    "video": {
+     "id": "G-nNpP1kKw4",
+     "title": "خطة تعلم اللغة الانجليزية | روتين الـ 30 دقيقة يوميا",
+     "channel": "دليلك للانجليزي",
+     "lang": "ar"
+    }
+   },
+   {
+    "title": "الكلام من غير شريك محادثة",
+    "desc": "تقدر تتكلم كل يوم لوحدك: shadowing (تكرر ورا متحدث بنفس السرعة والإيقاع)، كلام بصوت عالي عن يومك، وتسجيل صوتك وسماعه بعدها عشان تسمع الغلط بنفسك. ولما تحتاج تصحيح، شريك حقيقي: HelloTalk أو Tandem للتبادل اللغوي، أو مدرس على italki. المهم تصحيح محدود — غلطة أو اتنين في المرة، مش كل غلطة.",
+    "time": "شهرين",
+    "links": [
+     {
+      "name": "YouGlish — نطق الكلمة في جمل حقيقية",
+      "url": "https://youglish.com/"
+     },
+     {
+      "name": "HelloTalk — تبادل لغوي",
+      "url": "https://www.hellotalk.com/"
+     },
+     {
+      "name": "italki — مدرس بيتكلم معاك",
+      "url": "https://www.italki.com/"
+     }
+    ],
+    "video": {
+     "id": "4EED1czfSBs",
+     "title": "٥ خطوات كبيرة هتفرق معاك في التحدث باللغة الإنجليزية",
+     "channel": "ZAmericanEnglish",
+     "lang": "ar"
+    }
+   },
+   {
+    "title": "أخطاء بتوقف الناس سنين",
+    "desc": "الأخطاء اللي بتاكل الوقت: الترجمة في دماغك قبل كل جملة، استنى لما تبقى جاهز، ابدأ بالقواعد قبل ما تسمع حاجة، تجمع مصادر ومتفتحهمش، استماع بس من غير كلام، وتوقف عند المستوى المتوسط لأن التحسن بقى بطيء. الحل مش حماس أكتر — نظام أصغر وأوضح: سجل أسبوعي باللي عملته فعلًا مش باللي ناوي تعمله.",
+    "time": "يوم",
+    "links": [
+     {
+      "name": "Antimoon — تعلّم إنجليزي بفاعلية",
+      "url": "https://www.antimoon.com/"
+     },
+     {
+      "name": "The Mezzofanti Guild — تعلّم اللغات",
+      "url": "https://www.mezzoguild.com/"
+     }
+    ],
+    "video": {
+     "id": "VVCZqKYH91Q",
+     "title": "تجنب هذه الأخطاء عند تعلم اللغة الإنجليزية",
+     "channel": "انجلش في انجلش",
+     "lang": "ar"
+    }
    }
   ]
  },
@@ -14645,6 +14781,93 @@ https://api.example.com/v1
   });
 
 
+  NEWFIELD({
+    id: 'visual',
+    name: 'المصمم المرئي',
+    en: 'Visual Design',
+    icon: 'ruler',
+    tagline: 'مش بترسم صورة — بتبني النظام البصري اللي بيحكم المنتج كله: مقياس الخطوط، الألوان، المسافات، التسلسل، ستايل الصور، وشكل المكوّنات.',
+    level: 'من الصفر — لتصميم أنظمة المنتجات الرقمية',
+    duration: '٥ مراحل · ١٥ خطوة',
+    tools: ['palette', 'contrast', 'gradient', 'color', 'pxrem', 'avatarsvg', 'shadowgen'],
+    templates: ['project-plan', 'cv', 'meeting-notes'],
+    outline: ['الفرق بينه وبين الجرافيك والموشن والـUI/UX', 'التايبوجرافي والتسلسل', 'اللون والمسافات والشبكة', 'ستايل الصور والمكوّنات والتوكنز', 'البناء والتسليم والبورتفوليو'],
+    phases: [
+    { title: 'المصمم المرئي مين — والفرق بينه وبين التلاتة التانية', note: 'المسمى حقيقي ومستخدم في الشركات، بس السوق بيلخبطه مع الجرافيك. الفرق مش في الأدوات — في المسؤولية: مين بيحكم إن كل شاشة في المنتج من نفس العيلة.', steps: [
+      { title: 'النظام مش القطعة', desc: 'المصمم المرئي بيملك قواعد الشكل: مقياس الخطوط، نظام الألوان، المسافات، التسلسل الهرمي، ستايل الصور، وشكل المكوّنات. مخرجاته مش صورة حلوة — مخرجاته قرارات مكتوبة أي حد في الفريق يقدر يبني عليها من غير ما يسأله. سؤاله الدايم: «الشاشة دي بتحس بإحساس صح ومتسقة مع اللي جنبها؟»', time: 'أسبوعين', links: [{ name: 'Material Design 3 — النظام كامل كمثال', url: 'https://m3.material.io/' }, { name: 'DesignSystems.com — أنظمة التصميم', url: 'https://www.designsystems.com/' }] },
+      { title: 'الفرق عن الجرافيك ديزاينر', desc: 'الجرافيك بيسلّم قطعة واحدة: لوجو، بوستر، بروشور، بوست — وسؤاله «الشكل ده حلو وبيوصّل الرسالة؟». المصمم المرئي بيسلّم نظام بيمشي على ٥٠ شاشة وحالات وأجهزة. القطعة بتتسلّم وتخلص، النظام بيفضل ويعيش ويتوسع — عشان كده الشغل بيتقاس بالاتساق مش باللقطة الحلوة.', time: 'أسبوعين', links: [{ name: 'Refactoring UI — مبادئ التصميم للمبرمجين', url: 'https://www.refactoringui.com/' }, { name: 'NN/g — التسلسل البصري في الواجهات', url: 'https://www.nngroup.com/articles/visual-hierarchy-ux-definition/' }] },
+      { title: 'الفرق عن الموشن وعن UI/UX', desc: 'الموشن مسؤوليته الحركة والتوقيت: إزاي الحاجة بتتغيّر وبتتحرك. الـUI/UX مسؤوليته المسار والمشكلة: المستخدم بيوصل منين لفين وإيه اللي بيوقفه. المصمم المرئي مسؤوليته الشكل والإحساس: إزاي كل ده بيبان. في شركة صغيرة شخص واحد ممكن يعمل التلاتة، بس القرارات بتفضل تلات أنواع مختلفة لكل واحدة سؤالها.', time: 'أسبوع', links: [{ name: 'NN/g — مقالات تجربة المستخدم', url: 'https://www.nngroup.com/articles/' }, { name: 'Interaction Design Foundation — أساسيات UX', url: 'https://www.interaction-design.org/courses' }] }
+    ] },
+    { title: 'التايبوجرافي: العمود الأول', note: 'أي نظام بصري بيبدأ من النص، لأن أغلب الشاشة كلام. لو التايبوجرافي مظبوط، نص التصميم مظبوط.', steps: [
+      { title: 'مقياس الخطوط (Type scale)', desc: 'مش تختار مقاس بالعين. اختار مقياس رياضي (١.٢٥ للمنتجات الكثيفة، ١.٣٣٣ للمتنفسة) وطلّع منه ٦ مقاسات، وكل مقاس ليه استخدام واحد ثابت: عنوان صفحة، عنوان قسم، عنوان فرعي، نص، نص صغير، وتسمية. النص الأساسي 16px على الويب بسطر 1.5–1.7، والخط الصغير مينزلش عن 12px.', time: 'أسبوعين', links: [{ name: 'Typescale — مولّد مقياس خطوط', url: 'https://typescale.com/' }, { name: 'Butterick’s Practical Typography', url: 'https://practicaltypography.com/' }] },
+      { title: 'اختيار الخطوط وتوزيع الأدوار', desc: 'خط للعناوين وخط للنص، أو عيلة واحدة بأوزان مختلفة — ومتعملش أكتر من عيلتين في المنتج كله. للمنتج العربي: اتأكد إن الخط فيه حروف عربية كاملة ومظبوطة، لأن أغلب الخطوط اللاتينية الشهيرة يا إما مفيهاش عربي يا إما بتوقع على خط النظام الافتراضي وسط الصفحة.', time: 'أسبوع', links: [{ name: 'Google Fonts Knowledge — أساسيات التايبوجرافي', url: 'https://fonts.google.com/knowledge' }, { name: 'Butterick’s Practical Typography', url: 'https://practicaltypography.com/' }] },
+      { title: 'التسلسل البصري والكثافة', desc: 'العين بتمشي بالحجم والوزن واللون والمسافة — مش بالزينة. لكل شاشة حدد حاجة واحدة تبان الأول، وجاوب سؤال «إيه أهم حاجة هنا؟» مرة واحدة بس. والكثافة قرار: شاشة بيانات محتاجة صفوف مضغوطة، وشاشة تعريفية محتاجة تنفس — والاتنين بيتحكموا بالمسافات وحجم الخط، مش بزيادة الألوان.', time: 'أسبوعين', links: [{ name: 'NN/g — تعريف التسلسل البصري', url: 'https://www.nngroup.com/articles/visual-hierarchy-ux-definition/' }, { name: 'Laws of UX — قوانين تجربة المستخدم', url: 'https://lawsofux.com/' }] }
+    ] },
+    { title: 'اللون والمسافات والشبكة', note: 'اللون مش ذوق: هو نظام أدوار. والمسافات مش فراغ: هي اللي بتقول إيه مترابط مع إيه.', steps: [
+      { title: 'نظام اللون: أساسي ومحايد ودلالي', desc: 'تلات طبقات: لون أساسي للبراند بدرجات (50–900)، محايد رمادي للأسطح والنصوص، وألوان دلالية (نجاح، تحذير، خطر، معلومة). الأهم إنك تسمّي بالأدوار مش بالألوان: background، surface، border، text-primary، text-muted — عشان الدارك مود يبقى تبديل قيم مش إعادة تصميم من الأول.', time: 'أسبوعين', links: [{ name: 'Material 3 — نظام الألوان', url: 'https://m3.material.io/styles/color/overview' }, { name: 'Coolors — بناء بالِت', url: 'https://coolors.co/' }] },
+      { title: 'التباين والوصول (Contrast)', desc: 'النص العادي 4.5:1 على الأقل، والنص الكبير والحدود المهمة والأيقونات 3:1. واللون لوحده مينفعش يبقى الوسيلة الوحيدة لتوصيل معنى (أحمر/أخضر مثلًا) — لازم أيقونة أو نص جنبه. اختبر بالـ contrast checker قبل التسليم، مش بعد ما حد يشتكي إنه مش شايف.', time: 'أسبوع', links: [{ name: 'WebAIM — فاحص التباين', url: 'https://webaim.org/resources/contrastchecker/' }, { name: 'W3C — معايير WCAG', url: 'https://www.w3.org/WAI/standards-guidelines/wcag/' }] },
+      { title: 'المسافات والشبكة (8pt)', desc: 'كل مسافة من مضاعفات ٤ أو ٨: 4، 8، 12، 16، 24، 32، 48، 64. الشبكة: ١٢ عمود على الديسكتوب و٤ على الموبايل، وحد أقصى لعرض النص 60–75 حرف في السطر. الـ8pt مش طقس — هو اللي بيمنع الأرقام العشوائية اللي بتخلي الشاشة تبان مايلة من غير ما حد يعرف ليه.', time: 'أسبوعين', links: [{ name: 'Material 3 — المسافات والشبكة', url: 'https://m3.material.io/foundations/layout/understanding-layout/spacing' }, { name: 'Refactoring UI — المسافات', url: 'https://www.refactoringui.com/' }] }
+    ] },
+    { title: 'ستايل الصور والمكوّنات والتوكنز', note: 'هنا بيتحوّل «شكل حلو» لنظام ينفع يتسلّم لفريق وكود مش شايفك.', steps: [
+      { title: 'ستايل الصور والأيقونات (Art direction)', desc: 'قرار مكتوب مرة واحدة: صور واقعية ولا رسوم؟ إضاءة ناعمة ولا حادة؟ خلفيات فاضية ولا مشاهد؟ أشخاص ولا منتجات؟ ونفس القرار للأيقونات: خط واحد بسماكة واحدة أو مصمت، ومقاسات 16/20/24 بس. صفحة واحدة فيها أمثلة صح وغلط بتوفر أسابيع نقاش.', time: 'أسبوعين', links: [{ name: 'Material 3 — الأيقونات', url: 'https://m3.material.io/styles/icons/overview' }, { name: 'Apple Human Interface Guidelines', url: 'https://developer.apple.com/design/human-interface-guidelines' }] },
+      { title: 'شكل المكوّنات وحالاتها', desc: 'قرار واحد لكل المكوّنات: نصف قطر الحواف (مثلًا 12px)، مستويات الظل (0/1/2 بس)، عرض الحدود، وارتفاع منطقة الضغط (44–48px في الموبايل). وكل مكوّن ليه حالات: عادي، Hover، Focus، معطّل، خطأ، تحميل. الحالات هي اللي بتفرق بين موك أب جميل ومنتج شغال.', time: 'أسبوعين', links: [{ name: 'Material 3 — المكوّنات', url: 'https://m3.material.io/' }, { name: 'Figma Best Practices', url: 'https://www.figma.com/best-practices/' }] },
+      { title: 'التوكنز والتسليم للكود', desc: 'التوكنز = أسماء متغيرات بدل قيم مدفونة: color.text.primary، space.4، radius.md، font.body.size. بتعرّفها في Figma variables وبتصدّرها بصيغة يفهمها الكود (W3C design tokens JSON). النتيجة: تغيير واحد بيعدي على المنتج كله، ومفيش «سبع درجات أزرق» في الملف محدش عارف مين فيهم الأساسي.', time: 'أسبوعين', links: [{ name: 'Design Tokens Community Group', url: 'https://www.designtokens.org/' }, { name: 'W3C — Design Tokens Format Module', url: 'https://tr.designtokens.org/format/' }] }
+    ] },
+    { title: 'البناء والتسليم والبورتفوليو', note: 'النظام اللي مش موثّق مش موجود عمليًا. واللي مش في بورتفوليو كحالة مش هيتشاف.', steps: [
+      { title: 'بناء نظام صغير في Figma', desc: 'ابدأ بـ١٢ مكوّن (زرار، إدخال، كارت، تنبيه، تاب، مودال، قائمة، شيب، أيقونة، أفاتار، جدول، حالة فاضية) + توكنز + صفحة توثيق فيها قواعد الاستخدام. ١٢ مكوّن بيلبسوا أغلب المنتج، و٦٠ مكوّن من غير توثيق بيبقوا عبء على الفريق كله.', time: 'شهر', links: [{ name: 'Figma Learn — المتغيرات', url: 'https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma' }, { name: 'Figma — مركز المساعدة', url: 'https://help.figma.com/hc/en-us' }] },
+      { title: 'المراجعة البصرية قبل التسليم', desc: 'تشيك ليست ثابتة: كل مسافة من المقياس؟ كل خط من التايب سكيل؟ كل لون من التوكنز؟ التباين كافي؟ الدارك مود؟ مقاسات 360 و768 و1280؟ حالات focus وerror موجودة؟ دي بتلقط أغلب الأخطاء قبل ما حد تاني يشوف الشغل — والمراجعة أسرع بكتير من التصليح بعد الاعتراض.', time: 'أسبوع', links: [{ name: 'Stark — فحص الوصول', url: 'https://www.getstark.co/' }, { name: 'WebAIM — فاحص التباين', url: 'https://webaim.org/resources/contrastchecker/' }] },
+      { title: 'حالة دراسية في البورتفوليو', desc: 'حالة واحدة كاملة (نظام بصري لمنتج: المشكلة، قبل، القرارات وليه، التوكنز، النتيجة) أقوى من ١٠ صور. اكتب ليه اخترت المقياس ده واللون ده، وإيه اللي جربته وشالته — دي الحاجة اللي بتفرقك عن حد بيعرض صور بس.', time: 'شهر', links: [{ name: 'Figma Community — أعمال وأنظمة', url: 'https://www.figma.com/community' }, { name: 'Interaction Design Foundation — بناء البورتفوليو', url: 'https://www.interaction-design.org/courses' }] }
+    ] }
+    ],
+    courses: [
+      { name: 'Visual Elements of User Interface Design', provider: 'Coursera — California Institute of the Arts', url: 'https://www.coursera.org/learn/visual-elements-user-interface-design', price: 'مدفوع · شهادة', cert: true, note: 'الكورس الأقرب للمجال ده: تصميم بصري للواجهات من منظور الاتصال البصري — تكوين، تايبوجرافي، لون، ونظام. بشهادة Coursera، والاشتراك الشهري على صفحة الكورس وقت الفحص (ديسمبر ٢٠٢٦).', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Google UX Design Professional Certificate', provider: 'Coursera — Google', url: 'https://www.coursera.org/professional-certificates/google-ux-design', price: 'مدفوع · شهادة', cert: true, note: '٧ كورسات من البحث لحد الـ prototype والبورتفوليو، وفيها أساسيات التصميم البصري والـ design system. شهادة معتمدة، وفيه تقديم مساعدة مالية.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Interaction Design Foundation — كورسات التصميم', provider: 'IxDF', url: 'https://www.interaction-design.org/courses', price: 'مدفوع · شهادة', cert: true, note: 'مكتبة كورسات كبيرة بشهادات، وفيها مسارات للتصميم البصري وأنظمة التصميم. الاشتراك الشهري بيدي كل الكورسات.', group: 'مدفوع · شهادة معتمدة' },
+      { name: 'Design System University', provider: 'Dan Mall', url: 'https://designsystem.university/', price: 'مدفوع', cert: false, note: 'محتوى ومناهج متخصصة في بناء أنظمة التصميم على نطاق كبير. فيه محتوى مجاني على الموقع، والكورسات والمناهج الكاملة مدفوعة، ومفيش شهادة معتمدة.', group: 'مدفوع' },
+      { name: 'Material Design 3', provider: 'Google', url: 'https://m3.material.io/', price: 'مجاني', cert: false, note: 'نظام تصميم جوجل كامل: ألوان وأدوار، تايبوجرافي، مسافات، مكوّنات — أفضل مرجع عملي تقرا فيه نظام شغال من الأول للآخر.', group: 'مجاني' },
+      { name: 'Human Interface Guidelines', provider: 'Apple', url: 'https://developer.apple.com/design/human-interface-guidelines', price: 'مجاني', cert: false, note: 'قواعد آبل للتايبوجرافي واللون والتخطيط والمكوّنات على iOS — لازم لو بتصمم موبايل.', group: 'مجاني' },
+      { name: 'Figma Learn — مركز المساعدة', provider: 'Figma', url: 'https://help.figma.com/hc/en-us', price: 'مجاني', cert: false, note: 'الدروس الرسمية للأداة: styles و variables و auto layout ومكتبات المكوّنات.', group: 'مجاني' },
+      { name: 'Figma — مكتبة الموارد', provider: 'Figma', url: 'https://www.figma.com/resource-library/', price: 'مجاني', cert: false, note: 'مقالات وشروحات وقوالب عن التصميم البصري وأنظمة التصميم من فريق Figma.', group: 'مجاني' },
+      { name: 'Design Tokens Community Group', provider: 'W3C DTCG', url: 'https://www.designtokens.org/', price: 'مجاني', cert: false, note: 'المرجع الرسمي لصيغة التوكنز (Design Tokens Format Module) — ده اللي بيتكلم بيه المصمم مع الكود.', group: 'مجاني' },
+      { name: 'Better Web Type', provider: 'Better Web Type', url: 'https://betterwebtype.com/', price: 'مجاني', cert: false, note: 'كورس مجاني في تايبوجرافي الويب: المقاييس والمسافات وطول السطر والإيقاع.', group: 'مجاني' },
+      { name: 'Google Fonts Knowledge', provider: 'Google', url: 'https://fonts.google.com/knowledge', price: 'مجاني', cert: false, note: 'أساسيات التايبوجرافي واختيار الخطوط وتوزيع الأدوار، بشرح قصير وأمثلة تفاعلية.', group: 'مجاني' },
+      { name: 'WebAIM — التباين والوصول', provider: 'WebAIM', url: 'https://webaim.org/resources/contrastchecker/', price: 'مجاني', cert: false, note: 'أداة فحص التباين ومراجع الوصول — بتستخدمها في كل قرار لون.', group: 'مجاني' },
+      { name: 'شرح Design System — سلسلة كاملة', provider: 'يوتيوب — Islam Hefney', url: 'https://www.youtube.com/playlist?list=PLlzarBwg78omi49iNVXY_iTXvRm9V1tZN', price: 'مجاني', cert: false, note: 'سلسلة عربية مجانية بتشرح نظام التصميم من الأساسيات (Foundations) للمكوّنات والتوكنز.', group: 'مجاني · عربي' },
+      { name: 'كورس Ui - UX | من الصفر باللغة العربية', provider: 'يوتيوب — مينا بولس فؤاد', url: 'https://www.youtube.com/playlist?list=PLmQ0KfqeaHAuud_Aav-94nfToArf6Uh4K', price: 'مجاني', cert: false, note: 'كورس عربي مجاني كامل من الصفر: أساسيات التصميم والواجهات، وبيغطي الجزء البصري اللي بتبدأ منه.', group: 'مجاني · عربي' }
+    ],
+    books: [
+      { title: 'Refactoring UI', author: 'Adam Wathan & Steve Schoger', url: 'https://www.refactoringui.com/', note: 'أقرب كتاب لشغل المصمم المرئي: تايبوجرافي ولون ومسافات وظلال وتسلسل، بقواعد تتطبق على طول. مدفوع، وفيه نماذج مجانية على الموقع.', free: false },
+      { title: 'Atomic Design', author: 'Brad Frost', url: 'https://atomicdesign.bradfrost.com/', note: 'الكتاب اللي أسّس فكرة تقسيم الواجهة لذرات ومكوّنات وصفحات. متاح كامل أونلاين مجانًا.', free: true },
+      { title: 'Butterick’s Practical Typography', author: 'Matthew Butterick', url: 'https://practicaltypography.com/', note: 'مرجع التايبوجرافي العملي: المقاسات وطول السطر والتباعد والتأكيد. متاح أونلاين، والدفع اختياري.', free: true },
+      { title: 'Design Systems', author: 'Alla Kholmatova', url: 'https://www.smashingmagazine.com/design-systems-book/', note: 'إزاي تبني نظام تصميم بيفضل حي مع الفريق: أنماط، مكوّنات، وقواعد. من Smashing Magazine.', free: false },
+      { title: 'Thinking with Type', author: 'Ellen Lupton', url: 'https://ellenlupton.com/Thinking-with-Type', note: 'أساس التايبوجرافي كفن وتحرير: الحروف والمحاذاة والشبكة والتسلسل. مرجع تعليمي معتمد في المدارس.', free: false },
+      { title: 'Universal Principles of Design', author: 'William Lidwell, Kritina Holden & Jill Butler', url: 'https://www.quartoknows.com/books/9781631593970/Universal-Principles-of-Design.html', note: '١٢٥ مبدأ تصميم بصفحة لكل واحد — مرجع تفتحه وقت القرار مش تقراه مرة واحدة.', free: false }
+    ],
+    creators: [
+      { name: 'Islam Hefney', ar: true, logo: 'https://yt3.googleusercontent.com/-q8NMBQUld-8vJaakNSYwO8AxQd9OY42zzIcmmcxzsCU86-aZgt_z6RTZMpdO0OkLeS1Y-f8=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/@islamhefney' }], sec: 'أنظمة التصميم و Figma' },
+      { name: 'Ahmad Sekmani', ar: true, logo: 'https://yt3.googleusercontent.com/_YCAlMBigLfpF91cbg2swJthwgF_VQ9bJxFk6P7lJLniBPDEk0G6d9ZITKZwPcr564mCNNBZf4Q=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/@AhmadMSekmani' }], sec: 'التصميم البصري و UI/UX' },
+      { name: 'ديزاين معاك | Design Ma3ak', ar: true, logo: 'https://yt3.googleusercontent.com/TXjXJwmarrH7_wj8D6J8PhlKvvtKfGMl-19tFq1PCox8JXHiR5LkBZ51ZVpj4AXioILZPmcKFA=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/@DesignMa3ak' }], sec: 'التصميم البصري و UI/UX' },
+      { name: 'Pixilence', ar: true, logo: 'https://yt3.googleusercontent.com/ItXhSIciQLyN-2wbjrPrs3Tmei6tHUK7peDesWQIWHR57Ghes172Un0FSjnvGmTjuyznLInqTg=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/@pixilence' }], sec: 'التايبوجرافي وتصميم الواجهات' },
+      { name: 'Flux Academy', ar: false, logo: 'https://yt3.googleusercontent.com/D-wuZT2I_1Y_DKzP6pg-jZIJwfiBanfX1YN7iIvk_u6thQT2bH7jO7tQor6PvoFMp_q7MeW4vg=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/@FluxAcademy' }], sec: 'تصميم الويب والبراند' },
+      { name: 'Mizko', ar: false, logo: 'https://yt3.googleusercontent.com/XqC51Mi8fePZAMYS6Klgh-dRcOIGkovFVT37kO871XZyLNFpwYNX8qKRCcMgFTabM3Po5kjD=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Mizko' }], sec: 'تصميم المنتجات' }
+    ]
+  });
+
+
+  /* --- فيديو لكل مرحلة في مجال المصمم المرئي (NEWFIELD بيسقط أي خاصية زيادة عن العنوان والخطوات) --- */
+  (function () {
+    const f = FIELDS.find(function (x) { return x.id === 'visual'; });
+    if (!f) return;
+    const V = [
+      { id: 'gAyzReE7km0', title: 'UI/UX ولا Graphic Design؟ الفرق الحقيقي', channel: 'ديزاين معاك | Design Ma3ak', dur: '12:47' },
+      { id: 'yhbqqxkv_Ug', title: 'كل حاجة محتاج تعرفها عن التايبوغرافي في 15 دقيقة | Typography for UI/UX Designer', channel: 'Pixilence', dur: '15:38' },
+      { id: 'WEuL2c2b-Gk', title: 'طريقة اختيار الألوان ضمن واجهات الاستخدام (ألوان نظم التصميم)', channel: 'Ahmad Sekmani', dur: '13:13' },
+      { id: '_SK2L3Nns_s', title: 'شرح Design System - Part 1 Foundations', channel: 'Islam Hefney', dur: '18:46' },
+      { id: 'a6w1_ZaVhVo', title: 'شرح المتغيرات في فيجما - Variables In Figma', channel: 'Islam Hefney', dur: '25:51' }
+    ];
+    V.forEach(function (v, i) { if (f.phases[i]) f.phases[i].video = v; });
+  })();
+
   /* --- مكتبة أمثلة برومبتات الصور في مجال هندسة البرومبت ---
      النص الإنجليزي لكل برومبت منقول حرفيًا من الصور اللي عمرو بعتها (مش صياغة تانية). */
   (function () {
@@ -16258,6 +16481,14 @@ https://api.example.com/v1
        "x": "C هي لغة برمجة قوية وسريعة، تستخدم في تطوير أنظمة التشغيل، البرامج، الألعاب، والمشاريع الكبيرة. تُعتبر من أقدم وأهم لغات البرمجة."
       },
       {
+       "t": "p",
+       "x": "قيمتها النهارده مش في إنك تبني بيها موقع، لكن في إنها بتوريك اللي بيحصل تحت: الذاكرة، والمؤشرات، وإن النص ده مصفوفة حروف آخره `'\\0'`. أغلب اللغات الحديثة بتخبّي عنك التفاصيل دي، وهنا بتشوفها بعينك، وده اللي بيخلي أي لغة بعدها أسهل."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة في البداية: القفز على مشروع كبير قبل ما تفهم المصفوفات والمؤشرات. الأساس الضعيف بيخلي كل اللي بعده حفظ."
+      },
+      {
        "t": "flow",
        "nodes": [
         {
@@ -16288,6 +16519,14 @@ https://api.example.com/v1
       {
        "t": "code",
        "x": "#include <stdio.h>\n\nint main() {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}"
+      },
+      {
+       "t": "p",
+       "x": "`#include <stdio.h>` مش بتنفّذ حاجة، هي بس بتقول للمترجم إن `printf` موجودة وفين مكانها. التنفيذ نفسه يبدأ من `main`، ولما توصل لـ`return 0` البرنامج بيقفل وبيرجّع 0 لنظام التشغيل، وأي رقم غير 0 معناه إن فيه خطأ."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: نسيان الفاصلة المنقوطة بعد `printf`، أو كتابة `void main()` بدل `int main()`. المعيار `int main` وبترجّع 0."
       },
       {
        "t": "table",
@@ -16353,6 +16592,14 @@ https://api.example.com/v1
       {
        "t": "code",
        "x": "int age = 17;\nfloat pi = 3.14;\nchar grade = 'A';"
+      },
+      {
+       "t": "p",
+       "x": "النوع بيحدد حاجتين: قد إيه الذاكرة اللي المتغير بياخدها، وإيه العمليات المسموحة عليه. `int` غالبًا 4 بايت، `char` بايت واحد، `float` 4 بايت و`double` 8 بايت بدقة أعلى. اختيار النوع الصح بيوفر ذاكرة ويمنع أخطاء تقريب."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: `char grade = \"A\"` بعلامات مزدوجة، دي سلسلة مش حرف والمترجم هيزعّق. الحرف بـ`'A'` علامة فردية. ومقارنة `float` بـ`==` بترجع نتائج غريبة، استخدم فرق صغير: `fabs(a - b) < 0.0001`."
       }
      ]
     },
@@ -16372,6 +16619,14 @@ https://api.example.com/v1
       {
        "t": "code",
        "x": "const int MAX = 100;\nconst float PI = 3.14159;"
+      },
+      {
+       "t": "p",
+       "x": "`const` بيقول للمترجم: أي محاولة تعديل بعد التعريف اعتبرها خطأ، فبتمسك الغلطة وقت الترجمة بدل ما تظهر كسلوك غريب وقت التشغيل. والفرق عن `#define` إن `const` ليه نوع، فالتحقق أدق."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: ماكرو من غير أقواس زي `#define MUL(a,b) a*b`، فـ`MUL(2+3, 4)` بتطلع 14 مش 20. لو لازم ماكرو، حطّ أقواس حوالين كل جزء، وأفضل استخدم `const`."
       },
       {
        "t": "lbl",
@@ -16420,6 +16675,14 @@ https://api.example.com/v1
          "v": "=  +=  -=  *=  /=  %="
         }
        ]
+      },
+      {
+       "t": "p",
+       "x": "الترتيب مهم: الحسابية الأول (`+ - * / %`)، بعدين المقارنة (`> < ==`)، بعدين المنطقية (`&& || !`). و`=` إسناد مش مقارنة. و`%` بيشتغل على الأعداد الصحيحة بس، فلو جربته على `float` الكود مش هيترجم."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: `if (x = 5)` دي إسناد وشرطها دايمًا true. اكتب `if (x == 5)`. شغّل المترجم بـ`-Wall` وهيديك تحذير على السطر ده."
       }
      ]
     },
@@ -16431,6 +16694,14 @@ https://api.example.com/v1
       {
        "t": "code",
        "x": "if (age >= 18) {\n    printf(\"Adult\\n\");\n} else if (age >= 13) {\n    printf(\"Teenager\\n\");\n} else {\n    printf(\"Child\\n\");\n}"
+      },
+      {
+       "t": "p",
+       "x": "`if / else if / else` بيتقيّم من فوق لتحت، وأول شرط يتحقق بس هو اللي بيتنفّذ، فترتيب الشروط بيفرق: لو حطيت `age >= 13` قبل `age >= 18` اللي عنده 18 هيقع في خانة Teenager. المعامل الثلاثي `? :` نفس الفكرة في سطر واحد، وبيبقى مقروء لما تختار بين قيمتين بس."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: سطر واحد بعد `if` من غير أقواس، وبعدها تضيف سطر تاني وتحسبه جوه الشرط وهو مش جوه. حطّ `{ }` دايمًا. ومتقارنش نصوص بـ`==`، استخدم `strcmp(a, b) == 0`."
       },
       {
        "t": "lbl",
@@ -16449,7 +16720,45 @@ https://api.example.com/v1
      "blocks": [
       {
        "t": "code",
-       "x": "for (int i = 0; i < 5; i++) {\n    printf(\"%d \", i);\n}\n\nwhile (i < 5) {\n    printf(\"%d \", i);\n    i++;\n}\n\ndo {\n    printf(\"%d \", i);\n    i++;\n} while (i < 5);"
+       "x": "// 1) عدد التكرارات معروف\nfor (int i = 0; i < 5; i++) {\n    printf(\"%d \", i);\n}\n\n// 2) عدد التكرارات مش معروف\nint j = 0;\nwhile (j < 5) {\n    printf(\"%d \", j);\n    j++;\n}\n\n// 3) لازم تتنفّذ مرة على الأقل\nint k = 0;\ndo {\n    printf(\"%d \", k);\n    k++;\n} while (k < 5);"
+      },
+      {
+       "t": "p",
+       "x": "`for` لما تعرف عدد اللفّات من الأول: عدّاد وشرط وزيادة في سطر واحد. `while` لما العدد مش معروف وبتستنى حاجة تحصل (لحد آخر الملف، أو لحد ما المستخدم يدخل قيمة صح). التلاتة بيعملوا نفس الشغل، الفرق في مين اللي بيدير العدّاد."
+      },
+      {
+       "t": "note",
+       "x": "غلطتين شائعتين: نسيان `i++` جوه `while` فالحلقة متقفلش (infinite loop)، واستخدام `<=` بدل `<` فتطلع لفّة زيادة (off-by-one)."
+      },
+      {
+       "t": "lbl",
+       "x": "الفرق بين while و do while:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "`while` بتفحص الشرط الأول: لو غلط من الأول، الكود اللي جوه مش بيتنفّذ ولا مرة.",
+        "`do while` بتنفّذ الأول وبعدين تفحص الشرط، فبتتنفّذ مرة على الأقل حتى لو الشرط غلط من الأول."
+       ]
+      },
+      {
+       "t": "lbl",
+       "x": "مثال: كلمة مرور لازم تتسأل مرة على الأقل:"
+      },
+      {
+       "t": "code",
+       "x": "int password;\n\ndo {\n    printf(\"ادخل كلمة المرور: \");\n    scanf(\"%d\", &password);\n} while (password != 1234);\n\nprintf(\"تم تسجيل الدخول!\\n\");"
+      },
+      {
+       "t": "p",
+       "x": "لو المستخدم دخل 1234 من أول مرة، الشرط بيبقى false والحلقة بتقف، بس اللي جوه `do` كان اتنفّذ مرة. ونفس الشكل في C++ بالظبط، بس بـ `cout` و`cin` بدل `printf` و`scanf`."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "استخدمها لما فيه خطوة لازم تحصل مرة على الأقل قبل ما تسأل الشرط: إدخال من المستخدم، قراءة أول سطر من ملف، أول محاولة اتصال.",
+        "ولو الشرط ممكن يكون غلط من الأول ومش عايز الكود يتنفّذ خالص، استخدم `while` العادية."
+       ]
       }
      ]
     },
@@ -16461,6 +16770,14 @@ https://api.example.com/v1
       {
        "t": "code",
        "x": "int add(int a, int b) {\n    return a + b;\n}\n\nvoid printMessage() {\n    printf(\"Hello!\\n\");\n}\n\n// دالة مع معاملات\nint multiply(int a, int b) {\n    return a * b;\n}"
+      },
+      {
+       "t": "p",
+       "x": "الدالة بتقسّم البرنامج لقطع صغيرة، كل واحدة ليها اسم ومدخلات ومخرج. `int add(...)` بترجّع قيمة، و`void printMessage()` بتنفّذ ومش بترجّع حاجة. `return` بيخرج من الدالة فورًا، وأي كود بعدها في نفس الدالة مش بيتنفّذ."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: تعريف الدالة بعد `main` من غير إعلان قبلها (prototype)، فالمترجم مش هيعرفها وقت الاستخدام. أو نسيان `return` في دالة نوعها `int`، فبترجع قيمة عشوائية."
       }
      ]
     }
@@ -16481,10 +16798,18 @@ https://api.example.com/v1
        "x": "int numbers[5] = {1, 2, 3, 4, 5};\nprintf(\"%d\", numbers[0]);"
       },
       {
+       "t": "p",
+       "x": "الفهرس بيبدأ من 0، فمصفوفة 5 عناصر فهارسها من 0 لـ4. اسم المصفوفة في أغلب السياقات بيتحوّل لمؤشر لأول عنصر، عشان كده الدوال بتستقبلها كمؤشر مش بنسخة. و`sizeof(numbers)` بيحسب البايتات كلها (5 × 4 = 20) مش عدد العناصر."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: الوصول لـ`numbers[5]` في مصفوفة 5 عناصر. C مش بتفحص الحدود، فالكود بيشتغل وبيقرا ذاكرة مش بتاعته (undefined behavior). عدد العناصر = `sizeof(a) / sizeof(a[0])`."
+      },
+      {
        "t": "ul",
        "items": [
         "الوصول للعناصر باستخدام الفهرس",
-        "الطول: `sizeof(array)` / الطول:",
+        "عدد العناصر: `sizeof(array) / sizeof(array[0])`",
         "تمرير المصفوفات للدوال"
        ]
       }
@@ -16498,6 +16823,14 @@ https://api.example.com/v1
       {
        "t": "code",
        "x": "int num = 10;\nint *ptr = &num;\nprintf(\"%d\", *ptr);"
+      },
+      {
+       "t": "p",
+       "x": "المؤشر متغير عادي، بس اللي جواه عنوان مش قيمة. `&num` بتجيب عنوان `num`، و`*ptr` بتقرا القيمة اللي على العنوان ده. عشان كده لما تبعت مؤشر لدالة، الدالة بتعدّل المتغير الأصلي، وده سبب إن `scanf` محتاجة `&`."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: مؤشر مش متّهيأ زي `int *p; *p = 5;` بيكتب في مكان عشوائي في الذاكرة، أو `free` على مؤشر مش جاي من `malloc`. اتأكد إن كل مؤشر ليه عنوان صحيح قبل ما تستخدمه."
       },
       {
        "t": "ul",
@@ -16519,6 +16852,14 @@ https://api.example.com/v1
        "x": "int *arr = (int*)malloc(5 * sizeof(int));\nif (arr == NULL) {\n    printf(\"Memory allocation failed\\n\");\n    return 1;\n}\nfree(arr);"
       },
       {
+       "t": "p",
+       "x": "`malloc` بتحجز مساحة على الـheap وقت التشغيل، لما الحجم مش معروف وقت الترجمة. بترجع `void*` لازم تحوّلها للنوع، وبترجع `NULL` لو الحجز فشل. وكل `malloc` لازم يقابله `free`، وإلا الذاكرة بتفضل محجوزة لحد ما البرنامج يقفل."
+      },
+      {
+       "t": "note",
+       "x": "غلطتين شائعتين: نسيان `free` (تسريب ذاكرة)، واستخدام المؤشر بعد ما حرّرته (use after free). بعد `free(arr)` خلي `arr = NULL`."
+      },
+      {
        "t": "ul",
        "items": [
         "استخدم `malloc()` و `free()`",
@@ -16535,6 +16876,14 @@ https://api.example.com/v1
       {
        "t": "code",
        "x": "struct Student {\n    char name[50];\n    int age;\n    float grade;\n};\n\nstruct Student s = {\"Amr\", 17, 95.5};"
+      },
+      {
+       "t": "p",
+       "x": "الـ`struct` بيجمع حقول من أنواع مختلفة في نوع واحد، وده اللي بيميّزه عن المصفوفة اللي كل عناصرها نفس النوع. الوصول للحقل بـ`.`، ولو معاك مؤشر للـstruct بـ`->`."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: مقارنة structين بـ`==`، وC مش بتسمح بيها. قارن الحقول حقل حقل. وخد بالك إن `sizeof(struct)` ممكن يبقى أكبر من مجموع الحقول بسبب الـpadding."
       },
       {
        "t": "ul",
@@ -16561,6 +16910,14 @@ https://api.example.com/v1
        "x": "FILE *fp;\nfp = fopen(\"test.txt\", \"r\");\nif (fp != NULL) {\n    char buffer[100];\n    fgets(buffer, 100, fp);\n    fclose(fp);\n}"
       },
       {
+       "t": "p",
+       "x": "`fopen` بتفتح الملف وبترجع `FILE*`، أو `NULL` لو مقدرتش (الملف مش موجود أو مفيش صلاحية). لازم تفحص `NULL` قبل أي قراءة، و`fclose` في الآخر عشان البيانات تتكتب والملف يتقفل. الوضعيات: `r` قراءة، `w` كتابة وبيمسح المحتوى، `a` إضافة في الآخر، `rb` و`wb` ثنائي."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: استخدام الملف من غير فحص `NULL`، أو نسيان `fclose` فالملف بيفضل مفتوح والبيانات المكتوبة ممكن متوصلش للقرص."
+      },
+      {
        "t": "ul",
        "items": [
         "الوضعيات: `r` (قراءة) `w` (كتابة) `a` (إضافة) `rb` (ثنائي)"
@@ -16576,6 +16933,14 @@ https://api.example.com/v1
       {
        "t": "code",
        "x": "scanf(\"%d\", &age);\nprintf(\"Name: %s\\n\", name);"
+      },
+      {
+       "t": "p",
+       "x": "`printf` بتطبع بصيغة: `%d` عدد صحيح، `%f` عشري، `%s` نص، `%c` حرف. و`scanf` بتقرا وتخزّن في المتغير، وعشان كده محتاجة عنوانه بـ`&`. أي عدم تطابق بين الصيغة ونوع المتغير بيطلع نتائج غريبة مش خطأ واضح."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: `scanf(\"%d\", age)` من غير `&` فالبرنامج بيكراش. و`gets()` بتقرا من غير ما تعرف حجم المخزن فتفيض الذاكرة، استخدم `fgets(buffer, sizeof(buffer), stdin)`."
       },
       {
        "t": "table",
@@ -16608,6 +16973,14 @@ https://api.example.com/v1
       {
        "t": "code",
        "x": "#include <string.h>"
+      },
+      {
+       "t": "p",
+       "x": "دوال `string.h` بتشتغل على نصوص C اللي آخرها `'\\0'`. `strlen` بتعد لحد أول `'\\0'` (مش بتشملها)، و`strcmp` بترجع 0 لو النصين متساويين، و`strcpy` و`strcat` بتنقل من غير ما تعرف حجم الهدف."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: `strcpy` لمصفوفة أصغر من النص، فبيحصل overflow وكتابة في ذاكرة مجاورة. استخدم `strncpy` وحطّ `'\\0'` في آخر الهدف، أو `snprintf`."
       },
       {
        "t": "table",
@@ -16646,6 +17019,14 @@ https://api.example.com/v1
        "x": "#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    // كود البرنامج\n    return 0;\n}"
       },
       {
+       "t": "p",
+       "x": "أي برنامج C بيمشي بنفس الترتيب: التضمينات، بعدين الثوابت والأنواع، بعدين الدوال، وبعدين `main`. الالتزام بالترتيب ده بيخلي نقل الكود لملفات تانية سهل، لأن كل ملف بيبقى واضح بيعتمد على إيه."
+      },
+      {
+       "t": "note",
+       "x": "غلطة شائعة: كتابة كل حاجة جوه `main`. الكود بيشتغل، بس أول ما تحتاج نفس الدالة في مكان تاني هتنسخها."
+      },
+      {
        "t": "chk",
        "items": [
         "التضمين",
@@ -16672,6 +17053,10 @@ https://api.example.com/v1
         "استخدم التعليقات لتوضيح الكود.",
         "اكتب كودًا بسيطًا وسهل الفهم."
        ]
+      },
+      {
+       "t": "note",
+       "x": "الرقم السحري هو أي رقم في الكود من غير اسم: `if (x > 86400)` حد يعرف إن 86400 دي ثواني اليوم؟ سمّيها `const int SECONDS_PER_DAY = 86400;` فالكود يبقى مفهوم من غير تعليق."
       }
      ]
     },
@@ -22879,7 +23264,7 @@ window.VOLTHUB_DATA.library = {
     st.order = pi * 100 + si;
   });
   f.phases.push(ph);
-  f.duration = '٥ مراحل · ١٧ خطوة';
+  f.duration = '٦ مراحل · ٢٣ خطوة';
 })();
 
 
@@ -27601,4 +27986,147 @@ window.VOLTHUB_DATA.library = {
     if (fs[i].id !== 'crm') continue;
     if (!D.icons[fs[i].icon]) fs[i].icon = 'store';
   }
+})();
+
+/* ===== إضافة: مرحلة «شبكات الواي فاي المزيفة (Evil Twin)» — مجال الأمن السيبراني =====
+   بتتزاد في آخر مراحل المجال عشان معرّفات التقدم المحفوظة عند المستخدمين
+   (cyber:pi:si) ما تتزحلقش. كل اللينكات اتفتحت واتأكد منها ١١ ديسمبر ٢٠٢٦:
+   MITRE ATT&CK و Kaspersky و HackTricks و Wi-Fi Alliance و AFP و ABC News. */
+;(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__evilTwin) return;
+  f.__evilTwin = true;
+  if (!f.phases) f.phases = [];
+  var T = 'شبكات الواي فاي المزيفة (Evil Twin)';
+  if (f.phases.some(function (p) { return p && p.title === T; })) return;
+
+  var steps = [
+    {
+      title: 'إيه هي Evil Twin',
+      desc: 'شبكة واي فاي مزيفة بنفس اسم الشبكة الحقيقية بالحرف، معمولة على جهاز مع المهاجم. جهازك مش بيفرّق بينهم بالاسم، فممكن يتوصل بيها لوحده، وبعد كده كل اللي بيعدي منها تحت إيده.',
+      time: '٢٠ دقيقة',
+      links: [
+        { name: 'MITRE ATT&CK — T1557.004 Evil Twin', url: 'https://attack.mitre.org/techniques/T1557/004/' },
+        { name: 'Kaspersky — Evil twin attacks and how to prevent them', url: 'https://www.kaspersky.com/resource-center/preemptive-safety/evil-twin-attacks' }
+      ],
+      explain: { lines: [
+        'الاسم مش إثبات هوية: اسم الشبكة (SSID) مش موقّع ولا موثّق، فأي جهاز يقدر يبث نفس الاسم. اللي بيثبت الهوية هو المصادقة نفسها — باسورد WPA2/WPA3 في البيت، أو شهادة سيرفر في شبكات الشركات.',
+        'الفرق بينها وبين Rogue AP: الـ Rogue AP أكسس بوينت مش مصرّح بيه جوه شبكة (راوتر وصّله موظف من غير إذن). الـ Evil Twin نسخة من شبكة موجودة أصلًا، والهدف منها إن الضحية تتوصل بيها بنفسها.',
+        'أشهر مكان: المطارات والكافيهات والفنادق والمكتبات — أي مكان فيه واي فاي مجاني وأجهزة كتير على نفس اسم الشبكة، فنسخة زيادة مش بتلفت النظر. MITRE بتحطها تحت الاعتراض وجمع البيانات (Adversary-in-the-Middle).',
+        'فيها عيلة قريبة: KARMA و MANA بيردّوا على طلبات البحث (probe requests) اللي جهازك بيبعتها لأسماء شبكات قديمة محفوظة عنده، فالنسخة المزيفة تظهر لجهازك كأنها شبكته القديمة اللي واثق فيها. نفس الفكرة، بس من غير ما تستنى انت تختار.',
+        'الاسم جاي من إنها «توأم» للشبكة الأصلية: نفس الشكل من برّه، وحاجة تانية خالص من جوه.'
+      ] }
+    },
+    {
+      title: 'إزاي الهجوم بيشتغل خطوة بخطوة',
+      desc: 'خمس خطوات: يختار المكان، ينسخ الاسم، يخلي جهازك يتوصل، يحوّلك لصفحة دخول مزيفة، وبعدها كل اللي بيعدي منك بيبقى تحت إيده.',
+      time: 'ساعة',
+      links: [
+        { name: 'Kaspersky — خطوات الهجوم بالتفصيل', url: 'https://www.kaspersky.com/resource-center/preemptive-safety/evil-twin-attacks' },
+        { name: 'HackTricks — Evil Twin و Rogue AP', url: 'https://hacktricks.wiki/en/generic-methodologies-and-resources/pentesting-wifi/evil-twin-rogue-ap-and-client-association-attacks.html' }
+      ],
+      explain: { lines: [
+        '١) المكان: المهاجم بيدوّر على مكان زحمة فيه واي فاي مجاني معروف — مطار، كافيه، فندق. كتر الأجهزة في المكان بيخلي النسخة الزيادة مش ملحوظة، وكتر الشبكات اللي بنفس الاسم بيخلي الغلطة أسهل.',
+        '٢) النسخة: بيرصد اسم الشبكة بالظبط ويعمل أكسس بوينت بنفس الاسم على لابتوب أو راسبيري باي أو جهاز صغير زي Wi-Fi Pineapple. الإشارة بيخليها أقوى من الأصلية، فجهازك يفضّلها.',
+        '٣) الإقناع: جهازك بيدوّر لوحده على الأسماء المحفوظة عنده، فلو لقى الاسم بنفس القوة بيفضّل يتوصل. ولو انت متوصل بالشبكة الحقيقية، بيبعت حزم قطع اتصال (deauth) تطردك منها — ودي اللي بتمنعها حماية PMF في شبكات WPA3.',
+        '٤) الصفحة المزيفة: بعد ما تتوصل، المهاجم بقى ماسك الـ DHCP والـ DNS والجيت واي، فبيحوّل أول طلب بيطلع منك لصفحة دخول شبه صفحة المكان: «سجّل بإيميلك أو حسابك عشان تدخل». دي اللي بتاخد الباسورد.',
+        '٥) بعد كده: كل اللي بيعدي منك بيبقى تحت إيده. لو الموقع HTTP يشوف المحتوى كامل، ويقدر يعمل DNS spoofing يوديك على نسخة مزيفة من الموقع، أو يرمي لك ملف. لو الموقع HTTPS وشهادته سليمة، مش هيشوف المحتوى — بس بيفضل شايف انت بتزور مين وامتى.',
+        'حدود لازم تعرفها: شبكة WPA2 فيها باسورد مش بتتقلد بالكامل — النسخة المزيفة مش هتكمل المصادقة من غير الباسورد الحقيقي، وده اللي بيخلي الهجوم في البيت أصعب. الطريق العملي قدام المهاجم إنه ياخد مصافحة (handshake) ويجرّب يكسر الباسورد برّه، أو يستغل شبكة مفتوحة أصلًا. وفي شبكات الشركات (WPA-Enterprise) العميل اللي بيتحقق من شهادة السيرفر بيرفض النسخة المزيفة من أول لحظة.',
+        'يعني الخلاصة: الهجوم بيشتغل أحسن على الشبكات المفتوحة، وعلى الناس اللي أجهزتهم بتتوصل لوحدها.'
+      ] }
+    },
+    {
+      title: 'إزاي تكتشفها',
+      desc: 'علامات في قايمة الشبكات وفي المتصفح: اسم متكرر، تحذير شهادة، صفحة دخول بتطلب إيميلك، وسرعة غريبة. ولو انت مسؤول عن شبكة، القايمة الرسمية للـ BSSID هي الفيصل.',
+      time: 'مرجع',
+      links: [
+        { name: 'HackTricks — إشارات النسخة المزيفة', url: 'https://hacktricks.wiki/en/generic-methodologies-and-resources/pentesting-wifi/evil-twin-rogue-ap-and-client-association-attacks.html' },
+        { name: 'Kaspersky — علامات تحذير الجهاز', url: 'https://www.kaspersky.com/resource-center/preemptive-safety/evil-twin-attacks' }
+      ],
+      explain: {
+        lines: [
+          'في قايمة الواي فاي: نفس الاسم متكرر مرتين، أو نفس الاسم مرة مفتوح ومرة مشفّر، أو شبكة كانت مؤمّنة وبقى مكتوب جنبها Open أو Unsecure. الموبايل بيعرض قايمة مختصرة، فقارن كمان الباسورد اللي بيتطلبه.',
+          'صفحة الدخول: أي شبكة بتطلب منك تسجّل بإيميلك أو حساب سوشيال عشان تدخل — دي مش طريقة تسجيل دخول لواي فاي. صفحة المكان الحقيقية بتسأل كود أو باسورد بتاع المكان بس، ومش محتاجة حسابك الشخصي.',
+          'تحذير الشهادة: «Your connection is not private» أو «الشهادة مش موثوقة» جوه شبكة عامة معناه إن حد في النص بيحاول يقرا المحتوى. متدوسش «متابعة» — ده بالظبط اللي المهاجم عايزه.',
+          'علامات مساعدة: المواقع بتفتح أبطأ من العادي، تحويل مفاجئ لـ HTTP، تطبيقات بتفصل وتطلب دخول تاني، أو إعلان بيظهر جوه تطبيق مش فيه إعلانات. مش دليل قاطع لوحده، بس مع علامة من اللي فوق بيأكد الشك.',
+          'لو انت مسؤول عن شبكة: سجّل الـ BSSID (عنوان الماك للأكسس بوينت) لكل جهاز عندك، وقارن بالقايمة اللي بتشوفها. اسم الشبكة واحد، لكن الماك بيختلف بين الأجهزة — فجهاز بيبث نفس الـ SSID ومالكش في القايمة يبقى دخيل. خد بالك إن الـ Mesh والريبيترز بيبقوا نفس الاسم ببصمات مختلفة، عشان كده المقارنة بالقايمة الرسمية مش بالتخمين.'
+        ],
+        ex: {
+          label: 'شوف انت متوصل بأنهي أكسس بوينت بالظبط (Windows)',
+          code: 'netsh wlan show interfaces',
+          note: 'السطر BSSID هو عنوان ماك الجهاز اللي انت متوصل بيه. قارنه بالماك المكتوب على الراوتر نفسه أو في لوحة التحكم. لو مختلف، انت على جهاز تاني بنفس الاسم.'
+        }
+      }
+    },
+    {
+      title: 'الحماية: اللي تعمله في ٥ دقايق',
+      desc: 'أهم حاجة إن جهازك ما يتوصلش لوحده. وبعدها HTTPS و VPN و MFA، ومتدخلش بنك ولا إيميل عمل من واي فاي عام.',
+      time: '٢٠ دقيقة',
+      links: [
+        { name: 'الشرطة الأسترالية (AFP) — نصائحها الرسمية للواي فاي العام', url: 'https://www.afp.gov.au/news-centre/media-release/man-charged-over-creation-evil-twin-free-wifi-networks-access-personal' },
+        { name: 'Wi-Fi Alliance — حماية PMF من هجمات التوأم', url: 'https://www.wi-fi.org/beacon/philipp-ebbecke/protected-management-frames-enhance-wi-fi-network-security' }
+      ],
+      explain: { lines: [
+        '١) اقفل الاتصال التلقائي بالشبكات المفتوحة، وامسح الشبكات العامة القديمة من المحفوظات (Forget Network) بعد ما تخلص. الجهاز اللي بيدوّر لوحده على شبكة محفوظة هو أسهل ضحية.',
+        '٢) اسأل المكان عن اسم الشبكة بالظبط (كابيتال ولا سمول، في مسافة ولا لأ). النسخة المزيفة بتختلف في تفصيلة صغيرة زي دي، والموظف عارف شبكته.',
+        '٣) خليك على HTTPS: متكملش على موقع بيحذّرك من الشهادة، وفعّل «HTTPS فقط» في المتصفح لو متاح. الـ HTTP مكشوف بالكامل على أي شبكة مفتوحة.',
+        '٤) VPN لو لازم تشتغل على شبكة عامة: بيلف كل الترافيك في نفق مشفّر، فالشبكة المزيفة تشوف إن فيه اتصال بس مش محتواه. AFP نفسها بتوصي بكده.',
+        '٥) متعملش حاجة حساسة على شبكة عامة: بنك، بريد العمل، لوحات تحكم. لو لازم، استخدم بيانات موبايلك (هوت سبوت) بدل الواي فاي العام — ده أرخص حل وأكفأه.',
+        '٦) شغّل التحقق بخطوتين (MFA) على الإيميل وأي حساب مهم. الباسورد اللي اتسرق من صفحة مزيفة بيبقى بلا قيمة لوحده.',
+        '٧) لشبكتك انت: WPA3، أو WPA2-Enterprise بشهادة سيرفر متحقَّق منها. PMF (Protected Management Frames) بقت إلزامية في WPA3 وبتمنع المهاجم يطرد جهازك بالـ deauth عشان يجبره على النسخة المزيفة — أول خطوة في معظم الهجمات دي.',
+        '٨) لو شكيت إنك اتصلت بواحدة: غيّر باسورد أي حساب دخلته وانت متوصل، واعمل Sign out من كل الأجهزة، وراقب حسابك البنكي. وسجّل بلاغ لو حصل ضرر.'
+      ] }
+    },
+    {
+      title: 'أدوات المهاجم وأدوات المدافع',
+      desc: 'الطرفين بيلفّوا حوالين نفس الفكرة: واحد بيبني شبكة، والتاني بيراقب كل الشبكات حواليه ويقارنها بقايمة معروفة.',
+      time: 'مرجع',
+      links: [
+        { name: 'Wifiphisher — شبكة مزيفة بصفحات دخول جاهزة', url: 'https://github.com/wifiphisher/wifiphisher' },
+        { name: 'airgeddon — سكريبت بيلم خطوات هجوم الواي فاي', url: 'https://github.com/v1s1t0r1sh3r3/airgeddon' },
+        { name: 'EAPHammer — شبكات الشركات WPA-Enterprise', url: 'https://github.com/s0lst1c3/eaphammer' },
+        { name: 'Wi-Fi Pineapple — جهاز جاهز من Hak5', url: 'https://www.hak5.org/products/wifi-pineapple' },
+        { name: 'Kismet — رصد الأكسس بوينتس حواليك', url: 'https://www.kismetwireless.net/' }
+      ],
+      explain: { lines: [
+        'أدوات المهاجم: Wifiphisher (بينشئ شبكة بنفس الاسم وبصفحة دخول جاهزة شبه صفحة المكان)، airgeddon (سكريبت بيلم الخطوات كلها: رصد، deauth، صفحة دخول، ومتابعة الضحية)، EAPHammer (متخصص في شبكات الشركات وبيستغل إعدادات العملاء اللي بتقبل أي سيرفر)، وWi-Fi Pineapple (جهاز جاهز من Hak5 فيه راديو مخصوص للضحية والتاني للتوصيل بالإنترنت).',
+        'أدوات المدافع: Kismet (بيرصد كل الأكسس بوينتس حواليك ويسجّل الـ SSID والـ BSSID والقناة والتشفير، فتشوف اسمين بنفس الـ SSID من جهازين مختلفين)، Wireshark (تحليل الباكتس: beacons و probe responses)، وأنظمة WIPS في الشركات اللي بترصد النسخ والأجهزة غير المصرّح بيها أوتوماتيك — دي الحماية اللي MITRE نفسها بتوصي بيها.',
+        'الفرق إن المهاجم مش محتاج حاجة غالية: لابتوب بكارت شبكة، أو جهاز صغير في شنطة. المدافع محتاج حاجة واحدة أهم من الأدوات: قايمة رسمية بكل الأجهزة اللي المفروض تكون موجودة.',
+        'للتعلم: الأدوات دي تتبني في معمل مغلق (راوتر قديم وموبايل قديم في أوضة، من غير إنترنت). تجربتها في مكان عام — حتى من غير ما تلمس جهاز حد — بتدخل في نطاق القانون في مصر وغيرها، ومش هتفيدك في شغل حقيقي.',
+        'ملاحظة قانونية: MITRE بتحط الهجوم ده تحت الاعتراض وجمع البيانات، وأي اختبار ليه محتاج تصريح مكتوب ونطاق محدد — زي أي اختبار اختراق.'
+      ] }
+    },
+    {
+      title: 'حالة حقيقية: مطارات أستراليا ٢٠٢٤',
+      desc: 'شبكات واي فاي مزيفة في مطارات بيرث وملبورن وأديلايد وعلى رحلات داخلية، وصفحة دخول بتاخد إيميلات وباسوردات. اتقبض عليه ٢٠٢٤، واتحكم عليه بأكتر من ٧ سنين في نوفمبر ٢٠٢٥.',
+      time: 'مرجع',
+      links: [
+        { name: 'AFP — بيان الاتهام (يونيو ٢٠٢٤)', url: 'https://www.afp.gov.au/news-centre/media-release/man-charged-over-creation-evil-twin-free-wifi-networks-access-personal' },
+        { name: 'ABC News — الحكم (نوفمبر ٢٠٢٥)', url: 'https://www.abc.net.au/news/2025-11-28/perth-michael-clapis-guilty-airport-data-theft-sex-videos/105442798' }
+      ],
+      explain: { lines: [
+        'إزاي بدأت: في أبريل ٢٠٢٤ موظفين في شركة طيران أسترالية لاحظوا شبكة واي فاي مشبوهة في رحلة داخلية، وكانت بتحاكي صفحة الدخول الحقيقية. الشرطة الفيدرالية (AFP) فتحت تحقيق، وفتّشت شنطة الراجل لما رجع مطار بيرث.',
+        'اللي اتلقى: جهاز أكسس بوينت محمول، لابتوب، وموبايل. والتحليل لقى عشرات من بيانات دخول ناس تانية وصفحات واي فاي مزيفة، استُخدمت في مطارات بيرث وملبورن وأديلايد وعلى رحلات داخلية وفي أماكن شغله القديمة.',
+        'الطريقة: شبكة مفتوحة بنفس اسم شبكة الطيران، ولما حد يتوصل بتطلعله صفحة بتطلب منه يسجّل بإيميله أو حسابه الاجتماعي. البيانات كانت بتتحفظ على أجهزته.',
+        'النهاية: ٩ تهم في يونيو ٢٠٢٤، وفي نوفمبر ٢٠٢٥ اتحكم عليه بأكتر من ٧ سنين حبس — والتحقيق كشف كمان سرقة صور وفيديوهات خاصة من حسابات ١٧ ست وبنت على مدى سنين.',
+        'الدرس: الهجوم ده مش نظري ومش محتاج مهارة عالية — جهاز صغير وصفحة دخول شبه الأصلية كفاية. واللي كشفه إن الجهة الأصلية كانت عارفة شبكاتها، فشافوا حاجة مش من عندهم.'
+      ] }
+    }
+  ];
+
+  var pi = f.phases.length;
+  steps.forEach(function (st, si) {
+    st.id = 'cyber:' + pi + ':' + si;
+    st.fieldId = 'cyber';
+    st.phaseTitle = T;
+    st.phaseIndex = pi;
+    st.order = pi * 100 + si;
+  });
+
+  f.phases.push({
+    title: T,
+    note: 'شبكة بنفس اسم شبكتك بالحرف، بس على جهاز حد تاني. المرحلة دي: إيه هي، إزاي بتشتغل خطوة بخطوة، إزاي تكتشفها، وإزاي تحمي نفسك منها — وأدوات الطرفين وحالة حقيقية من ٢٠٢٤.',
+    steps: steps
+  });
 })();

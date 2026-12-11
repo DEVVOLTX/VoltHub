@@ -73,6 +73,26 @@
       localStorage.setItem(MK, '1');
     }
   } catch (e) {}
+  /* ترحيل أرقام خطوات مجال اللغات بعد ما دخلت مرحلة «الطريقة» في المكان 2.
+     كل مرحلة من 1 لـ 4 اتزحزحت خطوة، فالتقدم القديم languages:pi:si بينقل للرقم الجديد. بيحصل مرة واحدة. */
+  try {
+    const MK2 = 'volthub.migr.languages-method.v1';
+    if (!localStorage.getItem(MK2)) {
+      const lp = progress && progress.languages;
+      if (lp && typeof lp === 'object') {
+        [4, 3, 2, 1].forEach((pi) => {
+          Object.keys(lp).forEach((k) => {
+            const m = /^languages:(\d+):(\d+)$/.exec(k);
+            if (!m || +m[1] !== pi) return;
+            const nk = 'languages:' + (pi + 1) + ':' + m[2];
+            if (!lp[nk]) lp[nk] = lp[k];
+          });
+        });
+        save(K_PROGRESS, progress);
+      }
+      localStorage.setItem(MK2, '1');
+    }
+  } catch (e) {}
   // تواريخ المذاكرة: أول مرة تتعلّم فيها خطوة، وأول وآخر مرة تخلّص فيها وحدة.
   // متخزنة في مفتاح لوحدها عشان التقدم القديم اللي مالوش تواريخ يفضل زي ما هو.
   let studyDates = load(K_DATES, {});
@@ -174,8 +194,8 @@
       desc: 'مهن وحرف: الهندسة (١٢ تخصص جوه مجال المهندس)، الطب (١٢ تخصص جوه مجال الدكتور)، قانون، طيران، خياطة، زراعة، سباكة، نجارة، تجارة، وظيفة، وتدريب لياقة وتغذية.',
       fields: ['engineer', 'doctor', 'law', 'teacher', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro'] },
     { id: 'creative', en: 'Creative', name: 'الإبداع والتصميم', icon: 'palette',
-      desc: 'تصميم وصورة وصوت: جرافيك، تصوير فوتوغرافي وفيديو، موشن، مونتاج، تعديل صور، رسم، 3D، موسيقى، وكتابة وصحافة.',
-      fields: ['graphic', 'uiux', 'photography', 'motion', 'editing', 'photoedit', 'drawing', 'art3d', 'music', 'writing'] },
+      desc: 'تصميم وصورة وصوت: جرافيك، مصمم مرئي وأنظمة تصميم، تصوير فوتوغرافي وفيديو، موشن، مونتاج، تعديل صور، رسم، 3D، موسيقى، وكتابة وصحافة.',
+      fields: ['graphic', 'visual', 'uiux', 'photography', 'motion', 'editing', 'photoedit', 'drawing', 'art3d', 'music', 'writing'] },
     { id: 'study', en: 'Study & Work', name: 'الدراسة والشغل', icon: 'cap',
       desc: 'منهج البكالوريا مادة مادة، وبيزنس، وتسويق رقمي وريادة أعمال، ولغات، وشغل المكتب.',
       fields: ['student', 'business', 'marketing', 'freelance', 'softskills', 'languages', 'dialects', 'linkedin', 'office'] },

@@ -646,6 +646,8 @@ select.inp{appearance:none;background-image:none;cursor:pointer}
   .brand-sub{display:none}
   .hero h1{letter-spacing:-.5px}
   .step{padding:3px 6px}
+  /* Keep the resource-count badge intact beside long step titles on narrow screens. */
+  .s-head .s-count{flex:0 0 auto;white-space:nowrap;word-break:normal;overflow-wrap:normal;hyphens:none;font-size:10px;padding-inline:6px}
   .s-head{min-height:48px;gap:8px}
   .s-more{padding-inline-start:32px}
   .dock-num{font-size:11.5px}
