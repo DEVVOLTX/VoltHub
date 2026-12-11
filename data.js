@@ -1060,7 +1060,7 @@ const TOOLS_BASIC = ['calculator', 'converter', 'percentage', 'datetime', 'digit
     duration: 'من ٣ لـ ٥ شهور',
     tools: ['calculator', 'json', 'datetime', 'percentage'],
     templates: ['project-plan', 'api-spec', 'readme'],
-    featured: { id: 'hxBMAIbAb-c', title: 'System Design fundamentals — تيك بودكاست بالعربي', channel: 'Ahmed Elemam - أحمد الإمام' },
+    featured: { id: 'hxBMAIbAb-c', title: 'System Design fundamentals — تيك بودكاست بالعربي', channel: 'Ahmed Elemam - أحمد الإمام', views: '21 ألف مشاهدة' },
     phases: [
       {
         title: 'الأساسيات: النظام الموزّع ورحلة الطلب',
@@ -9913,31 +9913,42 @@ https://api.example.com/v1
  "programming": {
   "id": "W6NZfCO5SIk",
   "title": "JavaScript Course for Beginners – Your First Step to Web Development",
-  "channel": "Programming with Mosh"
+  "channel": "Programming with Mosh",
+  "views": "15.5 مليون مشاهدة"
  },
  "cyber": {
   "id": "gd7BXuUQ91w",
   "title": "60 Linux Commands you NEED to know (in 10 minutes)",
-  "channel": "NetworkChuck"
+  "channel": "NetworkChuck",
+  "views": "2.7 مليون مشاهدة"
  },
  "ai": {
   "id": "IHZwWFHWa-w",
   "title": "Gradient descent, how neural networks learn | Deep Learning Chapter 2",
-  "channel": "3Blue1Brown"
+  "channel": "3Blue1Brown",
+  "views": "9.9 مليون مشاهدة"
  },
  "networks": {
   "id": "pvuaoJ9YzoI",
   "title": "Free CCNA | OSPF Part 1 | Day 26 | CCNA 200-301 Complete Course",
-  "channel": "Jeremy's IT Lab"
+  "channel": "Jeremy's IT Lab",
+  "views": "708 ألف مشاهدة"
  },
 
- "vibe": { "id": "RKOXmCK4Khw", "title": "Vibe Coding Full Course for Beginners", "channel": "Vibe Coding with Naman" },
- "ml": { "id": "hDKCxebp88A", "title": "Machine Learning with Python and Scikit-Learn – Full Course", "channel": "freeCodeCamp.org" },
- "ctf": { "id": "P07NH5F-t3s", "title": "BEGINNER Capture The Flag - PicoCTF 2021 001 \"Obedient Cat\"", "channel": "John Hammond" },
- "backend": { "id": "7S_tz1z_5bA", "title": "SQL Course for Beginners [Full Course]", "channel": "Programming with Mosh" },
- "apidesign": { "id": "Rrd6xkyjPB8", "title": "How to Design APIs Like a Senior Engineer (REST, GraphQL, Auth, Security)", "channel": "Hayk Simonyan" },
- "devops": { "id": "gd7BXuUQ91w", "title": "60 Linux Commands you NEED to know (in 10 minutes)", "channel": "NetworkChuck" },
- "seo": { "id": "DvwS7cV9GmQ", "title": "SEO For Beginners: A Basic Search Engine Optimization Tutorial for Higher Google Rankings", "channel": "Ahrefs" }
+ "vibe": { "id": "RKOXmCK4Khw", "title": "Vibe Coding Full Course for Beginners", "channel": "Vibe Coding with Naman",
+  "views": "83 ألف مشاهدة" },
+ "ml": { "id": "hDKCxebp88A", "title": "Machine Learning with Python and Scikit-Learn – Full Course", "channel": "freeCodeCamp.org",
+  "views": "1.2 مليون مشاهدة" },
+ "ctf": { "id": "P07NH5F-t3s", "title": "BEGINNER Capture The Flag - PicoCTF 2021 001 \"Obedient Cat\"", "channel": "John Hammond",
+  "views": "540 ألف مشاهدة" },
+ "backend": { "id": "7S_tz1z_5bA", "title": "SQL Course for Beginners [Full Course]", "channel": "Programming with Mosh",
+  "views": "15.9 مليون مشاهدة" },
+ "apidesign": { "id": "Rrd6xkyjPB8", "title": "How to Design APIs Like a Senior Engineer (REST, GraphQL, Auth, Security)", "channel": "Hayk Simonyan",
+  "views": "189 ألف مشاهدة" },
+ "devops": { "id": "Xnu-zoqopNM", "title": "كيف غيرت ال containers بناء البرمجيات عالميا | كورس دوكر | Docker - Containers - Images - Volumes", "channel": "أكاديمية ترميز",
+  "views": "104 ألف مشاهدة" },
+ "seo": { "id": "DvwS7cV9GmQ", "title": "SEO For Beginners: A Basic Search Engine Optimization Tutorial for Higher Google Rankings", "channel": "Ahrefs",
+  "views": "1.7 مليون مشاهدة" }
 };
   Object.keys(VIDEOS).forEach(k => {
     const [fid, pi, si] = k.split(':');
@@ -18765,7 +18776,7 @@ https://api.example.com/v1
        وفيديو «تعلم كيف تتعلم» جوه خطوة التركيز (الخطوة نفسها بتتكلم عن كورس Learning How to Learn). */
     var soft = getField('softskills');
     if (soft) {
-      soft.featured = { id: 'CdtqrZwPDVw', title: 'كيف تكتسب المهارات الحياتية | بودكاست مربع', channel: 'إذاعة ثمانية' };
+      soft.featured = { id: 'CdtqrZwPDVw', title: 'كيف تكتسب المهارات الحياتية | بودكاست مربع', channel: 'إذاعة ثمانية', views: '6.2 مليون مشاهدة' };
       var focusStep = getStep(getPhase(soft, 'إدارة الوقت'), 'التركيز العميق والجلسات');
       if (focusStep) {
         focusStep.video = { id: '7nmKtI7fEmU', title: 'ملخص أهم كورس حضرته في حياتي : تعلم كيف تتعلم!', channel: 'دروس أونلاين' };
@@ -18775,7 +18786,7 @@ https://api.example.com/v1
     /* ٣) هندسة البرومبت: الكورس العربي الكامل أول فيديو يبدأ بيه المجال. */
     var promptField = getField('prompt');
     if (promptField) {
-      promptField.featured = { id: 'VPw6Cyurx2I', title: 'كورس هندسة البرومبت الكامل من الصفر للاحتراف | Prompt Engineering Crash Course', channel: 'Mohamed Salah' };
+      promptField.featured = { id: 'VPw6Cyurx2I', title: 'كورس هندسة البرومبت الكامل من الصفر للاحتراف | Prompt Engineering Crash Course', channel: 'Mohamed Salah', views: '17 ألف مشاهدة' };
     }
 
     /* ٤) الطالب: كورس محو الأمية المالية جوه مادة الثقافة المالية (الخطوة الأولى: المادة في سطور). */
@@ -23392,3 +23403,145 @@ window.VOLTHUB_DATA.library = {
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
+/* ===== الفيديو المميز: أحسن فيديو يبدأ بيه المجال =====
+   دفعة ١ — ١٣ مجال. الشكل زي الـFEATURED الموجود فوق: id + title + channel + views.
+   كل فيديو اتفتح واتأكد إنه متاح (YouTube oEmbed رجّع العنوان والقناة)، والمشاهدات تقريبية. */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var PICK = {
+    computerbasics: { id: '57vQcdc7pvw', title: 'اسهل طريقة في تعلم نظام تشغيل ويندوز Windows من البداية الي الاحتراف | Zero To Hero فيديو كامل', channel: 'Hassouna Academy', views: '66 ألف مشاهدة' },
+    algs: { id: 'rJyTfqdCvlk', title: 'تعلم الخوارزميات و هياكل البيانات في 300 دقيقة | Data Structures and Algorithms Course Arabic', channel: 'litprog', views: '183 ألف مشاهدة' },
+    langs: { id: '06h470AiBZ4', title: 'كورس مقدمة عن أساسيات البرمجة للمبتدئين || محو الأمية البرمجية', channel: 'غريب الشيخ || Ghareeb Elshaikh', views: '1.2 مليون مشاهدة' },
+    mobile: { id: 'D1Go5WAw6Z0', title: 'كورس fluuter كامل|| من الصفر الى انشاء تطبيق كامل فى فيديو واحد', channel: 'adham saber', views: '247 ألف مشاهدة' },
+    nextjs: { id: 'MZbwu3-uz3Y', title: 'Next.js 16 Full Stack Course (8+ Hours) | Auth, Caching, Server Actions & Much More', channel: 'Jan Marshal', views: '148 ألف مشاهدة' },
+    laravel: { id: 'v6Vtn84gvzU', title: 'كورس لارافل - PHP Laravel | قواعد البيانات | migrations | auth token | request response', channel: 'أكاديمية ترميز', views: '365 ألف مشاهدة' },
+    os: { id: 'NzyuxPtrRRM', title: '01–Operating Systems | Ch1-1 | Introduction | نظم التشغيل | مقدمة + أهداف الكورس', channel: 'Dr. Ahmed Hagag', views: '648 ألف مشاهدة' },
+    bugbounty: { id: 'X7Zib1zn24s', title: 'اختبار اختراق المواقع على HackerOne | دليل عملي كامل 2026 💰 Bug Bounty', channel: 'GenTiL Security | Ahmed Hamdy', views: '123 ألف مشاهدة' },
+    opensource: { id: 'fDkR0TDR9dI', title: 'كورس تعلم Git & GitHub في ساعة', channel: 'غريب الشيخ || Ghareeb Elshaikh', views: '580 ألف مشاهدة' },
+    data: { id: 'oOv1gE0ER3I', title: 'كورس تحليل البيانات للمبتدأين من الصفر 1 ( المقدمة ) Data Analysis From Scratch', channel: 'داتا ساينس بالعربي .. Data Science', views: '580 ألف مشاهدة' },
+    automation: { id: '3ntNY3sL4SI', title: 'كراش كورس الأوتوميشن n8n', channel: 'دروس أونلاين', views: '436 ألف مشاهدة' },
+    aidev: { id: 'ge0KZU2GPzM', title: 'اتعلم كل حاجة عن Cursor من الصفر للاحتراف في أقل من ساعة.', channel: 'Ahmed Shaheen - Technology', views: '20 ألف مشاهدة' },
+    claude: { id: 'oz44Wp22iCU', title: 'كورس تعلم كلود من الصفر || Claude 101 in Arabic', channel: 'غريب الشيخ || Ghareeb Elshaikh', views: '999 ألف مشاهدة' }
+  };
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var f = fs[i];
+    if (!f.featured && PICK[f.id]) f.featured = PICK[f.id];
+  }
+})();
+
+/* ===== الفيديو المميز: الدفعة التانية — المهن والحرف (١٢ مجال) =====
+   نفس قواعد الدفعة الأولى: فيديو واحد لكل مجال، اتفتح واتأكد من يوتيوب (oEmbed)، والمشاهدات تقريبية. */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var PICK = {
+    engineer: { id: '1J22YPUvjIg', title: 'تخصصات الهندسة | أصعب قسم وأسهل قسم وأكثرهم طلباً', channel: 'بوصلة التخصّص', views: '70 ألف مشاهدة' },
+    doctor: { id: 'AjnFtMtdVS0', title: 'كلية الطب البشري - كل ما تريد معرفته عن كلية الطب البشري | نظام الدراسة والمواد والمستقبل', channel: 'Dr. Omar Ahmed Abdelfattah', views: '327 ألف مشاهدة' },
+    law: { id: 'hFQjSJiRmKc', title: 'المحاضرة الأولى في مادة مدخل القانون | للفرقة الأولى - حقوق', channel: 'منصة أهل القانون التعليمية', views: '134 ألف مشاهدة' },
+    teacher: { id: 'tqLfkkGGlyY', title: 'كيف تبدأ رحلتك في التدريس بثقة؟ خطوات التحضير الصحيح لمهنة التعليم', channel: 'بدري وسام - مُعلمينيا', views: '21 ألف مشاهدة' },
+    aviation: { id: 'orIq_VRLJP0', title: 'كل ما تريد معرفته عن دراسة الطيران', channel: 'Pilot Magdy Ali', views: '390 ألف مشاهدة' },
+    tailoring: { id: 'uDOhCs4t9gg', title: 'كورس تعليم التفصيل للمبتدئين بدون باترون الحصه الاولى', channel: 'اسماء لتعليم الخياطه والتفصيل', views: '1.6 مليون مشاهدة' },
+    farmer: { id: 'O2q90D1yXgE', title: 'تعلم الزراعة من الألف إلى الياء في 30 دقيقة كورس الزراعة المجاني', channel: 'سنبلة زراعية', views: '671 ألف مشاهدة' },
+    plumber: { id: '803t7UALxc4', title: 'تأسيس أعمال السباكة | من كورس التشطيبات المعمارية | Benaa Academy', channel: 'Benaa Online', views: '87 ألف مشاهدة' },
+    carpenter: { id: 'hF6XmBGiUXg', title: 'النجارة للمبتدئين، الدرس الاول ( اهم المعدات اليدوية لبداية النجارة)', channel: 'فن النجارة والديكور ( woodworking & decoration )', views: '360 ألف مشاهدة' },
+    merchant: { id: '-HbNDktAN-Q', title: 'كيف تكون تاجر وتنجح بمشروعك الصغير مع عبدالعزيز المطرودي | بودكاست خبرة', channel: 'عبدالعزيز المطرودي', views: '1.3 مليون مشاهدة' },
+    employee: { id: 'bJ6kfrEQJuM', title: 'تنظيم الوقت والمهام بأسهل طريقة ⏰ | Time Blocking.', channel: 'دروس أونلاين', views: '1.6 مليون مشاهدة' },
+    fitpro: { id: 'CDDHlGRL3AI', title: 'Personal Training Program Design | Templates and Instructions (بالإنجليزي)', channel: 'Sorta Healthy Trainer Education', views: '89 ألف مشاهدة' }
+  };
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var f = fs[i];
+    if (!f.featured && PICK[f.id]) f.featured = PICK[f.id];
+  }
+})();
+
+/* ===== الفيديو المميز: الدفعة التالتة — الإبداع والترفيه (١٦ مجال) =====
+   نفس القواعد: فيديو واحد لكل مجال، اتفتح واتأكد من يوتيوب (oEmbed)، والمشاهدات تقريبية. */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var PICK = {
+    graphic: { id: '6EIKkW5H9p4', title: 'كيف ابدأ فى تصميم الجرافيكس؟ ما هي البرامج المطلوبه؟ اهم المصادر المجانية لتعلم البرامج؟', channel: 'Nour Design', views: '3.5 مليون مشاهدة' },
+    uiux: { id: 'LkX8acAE8_A', title: 'الدليل الشامل لتصبح مصمم UI/UX في 2024 (كيف ابدأ تعلم UI/UX؟)', channel: 'Ahmad Sekmani', views: '237 ألف مشاهدة' },
+    photography: { id: 'txGqohQgVM4', title: 'كيف تعمل الكاميرا - أساسيات التصوير - الإعدادات اليدوية - مثلث التعريض', channel: 'Mohammed Ihsan محمد احسان', views: '670 ألف مشاهدة' },
+    motion: { id: 'n6hBJsMMOdk', title: 'تعلم الموشن جرافيك و After Effects من الصفر | كورس كامل للمبتدئين في أقل من ساعة ونصف', channel: 'Mostafa Aboelfadl | Motion Studio', views: '11 ألف مشاهدة' },
+    editing: { id: 'qKtUjfolUOM', title: 'تعليم المونتاج فى اقل من ساعتين | كورس بريمير كامل', channel: 'Amr Atallah - عمرو عطاالله', views: '855 ألف مشاهدة' },
+    photoedit: { id: 'Y4O5ZsuZj2g', title: 'دورة الفوتوشوب الإحترافي في ثلاث ساعات | دورة فوتوشوب للمصورين', channel: 'Mohammad Salama', views: '17 ألف مشاهدة' },
+    drawing: { id: 'fllDlSnvD9E', title: 'تعليم الرسم من الصفر للمبتدئين 2026 | كـورس رســم كامل How to Start Drawing for Beginners', channel: 'HimaVibes Art', views: '773 ألف مشاهدة' },
+    art3d: { id: 'GqjFkVsIxxw', title: 'بلندر للمبتدئين - كورس من الصفر Blender', channel: 'علاء CG', views: '56 ألف مشاهدة' },
+    music: { id: 'tVcLCD3JmAI', title: 'اعرف كل حاجة عن صناعة الموسيقى في برنامج FL Studio في ساعة واحدة بس بالعربي - FL Studio in Arabic', channel: 'Ehab Abou-Donia l إيهاب أبودنيا', views: '51 ألف مشاهدة' },
+    writing: { id: '-PRi5kJ-JGM', title: 'كورس كتابة المحتوى من الصفر (محاضرة مجانية)', channel: 'بوصلة السيو SEO Compass', views: '16 ألف مشاهدة' },
+    games: { id: 'UbCSNMdqh0c', title: 'كيف تصنع أول لعبة لك في أقل من ثلاثين دقيقة | Unity', channel: 'Euca | يوكا', views: '94 ألف مشاهدة' },
+    anime: { id: 'BrufnX7pyKs', title: 'أساسيات رسم الأنمي شرح مبسط للمبتدئين', channel: 'Sam Art', views: '181 ألف مشاهدة' },
+    cooking: { id: 'enHt8Qj4-6E', title: 'القواعد ال5 في الطبخ (كورس تعليم فن الطبخ ) مقدمة', channel: 'chef yehya akkad يلا نطبخها صح', views: '79 ألف مشاهدة' },
+    fitness: { id: '9HINLBjUNzk', title: 'دليلك الكامل لتصميم برنامج تمرين في الجيم !', channel: 'Yusuf Ashraf', views: '972 ألف مشاهدة' },
+    sport: { id: 'n7K_GFR0hLY', title: 'تعلم السباحة من الصفر للمبتدئين | شرح عملي خطوة بخطوة بدون خوف', channel: 'Mr Fit Hamada Algendy', views: '420 ألف مشاهدة' },
+    skills: { id: 'VWhEIqyNFx8', title: 'كيف تقوي ذاكرتك بنسبة 500 % ؟', channel: 'دروس أونلاين', views: '2.4 مليون مشاهدة' }
+  };
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var f = fs[i];
+    if (!f.featured && PICK[f.id]) f.featured = PICK[f.id];
+  }
+})();
+
+/* ===== الفيديو المميز: الدفعة الرابعة — الدراسة والشغل واللغات (١١ مجال) =====
+   نفس القواعد: فيديو واحد لكل مجال، اتفتح واتأكد من يوتيوب (oEmbed)، والمشاهدات تقريبية.
+   «اللهجات» اتسابت فاضية عن قصد: المجال مرجع مقارنة مش مسار تعليمي، فمفيش «فيديو تبدأ بيه». */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var PICK = {
+    student: { id: 'yWpPuXpW69k', title: 'إزاي أذاكر صح ؟ خطوات هامة في المذاكرة لطلاب الثانوية العامة 2025', channel: 'بسطتهالك', views: '2.2 مليون مشاهدة' },
+    business: { id: 'PQulmGeSM8c', title: 'كورس مبادئ إدارة الأعمال (كامل) في فيديو واحد 6 ساعات', channel: 'Mahmoud Kamal Eid', views: '84 ألف مشاهدة' },
+    marketing: { id: '0fvYICr7m0M', title: 'كورس اسرار التسويق الالكتروني للمبتدئين خطوة بخطوة من الصفر الى الاحتراف بفيديو واحد', channel: 'محمد الكويفي Mohamad Alkwefi', views: '732 ألف مشاهدة' },
+    freelance: { id: '1kqZs9smE0U', title: 'الكورس الكامل للفريلانس في ٢٠٢٦ - اعمل فلوس اونلاين من العمل الحر', channel: 'Wael El-Selouky', views: '343 ألف مشاهدة' },
+    office: { id: 'uRs8_EJqTFo', title: 'اتعلم اكسل من الصفر للمبتدئين - الحلقة ١ - EXCEL from scratch', channel: 'Mohamed Al Assaal - اتعلم مع العسال', views: '6.1 مليون مشاهدة' },
+    linkedin: { id: '7JysIkTyccs', title: 'شرح موقع لينكد إن، أفضل موقع للتوظيف.', channel: 'غريب الشيخ Ghareeb Elshaikh', views: '1.3 مليون مشاهدة' },
+    islam: { id: 'LKsBh985yfs', title: 'الدرس الأول - أحكام الطهارة - شرح كتاب الفقه الواضح من الكتاب والسُنَّة على المذاهب الأربعة', channel: 'Mustafa Hosny', views: '98 ألف مشاهدة' },
+    languages: { id: 'IVElUm_2yS4', title: 'هل تريد تعلم اللغات؟ إليك طريقة أوبنهايمر العبقرية لتعلم أي لغة', channel: 'Akaji | أكاجي', views: '1.1 مليون مشاهدة' },
+    english: { id: 'w_4u3YEQfNA', title: 'خطة تعلم اللغة الانجليزية من الصفر | برنامج الـ 90 يوم', channel: 'دليلك للانجليزي', views: '477 ألف مشاهدة' },
+    german: { id: 'ujYBIk5TQps', title: 'من أين أبدأ تعلم اللغة الألمانية من الصفر؟', channel: 'Deutsch mit Mira', views: '454 ألف مشاهدة' },
+    spanish: { id: 'nIfrCrqQmT0', title: 'من أين أبدأ تعلم اللغة الإسبانية؟ المنهج الشامل لتعلم الإسبانية بالمجان', channel: 'Yassine Academy | ياسين أكاديمي', views: '115 ألف مشاهدة' }
+  };
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var f = fs[i];
+    if (!f.featured && PICK[f.id]) f.featured = PICK[f.id];
+  }
+})();
+
+/* ===== الفيديو المميز: الدفعة الخامسة — الـ٢٤ تخصص (١٢ هندسة + ١٢ طب) =====
+   فيديو واحد لكل تخصص، وكل واحد اتفتح واتأكد من يوتيوب (oEmbed) — العنوان والقناة من نفس الفيديو.
+   اللي مالوش فيديو عربي كويس عن التخصص نفسه اتساب فاضي عن قصد:
+   med-neuro-psych (الفيديوهات الكويسة عن فرع واحد بس) و med-allied (مجال جامع لتمريض وتحاليل وأشعة). */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var PICK = {
+    'eng-civil': { id: 'ZiEH3Nylpwo', title: 'الهندسة المدنية ما هي وما مستقبل خريجيها وما رواتبهم ومجالات عملهم', channel: 'أنا مهندس I am an Engineer', views: '359 ألف مشاهدة' },
+    'eng-mech': { id: '-KY76oVFD7k', title: 'لا تدرس الهندسة الميكانيكية قبل مشاهدة هذا الفيديو', channel: 'horsepower guys TV', views: '161 ألف مشاهدة' },
+    'eng-elec': { id: 'N13QrosGcTw', title: 'ما هي الهندسة الكهربائية وما مستقبل خريجيها وما هي رواتبهم ومجالات عملهم؟', channel: 'أنا مهندس I am an Engineer', views: '416 ألف مشاهدة' },
+    'eng-chem': { id: 'Kwx0qTDM2TM', title: 'ما لا تعرفه عن الهندسة الكيميائية', channel: 'أنا مهندس I am an Engineer', views: '114 ألف مشاهدة' },
+    'eng-arch': { id: 'BfJlXTsaxfU', title: 'ماهي الهندسة المعمارية وما مستقبل خريجيها وما رواتبهم وما مجالات عملهم؟', channel: 'أنا مهندس I am an Engineer', views: '668 ألف مشاهدة' },
+    'eng-ind': { id: '8ZvDDUnrP5o', title: 'معلومات لازم تعرفها عن تخصص الهندسة الصناعية', channel: 'راكان علي', views: '135 ألف مشاهدة' },
+    'eng-mecha': { id: 'D_rzU9qB9lQ', title: 'إيه هو ميكاترونكس؟ كل اللي محتاجين تعرفوه قبل ما تدخلوا الهندسة', channel: 'عبدو تك | ألمانيا', views: '151 ألف مشاهدة' },
+    'eng-aero': { id: '-V8mkV3FYxY', title: 'تخصص هندسة الطيران | تخصص الأحلام', channel: 'بوصلة التخصّص', views: '61 ألف مشاهدة' },
+    'eng-petr': { id: 'L-ZwYcXWLIU', title: 'كلية هندسة البترول والتعدين: أدخلها ولا لأ وايه مميزاتها وعيوبها؟', channel: 'Amr Meligi | Petroleum Engineer', views: '81 ألف مشاهدة' },
+    'eng-env': { id: 'W0ROmuQ3Rp4', title: 'تعرف على تخصص الهندسة البيئية مع م. خالد الخميس', channel: 'منصة #اكتشاف', views: '23 ألف مشاهدة' },
+    'eng-bio': { id: 't8pTieCMmpA', title: 'ما هي الهندسة الطبية وما مستقبل خريجيها وما رواتبهم ومجالات عملهم؟', channel: 'أنا مهندس I am an Engineer', views: '341 ألف مشاهدة' },
+    'eng-mat': { id: 'KrWSN0zmQ9I', title: 'كل شيء عن تخصص هندسة المواد', channel: 'رضا براهيم مزاري', views: '19 ألف مشاهدة' },
+    'med-internal': { id: 'bqNQQcZV8yY', title: 'كل شيء عن اختصاص الطب الباطني (الباطنية): ايجابيات وسلبيات والمستقبل', channel: 'Dr.Abdullah Shamel', views: '18 ألف مشاهدة' },
+    'med-surg': { id: 'V-ii-VYSLf8', title: 'كل شيء عن تخصص الجراحة العامة بالتفصيل الممل', channel: 'طبيب مناوب', views: '58 ألف مشاهدة' },
+    'med-peds': { id: 'nJfVOREA7RA', title: 'تخصص طب الأطفال - د. فرح قصّار | iChoose Med', channel: 'iEducate', views: '14 ألف مشاهدة' },
+    'med-obgyn': { id: '7HhLzspgV4c', title: 'تخصص النساء والولادة بالتفصيل الممل - طبيعة العمل', channel: 'طبيب مناوب', views: '23 ألف مشاهدة' },
+    'med-ortho': { id: 'zV7dNwlDNeI', title: 'كل ما تريد معرفته عن تخصص جراحة العظام والعمود الفقري في ١٥ دقيقة', channel: 'Medical intelligence | الذكاء الطبي', views: '5 آلاف مشاهدة' },
+    'med-eye-ent': { id: 'OSbIMNDygbM', title: 'كل ماتريد معرفته عن تخصص طب وجراحة العيون', channel: 'Dr Hero', views: '24 ألف مشاهدة' },
+    'med-derm': { id: 'Kj092cRzESA', title: 'ما هو تخصص الجلدية والتجميل؟ | Dermatology', channel: 'Medical intelligence | الذكاء الطبي', views: '12 ألف مشاهدة' },
+    'med-rad-path': { id: '7LRe4z47K28', title: 'تخصص الأشعة: مقدمة لشباب الأطباء + كيف تكون طبيب أشعة متميز', channel: 'Dr Ahmed Aboughonaim', views: '26 ألف مشاهدة' },
+    'med-anes-er': { id: '9VRzfv6rgwQ', title: 'كل شيء عن تخصص التخدير بالتفصيل الممل', channel: 'طبيب مناوب', views: '59 ألف مشاهدة' },
+    'med-family': { id: '1-54ulbAirc', title: 'تخصص طب الأسرة وإيه الفرق بينه وبين الممارس العام؟', channel: 'Dr. Mostafa Elkhwaas', views: '8 آلاف مشاهدة' }
+  };
+  var fs = (D && D.fields) || [];
+  for (var i = 0; i < fs.length; i++) {
+    var f = fs[i];
+    if (!f.featured && PICK[f.id]) f.featured = PICK[f.id];
+  }
+})();
