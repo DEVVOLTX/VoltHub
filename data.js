@@ -7288,7 +7288,7 @@ https://api.example.com/v1
   "icon": "globe",
   "tagline": "من اختيار اللغة والهدف، لعادة يومية واستماع وكلام، لمستوى موثق بشهادة معترف بها.",
   "level": "من الصفر — لغة واحدة لحد مستوى محادثة شغل",
-  "duration": "٣ مراحل · ٩ خطوات",
+  "duration": "٥ مراحل · ١٧ خطوة",
   "tools": [
    "datetime",
    "percentage",
@@ -7305,6 +7305,57 @@ https://api.example.com/v1
    "خطة تحضير امتحان"
   ],
   "phases": [
+ {
+  "title": "اللغات جوه المسار",
+  "note": "المسار ده بيعلّمك إزاي تتعلم أي لغة. وده مكان اللغات نفسها: كل لغة مسارها الكامل بمستويات CEFR وامتحاناته.",
+  "steps": [
+   {
+    "title": "إنجليزي — من A1 لـB2",
+    "desc": "مسار كامل بمستويات CEFR: قواعد ومفردات واستماع وكلام، وبعده IELTS أو TOEFL.",
+    "time": "٨ لـ ١٤ شهر",
+    "links": [
+     {
+      "name": "افتح مسار الإنجليزي ←",
+      "url": "#/f/english/roadmap"
+     },
+     {
+      "name": "BBC Learning English",
+      "url": "https://www.bbc.co.uk/learningenglish"
+     }
+    ]
+   },
+   {
+    "title": "ألماني — من A1 لـB1",
+    "desc": "نطق وقواعد ومحادثة وامتحان B1، بمصادر DW المجانية بالعربي.",
+    "time": "٨ لـ ١٢ شهر",
+    "links": [
+     {
+      "name": "افتح مسار الألماني ←",
+      "url": "#/f/german/roadmap"
+     },
+     {
+      "name": "DW — تعلّم الألمانية بالعربي",
+      "url": "https://learngerman.dw.com/ar/overview"
+     }
+    ]
+   },
+   {
+    "title": "إسباني — من A1 لـB1",
+    "desc": "أزمنة ومحادثة وامتحان DELE، بمصادر عربية مجانية.",
+    "time": "٦ لـ ١٠ شهور",
+    "links": [
+     {
+      "name": "افتح مسار الإسباني ←",
+      "url": "#/f/spanish/roadmap"
+     },
+     {
+      "name": "Instituto Cervantes",
+      "url": "https://www.cervantes.es/"
+     }
+    ]
+   }
+  ]
+ },
    {
     "title": "الأساس: اللغة والهدف",
     "note": "الهدف الواضح بيوفر شهور. حدد ليه ووصل فين قبل ما تبدأ.",
@@ -15391,15 +15442,15 @@ https://api.example.com/v1
     phases: [
       { title: 'المصفوفات والقوائم والمكدس والطابور', note: 'أول أربع هياكل هتستخدمهم طول شغلك. الفكرة مش تحفظ كودهم، الفكرة تعرف تختار إمتى كل واحد.', steps: [
         { title: 'المصفوفة والـ Two Pointers', desc: 'أشهر هيكل وأكتر واحد هتستخدمه. اتعلم الفهرسة والمرور، وبعدها تقنية المؤشرين: مؤشر من الأول ومؤشر من الآخر — بتستخدم في مجموع في مصفوفة مرتبة، قلب نص، وشيل التكرار من غير مساحة زيادة.', time: 'أسبوع', links: [{ name: 'roadmap.sh — خريطة الخوارزميات وهياكل البيانات', url: 'https://roadmap.sh/datastructures-and-algorithms' }, { name: 'VisuAlgo — تشوف الهياكل بتتحرك', url: 'https://visualgo.net/en' }] },
-        { title: 'القائمة المتصلة (Linked List)', desc: 'كل عنصر فيه قيمة ومؤشر للي بعده. بتفرق في الإدخال والحذف من النص (O(1))، وبتتعب في الوصول العشوائي (O(n)). اتعلم singly وdoubly، واعكس قائمة بإيدك على ورقة قبل الكود.', time: 'أسبوع', links: [{ name: 'VisuAlgo', url: 'https://visualgo.net/en' }, { name: 'Open Data Structures — الفصل المجاني', url: 'https://opendatastructures.org/' }] },
-        { title: 'المكدس (Stack)', desc: 'LIFO: آخر واحد داخل أول واحد خارج. استخداماته حقيقية مش أكاديمية: undo، تراجع المتصفح، تتبع الأقواس، وتحويل التعبيرات. اتعلم push وpop وpeek وإمتى بيبقى الحل أسهل بمكدس.', time: '٤ أيام', links: [{ name: 'VisuAlgo — Stack', url: 'https://visualgo.net/en' }] },
+        { title: 'القائمة المتصلة (Linked List)', desc: 'كل عنصر فيه قيمة ومؤشر للي بعده. بتفرق في الإدخال والحذف من النص (O(1))، وبتتعب في الوصول العشوائي (O(n)). اتعلم singly · doubly، واعكس قائمة بإيدك على ورقة قبل الكود.', time: 'أسبوع', links: [{ name: 'VisuAlgo', url: 'https://visualgo.net/en' }, { name: 'Open Data Structures — الفصل المجاني', url: 'https://opendatastructures.org/' }] },
+        { title: 'المكدس (Stack)', desc: 'LIFO: آخر واحد داخل أول واحد خارج. استخداماته حقيقية مش أكاديمية: undo، تراجع المتصفح، تتبع الأقواس، وتحويل التعبيرات. اتعلم push · pop · peek وإمتى بيبقى الحل أسهل بمكدس.', time: '٤ أيام', links: [{ name: 'VisuAlgo — Stack', url: 'https://visualgo.net/en' }] },
         { title: 'الطابور (Queue) والـ Deque', desc: 'FIFO. الطابور بيشغّل الجدولة والـ BFS، والـ deque بيشغّل النافذة المنزلقة. اتعلم التنفيذ بالمصفوفة وبالقائمة المتصلة، والفرق في التكلفة بينهم.', time: '٤ أيام', links: [{ name: 'VisuAlgo — Queue', url: 'https://visualgo.net/en' }] }
       ] },
       { title: 'التجزئة والشجر', note: 'من هنا تبدأ الهياكل اللي بتخلي البحث سريع. الجزء ده هو أكتر حاجة بتتسأل في المقابلات.', steps: [
-        { title: 'جدول التجزئة (Hash Table)', desc: 'بيحوّل المفتاح لموقع في الذاكرة بدالة hash، فالوصول بيبقى O(1) في المتوسط. افهم الـ collisions (chaining وopen addressing)، وإمتى الأداء بينزل لـ O(n) وليه.', time: 'أسبوع', links: [{ name: 'VisuAlgo — Hash Table', url: 'https://visualgo.net/en' }, { name: 'Open Data Structures', url: 'https://opendatastructures.org/' }] },
+        { title: 'جدول التجزئة (Hash Table)', desc: 'بيحوّل المفتاح لموقع في الذاكرة بدالة hash، فالوصول بيبقى O(1) في المتوسط. افهم الـ collisions (chaining · open addressing)، وإمتى الأداء بينزل لـ O(n) وليه.', time: 'أسبوع', links: [{ name: 'VisuAlgo — Hash Table', url: 'https://visualgo.net/en' }, { name: 'Open Data Structures', url: 'https://opendatastructures.org/' }] },
         { title: 'الشجرة الثنائية والاجتياز', desc: 'كل عقدة ليها ابنين. الاجتياز بالعمق (pre/in/post) وبالعرض (level order). ده أساس كل حاجة بعد كده: من الشجر للجراف للقواعد.', time: 'أسبوع', links: [{ name: 'VisuAlgo — Binary Tree', url: 'https://visualgo.net/en' }] },
-        { title: 'شجرة البحث الثنائية (BST)', desc: 'اليسار أصغر واليمين أكبر، فالبحث O(log n) لو الشجرة متوازنة. افهم ليه شجرة عادية بتتحول لقائمة، وإيه اللي بيعمله الشجر المتوازن (AVL وRed-Black).', time: 'أسبوع', links: [{ name: 'Open Data Structures — BST', url: 'https://opendatastructures.org/' }, { name: 'Algorithms, 4th ed — Princeton', url: 'https://algs4.cs.princeton.edu/home/' }] },
-        { title: 'الهيب (Heap) وشجرة البادئة (Trie)', desc: 'الهيب بيطلّع أصغر أو أكبر عنصر بسرعة — ده اللي بيشغّل طابور الأولوية وDijkstra. والـ Trie بيخزّن الكلمات حرف حرف — ده اللي بيشغّل البحث التلقائي والاقتراحات.', time: 'أسبوع', links: [{ name: 'VisuAlgo — Heap وTrie', url: 'https://visualgo.net/en' }] }
+        { title: 'شجرة البحث الثنائية (BST)', desc: 'اليسار أصغر واليمين أكبر، فالبحث O(log n) لو الشجرة متوازنة. افهم ليه شجرة عادية بتتحول لقائمة، وإيه اللي بيعمله الشجر المتوازن (AVL · Red-Black).', time: 'أسبوع', links: [{ name: 'Open Data Structures — BST', url: 'https://opendatastructures.org/' }, { name: 'Algorithms, 4th ed — Princeton', url: 'https://algs4.cs.princeton.edu/home/' }] },
+        { title: 'الهيب (Heap) وشجرة البادئة (Trie)', desc: 'الهيب بيطلّع أصغر أو أكبر عنصر بسرعة — ده اللي بيشغّل طابور الأولوية وDijkstra. والـ Trie بيخزّن الكلمات حرف حرف — ده اللي بيشغّل البحث التلقائي والاقتراحات.', time: 'أسبوع', links: [{ name: 'VisuAlgo — Heap · Trie', url: 'https://visualgo.net/en' }] }
       ] },
       { title: 'الجراف', note: 'أكتر هيكل بيوصف العالم الحقيقي: شبكات، طرق، تبعيات، وعلاقات. وهنا بتتعلم تفكير مش كود.', steps: [
         { title: 'تمثيل الجراف', desc: 'العقد والحواف: adjacency list مقابل matrix. الاختيار بيعتمد على كثافة الجراف وحجمه — والمقابلات بتحب السؤال ده.', time: '٣ أيام', links: [{ name: 'VisuAlgo — Graph', url: 'https://visualgo.net/en' }, { name: 'Algorithms, 4th ed', url: 'https://algs4.cs.princeton.edu/home/' }] },
@@ -15407,7 +15458,7 @@ https://api.example.com/v1
         { title: 'أقصر مسار والترتيب الطوبولوجي', desc: 'Dijkstra للأوزان الموجبة، وBellman-Ford لو فيه أوزان سالبة. والترتيب الطوبولوجي لترتيب مهام بتعتمد على بعض — زي مواد الدراسة أو خطوات البناء.', time: 'أسبوع', links: [{ name: 'CP-Algorithms', url: 'https://cp-algorithms.com/' }, { name: 'Algorithms, 4th ed', url: 'https://algs4.cs.princeton.edu/home/' }] }
       ] },
       { title: 'الترتيب والبحث والتعقيد', note: 'ده الجزء اللي بيخليك تعرف ليه حل شغال وحل تاني بيقع لما البيانات تكبر.', steps: [
-        { title: 'الترتيب: من O(n²) لـ O(n log n)', desc: 'Bubble وInsertion للتعلم بس، وبعدها Merge وQuick وHeap. افهم ليه n log n هو الحد العملي، وإمتى الترتيب الخطي (counting) ينفع.', time: 'أسبوع', links: [{ name: 'VisuAlgo — Sorting', url: 'https://visualgo.net/en' }, { name: 'Algorithms, 4th ed — Sorting', url: 'https://algs4.cs.princeton.edu/home/' }] },
+        { title: 'الترتيب: من O(n²) لـ O(n log n)', desc: 'Bubble · Insertion للتعلم بس، وبعدها Merge · Quick · Heap. افهم ليه n log n هو الحد العملي، وإمتى الترتيب الخطي (counting) ينفع.', time: 'أسبوع', links: [{ name: 'VisuAlgo — Sorting', url: 'https://visualgo.net/en' }, { name: 'Algorithms, 4th ed — Sorting', url: 'https://algs4.cs.princeton.edu/home/' }] },
         { title: 'البحث الثنائي (Binary Search)', desc: 'بيشتغل على مصفوفة مرتبة بس، وبينصّف المدى كل خطوة. أشهر مصدر أخطاء off-by-one في الكود — اتعلمه بالقلم والورقة الأول.', time: '٤ أيام', links: [{ name: 'VisuAlgo — Binary Search', url: 'https://visualgo.net/en' }] },
         { title: 'Big O: تحسب تكلفة أي كود', desc: 'مش وقت التنفيذ بالثانية، عدد الخطوات مع نمو المدخل. اتعلم تقرا الكود وتقول O(n) أو O(n log n) أو O(n²)، وتستخدم الجدول المرجعي قبل ما تحكم على حل.', time: 'أسبوع', links: [{ name: 'Big-O Cheat Sheet', url: 'https://www.bigocheatsheet.com/' }, { name: 'roadmap.sh — DSA', url: 'https://roadmap.sh/datastructures-and-algorithms' }] }
       ] },
@@ -15450,30 +15501,30 @@ https://api.example.com/v1
       { title: 'Dart', note: 'Flutter مكتوب بـ Dart، وأي ضعف في اللغة هيبان في التطبيق. الأسبوعين دول بيوفروا شهور.', steps: [
         { title: 'الأساسيات: متغيرات ودوال وكولكشنز', desc: 'المتغيرات والأنواع، الدوال والـ named parameters، القوائم والخرايط، والـ null safety — دي أهم حاجة في Dart وبتفرق عن أي لغة تانية.', time: 'أسبوع', links: [{ name: 'Dart — جولة اللغة الرسمية', url: 'https://dart.dev/language' }, { name: 'Learn Dart From Scratch — خالد كمال', url: 'https://www.youtube.com/playlist?list=PLFgc6YpWugUoNwZydn3HYNBIe1_LUkJq1' }] },
         { title: 'OOP في Dart', desc: 'الكلاسات والوراثة والـ mixins والـ interfaces. Flutter كله مكوّنات (widgets) بتورّث وتتكوّم، فالفهم ده مش اختياري.', time: 'أسبوع', links: [{ name: 'Dart — Classes', url: 'https://dart.dev/language/classes' }, { name: 'OOP in Dart — خالد كمال', url: 'https://www.youtube.com/playlist?list=PLblVOSDy_kO0' }] },
-        { title: 'الـ Async: Future وStream', desc: 'أي طلب شبكة أو قراءة ملف في الموبايل async. اتعلم async/await وFutureBuilder وStreamBuilder — من غيرهم هتقعد تحارب في الواجهة.', time: 'أسبوع', links: [{ name: 'Dart — async/await', url: 'https://dart.dev/libraries/async/async-await' }] }
+        { title: 'الـ Async: Future · Stream', desc: 'أي طلب شبكة أو قراءة ملف في الموبايل async. اتعلم async/await · FutureBuilder · StreamBuilder — من غيرهم هتقعد تحارب في الواجهة.', time: 'أسبوع', links: [{ name: 'Dart — async/await', url: 'https://dart.dev/libraries/async/async-await' }] }
       ] },
       { title: 'أساسيات Flutter', note: 'أول تطبيق شغال على جهازك أو المحاكي هو نقطة التحول. من هنا كل حاجة بتبقى عملية.', steps: [
         { title: 'تثبيت Flutter وأول تطبيق', desc: 'نزّل الـ SDK، ظبط المحرر (VS Code أو Android Studio)، وشغّل أول تطبيق على محاكي أو موبايل حقيقي. متكملش قبل ما تشوف الشاشة بتفتح.', time: 'يومين', links: [{ name: 'Flutter — التثبيت', url: 'https://docs.flutter.dev/install' }, { name: 'Flutter — أول تطبيق (codelab)', url: 'https://docs.flutter.dev/get-started/codelab' }] },
-        { title: 'هيكل المشروع والـ Widgets', desc: 'كل حاجة في Flutter widget: نص، صورة، زرار، وحتى الترتيب نفسه. افهم Stateless وStateful والفرق بينهم من أول يوم.', time: 'أسبوع', links: [{ name: 'Flutter — مسار التعلّم الرسمي', url: 'https://docs.flutter.dev/learn/pathway' }, { name: 'Flutter — واجهات المستخدم', url: 'https://docs.flutter.dev/ui' }] }
+        { title: 'هيكل المشروع والـ Widgets', desc: 'كل حاجة في Flutter widget: نص، صورة، زرار، وحتى الترتيب نفسه. افهم Stateless · Stateful والفرق بينهم من أول يوم.', time: 'أسبوع', links: [{ name: 'Flutter — مسار التعلّم الرسمي', url: 'https://docs.flutter.dev/learn/pathway' }, { name: 'Flutter — واجهات المستخدم', url: 'https://docs.flutter.dev/ui' }] }
       ] },
       { title: 'الواجهات', note: 'التطبيق بيتبني على الشكل والسهولة. الواجهة هي اللي الناس بتحكم بيها على شغلك.', steps: [
-        { title: 'Layout: Row وColumn وStack', desc: 'الـ layout في Flutter قواعد مش إحداثيات. اتعلم Row وColumn وExpanded وStack وListView، وإزاي تظبط الشاشة على مقاسات مختلفة.', time: 'أسبوعين', links: [{ name: 'Flutter — Layouts', url: 'https://docs.flutter.dev/ui/layout' }] },
+        { title: 'Layout: Row · Column · Stack', desc: 'الـ layout في Flutter قواعد مش إحداثيات. اتعلم Row · Column · Expanded · Stack · ListView، وإزاي تظبط الشاشة على مقاسات مختلفة.', time: 'أسبوعين', links: [{ name: 'Flutter — Layouts', url: 'https://docs.flutter.dev/ui/layout' }] },
         { title: 'التنقل والثيمات والخطوط', desc: 'التنقل بين الشاشات (Navigator)، الثيم الموحد (ThemeData)، والخطوط العربية. التطبيق اللي شكله متسق بيبان احترافي من أول نظرة.', time: 'أسبوع', links: [{ name: 'Flutter — التنقل بين الشاشات', url: 'https://docs.flutter.dev/cookbook/navigation/navigation-basics' }] }
       ] },
       { title: 'الحالة (State)', note: 'أكتر حاجة بتوقع المبتدئين: التطبيق شغال، وبعدين البيانات مش بتتحدث. الحل مش مكتبة، الحل فهم.', steps: [
         { title: 'setState والـ StatefulWidget', desc: 'ابدأ بالبسيط: setState بيعيد بناء الـ widget لما الحالة تتغير. لو التطبيق صغير، ده كفاية ومش محتاج مكتبة.', time: 'أسبوع', links: [{ name: 'Flutter — إدارة الحالة', url: 'https://docs.flutter.dev/data-and-backend/state-mgmt/intro' }] },
-        { title: 'Provider وRiverpod وBloc', desc: 'لما الحالة تكبر وتتشارك بين شاشات، تحتاج حل منظم. اتعلم واحد بس (Provider أسهل بداية)، واعرف إمتى تنقل لغيره.', time: 'أسبوعين', links: [{ name: 'Flutter — مقارنة حلول الحالة', url: 'https://docs.flutter.dev/data-and-backend/state-mgmt/options' }, { name: 'pub.dev — الحزم', url: 'https://pub.dev/' }] }
+        { title: 'Provider · Riverpod · Bloc', desc: 'لما الحالة تكبر وتتشارك بين شاشات، تحتاج حل منظم. اتعلم واحد بس (Provider أسهل بداية)، واعرف إمتى تنقل لغيره.', time: 'أسبوعين', links: [{ name: 'Flutter — مقارنة حلول الحالة', url: 'https://docs.flutter.dev/data-and-backend/state-mgmt/options' }, { name: 'pub.dev — الحزم', url: 'https://pub.dev/' }] }
       ] },
       { title: 'التخزين', note: 'التطبيق لازم يفتكر حاجته وهو مقفول: إعدادات، جلسة، وبيانات offline.', steps: [
         { title: 'تخزين محلي بسيط', desc: 'shared_preferences للإعدادات والقيم الصغيرة، وsqflite لو محتاج جدول وعلاقات. اتعلم الفرق ومتى تختار إيه.', time: 'أسبوع', links: [{ name: 'shared_preferences', url: 'https://pub.dev/packages/shared_preferences' }, { name: 'sqflite', url: 'https://pub.dev/packages/sqflite' }] }
       ] },
       { title: 'الـ API', note: 'التطبيق الحقيقي بيتكلم مع سيرفر. هنا بتتعلم تربط الواجهة بالبيانات.', steps: [
-        { title: 'جلب البيانات من الإنترنت', desc: 'استخدم http أو dio لجلب JSON، واتعلم loading وerror وempty — التلات حالات اللي بتفرق بين تطبيق هاوي وتطبيق شغال.', time: 'أسبوعين', links: [{ name: 'Flutter — Fetch data', url: 'https://docs.flutter.dev/cookbook/networking/fetch-data' }] },
-        { title: 'نماذج JSON والربط بالواجهة', desc: 'حوّل الـ JSON لكلاس model فيه fromJson وtoJson، واربطه بالـ FutureBuilder. من غير نماذج، الكود بيبقى خرايط فاضية وأخطاء مش مفهومة.', time: 'أسبوع', links: [{ name: 'Flutter — JSON وserialization', url: 'https://docs.flutter.dev/data-and-backend/serialization/json' }, { name: 'Firebase في Flutter', url: 'https://firebase.google.com/docs/flutter/setup' }] }
+        { title: 'جلب البيانات من الإنترنت', desc: 'استخدم http أو dio لجلب JSON، واتعلم loading · error · empty — التلات حالات اللي بتفرق بين تطبيق هاوي وتطبيق شغال.', time: 'أسبوعين', links: [{ name: 'Flutter — Fetch data', url: 'https://docs.flutter.dev/cookbook/networking/fetch-data' }] },
+        { title: 'نماذج JSON والربط بالواجهة', desc: 'حوّل الـ JSON لكلاس model فيه fromJson · toJson، واربطه بالـ FutureBuilder. من غير نماذج، الكود بيبقى خرايط فاضية وأخطاء مش مفهومة.', time: 'أسبوع', links: [{ name: 'Flutter — JSON · serialization', url: 'https://docs.flutter.dev/data-and-backend/serialization/json' }, { name: 'Firebase في Flutter', url: 'https://firebase.google.com/docs/flutter/setup' }] }
       ] },
       { title: 'النشر على المتجر', note: 'التطبيق اللي على المتجر هو اللي بيتحسب في السي في واللي بيتحمّل فعلًا.', steps: [
         { title: 'بناء نسخة release وتوقيعها', desc: 'غيّر اسم الحزمة والأيقونة، وقّع الـ APK/AAB، وجرّب النسخة النهائية على جهاز حقيقي قبل الرفع.', time: 'أسبوع', links: [{ name: 'Flutter — نشر Android', url: 'https://docs.flutter.dev/deployment/android' }, { name: 'Flutter — نشر iOS', url: 'https://docs.flutter.dev/deployment/ios' }] },
-        { title: 'Google Play وApp Store', desc: 'حساب المطور، سياسات المتجر، وصف التطبيق والصور. المراجعة بتاخد وقت، فجهّز كل حاجة قبلها.', time: 'أسبوع', links: [{ name: 'Google Play Console', url: 'https://play.google.com/console' }, { name: 'Apple Developer Program', url: 'https://developer.apple.com/programs/' }] }
+        { title: 'Google Play · App Store', desc: 'حساب المطور، سياسات المتجر، وصف التطبيق والصور. المراجعة بتاخد وقت، فجهّز كل حاجة قبلها.', time: 'أسبوع', links: [{ name: 'Google Play Console', url: 'https://play.google.com/console' }, { name: 'Apple Developer Program', url: 'https://developer.apple.com/programs/' }] }
       ] },
       { title: 'مشروع التخرج + الامتحان', note: 'المسار بيقفل بمشروع منشور وامتحان المجال — زي باقي مسارات المنصة.', steps: [
         { title: 'مشروع كامل منشور', desc: 'تطبيق بحساب مستخدم، قائمة من API، تخزين محلي، وشاشة تفاصيل — منشور على المتجر أو APK على GitHub مع README وصور. ده اللي هتعرضه في أي مقابلة.', time: 'شهر', links: [{ name: 'Flutter — الاختبار والتصحيح', url: 'https://docs.flutter.dev/testing' }] }
@@ -15508,26 +15559,26 @@ https://api.example.com/v1
     outline: ['العملية والخيط', 'الذاكرة', 'الملفات', 'الجدولة والـ syscalls', 'من الأساس للأمن'],
     phases: [
       { title: 'العملية والخيط', note: 'كل حاجة في النظام عملية أو خيط جوه عملية. لو فهمت ده، فهمت نص النظام.', steps: [
-        { title: 'العملية إيه بالظبط', desc: 'البرنامج ملف على القرص، والعملية هي البرنامج وهو شغال: كود + ذاكرة + ملفات مفتوحة + صلاحيات + حالة. اتعلم تشوفها بـ ps وtop وتقرا /proc.', time: '٤ أيام', links: [{ name: 'OSTEP — العمليات', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'ps(1) — man page', url: 'https://man7.org/linux/man-pages/man1/ps.1.html' }] },
+        { title: 'العملية إيه بالظبط', desc: 'البرنامج ملف على القرص، والعملية هي البرنامج وهو شغال: كود + ذاكرة + ملفات مفتوحة + صلاحيات + حالة. اتعلم تشوفها بـ ps · top وتقرا /proc.', time: '٤ أيام', links: [{ name: 'OSTEP — العمليات', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'ps(1) — man page', url: 'https://man7.org/linux/man-pages/man1/ps.1.html' }] },
         { title: 'الخيط (Thread) والفرق عن العملية', desc: 'الخيوط بتشارك نفس الذاكرة، فالتواصل أسرع والخطر أكبر: race conditions. افهم mutex والعمليات الذرية (atomic) وإمتى تحتاج قفل.', time: 'أسبوع', links: [{ name: 'OSTEP — الخيوط والأقفال', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
-        { title: 'الاتصال بين العمليات (IPC)', desc: 'pipes وsockets والذاكرة المشتركة والإشارات. ده اللي بيخلي الأمر | في اللينكس يشتغل، وده اللي بيخلي الخدمات تتكلم مع بعض.', time: 'أسبوع', links: [{ name: 'OSTEP — IPC', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'Linux Journey — دروس لينكس', url: 'https://labex.io/linuxjourney' }] }
+        { title: 'الاتصال بين العمليات (IPC)', desc: 'pipes · sockets والذاكرة المشتركة والإشارات. ده اللي بيخلي الأمر | في اللينكس يشتغل، وده اللي بيخلي الخدمات تتكلم مع بعض.', time: 'أسبوع', links: [{ name: 'OSTEP — IPC', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'Linux Journey — دروس لينكس', url: 'https://labex.io/linuxjourney' }] }
       ] },
       { title: 'الذاكرة', note: 'أغلب أعطال البرامج وأغلب ثغرات الذاكرة بتيجي من هنا.', steps: [
         { title: 'الذاكرة الافتراضية', desc: 'كل عملية شايفة مساحة كبيرة وهمية، والـ MMU بيحوّلها لعناوين حقيقية. ده اللي بيمنع أي برنامج يقرا ذاكرة غيره — وده أساس العزل الأمني.', time: 'أسبوع', links: [{ name: 'OSTEP — الذاكرة الافتراضية', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
-        { title: 'Paging وSegmentation', desc: 'الذاكرة بتتقسم لصفحات، والـ page table بتحوّل العناوين. افهم page fault، وإمتى النظام بيبطأ بسبب الـ swapping.', time: 'أسبوع', links: [{ name: 'OSTEP — Paging', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
-        { title: 'Stack وHeap وأخطاء الذاكرة', desc: 'المتغيرات المحلية على الستاك، والـ malloc/new على الهيب. overflow وuse-after-free وdouble free بتيجي من الحدود دي — ودي نفسها أساس ثغرات كتير.', time: 'أسبوع', links: [{ name: 'OSTEP', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'How Linux Works (كتاب)', url: 'https://nostarch.com/howlinuxworks3' }] }
+        { title: 'Paging · Segmentation', desc: 'الذاكرة بتتقسم لصفحات، والـ page table بتحوّل العناوين. افهم page fault، وإمتى النظام بيبطأ بسبب الـ swapping.', time: 'أسبوع', links: [{ name: 'OSTEP — Paging', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
+        { title: 'Stack · Heap وأخطاء الذاكرة', desc: 'المتغيرات المحلية على الستاك، والـ malloc/new على الهيب. overflow · use-after-free · double free بتيجي من الحدود دي — ودي نفسها أساس ثغرات كتير.', time: 'أسبوع', links: [{ name: 'OSTEP', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'How Linux Works (كتاب)', url: 'https://nostarch.com/howlinuxworks3' }] }
       ] },
       { title: 'الملفات ونظام الملفات', note: 'لينكس كله ملفات: الجهاز ملف، الشبكة ملف، والعمليات ملفات في /proc.', steps: [
-        { title: 'inode والأذونات', desc: 'كل ملف ليه inode فيه الميتاداتا، والاسم مجرد لينك ليه. وrwx للأونر والجروب والناس. اتعلم chmod وchown بالمعنى مش بالأرقام بس.', time: 'أسبوع', links: [{ name: 'OSTEP — الملفات', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'The Linux Command Line (كتاب مجاني)', url: 'https://linuxcommand.org/tlcl.php' }] },
+        { title: 'inode والأذونات', desc: 'كل ملف ليه inode فيه الميتاداتا، والاسم مجرد لينك ليه. وrwx للأونر والجروب والناس. اتعلم chmod · chown بالمعنى مش بالأرقام بس.', time: 'أسبوع', links: [{ name: 'OSTEP — الملفات', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }, { name: 'The Linux Command Line (كتاب مجاني)', url: 'https://linuxcommand.org/tlcl.php' }] },
         { title: 'التخزين والـ mount', desc: 'إزاي قرص بيتوصل في شجرة الملفات الواحدة، والفرق بين الأنظمة (ext4 وxfs) والـ journaling اللي بيحمي الملفات من انقطاع الكهرباء.', time: '٤ أيام', links: [{ name: 'How Linux Works', url: 'https://nostarch.com/howlinuxworks3' }] }
       ] },
       { title: 'الجدولة والـ syscalls', note: 'هنا بتشوف إزاي برنامجك بيطلب من النظام، وإزاي النظام بيوزّع الوقت.', steps: [
-        { title: 'جدولة الـ CPU', desc: 'مين بيشتغل ومين بيستنى: round robin، أولويات، وCFS في لينكس. اتعلم تقرا load average وtimes وتفهم معناها.', time: 'أسبوع', links: [{ name: 'OSTEP — الجدولة', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
-        { title: 'syscalls: الباب بين برنامجك والنظام', desc: 'open وread وwrite وfork وexec وwait. أي حاجة بتعملها بلغة عالية بتتحول في الآخر لـ syscall — وstrace بيوريك كل واحد فيهم.', time: 'أسبوع', links: [{ name: 'syscalls(2) — قائمة لينكس', url: 'https://man7.org/linux/man-pages/man2/syscalls.2.html' }] },
-        { title: 'لينكس عملي', desc: 'الأوامر اللي هتحتاجها فعلًا: ps وtop وlsof وss وdf وdu وfind وgrep وchmod وsystemctl. وBandit للتدريب في بيئة آمنة.', time: 'أسبوعين', links: [{ name: 'OverTheWire: Bandit', url: 'https://overthewire.org/wargames/bandit/' }, { name: 'Linux Journey', url: 'https://labex.io/linuxjourney' }] }
+        { title: 'جدولة الـ CPU', desc: 'مين بيشتغل ومين بيستنى: round robin، أولويات، وCFS في لينكس. اتعلم تقرا load average · times وتفهم معناها.', time: 'أسبوع', links: [{ name: 'OSTEP — الجدولة', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
+        { title: 'syscalls: الباب بين برنامجك والنظام', desc: 'open · read · write · fork · exec · wait. أي حاجة بتعملها بلغة عالية بتتحول في الآخر لـ syscall — وstrace بيوريك كل واحد فيهم.', time: 'أسبوع', links: [{ name: 'syscalls(2) — قائمة لينكس', url: 'https://man7.org/linux/man-pages/man2/syscalls.2.html' }] },
+        { title: 'لينكس عملي', desc: 'الأوامر اللي هتحتاجها فعلًا: ps · top · lsof · ss · df · du · find · grep · chmod · systemctl. وBandit للتدريب في بيئة آمنة.', time: 'أسبوعين', links: [{ name: 'OverTheWire: Bandit', url: 'https://overthewire.org/wargames/bandit/' }, { name: 'Linux Journey', url: 'https://labex.io/linuxjourney' }] }
       ] },
       { title: 'من الأساس للأمن', note: 'ده الرابط اللي بيفصل بين اللي بيحفظ أوامر واللي بيفهم ليه الأمر ده خطير.', steps: [
-        { title: 'الصلاحيات وsetuid وcapabilities', desc: 'ليه بعض البرامج بتشتغل بصلاحيات أعلى (sudo وpasswd)، وإيه خطر setuid root، وإيه اللي بتعمله capabilities بدل root كامل.', time: 'أسبوع', links: [{ name: 'How Linux Works', url: 'https://nostarch.com/howlinuxworks3' }, { name: 'OSTEP', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
+        { title: 'الصلاحيات وsetuid · capabilities', desc: 'ليه بعض البرامج بتشتغل بصلاحيات أعلى (sudo · passwd)، وإيه خطر setuid root، وإيه اللي بتعمله capabilities بدل root كامل.', time: 'أسبوع', links: [{ name: 'How Linux Works', url: 'https://nostarch.com/howlinuxworks3' }, { name: 'OSTEP', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/' }] },
         { title: 'إزاي ده بيتبني عليه privilege escalation', desc: 'لما تلاقي خدمة شغالة بصلاحيات عالية، أو ملف setuid، أو cron قابل للتعديل — ده الطريق للترقية. اتعلمه على جهازك أو في lab، وأي نظام مش ملكك محتاج إذن مكتوب من صاحبه.', time: 'أسبوع', links: [{ name: 'GTFOBins — أوامر بتفتح صلاحيات', url: 'https://gtfobins.github.io/' }, { name: 'HackTricks — مرجع الاختبار', url: 'https://hacktricks.wiki/' }] }
       ] }
     ],
@@ -15566,16 +15617,16 @@ https://api.example.com/v1
         { title: 'اللي ممنوع تعمله مهما كان', desc: 'DoS، social engineering، لمس بيانات مستخدمين حقيقيين، أو تخزين أسرار. لو ظهرتلك بيانات حساسة بالغلط: بلّغ فورًا وامسحها.', time: 'يوم', links: [{ name: 'OWASP WSTG — قواعد الاختبار', url: 'https://owasp.org/www-project-web-security-testing-guide/' }] }
       ] },
       { title: 'تختار برنامج', note: 'البرنامج الغلط بيضيع شهور: قواعد غامضة، نطاق ضخم، ومكافآت مش واضحة.', steps: [
-        { title: 'المنصات الكبيرة', desc: 'HackerOne وBugcrowd وIntigriti وYesWeHack: كل واحدة فيها برامج شركات وقواعد ومكافآت. اعمل حساب مجاني على واحدة وابدأ منها.', time: 'يوم', links: [{ name: 'HackerOne', url: 'https://www.hackerone.com/' }, { name: 'Bugcrowd', url: 'https://www.bugcrowd.com/' }] },
+        { title: 'المنصات الكبيرة', desc: 'HackerOne · Bugcrowd · Intigriti · YesWeHack: كل واحدة فيها برامج شركات وقواعد ومكافآت. اعمل حساب مجاني على واحدة وابدأ منها.', time: 'يوم', links: [{ name: 'HackerOne', url: 'https://www.hackerone.com/' }, { name: 'Bugcrowd', url: 'https://www.bugcrowd.com/' }] },
         { title: 'VDP مقابل برنامج بمكافأة', desc: 'VDP بيقبل بلاغات من غير فلوس وبيبقى أسهل وأهدأ للمبتدئ، والبرامج بمكافأة بتدفع حسب الخطورة. ابدأ VDP وانتقل.', time: 'يومين', links: [{ name: 'Intigriti', url: 'https://www.intigriti.com/' }, { name: 'YesWeHack', url: 'https://www.yeswehack.com/' }] },
         { title: 'تختار برنامج يناسب مستواك', desc: 'برنامج جديد، نطاق صغير، وقواعد واضحة أحسن من شركة ضخمة. واقرا الـ hacktivity: البلاغات المقبولة بتقولك إيه اللي بيتدفع فيه فعلًا.', time: 'أسبوع', links: [{ name: 'HackerOne Hacktivity', url: 'https://hackerone.com/hacktivity/overview' }] }
       ] },
       { title: 'تقرا الـ scope صح', note: '٩٠٪ من البلاغات المرفوضة سببها إن الباحث اختبر حاجة برّه النطاق أو خالف قاعدة.', steps: [
-        { title: 'in-scope وout-of-scope', desc: 'الأصول المسموحة (دومينات، APIs، تطبيقات)، واللي برّه. خد بالك من الـ wildcard: *.example.com مش معناها كل حاجة تحت الشركة.', time: 'يومين', links: [{ name: 'HackerOne — قواعد البرامج', url: 'https://www.hackerone.com/' }] },
+        { title: 'in-scope · out-of-scope', desc: 'الأصول المسموحة (دومينات، APIs، تطبيقات)، واللي برّه. خد بالك من الـ wildcard: *.example.com مش معناها كل حاجة تحت الشركة.', time: 'يومين', links: [{ name: 'HackerOne — قواعد البرامج', url: 'https://www.hackerone.com/' }] },
         { title: 'قيود الاختبار', desc: 'معدل الطلبات، أوقات الاختبار، حسابات تجريبية، وإمتى توقف وتتواصل. سجّل كل خطوة عشان تقدر تثبت إنك التزمت.', time: 'يومين', links: [{ name: 'OWASP WSTG', url: 'https://owasp.org/www-project-web-security-testing-guide/' }] }
       ] },
       { title: 'المنهجية والتقرير', note: 'الثغرة اللي مش قادر تشرحها مش ثغرة في نظر الشركة.', steps: [
-        { title: 'recon: اجمع قبل ما تختبر', desc: 'subdomains وendpoints وتقنيات ونسخ قديمة. Recon كويس = نص الشغل، وبيوفر عليك وقت في أصول محدش لمسها.', time: 'أسبوعين', links: [{ name: 'Bug Bounty Cheatsheet', url: 'https://github.com/EdOverflow/bugbounty-cheatsheet' }] },
+        { title: 'recon: اجمع قبل ما تختبر', desc: 'subdomains · endpoints وتقنيات ونسخ قديمة. Recon كويس = نص الشغل، وبيوفر عليك وقت في أصول محدش لمسها.', time: 'أسبوعين', links: [{ name: 'Bug Bounty Cheatsheet', url: 'https://github.com/EdOverflow/bugbounty-cheatsheet' }] },
         { title: 'أنواع الثغرات اللي بتتقبل', desc: 'IDOR، XSS، SSRF، access control، business logic. اتعلم كل نوع في lab الأول — PortSwigger Academy هي المكان.', time: 'شهر', links: [{ name: 'PortSwigger Web Security Academy', url: 'https://portswigger.net/web-security' }, { name: 'OWASP WSTG', url: 'https://owasp.org/www-project-web-security-testing-guide/' }] },
         { title: 'شكل التقرير', desc: 'عنوان واضح، ملخص، خطوات إعادة إنتاج، إثبات (screenshot أو curl)، الأثر على العمل، والإصلاح المقترح. تقرير واضح بيتقبل أسرع من ثغرة خطيرة مشروحة وحش.', time: 'أسبوع', links: [{ name: 'HackerOne — دليل الإفصاح', url: 'https://www.hackerone.com/terms/disclosure-guidelines' }] }
       ] },
@@ -15606,24 +15657,24 @@ https://api.example.com/v1
     name: 'المساهمة في مفتوح المصدر',
     en: 'Open Source Contribution',
     icon: 'net',
-    tagline: 'تلاقي مشروع يناسب مستواك، تختار issue، تعمل fork وPR، وتعدي الـ review — وتدخل المجتمع وتفضل فيه.',
-    level: 'بعد أساسيات Git وGitHub',
+    tagline: 'تلاقي مشروع يناسب مستواك، تختار issue، تعمل fork · PR، وتعدي الـ review — وتدخل المجتمع وتفضل فيه.',
+    level: 'بعد أساسيات Git · GitHub',
     duration: 'من شهر لـ ٣ شهور',
     tools: ['json', 'datetime', 'calculator'],
     templates: ['readme', 'project-plan', 'cv'],
     outline: ['الأساسيات', 'تختار مشروع', 'من issue لـ PR', 'الـ review', 'تدخل المجتمع'],
     phases: [
       { title: 'الأساسيات', note: 'قبل أي كود: تفهم إيه مفتوح المصدر، وإزاي المشروع بيشتغل، ومين بياخد القرار.', steps: [
-        { title: 'إيه مفتوح المصدر والرخص', desc: 'الكود متاح ومسموح تستخدمه وتعدله وتنشره حسب الرخصة (MIT وApache وGPL). اختار مشروع رخصته واضحة عشان تعرف حقوقك وواجباتك.', time: 'يومين', links: [{ name: 'Open Source Guides', url: 'https://opensource.guide/' }, { name: 'Choose a License', url: 'https://choosealicense.com/' }] },
-        { title: 'المشروع بيشتغل إزاي', desc: 'Issues للطلبات والأخطاء، Pull Requests للتغييرات، وmaintainers بيراجعوا ويقبلوا. اقرا README وCONTRIBUTING قبل أي حاجة — ده اللي بيفرق.', time: 'يومين', links: [{ name: 'GitHub Docs — المساهمة', url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-open-source' }] }
+        { title: 'إيه مفتوح المصدر والرخص', desc: 'الكود متاح ومسموح تستخدمه وتعدله وتنشره حسب الرخصة (MIT · Apache · GPL). اختار مشروع رخصته واضحة عشان تعرف حقوقك وواجباتك.', time: 'يومين', links: [{ name: 'Open Source Guides', url: 'https://opensource.guide/' }, { name: 'Choose a License', url: 'https://choosealicense.com/' }] },
+        { title: 'المشروع بيشتغل إزاي', desc: 'Issues للطلبات والأخطاء، Pull Requests للتغييرات، وmaintainers بيراجعوا ويقبلوا. اقرا README · CONTRIBUTING قبل أي حاجة — ده اللي بيفرق.', time: 'يومين', links: [{ name: 'GitHub Docs — المساهمة', url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-open-source' }] }
       ] },
       { title: 'تختار مشروع يناسب مستواك', note: 'اختيار المشروع الصح بيوفر عليك أسابيع إحباط.', steps: [
         { title: 'معايير الاختيار', desc: 'مشروع بتستخدمه فعلًا، حجم متوسط، فيه issues مفتوحة، وفيه ردود على المساهمين في آخر شهرين. المشروع المهجور = وقت ضايع مهما كان حلو.', time: 'أسبوع', links: [{ name: 'Open Source Guides — How to Contribute', url: 'https://opensource.guide/how-to-contribute/' }] },
-        { title: 'مواقع بتلاقي فيها issues للمبتدئين', desc: 'goodfirstissue.dev وup-for-grabs وcodetriage بيفلترولك issues مفتوحة للمبتدئين — بدل ما تدور في مشاريع ضخمة.', time: 'يوم', links: [{ name: 'Good First Issue', url: 'https://goodfirstissue.dev/' }, { name: 'Up For Grabs', url: 'https://up-for-grabs.net/' }, { name: 'CodeTriage', url: 'https://www.codetriage.com/' }] },
+        { title: 'مواقع بتلاقي فيها issues للمبتدئين', desc: 'goodfirstissue.dev · up-for-grabs · codetriage بيفلترولك issues مفتوحة للمبتدئين — بدل ما تدور في مشاريع ضخمة.', time: 'يوم', links: [{ name: 'Good First Issue', url: 'https://goodfirstissue.dev/' }, { name: 'Up For Grabs', url: 'https://up-for-grabs.net/' }, { name: 'CodeTriage', url: 'https://www.codetriage.com/' }] },
         { title: 'اقرا CONTRIBUTING وبيئة التطوير', desc: 'إزاي تشغل المشروع محليًا، أنهي branch، وإيه شكل الاختبارات. ده اللي بيمنع PR مرفوض من أول سطر.', time: 'يومين', links: [{ name: 'GitHub Docs — إيجاد طريقة للمساهمة', url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/finding-ways-to-contribute-to-open-source-on-github' }] }
       ] },
       { title: 'من issue لـ PR', note: 'الشغل التقني هنا بسيط. الصعوبة في الالتزام بقواعد المشروع.', steps: [
-        { title: 'fork وbranch', desc: 'اعمل fork للمستودع، وbranch باسم واضح، وخلي كل PR لتغيير واحد. متخلطش إصلاحين في PR واحد — ده بيأخر المراجعة.', time: 'يوم', links: [{ name: 'GitHub Docs — Creating a pull request', url: 'https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request' }] },
+        { title: 'fork · branch', desc: 'اعمل fork للمستودع، وbranch باسم واضح، وخلي كل PR لتغيير واحد. متخلطش إصلاحين في PR واحد — ده بيأخر المراجعة.', time: 'يوم', links: [{ name: 'GitHub Docs — Creating a pull request', url: 'https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request' }] },
         { title: 'اكتب الكود والاختبار', desc: 'اتبع ستايل المشروع (lint)، واكتب اختبار لو المشروع فيه اختبارات، وشغّل الاختبارات كلها قبل ما ترفع. متغيّرش حاجة مش طالبها الـ issue.', time: 'أسبوع', links: [{ name: 'first contributions — تمرين عملي', url: 'https://github.com/firstcontributions/first-contributions' }] },
         { title: 'commit message ووصف الـ PR', desc: 'الـ commit بيقول إيه اللي اتغير وليه. ووصف الـ PR بيشرح المشكلة، الحل، إزاي تجربه، ويربط الـ issue برقمه.', time: 'يومين', links: [{ name: 'How to Write a Git Commit Message', url: 'https://cbea.ms/git-commit/' }, { name: 'Conventional Commits', url: 'https://www.conventionalcommits.org/' }] }
       ] },
@@ -15633,7 +15684,7 @@ https://api.example.com/v1
         { title: 'لما الـ maintainer يتأخر', desc: 'من حقهم يكونوا مشغولين. استنى أسبوع، وبعدها تعليق مهذب، ومتفتحش PR تاني لنفس الحاجة — ده بيضايق.', time: 'مستمر', links: [{ name: 'Open Source Guides', url: 'https://opensource.guide/' }] }
       ] },
       { title: 'تدخل المجتمع', note: 'المساهمة مش كود بس، والاستمرار هو اللي بيبني السمعة.', steps: [
-        { title: 'المجتمع مش بس كود', desc: 'Discussions وissues وتوثيق وترجمة كلها مساهمات. ابدأ بحاجة صغيرة وكررها — الناس بتفتكر اللي بييجي كل أسبوع.', time: 'مستمر', links: [{ name: 'GitHub Docs — المساهمة', url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-open-source' }] },
+        { title: 'المجتمع مش بس كود', desc: 'Discussions · issues وتوثيق وترجمة كلها مساهمات. ابدأ بحاجة صغيرة وكررها — الناس بتفتكر اللي بييجي كل أسبوع.', time: 'مستمر', links: [{ name: 'GitHub Docs — المساهمة', url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-open-source' }] },
         { title: 'إزاي تفضل مساهم', desc: 'اختار ٢-٣ مشاريع وكمّل فيهم بدل ما تنط من مشروع لمشروع. العلاقات والثقة بتتبني بالتكرار، والفرص بتيجي من جوه المجتمع.', time: 'مستمر', links: [{ name: 'Hacktoberfest', url: 'https://hacktoberfest.com/' }] }
       ] }
     ],
@@ -15826,6 +15877,367 @@ https://api.example.com/v1
     books: [
       { title: 'AI Engineering', author: 'Chip Huyen', url: 'https://www.oreilly.com/library/view/ai-engineering/9781098166298/', note: 'بناء تطبيقات فوق موديلات جاهزة: التقييم، RAG، والكلفة والأداء. مدفوع.', free: false },
       { title: 'AI-Powered Search', author: 'Trey Grainger, Doug Turnbull & Max Irwin', url: 'https://www.manning.com/books/ai-powered-search', note: 'البحث الذكي من الداخل: embeddings، ترتيب النتائج، وRAG — مدفوع، ومتقدم.', free: false }
+    ]
+  });
+
+
+  /* ============================================================
+     ١٠٣) لينكدإن — مسار البروفايل والشبكة والوصول للشغل
+     ============================================================ */
+
+  NEWFIELD({
+    id: 'linkedin',
+    name: 'لينكدإن',
+    en: 'LinkedIn',
+    icon: 'briefcase',
+    tagline: 'مسار لينكدإن كامل: بروفايل بيجيب شغل، شبكة حقيقية، رسايل محترمة، والتقديم للوظائف والفريلانس منه.',
+    level: 'من الصفر',
+    duration: 'من شهر لـ شهرين',
+    tools: ['json', 'datetime', 'percentage'],
+    templates: ['cv', 'project-plan', 'weekly-report'],
+    outline: ['قبل الحساب', 'البروفايل', 'الشبكة', 'الوصول للشغل', 'الفريلانس', 'المشروع'],
+    phases: [
+      { title: 'قبل ما تعمل حساب', note: 'لينكدإن مش سيرة ذاتية على النت. هو محرك بحث بيرتّب الناس على حسب كلمات مفتاحية ومصداقية.', steps: [
+        { title: 'حدد هدفك من المنصة', desc: 'شغل أول، تدريب، فريلانس، ولا بناء سمعة في مجالك؟ الهدف بيحدد العنوان والمحتوى. حساب بلا هدف بيبقى نسخة مكررة من CV.', time: '٣ أيام', links: [{ name: 'LinkedIn Help — Create a good profile', url: 'https://www.linkedin.com/help/linkedin/answer/a554351' }] },
+        { title: 'الصورة والاسم والعنوان (headline)', desc: 'صورة واضحة بخلفية بسيطة، اسمك الحقيقي، وعنوان مكتوب بلغة اللي بتدور عليه: «Frontend Developer · React» أوضح من «طالب هندسة».', time: '٤ أيام', links: [{ name: 'LinkedIn — How to Create an Effective Profile', url: 'https://www.linkedin.com/business/talent/blog/product-tips/how-to-create-an-effective-linkedin-profile' }] }
+      ] },
+      { title: 'البروفايل', note: 'البروفايل اللي بيحكي قصة بيجيب اتصالات أسرع من اللي بيعدّد مهارات.', steps: [
+        { title: 'About: ٤ أسطر تبيعك', desc: 'مين أنت، بتعمل إيه، أهم حاجة عملتها، وبتدور على إيه. اكتب بالمصري البسيط أو الإنجليزي، بس بلا حشو وبلا كلام عن «الشغف».', time: 'أسبوع', links: [{ name: 'MIT — Build your LinkedIn profile', url: 'https://capd.mit.edu/resources/linkedin/' }] },
+        { title: 'الخبرة والتعليم والمهارات', desc: 'لكل مشروع: شو عملت، بإيه، والنتيجة برقم. والمهارات تبقى اللي فعلًا تقدر تتكلم فيها لو حد سألك.', time: 'أسبوع', links: [{ name: 'UC Berkeley — LinkedIn Basics', url: 'https://www.ischool.berkeley.edu/careers/guides/linkedin' }, { name: 'Binghamton — Profile checklist', url: 'https://careertools.binghamton.edu/resources/linkedin-profile-checklists/' }] },
+        { title: 'التوصيات والنشاط', desc: 'اطلب توصية من واحد اشتغلت معاه (زميل، عميل، دكتور) وقوله يكتب عن حاجة محددة. وحافظ على نشاط بسيط أسبوعي.', time: 'مستمر', links: [{ name: 'LinkedIn Pulse — Top Content', url: 'https://www.linkedin.com/pulse/topics/home/' }] }
+      ] },
+      { title: 'الشبكة', note: 'الشبكة مش عدد. ٢٠٠ شخص صح أنفع من ٣٠٠٠ عشوائي.', steps: [
+        { title: 'مين تضيف وإزاي', desc: 'أضف اللي اشتغلت/اتعلمت معاهم، وناس في مجالك بتكتب حاجة مفيدة. متبعتش طلب لمديرين شركات عشوائي.', time: 'أسبوعين', links: [{ name: 'LinkedIn Help — Profile', url: 'https://www.linkedin.com/help/linkedin/answer/a554351' }] },
+        { title: 'رسالة تواصل محترمة', desc: '٣ أسطر: مين أنت، ليه بتكلمه، وطلب واضح واحد. «أنا معجب بشغلك» مش طلب. الرد بعد أسبوع تذكير واحد بس.', time: 'أسبوع', links: [{ name: 'UK National Careers — Stand out on LinkedIn', url: 'https://nationalcareers.service.gov.uk/careers-advice/create-a-linkedin-profile/' }] },
+        { title: 'المحتوى والتفاعل', desc: 'بوست كل أسبوعين عن حاجة عملتها (مشروع، مشكلة وحل). والتفاعل الحقيقي على بوستات مجالك بيجيب ظهور أكتر من الإعجاب.', time: 'مستمر', links: [{ name: 'LinkedIn Pulse — Top Content', url: 'https://www.linkedin.com/pulse/topics/home/' }] }
+      ] },
+      { title: 'الوصول للشغل', note: 'التقديم لوحده نادرًا ما بيشتغل. اللي بيشتغل: بروفايل واضح + ناس تعرفك.', steps: [
+        { title: 'Open to Work والبحث', desc: 'فعّل Open to Work للباحثين عن عمل (أو خليه للمعلنين بس لو مرتبط بشغل حالي)، واستخدم فلاتر الوظائف بالمدينة والخبرة.', time: '٣ أيام', links: [{ name: 'LinkedIn Help — Open to Work', url: 'https://www.linkedin.com/help/linkedin/answer/a507508' }] },
+        { title: 'التقديم والتتبع', desc: 'قدّم على ١٠ وظائف مناسبة بعناية أحسن من ١٠٠ عشوائي. سجّل في شيت: الشركة، التاريخ، الحالة، ومين كلمته.', time: 'مستمر', links: [{ name: 'LinkedIn Learning', url: 'https://www.linkedin.com/learning/' }] },
+        { title: 'الرسايل والمقابلة', desc: 'بعد التقديم، رسالة قصيرة لمسؤول التوظيف أو لشخص جوه الشركة. وقبل المقابلة: اقرا الشركة وأسئلتها المتوقعة.', time: 'مستمر', links: [{ name: 'MIT — LinkedIn profile & job search', url: 'https://capd.mit.edu/resources/linkedin/' }] }
+      ] },
+      { title: 'الفريلانس', note: 'لينكدإن بيجيب عملاء لما البروفايل بيبقى عرض خدمة واضح.', steps: [
+        { title: 'عرض الخدمة', desc: 'اكتب في العنوان والـ About إيه اللي بتعمله لمين: «أبني صفحات هبوط سريعة بـ React». العميل بيدور على حل مش على مسمى وظيفي.', time: 'أسبوع', links: [{ name: 'مستقل', url: 'https://mostaql.com/' }] },
+        { title: 'من اتصال لعميل', desc: 'لما حد يسأل، رد بسرعة، اسأل ٣ أسئلة عن المشروع، وابعت عرض سعر مكتوب بنطاق ومواعيد. وبعد التسليم اطلب توصية على لينكدإن.', time: 'أسبوعين', links: [{ name: 'أكاديمية حسوب', url: 'https://academy.hsoub.com/' }, { name: 'مستقل', url: 'https://mostaql.com/' }] }
+      ] },
+      { title: 'المشروع + الامتحان', note: 'المسار بيقفل ببروفايل كامل وخطة ٣٠ يوم وامتحان المجال.', steps: [
+        { title: 'بروفايل كامل + خطة ٣٠ يوم', desc: 'بروفايل بصورة وعنوان وAbout وخبرات ومهارات وتوصية واحدة على الأقل، وخطة مكتوبة: كل أسبوع كام اتصال وكام بوست وكام تقديم.', time: 'شهر', links: [{ name: 'Binghamton — Profile checklist', url: 'https://careertools.binghamton.edu/resources/linkedin-profile-checklists/' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'كورس إتقان LinkedIn لتحقيق النجاح المهني', provider: 'Almentor', url: 'https://www.almentor.net/courses/Mastering-LinkedIn-for-Professional-Success', price: 'راجع الموقع', cert: true, note: 'دورة عربية منظمة في لينكدإن للنجاح المهني. السعر على الصفحة وقت الفحص (ديسمبر ٢٠٢٦).', group: 'مدفوع · عربي' },
+      { name: 'بناء بروفايل LinkedIn — المنهج و١٩ درس', provider: 'من بيتي', url: 'https://mnbety.com/course/linkedin/', price: 'راجع الموقع', cert: false, note: 'منهج عربي في ١٩ درس لبناء بروفايل بيجيب شغل.', group: 'عربي' },
+      { name: 'دورة لينكد إن من الصفر للاحتراف', provider: 'Rouby Marketing', url: 'https://roubymarketing.com/course_details?id=4', price: 'مجاني', cert: false, note: 'دورة عربية مجانية في أساسيات لينكدإن والبروفايل.', group: 'مجاني · عربي' },
+      { name: 'LinkedIn personal branding foundation', provider: 'Excel Masters', url: 'https://excelmasters.io/courses/linkedin-personal-branding-foundation/', price: 'راجع الموقع', cert: false, note: 'أساسيات البراند الشخصي على لينكدإن — عربي.', group: 'عربي' },
+      { name: 'Create a good LinkedIn profile', provider: 'LinkedIn Help', url: 'https://www.linkedin.com/help/linkedin/answer/a554351', price: 'مجاني', cert: false, note: 'الدليل الرسمي من لينكدإن نفسه: إيه اللي المنصة بتعتبره بروفايل كويس.', group: 'مجاني' },
+      { name: 'How to Create an Effective LinkedIn Profile', provider: 'LinkedIn Business Blog', url: 'https://www.linkedin.com/business/talent/blog/product-tips/how-to-create-an-effective-linkedin-profile', price: 'مجاني', cert: false, note: 'شرح من فريق لينكدإن لمسؤولي التوظيف: إيه اللي بيدوروا عليه فعلًا في البروفايل.', group: 'مجاني' },
+      { name: 'LinkedIn Basics', provider: 'UC Berkeley iSchool', url: 'https://www.ischool.berkeley.edu/careers/guides/linkedin', price: 'مجاني', cert: false, note: 'دليل جامعي مختصر وعملي لبناء بروفايل وشبكة.', group: 'مجاني' },
+      { name: 'Build your LinkedIn profile', provider: 'MIT Career Advising', url: 'https://capd.mit.edu/resources/linkedin/', price: 'مجاني', cert: false, note: 'دليل MIT لبروفايل الطلاب والخريجين الجدد — قريب جدًا من حالتك.', group: 'مجاني' }
+    ]
+  });
+
+
+  /* ============================================================
+     ١٠٤) Claude — استخدام كلود كأداة شغل
+     ============================================================ */
+
+  NEWFIELD({
+    id: 'claude',
+    name: 'كلود',
+    en: 'Claude',
+    icon: 'compass',
+    tagline: 'مسار استخدام Claude كأداة شغل حقيقية: المشاريع، الـArtifacts، الـMCP، كتابة البرومبت، والفرق بينه وبين باقي الموديلز.',
+    level: 'من الصفر',
+    duration: 'من شهر لـ شهرين',
+    tools: ['json', 'datetime', 'calculator'],
+    templates: ['context-doc', 'readme', 'weekly-report'],
+    outline: ['أول أسبوع', 'المشاريع والـArtifacts', 'البرومبت', 'MCP والأدوات', 'الحدود والمقارنة', 'المشروع'],
+    phases: [
+      { title: 'أول أسبوع مع Claude', note: 'قبل ما تتعلم «حيل»، افهم إيه اللي Claude بيعمله كويس وإيه اللي مش شغله.', steps: [
+        { title: 'إيه Claude وإيه اللي بيفرق', desc: 'مساعد ذكاء اصطناعي من Anthropic، قوي في النصوص الطويلة والتحليل والكود، وبيعرض مخرجات جاهزة في الـArtifacts. مش محرك بحث ومش بديل عن إنك تفهم شغلك.', time: '٣ أيام', links: [{ name: 'Claude', url: 'https://claude.com/' }, { name: 'Anthropic Engineering', url: 'https://www.anthropic.com/engineering' }] },
+        { title: 'الحساب والخطط', desc: 'النسخة المجانية كفاية للبداية. Pro بتفيد لو بتستخدمه يوميًا أو محتاج موديلات أقوى وحدود أعلى. اقرا الفروق من صفحة الأسعار الرسمية.', time: 'يومين', links: [{ name: 'Claude — Plans & pricing', url: 'https://claude.com/pricing' }, { name: 'Claude Help Center', url: 'https://support.claude.com/en/' }] },
+        { title: 'أول محادثة صح', desc: 'ابدأ بالسياق: مين أنت، إيه المطلوب، القيود، وشكل النتيجة اللي عايزها. وابدأ محادثة جديدة لكل موضوع جديد بدل ما تكمّل على محادثة قديمة.', time: '٣ أيام', links: [{ name: 'Claude Platform Docs', url: 'https://platform.claude.com/docs/en/home' }] }
+      ] },
+      { title: 'المشاريع والـArtifacts', note: 'ده اللي بيحوّل Claude من شات لمكان شغل.', steps: [
+        { title: 'Projects: سياق ثابت', desc: 'المشروع بيجمع ملفات وتعليمات ثابتة (أسلوبك، جمهورك، قواعدك) فمش بتعيد شرحها كل مرة. اعمل مشروع لكل مجال شغل عندك.', time: 'أسبوع', links: [{ name: 'Claude Help Center', url: 'https://support.claude.com/en/' }] },
+        { title: 'Artifacts: مخرجات جاهزة', desc: 'كود أو مستند أو صفحة بتظهر جنب المحادثة وتقدر تعدّلها وتصدّرها. مفيدة في الكتابة والكود والجداول.', time: 'أسبوع', links: [{ name: 'Claude', url: 'https://claude.com/' }] },
+        { title: 'استخدام يومي عملي', desc: 'تلخيص مستند طويل، تحويل نقاط لمقال، مراجعة كود، ترجمة مع الحفاظ على المصطلحات، وتحويل فكرة لخطة. اختار مهمة واحدة وكررها أسبوع.', time: 'أسبوعين', links: [{ name: 'Claude Academy', url: 'https://academy.claude.com/' }] }
+      ] },
+      { title: 'البرومبت', note: 'الفرق بين نتيجة عادية ونتيجة ممتازة غالبًا في صياغة الطلب.', steps: [
+        { title: 'بنية البرومبت', desc: 'الدور (اختبر كمحرر تقني)، المهمة، القيود (الطول، اللغة، الجمهور)، مثال واحد للشكل المطلوب، وشكل الخروج. القيود هي اللي بتفرق.', time: 'أسبوع', links: [{ name: 'Prompt engineering overview', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview' }] },
+        { title: 'التصحيح والتكرار', desc: 'لما الرد يبقى ضعيف، متعيدش نفس الطلب: قول إيه اللي ناقص بالظبط («الفقرة التانية عامة، اديني مثال برقم»). ودي أسرع من إعادة الصياغة من الأول.', time: 'مستمر', links: [{ name: 'Claude Academy — AI Fluency', url: 'https://www.anthropic.com/ai-fluency' }] }
+      ] },
+      { title: 'MCP والأدوات', note: 'MCP هو اللي بيخلي Claude يوصل لملفاتك وأدواتك بشكل منظم مش نسخ ولزق.', steps: [
+        { title: 'MCP إيه هو', desc: 'Model Context Protocol: بروتوكول مفتوح بيوصل الموديل بأدوات ومصادر بيانات (ملفات، داتابيز، خدمات) بطريقة موحدة.', time: 'أسبوع', links: [{ name: 'Model Context Protocol', url: 'https://modelcontextprotocol.io/' }] },
+        { title: 'توصيل أدواتك', desc: 'ابدأ بأداة واحدة (مجلد ملفات أو داتابيز صغيرة) وتأكد إن الصلاحيات محدودة — متوصلش حساب فيه بيانات حساسة قبل ما تفهم إيه اللي بيتبعت.', time: 'أسبوعين', links: [{ name: 'MCP Docs', url: 'https://modelcontextprotocol.io/' }] },
+        { title: 'Claude Code للكود', desc: 'أداة طرفية بتشتغل على مشروعك: تقرا ملفات وتعدّل وتشغّل اختبارات. ابدأ بمشروع صغير وراجع كل diff.', time: 'أسبوعين', links: [{ name: 'Claude Code Docs', url: 'https://code.claude.com/docs/en/overview' }, { name: 'Claude Code — Quickstart', url: 'https://code.claude.com/docs/en/quickstart' }] }
+      ] },
+      { title: 'الحدود والمقارنة', note: 'اختيار الموديل الصح جزء من المهارة، مش وفاء لماركة.', steps: [
+        { title: 'Claude وباقي الموديلز', desc: 'Claude قوي في النصوص الطويلة والتحليل والكود المنظم؛ موديلات تانية بتتفوق في حاجات زي الصور أو الأسعار. جرّب نفس المهمة على اتنين وقارن بنفسك.', time: 'أسبوع', links: [{ name: 'Anthropic Newsroom', url: 'https://www.anthropic.com/news' }] },
+        { title: 'الحدود والمخاطر', desc: 'بيخترع تفاصيل بثقة، ومبيضمنش أرقام أو مصادر. متحطش بيانات شخصية أو أسرار شغل، واتأكد من أي رقم أو مرجع قبل ما تستخدمه.', time: 'مستمر', links: [{ name: 'Claude Help Center', url: 'https://support.claude.com/en/' }] }
+      ] },
+      { title: 'المشروع + الامتحان', note: 'المسار بيقفل بمشروع شغل حقيقي وامتحان المجال.', steps: [
+        { title: 'مشروع: مساعد شغل شخصي', desc: 'Project فيه ملفاتك وقواعدك + ٣ برومبتات ثابتة لمهامك المتكررة (تلخيص، مراجعة، كتابة) + مخرج Artifact واحد جاهز تستخدمه فعلًا. ووثّق قبل/بعد بالوقت اللي وفرته.', time: 'شهر', links: [{ name: 'Claude Academy', url: 'https://academy.claude.com/' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'شرح Claude بالعربي — دليل من الصفر', provider: 'مُشَيِّد', url: 'https://moshid.com/guides/claude-mastery', price: 'مجاني', cert: false, note: 'دليل عربي مجاني في استخدام Claude من الأساسيات، مناسب كبداية سريعة.', group: 'مجاني · عربي' },
+      { name: 'كلود للمبتدئين', provider: 'مقياس', url: 'https://meqyas.ai/ar/courses/claude-beginners-guide', price: 'مجاني', cert: false, note: 'دورة عربية مجانية بالكامل في أساسيات كلود.', group: 'مجاني · عربي' },
+      { name: 'كورس Claude الشامل', provider: 'محمود مصري', url: 'https://mahmoudmasri.com/courses/claude', price: 'راجع الموقع', cert: false, note: 'كورس عربي شامل في Claude، السعر على الصفحة وقت الفحص (ديسمبر ٢٠٢٦).', group: 'عربي' },
+      { name: 'Claude Academy', provider: 'Anthropic', url: 'https://academy.claude.com/', price: 'مجاني', cert: true, note: 'أكاديمية Anthropic الرسمية — كورسات مجانية في الاستخدام والبناء، وبعضها بشهادة.', group: 'مجاني' },
+      { name: 'AI Fluency: Framework and foundations', provider: 'Claude Academy', url: 'https://www.anthropic.com/ai-fluency', price: 'مجاني', cert: true, note: 'كورس رسمي في أساسيات التعامل مع الـAI بشكل عام — مش Claude بس.', group: 'مجاني' },
+      { name: 'Claude Platform Docs', provider: 'Anthropic', url: 'https://platform.claude.com/docs/en/home', price: 'مجاني', cert: false, note: 'التوثيق الرسمي: القدرات والحدود والأسعار وأي إجابة قديمة لازم تتأكد منها هنا.', group: 'مجاني' },
+      { name: 'Model Context Protocol — Docs', provider: 'Anthropic / MCP', url: 'https://modelcontextprotocol.io/', price: 'مجاني', cert: false, note: 'المرجع الرسمي لـMCP: إزاي توصل الموديل بأدواتك ومصادر بياناتك.', group: 'مجاني' },
+      { name: 'Claude Code Docs', provider: 'Anthropic', url: 'https://code.claude.com/docs/en/overview', price: 'مجاني', cert: false, note: 'دليل Claude Code للكود من الطرفية، من التثبيت للـQuickstart.', group: 'مجاني' }
+    ],
+    books: [
+      { title: 'شرح كلود Claude بالعربي من الصفر للاحتراف', author: 'Future Designs', url: 'https://futuredesignsx.com/book/claude', note: 'كتاب عربي مجاني أونلاين في استخدام Claude — يقرا مجانًا على الموقع.', free: true }
+    ]
+  });
+
+
+  /* ============================================================
+     ١٠٥) الألمانية — مسار بمستويات CEFR
+     ============================================================ */
+
+  NEWFIELD({
+    id: 'german',
+    name: 'الألمانية',
+    en: 'German (A1–B1)',
+    icon: 'compass',
+    tagline: 'مسار ألماني من الصفر لحد B1: نطق، قواعد، محادثة، وامتحانات Goethe/telc — بمصادر مجانية بالعربي والألماني.',
+    level: 'من الصفر (A1)',
+    duration: 'من ٨ لـ ١٢ شهر',
+    tools: ['datetime', 'json', 'percentage'],
+    templates: ['study-plan', 'weekly-report', 'context-doc'],
+    outline: ['قبل ما تبدأ', 'A1', 'A2', 'B1', 'الامتحان', 'الخطة'],
+    phases: [
+      { title: 'قبل ما تبدأ', note: 'الألمانية مش صعبة أكتر من غيرها، بس ترتيب الجملة والقواعد مختلفة. أول شهرين بيحددوا إذا هتكمّل ولا لأ.', steps: [
+        { title: 'الأبجدية والنطق', desc: 'الحروف الزيادة (ä ö ü ß) وأصوات زي ch وsch. اتعلم النطق من أول يوم عشان متحفظش كلمات غلط وتضطر تعيدها.', time: 'أسبوعين', links: [{ name: 'DW — تعلّم الألمانية بالعربي', url: 'https://learngerman.dw.com/ar/overview' }] },
+        { title: 'خطة يومية واقعية', desc: '٢٠–٣٠ دقيقة يوميًا أحسن من ٣ ساعات يوم الجمعة. حدد: مفردات (Anki) + قاعدة + استماع قصير + جملة مكتوبة كل يوم.', time: 'أسبوع', links: [{ name: 'Anki — flashcards', url: 'https://apps.ankiweb.net/' }] }
+      ] },
+      { title: 'A1', note: 'المستوى ده بيخليك تعرّف بنفسك وتتعامل في مواقف بسيطة.', steps: [
+        { title: 'أساسيات: تحيات وتقديم نفسك', desc: 'Hallo، Ich heiße…، Ich komme aus…، الأرقام، الأيام، الوقت. اتكلم بصوت عالي من أول يوم.', time: 'شهر', links: [{ name: 'DW — Nicos Weg (بالعربي)', url: 'https://learngerman.dw.com/ar/nicos-weg/c-36519789' }] },
+        { title: 'القواعد: Artikel وترتيب الجملة', desc: 'der/die/das، والفعل في المكان التاني في الجملة (Verb an Position 2)، والأسئلة. دي أهم قاعدة في الألمانية كلها.', time: 'شهر', links: [{ name: 'Schubert-Verlag — تمارين A1', url: 'https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_uebungen_index.htm' }] },
+        { title: 'مفردات الحياة اليومية', desc: 'أكل، بيت، مواصلات، تسوّق. ٨٠٠–١٠٠٠ كلمة كفاية لـA1. راجعهم بكروت متكررة مش بقراءة القائمة.', time: 'شهر', links: [{ name: 'dict.cc — قاموس', url: 'https://dict.cc/' }, { name: 'Anki', url: 'https://apps.ankiweb.net/' }] }
+      ] },
+      { title: 'A2', note: 'هنا بتبدأ تتكلم في مواقف حقيقية: سوق، دكتور، سفر.', steps: [
+        { title: 'الماضي وPerfekt', desc: 'الماضي البسيط للمساعدين، وPerfekt للكلام اليومي (Ich habe… gemacht). من غيره مش هتقدر تحكي حاجة حصلت.', time: 'شهر', links: [{ name: 'DW — تعلّم الألمانية', url: 'https://learngerman.dw.com/en/overview' }] },
+        { title: 'Akkusativ وDativ', desc: 'تغيير أدوات التعريف حسب الحالة. اتعلمه بأمثلة جاهزة وحفظ جمل، مش بجدول قواعد بارد.', time: 'شهر', links: [{ name: 'Deutsch.info', url: 'https://deutsch.info/' }] },
+        { title: 'محادثات مواقف', desc: 'في السوق، عند الدكتور، في المحطة، في البنك. اكتب حوار ٦ أسطر لكل موقف واتكلمه بصوت عالي.', time: 'شهر', links: [{ name: 'DW — Nicos Weg', url: 'https://learngerman.dw.com/ar/nicos-weg/c-36519789' }] }
+      ] },
+      { title: 'B1', note: 'B1 هو المستوى اللي بيفتح شغل وتدريب في ألمانيا وأغلب الـAusbildung.', steps: [
+        { title: 'الجمل المركبة', desc: 'weil، dass، wenn، ob — وترتيب الفعل في آخر الجملة التابعة. ده اللي بيخلي كلامك طبيعي مش مقطّع.', time: 'شهرين', links: [{ name: 'DW — Learn German', url: 'https://learngerman.dw.com/en/overview' }] },
+        { title: 'الكتابة: إيميل رسمي', desc: 'إيميل تقديم أو استفسار: التحية، الطلب، الخاتمة. اكتب ٥ إيميلات حقيقية (تقديم تدريب مثلًا).', time: 'شهر', links: [{ name: 'Schubert-Verlag — تمارين', url: 'https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_uebungen_index.htm' }] },
+        { title: 'الاستماع اليومي', desc: 'أخبار DW بصوت بطيء (Langsam gesprochene Nachrichten) ١٠ دقايق يوميًا. الاستماع هو أضعف مهارة عند أغلب المتعلمين.', time: 'مستمر', links: [{ name: 'DW — Learn German', url: 'https://www.dw.com/en/learn-german/s-2469' }] }
+      ] },
+      { title: 'الامتحان', note: 'الشهادة مش لازم تكون هدف، بس الامتحان بيقيس مستواك بصدق.', steps: [
+        { title: 'امتحان B1 (Goethe / telc)', desc: '٤ أجزاء: قراءة، استماع، كتابة، كلام. جرّب نموذج كامل بالوقت قبل الامتحان الحقيقي بشهر، وسجّل أخطاءك.', time: 'شهر', links: [{ name: 'DW — تمارين ومستويات', url: 'https://learngerman.dw.com/en/overview' }, { name: 'Duolingo', url: 'https://www.duolingo.com/' }] }
+      ] },
+      { title: 'الخطة', note: 'المسار بيقفل بخطة مكتوبة وامتحان المجال.', steps: [
+        { title: 'خطة ٩٠ يوم + امتحان المجال', desc: 'اكتب خطة ٣ شهور: مستوى البداية، المصدر الأساسي، عدد الكلمات أسبوعيًا، وموعد امتحان تجريبي كل شهر. وابدأ التكلم مع حد حقيقي ولو أونلاين.', time: '٣ شهور', links: [{ name: 'Deutsch.info', url: 'https://deutsch.info/' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'تعلُّم الألمانية — DW بالعربي', provider: 'Deutsche Welle', url: 'https://learngerman.dw.com/ar/overview', price: 'مجاني', cert: false, note: 'أشهر مصدر مجاني عربي للألمانية: مستويات A1–C مع فيديوهات وتمارين.', group: 'مجاني · عربي' },
+      { name: 'Nicos Weg — كورس A1 بالعربي', provider: 'Deutsche Welle', url: 'https://learngerman.dw.com/ar/nicos-weg/c-36519789', price: 'مجاني', cert: false, note: 'كورس فيديو A1 كامل (قصة شاب في ألمانيا) بشرح عربي — أفضل بداية عملية.', group: 'مجاني · عربي' },
+      { name: 'Learn German — DW (بالإنجليزية)', provider: 'Deutsche Welle', url: 'https://learngerman.dw.com/en/overview', price: 'مجاني', cert: false, note: 'نفس المحتوى بالإنجليزي مع مستويات A1–C وتمارين قابلة للتحميل.', group: 'مجاني' },
+      { name: 'Deutsch.info', provider: 'Deutsch.info', url: 'https://deutsch.info/', price: 'مجاني', cert: false, note: 'موقع متعدد اللغات لتعلم الألمانية مجانًا، فيه شرح قواعد وتمارين.', group: 'مجاني' },
+      { name: 'تمارين A1 مجانية', provider: 'Schubert-Verlag', url: 'https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_uebungen_index.htm', price: 'مجاني', cert: false, note: 'تمارين قواعد A1 تفاعلية من ناشر كتب ألماني معروف.', group: 'مجاني' },
+      { name: 'DW Learn German — صفحة المستويات', provider: 'Deutsche Welle', url: 'https://www.dw.com/en/learn-german/s-2469', price: 'مجاني', cert: false, note: 'مدخل DW لكل الكورسات والمستويات، ومنه أخبار بطيئة للاستماع.', group: 'مجاني' },
+      { name: 'dict.cc', provider: 'dict.cc', url: 'https://dict.cc/', price: 'مجاني', cert: false, note: 'قاموس ألماني–إنجليزي بملايين المداخل وأمثلة استخدام — أسرع من الترجمة الآلية.', group: 'مجاني' },
+      { name: 'Anki', provider: 'Anki', url: 'https://apps.ankiweb.net/', price: 'مجاني', cert: false, note: 'برنامج كروت بتكرار متباعد (مجاني على الكمبيوتر وأندرويد) — الطريقة الأثبت لحفظ المفردات.', group: 'مجاني' }
+    ]
+  });
+
+
+  /* ============================================================
+     ١٠٦) الإسبانية — مسار بمستويات CEFR
+     ============================================================ */
+
+  NEWFIELD({
+    id: 'spanish',
+    name: 'الإسبانية',
+    en: 'Spanish (A1–B1)',
+    icon: 'compass',
+    tagline: 'مسار إسباني من الصفر لحد B1: نطق، أزمنة، محادثة، ومصادر عربية مجانية + شهادة DELE.',
+    level: 'من الصفر (A1)',
+    duration: 'من ٦ لـ ١٠ شهور',
+    tools: ['datetime', 'json', 'percentage'],
+    templates: ['study-plan', 'weekly-report', 'context-doc'],
+    outline: ['قبل ما تبدأ', 'A1', 'A2', 'B1', 'الامتحان', 'الخطة'],
+    phases: [
+      { title: 'قبل ما تبدأ', note: 'الإسبانية أسهل في النطق من الألمانية (بتتقرا زي ما بتتكتب تقريبًا)، والصعوبة الحقيقية في سرعة الكلام والأزمنة.', steps: [
+        { title: 'النطق والقواعد الأساسية للقراءة', desc: '٥ حروف متحركة ثابتة الصوت، وñ وll وrr. لو ظبطت النطق من الأول، هتفهم الإسباني أسرع بكتير.', time: 'أسبوعين', links: [{ name: 'Pepelen — الإسبانية من الصفر إلى A1', url: 'https://pepelen.com/courses/spanish-a1-ar' }] },
+        { title: 'خطة يومية + طريقة الحفظ', desc: '٢٠–٣٠ دقيقة يوميًا: مفردات بكروت، قاعدة واحدة، واستماع قصير. والأفعال هي مفتاح الإسبانية فابدأ بأشهر ٥٠ فعل.', time: 'أسبوع', links: [{ name: 'Fenek — دورة إسبانية بشرح عربي', url: 'https://getfenek.com/ar/es/' }] }
+      ] },
+      { title: 'A1', note: 'المستوى ده بيخليك تعرّف بنفسك وتتعامل في مواقف بسيطة.', steps: [
+        { title: 'أساسيات: تحيات وتقديم نفسك', desc: 'Hola، Me llamo…، Soy de…، الأرقام، الأيام، الوقت. والفرق بين ser وestar من أول يوم.', time: 'شهر', links: [{ name: 'Lingvoberry — دورة إسبانية مجانية بالعربي', url: 'https://lingvoberry.com/ar/spanish-course' }] },
+        { title: 'الأفعال في المضارع', desc: 'تصريف -ar و-er و-ir، والأفعال الشاذة الأساسية (tener، ir، hacer). من غير التصريف مش هتعرف تعمل جملة.', time: 'شهر', links: [{ name: 'SpanishDictionary — Learn Spanish', url: 'https://www.spanishdict.com/learn' }] },
+        { title: 'مفردات الحياة اليومية', desc: 'أكل، بيت، مواصلات، تسوّق، عيلة. ٨٠٠ كلمة كفاية لـA1 لو بتتراجع بكروت مش بقراءة قوائم.', time: 'شهر', links: [{ name: 'SpanishDictionary — قاموس', url: 'https://www.spanishdict.com/' }] }
+      ] },
+      { title: 'A2', note: 'هنا بتبدأ تحكي عن الماضي وتتعامل في مواقف حقيقية.', steps: [
+        { title: 'الماضي: pretérito vs imperfecto', desc: 'الاتنين ماضي، بس الأول لحدث خلص والتاني لوصف/عادة. ده أكبر فرق بيغلط فيه المتعلمين.', time: 'شهر', links: [{ name: 'CVC — Centro Virtual Cervantes', url: 'https://cvc.cervantes.es/' }] },
+        { title: 'المستقبل والخطط', desc: 'ir a + مصدر للخطط القريبة، والمستقبل البسيط للوعود. اكتب ٥ جمل عن خططك الأسبوع الجاي.', time: 'أسبوعين', links: [{ name: 'ver-taal — Ejercicios de español', url: 'https://www.ver-taal.com/' }] },
+        { title: 'محادثات مواقف', desc: 'مطعم، دكتور، محطة، سوق. اكتب حوار ٦ أسطر لكل موقف واتكلمه بصوت عالي — الكلام مش قراءة.', time: 'شهر', links: [{ name: 'todoELE — مواد وتمارين', url: 'https://www.todoele.net/' }] }
+      ] },
+      { title: 'B1', note: 'B1 هو المستوى اللي بيخليك تشتغل وتدرس بالإسبانية.', steps: [
+        { title: 'subjuntivo (صيغة الشك والرغبة)', desc: 'Quiero que…، Es importante que… الصيغة دي بتظهر في كل محادثة حقيقية، ولو مش فاهمها هتتلخبط.', time: 'شهر', links: [{ name: 'CVC — تمارين ومواد', url: 'https://cvc.cervantes.es/' }] },
+        { title: 'الاستماع اليومي', desc: 'بودكاست للمتعلمين ١٠ دقايق يوميًا + فيديو قصير بمستواك. السرعة هي العقبة، مش الكلمات.', time: 'مستمر', links: [{ name: 'ver-taal — Ejercicios', url: 'https://www.ver-taal.com/' }] },
+        { title: 'الكتابة: إيميل ومقال قصير', desc: 'إيميل رسمي (تقديم/استفسار) ومقال ١٢٠ كلمة عن موضوع تعرفه. وخلّي حد يصححلك أو استخدم أداة تصحيح.', time: 'شهر', links: [{ name: 'Instituto Cervantes', url: 'https://www.cervantes.es/' }] }
+      ] },
+      { title: 'الامتحان', note: 'شهادة DELE هي المعتمدة رسميًا من إسبانيا.', steps: [
+        { title: 'امتحان DELE B1', desc: '٤ أجزاء: قراءة، استماع، كتابة، كلام. جرّب نموذج كامل بالوقت قبل الامتحان بشهر وسجّل أخطاءك.', time: 'شهر', links: [{ name: 'Instituto Cervantes — DELE', url: 'https://www.cervantes.es/' }, { name: 'Duolingo', url: 'https://www.duolingo.com/' }] }
+      ] },
+      { title: 'الخطة', note: 'المسار بيقفل بخطة مكتوبة وامتحان المجال.', steps: [
+        { title: 'خطة ٩٠ يوم + امتحان المجال', desc: 'خطة ٣ شهور: المستوى، المصدر الأساسي، عدد الكلمات أسبوعيًا، وموعد اختبار تجريبي كل شهر. والتكلم مع حد حقيقي أونلاين أسبوعيًا.', time: '٣ شهور', links: [{ name: 'مساقات — الإسبانية من الصفر إلى A1', url: 'https://msaaqat.com/courses/602-taalm-alasbany-mn-alsfr-almsto-a1' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'الإسبانية من الصفر إلى A1', provider: 'Pepelen', url: 'https://pepelen.com/courses/spanish-a1-ar', price: 'مجاني', cert: false, note: 'دورة عربية مجانية من الصفر لمستوى A1 — بداية منظمة.', group: 'مجاني · عربي' },
+      { name: 'تعلّم الإسبانية — دورة بشرح عربي', provider: 'Fenek', url: 'https://getfenek.com/ar/es/', price: 'مجاني', cert: false, note: 'دورة مجانية بشرح عربي لمستويات البداية.', group: 'مجاني · عربي' },
+      { name: 'دورة لغة إسبانية مجانية A0–C1', provider: 'Lingvoberry', url: 'https://lingvoberry.com/ar/spanish-course', price: 'مجاني', cert: true, note: 'مسار عربي مجاني من A0 لحد C1 — أشمل خيار عربي مجاني في القائمة.', group: 'مجاني · عربي' },
+      { name: 'الإسبانية من الصفر — المستوى A1', provider: 'مساقات', url: 'https://msaaqat.com/courses/602-taalm-alasbany-mn-alsfr-almsto-a1', price: 'راجع الموقع', cert: false, note: 'كورس عربي منظم على منصة مساقات، السعر على الصفحة وقت الفحص (ديسمبر ٢٠٢٦).', group: 'عربي' },
+      { name: 'دروس إسبانية داخل المتصفح', provider: 'Understood In Spanish', url: 'https://understoodin.com/learn/ar/', price: 'مجاني', cert: false, note: 'دروس عربية قصيرة تفاعلية داخل المتصفح — كويسة للتمرين السريع.', group: 'مجاني · عربي' },
+      { name: 'Instituto Cervantes', provider: 'Instituto Cervantes', url: 'https://www.cervantes.es/', price: 'مجاني', cert: false, note: 'الجهة الرسمية للغة الإسبانية: كورسات وامتحانات DELE ومعلومات الشهادات.', group: 'مجاني' },
+      { name: 'Centro Virtual Cervantes', provider: 'CVC', url: 'https://cvc.cervantes.es/', price: 'مجاني', cert: false, note: 'أرشيف ضخم مجاني: تمارين ومواد قراءة ومحادثة لكل المستويات.', group: 'مجاني' },
+      { name: 'Learn Spanish', provider: 'SpanishDictionary.com', url: 'https://www.spanishdict.com/learn', price: 'مجاني', cert: false, note: 'دروس منظمة + قاموس وأمثلة تصريف الأفعال في نفس المكان.', group: 'مجاني' }
+    ]
+  });
+
+
+  /* ============================================================
+     ١٠٧) أساسيات الكمبيوتر — من الصفر
+     ============================================================ */
+
+  NEWFIELD({
+    id: 'computerbasics',
+    name: 'أساسيات الكمبيوتر',
+    en: 'Computer Basics',
+    icon: 'wrench',
+    tagline: 'من إيه اللي جوه الجهاز، لويندوز والملفات والطرفية والإنترنت والحماية الأساسية — مسار كامل للي بيبدأ من الصفر.',
+    level: 'من الصفر — مش محتاج أي خلفية',
+    duration: 'من شهر لـ ٣ شهور',
+    tools: ['calculator', 'converter', 'datetime'],
+    templates: ['study-plan', 'meeting-notes', 'weekly-report'],
+    outline: ['جوه الجهاز', 'ويندوز', 'الملفات والنسخ', 'الطرفية', 'الإنترنت', 'الحماية', 'المشروع'],
+    phases: [
+      { title: 'جوه الجهاز', note: 'مش محتاج تصلّح جهاز، بس لازم تعرف كل قطعة بتعمل إيه عشان تفهم أي مشكلة أو مواصفة.', steps: [
+        { title: 'المكوّنات الأساسية', desc: 'المعالج (CPU) بينفّذ، الرام (RAM) شغل مؤقت، التخزين (SSD/HDD) بيحفظ، وكارت الشاشة بيرسم. الرام مش تخزين، وده أشهر لبس عند المبتدئين.', time: 'أسبوع', links: [{ name: 'GCFGlobal — Computer Basics', url: 'https://edu.gcfglobal.org/en/computerbasics/' }] },
+        { title: 'نظام التشغيل إيه', desc: 'البرنامج اللي بيدير الجهاز والملفات والبرامج (ويندوز/لينكس/ماك). من غيره الجهاز قطعة حديد.', time: '٣ أيام', links: [{ name: 'Microsoft — Windows help', url: 'https://support.microsoft.com/en-us/windows' }] },
+        { title: 'تقييم جهاز قبل ما تشتري', desc: '٨ جيجا رام الحد الأدنى للشغل العادي، وSSD بيفرق في السرعة أكتر من المعالج. واقرا المواصفات بالأرقام مش بالكلام التسويقي.', time: '٤ أيام', links: [{ name: 'How-To Geek', url: 'https://www.howtogeek.com/' }] }
+      ] },
+      { title: 'ويندوز', note: 'أغلب الأجهزة في مصر ويندوز، وإتقان أساسياته بيوفر وقت كل يوم.', steps: [
+        { title: 'سطح المكتب والإعدادات', desc: 'قائمة ابدأ، شريط المهام، الإعدادات (الشبكة، الصوت، الشاشة، الحساب). اتعلم تدوّر على أي إعداد بالبحث جوه الإعدادات.', time: 'أسبوع', links: [{ name: 'Windows Learning Center', url: 'https://www.microsoft.com/en-us/windows/learning-center' }, { name: 'مساقات — ويندوز للمبتدئين', url: 'https://msaaqat.com/courses/139-taalm-ntham-altshghyl-oyndoz' }] },
+        { title: 'الملفات والمجلدات', desc: 'المسار (C:\\Users\\اسمك\\Documents)، والامتدادات (.docx، .jpg، .exe). الفرق بين نسخ/قص/لصق و«اختصار» هو أول حاجة بتفرق.', time: 'أسبوع', links: [{ name: 'إنجاح — أساسيات ويندوز', url: 'https://courses.injah.net/course/windows-10/' }] },
+        { title: 'البرامج: تثبيت وإزالة', desc: 'نزّل من الموقع الرسمي بس، واتأكد من الامتداد .exe ومصدره. وإزالة البرنامج من الإعدادات مش بتمسح ملفاتك الشخصية.', time: '٤ أيام', links: [{ name: 'almentor — مقدمة أساسيات الحاسب', url: 'https://www.almentor.net/courses/Introduction-to-Computer-Essentials' }] }
+      ] },
+      { title: 'الملفات والنسخ', note: 'اللي بيتنظّم بيلاقي حاجته في ثانية، واللي عنده نسخة احتياطية مش بيخسر شغله.', steps: [
+        { title: 'تنظيم مجلداتك', desc: 'هيكل ثابت: مشاريع / صور / مستندات / تحميلات، وأسماء ملفات بتاريخ (2026-12-11-تقرير). ده بيوفر ساعات بحث.', time: 'أسبوع', links: [{ name: 'GCFGlobal — Computer Basics', url: 'https://edu.gcfglobal.org/en/computerbasics/' }] },
+        { title: 'نسخة احتياطية', desc: 'قاعدة ٣-٢-١: ٣ نسخ، على وسيطين مختلفين، واحدة بره الجهاز (سحابة أو هارد خارجي). جرّب استرجاع ملف بالفعل قبل ما تحتاجه.', time: 'أسبوع', links: [{ name: 'Microsoft Support', url: 'https://support.microsoft.com/en-us/windows' }] }
+      ] },
+      { title: 'الطرفية', note: 'الطرفية مش للمبرمجين بس. أوامر قليلة بتخليك أسرع في شغل كتير.', steps: [
+        { title: 'إيه هي الطرفية', desc: 'نافذة بتكتب فيها أوامر بدل ما تدوس. في ويندوز: PowerShell أو Windows Terminal. الأمر بيتنفّذ في «المجلد الحالي».', time: '٣ أيام', links: [{ name: 'Ubuntu — The Linux command line for beginners', url: 'https://ubuntu.com/tutorials/command-line-for-beginners' }] },
+        { title: 'أوامر أساسية', desc: 'cd للتنقل، dir/ls للعرض، mkdir لإنشاء مجلد، copy/cp للنقل. اتعلم ١٠ أوامر بس وابدأ تستخدمهم في شغلك اليومي.', time: 'أسبوعين', links: [{ name: 'Ubuntu — Command line tutorial', url: 'https://ubuntu.com/tutorials/command-line-for-beginners' }] },
+        { title: 'المسارات', desc: 'المسار المطلق (C:\\Users\\...) والنسبي (..\\صور). أغلب أخطاء «الملف مش موجود» سببها إنك في مجلد تاني.', time: 'أسبوع', links: [{ name: 'How-To Geek', url: 'https://www.howtogeek.com/' }] }
+      ] },
+      { title: 'الإنترنت', note: 'المتصفح هو أهم برنامج في الجهاز. استخدامه صح بيفرق في الأمان والسرعة.', steps: [
+        { title: 'المتصفح والبحث', desc: 'تبويبات، إشارات مرجعية، وتحميل. واتعلم البحث الصح: كلمات مفتاحية محددة + اسم الموقع. واكتب بسرعة: تدريب على Typing.com ١٠ دقايق يوميًا.', time: 'أسبوع', links: [{ name: 'Typing.com', url: 'https://www.typing.com/' }] },
+        { title: 'البريد والتحميل الآمن', desc: 'اتأكد من المرسل، ومتفتحش مرفقات متوقعة غريبة. ونزّل البرامج من موقعها الرسمي مش من روابط إعلانات.', time: 'أسبوع', links: [{ name: 'GCFGlobal — Computer Basics', url: 'https://edu.gcfglobal.org/en/computerbasics/' }] }
+      ] },
+      { title: 'الحماية', note: 'أغلب الاختراقات بتبدأ بكلمة سر ضعيفة أو رابط مضغوط، مش باختراق «هاكر محترف».', steps: [
+        { title: 'كلمات السر والمصادقة الثنائية', desc: 'كلمة سر طويلة مختلفة لكل حساب + مدير كلمات سر + مصادقة ثنائية (2FA) على الإيميل والأهم. ده بيحمي ٩٠٪ من الحالات.', time: 'أسبوع', links: [{ name: 'Microsoft Support', url: 'https://support.microsoft.com/en-us/windows' }] },
+        { title: 'الفيروسات والاحتيال', desc: 'علامات الاحتيال: استعجال، رابط غريب، طلب كود أو بيانات بنكية. ومتحمّلش «برنامج تسريع» أو «كراك» — أغلبهم برمجيات خبيثة.', time: 'أسبوع', links: [{ name: 'How-To Geek', url: 'https://www.howtogeek.com/' }] }
+      ] },
+      { title: 'المشروع + الامتحان', note: 'المسار بيقفل بمهمة عملية وامتحان المجال.', steps: [
+        { title: 'جهازك منظّم وآمن', desc: 'نظّف سطح المكتب وهيكل المجلدات، اعمل نسخة احتياطية فعلية، فعّل 2FA على إيميلك، ونفّذ ٥ أوامر طرفية على مجلد حقيقي — وصوّر قبل/بعد.', time: 'أسبوعين', links: [{ name: 'GCFGlobal — Computer Basics', url: 'https://edu.gcfglobal.org/en/computerbasics/' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'تعلم ويندوز للمبتدئين: من سطح المكتب للإعدادات', provider: 'مساقات', url: 'https://msaaqat.com/courses/139-taalm-ntham-altshghyl-oyndoz', price: 'راجع الموقع', cert: false, note: 'كورس عربي منظم في ويندوز للمبتدئين، السعر على الصفحة وقت الفحص (ديسمبر ٢٠٢٦).', group: 'عربي' },
+      { name: 'مقدمة إلى أساسيات جهاز الحاسب الآلي', provider: 'almentor', url: 'https://www.almentor.net/courses/Introduction-to-Computer-Essentials', price: 'راجع الموقع', cert: true, note: 'دورة عربية في أساسيات الحاسب من منصة almentor.', group: 'عربي' },
+      { name: 'كورس كمبيوتر مجاني للمبتدئين (كمبيوتر وإنترنت)', provider: 'معارف · Nology', url: 'https://www.m3aarf.com/certificate/116/%D9%83%D9%88%D8%B1%D8%B3-%D8%AA%D8%B9%D9%84%D9%85-%D8%A7%D8%B3%D8%A7%D8%B3%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-%D9%88%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%B1%D9%86%D8%AA-%D9%84%D9%84%D9%85%D8%A8%D8%AA%D8%AF%D8%A6%D9%8A%D9%86-%D8%B4%D8%B1%D8%AD-%D8%B9%D8%B1%D8%A8%D9%89-video', price: 'مجاني', cert: true, note: 'كورس عربي مجاني في الكمبيوتر والإنترنت للمبتدئين، بشهادة من المنصة.', group: 'مجاني · عربي' },
+      { name: 'أساسيات ويندوز 10', provider: 'منصة إنجاح', url: 'https://courses.injah.net/course/windows-10/', price: 'مجاني', cert: false, note: 'كورس عربي مجاني في أساسيات ويندوز خطوة بخطوة.', group: 'مجاني · عربي' },
+      { name: 'كورس Windows', provider: 'TeraCourses', url: 'https://teracourses.com/en/course/microsoft-windows-course1', price: 'راجع الموقع', cert: false, note: 'كورس ويندوز بالعربي على منصة TeraCourses.', group: 'عربي' },
+      { name: 'Computer Basics', provider: 'GCFGlobal (LearnFree)', url: 'https://edu.gcfglobal.org/en/computerbasics/', price: 'مجاني', cert: false, note: 'أشهر كورس مجاني عالمي لأساسيات الكمبيوتر: مكونات، ملفات، إنترنت، أمان — بدروس قصيرة.', group: 'مجاني' },
+      { name: 'Windows help and learning', provider: 'Microsoft', url: 'https://support.microsoft.com/en-us/windows', price: 'مجاني', cert: false, note: 'الدعم الرسمي لويندوز: أي إعداد أو مشكلة، الحل من مايكروسوفت نفسها.', group: 'مجاني' },
+      { name: 'The Linux command line for beginners', provider: 'Ubuntu', url: 'https://ubuntu.com/tutorials/command-line-for-beginners', price: 'مجاني', cert: false, note: 'مدخل رسمي للطرفية والأوامر — نفس المفاهيم تنفع في PowerShell.', group: 'مجاني' }
+    ]
+  });
+
+
+  /* ============================================================
+     ١٠٨) اللهجات — كارت بيفتح مرجع الجداول مباشرة
+     المرجع نفسه في VOLTHUB_DATA.quickRefs (جداول dialects-*).
+     ============================================================ */
+
+  NEWFIELD({
+    id: 'dialects',
+    name: 'اللهجات',
+    en: 'Arabic Dialects',
+    icon: 'pen',
+    go: '#/quickrefs',
+    goLabel: 'افتح جداول المقارنة ←',
+    tagline: 'مرجع مقارنة اللهجات العربية: نفس الكلمة والمعنى في اللهجات التسعة جانب بعض — جداول بتفتحها وقت الحاجة.',
+    level: 'مرجع — مش مسار تعليمي',
+    duration: 'مرجع سريع',
+    tools: ['json'],
+    templates: ['context-doc'],
+    outline: ['جداول المقارنة'],
+    phases: []
+  });
+
+  /* ============================================================
+     ١٠٩) الإنجليزي — مسار بمستويات CEFR (جوه «اللغات»)
+     ============================================================ */
+
+  NEWFIELD({
+    id: 'english',
+    name: 'الإنجليزي',
+    en: 'English (A1–B2)',
+    icon: 'compass',
+    tagline: 'مسار إنجليزي من الصفر لحد B2: قواعد ومفردات واستماع وكلام، وبعدها IELTS/TOEFL — بمصادر مجانية موثوقة.',
+    level: 'من الصفر (A1)',
+    duration: 'من ٨ لـ ١٤ شهر',
+    tools: ['datetime', 'json', 'percentage'],
+    templates: ['study-plan', 'weekly-report', 'context-doc'],
+    outline: ['قبل ما تبدأ', 'A1–A2', 'B1', 'B2', 'الامتحان', 'الخطة'],
+    phases: [
+      { title: 'قبل ما تبدأ', note: 'الإنجليزي مش «مستوى واحد»: حدد أنت فين بدقة قبل ما تختار المصدر، وإلا هتلف سنة في مكانك.', steps: [
+        { title: 'حدد مستواك (A1–C1)', desc: 'اختبر نفسك بامتحان تحديد مستوى مجاني، واكتب نتيجتك. التقدير الشخصي بيبقى أعلى من الحقيقة دايمًا.', time: '٣ أيام', links: [{ name: 'Perfect English Grammar — تمارين ومستويات', url: 'https://www.perfect-english-grammar.com/' }] },
+        { title: 'خطة يومية ٣٠ دقيقة', desc: '١٥ دقيقة استماع + ١٠ مفردات بكروت + ٥ دقايق كلام بصوت عالي. الاستمرار أهم من عدد الساعات.', time: 'أسبوع', links: [{ name: 'Anki', url: 'https://apps.ankiweb.net/' }] }
+      ] },
+      { title: 'A1–A2', note: 'الأساس: أزمنة بسيطة ومفردات يومية وقدرة تعرّف بنفسك.', steps: [
+        { title: 'القواعد الأساسية', desc: 'الأزمنة البسيطة (present/past/future)، والفرق بينهم، وترتيب السؤال. قاعدة واحدة كل أسبوع مع ٢٠ تمرين.', time: 'شهرين', links: [{ name: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/' }] },
+        { title: '٢٠٠٠ كلمة الأكثر استخدامًا', desc: 'ابدأ بقوائم التكرار العالي (أفعال، حروف جر، تعبيرات يومية) مش بكلمات نادرة من الأفلام.', time: 'شهرين', links: [{ name: 'Cambridge Dictionary', url: 'https://dictionary.cambridge.org/' }, { name: 'Anki', url: 'https://apps.ankiweb.net/' }] },
+        { title: 'استماع بمستواك', desc: 'دروس BBC Learning English القصيرة ١٠ دقايق يوميًا. اسمع مرة من غير نص ومرة بالنص.', time: 'مستمر', links: [{ name: 'BBC Learning English', url: 'https://www.bbc.co.uk/learningenglish' }] }
+      ] },
+      { title: 'B1', note: 'هنا بتبدأ تتكلم فعلًا مش بس تفهم.', steps: [
+        { title: 'الكلام اليومي', desc: 'سجّل نفسك دقيقة كل يوم عن موضوع بسيط، واسمعلها. الأخطاء اللي بتسمعها بنفسك بتختفي أسرع.', time: 'شهرين', links: [{ name: 'YouGlish — نطق في سياق حقيقي', url: 'https://youglish.com/' }] },
+        { title: 'الكتابة', desc: 'باراجراف ١٠٠ كلمة أسبوعيًا + إيميل رسمي كل أسبوعين. راجع بنفسك: فقرة واحدة فكرة واحدة.', time: 'شهر', links: [{ name: 'Purdue OWL — دليل الكتابة', url: 'https://owl.purdue.edu/owl/purdue_owl.html' }] },
+        { title: 'استماع حقيقي', desc: 'بودكاست للمتعلمين ثم محتوى أصلي بسرعة طبيعية. اسمع نفس المقطع مرتين بدل ما تفتح مقاطع جديدة.', time: 'مستمر', links: [{ name: 'BBC Learning English', url: 'https://www.bbc.co.uk/learningenglish' }] }
+      ] },
+      { title: 'B2', note: 'الطلاقة والكتابة الأكاديمية — المستوى اللي بيفتح شغل ودراسة.', steps: [
+        { title: 'مفردات متقدمة وcollocations', desc: 'اتعلم الكلمة مع الكلمة اللي بتيجي معاها (make a decision مش do a decision). ده اللي بيفرق بين B1 وB2.', time: 'شهرين', links: [{ name: 'Cambridge Dictionary', url: 'https://dictionary.cambridge.org/' }] },
+        { title: 'كتابة أكاديمية ومهنية', desc: 'مقال برأي، تقرير قصير، وإيميل عمل. استخدم قوالب Purdue OWL وعدّل عليها.', time: 'شهر', links: [{ name: 'Purdue OWL', url: 'https://owl.purdue.edu/owl/purdue_owl.html' }] }
+      ] },
+      { title: 'الامتحان', note: 'الشهادة مش شرط، بس الامتحان بيقيس مستواك بصدق.', steps: [
+        { title: 'IELTS أو TOEFL', desc: 'اختار حسب هدفك (دراسة/هجرة/شغل) واعرف الدرجة المطلوبة قبل ما تحجز. جرّب نموذج كامل بالوقت.', time: 'شهرين', links: [{ name: 'IELTS — الموقع الرسمي', url: 'https://ielts.org/' }, { name: 'TOEFL — الموقع الرسمي', url: 'https://www.ets.org/toefl.html' }] },
+        { title: 'النطق الواضح', desc: 'مش محتاج لهجة أمريكية؛ محتاج وضوح. ركّز على الحروف اللي بتخلط فيها (p/b, v/f, th).', time: 'مستمر', links: [{ name: 'YouGlish', url: 'https://youglish.com/' }] }
+      ] },
+      { title: 'الخطة', note: 'المسار بيقفل بخطة مكتوبة وامتحان المجال.', steps: [
+        { title: 'خطة ٩٠ يوم + امتحان المجال', desc: 'خطة ٣ شهور: مستواك، المصدر الأساسي، عدد الكلمات أسبوعيًا، وموعد اختبار تجريبي كل شهر. والكلام مع حد حقيقي أسبوعيًا.', time: '٣ شهور', links: [{ name: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/' }] }
+      ] }
+    ],
+    courses: [
+      { name: 'BBC Learning English', provider: 'BBC', url: 'https://www.bbc.co.uk/learningenglish', price: 'مجاني', cert: false, note: 'أشهر مصدر مجاني منظم: دروس قصيرة لكل المستويات + فيديوهات وأخبار.', group: 'مجاني' },
+      { name: 'Perfect English Grammar', provider: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/', price: 'مجاني', cert: false, note: 'شرح قواعد مرتب بالمستويات + تمارين تفاعلية لكل قاعدة.', group: 'مجاني' },
+      { name: 'Cambridge Dictionary', provider: 'Cambridge University Press', url: 'https://dictionary.cambridge.org/', price: 'مجاني', cert: false, note: 'قاموس بمستويات CEFR وأمثلة ونطق بريطاني وأمريكي — أفضل مرجع للمفردات.', group: 'مجاني' },
+      { name: 'YouGlish', provider: 'YouGlish', url: 'https://youglish.com/', price: 'مجاني', cert: false, note: 'بتسمع الكلمة في مئات الفيديوهات الحقيقية — أسرع طريقة تظبط النطق في سياق.', group: 'مجاني' },
+      { name: 'Purdue OWL', provider: 'Purdue University', url: 'https://owl.purdue.edu/owl/purdue_owl.html', price: 'مجاني', cert: false, note: 'المرجع الأشهر للكتابة الأكاديمية والإيميلات الرسمية بالإنجليزي.', group: 'مجاني' },
+      { name: 'IELTS — الموقع الرسمي', provider: 'IELTS', url: 'https://ielts.org/', price: 'مجاني', cert: false, note: 'معلومات الامتحان ونماذج وأماكن الحجز الرسمية.', group: 'مجاني' },
+      { name: 'TOEFL — الموقع الرسمي', provider: 'ETS', url: 'https://www.ets.org/toefl.html', price: 'مجاني', cert: false, note: 'تفاصيل امتحان TOEFL وموارده الرسمية.', group: 'مجاني' },
+      { name: 'Anki', provider: 'Anki', url: 'https://apps.ankiweb.net/', price: 'مجاني', cert: false, note: 'كروت بتكرار متباعد لحفظ المفردات — الطريقة الأثبت.', group: 'مجاني' }
     ]
   });
 
@@ -18420,7 +18832,105 @@ window.VOLTHUB_DATA.quickRefs = {
   refs: [
     { id: 'windows-shortcuts', kind: 'keys', title: 'أهم ٥٠ اختصار باستخدام زر Windows', sub: 'اختصارات النظام الأساسية اللي بتوفر وقت كل يوم.', cols: ['الاختصار', 'وظيفته'], rows: [["Win + D", "إظهار أو إخفاء سطح المكتب"], ["Win + E", "فتح مستكشف الملفات"], ["Win + I", "فتح الإعدادات"], ["Win + L", "قفل الكمبيوتر"], ["Win + R", "فتح نافذة Run"], ["Win + S", "فتح البحث في Windows"], ["Win + A", "فتح لوحة الإعدادات السريعة"], ["Win + X", "فتح قائمة الأدوات السريعة"], ["Win + Tab", "عرض النوافذ وأسطح المكتب"], ["Win + V", "فتح سجل الحافظة"], ["Win + .", "فتح لوحة الرموز التعبيرية"], ["Win + ;", "فتح لوحة الرموز التعبيرية"], ["Win + Shift + S", "تصوير جزء محدد من الشاشة"], ["Win + PrtScn", "التقاط صورة كاملة للشاشة"], ["Win + G", "فتح Xbox Game Bar"], ["Win + P", "اختيار طريقة عرض الشاشة"], ["Win + K", "الاتصال بشاشة أو جهاز لاسلكي"], ["Win + N", "فتح مركز الإشعارات والتقويم"], ["Win + W", "فتح Widgets"], ["Win + Q", "فتح البحث"], ["Win + H", "الكتابة بالصوت Voice Typing"], ["Win + Space", "تغيير لغة لوحة المفاتيح"], ["Win + Ctrl + Space", "العودة إلى الإدخال السابق"], ["Win + ←", "تثبيت النافذة يسار الشاشة"], ["Win + →", "تثبيت النافذة يمين الشاشة"], ["Win + ↑", "تكبير النافذة"], ["Win + ↓", "تصغير النافذة"], ["Win + Home", "تصغير جميع النوافذ ما عدا الحالية"], ["Win + Shift + ←", "نقل النافذة إلى الشاشة اليسرى"], ["Win + Shift + →", "نقل النافذة إلى الشاشة اليمنى"], ["Win + Ctrl + D", "إنشاء سطح مكتب افتراضي جديد"], ["Win + Ctrl + ←", "الانتقال إلى سطح المكتب السابق"], ["Win + Ctrl + →", "الانتقال إلى سطح المكتب التالي"], ["Win + Ctrl + F4", "إغلاق سطح المكتب الافتراضي الحالي"], ["Win + 1", "فتح التطبيق رقم 1 من شريط المهام"], ["Win + 2", "فتح التطبيق رقم 2 من شريط المهام"], ["Win + 3", "فتح التطبيق رقم 3 من شريط المهام"], ["Win + 4", "فتح التطبيق رقم 4 من شريط المهام"], ["Win + 5", "فتح التطبيق رقم 5 من شريط المهام"], ["Win + 6", "فتح التطبيق رقم 6 من شريط المهام"], ["Win + 7", "فتح التطبيق رقم 7 من شريط المهام"], ["Win + 8", "فتح التطبيق رقم 8 من شريط المهام"], ["Win + 9", "فتح التطبيق رقم 9 من شريط المهام"], ["Win + T", "التنقل بين التطبيقات على شريط المهام"], ["Win + B", "الانتقال إلى منطقة الإشعارات"], ["Win + M", "تصغير جميع النوافذ"], ["Win + Shift + M", "استعادة النوافذ المصغرة"], ["Win + U", "فتح إعدادات Accessibility"], ["Win + Pause", "فتح صفحة معلومات النظام"], ["Win + Ctrl + Enter", "تشغيل الراوي Narrator"]] },
     { id: 'win-winsat', kind: 'keys', title: 'تقييم أداء ويندوز — الأمر والدرجات', sub: 'الأمر بيرجع درجة تقييم لكل مكوّن: المعالج، والرام، والجرافيك، والهارد. الدرجات بتطلع من ١ لـ ٩.٩، والتقييم النهائي بيبقى على أضعف مكوّن.', cmd: 'get-ciminstance win32_winsat', cols: ['الدرجة', 'التقييم'], rows: [["4.0 – 5.9", "MODERATE"], ["6.0 – 7.4", "GOOD"], ["7.5 – 8.9", "HIGH PERFORMANCE"], ["9.0 – 9.9", "EXCELLENT"]] },
-    { id: 'boot-bios-keys', kind: 'brands', title: 'مفاتيح Boot Menu و BIOS / UEFI حسب البراند', sub: 'اضغط المفتاح أول ما الجهاز يبدأ التشغيل، قبل ما يفتح ويندوز.', cols: ['البراند', 'Boot Menu', 'BIOS / UEFI'], rows: [["Dell", "F12", "F2"], ["HP", "Esc ثم F9", "Esc ثم F10"], ["Lenovo", "F12 أو زرار Novo", "F1 أو F2 أو زرار Novo"], ["Lenovo ThinkPad", "F12", "F1"], ["Acer", "F12 (لازم تفعّلها من الـ BIOS الأول)", "F2"], ["ASUS", "Esc", "F2"], ["Samsung", "F10 (أو Esc في بعض الموديلات)", "F2"], ["Microsoft Surface", "اضغط مطوّل على Volume Down مع زرار الباور", "اضغط مطوّل على Volume Up + Power"], ["MSI", "F11", "Del"], ["Gigabyte", "F12", "Del"], ["Toshiba", "F12", "F2 أو Esc"], ["Sony VAIO", "F11", "F2"], ["Fujitsu", "F12", "F2"], ["Huawei", "F12", "F2"], ["Xiaomi", "F12", "F2"]] }
+    { id: 'boot-bios-keys', kind: 'brands', title: 'مفاتيح Boot Menu و BIOS / UEFI حسب البراند', sub: 'اضغط المفتاح أول ما الجهاز يبدأ التشغيل، قبل ما يفتح ويندوز.', cols: ['البراند', 'Boot Menu', 'BIOS / UEFI'], rows: [["Dell", "F12", "F2"], ["HP", "Esc ثم F9", "Esc ثم F10"], ["Lenovo", "F12 أو زرار Novo", "F1 أو F2 أو زرار Novo"], ["Lenovo ThinkPad", "F12", "F1"], ["Acer", "F12 (لازم تفعّلها من الـ BIOS الأول)", "F2"], ["ASUS", "Esc", "F2"], ["Samsung", "F10 (أو Esc في بعض الموديلات)", "F2"], ["Microsoft Surface", "اضغط مطوّل على Volume Down مع زرار الباور", "اضغط مطوّل على Volume Up + Power"], ["MSI", "F11", "Del"], ["Gigabyte", "F12", "Del"], ["Toshiba", "F12", "F2 أو Esc"], ["Sony VAIO", "F11", "F2"], ["Fujitsu", "F12", "F2"], ["Huawei", "F12", "F2"], ["Xiaomi", "F12", "F2"]] },
+      {
+        id: 'dialects-how-to',
+        kind: 'keys',
+        title: 'إزاي تقرا الجداول دي',
+        sub: 'كل صف فيه كلمة لهجة واحدة ومعناها. الخلايا اللي مش موجودة معناها إني لسه ما لقيتلهاش مصدر موثوق — ومش هحط كلمة بالتخمين.',
+        cols: ['الحاجة', 'إزاي تستخدمها'],
+        rows: [
+          ['لو عايز تفهم حد', 'دوّر على الكلمة اللي سمعتها في الجدول وشوف معناها'],
+          ['لو عايز تتكلم', 'خد كلمة اللهجة اللي بتتكلم مع أهلها، ومتخلطش لهجتين في جملة'],
+          ['لو الكلمة مش موجودة', 'مش متأكد منها بمصدر — استخدم الفصحى أو اسأل أهل اللهجة'],
+          ['الفصحى فين', 'الفصحى هي العمود المشترك اللي بيرجعله أي كلمة']
+        ]
+      },
+      {
+        id: 'dialects-now',
+        kind: 'keys',
+        title: '«دلوقتي» في اللهجات',
+        sub: 'نفس المعنى (الوقت الحالي) بكلمات مختلفة تمامًا من لهجة للتانية.',
+        cols: ['اللهجة', 'الكلمة'],
+        rows: [
+          ['مصري', 'دلوقتي'],
+          ['شامي (لبناني/فلسطيني/سوري)', 'هلق'],
+          ['خليجي', 'الحين'],
+          ['عراقي', 'هسه'],
+          ['مغربي', 'دابا']
+        ]
+      },
+      {
+        id: 'dialects-why',
+        kind: 'keys',
+        title: '«ليه؟» في اللهجات',
+        sub: 'أداة السؤال عن السبب — من أسرع الحاجات اللي بتفضح لهجة المتكلم.',
+        cols: ['اللهجة', 'الكلمة'],
+        rows: [
+          ['مصري', 'ليه'],
+          ['شامي', 'ليش'],
+          ['خليجي', 'ليش'],
+          ['مغربي', 'علاش'],
+          ['تونسي', 'علاش'],
+          ['حجازي (السعودية الغربية)', 'ليه']
+        ]
+      },
+      {
+        id: 'dialects-where',
+        kind: 'keys',
+        title: '«فين؟» في اللهجات',
+        sub: 'السؤال عن المكان: فين / وين.',
+        cols: ['اللهجة', 'الكلمة'],
+        rows: [
+          ['مصري', 'فين'],
+          ['شامي', 'وين'],
+          ['عراقي', 'وين'],
+          ['مغربي', 'فين'],
+          ['تونسي', 'فين'],
+          ['تونسي (بديل)', 'وين']
+        ]
+      },
+      {
+        id: 'dialects-how',
+        kind: 'keys',
+        title: '«إزاي؟» في اللهجات',
+        sub: 'أداة السؤال عن الطريقة: شلون / كيف / كيفاش.',
+        cols: ['اللهجة', 'الكلمة'],
+        rows: [
+          ['شامي', 'شلون'],
+          ['عراقي', 'شلون'],
+          ['خليجي', 'شلون'],
+          ['شامي (بديل)', 'كيف'],
+          ['مغربي', 'كيف'],
+          ['تونسي', 'كيفاش'],
+          ['حجازي', 'كيف']
+        ]
+      },
+      {
+        id: 'dialects-from-where',
+        kind: 'keys',
+        title: '«منين؟» في اللهجات',
+        sub: 'السؤال عن المصدر أو الأصل.',
+        cols: ['اللهجة', 'الكلمة'],
+        rows: [
+          ['مصري', 'منين'],
+          ['شامي', 'منين'],
+          ['عراقي', 'منين'],
+          ['مغربي', 'منين'],
+          ['تونسي', 'منين']
+        ]
+      },
+      {
+        id: 'dialects-who',
+        kind: 'keys',
+        title: '«مين؟» في اللهجات',
+        sub: 'أداة السؤال عن الشخص.',
+        cols: ['اللهجة', 'الكلمة'],
+        rows: [
+          ['مغربي', 'شكون'],
+          ['تونسي', 'شكون']
+        ]
+      }
   ]
 };
 
@@ -22375,7 +22885,7 @@ window.VOLTHUB_DATA.library = {
     st.order = pi * 100 + si;
   });
   f.phases.push(ph);
-  f.duration = '٤ مراحل · ١٤ خطوة';
+  f.duration = '٥ مراحل · ١٧ خطوة';
 })();
 
 

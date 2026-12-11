@@ -162,7 +162,14 @@
   const CATEGORIES = [
     { id: 'tech', en: 'Technology', name: 'البرمجة والتقنية', icon: 'code',
       desc: 'كل حاجة ليها علاقة بالبرمجة: مسارات كاملة، لغات، أمن، شبكات، ذكاء اصطناعي، ومصادر مفتوحة.',
-      fields: ['programming', 'algs', 'mobile', 'langs', 'backend', 'laravel', 'nextjs', 'apidesign', 'sysdesign', 'devops', 'opensource', 'cyber', 'bugbounty', 'os', 'networks', 'ai', 'ml', 'data', 'automation', 'ctf', 'vibe', 'seo', 'prompt', 'aidev'] },
+      fields: ['computerbasics', 'programming', 'algs', 'langs', 'mobile', 'backend', 'nextjs', 'laravel', 'apidesign', 'sysdesign', 'devops', 'opensource', 'cyber', 'bugbounty', 'networks', 'os', 'ctf', 'ai', 'ml', 'data', 'prompt', 'claude', 'aidev', 'automation', 'seo', 'vibe'],
+      groups: [
+        { id: 'basics', label: 'الأساسيات', fields: ['computerbasics', 'programming', 'algs', 'langs', 'mobile'] },
+        { id: 'web', label: 'الويب والباك إند', fields: ['backend', 'nextjs', 'laravel', 'apidesign', 'sysdesign', 'devops', 'opensource'] },
+        { id: 'security', label: 'الأمن', fields: ['cyber', 'bugbounty', 'networks', 'os', 'ctf'] },
+        { id: 'aidata', label: 'الذكاء الاصطناعي والبيانات', fields: ['ai', 'ml', 'data', 'prompt', 'claude', 'aidev', 'automation'] },
+        { id: 'toolswork', label: 'أدوات وشغل', fields: ['seo', 'vibe'] }
+      ] },
     { id: 'trades', en: 'Trades', name: 'المهن والحرف', icon: 'briefcase',
       desc: 'مهن وحرف: الهندسة (١٢ تخصص جوه مجال المهندس)، الطب (١٢ تخصص جوه مجال الدكتور)، قانون، طيران، خياطة، زراعة، سباكة، نجارة، تجارة، وظيفة، وتدريب لياقة وتغذية.',
       fields: ['engineer', 'doctor', 'law', 'teacher', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro'] },
@@ -171,7 +178,7 @@
       fields: ['graphic', 'uiux', 'photography', 'motion', 'editing', 'photoedit', 'drawing', 'art3d', 'music', 'writing'] },
     { id: 'study', en: 'Study & Work', name: 'الدراسة والشغل', icon: 'cap',
       desc: 'منهج البكالوريا مادة مادة، وبيزنس، وتسويق رقمي وريادة أعمال، ولغات، وشغل المكتب.',
-      fields: ['student', 'business', 'marketing', 'freelance', 'softskills', 'languages', 'office'] },
+      fields: ['student', 'business', 'marketing', 'freelance', 'softskills', 'languages', 'dialects', 'linkedin', 'office'] },
     { id: 'fun', en: 'Entertainment', name: 'الترفيه والهوايات', icon: 'gamepad',
       desc: 'ألعاب الفيديو، الأنمي والمانجا والمانهوا، الطبخ، وجيم وتمرين.',
       fields: ['games', 'anime', 'cooking', 'fitness', 'sport', 'skills'] },
@@ -249,12 +256,18 @@
           <p>${esc(cat.desc)} · ${fs.length} مجال</p>
           <div class="rule"></div>
         </div>
-        ${live.length ? `<div class="grid">${live.map(cardHTML).join('')}</div>` : ''}
-        ${soon.length ? `<div class="chips">${soon.map(f => `
-            <a class="chip" href="#/f/${f.id}/tools">
-              <span class="chip-ico">${svgIcon(f.icon)}</span><span>${esc(f.name)}</span>
-              <span class="soon">قريبًا</span>
-            </a>`).join('')}</div>` : ''}
+        ${cat.groups && cat.groups.length ? cat.groups.map(g => {
+          const gfs = (g.fields || []).map(id => D.fields.find(x => x.id === id)).filter(Boolean);
+          if (!gfs.length) return '';
+          const gLive = gfs.filter(x => !x.soon);
+          const gSoon = gfs.filter(x => x.soon);
+          return `<section class="cat-group">
+            <div class="cg-head"><h3>${esc(g.label)}</h3><span class="cg-n">${gfs.length} مجال</span><i></i></div>
+            ${gLive.length ? `<div class="grid">${gLive.map(cardHTML).join('')}</div>` : ''}
+            ${gSoon.length ? `<div class="chips">${gSoon.map(chipHTML).join('')}</div>` : ''}
+          </section>`;
+        }).join('') : `${live.length ? `<div class="grid">${live.map(cardHTML).join('')}</div>` : ''}
+        ${soon.length ? `<div class="chips">${soon.map(chipHTML).join('')}</div>` : ''}`}
       </div>`;
   }
 
@@ -454,8 +467,15 @@
   function cardHTML(f) {
     const p = fieldProgress(f);
     const ico = `<div class="fc-ico">${svgIcon(f.icon)}</div>`;
+    const foot = f.go
+      ? `<div class="fc-foot"><span class="fc-go">${esc(f.goLabel || 'افتح ←')}</span></div>`
+      : `<div class="fc-bar"><i style="width:${p.pct}%"></i></div>
+        <div class="fc-foot">
+          <span><b dir="ltr">${p.done}/${p.total}</b> خطوة · <b dir="ltr">${p.pct}%</b></span>
+          <span class="fc-go">افتح المسار ←</span>
+        </div>`;
     return `
-      <a class="field-card" href="#/f/${f.id}/roadmap">
+      <a class="field-card" href="${f.go || ('#/f/' + f.id + '/roadmap')}">
         <div class="fc-top">
           ${ico}
           <div>
@@ -464,12 +484,59 @@
           </div>
         </div>
         <p class="fc-desc">${esc(f.tagline)}</p>
+        ${foot}
+      </a>`;
+  }
+
+  function chipHTML(f) {
+    return `
+            <a class="chip" href="#/f/${f.id}/tools">
+              <span class="chip-ico">${svgIcon(f.icon)}</span><span>${esc(f.name)}</span>
+              <span class="soon">قريبًا</span>
+            </a>`;
+  }
+
+  /* كارت تخصص جوه صفحة المجال الأب — نفس كارت المجالات بس أصغر */
+  function subCardHTML(f) {
+    const p = fieldProgress(f);
+    return `
+      <a class="field-card sub" href="#/f/${f.id}/roadmap">
+        <div class="fc-top">
+          <div class="fc-ico">${svgIcon(f.icon)}</div>
+          <div>
+            <h3 class="fc-title">${esc(f.name)}</h3>
+            <div class="fc-en">${esc(f.en || '')}</div>
+          </div>
+        </div>
+        <p class="fc-desc">${esc(f.tagline)}</p>
         <div class="fc-bar"><i style="width:${p.pct}%"></i></div>
         <div class="fc-foot">
           <span><b dir="ltr">${p.done}/${p.total}</b> خطوة · <b dir="ltr">${p.pct}%</b></span>
-          <span class="fc-go">افتح المسار ←</span>
+          <span class="fc-go">افتح ←</span>
         </div>
       </a>`;
+  }
+
+  /* التخصصات اللي بتتعرض جوه المجال الأب: أي مجال الأب فيه خطوة بتشاور على #/f/<id>/ (نفس منطق parentFieldOf) */
+  function childFieldsOf(fieldId) {
+    const f = fieldById(fieldId);
+    if (!f) return [];
+    const seen = {};
+    const out = [];
+    (f.phases || []).forEach(function (ph) {
+      (ph.steps || []).forEach(function (st) {
+        (st.links || []).forEach(function (l) {
+          if (!l || typeof l.url !== 'string' || l.url.indexOf('#/f/') !== 0) return;
+          const id = l.url.slice(4).split('/')[0];
+          if (!id || id === fieldId || seen[id]) return;
+          const kid = fieldById(id);
+          if (!kid) return;
+          seen[id] = true;
+          out.push(kid);
+        });
+      });
+    });
+    return out;
   }
 
   /* ---------- البحث ---------- */
@@ -581,6 +648,15 @@
           <div class="dock-bar"><i id="dockBar" style="width:${p.pct}%"></i></div>
           <button class="dock-reset" id="resetBtn">تصفير<span> التقدم</span></button>
         </div>` : ''}
+
+        ${(() => {
+          const kids = childFieldsOf(f.id).filter(k => !catOf(k.id));
+          if (!kids.length) return '';
+          return `<section class="subs">
+            <div class="cg-head"><h3>التخصصات جوه ${esc(f.name)}</h3><span class="cg-n">${kids.length} تخصص</span><i></i></div>
+            <div class="subgrid">${kids.map(subCardHTML).join('')}</div>
+          </section>`;
+        })()}
 
         <nav class="tabs">
           <button class="tab ${tab === 'roadmap' ? 'active' : ''}" data-tab="roadmap">
@@ -4985,6 +5061,8 @@
     const raw = location.hash.replace(/^#\/?/, '');
     const parts = raw.split('/').filter(Boolean);
     if (parts[0] === 'f' && parts[1]) {
+      const _gf = D.fields.find(function (x) { return x.id === parts[1]; });
+      if (_gf && _gf.go) { location.hash = _gf.go; return; }
       renderField(parts[1], parts[2], parts[3] ? decodeURIComponent(parts[3]) : null);
     } else if (parts[0] === 'ref' && window.VOLTHUB_REF) {
       window.VOLTHUB_REF.render(app, parts.slice(1));
