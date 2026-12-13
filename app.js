@@ -3147,6 +3147,20 @@
   const AI_AV_MID = 'assets/mascot-engineer-56.png';
   const AI_MASCOT_BIG = 'assets/mascot-engineer-256.png';
 
+  /* اسم المستخدم من بروفايل Supabase — بيرجع فاضي لو زائر أو مفيش اسم */
+  function aiUserName() {
+    try {
+      const A = window.VHAuth;
+      if (!A || !A.state) return '';
+      const st = A.state();
+      const u = st && st.user;
+      if (!u) return '';
+      const raw = String(u.name || u.full_name || '').replace(/\s+/g, ' ').trim();
+      if (!raw) return '';
+      return raw.split(' ')[0].slice(0, 18);
+    } catch (e) { return ''; }
+  }
+
   /* أول خطوة مش متعلّمة في أول مجال بدأه — دي اللي «كمّل من آخر مرحلة» بتوّدي عليها */
   function aiResume() {
     const started = D.fields.filter(function (f) { return progress[f.id] && Object.keys(progress[f.id]).length; });
@@ -3169,6 +3183,20 @@
 
 
 
+  let aiAuthOff = null;
+
+  /* لو المستخدم سجّل دخول/خروج والبانل فاضي قدامه: نحدّث الترحيب فورًا */
+  function aiWatchAuth() {
+    const A = window.VHAuth;
+    if (aiAuthOff || !A || !A.onChange) return;
+    aiAuthOff = A.onChange(() => {
+      const el = aiPanel;
+      if (!el || el.hidden || !el.classList.contains('ai-empty')) return;
+      el.querySelector('#aiLog').innerHTML = aiGreeting();
+      el.classList.add('ai-empty');
+    });
+  }
+
   function aiGreeting() {
     const nF = D.fields.length;
     const r = aiResume();
@@ -3188,7 +3216,7 @@
     }
     return `<div class="ai-welcome">
       <div class="ai-mascot"><span class="ai-mascot-glow" aria-hidden="true"></span><img src="${AI_MASCOT_BIG}" alt="فولت — ماسكوت مساعد VoltHub" decoding="async"></div>
-      <h3>وحشتني يا عمرو</h3>
+      <h3>${aiUserName() ? ('وحشتني يا ' + esc(aiUserName())) : 'أهلاً بيك'}</h3>
       <p class="ai-ask">هنذاكر إيه النهاردة؟</p>
       ${ctx}
       <div class="ai-rows">
@@ -3226,6 +3254,7 @@
     const log = el.querySelector('#aiLog');
     log.innerHTML = aiGreeting();
     el.classList.add('ai-empty');
+    aiWatchAuth();
     const input = el.querySelector('#aiInput');
     setTimeout(() => input.focus(), 60);
   }
@@ -3504,6 +3533,7 @@
      ============================================================ */
   let accMode = 'login';
   let accEmail = '';
+  let accName = '';
   let accPass = '';
   let accConfirmReset = false;
   let accOff = null;
@@ -3537,6 +3567,8 @@
         <button type="button" class="acc-tab${reg ? '' : ' on'}" data-mode="login">دخول</button>
         <button type="button" class="acc-tab${reg ? ' on' : ''}" data-mode="reg">حساب جديد</button>
       </div>
+      ${reg ? `<label class="acc-lbl" for="accName">الاسم</label>
+      <input id="accName" type="text" autocomplete="given-name" placeholder="اسمك" maxlength="40" value="${esc(accName)}">` : ''}
       <label class="acc-lbl" for="accEmail">الإيميل</label>
       <input id="accEmail" type="email" dir="ltr" autocomplete="email" inputmode="email" placeholder="name@example.com" value="${esc(accEmail)}">
       <label class="acc-lbl" for="accPass">الباسورد</label>
@@ -3555,6 +3587,7 @@
   function accProfileHTML(s) {
     return `<div class="wrap"><section class="panel acc-card">
       <h1>حسابك</h1>
+      ${s.user.name ? `<div class="acc-row"><span>الاسم</span><b>${esc(s.user.name)}</b></div>` : ''}
       <div class="acc-row"><span>الإيميل</span><b dir="ltr">${esc(s.user.email || '')}</b></div>
       <div class="acc-row"><span>آخر مزامنة</span><b>${accTime(s.lastSync)}</b></div>
       <div class="acc-row"><span>الحالة</span><b>${s.busy ? 'بيزامن…' : 'متزامن'}</b></div>
@@ -3581,6 +3614,7 @@
     const A = window.VHAuth;
     const email = () => { const el = document.getElementById('accEmail'); accEmail = el ? el.value : ''; return accEmail.trim(); };
     const pass = () => { const el = document.getElementById('accPass'); accPass = el ? el.value : ''; return accPass; };
+    const name = () => { const el = document.getElementById('accName'); if (el) accName = el.value; return accName.trim(); };
     document.querySelectorAll('.acc-tab').forEach(b => b.addEventListener('click', () => {
       accMode = b.dataset.mode === 'reg' ? 'reg' : 'login';
       renderAccount();
@@ -3604,7 +3638,7 @@
       const em = email(), pw = pass();
       if (!em) { toast('اكتب الإيميل'); return; }
       if (!pw) { toast('اكتب الباسورد'); return; }
-      if (accMode === 'reg') A.signUp(em, pw); else A.signIn(em, pw);
+      if (accMode === 'reg') A.signUp(em, pw, name()); else A.signIn(em, pw);
     });
   }
 

@@ -60,7 +60,7 @@
   function snapshot() {
     return {
       enabled: st.enabled, ready: st.ready, busy: st.busy,
-      user: st.user ? { id: st.user.id, email: st.user.email } : null,
+      user: st.user ? { id: st.user.id, email: st.user.email, name: st.user.name || '' } : null,
       error: st.error, note: st.note, lastSync: st.lastSync, needsConfirm: st.needsConfirm,
       recovery: st.recovery
     };
@@ -137,12 +137,19 @@
   function clearSession() {
     try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
   }
+  /* اسم المستخدم من بروفايل Supabase (بيجي من user_metadata: OAuth أو حقل الاسم وقت التسجيل) */
+  function nameOf(u) {
+    if (!u) return '';
+    var m = u.user_metadata || {};
+    var n = m.full_name || m.name || m.given_name || m.nickname || m.display_name || '';
+    return String(n || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  }
   function storeFromAuth(data) {
     var s = {
       access_token: data.access_token,
       refresh_token: data.refresh_token,
       expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
-      user: data.user ? { id: data.user.id, email: data.user.email } : null
+      user: data.user ? { id: data.user.id, email: data.user.email, name: nameOf(data.user) } : null
     };
     writeSession(s);
     st.user = s.user;
@@ -206,7 +213,7 @@
     if (!s || !s.access_token) return Promise.resolve(null);
     return api('/auth/v1/user', { token: s.access_token }).then(function (u) {
       if (!u || !u.id) return null;
-      s.user = { id: u.id, email: u.email || '' };
+      s.user = { id: u.id, email: u.email || '', name: nameOf(u) };
       writeSession(s);
       st.user = s.user;
       return st.user;
@@ -341,9 +348,12 @@
   }
 
   /* ---------- الإجراءات ---------- */
-  function signUp(email, pass) {
+  function signUp(email, pass, name) {
     st.busy = true; st.error = ''; st.note = ''; st.needsConfirm = false; emit();
-    return api('/auth/v1/signup', { method: 'POST', body: { email: String(email || '').trim(), password: pass } })
+    var nm = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    var body = { email: String(email || '').trim(), password: pass };
+    if (nm) body.data = { full_name: nm };
+    return api('/auth/v1/signup', { method: 'POST', body: body })
       .then(function (data) {
         if (data && data.access_token) {
           storeFromAuth(data);
