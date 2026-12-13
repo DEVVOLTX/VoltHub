@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VoltHub ⚡ مسارات تعلم عربية لكل مجال — خطوات وكورسات وخطط</title>
 <meta name="description" content="منصة مسارات عربية: لكل مجال ٥ مراحل وخطوات مرتبة، كورسات وكتب وأدوات بمصادرها، خطة أسبوعية، وامتحان في آخر كل مرحلة. ابدأ من المكان اللي وقفت فيه.">
 <meta name="theme-color" content="#070b0e">
@@ -113,7 +113,7 @@
 <link rel="stylesheet" href="prompts.css">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
-<body>
+<body class="vhx-nav-body">
 
 <noscript>
   <div style="max-width:860px;margin:28px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;line-height:1.9;color:#e9f5f8;background:#0b1226">
@@ -124,51 +124,119 @@
   </div>
 </noscript>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#/">
-      <span class="brand-mark">⚡</span>
-      <span class="brand-text">Volt<span>Hub</span></span>
-      <span class="brand-sub">Roadmaps</span>
+<header class="vhx-nav" id="vhNav">
+  <div class="vhx-nav-in">
+    <a class="vhx-brand" href="#/" aria-label="VoltHub — الرئيسية">
+      <span class="vhx-brand-mark"><svg class="vhx-brand-bolt" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.7 2.4 5.4 13.4h4.9L9.6 21.6 18.6 10.6h-5z" fill="currentColor" stroke="none"/></svg></span>
+      <span class="vhx-brand-tx"><b>Volt<span>Hub</span></b><i>ROADMAPS</i></span>
     </a>
 
-    <div class="topbar-search">
-      <span class="search-ico" aria-hidden="true">⌕</span>
-      <input id="topSearch" type="search" placeholder="دوّر على خطوة، أداة، أو مجال…" autocomplete="off" aria-label="بحث">
-    </div>
-
-    <nav class="topbar-nav">
+    <nav class="vhx-links" aria-label="روابط سريعة">
       <a href="career.html">اكتشف مجالك</a>
       <a href="playground.html">محرر</a>
       <a href="#/games">الألعاب</a>
-      <button class="nav-dd-btn nav-more-btn" id="navMoreBtn" type="button" aria-expanded="false" aria-controls="navMore" aria-haspopup="true">المزيد <span class="caret" aria-hidden="true">▾</span></button>
-      <button class="nav-gear" id="navGear" type="button" title="إعدادات المساعد" aria-label="إعدادات المساعد">⚙</button>
-      <button class="nav-burger" id="navBurger" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
     </nav>
 
-    <div class="nav-more" id="navMore" hidden>
-      <div class="nm-col nm-pages">
-        <div class="nm-head">صفحات</div>
-        <a href="#/">الرئيسية</a>
-        <a href="all.html">كل الأدوات</a>
-        <a href="#/dl">مدير التحميل</a>
-        <a href="#/ref">مرجع الأمراض والأدوية</a>
-        <a href="#/plan">خطتي</a>
-        <a href="#/challenges">التحديات</a>
-        <a id="navQR" href="#/quickrefs">مراجع سريعة</a>
-        <a href="#/playbook">٥٠ حاجة تعملها</a>
-        <a href="#/favorites">المفضلة</a>
-        <a href="#/stats">إحصائيات</a>
-        <a href="/request">اطلب شهادتك</a>
-        <a id="navMemes" href="#/memes">ميمز المبرمجين</a>
-        <a href="#/about">من أنا</a>
-        <a href="#/account">حسابي</a>
-        <button class="nm-btn" type="button" id="ddInstall">ثبّت الموقع</button>
-        <button class="nm-btn" type="button" id="ddSettings">إعدادات المساعد</button>
+    <div class="vhx-search" role="search">
+      <input id="vhSearch" type="search" placeholder="دوّر على خطوة أو كورس…" autocomplete="off" aria-label="بحث في الموقع">
+      <span class="vhx-search-ico" aria-hidden="true"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.6 15.6 20 20"/></svg></span>
+    </div>
+
+    <button class="vhx-menu-btn" id="vhMenuBtn" type="button" aria-expanded="false" aria-controls="vhMenu">
+      <span class="vhx-mb-ico" aria-hidden="true"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span>القائمة</span>
+    </button>
+  </div>
+</header>
+
+<nav class="vhx-tabs" id="vhTabs" aria-label="التنقل الرئيسي">
+  <a class="vhx-tab" href="#/" data-nav="home"><span class="vhx-tab-ic"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H15v-6.1H9v6.1H5.6A1.6 1.6 0 0 1 4 19z"/></svg></span><span class="vhx-tab-tx">الرئيسية</span></a>
+  <a class="vhx-tab" href="career.html" data-nav="career"><span class="vhx-tab-ic"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8z"/></svg></span><span class="vhx-tab-tx">اكتشف</span></a>
+  <a class="vhx-tab" href="#/games" data-nav="games"><span class="vhx-tab-ic"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 9.2h8.8a4.4 4.4 0 0 1 4.3 5.2l-.5 2.3a2.3 2.3 0 0 1-4.1 1l-1.4-1.6H9.3l-1.4 1.6a2.3 2.3 0 0 1-4.1-1l-.5-2.3A4.4 4.4 0 0 1 7.6 9.2z"/><path d="M7.4 12.2v2.1M6.4 13.3h2.1M15.7 12.6h.01M17.4 14.1h.01"/></svg></span><span class="vhx-tab-tx">الألعاب</span></a>
+  <a class="vhx-tab" href="#/account" data-nav="account"><span class="vhx-tab-ic"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M5.2 20c.6-3.4 3.4-5.4 6.8-5.4s6.2 2 6.8 5.4"/></svg></span><span class="vhx-tab-tx">حسابي</span></a>
+  <i class="vhx-tab-sep" aria-hidden="true"></i>
+  <button class="vhx-tab vhx-tab-menu" id="vhTabMenu" type="button" aria-expanded="false" aria-controls="vhMenu"><span class="vhx-tab-ic"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="vhx-tab-tx">القائمة</span></button>
+</nav>
+
+<div class="vhx-scrim" id="vhScrim"></div>
+
+<aside class="vhx-menu" id="vhMenu" role="dialog" aria-modal="true" aria-label="قائمة الموقع" tabindex="-1">
+  <span class="vhx-menu-grip" aria-hidden="true"></span>
+  <div class="vhx-menu-top">
+    <a class="vhx-drawer-brand" href="#/" aria-label="VoltHub — الرئيسية">
+      <span class="vhx-brand-mark"><svg class="vhx-brand-bolt" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.7 2.4 5.4 13.4h4.9L9.6 21.6 18.6 10.6h-5z" fill="currentColor" stroke="none"/></svg></span>
+      <span class="vhx-brand-tx"><b>Volt<span>Hub</span></b><i>ROADMAPS</i></span>
+    </a>
+    <span class="vhx-menu-title">القائمة <b>١٧ وجهة</b></span>
+    <button class="vhx-menu-x" id="vhMenuClose" type="button" aria-label="إغلاق القائمة">✕</button>
+  </div>
+
+  <div class="vhx-menu-search" role="search">
+    <input id="vhSearchDrawer" type="search" placeholder="دوّر على خطوة، أداة، أو مجال…" autocomplete="off" aria-label="بحث في الموقع">
+    <span class="vhx-search-ico" aria-hidden="true"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.6 15.6 20 20"/></svg></span>
+  </div>
+
+  <div class="vhx-menu-body">
+    <div class="vhx-tiles">
+        <a class="vhx-tile" href="#/" data-nav="home"><svg class="vhx-tile-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H15v-6.1H9v6.1H5.6A1.6 1.6 0 0 1 4 19z"/></svg><span>الرئيسية</span></a>
+        <a class="vhx-tile" href="career.html" data-nav="career"><svg class="vhx-tile-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8z"/></svg><span>اكتشف مجالك</span></a>
+        <a class="vhx-tile" href="#/games" data-nav="games"><svg class="vhx-tile-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 9.2h8.8a4.4 4.4 0 0 1 4.3 5.2l-.5 2.3a2.3 2.3 0 0 1-4.1 1l-1.4-1.6H9.3l-1.4 1.6a2.3 2.3 0 0 1-4.1-1l-.5-2.3A4.4 4.4 0 0 1 7.6 9.2z"/><path d="M7.4 12.2v2.1M6.4 13.3h2.1M15.7 12.6h.01M17.4 14.1h.01"/></svg><span>الألعاب</span></a>
+        <a class="vhx-tile" href="all.html" data-nav="tools"><svg class="vhx-tile-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/></svg><span>كل الأدوات</span></a>
+        <a class="vhx-tile" href="#/plan" data-nav="plan"><svg class="vhx-tile-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3"/><path d="M8 3.4v3.6M16 3.4v3.6M3.6 10.2h16.8"/></svg><span>خططي</span></a>
+        <a class="vhx-tile" href="#/quickrefs" data-nav="quickrefs"><svg class="vhx-tile-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.6" width="12" height="16.8" rx="2.8"/><path d="M10 17.4h4"/></svg><span>مراجع سريعة</span></a>
+        <a class="vhx-tile" href="#/challenges" data-nav="challenges"><svg class="vhx-tile-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4.6a4 4 0 0 1-8 0z"/><path d="M8 5.8H5.6a2.5 2.5 0 0 0 2.5 2.5M16 5.8h2.4a2.5 2.5 0 0 1-2.5 2.5M12 12.6V16M9.2 19.8h5.6"/></svg><span>التحديات</span></a>
+        <a class="vhx-tile" href="#/favorites" data-nav="favorites"><svg class="vhx-tile-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2l2.5 5 5.5.8-4 3.9.95 5.5L12 16.8l-4.95 2.6.95-5.5-4-3.9 5.5-.8z"/></svg><span>المفضلة</span></a>
+    </div>
+
+    <div class="vhx-list">
+      <div class="vhx-grp-h">أدوات وحساب</div>
+        <a class="vhx-row" href="#/account" data-nav="account"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M5.2 20c.6-3.4 3.4-5.4 6.8-5.4s6.2 2 6.8 5.4"/></svg><span>حسابي</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/dl" data-nav="dl"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2v10.2M8.2 10.8 12 14.6l3.8-3.8M5 19.6h14"/></svg><span>مدير التحميل</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/ref" data-nav="ref"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 12.8h3.6L9.6 7l3 10 2-4.2h5.8"/></svg><span>مرجع الأمراض والأدوية</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/playbook" data-nav="playbook"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 7h.01M8.4 7h11M4.6 12h.01M8.4 12h11M4.6 17h.01M8.4 17h11"/></svg><span>٥٠ حاجة تعملها</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/stats" data-nav="stats"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 4.2v15.6h15.6"/><path d="M7.8 16.4v-4M12 16.4V8.2M16.2 16.4v-2.6"/></svg><span>إحصائيات</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/memes" data-nav="memes"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M8.8 14.4c.8 1.2 1.9 1.8 3.2 1.8s2.4-.6 3.2-1.8"/><path d="M9.3 9.6h.01M14.7 9.6h.01"/></svg><span>ميمز المبرمجين</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="playground.html" data-nav="editor"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 8.2 5 12l4.2 3.8M14.8 8.2 19 12l-4.2 3.8"/></svg><span>محرر</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/about" data-nav="about"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 11.2v5.2M12 8.1h.01"/></svg><span>من أنا</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="/request" data-nav="certs"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.4" r="4.4"/><path d="M8.7 13.2 7.2 20.4l4.8-2.1 4.8 2.1-1.5-7.2"/></svg><span>اطلب شهادتك</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+    </div>
+
+    <div class="vhx-groups">
+      <div class="vhx-grp">
+        <a class="vhx-row" href="#/" data-nav="home"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H15v-6.1H9v6.1H5.6A1.6 1.6 0 0 1 4 19z"/></svg><span>الرئيسية</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="career.html" data-nav="career"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8z"/></svg><span>اكتشف مجالك</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/games" data-nav="games"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 9.2h8.8a4.4 4.4 0 0 1 4.3 5.2l-.5 2.3a2.3 2.3 0 0 1-4.1 1l-1.4-1.6H9.3l-1.4 1.6a2.3 2.3 0 0 1-4.1-1l-.5-2.3A4.4 4.4 0 0 1 7.6 9.2z"/><path d="M7.4 12.2v2.1M6.4 13.3h2.1M15.7 12.6h.01M17.4 14.1h.01"/></svg><span>الألعاب</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/account" data-nav="account"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M5.2 20c.6-3.4 3.4-5.4 6.8-5.4s6.2 2 6.8 5.4"/></svg><span>حسابي</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+      </div>
+      <div class="vhx-grp">
+<div class="vhx-grp-h">تعلم</div>
+        <a class="vhx-row" href="#/plan" data-nav="plan"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="5.4" width="16.8" height="15" rx="3"/><path d="M8 3.4v3.6M16 3.4v3.6M3.6 10.2h16.8"/></svg><span>خططي</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/quickrefs" data-nav="quickrefs"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.6" width="12" height="16.8" rx="2.8"/><path d="M10 17.4h4"/></svg><span>مراجع سريعة</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/challenges" data-nav="challenges"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4.6a4 4 0 0 1-8 0z"/><path d="M8 5.8H5.6a2.5 2.5 0 0 0 2.5 2.5M16 5.8h2.4a2.5 2.5 0 0 1-2.5 2.5M12 12.6V16M9.2 19.8h5.6"/></svg><span>التحديات</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/favorites" data-nav="favorites"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2l2.5 5 5.5.8-4 3.9.95 5.5L12 16.8l-4.95 2.6.95-5.5-4-3.9 5.5-.8z"/></svg><span>المفضلة</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/playbook" data-nav="playbook"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 7h.01M8.4 7h11M4.6 12h.01M8.4 12h11M4.6 17h.01M8.4 17h11"/></svg><span>٥٠ حاجة تعملها</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/stats" data-nav="stats"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 4.2v15.6h15.6"/><path d="M7.8 16.4v-4M12 16.4V8.2M16.2 16.4v-2.6"/></svg><span>إحصائيات</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+      </div>
+      <div class="vhx-grp">
+<div class="vhx-grp-h">أدوات</div>
+        <a class="vhx-row" href="all.html" data-nav="tools"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/></svg><span>كل الأدوات</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/dl" data-nav="dl"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2v10.2M8.2 10.8 12 14.6l3.8-3.8M5 19.6h14"/></svg><span>مدير التحميل</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/ref" data-nav="ref"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 12.8h3.6L9.6 7l3 10 2-4.2h5.8"/></svg><span>مرجع الأمراض والأدوية</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/memes" data-nav="memes"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M8.8 14.4c.8 1.2 1.9 1.8 3.2 1.8s2.4-.6 3.2-1.8"/><path d="M9.3 9.6h.01M14.7 9.6h.01"/></svg><span>ميمز المبرمجين</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="playground.html" data-nav="editor"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 8.2 5 12l4.2 3.8M14.8 8.2 19 12l-4.2 3.8"/></svg><span>محرر</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+      </div>
+      <div class="vhx-grp">
+<div class="vhx-grp-h">حسابي</div>
+        <a class="vhx-row" href="/request" data-nav="certs"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.4" r="4.4"/><path d="M8.7 13.2 7.2 20.4l4.8-2.1 4.8 2.1-1.5-7.2"/></svg><span>اطلب شهادتك</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/about" data-nav="about"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 11.2v5.2M12 8.1h.01"/></svg><span>من أنا</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
       </div>
     </div>
   </div>
-</header>
+
+  <div class="vhx-menu-foot">
+    <button class="vhx-foot-btn vhx-foot-cyan" id="vhInstall" type="button"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4v9.4M8.6 10.6 12 14l3.4-3.4M6 19.4h12"/></svg><span>ثبّت الموقع</span></button>
+    <button class="vhx-foot-btn vhx-foot-ghost" id="vhSettings" type="button"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.6v2.2M12 18.2v2.2M4.9 7.9l1.9 1.1M17.2 15l1.9 1.1M4.9 16.1l1.9-1.1M17.2 9l1.9-1.1"/></svg><span>إعدادات المساعد</span></button>
+  </div>
+</aside>
 
 <main id="app"></main>
 

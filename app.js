@@ -324,10 +324,6 @@
               <a class="btn ghost" href="all.html">شوف الأدوات</a>
               <a class="btn ghost" href="#/prompts">برومبتات جاهزة</a>
             </div>
-            <div class="hero-search">
-              <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.6"></circle><path d="M15.6 15.6L20 20"></path></svg></span>
-              <input id="heroSearch" type="search" placeholder="دوّر على خطوة أو كورس…" autocomplete="off" aria-label="بحث في الخطوات">
-            </div>
           </div>
 
           <div class="boltwrap" aria-hidden="true">
@@ -436,9 +432,6 @@
 </section>
       </div>`;
 
-    const hero = document.getElementById('heroSearch');
-    hero.addEventListener('input', () => runSearch(hero.value, hero));
-    hero.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hero.value = ''; runSearch('', hero); } });
     const pick = document.getElementById('heroPick');
     if (pick) pick.addEventListener('click', () => {
       const target = document.getElementById('homeBody');
@@ -602,11 +595,27 @@
     return hits;
   }
 
+  /* خانة البحث بقت واحدة في الناف بار (والنسخة اللي جوه درج القائمة).
+     الدالتين دول بيمسكوا أي واحدة منهم، والصفحات القديمة لسه بتشتغل. */
+  function navSearchEl() {
+    return document.getElementById('vhSearch') || document.getElementById('topSearch');
+  }
+
+  function navSearchSync(v, source) {
+    ['vhSearch', 'topSearch', 'vhSearchDrawer'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && el !== source && el.value !== v) el.value = v;
+    });
+  }
+
+  function searchFromAnywhere(v, source) {
+    if (document.getElementById('searchArea')) { runSearch(v, source); return; }
+    location.hash = '#/';
+    setTimeout(() => runSearch(v, source), 60);
+  }
+
   function runSearch(q, source) {
-    const top = document.getElementById('topSearch');
-    if (top && source !== top) top.value = q;
-    const hero = document.getElementById('heroSearch');
-    if (hero && source !== hero) hero.value = q;
+    navSearchSync(q, source);
 
     const area = document.getElementById('searchArea');
     const body = document.getElementById('homeBody');
@@ -5863,26 +5872,105 @@
     host.appendChild(wrap);
   }
 
+
+  /* ============ الناف بار (ديسمبر ٢٠٢٦) ============
+     شريط سفلي عايم + شيت قائمة على الموبايل، rail بالعرض،
+     وdrawer من اليمين على الديسكتوب. الحالة كلها من الـhash. */
+  function vhNavActive(key) {
+    const h = location.hash || '#/';
+    const path = (location.pathname || '').replace(/\/+$/, '');
+    const has = (p) => h === p || h.indexOf(p + '/') === 0;
+    switch (key) {
+      case 'home': return h === '' || h === '#' || h === '#/' || h === '#/home';
+      case 'career': return /career/.test(path);
+      case 'tools': return /all$/.test(path);
+      case 'editor': return /playground/.test(path);
+      case 'certs': return /request/.test(path);
+      case 'games': return has('#/games');
+      case 'account': return has('#/account');
+      default: return has('#/' + key);
+    }
+  }
+
+  function vhNavMark() {
+    document.querySelectorAll('[data-nav]').forEach((el) => {
+      const on = vhNavActive(el.getAttribute('data-nav'));
+      el.classList.toggle('is-on', on);
+      if (on) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
+    });
+  }
+
+  function vhNavInit() {
+    const menu = document.getElementById('vhMenu');
+    const scrim = document.getElementById('vhScrim');
+    const btnTop = document.getElementById('vhMenuBtn');
+    const btnTab = document.getElementById('vhTabMenu');
+    const closeBtn = document.getElementById('vhMenuClose');
+    if (!menu || !scrim) return;
+    const root = document.documentElement;
+    let lastFocus = null;
+
+    const isOpen = () => menu.classList.contains('is-on');
+
+    function setOpen(on) {
+      if (on === isOpen()) return;
+      if (on) lastFocus = document.activeElement;
+      menu.classList.toggle('is-on', on);
+      scrim.classList.toggle('is-on', on);
+      root.classList.toggle('vhx-menu-open', on);
+      [btnTop, btnTab].forEach((b) => { if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+      if (on) {
+        setTimeout(() => { menu.focus({ preventScroll: true }); }, 90);
+      } else if (lastFocus && lastFocus.focus) {
+        lastFocus.focus({ preventScroll: true });
+      }
+    }
+
+    [btnTop, btnTab].forEach((b) => {
+      if (!b) return;
+      b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); setOpen(!isOpen()); });
+    });
+    if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+    scrim.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setOpen(false); });
+    menu.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+    /* البحث اللي جوه الدرج = نفس البحث اللي في البار */
+    const dr = document.getElementById('vhSearchDrawer');
+    if (dr) {
+      dr.addEventListener('input', () => {
+        navSearchSync(dr.value, dr);
+        if (dr.value) setOpen(false);
+        searchFromAnywhere(dr.value, dr);
+      });
+      dr.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { dr.value = ''; navSearchSync('', dr); runSearch('', dr); }
+        if (e.key === 'Enter') setOpen(false);
+      });
+    }
+
+    const inst = document.getElementById('vhInstall');
+    if (inst) inst.addEventListener('click', () => { setOpen(false); doInstall(); });
+    const st = document.getElementById('vhSettings');
+    if (st) st.addEventListener('click', () => { setOpen(false); openAISettings(); });
+
+    window.addEventListener('hashchange', vhNavMark);
+    vhNavMark();
+  }
+
   window.addEventListener('hashchange', route);
   loadCyberTools();
 
   document.addEventListener('DOMContentLoaded', () => {
-    const top = document.getElementById('topSearch');
+    const top = navSearchEl();
     if (top) {
       top.addEventListener('input', () => {
-        if (location.hash && location.hash.indexOf('#/f/') === 0) {
-          // من جوه مجال: نروح للرئيسية ونبحث
-          location.hash = '#/';
-          setTimeout(() => {
-            const hero = document.getElementById('heroSearch');
-            if (hero) { hero.value = top.value; runSearch(top.value, hero); hero.focus(); }
-          }, 30);
-        } else {
-          runSearch(top.value, top);
-        }
+        navSearchSync(top.value, top);
+        searchFromAnywhere(top.value, top);
       });
       top.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { top.value = ''; runSearch('', top); }
+        if (e.key === 'Escape') { top.value = ''; navSearchSync('', top); runSearch('', top); }
       });
     }
     (function addQuickNav() {
@@ -5905,6 +5993,7 @@
     if (window.VHAuth) { try { VHAuth.init(); } catch (e) {} }
     registerSW();
     buildMoreMenu();
+    vhNavInit();
     buildAIFab();
     route();
   });
