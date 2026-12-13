@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>أبراج الدفاع</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#0b0817;overflow:hidden;font-family:Tahoma,sans-serif}
+  #wrapper{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px}
+  #td-loading{color:#9b93c4;font-size:13px}
+  #td-board{display:none}
+  #td-board canvas{max-width:100%;max-height:100%;border-radius:12px;background:#fff;touch-action:none}
+</style></head>
+<body id="tower-defense">
+<div id="wrapper">
+  <div id="td-loading">بيحمّل…</div>
+  <div id="td-board"><canvas id="td-canvas"></canvas></div>
+</div>
+<script src="td-pkg-en-min.js"></script>
+<script>
+window.addEventListener('load', function () {
+  try {
+    _TD.init('td-board', true);
+    var l = document.getElementById('td-loading'); if (l) l.style.display = 'none';
+    var b = document.getElementById('td-board'); if (b) b.style.display = 'block';
+  } catch (e) {}
+});
+</script>
+</body></html>
