@@ -1194,3 +1194,22 @@ select.inp{appearance:none;background-image:none;cursor:pointer}
   .field-card.sub .fc-desc{font-size:11.5px}
   .cg-head h3{font-size:15px}
 }
+
+/* ---------- المساعد: أزرار فتح المحتوى اللي اتكلم عنه ---------- */
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;align-self:flex-start;max-width:96%}
+.ai-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:11px;
+  font-size:11.5px;font-weight:800;text-decoration:none;color:#dcd6ff;
+  background:rgba(124,58,237,.20);border:1px solid rgba(167,139,250,.38);
+}
+.ai-chip:hover{background:rgba(124,58,237,.34);color:#fff}
+.ai-chip::before{content:'↗';font-size:10px;color:#a78bfa}
+
+/* ---------- إعدادات المساعد: اختبر البحث ---------- */
+.ai-search-test{margin:4px 0 14px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.ai-search-test b{font-size:12.5px;color:#dcd6ff}
+.ai-search-test input{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:12.5px}
+.ai-test-out{margin-top:9px;display:flex;flex-direction:column;gap:7px;max-height:230px;overflow:auto}
+.ai-test-row{display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:9px;background:rgba(124,58,237,.14);border:1px solid rgba(167,139,250,.25)}
+.ai-test-row b{font-size:11.5px;color:#e8e2ff}
+.ai-test-row span{font-size:11px;color:#a9a2cc;line-height:1.5}

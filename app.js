@@ -2956,8 +2956,100 @@
     }).join('\n');
   }
 
+
+  /* ---------- بحث محلي في محتوى المنصة (للمساعد) ---------- */
+  let aiIndex = null, aiRetrieved = [];
+  function aiNorm(t) {
+    return String(t || '')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .toLowerCase();
+  }
+  function aiTokens(t) {
+    return aiNorm(t).split(/[^0-9a-z\u0600-\u06FF]+/)
+      .filter(w => w.length > 1)
+      .map(w => (w.length > 3 && w.indexOf('ال') === 0) ? w.slice(2) : w);
+  }
+  function aiBuildIndex() {
+    if (aiIndex) return aiIndex;
+    const docs = [];
+    D.fields.forEach(f => {
+      if (f.soon) return;
+      docs.push({ kind: 'field', fieldId: f.id, fieldName: f.name, text: [f.name, f.en, f.tagline, f.level, (f.tools || []).join(' ')].join(' · ') });
+      (f.phases || []).forEach((ph, pi) => {
+        docs.push({ kind: 'phase', fieldId: f.id, fieldName: f.name, pi: pi, phaseTitle: ph.title,
+          text: [f.name, ph.title, ph.note].join(' · ') });
+        (ph.steps || []).forEach((st, si) => {
+          docs.push({ kind: 'step', fieldId: f.id, fieldName: f.name, pi: pi, phaseTitle: ph.title,
+            si: si, stepTitle: st.title, text: [f.name, ph.title, st.title, st.desc].join(' · ') });
+        });
+      });
+      (f.courses || []).forEach(c => {
+        const nm = typeof c === 'string' ? c : (c.name || c.title || '');
+        if (nm) docs.push({ kind: 'course', fieldId: f.id, fieldName: f.name, text: [f.name, 'كورس', nm].join(' · ') });
+      });
+      (f.books || []).forEach(b => {
+        const nm = typeof b === 'string' ? b : (b.title || b.name || '');
+        if (nm) docs.push({ kind: 'book', fieldId: f.id, fieldName: f.name, text: [f.name, 'كتاب', nm].join(' · ') });
+      });
+    });
+    aiIndex = docs.map(d => ({ d: d, toks: aiTokens(d.text) }));
+    return aiIndex;
+  }
+  const AI_STOP = ['عايز','عاوز','ممكن','ازاي','ازاى','ايه','هو','هي','في','من','علي','عن','الي','مع','ولا','او','كل','حاجه','حاجه','ابدا','بدايه','ليه','انا','محتاج','افضل','احسن','كورسات','كورس','فيه','هناك','دلوقتي','بس','عشان','يبقي','يبقى','اللي','التي','الذي','شي','شويه','قوي','جدا','واحد','تاني','بين','فرق','الفرق','اكون','يكون','عندي','عندك','ليا','ليه'];
+  function aiSearch(q) {
+    let qt = aiTokens(q).filter(w => AI_STOP.indexOf(w) === -1);
+    if (!qt.length) qt = aiTokens(q);
+    if (!qt.length) return [];
+    const idx = aiBuildIndex();
+    const ctxId = aiCtx && aiCtx.field ? aiCtx.field.id : null;
+    const scored = [];
+    for (const row of idx) {
+      let score = 0;
+      const set = new Set(row.toks);
+      for (const w of qt) {
+        if (set.has(w)) score += 3;
+        else if (row.toks.some(t => t.indexOf(w) === 0 || w.indexOf(t) === 0)) score += 1;
+      }
+      if (!score) continue;
+      const fname = aiTokens(row.d.fieldName || '');
+      const hitName = qt.some(w => fname.some(t => t === w || t.indexOf(w) === 0 || w.indexOf(t) === 0));
+      if (hitName) score += 6;
+      if (row.d.kind === 'field') score *= 1.6;
+      if (row.d.kind === 'phase') score *= 1.35;
+      if (row.d.kind === 'step') score *= 1.2;
+      if (ctxId && row.d.fieldId === ctxId) score *= 1.15;
+      scored.push({ score: score, d: row.d });
+    }
+    scored.sort((a, b) => b.score - a.score);
+    const out = [], seen = new Set();
+    for (const s of scored) {
+      const d = s.d;
+      const key = d.kind + ':' + d.fieldId + ':' + (d.pi == null ? '' : d.pi) + ':' + (d.si == null ? '' : d.si);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(Object.assign({ score: s.score }, d));
+      if (out.length >= 6) break;
+    }
+    return out;
+  }
+  function aiRetrievedBlock() {
+    if (!aiRetrieved.length) {
+      return '\n\nمفيش محتوى مطابق في المنصة للسؤال ده. قول للزائر بصراحة إن المحتوى ده مش موجود في VoltHub دلوقتي، واقترح أقرب مجال موجود، ومتألفش خطوات ولا كورسات.';
+    }
+    const lines = aiRetrieved.map((r, i) => {
+      const where = r.kind === 'step'
+        ? ('مجال «' + r.fieldName + '» ← مرحلة «' + r.phaseTitle + '» ← خطوة «' + r.stepTitle + '»')
+        : (r.kind === 'phase' ? ('مجال «' + r.fieldName + '» ← مرحلة «' + r.phaseTitle + '»')
+          : ('مجال «' + r.fieldName + '»' + (r.kind === 'course' ? ' ← كورسات' : r.kind === 'book' ? ' ← كتب' : '')));
+      return (i + 1) + ') ' + where + ' :: ' + String(r.text).slice(0, 420);
+    });
+    return '\n\nمقتطفات من محتوى المنصة (استخدمها هي بس، واذكر اسم المجال والمرحلة والخطوة زي ما هي):\n' + lines.join('\n');
+  }
+
   function aiSystemPrompt() {
     let p = AI_SYS + '\n\nكتالوج الموقع (المجالات المتاحة):\n' + aiCatalog();
+    p += aiRetrievedBlock();
     if (aiCtx && aiCtx.field) {
       p += '\n\nالزائر واقف جوه مجال «' + aiCtx.field.name + '» (id: ' + aiCtx.field.id + ')';
       if (aiCtx.step) p += ' على الخطوة «' + aiCtx.step.title + '»: ' + aiCtx.step.desc;
@@ -3092,6 +3184,7 @@
       return;
     }
 
+    aiRetrieved = aiSearch(text);
     aiHistory.push({ role: 'user', text: text });
     log.insertAdjacentHTML('beforeend', `<div class="ai-msg me">${esc(text)}</div>`);
     const pending = document.createElement('div');
@@ -3126,6 +3219,15 @@
       if (!out) throw new Error('الرد جه فاضي. جرّب تصيغ السؤال بطريقة تانية.');
       aiHistory.push({ role: 'model', text: out });
       log.insertAdjacentHTML('beforeend', `<div class="ai-msg bot">${linkify(esc(out)).replace(/\n/g, '<br>')}</div>`);
+      if (aiRetrieved.length) {
+        const chips = aiRetrieved.slice(0, 3).map(r => {
+          const label = r.kind === 'step' ? (r.phaseTitle + ' · ' + r.stepTitle)
+            : (r.kind === 'phase' ? r.phaseTitle : (r.kind === 'course' ? 'كورسات ' + r.fieldName : r.fieldName));
+          const href = '#/f/' + r.fieldId + '/roadmap';
+          return '<a class="ai-chip" href="' + href + '">افتح: ' + esc(String(label).slice(0, 46)) + '</a>';
+        }).join('');
+        log.insertAdjacentHTML('beforeend', '<div class="ai-chips">' + chips + '</div>');
+      }
     } catch (e) {
       pending.remove();
       const msg = (e && e.name === 'TypeError')
@@ -3191,6 +3293,15 @@
           ${AI_VIDEOS.map(v => `<a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a>`).join(' · ')}
         </p>
         <p class="ai-hint">المفتاح بيتحفظ في المتصفح بتاعك بس (localStorage)، ومش بيتبعت لأي مكان غير جوجل. التوثيق الرسمي: <a href="${AI_DOCS_URL}" target="_blank" rel="noopener noreferrer">Gemini API keys</a>.</p>
+        <div class="ai-search-test">
+          <b>اختبر البحث في المحتوى</b>
+          <p class="ai-hint" style="margin:6px 0 8px">اكتب سؤال وشوف المقتطفات اللي المساعد هيبعتها للموديل — من غير مفتاح ومن غير أي اتصال.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="aiTestQ" type="text" placeholder="مثال: عايز أبدأ برمجة من الصفر" style="flex:1;min-width:160px" autocomplete="off">
+            <button class="btn ghost" type="button" data-aitest style="padding:6px 12px">اختبر البحث</button>
+          </div>
+          <div id="aiTestOut" class="ai-test-out" hidden></div>
+        </div>
         <label class="ai-field">
           <span>مفتاح Gemini API</span>
           <input id="aiKeyInp" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false">
@@ -3217,6 +3328,27 @@
       </div>`;
     document.body.appendChild(ov);
     bindRotateControl(ov);
+    const testBtn = ov.querySelector('[data-aitest]');
+    if (testBtn) testBtn.addEventListener('click', () => {
+      const qEl = ov.querySelector('#aiTestQ');
+      const outEl = ov.querySelector('#aiTestOut');
+      const q = (qEl && qEl.value || '').trim();
+      if (!q) { if (outEl) { outEl.hidden = false; outEl.textContent = 'اكتب سؤال الأول.'; } return; }
+      const rows = aiSearch(q);
+      if (!rows.length) {
+        outEl.hidden = false;
+        outEl.textContent = 'مفيش محتوى مطابق في المنصة للسؤال ده — المساعد هيقول كده صريح مش هيخترع.';
+        return;
+      }
+      outEl.hidden = false;
+      outEl.innerHTML = rows.map(r => {
+        const where = r.kind === 'step'
+          ? (r.fieldName + ' ← ' + r.phaseTitle + ' ← ' + r.stepTitle)
+          : (r.kind === 'phase' ? (r.fieldName + ' ← ' + r.phaseTitle)
+            : (r.fieldName + (r.kind === 'course' ? ' ← كورسات' : r.kind === 'book' ? ' ← كتب' : '')));
+        return '<div class="ai-test-row"><b>' + esc(where) + '</b><span>' + esc(String(r.text).slice(0, 140)) + '…</span></div>';
+      }).join('');
+    });
 
     const keyInp = ov.querySelector('#aiKeyInp');
     const modelInp = ov.querySelector('#aiModelInp');
