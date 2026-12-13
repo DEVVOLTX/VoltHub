@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-11.90';
+const VERSION = '2026-12-11.92';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -152,9 +152,15 @@ const SHELL = [
   './games/sudoku/vh.css',
   './games/sudoku/game.js',
   './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',,
+  './icons/favicon-512.png',
+  './icons/favicon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/favicon.svg',
+  './icons/favicon-16.png',
+  './icons/favicon-32.png',
+  './icons/favicon-48.png',
+  './icons/favicon-180.png',
+  './favicon.ico',
   './games/cat-trap/',
   './games/cat-trap/LICENSE',
   './games/cat-trap/catch-the-cat.js',

@@ -3277,20 +3277,41 @@
     document.body.appendChild(b);
   }
 
+  /* رسالة عربية قصيرة للمستخدم. نص الـAPI الخام بيروح للكونسول بس
+     (عشان مايظهرش إنجليزي مكسور قدام حد)، وبنستخدمه هنا للتصنيف فقط. */
+  function aiUserError(msg) {
+    const e = new Error(msg);
+    e.vhUser = true;
+    return e;
+  }
+
   function aiErrMsg(status, data) {
-    const detail = data && data.error && data.error.message ? ' — ' + String(data.error.message).slice(0, 140) : '';
-    if (status === 400 || status === 403) return 'المفتاح مش مقبول أو الـ API مش مفعّل على المشروع ده.' + detail;
-    if (status === 404) return 'الموديل «' + (aiCfg.model || '') + '» مش موجود. غيّره من ⚙ (جرّب ' + AI_MODEL_DEFAULT + ').' + detail;
-    if (status === 429) return 'وصلت لحد الاستخدام المجاني دلوقتي. استنى دقيقة وجرّب تاني.' + detail;
+    const errObj = (data && data.error) || null;
+    const raw = errObj && errObj.message ? String(errObj.message) : '';
+    const code = errObj && errObj.status ? String(errObj.status) : '';
+    try { if (status || raw || code) console.warn('[VoltHub AI] HTTP ' + status + ' ' + code + ' — ' + raw); } catch (x) {}
+    const keyIssue = status === 401 || status === 403
+      || /api[\s_-]*key|credential|permission/i.test(raw)
+      || /^(UNAUTHENTICATED|PERMISSION_DENIED|API_KEY_INVALID)$/.test(code);
+    if (keyIssue) return 'المفتاح مش صالح. اعمله من Google AI Studio وحطه في ⚙.';
+    if (status === 404 || /is not found|not supported|does not exist/i.test(raw)) {
+      const cur = aiCfg.model || AI_MODEL_DEFAULT;
+      return cur === AI_MODEL_DEFAULT
+        ? 'الموديل «' + cur + '» مش متاح على المفتاح ده. افتح ⚙ واضغط «جيب الموديلات المتاحة» واختار واحد.'
+        : 'الموديل «' + cur + '» مش متاح على المفتاح ده. غيّره من ⚙ (جرّب ' + AI_MODEL_DEFAULT + ').';
+    }
+    if (status === 429 || /quota|rate limit|RESOURCE_EXHAUSTED/i.test(raw) || /RESOURCE_EXHAUSTED/.test(code)) {
+      return 'وصلت لحد الاستخدام المسموح، استنى شوية وجرب تاني.';
+    }
     if (status >= 500) return 'سيرفر جوجل مش رادّ دلوقتي. جرّب بعد شوية.';
-    return 'الطلب مافيش قبلش (كود ' + status + ').' + detail;
+    return 'حصلت مشكلة في الاتصال، جرب تاني.';
   }
 
   async function aiFetchModels(key) {
     const url = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=' + encodeURIComponent(key);
     const res = await fetch(url);
     const data = await res.json().catch(() => null);
-    if (!res.ok) throw new Error(aiErrMsg(res.status, data));
+    if (!res.ok) throw aiUserError(aiErrMsg(res.status, data));
     const list = (data && data.models ? data.models : [])
       .filter(m => (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0)
       .map(m => String(m.name || '').replace(/^models\//, ''))
@@ -3336,12 +3357,12 @@
         })
       });
       const data = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(aiErrMsg(res.status, data));
+      if (!res.ok) throw aiUserError(aiErrMsg(res.status, data));
       const cand = data && data.candidates && data.candidates[0];
       const out = cand && cand.content && cand.content.parts
         ? cand.content.parts.map(p => p.text || '').join('').trim() : '';
       pending.remove();
-      if (!out) throw new Error('الرد جه فاضي. جرّب تصيغ السؤال بطريقة تانية.');
+      if (!out) throw aiUserError('الرد جه فاضي. جرّب تصيغ السؤال بطريقة تانية.');
       aiHistory.push({ role: 'model', text: out });
       log.insertAdjacentHTML('beforeend', `<div class="ai-msg bot">${linkify(esc(out)).replace(/\n/g, '<br>')}</div>`);
       if (aiRetrieved.length) {
@@ -3355,9 +3376,15 @@
       }
     } catch (e) {
       pending.remove();
-      const msg = (e && e.name === 'TypeError')
-        ? 'مفيش اتصال بالإنترنت، أو المتصفح منع الطلب.'
-        : (e && e.message ? e.message : 'حصل خطأ مش معروف.');
+      let msg;
+      if (e && e.vhUser) {
+        msg = e.message;
+      } else {
+        try { console.warn('[VoltHub AI]', e); } catch (x) {}
+        msg = (e && e.name === 'TypeError')
+          ? 'مفيش اتصال بالإنترنت، أو المتصفح منع الطلب.'
+          : 'حصلت مشكلة في الاتصال، جرب تاني.';
+      }
       log.insertAdjacentHTML('beforeend', `<div class="ai-msg err">${esc(msg)}</div>`);
     }
     log.scrollTop = log.scrollHeight;
@@ -3505,7 +3532,8 @@
         if (list.indexOf(aiCfg.model) >= 0) modelSel.value = aiCfg.model;
         mStatus.textContent = 'لقيت ' + list.length + ' موديل. اختار واحد.';
       } catch (e) {
-        mStatus.textContent = (e && e.message) ? e.message : 'مش عارف أجيب القائمة.';
+        if (!(e && e.vhUser)) { try { console.warn('[VoltHub AI]', e); } catch (x) {} }
+        mStatus.textContent = (e && e.vhUser) ? e.message : 'مش عارف أجيب قائمة الموديلات، جرب تاني.';
       }
     });
 
