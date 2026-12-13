@@ -31680,6 +31680,3472 @@ window.VOLTHUB_DATA.library = {
    "متوصلش ٥ فولت على منفذ تناظري في ESP32؛ المدى ٣.٣ فولت.",
    "مشروع واحد موثّق بكود ومخطط وتكلفة يساوي أكتر من عشر كورسات في الـCV."
   ]
+ },
+ {
+  "id": "psychology",
+  "name": "علم النفس",
+  "en": "Psychology",
+  "icon": "brain",
+  "tagline": "من السلوك والإدراك لحد الاضطرابات والقياس النفسي: يفهمك انت والناس، وبيفتح مسار مهني بيكبر في مصر.",
+  "level": "مبتدئ → فهم + مسار مهني",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "quiz",
+   "flashcards",
+   "notes",
+   "pomodoro",
+   "studyplan"
+  ],
+  "phases": [
+   {
+    "title": "علم النفس يعني إيه — ومدارسه",
+    "note": "علم النفس مش قراءة أفكار: هو دراسة السلوك والعمليات الذهنية بطريقة قابلة للاختبار.",
+    "steps": [
+     {
+      "title": "تعريفه وفروعه",
+      "desc": "تحليل نفسي وسلوكي ومعرفي وإنساني: كل مدرسة بتفسر السلوك بطريقة مختلفة. اعرف المدرسة قبل ما تصدق أي كلام عنها.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "American Psychological Association",
+        "url": "https://www.apa.org/topics"
+       }
+      ],
+      "id": "psychology:0:0",
+      "fieldId": "psychology",
+      "phaseTitle": "علم النفس يعني إيه — ومدارسه",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "الفرق بينه وبين الطب النفسي",
+      "desc": "الطبيب النفسي بيشخص ويعالج بالأدوية بعد كلية طب، والأخصائي النفسي بيشتغل بالعلاج النفسي والقياس بعد ماجستير. الخلط بينهم أشهر غلطة.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "APA — Psychology vs psychiatry",
+        "url": "https://www.apa.org/topics/psychology-psychiatry"
+       }
+      ],
+      "id": "psychology:0:1",
+      "fieldId": "psychology",
+      "phaseTitle": "علم النفس يعني إيه — ومدارسه",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "المنهج العلمي في النفس",
+      "desc": "مفيش «أنا حاسس إن» — فيه تجربة وملاحظة وعينة. أي ادعاء نفسي من غير بيانات هو رأي.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "OpenStax — Psychology",
+        "url": "https://openstax.org/books/psychology-2e/pages/1-introduction"
+       }
+      ],
+      "id": "psychology:0:2",
+      "fieldId": "psychology",
+      "phaseTitle": "علم النفس يعني إيه — ومدارسه",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "q5RYqaQiWTk",
+     "title": "علم النفس للمبتدئين: شرح من الصفر",
+     "channel": "حديث الليل"
+    }
+   },
+   {
+    "title": "السلوك والإدراك والتعلم",
+    "note": "كيف بنستقبل المعلومة وكيف بنتعلم — دي الأساس اللي بيبني عليه كل شغل نفسي.",
+    "steps": [
+     {
+      "title": "الإحساس والإدراك",
+      "desc": "الحواس بتستقبل، والإدراك بيفسر. المخ بيكمل الناقص وبيغلط، وده أصل أغلب «الخدع البصرية».",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "OpenStax — Sensation and perception",
+        "url": "https://openstax.org/books/psychology-2e/pages/5-introduction"
+       }
+      ],
+      "id": "psychology:1:0",
+      "fieldId": "psychology",
+      "phaseTitle": "السلوك والإدراك والتعلم",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "التعلم: شرطي واجتماعي",
+      "desc": "التعلم الشرطي (بافلوف) والملاحظة (باندورا). اتعلمهم بأمثلة من حياتك — أسرع من الحفظ.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OpenStax — Learning",
+        "url": "https://openstax.org/books/psychology-2e/pages/6-introduction"
+       }
+      ],
+      "id": "psychology:1:1",
+      "fieldId": "psychology",
+      "phaseTitle": "السلوك والإدراك والتعلم",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "الذاكرة والنسيان",
+      "desc": "ذاكرة قصيرة وطويلة، والتكرار المتباعد. ده اللي بيتحول لتقنية مذاكرة بتشتغل.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "OpenStax — Memory",
+        "url": "https://openstax.org/books/psychology-2e/pages/8-introduction"
+       }
+      ],
+      "id": "psychology:1:2",
+      "fieldId": "psychology",
+      "phaseTitle": "السلوك والإدراك والتعلم",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "T3vi3Z9-qGw",
+     "title": "مدخل إلى علم النفس — الإحساس والإدراك",
+     "channel": "خبايا النفس"
+    }
+   },
+   {
+    "title": "الاضطرابات النفسية وأساسيات العلاج",
+    "note": "معرفة الاضطرابات بتحمي من التشخيص الذاتي، وبتفرّق بين الضغط العادي والمرض.",
+    "steps": [
+     {
+      "title": "القلق والاكتئاب: الأعراض الفاصلة",
+      "desc": "حزن طبيعي مقابل اكتئاب إكلينيكي: المدة والأثر على الحياة اليومية. المعيار هو الأثر مش عدد الأعراض.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "WHO — Mental health",
+        "url": "https://www.who.int/health-topics/mental-health"
+       }
+      ],
+      "id": "psychology:2:0",
+      "fieldId": "psychology",
+      "phaseTitle": "الاضطرابات النفسية وأساسيات العلاج",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "أنواع العلاج النفسي",
+      "desc": "علاج معرفي سلوكي، وتحليلي، ودوائي. CBT هو الأكتر بحثًا في القلق والاكتئاب، وبيشتغل على الأفكار والسلوك.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "APA — Cognitive behavioral therapy",
+        "url": "https://www.apa.org/ptsd-guideline/patients-and-families/cognitive-behavioral"
+       }
+      ],
+      "id": "psychology:2:1",
+      "fieldId": "psychology",
+      "phaseTitle": "الاضطرابات النفسية وأساسيات العلاج",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "خط أحمر: متشخصش نفسك",
+      "desc": "الأدوات اللي على الإنترنت مش تشخيص. لو فيه أعراض مؤثرة، الطريق هو أخصائي مرخّص مش اختبار أونلاين.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "WHO — Mental health action",
+        "url": "https://www.who.int/initiatives/who-special-initiative-for-mental-health"
+       }
+      ],
+      "id": "psychology:2:2",
+      "fieldId": "psychology",
+      "phaseTitle": "الاضطرابات النفسية وأساسيات العلاج",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "453zzK54KQQ",
+     "title": "الأمراض النفسية — المحاضرة الأولى",
+     "channel": "Mahmoud Sewilam"
+    }
+   },
+   {
+    "title": "القياس والبحث النفسي",
+    "note": "القياس هو اللي بيحوّل الكلام لأرقام قابلة للمقارنة — وأغلب أخطاء المجال بتيجي من سوء القياس.",
+    "steps": [
+     {
+      "title": "الصدق والثبات",
+      "desc": "الصدق: بيقيس اللي المفروض يقيسه. الثبات: نفس النتيجة لو أعدت. أي اختبار من غير الاتنين مش أداة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Simply Psychology — Reliability & validity",
+        "url": "https://www.simplypsychology.org/reliability.html"
+       }
+      ],
+      "id": "psychology:3:0",
+      "fieldId": "psychology",
+      "phaseTitle": "القياس والبحث النفسي",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "المتغيرات والمقاييس",
+      "desc": "متغير مستقل وتابع، ومقياس اسمي/ترتيبي/فتري. اختيار المقياس بيحدد الإحصاء اللي تستخدمه.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OpenStax — Statistics",
+        "url": "https://openstax.org/books/introduction-psychology/pages/2-introduction"
+       }
+      ],
+      "id": "psychology:3:1",
+      "fieldId": "psychology",
+      "phaseTitle": "القياس والبحث النفسي",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "أخلاقيات البحث",
+      "desc": "الموافقة المستنيرة والسرية وحق الانسحاب. أي بحث نفسي من غيرهم مرفوض مهنيًا وقانونًا.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "APA — Ethics code",
+        "url": "https://www.apa.org/ethics/code"
+       }
+      ],
+      "id": "psychology:3:2",
+      "fieldId": "psychology",
+      "phaseTitle": "القياس والبحث النفسي",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "UVNQL1SJPPA",
+     "title": "دروس القياس النفسي — المتغيرات ومستويات القياس",
+     "channel": "خبايا النفس"
+    }
+   },
+   {
+    "title": "المسار المهني: الإرشاد والعلاج",
+    "note": "المجال بيحتاج تدريب تحت إشراف، مش كورسات بس. اعرف الطريق من الأول.",
+    "steps": [
+     {
+      "title": "الطريق في مصر",
+      "desc": "بكالوريوس علم نفس ثم دبلوم/ماجستير إكلينيكي وتدريب تحت إشراف. لازم تكون عارف الجهة المرخِّصة قبل ما تصرف على كورسات.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "نقابة الأخصائيين الاجتماعيين والنفسيين",
+        "url": "https://www.egyptpsychology.com/"
+       }
+      ],
+      "id": "psychology:4:0",
+      "fieldId": "psychology",
+      "phaseTitle": "المسار المهني: الإرشاد والعلاج",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "أول خبرة عملية",
+      "desc": "تطوع في خط دعم نفسي أو مركز إرشاد تحت إشراف. الخبرة المبكرة بتفرق أكتر من عدد الكورسات.",
+      "time": "٣ شهور",
+      "links": [
+       {
+        "name": "WHO — Psychological first aid",
+        "url": "https://www.who.int/publications/i/item/9789241548205"
+       }
+      ],
+      "id": "psychology:4:1",
+      "fieldId": "psychology",
+      "phaseTitle": "المسار المهني: الإرشاد والعلاج",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "الحدود المهنية",
+      "desc": "متعالجش حد من أهلك ولا صحابك، ومتشتغلش من غير إشراف. الحدود دي بتحمي انت والعميل.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "APA — Ethical principles",
+        "url": "https://www.apa.org/ethics/code"
+       }
+      ],
+      "id": "psychology:4:2",
+      "fieldId": "psychology",
+      "phaseTitle": "المسار المهني: الإرشاد والعلاج",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "wAyVm0iw2Og",
+     "title": "ماذا يحدث داخل العيادات النفسية؟",
+     "channel": "عرب كاست"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Introduction to Psychology",
+    "provider": "Yale — Coursera",
+    "url": "https://www.coursera.org/learn/introduction-psychology",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "أشهر مدخل لعلم النفس أونلاين من Yale — محتوى أكاديمي بشهادة.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "OpenStax Psychology 2e",
+    "provider": "OpenStax (مجاني)",
+    "url": "https://openstax.org/books/psychology-2e/pages/1-introduction",
+    "price": "مجاني",
+    "cert": false,
+    "note": "كتاب جامعي كامل مجاني — أفضل مرجع تأسيسي بدون فلوس.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "The Science of Well-Being",
+    "provider": "Yale — Coursera",
+    "url": "https://www.coursera.org/learn/the-science-of-well-being",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "تطبيق عملي لأبحاث السعادة والسلوك — الأشهر على Coursera.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "Psychological First Aid",
+    "provider": "WHO",
+    "url": "https://www.who.int/publications/i/item/9789241548205",
+    "price": "مجاني",
+    "cert": false,
+    "note": "دليل رسمي مجاني للتدخل الأولي في الأزمات — أساس لأي شغل ميداني.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "Psychology (OpenStax)",
+    "author": "OpenStax",
+    "url": "https://openstax.org/books/psychology-2e/pages/1-introduction",
+    "note": "كتاب جامعي مجاني شامل — الأفضل للبداية الجدية.",
+    "free": true
+   },
+   {
+    "title": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman",
+    "url": "https://us.macmillan.com/books/9780374533557/thinkingfastandslow",
+    "note": "أعمق كتاب عن التفكير والقرارات — مدفوع ويستاهل.",
+    "free": false
+   },
+   {
+    "title": "DSM-5-TR",
+    "author": "American Psychiatric Association",
+    "url": "https://www.psychiatry.org/psychiatrists/practice/dsm",
+    "note": "المرجع التشخيصي الرسمي — غالي ومتخصص، للقراءة المرجعية فقط.",
+    "free": false
+   }
+  ],
+  "creators": [
+   {
+    "name": "خبايا النفس",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@khafayaalnafs"
+     }
+    ],
+    "desc": "سلسلة عربية مرتبة في مدخل علم النفس والقياس النفسي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "حديث الليل",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@hadeethellel"
+     }
+    ],
+    "desc": "شرح مبسط لعلم النفس من الصفر بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "عرب كاست",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@ArabCast"
+     }
+    ],
+    "desc": "حوارات مع أطباء نفسيين عن العلاج والاضطرابات.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Mahmoud Sewilam",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MahmoudSewilam"
+     }
+    ],
+    "desc": "محاضرات عربية في الأمراض النفسية.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "ابدأ من كتاب OpenStax المجاني بدل كورسات عشوائية — نفس المنهج الجامعي بدون فلوس.",
+   "متشخصش نفسك ولا غيرك من الإنترنت؛ الأدوات دي مش تشخيص.",
+   "الفرق بين الطبيب النفسي والأخصائي النفسي مهم قبل ما تختار طريقك.",
+   "أي ادعاء نفسي من غير بيانات ومصدر اتعامل معاه كرأي.",
+   "التدريب تحت إشراف أهم من عدد الكورسات في المسار المهني."
+  ]
+ },
+ {
+  "id": "science",
+  "name": "العلوم والرياضيات",
+  "en": "Science & Mathematics",
+  "icon": "spark",
+  "tagline": "فيزياء وكيمياء وأحياء ورياضيات بمستوى ثانوي وجامعي: أساس أي كلية علمية، وأنت في البكالوريا دلوقتي.",
+  "level": "ثانوي → جامعة",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "calculator",
+   "converter",
+   "flashcards",
+   "quiz",
+   "studyplan",
+   "pomodoro"
+  ],
+  "phases": [
+   {
+    "title": "الفيزياء: الحركة والقوى والطاقة",
+    "note": "الفيزياء مش حفظ قوانين — هي فهم إن كل حاجة بتتحرك لسبب، والقوانين هي الوصف.",
+    "steps": [
+     {
+      "title": "الحركة والسرعة والتعجيل",
+      "desc": "السرعة تغيّر الموضع، والتعجيل تغيّر السرعة. المسائل بتبدأ من رسم الحركة قبل أي معادلة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Khan Academy — Physics",
+        "url": "https://www.khanacademy.org/science/physics"
+       }
+      ],
+      "id": "science:0:0",
+      "fieldId": "science",
+      "phaseTitle": "الفيزياء: الحركة والقوى والطاقة",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "قوانين نيوتن التلاتة",
+      "desc": "قوة = كتلة × تعجيل، ولكل فعل رد فعل. اتدرب على رسم القوى (free body diagram) قبل الحل.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OpenStax — College Physics",
+        "url": "https://openstax.org/books/college-physics-2e/pages/4-introduction-to-dynamics"
+       }
+      ],
+      "id": "science:0:1",
+      "fieldId": "science",
+      "phaseTitle": "الفيزياء: الحركة والقوى والطاقة",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "الشغل والطاقة وحفظها",
+      "desc": "الطاقة بتتحول مش بتختفي. حفظ الطاقة بيحل مسائل بتاخد صفحة بالقوانين.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OpenStax — Work and energy",
+        "url": "https://openstax.org/books/college-physics-2e/pages/7-introduction-to-work-energy-and-energy-resources"
+       }
+      ],
+      "id": "science:0:2",
+      "fieldId": "science",
+      "phaseTitle": "الفيزياء: الحركة والقوى والطاقة",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "0YRzkblUbTM",
+     "title": "الميكانيكا 1 — قوانين نيوتن",
+     "channel": "Feeras Bohadi"
+    }
+   },
+   {
+    "title": "الكيمياء: الذرة والتفاعلات",
+    "note": "من تركيب الذرة للتفاعل — الكيمياء بتفسر ليه الحاجات بتتفاعل بالشكل ده.",
+    "steps": [
+     {
+      "title": "الذرة والجدول الدوري",
+      "desc": "بروتونات ونيوترونات وإلكترونات، والتوزيع الإلكتروني هو سبب خصائص العنصر.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OpenStax — Chemistry 2e",
+        "url": "https://openstax.org/books/chemistry-2e/pages/1-introduction"
+       }
+      ],
+      "id": "science:1:0",
+      "fieldId": "science",
+      "phaseTitle": "الكيمياء: الذرة والتفاعلات",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "الروابط الكيميائية",
+      "desc": "أيونية وتساهمية ومعدنية. نوع الرابطة بيحدد خصائص المادة (توصيل، انصهار، ذوبان).",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Khan Academy — Chemical bonds",
+        "url": "https://www.khanacademy.org/science/chemistry"
+       }
+      ],
+      "id": "science:1:1",
+      "fieldId": "science",
+      "phaseTitle": "الكيمياء: الذرة والتفاعلات",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "التفاعلات وموازنة المعادلات",
+      "desc": "عدد الذرات ثابت: وازن الطرفين. المول هو وحدة العد في الكيمياء.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OpenStax — Stoichiometry",
+        "url": "https://openstax.org/books/chemistry-2e/pages/4-introduction-to-stoichiometry-of-chemical-reactions"
+       }
+      ],
+      "id": "science:1:2",
+      "fieldId": "science",
+      "phaseTitle": "الكيمياء: الذرة والتفاعلات",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "8IPrFd19qsQ",
+     "title": "Atomistic 01 — مقدمة في الذرة",
+     "channel": "DISCOVER | إكتشِف"
+    }
+   },
+   {
+    "title": "الأحياء: الخلية والوراثة",
+    "note": "الخلية وحدة الحياة، والجين هو تعليماتها. الفهم هنا بيفتح الطب والزراعة والتقنية الحيوية.",
+    "steps": [
+     {
+      "title": "الخلية وانقسامها",
+      "desc": "خلايا حقيقية وبدائية، وميتوزيس مقابل ميوزيس. الفرق بينهم أساس فهم الوراثة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Khan Academy — Biology",
+        "url": "https://www.khanacademy.org/science/biology"
+       }
+      ],
+      "id": "science:2:0",
+      "fieldId": "science",
+      "phaseTitle": "الأحياء: الخلية والوراثة",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "DNA والوراثة المندلية",
+      "desc": "الجين بيورّث بالاحتمالات. اتدرب على مربع بانيت لحل مسائل الوراثة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OpenStax — Biology 2e",
+        "url": "https://openstax.org/books/biology-2e/pages/12-introduction-to-mendelian-genetics"
+       }
+      ],
+      "id": "science:2:1",
+      "fieldId": "science",
+      "phaseTitle": "الأحياء: الخلية والوراثة",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "الطاقة في الخلية",
+      "desc": "التنفس الخلوي والبناء الضوئي: إنتاج الطاقة واستهلاكها في الخلية.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OpenStax — Cellular respiration",
+        "url": "https://openstax.org/books/biology-2e/pages/7-introduction-to-cellular-respiration"
+       }
+      ],
+      "id": "science:2:2",
+      "fieldId": "science",
+      "phaseTitle": "الأحياء: الخلية والوراثة",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "L9zc_KEWpI4",
+     "title": "أساسيات علم الوراثة",
+     "channel": "Mohammad Shanaah"
+    }
+   },
+   {
+    "title": "الرياضيات: التفاضل والتكامل",
+    "note": "التفاضل بيقيس التغيّر، والتكامل بيجمع الأجزاء. دول مفتاح أي كلية هندسة أو علوم أو اقتصاد.",
+    "steps": [
+     {
+      "title": "الدوال والنهايات",
+      "desc": "قبل التفاضل: تفهم الدالة وسلوكها عند نقطة. النهاية هي أساس المشتقة.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "Khan Academy — Calculus 1",
+        "url": "https://www.khanacademy.org/math/calculus-1"
+       }
+      ],
+      "id": "science:3:0",
+      "fieldId": "science",
+      "phaseTitle": "الرياضيات: التفاضل والتكامل",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "المشتقة وتطبيقاتها",
+      "desc": "المشتقة = معدل التغيّر. بتستخدم في القيم العظمى والصغرى وفي الفيزياء.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "OpenStax — Calculus Volume 1",
+        "url": "https://openstax.org/books/calculus-volume-1/pages/3-introduction"
+       }
+      ],
+      "id": "science:3:1",
+      "fieldId": "science",
+      "phaseTitle": "الرياضيات: التفاضل والتكامل",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "التكامل والمساحات",
+      "desc": "التكامل مساحة تحت المنحنى، وعكسه التفاضل. اتدرب على المسائل التطبيقية مش الحفظ.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "OpenStax — Integration",
+        "url": "https://openstax.org/books/calculus-volume-1/pages/5-introduction"
+       }
+      ],
+      "id": "science:3:2",
+      "fieldId": "science",
+      "phaseTitle": "الرياضيات: التفاضل والتكامل",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "5Ybnnr45cBM",
+     "title": "لأول مرة هتفهم تفاضل وتكامل",
+     "channel": "AH Academy"
+    }
+   },
+   {
+    "title": "مهارات: حل المسائل والمنهج العلمي",
+    "note": "أهم مهارة في العلوم مش الحفظ — هي إنك تحل مسألة مالهاش مثال قبلها.",
+    "steps": [
+     {
+      "title": "خطوات حل أي مسألة",
+      "desc": "افهم المعطى والمطلوب، ارسم، اختار القانون، عوّض بوحدات، وراجع النتيجة منطقيًا.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Khan Academy — Problem solving",
+        "url": "https://www.khanacademy.org/"
+       }
+      ],
+      "id": "science:4:0",
+      "fieldId": "science",
+      "phaseTitle": "مهارات: حل المسائل والمنهج العلمي",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "الوحدات والأرقام المعنوية",
+      "desc": "الوحدة الغلط بتبوّظ المسألة الصح. حوّل قبل ما تعوّض، وحدد عدد الأرقام المعنوية.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "NIST — SI units",
+        "url": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+       }
+      ],
+      "id": "science:4:1",
+      "fieldId": "science",
+      "phaseTitle": "مهارات: حل المسائل والمنهج العلمي",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "المنهج العلمي والبحث",
+      "desc": "فرضية وتجربة ونتيجة. نفس المنطق في المدرسة والجامعة والبحث.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OpenStax — The scientific method",
+        "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
+       }
+      ],
+      "id": "science:4:2",
+      "fieldId": "science",
+      "phaseTitle": "مهارات: حل المسائل والمنهج العلمي",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "ZSz8DCFsOI0",
+     "title": "كيف تحل أي مسألة فيزياء؟",
+     "channel": "المصباح العلمي"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Khan Academy — Physics & Math",
+    "provider": "Khan Academy",
+    "url": "https://www.khanacademy.org/science/physics",
+    "price": "مجاني",
+    "cert": false,
+    "note": "أفضل مسار مجاني متدرّج في الفيزياء والرياضيات مع تمارين تفاعلية.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "OpenStax — College Physics 2e",
+    "provider": "OpenStax",
+    "url": "https://openstax.org/books/college-physics-2e/pages/1-introduction",
+    "price": "مجاني",
+    "cert": false,
+    "note": "كتاب جامعي كامل مجاني في الفيزياء بأمثلة محلولة.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Introduction to Calculus",
+    "provider": "Coursera — University of Sydney",
+    "url": "https://www.coursera.org/learn/introduction-to-calculus",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "مدخل منظم للتفاضل بشهادة — بديل مرتب لو الكتب تقيلة.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "MIT OpenCourseWare — Physics",
+    "provider": "MIT",
+    "url": "https://ocw.mit.edu/search/?q=physics",
+    "price": "مجاني",
+    "cert": false,
+    "note": "محاضرات وملفات MIT مجانًا — أعمق محتوى أكاديمي متاح.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "College Physics 2e",
+    "author": "OpenStax",
+    "url": "https://openstax.org/books/college-physics-2e/pages/1-introduction",
+    "note": "مرجع كامل مجاني بأمثلة محلولة — يكفي عن أي كتاب مدفوع في البداية.",
+    "free": true
+   },
+   {
+    "title": "Chemistry 2e",
+    "author": "OpenStax",
+    "url": "https://openstax.org/books/chemistry-2e/pages/1-introduction",
+    "note": "كتاب كيمياء جامعي مجاني بجودة عالية.",
+    "free": true
+   },
+   {
+    "title": "Calculus Volume 1",
+    "author": "OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/1-introduction",
+    "note": "تفاضل وتكامل بأمثلة وتمارين — مجاني.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "المصباح العلمي",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@AlMesbahAlElmy"
+     }
+    ],
+    "desc": "حل مسائل فيزياء بالعربي بمنهج عملي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Feeras Bohadi",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@FeerasBohadi"
+     }
+    ],
+    "desc": "ملخصات عربية في الميكانيكا وقوانين نيوتن.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Mohammad Shanaah",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MohammadShanaah"
+     }
+    ],
+    "desc": "شرح عربي مبسط للوراثة والأحياء.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "AH Academy",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@AHacademy"
+     }
+    ],
+    "desc": "تفاضل وتكامل بالعربي بطريقة مفهومة.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "قبل أي معادلة ارسم المسألة — الرسم بيحل نص المسألة.",
+   "استخدم كتب OpenStax المجانية بدل شراء كتب — نفس المستوى بدون تكلفة.",
+   "حل ٥ مسائل بنفسك أحسن من قراءة ٥ حلول.",
+   "الوحدات والأرقام المعنوية بتفرق بين إجابة صح وإجابة شبه صح.",
+   "الرياضيات بتبني على بعضها: أي فجوة في الأساس هتوقفك بعدين، فارجع للموضوع مش للحل."
+  ]
+ },
+ {
+  "id": "admissions",
+  "name": "التقديم للجامعات والبحث العلمي",
+  "en": "University Admissions & Research",
+  "icon": "cap",
+  "tagline": "اختيار الكلية وملف التقديم والمنح والاختبارات والكتابة الأكاديمية: الشغل اللي بيحدد مستقبلك بعد الثانوية.",
+  "level": "ثانوي → جامعة",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "cvmaker",
+   "formalemail",
+   "wordcount",
+   "studyplan",
+   "linkcheck",
+   "notes"
+  ],
+  "phases": [
+   {
+    "title": "اختيار الكلية والتخصص",
+    "note": "القرار مش «أشهر كلية» — هو تقاطع قدرتك وسوق العمل وشغفك الحقيقي.",
+    "steps": [
+     {
+      "title": "اعرف نفسك قبل القايمة",
+      "desc": "اكتب ٣ مواد بتحبها و٣ بتبقى فيها كويس، و٣ وظايف بتتخيل نفسك فيها بعد ٥ سنين. التطابق بينهم هو أول فلتر.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "O*NET — Interest Profiler",
+        "url": "https://www.mynextmove.org/explore/ip"
+       }
+      ],
+      "id": "admissions:0:0",
+      "fieldId": "admissions",
+      "phaseTitle": "اختيار الكلية والتخصص",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "اقرا خطة الكلية مش اسمها",
+      "desc": "كل كلية ليها مواد وسنوات وتخصصات. اقرا الخطة الدراسية من موقع الجامعة قبل ما تقدم — الاسم لوحده مضلل.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "المجلس الأعلى للجامعات",
+        "url": "https://scu.eg/"
+       }
+      ],
+      "id": "admissions:0:1",
+      "fieldId": "admissions",
+      "phaseTitle": "اختيار الكلية والتخصص",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "سوق العمل الحقيقي",
+      "desc": "شوف إعلانات وظايف فعلية للتخصص اللي بتفكر فيه، واقرا المطلوب فيها. ده أدق من أي كلام عام.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Wuzzuf — وظايف مصر",
+        "url": "https://wuzzuf.net/"
+       }
+      ],
+      "id": "admissions:0:2",
+      "fieldId": "admissions",
+      "phaseTitle": "اختيار الكلية والتخصص",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "kV8G6UeDcvw",
+     "title": "الطريقة الصح لاختيار التخصص الجامعي",
+     "channel": "محمد الغندور"
+    }
+   },
+   {
+    "title": "ملف التقديم والسيرة الأكاديمية",
+    "note": "الملف مش ورقة واحدة — هو مجموعة أدلة إنك جاهز.",
+    "steps": [
+     {
+      "title": "السيرة الذاتية للطالب",
+      "desc": "تعليم ومشاريع ومهارات وأنشطة. من غير خبرة: المشاريع الدراسية والكورسات والتطوع هي اللي بتملا الفراغ.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Harvard — Resume guide",
+        "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
+       }
+      ],
+      "id": "admissions:1:0",
+      "fieldId": "admissions",
+      "phaseTitle": "ملف التقديم والسيرة الأكاديمية",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "خطاب الدافع (Motivation Letter)",
+      "desc": "ليه انت وليه التخصص ده وليه الجامعة دي — بمثال محدد مش كلام عام. صفحة واحدة تكفي.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "DAAD — Motivation letter",
+        "url": "https://www.daad.de/en/studying-in-germany/application/motivation-letter/"
+       }
+      ],
+      "id": "admissions:1:1",
+      "fieldId": "admissions",
+      "phaseTitle": "ملف التقديم والسيرة الأكاديمية",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "خطاب التوصية",
+      "desc": "اطلبه من مدرس يعرفك فعلًا، وابعتله نقاطك وإنجازاتك. التوصية العامة مش بتفرق.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Common App — Recommendations",
+        "url": "https://www.commonapp.org/"
+       }
+      ],
+      "id": "admissions:1:2",
+      "fieldId": "admissions",
+      "phaseTitle": "ملف التقديم والسيرة الأكاديمية",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "q9buz2p-cwc",
+     "title": "شرح إنشاء سيرة ذاتية CV",
+     "channel": "قناة أمير للتوظيف"
+    }
+   },
+   {
+    "title": "المنح والدراسة بالخارج",
+    "note": "المنحة مش حظ — هي ملف مكتمل قبل الموعد بسنة.",
+    "steps": [
+     {
+      "title": "أنواع المنح ومصادرها",
+      "desc": "منح حكومية (Chevening وDAAD وErasmus) ومنح جامعات. ابدأ من مواقع الجامعات والجهات الرسمية مش من صفحات فيسبوك.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Chevening Scholarships",
+        "url": "https://www.chevening.org/"
+       },
+       {
+        "name": "DAAD — Scholarships",
+        "url": "https://www.daad.de/en/"
+       }
+      ],
+      "id": "admissions:2:0",
+      "fieldId": "admissions",
+      "phaseTitle": "المنح والدراسة بالخارج",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "المواعيد والوثائق",
+      "desc": "لكل منحة تقويم ومستندات (ترجمة معتمدة، كشف درجات، إثبات لغة). جهّز فولدر واحد بكل المستندات بيتستخدم في كل التقديمات.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Erasmus+ — Opportunities",
+        "url": "https://erasmus-plus.ec.europa.eu/opportunities"
+       }
+      ],
+      "id": "admissions:2:1",
+      "fieldId": "admissions",
+      "phaseTitle": "المنح والدراسة بالخارج",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "التمويل والبدائل",
+      "desc": "لو مفيش منحة كاملة: مساعدات جزئية، عمل جزئي، أو دراسة في دولة بتكاليف أقل. احسب التكلفة الكلية قبل ما تقدم.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Study in Germany — Costs",
+        "url": "https://www.study-in-germany.de/en/"
+       }
+      ],
+      "id": "admissions:2:2",
+      "fieldId": "admissions",
+      "phaseTitle": "المنح والدراسة بالخارج",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "1TpXyw0beW0",
+     "title": "كل اللي محتاج تعرفه علشان تتقبل في أي منحة",
+     "channel": "Habiba Deyaa"
+    }
+   },
+   {
+    "title": "الاختبارات: SAT وIELTS",
+    "note": "الاختبارات مش مقياس ذكاء — هي مقياس تحضير. اللي بيتدرب بخطة بيجيب أعلى.",
+    "steps": [
+     {
+      "title": "SAT: الشكل والاستراتيجية",
+      "desc": "قراءة وكتابة + رياضيات. التدريب على اختبارات حقيقية بيفرق أكتر من أي كورس.",
+      "time": "شهرين",
+      "links": [
+       {
+        "name": "College Board — SAT",
+        "url": "https://satsuite.collegeboard.org/sat"
+       }
+      ],
+      "id": "admissions:3:0",
+      "fieldId": "admissions",
+      "phaseTitle": "الاختبارات: SAT وIELTS",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "IELTS/TOEFL",
+      "desc": "أربع مهارات، والدرجة المطلوبة بتختلف بالجامعة. اتدرب على شكل الاختبار مش على الإنجليزي العام بس.",
+      "time": "شهرين",
+      "links": [
+       {
+        "name": "IELTS — Official",
+        "url": "https://ielts.org/"
+       }
+      ],
+      "id": "admissions:3:1",
+      "fieldId": "admissions",
+      "phaseTitle": "الاختبارات: SAT وIELTS",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "خطة تحضير ٦ أسابيع",
+      "desc": "أسبوع تشخيص، ٤ أسابيع تدريب مركّز على أضعف قسم، أسبوع اختبارات كاملة بتوقيت.",
+      "time": "٦ أسابيع",
+      "links": [
+       {
+        "name": "Khan Academy — Official SAT prep",
+        "url": "https://www.khanacademy.org/sat"
+       }
+      ],
+      "id": "admissions:3:2",
+      "fieldId": "admissions",
+      "phaseTitle": "الاختبارات: SAT وIELTS",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "WmJniGcHoZY",
+     "title": "SAT Math — شرح وحل امتحان",
+     "channel": "Rabaa Farrag"
+    }
+   },
+   {
+    "title": "البحث العلمي والكتابة الأكاديمية",
+    "note": "المهارة دي بتخدمك في الجامعة وفي أي شغل بعدها.",
+    "steps": [
+     {
+      "title": "قراءة ورقة بحثية",
+      "desc": "Abstract ثم المقدمة ثم النتائج. مش لازم تقرا كل صفحة — اعرف تسأل الورقة سؤال.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "How to read a paper — guide",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4103576/"
+       }
+      ],
+      "id": "admissions:4:0",
+      "fieldId": "admissions",
+      "phaseTitle": "البحث العلمي والكتابة الأكاديمية",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "هيكل البحث",
+      "desc": "مشكلة وأهداف ومنهج ونتائج ومناقشة ومراجع. المراجع بنمط واحد (APA) من الأول.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "Purdue OWL — APA style",
+        "url": "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/general_format.html"
+       }
+      ],
+      "id": "admissions:4:1",
+      "fieldId": "admissions",
+      "phaseTitle": "البحث العلمي والكتابة الأكاديمية",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "الاقتباس وتجنب الانتحال",
+      "desc": "أي فكرة مش بتاعتك ليها مرجع، والاقتباس الحرفي بعلامات. الانتحال بيسقط درجات وبيسقط سمعة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Turnitin — Plagiarism",
+        "url": "https://www.turnitin.com/"
+       }
+      ],
+      "id": "admissions:4:2",
+      "fieldId": "admissions",
+      "phaseTitle": "البحث العلمي والكتابة الأكاديمية",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "EGKV2gL9ZPw",
+     "title": "خطوات كتابة البحث الجامعي كاملة",
+     "channel": "محمد الحصري"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "How to Write a Thesis",
+    "provider": "Coursera — UC Irvine",
+    "url": "https://www.coursera.org/learn/how-to-write-a-thesis",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "منهج كامل للبحث والكتابة الأكاديمية بشهادة.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "Khan Academy — Official SAT Practice",
+    "provider": "Khan Academy",
+    "url": "https://www.khanacademy.org/sat",
+    "price": "مجاني",
+    "cert": false,
+    "note": "تدريب SAT رسمي مجاني بالشراكة مع College Board.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Coursera — Academic English",
+    "provider": "Coursera — UC Irvine",
+    "url": "https://www.coursera.org/specializations/academic-english",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "تخصص في الكتابة الأكاديمية بالإنجليزي — مفيد للتقديم والدراسة.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "DAAD Scholarship Database",
+    "provider": "DAAD",
+    "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "قاعدة بيانات رسمية لأكبر المنح في ألمانيا — مصدر مباشر مش وسيط.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "They Say / I Say",
+    "author": "Gerald Graff & Cathy Birkenstein",
+    "url": "https://wwnorton.com/books/9781324077077",
+    "note": "أفضل كتاب لتعلم الكتابة الأكاديمية الجدلية — مدفوع.",
+    "free": false
+   },
+   {
+    "title": "The Craft of Research",
+    "author": "Wayne Booth et al.",
+    "url": "https://press.uchicago.edu/ucp/books/book/chicago/C/bo22787185.html",
+    "note": "المرجع الكلاسيكي في منهجية البحث — مدفوع.",
+    "free": false
+   },
+   {
+    "title": "APA Style Guide (مجاني)",
+    "author": "APA",
+    "url": "https://apastyle.apa.org/",
+    "note": "دليل التوثيق الرسمي المجاني — استخدمه بدل أي ملخص.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "محمد الغندور",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MohammedGhondor"
+     }
+    ],
+    "desc": "اختيار التخصص الجامعي والمسار المهني بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Habiba Deyaa",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@HabibaDeyaa"
+     }
+    ],
+    "desc": "المنح والتقديم للجامعات بالعربي خطوة بخطوة.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Rabaa Farrag",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@RabaaFarrag"
+     }
+    ],
+    "desc": "شرح SAT Math بالعربي وحل امتحانات.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "محمد الحصري",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MohamedElHosary"
+     }
+    ],
+    "desc": "خطوات كتابة البحث الجامعي والكتابة الأكاديمية.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "اقرا الخطة الدراسية للكلية من موقع الجامعة قبل ما تقدم — الاسم مش كفاية.",
+   "جهّز فولدر مستندات واحد (درجات + ترجمة + لغة + CV) وبيتستخدم في كل التقديمات.",
+   "SAT وIELTS بيتحسنوا بالتدريب على اختبارات حقيقية مش بكورسات نظرية.",
+   "ابدأ المنح قبل الموعد بسنة — أغلب اللي بيخسروا بيدخلوا في آخر أسبوع.",
+   "أي معلومة عن منحة لازم تيجي من موقع الجهة المانحة، مش من صفحة وسيطة."
+  ]
+ },
+ {
+  "id": "hr",
+  "name": "الموارد البشرية",
+  "en": "Human Resources",
+  "icon": "briefcase",
+  "tagline": "توظيف وتقييم ورواتب وقانون عمل: كل شركة فوق عشرين موظف بتحتاجها، والطلب عليها ثابت في مصر والخليج.",
+  "level": "مبتدئ → شغل فعلي",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "cvmaker",
+   "formalemail",
+   "salarynet",
+   "attendance",
+   "weighted",
+   "notes"
+  ],
+  "phases": [
+   {
+    "title": "الموارد البشرية يعني إيه",
+    "note": "الـHR مش «شغل ورق» — هو اللي بيضمن إن الشركة عندها الناس الصح في المكان الصح.",
+    "steps": [
+     {
+      "title": "وظايف الـHR الخمسة",
+      "desc": "توظيف وتقييم وتطوير ورواتب وعلاقات عمل. كل وظيفة ليها مؤشرات ومهارات مختلفة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "SHRM — HR careers",
+        "url": "https://www.shrm.org/"
+       }
+      ],
+      "id": "hr:0:0",
+      "fieldId": "hr",
+      "phaseTitle": "الموارد البشرية يعني إيه",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "الفرق بين HR وPersonnel",
+      "desc": "الـPersonnel بيمسك الورق والتأمينات، والـHR بيشتغل على الأداء والتطوير والثقافة. الفرق بيظهر في الراتب والمسار.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "CIPD — HR explained",
+        "url": "https://www.cipd.org/en/knowledge/"
+       }
+      ],
+      "id": "hr:0:1",
+      "fieldId": "hr",
+      "phaseTitle": "الموارد البشرية يعني إيه",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "دورة حياة الموظف",
+      "desc": "من إعلان الوظيفة للتخرج من الشركة. كل مرحلة ليها مستنداتها ومقاييسها.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "BambooHR — Employee lifecycle",
+        "url": "https://www.bamboohr.com/resources/hr-glossary/employee-lifecycle"
+       }
+      ],
+      "id": "hr:0:2",
+      "fieldId": "hr",
+      "phaseTitle": "الموارد البشرية يعني إيه",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "7IAp7JGbrtM",
+     "title": "دليلك لفهم مجال الموارد البشرية",
+     "channel": "iCareer"
+    }
+   },
+   {
+    "title": "التوظيف والاختيار",
+    "note": "أغلى غلطة في الشركة توظيف غلط — والفلترة الصح بتبدأ من الوصف الوظيفي.",
+    "steps": [
+     {
+      "title": "الوصف الوظيفي والمواصفات",
+      "desc": "مهام ومسؤوليات ومؤهلات ومهارات. الوصف العام بيجيب متقدمين غلط وبيطوّل الفلترة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "SHRM — Job descriptions",
+        "url": "https://www.shrm.org/topics-tools/tools/job-descriptions"
+       }
+      ],
+      "id": "hr:1:0",
+      "fieldId": "hr",
+      "phaseTitle": "التوظيف والاختيار",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "المقابلة المنظمة",
+      "desc": "أسئلة موحدة لكل المتقدمين بمقياس واضح. المقابلة العشوائية بتخلي القرار مزاجي وبتزود التحيز.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Google — Structured interviewing",
+        "url": "https://www.google.com/about/careers/applications/how-we-hire/"
+       }
+      ],
+      "id": "hr:1:1",
+      "fieldId": "hr",
+      "phaseTitle": "التوظيف والاختيار",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "الاختبارات والتحقق من المراجع",
+      "desc": "اختبار تقني أو حالة عملية + تحقق من مرجع واحد على الأقل. التحقق بيرفع جودة الاختيار بشكل ملموس.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Indeed — Reference checks",
+        "url": "https://www.indeed.com/hire/c/info/reference-checks"
+       }
+      ],
+      "id": "hr:1:2",
+      "fieldId": "hr",
+      "phaseTitle": "التوظيف والاختيار",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "aBUzX7vlcqw",
+     "title": "التوظيف وأسرار إدارة الموارد البشرية",
+     "channel": "العين الإخبارية"
+    }
+   },
+   {
+    "title": "تقييم الأداء والتطوير",
+    "note": "التقييم اللي بيحصل مرة في السنة بدون متابعة هو أسوأ من مفيش تقييم.",
+    "steps": [
+     {
+      "title": "الأهداف الذكية وOKR",
+      "desc": "هدف محدد وقابل للقياس وله مدة. الأهداف الغامضة بتخلي التقييم رأي شخصي.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "What Matters — OKR guide",
+        "url": "https://www.whatmatters.com/faqs/okr-meaning-definition-example"
+       }
+      ],
+      "id": "hr:2:0",
+      "fieldId": "hr",
+      "phaseTitle": "تقييم الأداء والتطوير",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "التقييم ٣٦٠ درجة",
+      "desc": "تقييم من المدير والزملاء والمرؤوسين. مفيد للتطوير، وخطر لو اتستخدم في الراتب لوحده.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "SHRM — 360 feedback",
+        "url": "https://www.shrm.org/topics-tools/tools/hr-answers"
+       }
+      ],
+      "id": "hr:2:1",
+      "fieldId": "hr",
+      "phaseTitle": "تقييم الأداء والتطوير",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "التدريب وخطة التطوير",
+      "desc": "لكل موظف فجوة مهارة وخطة تدريب محددة. التدريب العام على الكل بلا هدف بيضيع فلوس.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "ATD — Talent development",
+        "url": "https://www.td.org/"
+       }
+      ],
+      "id": "hr:2:2",
+      "fieldId": "hr",
+      "phaseTitle": "تقييم الأداء والتطوير",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "nzU59psjjcg",
+     "title": "إدارة وتقييم الأداء",
+     "channel": "Dr.Ahmed Elsayed"
+    }
+   },
+   {
+    "title": "الرواتب وقانون العمل المصري",
+    "note": "الشغل هنا قانوني ومالي: الغلط فيه بيترتب عليه غرامات وقضايا.",
+    "steps": [
+     {
+      "title": "هيكل الأجور والمزايا",
+      "desc": "أجر أساسي وبدلات وحوافز. سياسة الأجور لازم تكون واضحة ومكتوبة عشان تمنع الشكاوى.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "PayScale — Compensation basics",
+        "url": "https://www.payscale.com/"
+       }
+      ],
+      "id": "hr:3:0",
+      "fieldId": "hr",
+      "phaseTitle": "الرواتب وقانون العمل المصري",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "قانون العمل والتأمينات",
+      "desc": "عقود وفترات اختبار وإجازات ومكافأة نهاية الخدمة وتأمينات. اقرا القانون من مصدر رسمي مش من ملخصات.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "قانون العمل المصري — الجريدة الرسمية",
+        "url": "https://www.labour.gov.eg/"
+       }
+      ],
+      "id": "hr:3:1",
+      "fieldId": "hr",
+      "phaseTitle": "الرواتب وقانون العمل المصري",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "الملفات والالتزام",
+      "desc": "ملف لكل موظف + سجلات حضور + مستندات التأمين. النقص في الملفات بيظهر وقت التفتيش بس.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "الهيئة القومية للتأمين الاجتماعي",
+        "url": "https://www.nosi.gov.eg/"
+       }
+      ],
+      "id": "hr:3:2",
+      "fieldId": "hr",
+      "phaseTitle": "الرواتب وقانون العمل المصري",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "uKBFPQ2TFxM",
+     "title": "أهم 20 سؤال Personnel — تأمينات وقانون عمل",
+     "channel": "Mahmoud Hamada"
+    }
+   },
+   {
+    "title": "الشهادات والوظيفة",
+    "note": "السوق بيسأل عن شهادة مهنية معترف بها + خبرة عملية في شركة.",
+    "steps": [
+     {
+      "title": "CIPD وSHRM وHRCI",
+      "desc": "CIPD بريطانية، SHRM أمريكية، HRCI للشهادات المهنية. اختار واحدة حسب السوق اللي بتستهدفه.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "CIPD — Qualifications",
+        "url": "https://www.cipd.org/en/qualifications/"
+       }
+      ],
+      "id": "hr:4:0",
+      "fieldId": "hr",
+      "phaseTitle": "الشهادات والوظيفة",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "أول وظيفة HR",
+      "desc": "ابدأ HR Coordinator أو Recruitment Specialist. الخبرة في التوظيف أسهل مدخل لأن نتايجها مقاسة.",
+      "time": "٣ شهور",
+      "links": [
+       {
+        "name": "Wuzzuf — وظايف HR",
+        "url": "https://wuzzuf.net/"
+       }
+      ],
+      "id": "hr:4:1",
+      "fieldId": "hr",
+      "phaseTitle": "الشهادات والوظيفة",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "مؤشرات شغلك",
+      "desc": "Time to hire وCost per hire ومعدل الدوران (Turnover). الأرقام دي بتخليك تتكلم لغة الإدارة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "SHRM — HR metrics",
+        "url": "https://www.shrm.org/topics-tools/news/hr-magazine"
+       }
+      ],
+      "id": "hr:4:2",
+      "fieldId": "hr",
+      "phaseTitle": "الشهادات والوظيفة",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "knOfynR6X9w",
+     "title": "CIPD وSHRM وHRCI — الشهادات المهنية في الموارد البشرية",
+     "channel": "Abdulaziz Al-Tamimi"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "HRCI — Human Resource Management",
+    "provider": "Coursera — HRCI",
+    "url": "https://www.coursera.org/professional-certificates/hrci-human-resource-management",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "شهادة مهنية من HRCI عبر Coursera — الأقرب لمتطلبات السوق.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "CIPD Qualifications",
+    "provider": "CIPD",
+    "url": "https://www.cipd.org/en/qualifications/",
+    "price": "مدفوع",
+    "cert": true,
+    "note": "المسار البريطاني المعتمد في الموارد البشرية — معترف به في الخليج.",
+    "group": "شهادة"
+   },
+   {
+    "name": "SHRM Learning System",
+    "provider": "SHRM",
+    "url": "https://www.shrm.org/certification/",
+    "price": "مدفوع",
+    "cert": true,
+    "note": "تحضير شهادة SHRM-CP/SCP — الأشهر في السوق الأمريكي والخليجي.",
+    "group": "شهادة"
+   },
+   {
+    "name": "قانون العمل المصري",
+    "provider": "وزارة العمل",
+    "url": "https://www.labour.gov.eg/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "النص الرسمي للقانون — مصدر أساسي لأي شغل HR في مصر.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "Fundamentals of Human Resource Management",
+    "author": "Noe, Hollenbeck, Gerhart, Wright",
+    "url": "https://www.mheducation.com/highered/product/fundamentals-human-resource-management-noe-hollenbeck/M9781260079173.html",
+    "note": "المرجع الجامعي الأساسي — شامل ومتدرّج. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Work Rules!",
+    "author": "Laszlo Bock",
+    "url": "https://www.workrules.net/",
+    "note": "تجربة جوجل في التوظيف والثقافة — عملي ومسلي. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "قانون العمل المصري (مجاني)",
+    "author": "وزارة العمل",
+    "url": "https://www.labour.gov.eg/",
+    "note": "النص القانوني المجاني — المرجع الحقيقي مش الملخصات.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "iCareer",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@iCareer"
+     }
+    ],
+    "desc": "سلسلة عربية في فهم مجال الموارد البشرية والتوظيف.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Dr.Ahmed Elsayed",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@DrAhmedElsayed"
+     }
+    ],
+    "desc": "إدارة وتقييم الأداء بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Mahmoud Hamada",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MahmoudHamada"
+     }
+    ],
+    "desc": "أسئلة Personnel والتأمينات وقانون العمل المصري.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Abdulaziz Al-Tamimi",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@AbdulazizAlTamimi"
+     }
+    ],
+    "desc": "الشهادات المهنية في الموارد البشرية بالعربي.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "ابدأ من التوظيف: نتايجه مقاسة وأسهل مدخل لأول وظيفة HR.",
+   "اقرا قانون العمل من مصدر رسمي — الغلط فيه غرامات مش زمبلك.",
+   "استخدم مقابلات منظمة بأسئلة موحدة: القرار المزاجي بيجيب توظيف غلط.",
+   "اتعلم الأرقام (Time to hire وTurnover) — الإدارة بتتكلم بالأرقام.",
+   "شهادة واحدة معتمدة + سنة خبرة أقوى من ٣ شهادات بدون شغل."
+  ]
+ },
+ {
+  "id": "translation",
+  "name": "الترجمة",
+  "en": "Translation",
+  "icon": "globe",
+  "tagline": "ترجمة نصوص ومصطلحات وأدوات CAT: مهارة بتشتغل بيها فريلانس من أول شهر، وبتبني عليها مسار في الترجمة الفورية.",
+  "level": "مبتدئ → فريلانس",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "wordcount",
+   "formalemail",
+   "notes",
+   "flashcards",
+   "linkcheck"
+  ],
+  "phases": [
+   {
+    "title": "الترجمة يعني إيه — أنواعها",
+    "note": "الترجمة مش استبدال كلمة بكلمة: هي نقل المعنى والأسلوب لثقافة تانية.",
+    "steps": [
+     {
+      "title": "تحريرية وفورية",
+      "desc": "التحريرية بوقت للمراجعة، والفورية لحظية. كل واحدة مهارة مختلفة تمامًا ومسار تدريب مختلف.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "ProZ — Translation basics",
+        "url": "https://www.proz.com/"
+       }
+      ],
+      "id": "translation:0:0",
+      "fieldId": "translation",
+      "phaseTitle": "الترجمة يعني إيه — أنواعها",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "أنواع النصوص",
+      "desc": "تقني وقانوني وطبي وأدبي وتسويقي. النص التقني بيطلب مصطلح دقيق، والتسويقي بيطلب أسلوب.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "ATA — Translation specialties",
+        "url": "https://www.atanet.org/"
+       }
+      ],
+      "id": "translation:0:1",
+      "fieldId": "translation",
+      "phaseTitle": "الترجمة يعني إيه — أنواعها",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "الفرق بين الترجمة والتعريب",
+      "desc": "الترجمة نقل النص، والتعريب تكييفه ثقافيًا (أسماء، أمثلة، اتجاه). الفرق مهم في التسويق والألعاب.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "GALA — Localization",
+        "url": "https://www.gala-global.org/"
+       }
+      ],
+      "id": "translation:0:2",
+      "fieldId": "translation",
+      "phaseTitle": "الترجمة يعني إيه — أنواعها",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "vWLgdhBSzGE",
+     "title": "إزاي تحل سؤال الترجمة؟ تأسيس الترجمة من الصفر",
+     "channel": "عبقري لغة"
+    }
+   },
+   {
+    "title": "الأسلوب والمصطلح والجودة",
+    "note": "الترجمة الكويسة بتتقري كأنها مكتوبة بالعربي من الأول.",
+    "steps": [
+     {
+      "title": "قراءة النص قبل الترجمة",
+      "desc": "اقرا النص كامل وحدد جمهوره والغرض منه. الترجمة بدون فهم سياق النص بتطلع حرفية ومكسورة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "ATA — Translation standards",
+        "url": "https://www.atanet.org/"
+       }
+      ],
+      "id": "translation:1:0",
+      "fieldId": "translation",
+      "phaseTitle": "الأسلوب والمصطلح والجودة",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "بناء قاعدة مصطلحات",
+      "desc": "لكل مجال مصطلحاته. اعمل glossary خاص بك (Excel أو Termbase) واستخدمه في كل مشروع.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Microsoft — Terminology",
+        "url": "https://learn.microsoft.com/en-us/globalization/"
+       }
+      ],
+      "id": "translation:1:1",
+      "fieldId": "translation",
+      "phaseTitle": "الأسلوب والمصطلح والجودة",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "المراجعة الذاتية",
+      "desc": "سيب النص ساعة وارجع اقراه كقارئ مش كمترجم. ده اللي بيمسك الأخطاء اللي عينك بتعديها.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "ProZ — Proofreading tips",
+        "url": "https://www.proz.com/"
+       }
+      ],
+      "id": "translation:1:2",
+      "fieldId": "translation",
+      "phaseTitle": "الأسلوب والمصطلح والجودة",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "gfEMt9WW-m4",
+     "title": "طريقة الترجمة من اللغة الإنجليزية إلى العربية",
+     "channel": "English with Miss Huda"
+    }
+   },
+   {
+    "title": "أدوات CAT والترجمة بمساعدة الحاسوب",
+    "note": "الأدوات مش بترجم مكانك — هي بتوفر وقت وتضمن ثبات المصطلح.",
+    "steps": [
+     {
+      "title": "Trados وmemoQ",
+      "desc": "الذاكرة Translation Memory بتخزن الترجمات وبتعيد استخدامها، والـTermbase بتثبت المصطلح.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "RWS Trados — Resources",
+        "url": "https://www.trados.com/"
+       },
+       {
+        "name": "memoQ — Academy",
+        "url": "https://www.memoq.com/academy"
+       }
+      ],
+      "id": "translation:2:0",
+      "fieldId": "translation",
+      "phaseTitle": "أدوات CAT والترجمة بمساعدة الحاسوب",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "الوسوم والتنسيق",
+      "desc": "الملفات (Word/HTML) فيها وسوم لازم تفضل مكانها. كسر الوسم بيكسر الملف عند العميل.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "memoQ — Documentation",
+        "url": "https://docs.memoq.com/"
+       }
+      ],
+      "id": "translation:2:1",
+      "fieldId": "translation",
+      "phaseTitle": "أدوات CAT والترجمة بمساعدة الحاسوب",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "الجودة الآلية",
+      "desc": "QA check بيمسك أرقام ناقصة ومسافات ومصطلحات مش متسقة قبل التسليم.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Xbench — QA",
+        "url": "https://www.xbench.net/"
+       }
+      ],
+      "id": "translation:2:2",
+      "fieldId": "translation",
+      "phaseTitle": "أدوات CAT والترجمة بمساعدة الحاسوب",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "AV0VfaENxpM",
+     "title": "شرح برنامج MemoQ",
+     "channel": "Afaf"
+    }
+   },
+   {
+    "title": "الترجمة الفورية والتحريرية",
+    "note": "الفورية مهارة منفصلة: بتتقاس بالثواني والتركيز مش بالورق.",
+    "steps": [
+     {
+      "title": "الفرق في التدريب",
+      "desc": "التحريرية تدريب على الكتابة والأسلوب، والفورية تدريب على الاستماع والتحدث المتزامن.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "AIIC — Interpreting",
+        "url": "https://aiic.org/"
+       }
+      ],
+      "id": "translation:3:0",
+      "fieldId": "translation",
+      "phaseTitle": "الترجمة الفورية والتحريرية",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "تمارين الفورية",
+      "desc": "إعادة الصياغة، وتقسيم الجُمل، والتدريب على ٥ دقايق متواصلة. ابدأ بمواد بطيئة وواضحة.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "Interpreter Training Resources",
+        "url": "https://interpreters.training/"
+       }
+      ],
+      "id": "translation:3:1",
+      "fieldId": "translation",
+      "phaseTitle": "الترجمة الفورية والتحريرية",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "الأخلاقيات والسرية",
+      "desc": "سرية المحتوى وعدم استغلال المعلومة. مخالفتها بتقفل باب الشغل نهائيًا.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "AIIC — Code of ethics",
+        "url": "https://aiic.org/document/79"
+       }
+      ],
+      "id": "translation:3:2",
+      "fieldId": "translation",
+      "phaseTitle": "الترجمة الفورية والتحريرية",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "Buf0h9Q58OA",
+     "title": "كل ما تريد معرفته عن الترجمة",
+     "channel": "IBN SiNA Training Academy"
+    }
+   },
+   {
+    "title": "الشغل الفريلانس والعملاء",
+    "note": "المترجم المحترف بيدير تسعير ووقت وتسليم — مش بس بيترجم.",
+    "steps": [
+     {
+      "title": "التسعير: كلمة أم ساعة",
+      "desc": "الترجمة بتتسعّر بالكلمة أو بالساعة، والفورية بالساعة/اليوم. اعرف متوسط السوق قبل ما تسعّر.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "ProZ — Rates",
+        "url": "https://www.proz.com/translator-rates"
+       }
+      ],
+      "id": "translation:4:0",
+      "fieldId": "translation",
+      "phaseTitle": "الشغل الفريلانس والعملاء",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "إيجاد العملاء",
+      "desc": "منصات (ProZ وUpwork) + تواصل مباشر مع شركات الترجمة. الملف الشخصي بعيّنات شغل هو اللي بيبيع.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "ProZ — Jobs",
+        "url": "https://www.proz.com/translation-jobs"
+       }
+      ],
+      "id": "translation:4:1",
+      "fieldId": "translation",
+      "phaseTitle": "الشغل الفريلانس والعملاء",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "التسليم والفواتير",
+      "desc": "اتفاق مكتوب على التسليم والتعديلات والفواتير. أغلب خلافات الفريلانس سببها اتفاق شفهي.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Upwork — Contracts",
+        "url": "https://www.upwork.com/"
+       }
+      ],
+      "id": "translation:4:2",
+      "fieldId": "translation",
+      "phaseTitle": "الشغل الفريلانس والعملاء",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "pY-SVBuJ1pw",
+     "title": "تجربتي الكاملة في مجال الترجمة والمرتبات",
+     "channel": "Mohamed Omar بتاع ترجمة"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Translation and Interpretation",
+    "provider": "Coursera — University of Geneva",
+    "url": "https://www.coursera.org/learn/translation",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "مدخل أكاديمي للترجمة من جامعة جنيف بشهادة.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "memoQ Academy",
+    "provider": "memoQ",
+    "url": "https://www.memoq.com/academy",
+    "price": "مجاني/مدفوع",
+    "cert": true,
+    "note": "تدريب رسمي على أداة CAT الأشهر — فيديوهات مجانية وشهادات مدفوعة.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "ATA — Resources for translators",
+    "provider": "American Translators Association",
+    "url": "https://www.atanet.org/",
+    "price": "مجاني/عضوية",
+    "cert": false,
+    "note": "مرجع مهني أمريكي: معايير وأخلاقيات وموارد.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Trados Training",
+    "provider": "RWS",
+    "url": "https://www.trados.com/learning/",
+    "price": "مجاني/مدفوع",
+    "cert": true,
+    "note": "تدريب رسمي على Trados Studio — الأداة الأكثر طلبًا في السوق.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "In Other Words",
+    "author": "Mona Baker",
+    "url": "https://www.routledge.com/In-Other-Words-A-Coursebook-on-Translation/Baker/p/book/9781138012887",
+    "note": "أشهر كتاب تدريبي في الترجمة — تمارين ومواقف حقيقية. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Introducing Translation Studies",
+    "author": "Jeremy Munday",
+    "url": "https://www.routledge.com/Introducing-Translation-Studies-Theories-and-Applications/Munday/p/book/9781138915510",
+    "note": "نظريات الترجمة بشرح واضح — للمعمّقين. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "ATA Code of Ethics",
+    "author": "ATA (مجاني)",
+    "url": "https://www.atanet.org/about-us/code-of-ethics/",
+    "note": "أخلاقيات المهنة الرسمية — مجاني وأساسي.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "عبقري لغة",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@AbqariLugha"
+     }
+    ],
+    "desc": "تأسيس الترجمة من الصفر وحل أسئلة الترجمة بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Mohamed Omar بتاع ترجمة",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MohamedOmarTranslation"
+     }
+    ],
+    "desc": "تجربة عملية في سوق الترجمة والمرتبات.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Afaf",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@AfafMemoQ"
+     }
+    ],
+    "desc": "شرح عربي لأدوات الترجمة memoQ.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "IBN SiNA Training Academy",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@IbnSinaTraining"
+     }
+    ],
+    "desc": "تدريب مهني في الترجمة والترجمة الفورية.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "اقرا النص كامل قبل ما تترجم أول كلمة — السياق بيحل نص المشاكل.",
+   "اعمل glossary مصطلحات خاص بك؛ ثبات المصطلح هو اللي بيفرق بين مترجم ومبتدئ.",
+   "اتعلم أداة CAT واحدة باحتراف (memoQ أو Trados) قبل ما تجرب التانية.",
+   "اتفق كتابيًا على التسليم والتعديلات والسعر قبل بدء أي مشروع.",
+   "الترجمة الفورية مسار تدريب منفصل — متسوّقش نفسك فيها من غير تدريب."
+  ]
+ },
+ {
+  "id": "ecommerce",
+  "name": "التجارة الإلكترونية",
+  "en": "E-commerce",
+  "icon": "store",
+  "tagline": "متجر ومنتجات وشحن ودفع وإعلانات: تحويل منتج لمبيعات، وبيقرب جدًا من شغلك في بناء المنصات.",
+  "level": "مبتدئ → أول ١٠٠ أوردر",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "margin",
+   "pricing",
+   "invoice",
+   "vat",
+   "linkcheck",
+   "bannersize"
+  ],
+  "phases": [
+   {
+    "title": "المتجر الإلكتروني يعني إيه",
+    "note": "المتجر مش موقع حلو — هو نظام بيحوّل زائر لعميل بيدفع ويرجع تاني.",
+    "steps": [
+     {
+      "title": "نموذج العمل قبل التصميم",
+      "desc": "بتبيع إيه، لمين، وبأي هامش؟ اكتب نموذج العمل في صفحة قبل أي متجر.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Shopify — Business model",
+        "url": "https://www.shopify.com/blog/business-model"
+       }
+      ],
+      "id": "ecommerce:0:0",
+      "fieldId": "ecommerce",
+      "phaseTitle": "المتجر الإلكتروني يعني إيه",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "القنوات: متجر خاص أم منصة",
+      "desc": "متجر خاص (Shopify/ووكومرس) بيبني براند، والمنصات (Amazon/Noon) بتجيب زوار. الأغلب بيبدأ بالاتنين.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Shopify — Selling channels",
+        "url": "https://www.shopify.com/blog/sales-channels"
+       }
+      ],
+      "id": "ecommerce:0:1",
+      "fieldId": "ecommerce",
+      "phaseTitle": "المتجر الإلكتروني يعني إيه",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "حساب التكلفة والهامش",
+      "desc": "سعر البيع = تكلفة المنتج + الشحن + عمولة الدفع + الإعلان + هامش. اللي مبيحسبش الإعلان بيكسب على الورق ويخسر كاش.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Shopify — Profit margin",
+        "url": "https://www.shopify.com/blog/profit-margin"
+       }
+      ],
+      "id": "ecommerce:0:2",
+      "fieldId": "ecommerce",
+      "phaseTitle": "المتجر الإلكتروني يعني إيه",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "UKeoL_tNmGs",
+     "title": "ازاي أبدأ أونلاين براند — كورس مجاني كامل",
+     "channel": "Ahmed Booka"
+    }
+   },
+   {
+    "title": "اختيار المنتج والموردين",
+    "note": "المنتج الغلط مش هيتصلح بإعلان أحسن.",
+    "steps": [
+     {
+      "title": "معايير المنتج الرابح",
+      "desc": "طلب حقيقي، هامش كافي، وزن خفيف، ومش سهل التقليد. جرّب ٣ منتجات صغيرة قبل ما تحط فلوس في واحد.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Shopify — Product research",
+        "url": "https://www.shopify.com/blog/product-research"
+       }
+      ],
+      "id": "ecommerce:1:0",
+      "fieldId": "ecommerce",
+      "phaseTitle": "اختيار المنتج والموردين",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "الموردين والتحقق",
+      "desc": "اطلب عينة، وتحقق من المورد (سجل تجاري، تقييمات، فيديو للمنتج). الدفع الكامل مقدمًا لمورد جديد مخاطرة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Alibaba — Supplier assessment",
+        "url": "https://www.alibaba.com/"
+       }
+      ],
+      "id": "ecommerce:1:1",
+      "fieldId": "ecommerce",
+      "phaseTitle": "اختيار المنتج والموردين",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "الشحن والجمارك لمصر",
+      "desc": "اعرف تكلفة الشحن الدولي والجمارك والوقت الفعلي. الوقت الطويل بيقتل معدل الإلغاء.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "مصلحة الجمارك المصرية",
+        "url": "https://www.customs.gov.eg/"
+       }
+      ],
+      "id": "ecommerce:1:2",
+      "fieldId": "ecommerce",
+      "phaseTitle": "اختيار المنتج والموردين",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "hD7P93rS-Q8",
+     "title": "كيفية إيجاد المنتج الرابح",
+     "channel": "محمد الكويفي"
+    }
+   },
+   {
+    "title": "بناء المتجر",
+    "note": "القالب والصور والوصف بيبيعوا أكتر من أي ميزة تقنية.",
+    "steps": [
+     {
+      "title": "منصة المتجر",
+      "desc": "Shopify أسرع بداية، وووكومرس أرخص وأكتر مرونة. اختار حسب مهارتك التقنية مش حسب الشهرة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Shopify — Getting started",
+        "url": "https://help.shopify.com/en/manual/getting-started"
+       },
+       {
+        "name": "WooCommerce — Docs",
+        "url": "https://woocommerce.com/documentation/"
+       }
+      ],
+      "id": "ecommerce:2:0",
+      "fieldId": "ecommerce",
+      "phaseTitle": "بناء المتجر",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "صفحة المنتج اللي بتبيع",
+      "desc": "صور واضحة، عنوان بفايدة، وصف بيحل سؤال، تقييمات، وسياسة إرجاع واضحة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Baymard — Product page",
+        "url": "https://baymard.com/blog/product-page"
+       }
+      ],
+      "id": "ecommerce:2:1",
+      "fieldId": "ecommerce",
+      "phaseTitle": "بناء المتجر",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "الدفع والتسليم",
+      "desc": "بوابات الدفع في مصر (Paymob وFawry) والدفع عند الاستلام. كل وسيلة إضافية بتزود التحويل.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Paymob — Documentation",
+        "url": "https://docs.paymob.com/"
+       }
+      ],
+      "id": "ecommerce:2:2",
+      "fieldId": "ecommerce",
+      "phaseTitle": "بناء المتجر",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "P8GdUqiHIl8",
+     "title": "إنشاء متجر إلكتروني احترافي بـWooCommerce",
+     "channel": "Abdellah Ait Brahim"
+    }
+   },
+   {
+    "title": "الشحن والدفع والالتزامات",
+    "note": "التجارة إلكترونية ليها التزامات قانونية وضريبية — متتجاهلهاش.",
+    "steps": [
+     {
+      "title": "سياسة الشحن والإرجاع",
+      "desc": "مكتوبة وواضحة قبل الشراء. أغلب الشكاوى سببها توقعات شحن غلط.",
+      "time": "يومين",
+      "links": [
+       {
+        "name": "Shopify — Shipping policy",
+        "url": "https://www.shopify.com/blog/shipping-policy"
+       }
+      ],
+      "id": "ecommerce:3:0",
+      "fieldId": "ecommerce",
+      "phaseTitle": "الشحن والدفع والالتزامات",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "الضرائب والفاتورة الإلكترونية",
+      "desc": "في مصر: ض.ق.م والفاتورة الإلكترونية لمن يلزم. راجع مصلحة الضرائب قبل أول بيع.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "مصلحة الضرائب المصرية",
+        "url": "https://www.eta.gov.eg/"
+       }
+      ],
+      "id": "ecommerce:3:1",
+      "fieldId": "ecommerce",
+      "phaseTitle": "الشحن والدفع والالتزامات",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "خدمة ما بعد البيع",
+      "desc": "رد سريع وحل واضح. عميل اتظبط رجع، واللي اتصرف عليه إعلان تاني غالي.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Zendesk — Ecommerce support",
+        "url": "https://www.zendesk.com/blog/ecommerce-customer-service/"
+       }
+      ],
+      "id": "ecommerce:3:2",
+      "fieldId": "ecommerce",
+      "phaseTitle": "الشحن والدفع والالتزامات",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "t4qMMM3VuYM",
+     "title": "إنشاء متجر إلكتروني وابدأ البيع أونلاين",
+     "channel": "دروس أونلاين"
+    }
+   },
+   {
+    "title": "الإعلانات والتحسين",
+    "note": "الزائر اللي بيجي ومبيشتريش معلومة — استخدمها.",
+    "steps": [
+     {
+      "title": "أول حملة إعلانية",
+      "desc": "ميزانية صغيرة، جمهور واسع، وإعلان واحد لكل فكرة. قِس تكلفة النقرة والتحويل قبل ما تزوّد.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Meta — Ads guide",
+        "url": "https://www.facebook.com/business/help/"
+       }
+      ],
+      "id": "ecommerce:4:0",
+      "fieldId": "ecommerce",
+      "phaseTitle": "الإعلانات والتحسين",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "تحسين معدل التحويل (CRO)",
+      "desc": "اختبر عنوان وصورة وسعر وسرعة تحميل. تغيير واحد في المرة عشان تعرف السبب.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "Baymard — Ecommerce UX",
+        "url": "https://baymard.com/"
+       }
+      ],
+      "id": "ecommerce:4:1",
+      "fieldId": "ecommerce",
+      "phaseTitle": "الإعلانات والتحسين",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "مؤشرات المتجر",
+      "desc": "تكلفة الاستحواذ CAC والقيمة العمرية LTV ومعدل السلة المتروكة. لو CAC > LTV المشروع بيخسر وانت مش حاسس.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Shopify — Ecommerce metrics",
+        "url": "https://www.shopify.com/blog/ecommerce-metrics"
+       }
+      ],
+      "id": "ecommerce:4:2",
+      "fieldId": "ecommerce",
+      "phaseTitle": "الإعلانات والتحسين",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "_oz-aZedP8c",
+     "title": "شرح الكونفرجن — إعلانات الفيسبوك",
+     "channel": "Bassem Magdy"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Shopify Learn",
+    "provider": "Shopify",
+    "url": "https://learn.shopify.com/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "كورسات رسمية مجانية في بناء المتجر والتسويق.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Google Digital Garage",
+    "provider": "Google",
+    "url": "https://learndigital.withgoogle.com/digitalgarage",
+    "price": "مجاني · شهادة",
+    "cert": true,
+    "note": "أساسيات التسويق الرقمي بشهادة مجانية — مفيد لأول حملة.",
+    "group": "شهادة مجانية"
+   },
+   {
+    "name": "E-commerce Marketing",
+    "provider": "Coursera — University of Illinois",
+    "url": "https://www.coursera.org/specializations/ecommerce",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "تخصص في تسويق المتاجر وتحليل البيانات بشهادة.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "WooCommerce Documentation",
+    "provider": "WooCommerce",
+    "url": "https://woocommerce.com/documentation/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "توثيق رسمي كامل لبناء متجر على ووردبريس.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "E-commerce 2023-2024",
+    "author": "Laudon & Traver",
+    "url": "https://www.pearson.com/en-us/subject-catalog/p/e-commerce/P200000009317",
+    "note": "المرجع الأكاديمي في التجارة الإلكترونية — شامل. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "$100M Offers",
+    "author": "Alex Hormozi",
+    "url": "https://www.acquisition.com/books",
+    "note": "بناء عرض بيتباع — عملي جدًا لأول منتج. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Shopify Blog",
+    "author": "Shopify (مجاني)",
+    "url": "https://www.shopify.com/blog",
+    "note": "أكبر مكتبة مجانية في تشغيل المتاجر — محدثة.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "Ahmed Booka",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@AhmedBooka"
+     }
+    ],
+    "desc": "كورس عربي كامل في بدء براند إلكتروني.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "محمد الكويفي",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MohamadAlkaifi"
+     }
+    ],
+    "desc": "اختيار المنتج والدروبشيبينج بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Bassem Magdy",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@BassemMagdy"
+     }
+    ],
+    "desc": "إعلانات الفيسبوك والكونفرجن بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "دروس أونلاين",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@DroosOnline"
+     }
+    ],
+    "desc": "إنشاء متاجر إلكترونية خطوة بخطوة.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "احسب الهامش بعد الإعلان والشحن والعمولة — مش سعر المنتج ناقص التكلفة بس.",
+   "اطلب عينة من المورد قبل أي كمية؛ صورة المنتج مش المنتج.",
+   "صفحة منتج واحدة قوية أفضل من ٢٠ منتج ضعيف.",
+   "متعتمدش على إعلان واحد؛ اختبر عنوان وصورة وسعر واحد في المرة.",
+   "راجع الالتزامات الضريبية والفاتورة الإلكترونية قبل أول بيع مش بعد أول ربح."
+  ]
+ },
+ {
+  "id": "solar",
+  "name": "الطاقة المتجددة",
+  "en": "Renewable Energy",
+  "icon": "plug",
+  "tagline": "ألواح وعواكس وبطاريات وحسابات أحمال: السوق في مصر بيكبر بسرعة والتركيب حرفة مطلوبة.",
+  "level": "من الصفر → تركيب وتشغيل",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "elecbill",
+   "ohm",
+   "unitprice",
+   "appliance",
+   "converter",
+   "loan"
+  ],
+  "phases": [
+   {
+    "title": "الطاقة الشمسية يعني إيه",
+    "note": "النظام الشمسي مش لوح واحد — هو منظومة بتتحسب بالحمل والاستهلاك.",
+    "steps": [
+     {
+      "title": "الخلايا والألواح والكفاءة",
+      "desc": "اللوح بيحوّل الضوء لكهرباء، وكفاءته بتقل بالحرارة والغبار. القدرة بالواط تحت ظروف قياسية.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "NREL — Solar basics",
+        "url": "https://www.energy.gov/eere/solar/solar-energy-technology-basics"
+       }
+      ],
+      "id": "solar:0:0",
+      "fieldId": "solar",
+      "phaseTitle": "الطاقة الشمسية يعني إيه",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "أنواع الأنظمة",
+      "desc": "Off-grid (بطاريات)، On-grid (شبكة)، وHybrid. اختيار النظام بيحدد التكلفة والعائد.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "IEA — Solar PV",
+        "url": "https://www.iea.org/energy-system/renewables/solar-pv"
+       }
+      ],
+      "id": "solar:0:1",
+      "fieldId": "solar",
+      "phaseTitle": "الطاقة الشمسية يعني إيه",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "الوحدات والحساب الأساسي",
+      "desc": "الاستهلاك بالكيلوواط ساعة شهريًا، والإنتاج بيعتمد على ساعات الشمس في منطقتك.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "PVWatts Calculator",
+        "url": "https://pvwatts.nrel.gov/"
+       }
+      ],
+      "id": "solar:0:2",
+      "fieldId": "solar",
+      "phaseTitle": "الطاقة الشمسية يعني إيه",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "Cx7yAIap1rA",
+     "title": "كيف تعمل الألواح الشمسية؟",
+     "channel": "Clear & Net TV Arabic"
+    }
+   },
+   {
+    "title": "حساب الأحمال وتصميم النظام",
+    "note": "التصميم بيبدأ من فاتورة الكهرباء مش من عدد الألواح.",
+    "steps": [
+     {
+      "title": "حصر الأحمال",
+      "desc": "جدول لكل جهاز: القدرة × ساعات الاستخدام اليومي = واط ساعة. ده أساس كل تصميم.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Energy.gov — Estimating loads",
+        "url": "https://www.energy.gov/energysaver/estimating-appliance-and-home-electronic-energy-use"
+       }
+      ],
+      "id": "solar:1:0",
+      "fieldId": "solar",
+      "phaseTitle": "حساب الأحمال وتصميم النظام",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "اختيار قدرة الألواح والانفرتر",
+      "desc": "الألواح تُختار على أساس الاستهلاك وساعات الشمس، والانفرتر على القدرة القصوى.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "PVWatts — Sizing",
+        "url": "https://pvwatts.nrel.gov/"
+       }
+      ],
+      "id": "solar:1:1",
+      "fieldId": "solar",
+      "phaseTitle": "حساب الأحمال وتصميم النظام",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "حساب العائد",
+      "desc": "وفر شهري × ١٢ مقابل تكلفة النظام = فترة الاسترداد. أي عرض من غير الحساب ده مشروع مش دراسة.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "NREL — System advisor",
+        "url": "https://sam.nrel.gov/"
+       }
+      ],
+      "id": "solar:1:2",
+      "fieldId": "solar",
+      "phaseTitle": "حساب الأحمال وتصميم النظام",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "EPo4C-HRTyE",
+     "title": "كيف أحسب منظومتي الشمسية وأعرف حجمها",
+     "channel": "المهندس مصطفى الراوي"
+    }
+   },
+   {
+    "title": "المكونات: ألواح وعواكس وبطاريات",
+    "note": "كل مكوّن ليه مواصفات لازم تتقري قبل الشراء.",
+    "steps": [
+     {
+      "title": "اللوح: قدرة وجهد وتيار",
+      "desc": "اقرا الداتاشيت: Voc وIsc ودرجة الحرارة. التوصيل على التوالي بيجمع الجهد، والتوازي بيجمع التيار.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "PV Education",
+        "url": "https://www.pveducation.org/"
+       }
+      ],
+      "id": "solar:2:0",
+      "fieldId": "solar",
+      "phaseTitle": "المكونات: ألواح وعواكس وبطاريات",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "الانفرتر: قلب النظام",
+      "desc": "بيحوّل DC لـAC، ولازم يتحمل قدرة الألواح. كفاءته ونوعه (String/Micro) بيأثروا على الإنتاج.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Energy.gov — Inverters",
+        "url": "https://www.energy.gov/eere/solar/solar-integration"
+       }
+      ],
+      "id": "solar:2:1",
+      "fieldId": "solar",
+      "phaseTitle": "المكونات: ألواح وعواكس وبطاريات",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "البطاريات: ليثيوم مقابل رصاص",
+      "desc": "الليثيوم أعمق تفريغًا وأطول عمرًا وأغلى. حساب عمق التفريغ (DoD) بيمنع تلف البطارية بدري.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Battery University",
+        "url": "https://batteryuniversity.com/"
+       }
+      ],
+      "id": "solar:2:2",
+      "fieldId": "solar",
+      "phaseTitle": "المكونات: ألواح وعواكس وبطاريات",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "GcJAlbJFjq0",
+     "title": "أفضل بطاريات الطاقة الشمسية 2026",
+     "channel": "Solana | سولانا"
+    }
+   },
+   {
+    "title": "التركيب والسلامة",
+    "note": "التركيب الغلط بيقلل الإنتاج وبيمثل خطر حقيقي.",
+    "steps": [
+     {
+      "title": "التثبيت والزوايا والظل",
+      "desc": "زاوية الميل والاتجاه جنوبًا، وخلو الألواح من الظل. ظل لوح واحد بيأثر على السلسلة.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "NREL — Shading",
+        "url": "https://pvwatts.nrel.gov/"
+       }
+      ],
+      "id": "solar:3:0",
+      "fieldId": "solar",
+      "phaseTitle": "التركيب والسلامة",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "الكابلات والحمايات",
+      "desc": "كابلات DC بمقاس مناسب وقواطع ومانع صواعق وتأريض. الحماية أرخص من إصلاح حريق.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "IEC — PV standards",
+        "url": "https://www.iec.ch/)"
+       }
+      ],
+      "id": "solar:3:1",
+      "fieldId": "solar",
+      "phaseTitle": "التركيب والسلامة",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "الفحص والتشغيل",
+      "desc": "قياس جهد الدائرة المفتوحة وتيار القصر ومقارنتهم بالداتاشيت قبل التشغيل.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Fluke — PV testing",
+        "url": "https://www.fluke.com/en-us/learn/blog/renewable-energy"
+       }
+      ],
+      "id": "solar:3:2",
+      "fieldId": "solar",
+      "phaseTitle": "التركيب والسلامة",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "LwIZCft63EE",
+     "title": "نصب منظومة خلايا شمسية 2KW خطوة بخطوة",
+     "channel": "شمس الاصيل للطاقة الشمسية"
+    }
+   },
+   {
+    "title": "الشغل والتسعير والترخيص",
+    "note": "الحرفة بتتوظّف بالصور والسمعة، وبتحتاج التزام بالتراخيص.",
+    "steps": [
+     {
+      "title": "التسعير والعرض الفني",
+      "desc": "عرض فيه الحمل والقدرة والمكونات والضمان وسنوات الاسترداد. العرض المحترف بيبيع نفسه.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "NREL — Proposal basics",
+        "url": "https://www.nrel.gov/"
+       }
+      ],
+      "id": "solar:4:0",
+      "fieldId": "solar",
+      "phaseTitle": "الشغل والتسعير والترخيص",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "التراخيص والربط بالشبكة",
+      "desc": "الربط بالشبكة في مصر بيحتاج إجراءات مع شركة التوزيع. اعرفها قبل ما توعد العميل.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "جهاز تنظيم مرفق الكهرباء",
+        "url": "https://egyptera.org/"
+       }
+      ],
+      "id": "solar:4:1",
+      "fieldId": "solar",
+      "phaseTitle": "الشغل والتسعير والترخيص",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "الصيانة والعقود",
+      "desc": "تنظيف وفحص دوري وعقد صيانة سنوي. الصيانة دخل متكرر وبتقلل شكاوى.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Energy.gov — Maintenance",
+        "url": "https://www.energy.gov/eere/solar"
+       }
+      ],
+      "id": "solar:4:2",
+      "fieldId": "solar",
+      "phaseTitle": "الشغل والتسعير والترخيص",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "R0CCyamMe3U",
+     "title": "نصائح مهمة عند العمل في مجال الطاقة الشمسية",
+     "channel": "FUTURE SOLAR TECHNOLOGY"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Solar Energy Basics",
+    "provider": "Coursera — University at Buffalo",
+    "url": "https://www.coursera.org/learn/solar-energy-basics",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "مدخل منظم للطاقة الشمسية وحسابات الأنظمة بشهادة.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "PVWatts",
+    "provider": "NREL (مجاني)",
+    "url": "https://pvwatts.nrel.gov/",
+    "price": "مجاني",
+    "cert": false,
+    "note": "أداة رسمية أمريكية لحساب إنتاج أي نظام شمسي في أي موقع.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "Solar Energy International",
+    "provider": "SEI",
+    "url": "https://www.solarenergy.org/",
+    "price": "مدفوع",
+    "cert": true,
+    "note": "تدريب مهني معتمد في تركيب الأنظمة الشمسية — الأشهر عالميًا.",
+    "group": "شهادة"
+   },
+   {
+    "name": "Energy.gov — Solar",
+    "provider": "US DOE",
+    "url": "https://www.energy.gov/eere/solar",
+    "price": "مجاني",
+    "cert": false,
+    "note": "مرجع حكومي مجاني في التقنية والسياسات.",
+    "group": "مسار مجاني"
+   }
+  ],
+  "books": [
+   {
+    "title": "Photovoltaic Systems",
+    "author": "James Dunlop — ATP",
+    "url": "https://www.atplearning.com/",
+    "note": "المرجع التدريبي المعتمد في تصميم وتركيب الأنظمة. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "Solar Energy: The Physics and Engineering",
+    "author": "Smalley",
+    "url": "https://www.cambridge.org/",
+    "note": "أساس فيزيائي وهندسي للنظام الشمسي. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "PVWatts / NREL Resources",
+    "author": "NREL (مجاني)",
+    "url": "https://pvwatts.nrel.gov/",
+    "note": "أدوات وبيانات مجانية رسمية — أساس أي حساب.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "المهندس مصطفى الراوي",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MustafaAlRawi"
+     }
+    ],
+    "desc": "حسابات المنظومات الشمسية بالعربي خطوة بخطوة.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "شمس الاصيل للطاقة الشمسية",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@ShamsAlAseel"
+     }
+    ],
+    "desc": "تركيب منظومات شمسية عمليًا بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "Solana | سولانا",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@SolanaSolar"
+     }
+    ],
+    "desc": "مراجعات بطاريات وألواح بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "FUTURE SOLAR TECHNOLOGY",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@FutureSolarTechnology"
+     }
+    ],
+    "desc": "نصائح مهنية للعمل في قطاع الطاقة الشمسية.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "ابدأ من فاتورة الكهرباء وحصر الأحمال، مش من عدد الألواح.",
+   "اقرا داتاشيت كل مكوّن — الجهد والتيار هما اللي بيحددوا التوصيل الصح.",
+   "الظل على لوح واحد بيأثر على السلسلة كلها؛ التصميم بيتحسب قبل التركيب.",
+   "الربط بالشبكة في مصر له إجراءات رسمية — اتعلمها قبل ما توعد عميل.",
+   "عرض فني فيه حساب الاسترداد بيبيع أكتر من كلام عن التوفير."
+  ]
+ },
+ {
+  "id": "automech",
+  "name": "ميكانيكا وصيانة السيارات",
+  "en": "Automotive Mechanics",
+  "icon": "gear",
+  "tagline": "محرك وفرامل وكهرباء وتشخيص: كل حي فيه ورشة، ودخول السيارات الكهربائية بيفتح تخصص جديد.",
+  "level": "من الصفر → شغل في ورشة",
+  "duration": "٥ مراحل · ١٥ خطوة",
+  "tools": [
+   "ohm",
+   "converter",
+   "unitprice",
+   "fuel",
+   "fuelmonth",
+   "invoice"
+  ],
+  "phases": [
+   {
+    "title": "أساسيات المحرك",
+    "note": "المحرك بيحوّل وقود لحركة — فهم الدورة هو أساس أي تشخيص.",
+    "steps": [
+     {
+      "title": "دورة الأربع أشواط",
+      "desc": "سحب وضغط واشتعال وطرد. أي عَرَض في المحرك بيرجع لواحد من الأشواط دي.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "How a Car Works",
+        "url": "https://www.howacarworks.com/basics/how-a-car-engine-works"
+       }
+      ],
+      "id": "automech:0:0",
+      "fieldId": "automech",
+      "phaseTitle": "أساسيات المحرك",
+      "phaseIndex": 0,
+      "order": 0
+     },
+     {
+      "title": "مكونات المحرك الأساسية",
+      "desc": "بساتم وشمايز وصمامات وحقن. وظيفة كل جزء بتفسر صوت أو دخان معين.",
+      "time": "أسبوعين",
+      "links": [
+       {
+        "name": "How a Car Works — Engine parts",
+        "url": "https://www.howacarworks.com/"
+       }
+      ],
+      "id": "automech:0:1",
+      "fieldId": "automech",
+      "phaseTitle": "أساسيات المحرك",
+      "phaseIndex": 0,
+      "order": 1
+     },
+     {
+      "title": "الصيانة الدورية",
+      "desc": "زيت وفلاتر وسيور. الصيانة المنتظمة أرخص من إصلاح عطل كبير بمراحل.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "CarCare — Maintenance",
+        "url": "https://www.carcare.org/car-care-guide/"
+       }
+      ],
+      "id": "automech:0:2",
+      "fieldId": "automech",
+      "phaseTitle": "أساسيات المحرك",
+      "phaseIndex": 0,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "BezBrFbO_Yg",
+     "title": "معلومات وكيفية تجميع محرك السيارة",
+     "channel": "MéCaAlmani"
+    }
+   },
+   {
+    "title": "الفرامل والتعليق والتوجيه",
+    "note": "منظومات الأمان هي اللي بتفرق بين ورشة محترمة وورشة عادية.",
+    "steps": [
+     {
+      "title": "منظومة الفرامل",
+      "desc": "أقراص وتيل وفرامل يد وABS. نزول مستوى الزيت أو صوت صرير = فحص فوري مش تأجيل.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "How a Car Works — Brakes",
+        "url": "https://www.howacarworks.com/brakes"
+       }
+      ],
+      "id": "automech:1:0",
+      "fieldId": "automech",
+      "phaseTitle": "الفرامل والتعليق والتوجيه",
+      "phaseIndex": 1,
+      "order": 0
+     },
+     {
+      "title": "التعليق والمقصات والمساعدين",
+      "desc": "اهتزاز أو صوت في المطبات = تعليق. الفحص على الرافعة بيكشف اللعب قبل ما يبقى خطر.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "How a Car Works — Suspension",
+        "url": "https://www.howacarworks.com/suspension"
+       }
+      ],
+      "id": "automech:1:1",
+      "fieldId": "automech",
+      "phaseTitle": "الفرامل والتعليق والتوجيه",
+      "phaseIndex": 1,
+      "order": 1
+     },
+     {
+      "title": "التوجيه والزوايا",
+      "desc": "ضبط الزوايا (alignment) بيمنع أكل الكاوتش وبيحسن الثبات.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "How a Car Works — Steering",
+        "url": "https://www.howacarworks.com/steering"
+       }
+      ],
+      "id": "automech:1:2",
+      "fieldId": "automech",
+      "phaseTitle": "الفرامل والتعليق والتوجيه",
+      "phaseIndex": 1,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "UmHr2qsKC28",
+     "title": "كيف يعمل نظام الفرامل",
+     "channel": "سيارتك مع عبدالحق"
+    }
+   },
+   {
+    "title": "كهرباء السيارة والسيارات الكهربائية",
+    "note": "الكهرباء هي اللي بقت بتفرق في الشغل الحديث.",
+    "steps": [
+     {
+      "title": "البطارية والدينامو والمارش",
+      "desc": "دورة الشحن والتفريغ. جهد منخفض أو شحن ضعيف = فحص دينامو قبل تغيير بطارية.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "How a Car Works — Electrical",
+        "url": "https://www.howacarworks.com/electrical-systems"
+       }
+      ],
+      "id": "automech:2:0",
+      "fieldId": "automech",
+      "phaseTitle": "كهرباء السيارة والسيارات الكهربائية",
+      "phaseIndex": 2,
+      "order": 0
+     },
+     {
+      "title": "الحساسات وكمبيوتر السيارة",
+      "desc": "حساسات بتغذي الـECU بقرارات الحقن والاشتعال. عطل حساس بيبان كعَرَض ميكانيكي.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OBD — Codes",
+        "url": "https://www.obd-codes.com/"
+       }
+      ],
+      "id": "automech:2:1",
+      "fieldId": "automech",
+      "phaseTitle": "كهرباء السيارة والسيارات الكهربائية",
+      "phaseIndex": 2,
+      "order": 1
+     },
+     {
+      "title": "مدخل السيارات الكهربائية",
+      "desc": "محرك كهربائي وبطارية جهد عالي وإدارة حرارة. الحرفة بتتحول، واللي بيتعلم بدري بيكسب.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "DOE — Electric vehicles",
+        "url": "https://www.energy.gov/eere/electricvehicles"
+       }
+      ],
+      "id": "automech:2:2",
+      "fieldId": "automech",
+      "phaseTitle": "كهرباء السيارة والسيارات الكهربائية",
+      "phaseIndex": 2,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "3Gn7oOLW7vE",
+     "title": "كهرباء السيارات — الجزء الأول",
+     "channel": "MahdiSCOPE"
+    }
+   },
+   {
+    "title": "التشخيص بالأجهزة",
+    "note": "التشخيص الصح بيوفر ساعات ويقلل استبدال قطع سليمة.",
+    "steps": [
+     {
+      "title": "قارئ OBD2",
+      "desc": "اقرا الأكواد وافهمها في سياقها: كود واحد ممكن يكون سببه حساس أو توصيل أو تسريب.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "OBD-Codes — Database",
+        "url": "https://www.obd-codes.com/"
+       }
+      ],
+      "id": "automech:3:0",
+      "fieldId": "automech",
+      "phaseTitle": "التشخيص بالأجهزة",
+      "phaseIndex": 3,
+      "order": 0
+     },
+     {
+      "title": "الفحص بالبيانات الحية",
+      "desc": "قيم الحساسات أثناء التشغيل بتكشف المشكلة اللي الكود مش بيقولها.",
+      "time": "أسبوع",
+      "links": [
+       {
+        "name": "Innova — Live data",
+        "url": "https://www.innova.com/"
+       }
+      ],
+      "id": "automech:3:1",
+      "fieldId": "automech",
+      "phaseTitle": "التشخيص بالأجهزة",
+      "phaseIndex": 3,
+      "order": 1
+     },
+     {
+      "title": "الاختبار قبل الاستبدال",
+      "desc": "اختبر البطارية والحساس والكابل قبل ما تغيّر. تغيير بالشك بيخسّر العميل وسمعتك.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Fluke — Automotive testing",
+        "url": "https://www.fluke.com/en-us/learn/blog/automotive"
+       }
+      ],
+      "id": "automech:3:2",
+      "fieldId": "automech",
+      "phaseTitle": "التشخيص بالأجهزة",
+      "phaseIndex": 3,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "1dOr5S9opd4",
+     "title": "شرح متكامل عن جهاز فحص السيارات",
+     "channel": "مركز الوسام"
+    }
+   },
+   {
+    "title": "الشغل والورشة والتسعير",
+    "note": "المهارة لوحدها مش كفاية — لازم تسعير وإدارة سمعة.",
+    "steps": [
+     {
+      "title": "البداية: مساعد فني",
+      "desc": "سنة مع فني خبرة + تسجيل صور شغل. السيرة الحقيقية في الورشة هي اللي بتوظّف.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "ASE — Careers",
+        "url": "https://www.ase.com/"
+       }
+      ],
+      "id": "automech:4:0",
+      "fieldId": "automech",
+      "phaseTitle": "الشغل والورشة والتسعير",
+      "phaseIndex": 4,
+      "order": 0
+     },
+     {
+      "title": "التسعير والفاتورة",
+      "desc": "سعر المصنعية + قطع + ضريبة، وفاتورة مكتوبة بضمان. الفاتورة بتمنع الخلاف وبتفتح عملاء جداد.",
+      "time": "٣ أيام",
+      "links": [
+       {
+        "name": "Invoice template",
+        "url": "https://www.invoice.ng/"
+       }
+      ],
+      "id": "automech:4:1",
+      "fieldId": "automech",
+      "phaseTitle": "الشغل والورشة والتسعير",
+      "phaseIndex": 4,
+      "order": 1
+     },
+     {
+      "title": "فتح ورشة صغيرة",
+      "desc": "المعدات الأساسية والتأمين والموقع والتسويق المحلي. ابدأ بأعمال سريعة قبل التوسع.",
+      "time": "شهر",
+      "links": [
+       {
+        "name": "SBA — Small business",
+        "url": "https://www.sba.gov/business-guide"
+       }
+      ],
+      "id": "automech:4:2",
+      "fieldId": "automech",
+      "phaseTitle": "الشغل والورشة والتسعير",
+      "phaseIndex": 4,
+      "order": 2
+     }
+    ],
+    "video": {
+     "id": "UW8XJ5AZm9M",
+     "title": "وش المدة اللي تحتاجها ورشة السيارات عشان تصير ورشة",
+     "channel": "كلماشي"
+    }
+   }
+  ],
+  "courses": [
+   {
+    "name": "Automotive Technology",
+    "provider": "Coursera — Penn State",
+    "url": "https://www.coursera.org/specializations/automotive-technology",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "تخصص في تقنية السيارات بشهادة — أساس نظري قوي.",
+    "group": "مدفوع · شهادة"
+   },
+   {
+    "name": "How a Car Works",
+    "provider": "How a Car Works (مجاني)",
+    "url": "https://www.howacarworks.com/",
+    "price": "مجاني/مدفوع",
+    "cert": false,
+    "note": "أفضل مرجع مرئي مجاني لتشريح السيارة — عربي الاستخدام.",
+    "group": "مسار مجاني"
+   },
+   {
+    "name": "ASE Certification",
+    "provider": "ASE",
+    "url": "https://www.ase.com/",
+    "price": "مدفوع",
+    "cert": true,
+    "note": "شهادات الفني المعتمد في أمريكا — مرجع مهني معترف به.",
+    "group": "شهادة"
+   },
+   {
+    "name": "Electric Vehicle Technology",
+    "provider": "Coursera — CU Boulder",
+    "url": "https://www.coursera.org/learn/electric-vehicle-technology",
+    "price": "مدفوع · شهادة",
+    "cert": true,
+    "note": "مدخل للسيارات الكهربائية والبطاريات — تخصص المستقبل.",
+    "group": "مدفوع · شهادة"
+   }
+  ],
+  "books": [
+   {
+    "title": "Automotive Technology",
+    "author": "Jack Erjavec",
+    "url": "https://www.cengage.com/",
+    "note": "المرجع التدريبي الشامل لميكانيكا السيارات. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "How Cars Work",
+    "author": "Tom Newton",
+    "url": "https://www.howcars.work/",
+    "note": "شرح مبسط بالمخططات — ممتاز للبداية. مدفوع.",
+    "free": false
+   },
+   {
+    "title": "How a Car Works (مجاني)",
+    "author": "How a Car Works",
+    "url": "https://www.howacarworks.com/",
+    "note": "مرجع مجاني بمخططات وفيديوهات لكل منظومة.",
+    "free": true
+   }
+  ],
+  "creators": [
+   {
+    "name": "MéCaAlmani",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MecaAlmani"
+     }
+    ],
+    "desc": "ميكانيكا السيارات بالعربي عملي ومصور.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "سيارتك مع عبدالحق",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@Sayartak"
+     }
+    ],
+    "desc": "شرح أنظمة السيارة (فرامل وتعليق) بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "MahdiSCOPE",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@MahdiSCOPE"
+     }
+    ],
+    "desc": "كهرباء السيارات بالعربي.",
+    "sec": "بالعربي"
+   },
+   {
+    "name": "مركز الوسام",
+    "ar": true,
+    "links": [
+     {
+      "p": "يوتيوب",
+      "u": "https://www.youtube.com/@AlWasamCenter"
+     }
+    ],
+    "desc": "أجهزة فحص السيارات وطريقة استخدامها.",
+    "sec": "بالعربي"
+   }
+  ],
+  "tips": [
+   "اتعلم التشخيص قبل الاستبدال: تغيير قطعة بالشك بيخسّرك فلوس وسمعة.",
+   "صوّر كل شغل بتعمله — ده الـCV الحقيقي في الحرفة.",
+   "الصيانة الدورية أرخص من الإصلاح، وبيعها للعميل بلغة الأرقام.",
+   "السيارات الكهربائية مسار جديد — ابدأ بفهم الجهد العالي والسلامة.",
+   "الفاتورة المكتوبة بضمان بتمنع ٩٠٪ من الخلافات وبتجيب عملاء جداد."
+  ]
  }
 ];
   NEW.forEach(function (f) {
