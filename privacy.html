@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سياسة الخصوصية — VoltHub</title>
+<meta name="description" content="سياسة خصوصية VoltHub: إيه اللي بيتخزن وفين، مين بيشوفه، وإزاي تمسح بياناتك. مكتوبة من كود الموقع نفسه.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volt-hub-tau.vercel.app/privacy">
+<meta name="theme-color" content="#070b0e">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="neo-standalone.css">
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body.vh-privacy{margin:0;line-height:1.85}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 70px}
+
+  /* ---------- البار ---------- */
+  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+  .brand .mark{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;
+    background:linear-gradient(145deg,#a78bfa,#7c3aed);box-shadow:0 0 18px rgba(124,58,237,.7);color:#fff}
+  .brand b{font-size:17px;letter-spacing:.02em;color:#fff}
+  .bar .spacer{flex:1}
+  .bar .back{font-size:.8rem;padding:7px 14px}
+
+  /* ---------- الهيرو ---------- */
+  .hero{margin-top:16px;padding:26px 22px 24px}
+  .hero h1{margin:0 0 10px;font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.15;
+    background:linear-gradient(180deg,#fff 35%,#c9bfff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:0;color:var(--n-muted);font-size:.98rem;max-width:62ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .meta span{font-size:.76rem;font-weight:700;color:var(--n-muted);
+    background:rgba(255,255,255,.05);border:1px solid var(--n-line);border-radius:99px;padding:5px 12px}
+  .meta span b{color:var(--n-text)}
+  .meta span.ltr{font-family:var(--n-mono);direction:ltr;unicode-bidi:isolate;letter-spacing:0}
+
+  /* ---------- الأربع حقائق ---------- */
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+  .fact{background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+    border:1px solid var(--n-line);border-radius:16px;padding:14px 16px}
+  .fact i{display:block;font-style:normal;margin-bottom:8px;color:#a78bfa}
+  .fact i svg{width:22px;height:22px;display:block}
+  .fact p{margin:0;font-size:.88rem;color:var(--n-text);text-align:right}
+  .fact small{display:block;color:var(--n-muted);font-size:.78rem;margin-top:4px;line-height:1.6;text-align:right}
+
+  /* ---------- الأقسام ---------- */
+  .sec{margin-top:14px;padding:22px 22px 20px}
+  .sec > h2{margin:0 0 14px;font-size:1.12rem;display:flex;align-items:center;gap:10px;line-height:1.35}
+  .sec > h2 .num{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+    font-family:var(--n-mono);font-size:.78rem;font-weight:600;color:#ddd6fe;
+    background:rgba(139,92,246,.22);border:1px solid rgba(167,139,250,.42)}
+  .sec h3{margin:18px 0 8px;font-size:.95rem;color:#e6e1ff}
+  .sec h3:first-of-type{margin-top:0}
+  .sec p{margin:0 0 10px;color:var(--n-muted);font-size:.92rem}
+  .sec p strong,.sec li strong{color:var(--n-text);font-weight:700}
+  .sec ul{margin:0 0 10px;padding-inline-start:20px}
+  .sec li{color:var(--n-muted);font-size:.92rem;margin-bottom:7px}
+  .sec li::marker{color:rgba(167,139,250,.75)}
+  .sec code,.sec .k{font-family:var(--n-mono);font-size:.8rem;direction:ltr;unicode-bidi:isolate;
+    background:rgba(255,255,255,.06);border:1px solid var(--n-line);border-radius:5px;padding:0 4px;margin:0 1px;color:#ddd6fe;white-space:nowrap}
+  .note{background:rgba(0,212,232,.07);border:1px solid rgba(0,212,232,.28);border-radius:14px;
+    padding:12px 14px;margin:12px 0 4px}
+  .note p{margin:0;color:#c9f6fb;font-size:.86rem;line-height:1.7}
+  .note p b{color:#fff}
+
+  /* ---------- مين بيشوف ---------- */
+  .who{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+  .who div{background:rgba(255,255,255,.04);border:1px solid var(--n-line);border-radius:14px;padding:12px 14px}
+  .who b{display:block;font-size:.88rem;color:var(--n-text);margin-bottom:3px}
+  .who span{font-size:.8rem;color:var(--n-muted);line-height:1.65;display:block}
+  .who span.why{color:#b8aef0;margin-top:4px}
+
+  /* ---------- الفاصل ---------- */
+  .divider{display:flex;align-items:center;gap:14px;margin:34px 0 6px;color:var(--n-muted)}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+  .divider b{font-family:var(--n-dis);font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:#cfc6ff}
+
+  /* ---------- الإنجليزي ---------- */
+  .en{direction:ltr;text-align:left}
+  .en .hero h1,.en .sec > h2{letter-spacing:0}
+  .en .sec ul{padding-left:20px;padding-inline-start:20px}
+  .en .sec p{max-width:74ch}
+  .en .sec ul{max-width:78ch}
+  .en .sec p,.en .sec li,.en .fact p,.en .fact small,.en .who span{font-size:.9rem}
+  .en .sec h3{font-size:.95rem}
+
+  /* ---------- الفوتر ---------- */
+  .foot{margin-top:24px;padding:20px 22px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .foot p{margin:0;font-size:.8rem;color:var(--n-muted)}
+  .foot a{font-size:.8rem}
+
+  /* ---------- الموبايل ---------- */
+  @media (max-width:640px){
+    .wrap{padding:0 12px 60px}
+    .hero{padding:20px 16px}
+    .hero p{font-size:.92rem}
+    .facts,.who{grid-template-columns:1fr}
+    .sec{padding:18px 15px 16px}
+    .sec > h2{font-size:1.02rem}
+    .sec p,.sec li{font-size:.88rem}
+    .bar{padding:9px 11px;margin:10px 10px 0}
+    .bar .brand b{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="vh-skin vh-privacy">
+
+<header class="bar">
+  <a class="brand" href="index.html"><span class="mark">⚡</span><b>VoltHub</b></a>
+  <span class="spacer"></span>
+  <a class="back" href="index.html">→ الرئيسية</a>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= عربي ================= -->
+  <section class="panel hero">
+    <h1>سياسة الخصوصية</h1>
+    <p>الصفحة دي بتقول بالظبط إيه اللي VoltHub بيجمعه، وفين بيتخزن، ومين بيشوفه، وإزاي تمسحه. مكتوبة من كود الموقع نفسه، مش من قالب جاهز، ومفيش فيها بنود مش موجودة في الموقع فعلاً.</p>
+    <div class="meta">
+      <span>آخر تحديث: <b>13 ديسمبر 2026</b></span>
+      <span class="ltr">volt-hub-tau.vercel.app</span>
+      <span class="ltr">amrt6509@gmail.com</span>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="fact"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></i><p>مفيش إعلانات، ومفيش تحليلات شغالة، ومفيش بيع بيانات</p><small>ولا بيكسل تتبع ولا وسطاء بيانات.</small></div>
+    <div class="fact"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h4"/><circle cx="16.5" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></i><p>تقدمك وملاحظاتك بيتخزنوا على جهازك</p><small>ولو عملت حساب، بيتزامنوا معاه عشان تلاقيهم على أي جهاز.</small></div>
+    <div class="fact"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M21 3l-9.5 9.5"/><path d="M15.5 8.5l3 3L21 9l-3-3"/></svg></i><p>مفتاح Gemini بتاعك على جهازك بس</p><small>بيتبعت لجوجل وقت السؤال، ومش بيوصلنا ولا بيتزامن.</small></div>
+    <div class="fact"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6.5 7l1 12a2 2 0 002 2h5a2 2 0 002-2l1-12"/><path d="M9.5 7V4.5h5V7"/></svg></i><p>تقدر تمسح كل حاجة</p><small>بزرار «رستر التطبيق»، والحساب نفسه بيتمسح بطلب إيميل.</small></div>
+  </div>
+
+  <section class="panel sec">
+    <h2><span class="num">1</span> إيه اللي بيتجمع، وفين، وليه</h2>
+
+    <h3>من غير حساب: كله على جهازك</h3>
+    <p>لو استخدمت الموقع من غير ما تعمل حساب، كل حاجة بتتخزن في تخزين المتصفح عندك (<code>localStorage</code>)، ومش بتتبعت لأي سيرفر:</p>
+    <ul>
+      <li><strong>تقدمك:</strong> الخطوات اللي علّمتها في كل مسار، وتواريخ أول مذاكرة وآخر إنجاز. عشان ترجع تكمل من نفس المكان.</li>
+      <li><strong>ملاحظاتك ومفضلتك</strong> وتحديات الـ7 أيام ونتائج الامتحانات وآخر الصفحات اللي فتحتها. عشان تبقى موجودة لما ترجع.</li>
+      <li><strong>خطتك</strong> (المجال، ساعات اليوم، تاريخ الهدف) وسجل نشاطك (أيام المذاكرة والسلسلة). عشان الخطة والسلسلة يشتغلوا.</li>
+      <li><strong>تفضيلات صغيرة:</strong> فلتر تصنيفات الأدوات، طريقة عرض الصفحات، وسجل عجلة اختيار المجال.</li>
+      <li><strong>مفتاح Gemini واسم الموديل</strong> اللي تحطهم للمساعد. عشان المساعد يشتغل بمفتاحك انت.</li>
+      <li><strong>الاسم والإيميل</strong> اللي تكتبهم في فورم الشهادة، وأرقام طلبات الشهادات اللي بعتها من الجهاز ده. عشان الفورم يتعمر تاني وتتابع حالة طلبك.</li>
+      <li><strong>أعلى نتيجة في كل لعبة</strong> من ألعاب الأركيد.</li>
+      <li><strong>نسخة أوفلاين من الموقع:</strong> ملفاته بتتخزن على جهازك عشان يفتح من غير نت.</li>
+    </ul>
+    <p>وكمان فيه قيمة واحدة في <code>sessionStorage</code> بتفضل للجلسة الحالية بس، وهي تفضيل «افتح بالعرض» على الموبايل. كل ده بيقفل معاك لما تمسح بيانات المتصفح.</p>
+
+    <h3>لو عملت حساب: Supabase</h3>
+    <ul>
+      <li><strong>الإيميل</strong>، و<strong>الباسورد</strong> (سوبابيز بتخزنه كهاش مشفّر، إحنا مش بنشوفه ولا بنخزنه عندنا)، و<strong>اسمك</strong> لو كتبته، أو الاسم اللي جاي من حساب جوجل أو GitHub لو دخلت بيهم.</li>
+      <li><strong>تقدمك:</strong> صف واحد ليك في جدول <code>user_progress</code> فيه نسخة من مفاتيح التقدم والملاحظات والمفضلة والخطة والتحديات والامتحانات وآخر الصفحات وفلتر الأدوات، وتاريخ آخر مزامنة. قواعد الأمان في قاعدة البيانات (RLS) بتخليك انت بس تقرا وتكتب صفك.</li>
+    </ul>
+    <div class="note"><p><b>مفتاح Gemini مش جزء من ده.</b> مش بيتزامن مع الحساب، ومش بيترفع على السيرفر، وبيفضل على الجهاز اللي حطيته عليه.</p></div>
+
+    <h3>لو طلبت شهادة</h3>
+    <ul>
+      <li>الفورم بياخد: <strong>الاسم بالعربي</strong>، <strong>الاسم باللاتيني</strong> (اختياري)، <strong>الإيميل</strong>، والوحدة اللي بتطلبها (مرحلة أو لغة أو مسار أو مجال).</li>
+      <li>السيرفر بيحفظ في جدول <code>certificate_requests</code>: الاسم والاسم اللاتيني واسم الوحدة ونوعها، وملاحظة إثبات صغيرة جاية من جهازك (عدد الخطوات اللي علّمتها، المرحلة، مصدرها، ووقت الاستلام)، ونتيجة الاختبار اللي الفورم بيبعتها. السيرفر بيسجل نتيجة الاختبار <strong>«غير مؤكدة»</strong> لأنه مش قادر يتأكد منها، وبنك الأسئلة في المتصفح.</li>
+      <li>الإيميل اللي بتكتبه بيفضل على جهازك، ومش بيتحفظ في قاعدة البيانات في الكود الحالي.</li>
+      <li>لما تتم الموافقة، بيتعمل صف في جدول <code>certificates</code>: الكود، اسمك، اسم الوحدة ونوعها، وتاريخ الإصدار.</li>
+      <li>لو الشهادة اتبعتتلك على بريدك، الرسالة بتطلع من <span class="k">volthub.eg@gmail.com</span> عن طريق Gmail.</li>
+    </ul>
+    <div class="note"><p><b>الكود بتاع الشهادة عام:</b> أي حد يعرف الكود يقدر يشوف اسم صاحب الشهادة واسم الوحدة من صفحة <span class="k">/verify/&lt;CODE&gt;</span>. ده الهدف من التحقق، فخد بالك من الاسم اللي بتحطه لو مش عايزه يظهر لحد.</p></div>
+
+    <h3>لو استخدمت المساعد الذكي (Gemini)</h3>
+    <ul>
+      <li>بتفتح المفتاح بنفسك من Google AI Studio وبيتحفظ في متصفحك.</li>
+      <li>مع كل سؤال، الطلب بيروح من متصفحك لجوجل (<code>generativelanguage.googleapis.com</code>) وفيه: سؤالك، وآخر 8 رسائل من المحادثة، ونص تعريفي فيه كتالوج مجالات الموقع (بيانات عامة موجودة في الموقع).</li>
+      <li>الطلب مش بيعدي على سيرفر VoltHub، ومش بنقدر نشوف مفتاحك ولا محادثاتك.</li>
+      <li>اللي بيحصل في الطلبات دي بيحكمه اتفاق جوجل لـ Gemini API.</li>
+      <li>تقدر تمسح المفتاح في أي وقت من ⚙ في لوحة المساعد، ولو مسحت بيانات المتصفح المفتاح بيروح لوحده.</li>
+    </ul>
+
+    <h3>لو استخدمت المحرر (Playground)</h3>
+    <ul>
+      <li><strong>HTML و CSS و JavaScript</strong> بيشتغلوا جوه المتصفح في إطار معزول، والكود مش بيطلع من جهازك.</li>
+      <li><strong>اللغات التانية</strong> (Python و C و Java وغيرهم) متجهزة عشان تتبعت لخدمة ترجمة عامة (Wandbox). سياسة الأمان الحالية للموقع (CSP) مش بتسمح بالاتصال ده، فالكود مش بيتبعت لحد في الوضع الحالي.</li>
+    </ul>
+
+    <h3>مدير التحميل والأدوات</h3>
+    <ul>
+      <li><strong>التحميل</strong> بيحصل من اللينك اللي انت بتحطه: من متصفحك مباشرة للسيرفر صاحب الملف.</li>
+      <li><strong>«جلب اللينكات»</strong> بيمر على دالة على سيرفر الموقع، بتفتح الصفحة اللي انت حاططها وتطلّع منها لينكات m3u8 و mp4.</li>
+      <li><strong>اختبار السرعة</strong> بيستخدم <span class="k">speed.cloudflare.com</span>، وبس لما تضغط على الزرار.</li>
+      <li><strong>باقي الأدوات</strong> (الحاسبات، المحولات، QR، ضغط الصور، المولدات) بتشتغل جوه المتصفح، ومفيش حاجة بتتبعت منها.</li>
+      <li>أدوات بتفتح لينك انت بتحطه (زي فحص اللينكات) بتتصل بالموقع ده من متصفحك مباشرة.</li>
+    </ul>
+  </section>
+
+  <section class="panel sec">
+    <h2><span class="num">2</span> مين بيشوف إيه</h2>
+    <div class="who">
+      <div><b>انت</b><span>كل حاجة على جهازك، وكل حاجة في حسابك.</span></div>
+      <div><b>سوبابيز (Supabase)</b><span>إيميلك، والباسورد المشفّر، واسمك، وتقدمك، وطلبات الشهادات والشهادات.</span><span class="why">قاعدة البيانات وتسجيل الدخول.</span></div>
+      <div><b>Vercel</b><span>استضافة الموقع، والدوال اللي بتكلم قاعدة البيانات، وبيانات الطلبات القياسية (عنوان IP، الوقت، نوع المتصفح) في لوجات الاستضافة زي أي موقع على النت.</span><span class="why">إن الموقع يفتح ويشتغل.</span></div>
+      <div><b>جوجل</b><span>خطوط الموقع، وصور مصغرات فيديوهات يوتيوب، ومحرك Gemini لو انت حطيت مفتاح، وبريد الشهادة لو اتبعت من Gmail. في الحالات دي جوجل بتشوف عنوان IP بتاعك.</span><span class="why">شكل الصفحة، والصور، والمساعد، والبريد.</span></div>
+      <div><b>Cloudflare</b><span>لو انت جربت اختبار سرعة النت بس.</span><span class="why">قياس السرعة.</span></div>
+      <div><b>عمرو، صاحب الموقع</b><span>طلبات الشهادات بس، عشان يوافق أو يرفض. مش بيشوف تقدمك ولا ملاحظاتك ولا مفتاحك.</span><span class="why">مراجعة الشهادات.</span></div>
+    </div>
+    <p style="margin-top:14px">مفيش جهة تانية بتاخد بياناتك. ومفيش بيع أو تأجير أو مشاركة مع وسطاء بيانات، ولا بنستخدم بياناتك في إعلانات.</p>
+  </section>
+
+  <section class="panel sec">
+    <h2><span class="num">3</span> إيه اللي مش موجود في الموقع</h2>
+    <ul>
+      <li>مفيش Google Analytics ولا أي خدمة تحليلات شغالة.</li>
+      <li>مفيش إعلانات، ومفيش بيكسل أو أدوات تتبع من شبكات إعلانية.</li>
+      <li>مفيش بيع بيانات ولا مشاركة مع أي وسيط.</li>
+      <li>مفيش كوكيز للتحليلات. الكوكي الوحيد اللي ممكن يتكتب جاي من لعبة HexTris المدمجة (اسمه <code>visited</code>) وبيقول للعبة إنك دخلت قبل كده، وبيفضل على جهازك.</li>
+      <li>لعبتين من الأركيد (Mines و HexTris) جايين بنسختهم الأصلية اللي فيها كود Google Analytics بتاع مؤلفيهم. سياسة الأمان في الموقع بتمنع تحميل أي سكربت من نطاق خارجي، فالكود ده مش بيشتغل ومفيش بيانات بتروح لجوجل أناليتكس.</li>
+      <li>مش بنطلب منك رقم تليفون، ولا عنوان، ولا صور، ولا مستندات.</li>
+    </ul>
+  </section>
+
+  <section class="panel sec">
+    <h2><span class="num">4</span> مدة الاحتفاظ</h2>
+    <ul>
+      <li><strong>بيانات جهازك:</strong> لحد ما تمسحها انت.</li>
+      <li><strong>حسابك وتقدمك:</strong> لحد ما تمسحهم.</li>
+      <li><strong>طلبات الشهادات والشهادات:</strong> بتفضل محفوظة، عشان التحقق من الشهادات يفضل شغال لأي حد عنده الكود. لو عايز نشيل شهادتك، كلمنا على الإيميل تحت.</li>
+    </ul>
+  </section>
+
+  <section class="panel sec">
+    <h2><span class="num">5</span> إزاي تمسح بياناتك</h2>
+    <ul>
+      <li><strong>بيانات الجهاز:</strong> صفحة الحساب ← <strong>«رستر التطبيق»</strong>. بيمسح كل مفاتيح الموقع من متصفحك (ما عدا مفتاح Gemini)، وبيفرغ صفك على السيرفر كمان.</li>
+      <li><strong>مفتاح Gemini:</strong> من ⚙ في لوحة المساعد.</li>
+      <li><strong>كل حاجة في المتصفح:</strong> إعدادات المتصفح ← مسح بيانات الموقع.</li>
+      <li><strong>الحساب نفسه:</strong> مفيش زرار لمسح الحساب دلوقتي. ابعت إيميل من نفس إيميل حسابك لـ <span class="k">amrt6509@gmail.com</span> واكتب «امسح حسابي»، وهنمسح الحساب وكل اللي مربوط بيه ونرد عليك.</li>
+      <li><strong>نسخة من بياناتك:</strong> صفحة الإحصائيات فيها <strong>«نزّل نسخة JSON»</strong> فيها تقدمك وملاحظاتك وخطتك (من غير مفتاح Gemini).</li>
+      <li><strong>تصحيح بيانات:</strong> نفس الإيميل.</li>
+    </ul>
+  </section>
+
+  <section class="panel sec">
+    <h2><span class="num">6</span> الأمان، وتغييرات السياسة، والتواصل</h2>
+    <ul>
+      <li>كل الاتصالات بالموقع بتمشي على HTTPS.</li>
+      <li>قاعدة البيانات محمية بقواعد وصول (RLS)، والمفتاح اللي بيوصلها من السيرفر مش موجود في المتصفح.</li>
+      <li>التحقق من الشهادات بيشتغل بالكود بس.</li>
+      <li>لو السياسة دي اتغيرت، تاريخ آخر تحديث فوق بيتغير.</li>
+      <li>أي سؤال عن بياناتك: <span class="k">amrt6509@gmail.com</span>.</li>
+    </ul>
+    <p style="margin-top:10px">VoltHub من صنع عمرو طه (DevVoltX)، مصر.</p>
+  </section>
+
+  <div class="divider"><b>English</b></div>
+
+  <!-- ================= English ================= -->
+  <div class="en" dir="ltr" lang="en">
+
+    <section class="panel hero">
+      <h1>Privacy Policy</h1>
+      <p>This page says exactly what VoltHub collects, where it is stored, who can see it, and how to delete it. It is written from the site's own code, not from a template, and it lists nothing the site does not actually do.</p>
+      <div class="meta">
+        <span>Last updated: <b>13 December 2026</b></span>
+        <span class="ltr">volt-hub-tau.vercel.app</span>
+        <span class="ltr">amrt6509@gmail.com</span>
+      </div>
+    </section>
+
+    <section class="panel sec">
+      <h2><span class="num">1</span> What is collected, where, and why</h2>
+
+      <h3>Without an account: everything stays on your device</h3>
+      <p>If you use the site without signing in, everything is kept in your browser's local storage (<code>localStorage</code>) and is not sent to any server:</p>
+      <ul>
+        <li><strong>Your progress:</strong> which steps you ticked in each roadmap, and the dates you first studied a step and completed a unit. So you can pick up where you left off.</li>
+        <li><strong>Notes, favorites,</strong> the 7-day challenges, exam results and recently opened pages. So they are there when you come back.</li>
+        <li><strong>Your study plan</strong> (field, hours per day, target date) and your activity log (study days and streak). So the plan and the streak work.</li>
+        <li><strong>Small preferences:</strong> the tools category filter, how pages are shown, and your career-wheel history.</li>
+        <li><strong>Your Gemini API key and model name.</strong> So the assistant works with your own key.</li>
+        <li><strong>The name and email</strong> you type into the certificate form, and the IDs of certificate requests you sent from this device. So the form is filled for you next time and you can follow your request.</li>
+        <li><strong>Your best score in each arcade game.</strong></li>
+        <li><strong>An offline copy of the site's files,</strong> so it opens without a connection.</li>
+      </ul>
+      <p>One value also lives in <code>sessionStorage</code> for the current session only: the "open in landscape" preference on phones. All of it goes away when you clear your browser data.</p>
+
+      <h3>With an account: Supabase</h3>
+      <ul>
+        <li><strong>Your email</strong>, your <strong>password</strong> (stored hashed by Supabase; we never see it or store it ourselves), and your <strong>name</strong> if you type one or if it comes from Google or GitHub sign-in.</li>
+        <li><strong>Your progress:</strong> one row in the <code>user_progress</code> table holding a copy of your progress, notes, favorites, plan, challenges, exam results, recent pages and tools filter, plus the last sync time. Row Level Security means only you can read or write your own row.</li>
+      </ul>
+      <div class="note"><p><b>Your Gemini key is not part of this.</b> It is not synced, not uploaded, and stays on the device where you entered it.</p></div>
+
+      <h3>If you request a certificate</h3>
+      <ul>
+        <li>The form asks for your <strong>name in Arabic</strong>, your <strong>name in Latin letters</strong> (optional), your <strong>email</strong>, and the unit you are requesting (a stage, language, track or field).</li>
+        <li>The server stores, in the <code>certificate_requests</code> table: your name and Latin name, the unit's name and type, a small evidence note that comes from your device (how many steps you ticked, which stage, its source, and the time received), and the exam result the form sends. The server records that exam result as <strong>unverified</strong>, because it cannot check it and the question bank lives in the browser.</li>
+        <li>The email you type stays on your device; in the current code it is not saved to the database.</li>
+        <li>Once approved, a row is created in the <code>certificates</code> table: the code, your name, the unit's name and type, and the issue date.</li>
+        <li>If your certificate is emailed to you, it is sent from <span class="k">volthub.eg@gmail.com</span> through Gmail.</li>
+      </ul>
+      <div class="note"><p><b>Certificate codes are public:</b> anyone who knows the code can see the holder's name and the unit on <span class="k">/verify/&lt;CODE&gt;</span>. That is what verification is for, so choose a name you are comfortable showing.</p></div>
+
+      <h3>If you use the AI assistant (Gemini)</h3>
+      <ul>
+        <li>You create the key yourself at Google AI Studio, and it is saved in your browser.</li>
+        <li>For each question, the request goes from your browser to Google (<code>generativelanguage.googleapis.com</code>) and contains your question, the last 8 messages of the conversation, and a short instruction text listing the site's public field catalog.</li>
+        <li>The request does not pass through a VoltHub server, and we cannot see your key or your chats.</li>
+        <li>Those requests are governed by Google's Gemini API terms.</li>
+        <li>You can delete the key any time from ⚙ in the assistant panel; clearing browser data removes it too.</li>
+      </ul>
+
+      <h3>If you use the code editor (Playground)</h3>
+      <ul>
+        <li><strong>HTML, CSS and JavaScript</strong> run inside your browser in a sandboxed frame; the code does not leave your device.</li>
+        <li><strong>Other languages</strong> (Python, C, Java and so on) are set up to be sent to a public compile service (Wandbox). The site's current security policy (CSP) does not allow that connection, so in the current build your code is not sent anywhere.</li>
+      </ul>
+
+      <h3>Download manager and tools</h3>
+      <ul>
+        <li><strong>Downloads</strong> go from your browser straight to the server that hosts the file you pasted.</li>
+        <li><strong>The link grabber</strong> goes through a function on the site's server, which opens the page you pasted and pulls out m3u8 and mp4 links.</li>
+        <li><strong>The speed test</strong> uses <span class="k">speed.cloudflare.com</span>, and only when you press the button.</li>
+        <li><strong>Every other tool</strong> (calculators, converters, QR, image compression, generators) runs in your browser and sends nothing.</li>
+        <li>Tools that open a link you paste (such as the link checker) connect from your browser to that site directly.</li>
+      </ul>
+    </section>
+
+    <section class="panel sec">
+      <h2><span class="num">2</span> Who can see what</h2>
+      <div class="who">
+        <div><b>You</b><span>Everything on your device and in your account.</span></div>
+        <div><b>Supabase</b><span>Your email, hashed password, name, progress, and certificate requests and certificates.</span><span class="why">Database and sign-in.</span></div>
+        <div><b>Vercel</b><span>Hosts the site and runs the functions that talk to the database, and keeps standard request logs (IP address, time, browser type) like any website host.</span><span class="why">Serving the site.</span></div>
+        <div><b>Google</b><span>The site's web fonts, YouTube video thumbnails, the Gemini engine if you add a key, and your certificate email if it is sent through Gmail. In those cases Google sees your IP address.</span><span class="why">Page styling, images, assistant, mail.</span></div>
+        <div><b>Cloudflare</b><span>Only if you run the internet speed test.</span><span class="why">Measuring speed.</span></div>
+        <div><b>Amr, the site's owner</b><span>Certificate requests only, to approve or reject them. He does not see your progress, notes or key.</span><span class="why">Reviewing certificates.</span></div>
+      </div>
+      <p style="margin-top:14px">No one else receives your data. We do not sell, rent or share it with data brokers, and we do not use it for advertising.</p>
+    </section>
+
+    <section class="panel sec">
+      <h2><span class="num">3</span> What the site does not have</h2>
+      <ul>
+        <li>No Google Analytics and no active analytics service.</li>
+        <li>No ads, and no tracking pixels or ad-network tags.</li>
+        <li>No selling or sharing of data.</li>
+        <li>No analytics cookies. The only cookie that can be set comes from the bundled HexTris game (named <code>visited</code>); it tells the game you have opened it before and stays on your device.</li>
+        <li>Two arcade games (Mines and HexTris) ship with their original authors' Google Analytics code. The site's security policy blocks scripts from external domains, so that code does not run and no data reaches Google Analytics.</li>
+        <li>We do not ask for your phone number, address, photos or documents.</li>
+      </ul>
+    </section>
+
+    <section class="panel sec">
+      <h2><span class="num">4</span> How long data is kept</h2>
+      <ul>
+        <li><strong>Device data:</strong> until you delete it.</li>
+        <li><strong>Your account and progress:</strong> until you delete them.</li>
+        <li><strong>Certificate requests and certificates:</strong> kept so that verification keeps working for anyone holding the code. If you want your certificate removed, email us at the address below.</li>
+      </ul>
+    </section>
+
+    <section class="panel sec">
+      <h2><span class="num">5</span> How to delete your data</h2>
+      <ul>
+        <li><strong>Device data:</strong> Account page, then <strong>Reset app</strong>. It clears every VoltHub key from your browser (except your Gemini key) and empties your row on the server too.</li>
+        <li><strong>Gemini key:</strong> from ⚙ in the assistant panel.</li>
+        <li><strong>Everything in the browser:</strong> browser settings, then clear site data.</li>
+        <li><strong>The account itself:</strong> there is no delete-account button yet. Email <span class="k">amrt6509@gmail.com</span> from the address on your account with the words "delete my account", and we will delete the account and everything attached to it and reply to you.</li>
+        <li><strong>A copy of your data:</strong> the stats page has <strong>Download a JSON copy</strong>, with your progress, notes and plan (not your Gemini key).</li>
+        <li><strong>Correcting data:</strong> same email address.</li>
+      </ul>
+    </section>
+
+    <section class="panel sec">
+      <h2><span class="num">6</span> Security, changes, and contact</h2>
+      <ul>
+        <li>All traffic to the site runs over HTTPS.</li>
+        <li>The database is protected by row-level access rules, and the key used to reach it from the server is not present in the browser.</li>
+        <li>Certificate verification works by code only.</li>
+        <li>If this policy changes, the last-updated date at the top changes with it.</li>
+        <li>Any question about your data: <span class="k">amrt6509@gmail.com</span>.</li>
+      </ul>
+      <p style="margin-top:10px">VoltHub is made by Amr Taha (DevVoltX), Egypt.</p>
+    </section>
+  </div>
+
+  <section class="panel foot">
+    <p>VoltHub ⚡ سياسة الخصوصية · آخر تحديث 13 ديسمبر 2026</p>
+    <a class="back" href="index.html">→ الرئيسية</a>
+  </section>
+</main>
+
+</body>
+</html>
