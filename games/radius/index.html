@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ريديس ريد · VoltHub</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../vh-game.css">
+<link rel="stylesheet" href="vh.css">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="../orient.js" defer></script>
+</head>
+<body>
+
+<div class="vh-top">
+  <a class="vh-back" href="../../index.html#/games">→ قاعة الأركيد</a>
+  <span class="vh-title">ريديس ريد</span>
+  <button class="vh-btn" type="button" id="vhRestart">لعبة جديدة</button>
+</div>
+
+<main class="vh-stage">
+  <div class="ifr-wrap"><iframe id="vhFrame" src="play.html" title="ريديس ريد" scrolling="no" allow="fullscreen; gamepad"></iframe></div>
+  <p class="vh-hint">WASD أو الأسهم للحركة، والماوس للتصويب والضرب. اجمع النقط وابعد عن الأعداء.</p>
+</main>
+
+<script>
+(function(){
+  var f=document.getElementById('vhFrame');
+  document.getElementById('vhRestart').addEventListener('click',function(){ f.src='play.html?r='+Date.now(); });
+})();
+</script>
+</body>
+</html>
