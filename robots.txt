@@ -1,6 +1,7 @@
-# VoltHub
+# VoltHub — robots.txt
 User-agent: *
 Allow: /
 
-# خريطة الموقع بتتضاف هنا لما يبقى فيه رابط ثابت للموقع:
-# Sitemap: https://<الدومين>/sitemap.xml
+# مفيش صفحات محتاجة تمنع: كل المسارات بتفتح من نفس الملف، ومفيش صفحات إدارة.
+
+Sitemap: https://volt-hub-tau.vercel.app/sitemap.xml

@@ -458,8 +458,8 @@
   /* صورة مصغّرة ليوتيوب: i.ytimg.com الأول (نفس الـCDN من غير redirect)،
      ولو فشلت بنجرّب img.youtube.com، ولو فشلت برضه بنشيل الصورة ونسيب
      البلاسهولدر (مفيش أيقونة صورة مكسورة في الواجهة). */
-  function ytThumbHTML(id) {
-    return `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" data-ytid="${esc(id)}" data-try="0" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" onerror="vhThumbFail(this)">`;
+  function ytThumbHTML(id, alt) {
+    return `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(alt || '')}" data-ytid="${esc(id)}" data-try="0" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" onerror="vhThumbFail(this)">`;
   }
   window.vhThumbFail = function (im) {
     const id = im.getAttribute('data-ytid') || '';
@@ -482,7 +482,7 @@
     const chip = dur ? `<span class="vid-chip">${esc(dur)}</span>` : '';
     const num = v.views ? `<span class="vid-num">${esc(v.views)}</span>` : '<span class="vid-num">يوتيوب</span>';
     return `<a class="vid" href="${url}" target="_blank" rel="noopener noreferrer">
-      <span class="vid-shot">${ytThumbHTML(v.id)}<span class="vid-scrim"></span><span class="vid-play">▶</span>${chip}<b class="vid-title" dir="auto">${esc(v.title)}</b></span>
+      <span class="vid-shot">${ytThumbHTML(v.id, v.title)}<span class="vid-scrim"></span><span class="vid-play">▶</span>${chip}<b class="vid-title" dir="auto">${esc(v.title)}</b></span>
       <span class="vid-strip"><span class="vid-av">${VH_BOLT}</span><span class="vid-ch">${esc(v.channel)}</span>${num}</span>
       <span class="vid-line"><i></i></span></a>`;
   }
@@ -1884,7 +1884,7 @@
       flat.push(c);
       const initial = (c.name || '؟').trim().charAt(0);
       const img = (!noPhotos && c.logo)
-        ? `<img class="cr-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(crLogo(c.logo, 128))}" data-logo="${esc(c.logo)}" onerror="vhLogoFail(this)">`
+        ? `<img class="cr-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(c.name || '')}" src="${esc(crLogo(c.logo, 128))}" data-logo="${esc(c.logo)}" onerror="vhLogoFail(this)">`
         : '';
       const plat = c.links.length > 1 ? `${c.links.length} منصات` : esc(c.links[0].p);
       return `<button class="cr-card" data-cr="${idx}">
@@ -3073,7 +3073,10 @@
     el.hidden = true;
     el.innerHTML = `
       <div class="ai-head">
-        <div class="ai-title"><span class="ai-dot" aria-hidden="true"></span><b id="aiTitle">المساعد</b><span class="ai-ctx" id="aiCtxLabel"></span></div>
+        <div class="ai-title">
+          <span class="ai-av"><img src="assets/mascot-engineer-34.png" width="34" height="34" alt="" decoding="async"></span>
+          <span class="ai-idtx"><b id="aiTitle">مساعد VoltHub</b><span class="ai-sub"><i class="ai-live" aria-hidden="true"></i>يقرأ من محتوى المنصة<span class="ai-ctx" id="aiCtxLabel"></span></span></span>
+        </div>
         <div class="ai-actions">
           <button class="ai-mini" id="aiSetBtn" type="button" title="الإعدادات" aria-label="الإعدادات">⚙</button>
           <button class="ai-mini" id="aiCloseBtn" type="button" title="إغلاق" aria-label="إغلاق">✕</button>
@@ -3087,6 +3090,44 @@
       <p class="ai-foot">المفتاح بيتحفظ في المتصفح بس، وبيتبعت لجوجل وخلاص.</p>`;
     document.body.appendChild(el);
 
+    el.addEventListener('click', (e) => {
+      const t = e.target && e.target.closest ? e.target.closest('[data-ai-go],[data-ai-ask]') : null;
+      if (!t) return;
+      const ask = t.getAttribute('data-ai-ask');
+      const go = t.getAttribute('data-ai-go');
+      if (ask) {
+        const inp = el.querySelector('#aiInput');
+        inp.value = ask;
+        if (aiCfg && aiCfg.key) el.querySelector('#aiForm').dispatchEvent(new Event('submit', { cancelable: true }));
+        else inp.focus();
+        return;
+      }
+      if (go === 'resume') {
+        const r = aiResume();
+        if (!r || !r.step) return;
+        el.hidden = true;
+        location.hash = '#/f/' + r.f.id + '/roadmap/' + encodeURIComponent(r.step.id);
+        return;
+      }
+      if (go === 'fields') { el.hidden = true; location.hash = '#/'; return; }
+      if (go === 'exam') {
+        const rr = aiResume();
+        const f = (aiCtx && aiCtx.field) || (rr && rr.f) || D.fields[0];
+        if (!f) return;
+        el.hidden = true;
+        const hasField = !!(window.VOLTHUB_EXAMS && window.VOLTHUB_EXAMS.hasField && window.VOLTHUB_EXAMS.hasField(f.id));
+        const slot = f.id + ':' + (hasField ? 'f' : '0');
+        location.hash = '#/f/' + f.id + '/roadmap';
+        setTimeout(() => {
+          const node = document.querySelector('[data-xslot="' + slot + '"]');
+          if (!node) return;
+          node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          node.classList.add('ai-flash');
+          setTimeout(() => { node.classList.remove('ai-flash'); }, 1800);
+        }, 520);
+        return;
+      }
+    });
     el.querySelector('#aiCloseBtn').addEventListener('click', () => { el.hidden = true; });
     el.querySelector('#aiSetBtn').addEventListener('click', openAISettings);
     el.querySelector('#aiForm').addEventListener('submit', (e) => {
@@ -3101,21 +3142,77 @@
     return el;
   }
 
+  /* ---------- ماسكوت المساعد «فولت» (مهندس) ---------- */
+  const AI_AV = 'assets/mascot-engineer-34.png';
+  const AI_AV_MID = 'assets/mascot-engineer-56.png';
+  const AI_MASCOT_BIG = 'assets/mascot-engineer-256.png';
+
+  /* أول خطوة مش متعلّمة في أول مجال بدأه — دي اللي «كمّل من آخر مرحلة» بتوّدي عليها */
+  function aiResume() {
+    const started = D.fields.filter(function (f) { return progress[f.id] && Object.keys(progress[f.id]).length; });
+    const f = started[0] || (aiCtx && aiCtx.field) || D.fields.filter(function (x) { return x.id === 'programming'; })[0] || D.fields[0];
+    if (!f) return null;
+    const bag = progress[f.id] || {};
+    const phases = f.phases || [];
+    for (let i = 0; i < phases.length; i++) {
+      const ph = phases[i];
+      const openStep = (ph.steps || []).filter(function (s) { return !bag[s.id]; })[0];
+      if (openStep) {
+        return { f: f, ph: ph, pi: i, step: openStep,
+          done: (ph.steps || []).filter(function (s) { return bag[s.id]; }).length, total: (ph.steps || []).length };
+      }
+    }
+    const ph0 = phases[0];
+    if (!ph0) return null;
+    return { f: f, ph: ph0, pi: 0, step: (ph0.steps || [])[0], done: (ph0.steps || []).length, total: (ph0.steps || []).length };
+  }
+
+
+
   function aiGreeting() {
+    const nF = D.fields.length;
+    const r = aiResume();
+    const resumeSub = (r && r.step)
+      ? ('المرحلة ' + (r.pi + 1) + ' — ' + r.ph.title + ' · ' + r.done + '/' + r.total + ' خطوة')
+      : 'اختار أول مجال ليك وابدأ';
+    let ctx = '';
     if (aiCtx && aiCtx.step) {
-      return `<div class="ai-msg bot">
+      ctx = `<div class="ai-msg bot ai-ctxmsg">
         <b>${esc(aiCtx.step.title)}</b><br>${esc(aiCtx.step.desc)}<br><br>
         اسألني أي حاجة: عايز مثال؟ مش فاهم كلمة؟ عايز ترتيب تذاكر بيه؟
       </div>`;
-    }
-    if (aiCtx && aiCtx.field) {
-      return `<div class="ai-msg bot">
-        <b>مساعد VoltHub</b><br>انت جوه «${esc(aiCtx.field.name)}». اسألني عن خطواته أو كورساته، أو اطلب مني أرشحلك مجال تاني.
+    } else if (aiCtx && aiCtx.field) {
+      ctx = `<div class="ai-msg bot ai-ctxmsg">
+        <b>انت جوه «${esc(aiCtx.field.name)}»</b><br>اسألني عن خطواته أو كورساته، أو اطلب مني أرشحلك مجال تاني.
       </div>`;
     }
-    return `<div class="ai-msg bot">
-      <b>مساعد VoltHub</b><br>اسألني وأنا أرشحلك مجال أو مسار أو كورسات من الموقع.<br>
-      مثال: «عايز أبدأ برمجة من الصفر» · «أفضل كورسات الطبخ» · «أيه الفرق بين الجرافيك والموشن؟»
+    return `<div class="ai-welcome">
+      <div class="ai-mascot"><span class="ai-mascot-glow" aria-hidden="true"></span><img src="${AI_MASCOT_BIG}" alt="فولت — ماسكوت مساعد VoltHub" decoding="async"></div>
+      <h3>وحشتني يا عمرو</h3>
+      <p class="ai-ask">هنذاكر إيه النهاردة؟</p>
+      ${ctx}
+      <div class="ai-rows">
+        <button class="ai-row" type="button" data-ai-go="resume">
+          <span class="ai-row-ic" aria-hidden="true">▸</span>
+          <span class="ai-row-tx"><b>كمّل من آخر مرحلة</b><i>${esc(resumeSub)}</i></span>
+          <span class="ai-row-go" aria-hidden="true">‹</span>
+        </button>
+        <button class="ai-row" type="button" data-ai-go="fields">
+          <span class="ai-row-ic" aria-hidden="true">＋</span>
+          <span class="ai-row-tx"><b>ابدأ مجال جديد</b><i>${nF} مجال جاهز تختار منهم</i></span>
+          <span class="ai-row-go" aria-hidden="true">‹</span>
+        </button>
+        <button class="ai-row" type="button" data-ai-go="exam">
+          <span class="ai-row-ic" aria-hidden="true">✓</span>
+          <span class="ai-row-tx"><b>امتحنّي في حاجة</b><i>اختبار سريع على اللي اتعلّمته</i></span>
+          <span class="ai-row-go" aria-hidden="true">‹</span>
+        </button>
+        <button class="ai-row p" type="button" data-ai-ask="إيه الجديد في المنصة؟">
+          <span class="ai-row-ic" aria-hidden="true">✦</span>
+          <span class="ai-row-tx"><b>إيه الجديد؟</b><i>آخر اللي اتضاف على المنصة</i></span>
+          <span class="ai-row-go" aria-hidden="true">‹</span>
+        </button>
+      </div>
     </div>`;
   }
 
@@ -3124,10 +3221,11 @@
     aiCtx = field ? { field: field, step: step || null } : null;
     aiHistory = [];
     el.hidden = false;
-    el.querySelector('#aiTitle').textContent = 'المساعد';
+    el.querySelector('#aiTitle').textContent = 'مساعد VoltHub';
     el.querySelector('#aiCtxLabel').textContent = field ? field.name : '';
     const log = el.querySelector('#aiLog');
     log.innerHTML = aiGreeting();
+    el.classList.add('ai-empty');
     const input = el.querySelector('#aiInput');
     setTimeout(() => input.focus(), 60);
   }
@@ -3145,10 +3243,7 @@
     b.type = 'button';
     b.title = 'مساعد الموقع';
     b.setAttribute('aria-label', 'مساعد الموقع');
-    b.textContent = '🤖';
-    b.style.cssText = 'position:fixed;inset-inline-start:18px;bottom:18px;z-index:60;width:52px;height:52px;' +
-      'border-radius:50%;border:1px solid rgba(91,140,255,.5);background:rgba(91,140,255,.22);color:inherit;' +
-      'font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)';
+    b.innerHTML = '<img src="' + AI_AV_MID + '" width="56" height="56" alt="" decoding="async">';
     b.addEventListener('click', () => openAIAssistant());
     document.body.appendChild(b);
   }
@@ -3184,6 +3279,7 @@
       return;
     }
 
+    el.classList.remove('ai-empty');
     aiRetrieved = aiSearch(text);
     aiHistory.push({ role: 'user', text: text });
     log.insertAdjacentHTML('beforeend', `<div class="ai-msg me">${esc(text)}</div>`);
@@ -4274,7 +4370,7 @@
     el.setAttribute('href', href);
   }
   function setJsonLd(obj) {
-    let el = document.getElementById('vh-jsonld');
+    let el = document.getElementById('vh-jsonld') || document.querySelector('script[data-vh-jsonld]');
     if (!el) {
       el = document.createElement('script');
       el.type = 'application/ld+json';
@@ -4286,6 +4382,8 @@
 
   function applyMetaFor(parts) {
     const base = baseUrl();
+    let crumbTab = '';
+    let crumbField = null;
     const site = { '@type': 'WebSite', name: SITE_NAME, url: base, inLanguage: 'ar' };
     let title = SITE_NAME + ' — مسارات تعلم لكل المجالات';
     let desc = SITE_DESC;
@@ -4314,6 +4412,8 @@
         const st = allSteps(f);
         const tabs = { roadmap: 'المسار', videos: 'فيديوهات', courses: 'كورسات', books: 'كتب', library: 'كتب', summary: 'الملخصات', creators: 'صنّاع المحتوى', tools: 'أدوات', templates: 'قوالب', files: 'ملفات', notes: 'ملاحظات', news: 'أخبار وثغرات' };
         const tabName = tabs[parts[2]] || 'المسار';
+        crumbField = f;
+        crumbTab = parts[2] ? tabName : '';
         title = f.name + ' · ' + tabName + ' — ' + SITE_NAME;
         desc = (f.tagline ? f.tagline + ' ' : '') + st.length + ' خطوة و' + ((f.courses || []).length + (f.books || []).length) + ' كورس وكتاب و' + (f.tools || []).length + ' أداة في مسار ' + f.name + '.';
         ld = {
@@ -4407,6 +4507,40 @@
       ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
     }
 
+    /* ---------- كيان الموقع + المسار (Breadcrumb) ---------- */
+    if (!ld) ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: base } };
+    const graph = (ld && ld['@graph']) ? ld['@graph'] : [ld];
+    graph.push({
+      '@type': ['Organization', 'EducationalOrganization'],
+      '@id': base + '#org',
+      name: SITE_NAME,
+      alternateName: 'فولت هب',
+      url: base,
+      logo: { '@type': 'ImageObject', url: absUrl('icons/icon-512.png'), width: 512, height: 512 },
+      image: absUrl(OG_IMG),
+      description: SITE_DESC,
+      inLanguage: 'ar',
+      areaServed: 'EG',
+      knowsLanguage: ['ar', 'en']
+    });
+    const crumbs = [{ name: 'الرئيسية', url: base }];
+    if (crumbField) {
+      crumbs.push({ name: crumbField.name, url: base + '#/f/' + crumbField.id + '/roadmap' });
+      if (crumbTab) crumbs.push({ name: crumbTab, url: base + '#/f/' + crumbField.id + '/' + parts[2] });
+    } else if (parts[0] && parts[0] !== 'wheel') {
+      crumbs.push({ name: title.split(' — ')[0].split(' · ')[0], url: base });
+    }
+    if (crumbs.length > 1) {
+      graph.push({
+        '@type': 'BreadcrumbList',
+        '@id': base + '#breadcrumb',
+        itemListElement: crumbs.map(function (c, i) {
+          return { '@type': 'ListItem', position: i + 1, name: c.name, item: c.url };
+        })
+      });
+    }
+    ld = { '@context': 'https://schema.org', '@graph': graph };
+
     document.title = title;
     setMetaTag('name', 'description', desc);
     setLinkTag('canonical', base);
@@ -4416,6 +4550,11 @@
     setMetaTag('property', 'og:description', desc);
     setMetaTag('property', 'og:url', base);
     setMetaTag('property', 'og:image', absUrl(OG_IMG));
+    setMetaTag('property', 'og:image:type', 'image/png');
+    setMetaTag('property', 'og:image:width', '1200');
+    setMetaTag('property', 'og:image:height', '630');
+    setMetaTag('property', 'og:image:alt', 'VoltHub — مسارات تعلم عربية لكل المجالات');
+    setMetaTag('name', 'twitter:image:alt', 'VoltHub — مسارات تعلم عربية لكل المجالات');
     setMetaTag('property', 'og:locale', 'ar_EG');
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     setMetaTag('name', 'twitter:title', title);
@@ -5707,4 +5846,98 @@
     buildAIFab();
     route();
   });
+})();
+
+/* ===== كمّل بـ… — شبكة اقتراح المجالات اللي بعدها (ديسمبر ٢٠٢٦) ===== */
+(function () {
+  'use strict';
+  var CAT = {"computerbasics": "tech", "programming": "tech", "algs": "tech", "langs": "tech", "mobile": "tech", "backend": "tech", "databases": "tech", "nextjs": "tech", "laravel": "tech", "apidesign": "tech", "sysdesign": "tech", "devops": "tech", "opensource": "tech", "cyber": "tech", "bugbounty": "tech", "networks": "tech", "os": "tech", "ctf": "tech", "ai": "tech", "ml": "tech", "data": "tech", "prompt": "tech", "claude": "tech", "aidev": "tech", "automation": "tech", "seo": "tech", "vibe": "tech", "cloud": "tech", "qa": "tech", "iot": "tech", "blockchain": "tech", "print3d": "tech", "raspberry": "tech", "phonerepair": "tech", "drones": "tech", "engineer": "trades", "doctor": "trades", "law": "trades", "teacher": "trades", "aviation": "trades", "tailoring": "trades", "farmer": "trades", "plumber": "trades", "carpenter": "trades", "merchant": "trades", "employee": "trades", "fitpro": "trades", "electrician": "trades", "psychology": "trades", "solar": "trades", "automech": "trades", "hvac": "trades", "hospitality": "trades", "beauty": "trades", "welding": "trades", "hse": "trades", "graphic": "creative", "visual": "creative", "uiux": "creative", "photography": "creative", "motion": "creative", "editing": "creative", "photoedit": "creative", "drawing": "creative", "art3d": "creative", "music": "creative", "writing": "creative", "interior": "creative", "fashion": "creative", "student": "study", "business": "study", "marketing": "study", "freelance": "study", "softskills": "study", "languages": "study", "dialects": "study", "linkedin": "study", "office": "study", "accounting": "study", "pm": "study", "sales": "study", "product": "study", "science": "study", "admissions": "study", "hr": "study", "translation": "study", "ecommerce": "study", "crm": "study", "logistics": "study", "games": "fun", "anime": "fun", "cooking": "fun", "fitness": "fun", "sport": "fun", "skills": "fun", "islam": "islam"};
+  var CURATED = {
+    computerbasics: ['programming', 'networks', 'cyber'],
+    programming: ['algs', 'backend', 'opensource'],
+    langs: ['programming', 'backend', 'mobile'],
+    algs: ['sysdesign', 'bugbounty', 'programming'],
+    backend: ['databases', 'apidesign', 'devops'],
+    databases: ['backend', 'sysdesign', 'devops'],
+    devops: ['networks', 'cyber', 'sysdesign'],
+    networks: ['cyber', 'devops', 'os'],
+    cyber: ['bugbounty', 'networks', 'os'],
+    bugbounty: ['cyber', 'webdev', 'apidesign'],
+    sysdesign: ['backend', 'devops', 'databases'],
+    webdev: ['programming', 'nextjs', 'apidesign'],
+    nextjs: ['backend', 'apidesign', 'devops'],
+    ai: ['aidev', 'ml', 'data'],
+    ml: ['data', 'aidev', 'ai'],
+    data: ['ml', 'aidev', 'python'],
+    aidev: ['ai', 'apidesign', 'nextjs'],
+    graphic: ['motion', 'uiux', 'photoedit'],
+    motion: ['graphic', 'video', 'art3d'],
+    photoedit: ['graphic', 'video', 'motion'],
+    cooking: ['beauty', 'business', 'nutrition'],
+    business: ['pm', 'marketing', 'finance'],
+    pm: ['business', 'sysdesign', 'marketing'],
+    'med-family': ['med-internal', 'med-surg', 'nutrition'],
+    'med-internal': ['med-surg', 'med-anes-er', 'med-family'],
+    engineer: ['eng-civil', 'eng-mech', 'eng-elec']
+  };
+  function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function build(f) {
+    var out = [], seen = {};
+    seen[f.id] = 1;
+    (CURATED[f.id] || []).forEach(function (id) { if (!seen[id]) { seen[id] = 1; out.push(id); } });
+    var cat = CAT[f.id];
+    if (cat) {
+      (window.VOLTHUB_DATA.fields || []).forEach(function (g) {
+        if (out.length >= 4) return;
+        if (g.id === f.id || g.soon || seen[g.id]) return;
+        if (CAT[g.id] === cat) { seen[g.id] = 1; out.push(g.id); }
+      });
+    }
+    return out.slice(0, 4).map(function (id) {
+      return window.VOLTHUB_DATA.fields.filter(function (g) { return g.id === id; })[0];
+    }).filter(Boolean);
+  }
+  function paint() {
+    var m = location.hash.match(/^#\/f\/([A-Za-z0-9_-]+)/);
+    if (!m) return;
+    var f = (window.VOLTHUB_DATA.fields || []).filter(function (g) { return g.id === m[1]; })[0];
+    if (!f) return;
+    var app = document.getElementById('app');
+    if (!app || document.getElementById('vhNext')) return;
+    var list = build(f);
+    if (!list.length) return;
+    var box = document.createElement('section');
+    box.id = 'vhNext';
+    box.className = 'vh-next';
+    box.innerHTML = '<h3 class="vn-title">كمّل بـ…</h3>' +
+      '<p class="vn-sub">مجالات بتكمّل بعض — اللي بيخلص «' + f.name + '» بيلاقي نفسه محتاجهم.</p>' +
+      '<div class="vn-grid">' + list.map(function (g) {
+        var n = (g.phases || []).length;
+        return '<a class="vn-card" href="#/f/' + g.id + '/roadmap">' +
+          '<b>' + g.name + '</b>' +
+          '<i>' + (g.en || '') + '</i>' +
+          '<span>' + (g.tagline || '') + '</span>' +
+          '<em>' + arNum(n) + ' مرحلة</em>' +
+          '</a>';
+      }).join('') + '</div>';
+    app.appendChild(box);
+  }
+
+  /* ---------- favicon / أيقونة التطبيق: نفس السلكة الكروم على مربع كحلي ---------- */
+  (function vhFavicon() {
+    if (document.querySelector('link[data-vh-fav]') || document.querySelector('link[rel="icon"]')) return;
+    const add = function (rel, href, extra) {
+      const l = document.createElement('link');
+      l.rel = rel;
+      l.href = href;
+      l.setAttribute('data-vh-fav', '1');
+      if (extra) Object.keys(extra).forEach(function (k) { l.setAttribute(k, extra[k]); });
+      document.head.appendChild(l);
+    };
+    add('icon', 'icons/favicon.svg', { type: 'image/svg+xml' });
+    add('icon', 'icons/favicon-32.png', { type: 'image/png', sizes: '32x32' });
+    add('apple-touch-icon', 'icons/favicon-180.png', { sizes: '180x180' });
+  })();
+  window.addEventListener('hashchange', function () { setTimeout(paint, 60); });
+  window.addEventListener('load', function () { setTimeout(paint, 200); });
 })();

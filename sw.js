@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-11.84';
+const VERSION = '2026-12-11.89';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -34,6 +34,9 @@ const SHELL = [
   './student.js',
   './manifest.webmanifest',
   './og-image.png',
+  './assets/mascot-engineer-34.png',
+  './assets/mascot-engineer-56.png',
+  './assets/mascot-engineer-256.png',
   './assets/ei-poster.webp',
   './assets/switch-poster.webp',
   './assets/login-poster.webp',
