@@ -349,3 +349,11 @@
 .sd-b i:nth-child(27n+22),.sd-b i:nth-child(27n+23),.sd-b i:nth-child(27n+24),
 .sd-b i:nth-child(27n+25),.sd-b i:nth-child(27n+26),.sd-b i:nth-child(27n+27){
  box-shadow:inset 0 -1px 0 rgba(126,242,255,.28), inset 0 0 0 .4px rgba(255,255,255,.08)}
+
+/* ---------- كروت الألعاب الجديدة: أيقونة كبيرة في مكان الرسم ---------- */
+.gm-em{
+  position:absolute;inset:0;display:grid;place-items:center;font-size:76px;line-height:1;
+  filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));
+  background:radial-gradient(120% 120% at 50% 0%, rgba(124,58,237,.45), rgba(6,4,15,0) 70%);
+}
+@media (max-width:520px){ .gm-em{font-size:58px} }

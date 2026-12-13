@@ -182,24 +182,25 @@
   const CATEGORIES = [
     { id: 'tech', en: 'Technology', name: 'البرمجة والتقنية', icon: 'code',
       desc: 'كل حاجة ليها علاقة بالبرمجة: مسارات كاملة، لغات، أمن، شبكات، ذكاء اصطناعي، ومصادر مفتوحة.',
-      fields: ['computerbasics', 'programming', 'algs', 'langs', 'mobile', 'backend', 'nextjs', 'laravel', 'apidesign', 'sysdesign', 'devops', 'opensource', 'cyber', 'bugbounty', 'networks', 'os', 'ctf', 'ai', 'ml', 'data', 'prompt', 'claude', 'aidev', 'automation', 'seo', 'vibe', 'cloud', 'qa', 'iot'],
+      fields: ['computerbasics', 'programming', 'algs', 'langs', 'mobile', 'backend', 'databases', 'nextjs', 'laravel', 'apidesign', 'sysdesign', 'devops', 'opensource', 'cyber', 'bugbounty', 'networks', 'os', 'ctf', 'ai', 'ml', 'data', 'prompt', 'claude', 'aidev', 'automation', 'seo', 'vibe', 'cloud', 'qa', 'iot', 'blockchain', 'print3d', 'raspberry', 'phonerepair', 'drones'],
       groups: [
         { id: 'basics', label: 'الأساسيات', fields: ['computerbasics', 'programming', 'algs', 'langs', 'mobile'] },
-        { id: 'web', label: 'الويب والباك إند', fields: ['backend', 'nextjs', 'laravel', 'apidesign', 'sysdesign', 'devops', 'opensource'] },
+        { id: 'web', label: 'الويب والباك إند', fields: ['backend', 'databases', 'nextjs', 'laravel', 'apidesign', 'sysdesign', 'devops', 'opensource'] },
         { id: 'security', label: 'الأمن', fields: ['cyber', 'bugbounty', 'networks', 'os', 'ctf'] },
         { id: 'aidata', label: 'الذكاء الاصطناعي والبيانات', fields: ['ai', 'ml', 'data', 'prompt', 'claude', 'aidev', 'automation'] },
         { id: 'toolswork', label: 'أدوات وشغل', fields: ['seo', 'vibe'] },
-        { id: 'infra', label: 'السحابة والاختبار', fields: ['cloud', 'qa', 'iot'] }
+        { id: 'infra', label: 'السحابة والاختبار', fields: ['cloud', 'qa', 'iot'] },
+        { id: 'hardware', label: 'أجهزة وإلكترونيات', fields: ['print3d', 'raspberry', 'phonerepair', 'drones'] }
       ] },
     { id: 'trades', en: 'Trades', name: 'المهن والحرف', icon: 'briefcase',
       desc: 'مهن وحرف: الهندسة (١٢ تخصص جوه مجال المهندس)، الطب (١٢ تخصص جوه مجال الدكتور)، قانون، طيران، خياطة، زراعة، سباكة، نجارة، تجارة، وظيفة، وتدريب لياقة وتغذية.',
-      fields: ['engineer', 'doctor', 'law', 'teacher', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro', 'electrician', 'psychology', 'solar', 'automech'] },
+      fields: ['engineer', 'doctor', 'law', 'teacher', 'aviation', 'tailoring', 'farmer', 'plumber', 'carpenter', 'merchant', 'employee', 'fitpro', 'electrician', 'psychology', 'solar', 'automech', 'hvac', 'hospitality', 'beauty', 'welding', 'hse'] },
     { id: 'creative', en: 'Creative', name: 'الإبداع والتصميم', icon: 'palette',
       desc: 'تصميم وصورة وصوت: جرافيك، مصمم مرئي وأنظمة تصميم، تصوير فوتوغرافي وفيديو، موشن، مونتاج، تعديل صور، رسم، 3D، موسيقى، وكتابة وصحافة.',
-      fields: ['graphic', 'visual', 'uiux', 'photography', 'motion', 'editing', 'photoedit', 'drawing', 'art3d', 'music', 'writing'] },
+      fields: ['graphic', 'visual', 'uiux', 'photography', 'motion', 'editing', 'photoedit', 'drawing', 'art3d', 'music', 'writing', 'interior', 'fashion'] },
     { id: 'study', en: 'Study & Work', name: 'الدراسة والشغل', icon: 'cap',
       desc: 'منهج البكالوريا مادة مادة، وبيزنس، وتسويق رقمي وريادة أعمال، ولغات، وشغل المكتب.',
-      fields: ['student', 'business', 'marketing', 'freelance', 'softskills', 'languages', 'dialects', 'linkedin', 'office', 'accounting', 'pm', 'sales', 'product', 'science', 'admissions', 'hr', 'translation', 'ecommerce', 'crm'] },
+      fields: ['student', 'business', 'marketing', 'freelance', 'softskills', 'languages', 'dialects', 'linkedin', 'office', 'accounting', 'pm', 'sales', 'product', 'science', 'admissions', 'hr', 'translation', 'ecommerce', 'crm', 'logistics'] },
     { id: 'fun', en: 'Entertainment', name: 'الترفيه والهوايات', icon: 'gamepad',
       desc: 'ألعاب الفيديو، الأنمي والمانجا والمانهوا، الطبخ، وجيم وتمرين.',
       fields: ['games', 'anime', 'cooking', 'fitness', 'sport', 'skills'] },
@@ -321,6 +322,7 @@
             <div class="hero-cta">
               <button class="btn" type="button" id="heroPick">اختار مجالك <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" width="15" height="15"><path d="M14 6l-6 6 6 6"/></svg></button>
               <a class="btn ghost" href="all.html">شوف الأدوات</a>
+              <a class="btn ghost" href="#/prompts">برومبتات جاهزة</a>
             </div>
             <div class="hero-search">
               <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.6"></circle><path d="M15.6 15.6L20 20"></path></svg></span>
@@ -2566,7 +2568,7 @@
     };
 
     const paint = (j, fromCache) => {
-      const items = ((j && j.items) || []).filter(it => it && it.title).slice(0, 8);
+      const items = ((j && j.items) || []).filter(it => it && it.title).slice(0, 10);
       if (!items.length) { empty(); return; }
       grid.innerHTML = items.map(newsCard).join('');
       const stamp = j.updated ? newsDate(j.updated) : '';
@@ -4238,6 +4240,8 @@
       title = 'حسابي · ' + SITE_NAME;
       desc = 'حسابك على VoltHub: تقدمك وملاحظاتك ومفضلتك محفوظين ومتزامنين على كل أجهزتك.';
       ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    } else if (parts[0] === 'wheel') {
+      renderWheel();
     } else if (parts[0] === 'about') {
       title = 'من أنا — ' + SITE_NAME;
       desc = 'الشهادات والبورتفوليو، وطريقة عمل الموقع ومصادره.';
@@ -5166,6 +5170,8 @@
       window.VOLTHUB_REF.render(app, parts.slice(1));
     } else if (parts[0] === 'c' && parts[1]) {
       renderCategory(parts[1]);
+    } else if (parts[0] === 'prompts' && window.VHL_PROMPTS) {
+      window.VHL_PROMPTS.render(app);
     } else if (parts[0] === 'dl' && window.VHL_DL) {
       window.VHL_DL.render(app);
     } else if (parts[0] === 'games' && window.VHL_GAMES) {
@@ -5190,6 +5196,7 @@
       renderQuickRefs();
     } else {
       renderHome();
+      mountWheelTile();
     }
     applyMetaFor(parts);
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -5218,6 +5225,310 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb);
     else fb();
   });
+
+
+  /* ===================== عجلة الحظ: «تذاكر إيه النهارده؟» =====================
+     عجلة SVG/Canvas بتلف فعلًا (تسارع ثم تباطؤ) وتقف على قطاع، وبعدها كارت نتيجة
+     فيه اسم المجال + أول مرحلة مش مكتملة + زرار «ابدأ». النتيجة بتتسجل في
+     localStorage بتاريخ اليوم عشان تخدم «سلسلة الأيام» بعدين. */
+  const K_WHEEL = 'volthub.wheel.history.v1';
+  const WHEEL_DEFAULTS = ['programming', 'ai', 'english', 'languages', 'student', 'business', 'cyber', 'data'];
+  const WHEEL_COLORS = ['#7c5cff', '#22d3ee', '#f59e0b', '#ef476f', '#39e58c', '#a855f7', '#38bdf8', '#fb7185', '#fbbf24', '#34d399'];
+
+  function wheelFields() {
+    const started = Object.keys(progress || {}).filter(function (id) {
+      const p = progress[id] || {};
+      return Object.keys(p).some(function (k) { return p[k]; });
+    });
+    const ids = [];
+    started.forEach(function (id) { if (D.fields.some(function (f) { return f.id === id; }) && ids.indexOf(id) === -1) ids.push(id); });
+    WHEEL_DEFAULTS.forEach(function (id) { if (ids.length < 10 && D.fields.some(function (f) { return f.id === id; }) && ids.indexOf(id) === -1) ids.push(id); });
+    if (!ids.length) ids.push('programming');
+    return ids.slice(0, 10).map(function (id) { return D.fields.find(function (f) { return f.id === id; }); }).filter(Boolean);
+  }
+
+  /* أول مرحلة مش مكتملة في المجال (لو كل المراحل خلصت نرجّع أول مرحلة) */
+  function firstOpenPhase(f) {
+    for (let i = 0; i < f.phases.length; i++) {
+      const ph = f.phases[i];
+      const done = ph.steps.every(function (st) { return (progress[f.id] || {})[st.id]; });
+      if (!done) return { index: i, phase: ph };
+    }
+    return { index: 0, phase: f.phases[0] };
+  }
+
+  function wheelHistory() {
+    try { return JSON.parse(localStorage.getItem(K_WHEEL) || '[]') || []; } catch (e) { return []; }
+  }
+
+  function saveWheelPick(fieldId, phaseIndex) {
+    const list = wheelHistory();
+    const today = new Date().toISOString().slice(0, 10);
+    list.push({ date: today, fieldId: fieldId, phaseIndex: phaseIndex, ts: Date.now() });
+    try { localStorage.setItem(K_WHEEL, JSON.stringify(list.slice(-400))); } catch (e) {}
+  }
+
+  function wheelCSS() {
+    if (document.getElementById('vh-wheel-css')) return;
+    const st = document.createElement('style');
+    st.id = 'vh-wheel-css';
+    st.textContent = [
+      '.wh-wrap{padding:16px 16px 40px;max-width:460px;margin:0 auto;background:radial-gradient(900px 520px at 50% -6%,#1b2140 0%,#0b0e18 55%,#06070d 100%);min-height:100vh}',
+      '.wh-title{font-size:28px;font-weight:800;margin:8px 0 6px;color:#f2f5fb;text-align:center}',
+      '.wh-sub{color:#98a3b8;font-size:13.5px;line-height:1.6;margin:0 0 14px;text-align:center}',
+      '.wh-stage{position:relative;display:flex;justify-content:center;margin:6px 0 0}',
+      '.wh-pointer{position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:42px;background:linear-gradient(180deg,#ffffff,#c9d4e6 55%,#7d8aa4);clip-path:polygon(50% 100%,0 0,100% 0);box-shadow:0 8px 18px rgba(0,0,0,.65);z-index:3}',
+      '.wh-canvas{width:100%;max-width:352px;height:auto;display:block}',
+      '.wh-btn{display:block;width:100%;max-width:352px;margin:18px auto 0;padding:16px 18px;border-radius:16px;border:0;font:inherit;font-weight:800;font-size:18px;color:#0b0e18;background:linear-gradient(180deg,#ffffff,#c9d4e6);box-shadow:0 10px 0 #6f7c96,0 18px 40px rgba(0,0,0,.55);cursor:pointer;transition:transform .06s ease,box-shadow .06s ease}',
+      '.wh-btn:active{transform:translateY(5px);box-shadow:0 5px 0 #6f7c96,0 10px 24px rgba(0,0,0,.5)}',
+      '.wh-btn:disabled{opacity:.75;cursor:default}',
+      '.wh-card{margin:20px auto 0;max-width:430px;border-radius:20px;padding:16px 16px 18px;background:linear-gradient(180deg,#1a2136,#111726);border:1px solid rgba(255,255,255,.14);box-shadow:0 22px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)}',
+      '.wh-row{display:flex;gap:8px;align-items:center}',
+      '.wh-pill{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;color:#cfd8ea;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06)}',
+      '.wh-name{font-size:21px;font-weight:800;color:#fff;margin:10px 0 2px}',
+      '.wh-meta{font-size:13.5px;color:rgba(255,255,255,.72);margin:3px 0}',
+      '.wh-go{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:14px;font-weight:800;font-size:15px;text-decoration:none;color:#0b0e18;background:linear-gradient(180deg,#ffffff,#c9d4e6);box-shadow:0 6px 0 #6f7c96}',
+      '.wh-hist{margin-top:16px;font-size:12.5px;color:rgba(255,255,255,.5);text-align:center}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  /* أيقونة صغيرة لكل نوع مجال — بترسم على الكانفس مش صورة */
+  function whIcon(ctx, kind, x, y, sz, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = sz * 0.14; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const h = sz / 2;
+    if (kind === 'code') { ctx.beginPath(); ctx.moveTo(-h*0.3,-h*0.7); ctx.lineTo(-h*0.95,0); ctx.lineTo(-h*0.3,h*0.7); ctx.moveTo(h*0.3,-h*0.7); ctx.lineTo(h*0.95,0); ctx.lineTo(h*0.3,h*0.7); ctx.stroke(); }
+    else if (kind === 'brain') { ctx.beginPath(); ctx.arc(0,0,h*0.75,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,-h*0.75); ctx.lineTo(0,h*0.75); ctx.stroke(); }
+    else if (kind === 'globe') { ctx.beginPath(); ctx.arc(0,0,h*0.8,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-h*0.8,0); ctx.lineTo(h*0.8,0); ctx.moveTo(0,-h*0.8); ctx.quadraticCurveTo(h*0.55,0,0,h*0.8); ctx.stroke(); }
+    else if (kind === 'chat') { ctx.beginPath(); ctx.rect(-h*0.85,-h*0.7,h*1.7,h*1.05); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-h*0.4,h*0.35); ctx.lineTo(-h*0.75,h*0.85); ctx.lineTo(-h*0.05,h*0.35); ctx.closePath(); ctx.fill(); }
+    else if (kind === 'book') { ctx.beginPath(); ctx.rect(-h*0.9,-h*0.75,h*0.8,h*1.5); ctx.rect(h*0.1,-h*0.75,h*0.8,h*1.5); ctx.stroke(); }
+    else if (kind === 'case') { ctx.beginPath(); ctx.rect(-h*0.9,-h*0.35,h*1.8,h*1.1); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-h*0.35,-h*0.35); ctx.lineTo(-h*0.35,-h*0.8); ctx.lineTo(h*0.35,-h*0.8); ctx.lineTo(h*0.35,-h*0.35); ctx.stroke(); }
+    else if (kind === 'shield') { ctx.beginPath(); ctx.moveTo(0,-h*0.9); ctx.lineTo(h*0.85,-h*0.55); ctx.lineTo(h*0.85,h*0.1); ctx.quadraticCurveTo(h*0.85,h*0.75,0,h*0.95); ctx.quadraticCurveTo(-h*0.85,h*0.75,-h*0.85,h*0.1); ctx.lineTo(-h*0.85,-h*0.55); ctx.closePath(); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.moveTo(-h*0.7,h*0.7); ctx.lineTo(-h*0.7,-h*0.1); ctx.moveTo(0,h*0.7); ctx.lineTo(0,-h*0.85); ctx.moveTo(h*0.7,h*0.7); ctx.lineTo(h*0.7,h*0.25); ctx.stroke(); }
+    ctx.restore();
+  }
+
+  const WH_ICON = { programming: 'code', ai: 'brain', english: 'globe', languages: 'chat', student: 'book', business: 'case', cyber: 'shield', data: 'chart' };
+
+  /* عجلة على مرحلتين: لفة مجال → لفة مرحلة جوه المجال اللي وقع، ونفس حساب الزاوية */
+  function renderWheel() {
+    wheelCSS();
+    app.innerHTML = '<div class="wh-wrap">' +
+      '<h1 class="wh-title">تذاكر إيه النهارده؟</h1>' +
+      '<p class="wh-sub" id="whStep">المرحلة ١ من ٢ — اختار المجال</p>' +
+      '<div class="wh-stage"><div class="wh-pointer"></div><canvas class="wh-canvas" id="whCanvas" width="704" height="704" aria-label="عجلة المجالات والمراحل"></canvas></div>' +
+      '<button class="wh-btn" id="whSpin" type="button">لُف العجلة</button>' +
+      '<button class="wh-btn wh-btn-alt" id="whReset" type="button" style="display:none">غيّر المجال</button>' +
+      '<div id="whResult"></div>' +
+      '<p class="wh-hist" id="whHist"></p>' +
+      '</div>';
+
+    const cv = document.getElementById('whCanvas');
+    const ctx = cv.getContext('2d');
+    const C = cv.width / 2;
+    const RIM_OUT = C - 10, RIM_IN = C - 34, SEG_R = RIM_IN - 8;
+    const SEG_COLORS = ['#6d5bff', '#3aa7ff', '#4fd18b', '#ff8a5b', '#b06bff', '#3ad0d8', '#ff6b8a', '#ffc94f', '#8f7bff', '#5fd0a8'];
+    let sectors = wheelFields().map(function (f) { return { id: f.id, name: f.name, icon: WH_ICON[f.id] || 'chart', ref: f }; });
+    let mode = 'field';
+    let pickedField = null;
+    let rot = -Math.PI / 2;
+    let scale = 1;
+    let busy = false;
+
+    function seg() { return (Math.PI * 2) / sectors.length; }
+
+    function rimGradient() {
+      const g = ctx.createLinearGradient(-RIM_OUT, -RIM_OUT, RIM_OUT, RIM_OUT);
+      g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, '#dfe7f5');
+      g.addColorStop(0.62, '#9aa7bf'); g.addColorStop(1, '#5f6b83');
+      return g;
+    }
+
+    function draw() {
+      const n = sectors.length;
+      const sg = seg();
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      /* ظل أرضي */
+      ctx.save();
+      ctx.translate(C, C + RIM_OUT * 0.92); ctx.scale(1, 0.16);
+      const sh = ctx.createRadialGradient(0, 0, RIM_OUT * 0.2, 0, 0, RIM_OUT * 0.95);
+      sh.addColorStop(0, 'rgba(0,0,0,.75)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, RIM_OUT * 0.95, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(C, C); ctx.scale(scale, scale);
+
+      /* الريم المعدني */
+      ctx.beginPath(); ctx.arc(0, 0, RIM_OUT, 0, Math.PI * 2); ctx.fillStyle = rimGradient(); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, RIM_IN + 8, 0, Math.PI * 2); ctx.fillStyle = 'rgba(10,14,24,.85)'; ctx.fill();
+
+      /* القطاعات (اللي بتلف) */
+      ctx.save(); ctx.rotate(rot);
+      for (let i = 0; i < n; i++) {
+        const a0 = i * sg, a1 = a0 + sg;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, SEG_R, a0, a1); ctx.closePath();
+        ctx.fillStyle = SEG_COLORS[i % SEG_COLORS.length]; ctx.fill();
+        ctx.strokeStyle = 'rgba(10,14,24,.45)'; ctx.lineWidth = 3; ctx.stroke();
+      }
+      ctx.restore();
+
+      /* الأسماء والأيقونات (ثابتة الاتجاه) */
+      for (let i = 0; i < n; i++) {
+        const mid = rot + i * sg + sg / 2;
+        const tx = Math.cos(mid) * SEG_R * 0.64, ty = Math.sin(mid) * SEG_R * 0.64;
+        const name = sectors[i].name;
+        let lines = [name];
+        if (name.length > 9 && name.indexOf(' ') > 0) {
+          const parts = name.split(' ');
+          let best = 1, bestd = 999;
+          for (let k = 1; k < parts.length; k++) {
+            const a = parts.slice(0, k).join(' '), b = parts.slice(k).join(' ');
+            const d = Math.abs(a.length - b.length);
+            if (d < bestd) { bestd = d; best = k; }
+          }
+          lines = [parts.slice(0, best).join(' '), parts.slice(best).join(' ')];
+        }
+        let fs = n > 8 ? 23 : 26;
+        if (lines.length === 2) fs = Math.max(16, fs - 5);
+        else if (name.length > 9) fs -= 4;
+        ctx.fillStyle = '#0a0f1a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = '800 ' + fs + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+        lines.forEach(function (ln, k) { ctx.fillText(ln, tx, ty + (k - (lines.length - 1) / 2) * (fs + 3)); });
+        const icx = Math.cos(mid) * (SEG_R - 26), icy = Math.sin(mid) * (SEG_R - 26);
+        whIcon(ctx, sectors[i].icon, icx, icy, n > 8 ? 22 : 26, 'rgba(10,15,26,.9)');
+      }
+
+      /* لمعان زجاجي */
+      const gl = ctx.createLinearGradient(0, -SEG_R, 0, SEG_R * 0.2);
+      gl.addColorStop(0, 'rgba(255,255,255,.42)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.beginPath(); ctx.arc(0, 0, SEG_R, Math.PI * 1.06, Math.PI * 1.94); ctx.lineTo(0, 0); ctx.closePath();
+      ctx.fillStyle = gl; ctx.fill();
+
+      /* الصرة */
+      ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.fillStyle = '#0b0f17'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = '#eef3ff'; ctx.font = '900 24px system-ui, -apple-system, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('VoltHub', 0, 2);
+      ctx.restore();
+    }
+
+    /* تحويل العجلة لمجموعة قطاعات جديدة بأنيميشن تصغير/تكبير بسيط */
+    function morphTo(next, done) {
+      const dur = 420, t0 = performance.now();
+      (function step(now) {
+        const t = Math.min(1, (now - t0) / dur);
+        scale = 1 - 0.16 * Math.sin(Math.PI * t);
+        if (t >= 0.5 && sectors !== next) { sectors = next; rot = -Math.PI / 2; }
+        draw();
+        if (t < 1) { requestAnimationFrame(step); return; }
+        scale = 1; draw(); if (done) done();
+      })(performance.now());
+    }
+
+    function spin(onStop) {
+      if (busy) return;
+      busy = true;
+      const btn = document.getElementById('whSpin');
+      btn.disabled = true;
+      const n = sectors.length, sg = seg();
+      const idx = Math.floor(Math.random() * n);
+      const target = -Math.PI / 2 - (idx * sg + sg / 2);
+      const turns = 5 + Math.floor(Math.random() * 3);
+      const from = rot;
+      let to = target;
+      while (to > from) to -= Math.PI * 2;
+      to -= Math.PI * 2 * turns;
+      const dur = 4200, t0 = performance.now();
+      (function frame(now) {
+        const t = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        rot = from + (to - from) * e;
+        draw();
+        if (t < 1) { requestAnimationFrame(frame); return; }
+        rot = target; draw();
+        busy = false; btn.disabled = false;
+        onStop(sectors[idx], idx);
+      })(performance.now());
+    }
+
+    function showFieldPick(sec) {
+      pickedField = sec.ref;
+      document.getElementById('whStep').textContent = 'المرحلة ٢ من ٢ — اختار المرحلة جوه ' + pickedField.name;
+      const box = document.getElementById('whResult');
+      box.innerHTML = '<div class="wh-card">' +
+        '<div class="wh-row"><span class="wh-pill">المجال</span><span class="wh-pill">' + pickedField.phases.length + ' مراحل</span></div>' +
+        '<div class="wh-name">' + pickedField.name + '</div>' +
+        '<div class="wh-meta">العجلة بتتحول لمراحل المجال — دوس «لُف تاني» وهي تختار المرحلة</div>' +
+        '</div>';
+      const btn = document.getElementById('whSpin');
+      btn.textContent = 'لُف تاني';
+      document.getElementById('whReset').style.display = 'block';
+      const phases = pickedField.phases.slice(0, 10);
+      const next = phases.map(function (ph, i) {
+        return { id: pickedField.id + ':' + i, name: ph.title, icon: 'book', ref: ph, phaseIndex: i };
+      });
+      setTimeout(function () {
+        morphTo(next);
+      }, 620);
+    }
+
+    function showPhasePick(sec) {
+      const f = pickedField;
+      const ph = sec.ref;
+      const idx = sec.phaseIndex;
+      document.getElementById('whStep').textContent = 'خلصت — دي نتيجتك';
+      document.getElementById('whResult').innerHTML = '<div class="wh-card">' +
+        '<div class="wh-row"><span class="wh-pill">' + f.name + '</span><span class="wh-pill">' + ph.steps.length + ' خطوات</span></div>' +
+        '<div class="wh-name">' + ph.title + '</div>' +
+        '<div class="wh-meta">المرحلة الجاهزة في ' + f.name + '</div>' +
+        '<div class="wh-meta">جلسة واحدة تكفي للبداية</div>' +
+        '<a class="wh-go" href="#/f/' + f.id + '/roadmap">ابدأ ▶</a>' +
+        '</div>';
+      saveWheelPick(f.id, idx);
+      const today = new Date().toISOString().slice(0, 10);
+      const mine = wheelHistory().filter(function (h) { return h.date === today; });
+      document.getElementById('whHist').textContent = 'سجل النهارده: ' + mine.length + ' نتيجة · آخر نتيجة: ' + f.name + ' — ' + ph.title;
+    }
+
+    document.getElementById('whSpin').addEventListener('click', function () {
+      if (busy) return;
+      if (mode === 'field') {
+        spin(function (sec) { mode = 'phase'; showFieldPick(sec); });
+      } else {
+        spin(showPhasePick);
+      }
+    });
+
+    document.getElementById('whReset').addEventListener('click', function () {
+      if (busy) return;
+      mode = 'field'; pickedField = null;
+      document.getElementById('whStep').textContent = 'المرحلة ١ من ٢ — اختار المجال';
+      document.getElementById('whSpin').textContent = 'لُف العجلة';
+      document.getElementById('whReset').style.display = 'none';
+      document.getElementById('whResult').innerHTML = '';
+      document.getElementById('whHist').textContent = '';
+      const next = wheelFields().map(function (f) { return { id: f.id, name: f.name, icon: WH_ICON[f.id] || 'chart', ref: f }; });
+      morphTo(next);
+    });
+
+    draw();
+  }
+
+  /* مدخل العجلة في الرئيسية */
+  function mountWheelTile() {
+    const host = document.getElementById('app');
+    if (!host || document.getElementById('whTile')) return;
+    const wrap = document.createElement('section');
+    wrap.id = 'whTile';
+    wrap.style.cssText = 'margin:22px 16px;padding:18px;border-radius:18px;background:linear-gradient(140deg,rgba(124,92,255,.25),rgba(34,211,238,.12));border:1px solid rgba(124,92,255,.45)';
+    wrap.innerHTML = '<h2 style="margin:0 0 6px;font-size:19px">تذاكر إيه النهارده؟</h2>' +
+      '<p style="margin:0 0 12px;font-size:14px;color:var(--muted,#9aa4b2)">عجلة بتختار لك مجال ومرحلة جاهزة — ومفيش تفكير زيادة.</p>' +
+      '<a href="#/wheel" style="display:inline-block;padding:11px 16px;border-radius:12px;background:#7c5cff;color:#fff;font-weight:700;text-decoration:none">لف العجلة</a>';
+    host.appendChild(wrap);
+  }
 
   window.addEventListener('hashchange', route);
   loadCyberTools();

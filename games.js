@@ -67,10 +67,75 @@
       id: 'blockworld', name: 'عالم المكعبات', en: 'Block World', kind: 'أكشن', size: '١.٤ ميجا',
       desc: 'عالم 3D مفتوح تبنيه وتكسر فيه بلوك بلوك: عشب وحجر وخشب وزجاج ونيون. بتمشي وتنط وتطير، والبناء بيتحفظ على جهازك.',
       href: 'games/blockworld/', art: 'bw'
+    },
+    {
+      id: 'cat-trap', name: 'مطاردة القطة', en: 'Cat Trap', kind: 'بازل', size: '٩٥٠ كيلو',
+      desc: 'قطة بتتحرك كل ما تدوس. سدّ عليها الطرق بدواير قبل ما تلاقي مخرج — بازل تفكير سريع في أقل من دقيقة.',
+      href: 'games/cat-trap/', art: 'emCat'
+    },
+    {
+      id: 'bubbles', name: 'فقاعات', en: 'Bubbles', kind: 'أرкад', size: '٨٤ كيلو',
+      desc: 'صوّب وأطلق فقاعة بلون الفقاعات اللي جنبها، وفجّر ٣ أو أكتر قبل ما اللوح ينزل عليك.',
+      href: 'games/bubbles/', art: 'emBub'
+    },
+    {
+      id: 'match3', name: 'ثلاثة في صف', en: 'Match 3', kind: 'بازل', size: '٥٦ كيلو',
+      desc: 'بدّل مربعين متجاورين واعمل صف ٣ ألوان. كل ما تعمل سلسلة أطول، السكور يزيد أسرع.',
+      href: 'games/match3/', art: 'emM3'
+    },
+    {
+      id: 'blocks', name: 'بلوك إت', en: 'Block It', kind: 'بازل', size: '٣٦ كيلو',
+      desc: 'قطع بتنزل واحدة واحدة: لفّها وحطها في المكان اللي يكمّل صف أو عمود قبل ما اللوح يتملى.',
+      href: 'games/blocks/', art: 'emBlk'
+    },
+    {
+      id: 'mines', name: 'ألغام الإيموجي', en: 'Emoji Minesweeper', kind: 'ذكاء', size: '٦٨ كيلو',
+      desc: 'كانسة ألغام بالإيموجي: الأرقام بتقول القنابل اللي حوالين المربع. كشف صح، وعلّم على القنابل.',
+      href: 'games/mines/', art: 'emMine'
+    },
+    {
+      id: 'hextris', name: 'هيكستريس', en: 'Hextris', kind: 'أرкад', size: '١.٧ ميجا',
+      desc: 'قطع بتقع على سداسي بيلف. لفّه يمين وشمال عشان تجمّع ٣ ألوان وتفضّي قبل ما يتملى.',
+      href: 'games/hextris/', art: 'emHex'
+    },
+    {
+      id: 'tower', name: 'أبراج الدفاع', en: 'Tower Defense', kind: 'استراتيجية', size: '٧٦ كيلو',
+      desc: 'حط أبراج على الخريطة وأوقف الموجات. كل برج ليه سعر ومدى، والموجة الجاية أصعب.',
+      href: 'games/tower/', art: 'emTwr'
+    },
+    {
+      id: 'racer', name: 'سباق الطريق', en: 'Pseudo-3D Racer', kind: 'سباق', size: '١.٢ ميجا',
+      desc: 'طريق لانهائي بمنظور ثلاثي الأبعاد: خد الغرز، تفادى العربيات، وعدّي أطول مسافة.',
+      href: 'games/racer/', art: 'emRac'
+    },
+    {
+      id: 'chef', name: 'شيف', en: 'Chef', kind: 'طبخ', size: '٥٦ كيلو',
+      desc: 'مطبخ في لعب: استقبل الطلبات، جهّز الأطباق، وارميها في السلة — كل ما تسرّع، السكور يعلى.',
+      href: 'games/chef/', art: 'emChef'
+    },
+    {
+      id: 'radius', name: 'ريديس ريد', en: 'Radius Raid', kind: 'تصويب', size: '١٦٠ كيلو',
+      desc: 'مركبة في نص الشاشة بتضرب موجات من كل ناحية. اجمع النقط، طوّر نفسك، ومتسيبش حد يلمسك.',
+      href: 'games/radius/', art: 'emRad'
+    },
+    {
+      id: 'spartan', name: 'سبارتن', en: 'The Last Spartan', kind: 'أكشن', size: '٥٦ كيلو',
+      desc: 'أرينا أرкад: عدو بيحيط بيك، اضرب وصدّ وانط، و«Spartan Charge» تكتسح بيه. جولة قصيرة وسكور.',
+      href: 'games/spartan/', art: 'emSp'
+    },
+    {
+      id: 'code-quiz', name: 'كمّل الكود', en: 'Code Quiz', kind: 'ذكاء', size: '١٣ كيلو',
+      desc: 'سطر كود ناقص و٣ اختيارات، وعندك ٧ ثواني. صح = سكور ووقت، غلط = قلب. ١٠ أسئلة من مواضيع المنصة.',
+      href: 'games/code-quiz/', art: 'emCq'
+    },
+    {
+      id: 'charge-run', name: 'سباق الشحنة', en: 'Charge Run', kind: 'أرкад', size: '١٢ كيلو',
+      desc: 'إنت شحنة كهرباء جوه كابل: انط واتزحلق، اجمع الڤولت، وابعد عن الشورت. السرعة بتزيد كل ما تطول.',
+      href: 'games/charge-run/', art: 'emCr'
     }
   ];
 
-  var FILTERS = ['الكل', 'قصص', 'كلاسيك', 'أرقام', 'كوتشينة', 'ذكاء', 'أكشن'];
+  var FILTERS = ['الكل', 'بازل', 'أرкад', 'أكشن', 'ذكاء', 'كلاسيك', 'أرقام', 'كوتشينة', 'استراتيجية', 'سباق', 'طبخ', 'تصويب', 'مغامرة', 'قصص'];
 
   var ART = {
     lg: '<div class="lg"><div class="lg-grid"></div>' +
@@ -123,7 +188,20 @@
         '<div class="lz-beam"></div><div class="lz-beam b2"></div>' +
         '<div class="lz-ship"></div><div class="lz-fort"></div></div>',
     bw: '<div class="bw"><div class="bw-sky"></div><div class="bw-ground"></div>' +
-        '<i class="bw-c c1"></i><i class="bw-c c2"></i><i class="bw-c c3"></i><i class="bw-c c4"></i><i class="bw-c c5"></i></div>'
+        '<i class="bw-c c1"></i><i class="bw-c c2"></i><i class="bw-c c3"></i><i class="bw-c c4"></i><i class="bw-c c5"></i></div>',
+    emCat: '<div class="gm-em">🐱</div>',
+    emBub: '<div class="gm-em">🫧</div>',
+    emM3: '<div class="gm-em">🍬</div>',
+    emBlk: '<div class="gm-em">🧱</div>',
+    emMine: '<div class="gm-em">💣</div>',
+    emHex: '<div class="gm-em">⬡</div>',
+    emTwr: '<div class="gm-em">🏰</div>',
+    emRac: '<div class="gm-em">🏎️</div>',
+    emChef: '<div class="gm-em">🍳</div>',
+    emRad: '<div class="gm-em">🚀</div>',
+    emSp: '<div class="gm-em">🛡️</div>',
+    emCq: '<div class="gm-em">⌨️</div>',
+    emCr: '<div class="gm-em">⚡</div>'
   };
 
   function cardHTML(g) {
