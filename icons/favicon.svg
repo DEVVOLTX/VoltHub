@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="VoltHub">
+  <title>VoltHub</title>
+  <defs>
+    <linearGradient id="chromeFlat" x1="0.18" y1="0" x2="0.86" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.40" stop-color="#e9efff"/>
+      <stop offset="0.60" stop-color="#b3c4e4"/>
+      <stop offset="0.80" stop-color="#e6f0ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="#0b1226"/>
+  <g transform="translate(59.5 12) scale(0.59)">
+    <path d="M188 8 74 250h62L104 462l132-248h-66L188 8Z"
+          fill="url(#chromeFlat)" stroke="url(#chromeFlat)" stroke-width="28" stroke-linejoin="round"/>
+  </g>
+</svg>
