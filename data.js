@@ -48909,3 +48909,28 @@ window.VOLTHUB_DATA.library = {
   if (s.links.some(function (l) { return l.url.indexOf('m0fqbM6f79w') !== -1; })) return;
   s.links.push({ name: 'أعراض جسدية شائعة — شرح مبسّط (Bendia)', url: 'https://www.youtube.com/watch?v=m0fqbM6f79w' });
 })();
+
+
+/* ============================================================
+   أدوات المجال السبعة (tools-lab.js) — ربطها بالمجالات
+   الإضافة بس: أي أداة بتتضاف لو مش موجودة، ومفيش أي حقل قديم بيتغير.
+   ============================================================ */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  if (!D || !D.fields) return;
+  var map = {
+    photoedit: ['imgzip'],
+    programming: ['flowchart', 'jsontree'],
+    backend: ['erd'],
+    graphic: ['codeimg']
+  };
+  Object.keys(map).forEach(function (fid) {
+    var f = null;
+    for (var i = 0; i < D.fields.length; i++) if (D.fields[i].id === fid) { f = D.fields[i]; break; }
+    if (!f) return;
+    if (!Array.isArray(f.tools)) f.tools = [];
+    map[fid].forEach(function (tid) {
+      if (f.tools.indexOf(tid) === -1) f.tools.push(tid);
+    });
+  });
+})();

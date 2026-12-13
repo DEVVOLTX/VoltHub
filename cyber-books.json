@@ -1,0 +1,58 @@
+{
+  "_note": "كتب ومراجع مجال الأمن السيبراني اللي بتتضاف من ملف لوحدها. التحديث = رفع الملف ده بس. الموقع بيقراه أول ما يتفتح ويضيف اللي مش موجود أصلًا في data.js (المطابقة بالرابط أو بالعنوان). لو الملف مش موجود، الكتب اللي في data.js بتفضل زي ما هي.",
+  "_schema": {
+    "updated": "تاريخ آخر تحديث للملف (YYYY-MM-DD)",
+    "books": "مصفوفة المراجع، الترتيب هو ترتيب العرض",
+    "books[].title": "عنوان الكتاب زي ما هو",
+    "books[].author": "المؤلف أو الجهة",
+    "books[].url": "لينك القراءة أو صفحة الكتاب الرسمية (لازم يفتح)",
+    "books[].note": "سطرين بالعربي: الكتاب ده بيديك إيه",
+    "books[].free": "true لو النص متاح مجانًا بشكل قانوني",
+    "books[].chapters": "مصفوفة فصول (اختياري)"
+  },
+  "updated": "2026-12-13",
+  "books": [
+    {
+      "title": "Security Engineering (3rd edition)",
+      "author": "Ross Anderson",
+      "url": "https://www.cl.cam.ac.uk/~rja14/book.html",
+      "note": "المرجع اللي بيشرح الأمن كنُظم مش كأدوات: البشر والعمليات والتشفير والأنظمة الموزعة. النسخة التالتة متاحة للقراءة مجانًا على موقع المؤلف.",
+      "free": true
+    },
+    {
+      "title": "The Linux Command Line",
+      "author": "William Shotts",
+      "url": "https://linuxcommand.org/tlcl.php",
+      "note": "الكتاب اللي بيخليك مرتاح في الطرفية: من أول أمر لحد كتابة سكربتات. النسخة PDF مجانية بترخيص مفتوح.",
+      "free": true
+    },
+    {
+      "title": "OWASP Mobile Application Security Testing Guide",
+      "author": "OWASP",
+      "url": "https://owasp.org/www-project-mobile-security-testing-guide/",
+      "note": "نسخة الموبايل من الدليل: اختبار تطبيقات أندرويد وiOS والـ API اللي وراها، مع أدوات كل خطوة.",
+      "free": true
+    },
+    {
+      "title": "NIST SP 800-115 · Technical Guide to Information Security Testing and Assessment",
+      "author": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
+      "note": "المرجع الرسمي لمنهجية الاختبار والتقييم: التخطيط، التنفيذ، وتحليل النتائج بلغة تقارير احترافية.",
+      "free": true
+    },
+    {
+      "title": "OWASP Top 10",
+      "author": "OWASP",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "note": "أشهر عشر مخاطر في تطبيقات الويب، كل واحدة بشرحها وطريقة منعها. أول حاجة تقراها قبل أي كورس ويب.",
+      "free": true
+    },
+    {
+      "title": "OWASP Cheat Sheet Series",
+      "author": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/",
+      "note": "مرجع سريع لكل موضوع أمني على شكل ورقة واحدة: كلمات السر، الجلسات، رفع الملفات، الـ API. بترجع له وانت بتكتب كود أو بتراجع تطبيق.",
+      "free": true
+    }
+  ]
+}

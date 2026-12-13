@@ -644,7 +644,7 @@
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
-    tab = ['roadmap', 'videos', 'courses', 'books', 'library', 'summary', 'news', 'creators', 'tools', 'templates', 'files', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    tab = ['roadmap', 'videos', 'courses', 'books', 'library', 'summary', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
     /* لينكات قديمة: #/f/<id>/library بقت بتفتح تاب الكتب */
     if (tab === 'library') tab = 'books';
     const p = fieldProgress(f);
@@ -669,7 +669,8 @@
       { id: 'files', label: 'ملفات', ico: '<span class="ico">🗂</span>', n: (f.files || []).length, show: (f.files || []).length > 0 },
       { id: 'notes', label: 'ملاحظات', ico: '<span class="ico">✎</span>', n: _nTips, show: _nTips > 0 || _ownNote },
       { id: 'creators', label: 'صنّاع المحتوى', ico: '<span class="ico">▶</span>', n: (f.creators || []).length, show: (f.creators || []).length > 0 },
-      { id: 'news', label: 'أخبار وثغرات', ico: '<span class="ico">⚠</span>', n: 0, show: f.id === 'cyber' }
+      { id: 'news', label: 'أخبار وثغرات', ico: '<span class="ico">⚠</span>', n: 0, show: f.id === 'cyber' },
+      { id: 'opportunities', label: 'فرص', ico: '<span class="ico">◎</span>', n: 0, show: f.id === 'cyber' }
     ];
     const visibleTabs = tabList.filter(t => t.show);
     if (visibleTabs.length && !visibleTabs.some(t => t.id === tab)) tab = visibleTabs[0].id;
@@ -727,6 +728,12 @@
     document.querySelectorAll('.tab').forEach(b => {
       b.addEventListener('click', () => { location.hash = `#/f/${f.id}/${b.dataset.tab}`; });
     });
+    /* التابات بتتزحلق أفقيًا على الموبايل — لو التاب المفتوح على الطرف، بنجيبها في النص
+       عشان يبان إنه هو اللي مفتوح (مش بيأثر على أي حاجة لو التابات كلها ظاهرة) */
+    const _actTab = document.querySelector('.tab.active');
+    if (_actTab && _actTab.scrollIntoView) {
+      try { _actTab.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    }
 
     const shareBtn = document.getElementById('sharePlan');
     if (shareBtn) shareBtn.addEventListener('click', () => exportPlanImage(f));
@@ -761,6 +768,7 @@
     else if (tab === 'library') renderLibrary(body, f);
     else if (tab === 'summary') renderSummaries(body, f, stepId);
     else if (tab === 'news') renderNews(body, f);
+    else if (tab === 'opportunities') renderOpportunities(body, f);
     else if (tab === 'creators') renderCreators(body, f);
     else if (tab === 'tools') renderTools(body, f, stepId);
     else if (tab === 'templates') renderTemplates(body, f);
@@ -1614,6 +1622,7 @@
     calculator: 'calc', percentage: 'calc', bmi: 'calc', calories: 'calc', water: 'calc', clincalc: 'calc',
     converter: 'convert', labs: 'convert',
     cipher: 'code', json: 'code', subnet: 'code',
+    flowchart: 'code', jsontree: 'code', erd: 'code', codeimg: 'other',
     datetime: 'time',
     refranges: 'refs',
     flashcards: 'study', quiz: 'study', sites: 'study',
@@ -1761,9 +1770,23 @@
   function renderNotes(root, f) {
     const val = notes[f.id] || '';
     const tipList = (f.tips || []);
+    /* النصيحة يا إما نص عادي (زي data.js) يا إما {text, source, url} جاية من
+       ملف assets/cyber-notes.json — الشكلين بيتعرضوا بنفس الطريقة */
+    const tipHTML = (t) => {
+      if (typeof t === 'string') return esc(t);
+      const txt = esc((t && t.text) || '');
+      if (t && t.url) {
+        const lbl = esc(t.source || 'المصدر');
+        const inner = /^#/.test(t.url)
+          ? `<a href="${esc(t.url)}" style="color:inherit;opacity:.8">${lbl} ←</a>`
+          : `<a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" style="color:inherit;opacity:.8">${lbl} ←</a>`;
+        return txt + ' ' + inner;
+      }
+      return txt;
+    };
     const tipsHTML = tipList.length ? `<div style="border:1px solid rgba(128,128,128,.28);border-radius:14px;padding:14px 16px;margin-bottom:14px;background:rgba(128,128,128,.06)">
         <h4 style="margin:0 0 8px;font-size:.95rem">نصائح سريعة</h4>
-        <ul style="margin:0;padding-inline-start:18px;font-size:.88rem;line-height:1.9">${tipList.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <ul style="margin:0;padding-inline-start:18px;font-size:.88rem;line-height:1.9">${tipList.map(t => `<li>${tipHTML(t)}</li>`).join('')}</ul>
       </div>` : '';
     root.innerHTML = `${tipsHTML}
       <div class="notes-box">
@@ -2422,6 +2445,172 @@
         if (typeof caches === 'undefined' || !caches.open) return;
         caches.open(CTOOLS_CACHE).then(c => c.match(CTOOLS_URL)).then(hit => (hit ? hit.json() : null)).then(apply).catch(() => {});
       });
+  }
+
+  /* ---------- ملفات بيانات مجال الأمن السيبراني (كورسات · كتب · ملاحظات · فرص) ---------- */
+  /* نفس نمط cyber-tools.json و cyber-news.json: كل ملف بيتقرا لوحده، واللي جواه
+     بيتضاف على محتوى data.js من غير ما يمسحه (المطابقة بالرابط أو الاسم).
+     لو الـfetch فشل بنجرّب آخر نسخة محفوظة في الكاش، ولو مفيش كاش الصفحة بتفضل
+     زي ما هي في data.js من غير أي رسالة خطأ. التحديث = رفع ملف الـjson بس. */
+  const CYBER_DATA_FILES = [
+    { key: 'courses', url: './assets/cyber-courses.json', cache: 'vh-cyber-courses-v1' },
+    { key: 'books', url: './assets/cyber-books.json', cache: 'vh-cyber-books-v1' },
+    { key: 'notes', url: './assets/cyber-notes.json', cache: 'vh-cyber-notes-v1' },
+    { key: 'opps', url: './assets/cyber-opportunities.json', cache: 'vh-cyber-opps-v1' }
+  ];
+  const cyberAssets = { courses: [], books: [], notes: [], opps: [] };
+  let cyberDataPending = CYBER_DATA_FILES.length;
+  let cyberDataChanged = false;
+
+  function cyberMerge(key, list) {
+    const f = fieldById('cyber');
+    if (!f || !Array.isArray(list) || !list.length) return false;
+    let added = false;
+    if (key === 'opps') {
+      const clean = list.filter(o => o && o.title && o.apply_url);
+      if (clean.length !== cyberAssets.opps.length) added = true;
+      cyberAssets.opps = clean;
+      return added;
+    }
+    if (key === 'courses') {
+      f.courses = f.courses || [];
+      list.forEach(c => {
+        if (!c || !c.name || !c.url) return;
+        if (f.courses.some(x => x && (x.url === c.url || x.name === c.name))) return;
+        f.courses.push({
+          name: c.name,
+          provider: c.provider || '',
+          url: c.url,
+          price: c.price || '',
+          cert: !!c.cert,
+          note: c.note || '',
+          group: c.group || 'كورسات مضافة'
+        });
+        added = true;
+      });
+    } else if (key === 'books') {
+      f.books = f.books || [];
+      list.forEach(b => {
+        if (!b || !b.title || !b.url) return;
+        if (f.books.some(x => x && (x.url === b.url || x.title === b.title))) return;
+        f.books.push({
+          title: b.title,
+          author: b.author || '',
+          url: b.url,
+          note: b.note || '',
+          free: b.free !== false,
+          chapters: Array.isArray(b.chapters) ? b.chapters : []
+        });
+        added = true;
+      });
+    } else if (key === 'notes') {
+      f.tips = f.tips || [];
+      list.forEach(t => {
+        const txt = typeof t === 'string' ? t : (t && t.text);
+        if (!txt) return;
+        const has = f.tips.some(x => (typeof x === 'string' ? x : (x && x.text)) === txt);
+        if (has) return;
+        f.tips.push(typeof t === 'string' ? t : { text: txt, source: t.source || '', url: t.url || '' });
+        added = true;
+      });
+    }
+    return added;
+  }
+
+  function cyberCachePut(file, json) {
+    try {
+      if (!window.caches) return;
+      caches.open(file.cache)
+        .then(c => c.put(file.url, new Response(JSON.stringify(json), { headers: { 'Content-Type': 'application/json; charset=utf-8' } })))
+        .catch(() => {});
+    } catch (e) {}
+  }
+
+  function cyberCacheGet(file) {
+    if (!window.caches) return Promise.resolve(null);
+    return caches.match(file.url, { ignoreSearch: true }).then(r => (r ? r.json() : null)).catch(() => null);
+  }
+
+  /* إعادة رسم صفحة المجال بعد ما البيانات توصل، من غير ما الصفحة ترجع لفوق
+     ولا تقاطع حد بيكتب في تاب الملاحظات */
+  function cyberRedraw() {
+    if (location.hash.indexOf('#/f/cyber') !== 0) return;
+    const ae = document.activeElement;
+    if (ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT')) return;
+    const y = window.scrollY;
+    const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    renderField('cyber', parts[2] || 'roadmap', parts[3] ? decodeURIComponent(parts[3]) : null);
+    window.scrollTo({ top: y, behavior: 'auto' });
+  }
+
+  function loadCyberAssets() {
+    CYBER_DATA_FILES.forEach(function (file) {
+      const apply = function (json) {
+        if (!json) return;
+        const list = json[file.key === 'opps' ? 'opportunities' : file.key];
+        if (!list || !list.length) return;
+        if (cyberMerge(file.key, list)) cyberDataChanged = true;
+      };
+      const settle = function () {
+        cyberDataPending--;
+        if (cyberDataPending <= 0 && cyberDataChanged) cyberRedraw();
+      };
+      fetch(file.url, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (json) { cyberCachePut(file, json); apply(json); })
+        .catch(function () { return cyberCacheGet(file).then(apply); })
+        .then(settle, settle);
+    });
+  }
+
+  /* ---------- تاب الفرص (فرص ومسابقات مجال الأمن السيبراني) ---------- */
+  const OPP_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  function oppDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return '';
+    const mo = OPP_MONTHS[parseInt(m[2], 10) - 1];
+    return mo ? (parseInt(m[3], 10) + ' ' + mo + ' ' + m[1]) : '';
+  }
+  function oppCard(o) {
+    const kind = String(o.kind || '').trim();
+    const chip = kind
+      ? '<span style="font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid rgba(128,128,128,.4);white-space:nowrap">' + esc(kind) + '</span>'
+      : '';
+    const meta = [o.mode, o.deadline ? 'آخر ميعاد ' + oppDate(o.deadline) : ''].filter(Boolean).join(' · ');
+    return ''
+      + '<article dir="rtl" style="border:1px solid rgba(128,128,128,.22);border-radius:14px;padding:14px 16px;background:rgba(128,128,128,.05);min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:8px">'
+      +   '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
+      +     '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + chip
+      +       (o.status ? '<span style="font-size:.72rem;opacity:.65">' + esc(o.status) + '</span>' : '')
+      +     '</div>'
+      +     (meta ? '<span style="font-size:.72rem;opacity:.62;text-align:end">' + esc(meta) + '</span>' : '')
+      +   '</div>'
+      +   '<h3 style="margin:0;font-size:1rem;line-height:1.65">' + esc(o.title) + '</h3>'
+      +   (o.org ? '<p style="margin:0;font-size:.8rem;opacity:.7">' + esc(o.org) + '</p>' : '')
+      +   (o.desc ? '<p style="margin:0;font-size:.86rem;line-height:1.85;opacity:.92">' + esc(o.desc) + '</p>' : '')
+      +   (o.who ? '<p style="margin:0;font-size:.82rem;line-height:1.8;opacity:.8"><b style="opacity:.7;font-weight:600">مين ينفع:</b> ' + esc(o.who) + '</p>' : '')
+      +   (o.apply_url ? '<a class="res" style="align-self:flex-start;margin-top:2px" href="' + esc(o.apply_url) + '" target="_blank" rel="noopener noreferrer">' + esc(o.source_name || 'الصفحة الرسمية') + ' ←</a>' : '')
+      + '</article>';
+  }
+  function renderOpportunities(root, f) {
+    root.innerHTML = ''
+      + '<section class="courses-block">'
+      +   '<div class="sec-head"><h2>فرص ومسابقات</h2><p id="oppState"></p><div class="rule"></div></div>'
+      +   '<div id="oppGrid" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))"></div>'
+      + '</section>';
+    const grid = document.getElementById('oppGrid');
+    const state = document.getElementById('oppState');
+    if (!grid || !state) return;
+    const items = (cyberAssets.opps || []).filter(o => o && o.title);
+    if (!items.length) {
+      state.textContent = 'التحديث القادم قريب';
+      grid.innerHTML = '<div dir="rtl" style="grid-column:1/-1;border:1px dashed rgba(128,128,128,.35);border-radius:14px;padding:24px 18px;text-align:center">'
+        + '<div style="font-size:.88rem;opacity:.8;line-height:1.9">القسم بيقرا ملف الفرص أول ما يتفتح. أول ما ينزل تحديث جديد هيظهر هنا لوحده.</div>'
+        + '</div>';
+      return;
+    }
+    state.textContent = items.length + ' فرصة · كلها بلينك رسمي';
+    grid.innerHTML = items.map(oppCard).join('');
   }
 
   /* ---------- تاب المكتبة (كتب بغلافها + مرجع مجاني لكل كتاب) ---------- */
@@ -5961,6 +6150,7 @@
 
   window.addEventListener('hashchange', route);
   loadCyberTools();
+  loadCyberAssets();
 
   document.addEventListener('DOMContentLoaded', () => {
     const top = navSearchEl();
