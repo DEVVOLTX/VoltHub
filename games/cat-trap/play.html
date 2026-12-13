@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>مطاردة القطة</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#0b0817;overflow:hidden}
+  #catch-the-cat{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:6px}
+  #catch-the-cat canvas{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 18px 50px -24px #000}
+</style></head>
+<body>
+<div id="catch-the-cat"></div>
+<script src="phaser.min.js"></script>
+<script src="catch-the-cat.js"></script>
+<script>
+window.game = new CatchTheCatGame({
+  w: 11, h: 11, r: 20, initialWallCount: 8,
+  backgroundColor: 0xffffff, parent: 'catch-the-cat',
+  statusBarAlign: 'center', credit: 'ganlvtech · MIT'
+});
+</script>
+</body></html>

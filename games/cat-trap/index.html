@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>مطاردة القطة · VoltHub</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../vh-game.css">
+<link rel="stylesheet" href="vh.css">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="../orient.js" defer></script>
+</head>
+<body>
+
+<div class="vh-top">
+  <a class="vh-back" href="../../index.html#/games">→ قاعة الأركيد</a>
+  <span class="vh-title">مطاردة القطة</span>
+  <button class="vh-btn" type="button" id="vhRestart">لعبة جديدة</button>
+</div>
+
+<main class="vh-stage">
+  <div class="ifr-wrap"><iframe id="vhFrame" src="play.html" title="مطاردة القطة" scrolling="no" allow="fullscreen; gamepad"></iframe></div>
+  <p class="vh-hint">دوس على أي دايرة فاضية عشان تسدّ طريق القطة. كل دوسة القطة بتتحرك خطوة — الهدف تحاصرها.</p>
+</main>
+
+<script>
+(function(){
+  var f=document.getElementById('vhFrame');
+  document.getElementById('vhRestart').addEventListener('click',function(){ f.src='play.html?r='+Date.now(); });
+})();
+</script>
+</body>
+</html>
