@@ -14615,10 +14615,10 @@ https://api.example.com/v1
     icon: 'gear',
     tagline: 'خلّي الموقع والبريد والشيتات والـ CRM يشتغلوا لوحدهم: n8n و Make و Zapier، و webhooks و APIs، وتصميم workflow بيشتغل وبيتصلح.',
     level: 'من الصفر — للشغل والشركات الصغيرة',
-    duration: '٤ مراحل · ١٢ خطوة',
+    duration: '٧ مراحل · ٢٥ خطوة',
     tools: ['json', 'jsoncsv', 'unixtime', 'cronexplain', 'regex'],
     templates: ['api-spec', 'project-plan', 'meeting-notes'],
-    outline: ['أساسيات الأتمتة', 'n8n من الصفر', 'Make و Zapier', 'Webhooks و APIs', 'مشاريع'],
+    outline: ['أساسيات الأتمتة', 'n8n من الصفر', 'Make و Zapier', 'Webhooks و APIs', 'مشاريع', 'المحاكي العملي'],
     phases: [
     { title: 'أساسيات الأتمتة', note: 'قبل ما تفتح أي أداة: تعرف إيه اللي يستاهل يتأتمت وإيه اللي لازم يفضل بإيد بني آدم.', steps: [
       { title: 'إيه اللي يتأتمت فعلًا', desc: 'القاعدة: أي حاجة متكررة وليها خطوات ثابتة ومدخلات واضحة (ملف، إيميل، فورم) هي مرشح للأتمتة. الحاجة اللي محتاجة حكم إنساني كل مرة (رد على عميل غضبان، قرار مالي) بتتأتمت جزئيًا بس — تسهيل مش استبدال.', time: 'أسبوع', links: [{ name: 'n8n Docs — أساسيات الأتمتة', url: 'https://docs.n8n.io/workflows/' }, { name: 'n8n — قوالب جاهزة', url: 'https://n8n.io/workflows/' }] },
@@ -14643,6 +14643,13 @@ https://api.example.com/v1
     { title: 'مشاريع أتمتة', note: 'الأتمتة بتتعلم بالبناء. مشروعين كفاية يخلوا عندك حاجة تعرضها.', steps: [
       { title: 'مشروع ١: فورم → شيت → إيميل', desc: 'فورم (Google Forms) بيدخل صف في Google Sheets، وبعدها إيميل ترحيب للعميل + إشعار لك على واتساب/سلاك. ده أول workflow بيشتغل فعلًا وبتستخدمه كل يوم.', time: 'أسبوعين', links: [{ name: 'n8n — قوالب جاهزة', url: 'https://n8n.io/workflows/' }] },
       { title: 'مشروع ٢: متابعة تلقائية', desc: 'اقرا الطلبات اللي عدى عليها ٣ أيام من غير رد، ابعت تذكير، وسجّل الحالة. ده اللي بيوفر فلوس فعلية في أي شغل — متابعة مش نسيان.', time: 'شهر', links: [{ name: 'n8n Academy — N8N103 In Practice', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N103+2026H2/about' }, { name: 'n8n Docs — معالجة الأخطاء', url: 'https://docs.n8n.io/' }] }
+    ] },
+
+    { title: 'المحاكي العملي — جرّب بإيدك', note: 'أول ما تسحب نود وتوصّلها وتشغّلها، الفكرة بتثبت. المحاكي بيشتغل في المتصفح: ١٠ أنواع نودز، تشغيل خطوة بخطوة، وسجل بيقولك كل نود عملت إيه — من غير حساب ولا مفتاح API.', steps: [
+      { title: 'افتح محاكي الفلو', desc: 'كانفس سحب وإفلات فيه ١٠ أنواع نودز: Form Trigger و Schedule و Set fields و Filter و Loop و Delay و HTTP Request و Sheet و AI و Message، وخطوط بتوصل بينهم. اختار أي نود تشوف إعداداتها في اللوحة، واضغط «تشغيل» أو «خطوة» عشان تشوف التنفيذ بالترتيب في السجل. فيه ٦ دروس عربي جوه المحاكي، وكل درس فيه حل نموذجي بيتحمّل على الكانفس بضغطة.', time: 'ساعة', links: [{ name: 'افتح محاكي الفلو ←', url: 'automation.html' }, { name: 'n8n Docs — مفاهيم الـ workflow', url: 'https://docs.n8n.io/workflows/' }] },
+      { title: 'أول فلو: فورم → شيت → رسالة', desc: 'نفس مشروع الدرس التاني: Form Trigger بيستقبل طلب، Set fields بيضيف الحالة، Sheet بيسجّل الصف، وMessage بيبعت الترحيب. في المحاكي افتح الدرس ٢، حمّل الحل النموذجي، وشغّله خطوة بخطوة — وشوف الفرق بين اللي متوقع واللي السجل بيقوله.', time: 'ساعة', links: [{ name: 'افتح المحاكي — الدرس ٢ ←', url: 'automation.html' }] },
+      { title: 'الشرط والفرع (IF)', desc: 'جرّب Filter: الطلبات فوق ٥٠٠٠ تاخد مسار أولوية، والباقي مسار شكر. غيّر الميزانية في إعداد الفورم من ٨٥٠٠ لـ٣٠٠٠ وشغّل تاني — الخط هيمشي في الفرع التاني، والسجل بيقولك الشرط طلع نعم ولا لا وليه.', time: 'ساعتين', links: [{ name: 'افتح المحاكي — الدرس ٣ ←', url: 'automation.html' }] },
+      { title: 'مشروع المحاكاة الأخير: متابعة تلقائية', desc: 'Schedule كل يوم ١٠ الصبح → Sheet قايمة العملاء → Loop على كل عميل → Delay بين الرسايل → Message تذكير. جرّب تضيف Filter قبل الرسالة يبعت بس للعملاء اللي عدّى عليهم ٣ أيام، وبعدها احفظ الفلو بـ«حفظ» وارجعله من «تحميل» في أي وقت.', time: '٣ ساعات', links: [{ name: 'افتح المحاكي — الدرس ٦ ←', url: 'automation.html' }, { name: 'n8n Academy — N8N103 In Practice', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N103+2026H2/about' }] }
     ] }
     ],
     courses: [
@@ -49243,6 +49250,139 @@ window.VOLTHUB_DATA.library = {
   F.phases.push({
     title: TITLE,
     note: 'وكيل بيرد من رقمك، بيفهم اللي بيوصله، وبيتصرف. من الفكرة للتشغيل، والتكلفة محسوبة قبل أول سطر كود.',
+    steps: steps
+  });
+})();
+/* ===== شهادة Network Defense Essentials (NDE) من EC-Council — ديسمبر ٢٠٢٦ ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__nde2026) return;
+  f.__nde2026 = true;
+
+  /* ---------- 1) كارت الشهادة في تاب الكورسات ---------- */
+  f.courses = f.courses || [];
+  if (!f.courses.some(function (c) { return c.kind === 'cert' && /Network Defense Essentials/.test(String(c.name)); })) {
+    f.courses.push({
+      name: 'Network Defense Essentials (NDE)',
+      provider: 'EC-Council',
+      url: 'https://www.eccouncil.org/train-certify/network-defense-essentials-nde/',
+      price: 'شهادة مدفوعة · امتحان $45–$75 · باندل $299',
+      cert: true,
+      level: 'مبتدئ',
+      kind: 'cert',
+      group: 'شهادات احترافية',
+      note: 'أول شهادة في سلسلة Essentials من EC-Council مع EHE و DFE، ومن غير أي خبرة سابقة. ١٢ موديول و٣٣ لاب وCTF في الآخر، والامتحان 112-51: ٧٥ سؤال اختيار من متعدد في ساعتين، والنجاح ٧٠٪، ومُراقَب بالكامل (proctored). السعر (ديسمبر ٢٠٢٦): فاوتشر الامتحان لوحده من $44.80 لـ$74.99 حسب النوع — ومصر بتقع في السعر الدولي $74.99 — والباندل الكامل $299: كورس ١٢ شهر + لابز ٦ شهور + فيديوهات ١٢ شهر + فاوتشر صلاحيته سنة.'
+    });
+  }
+
+  /* ---------- 2) المصدر العربي المجاني (بلاي ليست أحمد المشايخ) ---------- */
+  if (!f.courses.some(function (c) { return c.url && c.url.indexOf('PLAvxn4HLO0cM') !== -1; })) {
+    f.courses.push({
+      name: 'Network Defense Essentials (NDE) — شرح كامل بالعربي',
+      provider: 'Ahmad Al-Mashaikh (يوتيوب)',
+      url: 'https://www.youtube.com/playlist?list=PLAvxn4HLO0cM',
+      price: 'مجاني',
+      cert: false,
+      group: 'مجاني · عربي',
+      note: '٢٤ فيديو بالعربي بتمشي على موديولات NDE بنفس ترتيب المنهج. أول فيديو Module 01 Network Security Fundamentals مدته 50:07، وبعده موديول الهوية والتحقق والصلاحيات، وبعده موديول ضوابط أمن الشبكة بلابز عملية: Bastion Host و Honeypot (KFSensor) و Kaspersky Security Center و pfSense و Snort (IDS/IPS) و UBA بـNetwrix Auditor.'
+    });
+  }
+
+  /* ---------- 3) خطة المذاكرة جنب الشهادة ---------- */
+  var PLAN_TITLE = 'شهادة NDE — خطة المذاكرة';
+  if (f.phases.some(function (p) { return p.title === PLAN_TITLE; })) return;
+
+  var pi = f.phases.length;
+  var plan = [
+    {
+      title: 'الأساسيات الأول: شبكات وأمن',
+      time: '٢–٣ أسابيع',
+      desc: 'NDE مكتوبة إنها من غير خبرة سابقة، بس اللي واخد أساس شبكات بيمشي أسرع. لو الشبكات جديدة عليك، خد كورس مجاني واحد قبل ما تبدأ موديولات NDE.',
+      links: [
+        { name: 'Cisco: Networking Basics (مجاني)', url: 'https://www.netacad.com/courses/networking-basics' },
+        { name: 'Cisco: Introduction to Cybersecurity (مجاني)', url: 'https://www.netacad.com/courses/introduction-to-cybersecurity' }
+      ],
+      lines: [
+        'NDE بتبدأ من مبادئ أمن الشبكة (Approaches و Controls و Protocols)، ولو مش فاهم IP والبورتات والبروتوكولات هتتوه في أول موديول.',
+        'الكورسين المجانيين دول من سيسكو وبياخدوا أيام مش شهور، وبيدوك الأرضية اللي NDE بتبني عليها.'
+      ]
+    },
+    {
+      title: 'امشي على موديولات NDE بالعربي',
+      time: '٤–٦ أسابيع',
+      desc: 'البلاي ليست العربية بتمشي على موديولات NDE بالترتيب: من مبادئ أمن الشبكة للهوية والتحقق والصلاحيات لضوابط الأمن التقنية. فيديو واحد في الجلسة، وملخص بخط إيدك قبل اللي بعده.',
+      links: [
+        { name: 'البلاي ليست — ٢٤ فيديو بالعربي', url: 'https://www.youtube.com/playlist?list=PLAvxn4HLO0cM' },
+        { name: 'صفحة NDE الرسمية (منهج ١٢ موديول)', url: 'https://www.eccouncil.org/train-certify/network-defense-essentials-nde/' }
+      ],
+      lines: [
+        'الفيديوهات طويلة (ساعة لساعة ونص)، فخطّط لفيديو واحد في الجلسة مش تلاتة ورا بعض.',
+        'EC-Council بتقول ١٢ موديول و٣٣ لاب، والفيديوهات العربية بتمشي على نفس الترتيب، فتقدر تربط كل فيديو بموديوله.'
+      ]
+    },
+    {
+      title: 'اللابز: ٣٣ لاب هي نص القيمة',
+      time: '٣–٤ أسابيع',
+      desc: 'الشهادة على فهم عملي مش حفظ. اعمل اللابز بنفسك على VirtualBox أو VMware: Bastion host، جدار ناري، IDS/IPS، Honeypot، UBA، وتحليل باكتس بـWireshark.',
+      links: [
+        { name: 'VirtualBox (مجاني)', url: 'https://www.virtualbox.org/' },
+        { name: 'Wireshark Docs', url: 'https://www.wireshark.org/docs/wsug_html_chunked/' }
+      ],
+      lines: [
+        'اللابز في الباندل بتتفتح ٦ شهور بس، فمتشتريش الباندل قبل ما تكون فاضي تعملهم.',
+        'نفس الأدوات اللي في اللابز مفتوحة المصدر ومجانية (pfSense و Snort و Wireshark)، فتقدر تعمل نفس التمرين في معمل عندك على جهازك.'
+      ]
+    },
+    {
+      title: 'راجع، وبعدها احجز الامتحان',
+      time: 'أسبوع',
+      desc: 'الامتحان 112-51: ٧٥ سؤال اختيار من متعدد في ساعتين. راجع موديول ورا موديول، ولما تقدر تشرح كل موديول من غير ما ترجع للملاحظات، ابقى جاهز تحجز.',
+      links: [
+        { name: 'تفاصيل الامتحان — EC-Council', url: 'https://www.eccouncil.org/train-certify/network-defense-essentials-nde/' }
+      ],
+      lines: [
+        'الامتحان مُراقَب بالكامل (proctored): غرفة هادية، كاميرا ومايك، وهوية. جهّز ده قبل اليوم مش فيه.',
+        'الفاوتشر صلاحيته سنة من استلامه، فمتشتريهوش بدري قوي.'
+      ]
+    },
+    {
+      title: 'الطريق الرخيص: فاوتشر بس، والباندل لما تحتاجه',
+      time: 'يوم',
+      desc: 'لو ذاكرت من المصادر المجانية (البلاي ليست + معمل عندك)، اللي محتاجه فعليًا هو فاوتشر الامتحان. الباندل $299 بيبقى منطقي لو عايز اللابز الجاهزة والـecourseware الرسمي.',
+      links: [
+        { name: 'الباندل الكامل $299 — متجر EC-Council', url: 'https://store.eccouncil.org/product/ndev2-bundle/' },
+        { name: 'صفحة NDE الرسمية', url: 'https://www.eccouncil.org/train-certify/network-defense-essentials-nde/' }
+      ],
+      lines: [
+        'فاوتشر الامتحان لوحده من $44.80 لـ$74.99 حسب النوع (ومصر بتقع في السعر الدولي $74.99)، والباندل الكامل $299 (كورس ولابز وفيديوهات وفاوتشر).',
+        'الفرق كله في اللابز الجاهزة والـecourseware (١١٠٠+ صفحة) — لو مش محتاجهم، الفاوتشر لوحده أوفر.'
+      ]
+    },
+    {
+      title: 'بعد NDE: EHE و DFE',
+      time: 'مستمر',
+      desc: 'NDE أول حاجة في سلسلة Essentials من EC-Council. بعدها Ethical Hacking Essentials (EHE) وDigital Forensics Essentials (DFE)، وبعدهم تقدر تكمل لـCND / CCT وCEH.',
+      links: [
+        { name: 'Ethical Hacking Essentials (EHE)', url: 'https://www.eccouncil.org/train-certify/ethical-hacking-essentials-ehe/' },
+        { name: 'Digital Forensics Essentials (DFE)', url: 'https://www.eccouncil.org/train-certify/digital-forensics-essentials-dfe/' }
+      ]
+    }
+  ];
+
+  var steps = plan.map(function (s, i) {
+    var o = {
+      title: s.title, desc: s.desc, time: s.time, links: s.links,
+      id: 'cyber:' + pi + ':' + i, fieldId: 'cyber',
+      phaseTitle: PLAN_TITLE, phaseIndex: pi, order: i
+    };
+    if (s.lines && s.lines.length) o.explain = { lines: s.lines };
+    return o;
+  });
+
+  f.phases.push({
+    title: PLAN_TITLE,
+    note: 'من الأساسيات للامتحان في ٦ خطوات، والطريق الرخيص: ذاكر مجانًا الأول، واشتري فاوتشر الامتحان بس لما تحس إنك جاهز.',
     steps: steps
   });
 })();

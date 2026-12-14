@@ -29,6 +29,8 @@
     const r = Math.round(n * 1e8) / 1e8;
     return r.toLocaleString('en-US', { maximumFractionDigits: 8 });
   };
+  /* تقريب لخانتين عشريتين — للنسب والنتايج اللي بتطلع كسور طويلة */
+  const fmt2 = (n) => fmt(Math.round(n * 100) / 100);
   const DAY = 86400000;
   const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -264,17 +266,17 @@
       const x = parseFloat(a.value), y = parseFloat(b.value);
       if (!isFinite(x) || !isFinite(y)) { out.textContent = '—'; hint.textContent = ''; return; }
       if (mode.value === 'of') {
-        out.innerHTML = `${fmt(x * y / 100)} <small>${x}% من ${y}</small>`;
+        out.innerHTML = `${fmt2(x * y / 100)} <small>${x}% من ${y}</small>`;
         hint.textContent = `${x} ÷ 100 × ${y}`;
       } else if (mode.value === 'is') {
         if (y === 0) { out.innerHTML = '<span class="err">مينفعش تقسم على صفر</span>'; hint.textContent = ''; return; }
-        out.innerHTML = `${fmt(x / y * 100)}% <small>${x} من ${y}</small>`;
+        out.innerHTML = `${fmt2(x / y * 100)}% <small>${x} من ${y}</small>`;
         hint.textContent = `${x} ÷ ${y} × 100`;
       } else {
         if (x === 0) { out.innerHTML = '<span class="err">الرقم الأول مينفعش يكون صفر</span>'; hint.textContent = ''; return; }
         const ch = (y - x) / x * 100;
         const sign = ch > 0 ? 'زيادة' : ch < 0 ? 'نقصان' : 'ثبات';
-        out.innerHTML = `${fmt(Math.abs(ch))}% <small>${sign}</small>`;
+        out.innerHTML = `${fmt2(Math.abs(ch))}% <small>${sign}</small>`;
         hint.textContent = `(${y} − ${x}) ÷ ${x} × 100`;
       }
     }
@@ -1800,7 +1802,7 @@
       const c = nv(root, '.c'), p = nv(root, '.p');
       if (!(c >= 0) || !(p > 0)) { q('.out').textContent = '—'; return; }
       const pr = p - c;
-      q('.out').innerHTML = 'الربح: <b>' + fmt(pr) + '</b><br>هامش الربح: ' + fmt(pr / p * 100) + '% · نسبة الزيادة على التكلفة: ' + (c > 0 ? fmt(pr / c * 100) + '%' : '∞');
+      q('.out').innerHTML = 'الربح: <b>' + fmt(pr) + '</b><br>هامش الربح: ' + fmt2(pr / p * 100) + '% · نسبة الزيادة على التكلفة: ' + (c > 0 ? fmt2(pr / c * 100) + '%' : '∞');
     });
   }
   function loan(root) {
@@ -5513,6 +5515,7 @@
       const parts = [];
       if (h) parts.push(HUND[h]);
       if (r >= 10 && r < 20) parts.push(TEENS[r - 10]);
+      else if (t > 0 && o > 0) parts.push(ONES[o] + ' و' + TENS[t]);
       else {
         if (t > 0) parts.push(TENS[t]);
         if (o > 0) parts.push(ONES[o]);
@@ -8896,7 +8899,7 @@
     desc: 'عملاء ومصادر وحالة كل صفقة وتذكيرات وقيمة — وتصدير/استيراد JSON'
   };
 
-  const BUILDERS = { clincalc, refranges, bmi, calories, water, labs, flashcards, quiz, sites, sportapp, skillsapp, calculator, converter, percentage, datetime, subnet, json: jsonTool, cipher: cipherTool, schoolcards, schoolquiz, pwgen, pwstrength, regex: regexTool, color: colorTool, ohm, stress: stressTool, concrete: concreteTool, vocab, wordcount, legaldates, marketing, prayer, zakat, tasbih, exposure, flight, gpa, pomodoro, studyplan, breakeven, margin, projectname, loan, qr, currency, titles, ideas, sizechart, fabric, outfitpalette, palette, contrast, gradient, gramcup, scaler, bodyfat, worktimer, tuner, metronome, notes, cvmaker, wifipass, age, imgzip };
+  const BUILDERS = { clincalc, refranges, bmi, calories, water, labs, flashcards, quiz, sites, sportapp, skillsapp, calculator, converter, percentage, datetime, subnet, json: jsonTool, cipher: cipherTool, schoolcards, schoolquiz, pwgen, pwstrength, regex: regexTool, color: colorTool, ohm, stress: stressTool, concrete: concreteTool, vocab, wordcount, legaldates, marketing, prayer, zakat, tasbih, exposure, flight, gpa, pomodoro, studyplan, breakeven, margin, projectname, loan, qr, currency, titles, ideas, sizechart, fabric, outfitpalette, palette, contrast, gradient, gramcup, scaler, bodyfat, worktimer, tuner, metronome, notes, cvmaker, wifipass, age };
 
   Object.assign(BUILDERS, { gradecalc, attendance, weighted, jwt, unixtime, textdiff, jsoncsv, cronexplain, tafqeet, hijri, digits, fuel, aesenc, keygen, uuidgen, hashes, curl2fetch, uaparse, gitignore, pxrem, avatarsvg, favicon, bgsvg, elecbill, splitbill, egunits, sqlgen, mockdata, imgbase64, svgmin, pwastarter, shadowgen, glassneon, blobwave, studytime, examtimer, citytime, lottery, salarycalc, savings, barcode, flatbudget, thanaweya, linkcheck, netspeed, imgzip: imgzip2, goldprice, formalemail, cssgen, fitr, ramadan, eidcard, tripcost, salarynet, invoice, wedding, pricing, mcq, doom, docxconv, nameglyph, caption, whoquiz, fuelmonth, username, million, appliance, walletfee, vat, unitprice, bizcard, sleepcalc, seomap, salaryworth, bannersize });
 

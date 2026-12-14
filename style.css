@@ -951,11 +951,12 @@ select.inp{appearance:none;background-image:none;cursor:pointer}
 .chart-day{font-size:9px;color:var(--muted-2);font-family:var(--font-mono)}
 .plan-head{padding-top:26px}
 .plan-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:18px 0 22px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
-.pf-field{display:flex;flex-direction:column;gap:5px;flex:1 1 150px}
+.pf-field{display:flex;flex-direction:column;gap:5px;flex:1 1 150px;min-width:0}
 .pf-field span{font-size:11.5px;color:var(--muted)}
 .pf-field select,.pf-field input{
   background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;
   padding:9px 11px;font-size:13px;outline:none;color:var(--text);
+  width:100%;max-width:100%;min-width:0;
 }
 .pf-field select:focus,.pf-field input:focus{border-color:var(--line-strong)}
 .plan-sum{margin-bottom:20px}

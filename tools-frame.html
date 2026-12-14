@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداة — VoltHub</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="neo.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools-lab.css">
+<style>
+  html,body{margin:0;padding:0;background:#0c0819;color:#eae7f7;font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.65}
+  /* مهم: style.css بيحط min-height على body، وده بيخلي ارتفاع المحتوى = ارتفاع الفريم
+     فالشيت يقف عند أول قياس ومش بيتظبط. بنلغيها هنا عشان نقيس الارتفاع الحقيقي. */
+  html,body{height:auto!important;min-height:0!important}
+  body{padding:14px 14px 18px}
+  .boot{opacity:.7;font-size:.85rem;padding:16px 2px}
+  .boot.err{color:#ffb4b4}
+  .tool-body{max-width:none}
+  .tool-body > *:first-child{margin-top:0}
+</style>
+</head>
+<body>
+<div id="root"><div class="boot">بيفتح…</div></div>
+<script>
+(function () {
+  'use strict';
+  var params = new URLSearchParams(location.search);
+  var id = params.get('id') || '';
+  var chunk = params.get('c') || '';
+  var root = document.getElementById('root');
+
+  /* نقول للأب ارتفاع المحتوى الحقيقي، عشان الشيت ياخد قد الأداة بالظبط */
+  function reportH() {
+    try {
+      var b = document.body;
+      /* من غير documentElement.scrollHeight: الجذر بيرجع ارتفاع الفريم نفسه، فيقفل القياس على قيمة قديمة */
+      var h = Math.max(b.scrollHeight, Math.ceil(b.getBoundingClientRect().height));
+      if (h > 0) parent.postMessage({ vhFrame: 1, h: h }, '*');
+    } catch (e) {}
+  }
+  if (typeof ResizeObserver === 'function') {
+    try { new ResizeObserver(reportH).observe(document.body); } catch (e) {}
+  }
+  window.addEventListener('resize', reportH);
+  setTimeout(reportH, 150); setTimeout(reportH, 600);
+  function fail(msg) { root.innerHTML = '<div class="boot err">' + msg + '</div>'; }
+  function load(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src; s.async = false;
+      s.onload = function () { res(true); };
+      s.onerror = function () { rej(new Error(src)); };
+      document.body.appendChild(s);
+    });
+  }
+  if (!id) { fail('مفيش أداة محددة.'); return; }
+
+  /* سجل مبدئي، عشان tools-files.js يسجّل نفسه عليه */
+  window.VOLTHUB_TOOLS = window.VOLTHUB_TOOLS || { meta: {}, mount: function () { return false; } };
+
+  var boot = chunk === 'extra'
+    ? load('tools-extra.js')
+    : chunk === 'files'
+      ? load('tools-files.js')
+      : load('tools.js').then(function () { return load('tools-lab.js'); });
+
+  boot.then(function () {
+    var T = window.VOLTHUB_TOOLS;
+    if (!T || !T.meta || !T.meta[id]) { fail('الأداة دي مش موجودة.'); return; }
+    document.title = (T.meta[id].title || 'أداة') + ' — VoltHub';
+    while (root.firstChild) root.removeChild(root.firstChild);
+    root.innerHTML = '<div class="tool-body"></div>';
+    var ok = false;
+    try { ok = T.mount(id, root.querySelector('.tool-body')); }
+    catch (e) { fail('الأداة وقعت وهي بتفتح: ' + (e && e.message ? e.message : e)); return; }
+    if (!ok) fail('مش قادر أفتح الأداة.');
+    setTimeout(reportH, 60); setTimeout(reportH, 400);
+  }).catch(function () {
+    fail('مش قادر أحمّل الأداة — اتأكد من النت وجرب تاني.');
+  });
+})();
+</script>
+</body>
+</html>

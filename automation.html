@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محاكي الأتمتة — VoltHub</title>
+<meta name="description" content="محاكي فلو تفاعلي: اسحب نودز على كانفس، وصّلهم، وشغّل الخطوات واحدة واحدة. محاكاة تعليمية بالكامل — مفيش أي طلب شبكة ولا مفاتيح API.">
+<link rel="icon" href="icons/favicon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* ============================================================
+   محاكي الأتمتة — VoltHub
+   ملف واحد: HTML + CSS + JS. مفيش أي مكتبة خارجية.
+   الأقسام: 1) المتغيرات والشل 2) البار 3) الأدوات 4) الكانفس
+            5) النودز والخطوط 6) لوحة الإعداد 7) السجل 8) الدروس
+            9) الموبايل 10) الفوتر
+   ============================================================ */
+
+/* ---------- 1) المتغيرات والشل ---------- */
+:root{
+  --bg:#06040f; --bg-2:#0b0826;
+  --panel:rgba(255,255,255,.055); --panel-2:rgba(255,255,255,.085); --panel-3:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.12); --line-strong:rgba(255,255,255,.22);
+  --accent:#00d4e8; --accent-2:#a78bfa; --purple:#7c3aed; --purple-2:#a78bfa;
+  --text:#f2f0ff; --muted:#b9b2dc; --muted-2:#8f86bd;
+  --ok:#4ade80; --warn:#fbbf24; --err:#f87171;
+  --radius:20px; --radius-sm:12px;
+  --font-ar:'Cairo','Noto Sans Arabic',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 30px 70px -34px rgba(0,0,0,.95);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh; color:var(--text); font-family:var(--font-ar); font-size:15px; line-height:1.7;
+  background:
+    radial-gradient(1100px 700px at 50% 108%, rgba(124,58,237,.42), transparent 62%),
+    radial-gradient(760px 520px at 88% 92%, rgba(0,212,232,.13), transparent 66%),
+    radial-gradient(900px 620px at 4% -8%, rgba(76,29,149,.38), transparent 62%),
+    linear-gradient(180deg,#070517 0%,#0b0826 42%,#150b33 76%,#1c0f42 100%);
+  background-repeat:no-repeat;
+  background-attachment:scroll;
+  background-color:#06040f;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+::selection{background:rgba(124,58,237,.45)}
+.wrap{max-width:1500px;margin:0 auto;padding:0 16px}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+
+/* ---------- 2) البار ---------- */
+.top{position:sticky;top:0;z-index:40;padding:12px 0 0}
+.topbar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:999px;background:rgba(10,7,26,.72);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px;letter-spacing:-.2px;flex-shrink:0}
+.bolt{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#8b5cf6,#5b21b6);box-shadow:0 6px 18px -6px rgba(124,58,237,.9)}
+.bolt svg{width:17px;height:17px;fill:#fff}
+.brand small{display:block;font-size:10px;font-weight:600;color:var(--muted-2);letter-spacing:1.4px;line-height:1}
+.top-spacer{flex:1}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:700;font-size:13.5px;transition:.16s;white-space:nowrap}
+.btn:hover{background:var(--panel-2);border-color:var(--line-strong);transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.primary{background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-color:transparent;box-shadow:0 10px 26px -12px rgba(124,58,237,.95)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.btn.danger{color:#fca5a5;border-color:rgba(248,113,113,.35)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ---------- 3) الأدوات ---------- */
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:9px 12px;border-radius:18px;background:rgba(10,7,26,.55);border:1px solid var(--line)}
+.bar .sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+.status{margin-inline-start:auto;display:flex;gap:12px;align-items:center;font-size:12.5px;color:var(--muted-2);font-weight:600}
+.status b{color:var(--text);font-variant-numeric:tabular-nums}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted-2);display:inline-block;margin-inline-end:5px}
+.dot.run{background:var(--warn);box-shadow:0 0 0 4px rgba(251,191,36,.16);animation:pulse 1s infinite}
+.dot.ok{background:var(--ok);box-shadow:0 0 0 4px rgba(74,222,128,.14)}
+@keyframes pulse{50%{opacity:.35}}
+
+/* ---------- 4) الكانفس ---------- */
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr) 288px;gap:12px;margin-top:12px;align-items:start}
+.layout>*{min-width:0}
+@media (max-width:1180px){.layout{grid-template-columns:200px minmax(0,1fr)}.inspector{display:none}}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px 9px;font-size:12px;font-weight:800;letter-spacing:.3px;color:var(--muted);border-bottom:1px solid var(--line)}
+.panel-title span.hint{font-weight:600;color:var(--muted-2);font-size:11px}
+
+/* لوحة النودز */
+.palette{padding-bottom:8px;position:sticky;top:96px;overflow:hidden}
+.palette-list{display:flex;flex-direction:column;gap:6px;padding:9px;min-width:0}
+.node-chip{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:grab;transition:.14s;text-align:start}
+.node-chip:hover{background:var(--panel-2);border-color:var(--line-strong);transform:translateX(-2px)}
+.node-chip:active{cursor:grabbing}
+.node-chip .ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex-shrink:0}
+.node-chip .ico svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.node-chip .nm{font-size:12.5px;font-weight:800;line-height:1.25}
+.node-chip .en{display:block;font-size:9.5px;font-weight:600;color:var(--muted-2);letter-spacing:.4px;font-family:var(--font-mono)}
+
+/* الكانفس */
+.canvas-wrap{position:relative;min-width:0;border-radius:var(--radius);border:1px solid var(--line);background:radial-gradient(1200px 500px at 50% 0%,rgba(124,58,237,.10),transparent 70%),rgba(8,6,20,.55);overflow:hidden}
+.canvas-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted-2);font-weight:700}
+.canvas-head .grow{flex:1}
+.canvas-scroll{overflow:auto;max-height:min(64vh,640px);direction:ltr}
+#stage{position:relative;width:100%;min-width:640px;height:480px;direction:ltr;touch-action:none;
+  background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1px);background-size:22px 22px}
+#stage.drop-hot{box-shadow:inset 0 0 0 2px rgba(124,58,237,.6)}
+#edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#edges path.wire{fill:none;stroke:rgba(167,139,250,.75);stroke-width:2.4;stroke-linecap:round;transition:stroke .15s}
+#edges path.wire.hit{stroke:var(--accent);filter:drop-shadow(0 0 6px rgba(0,212,232,.7))}
+#edges path.wire.dim{stroke:rgba(167,139,250,.22)}
+#edges path.temp{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:6 6;stroke-linecap:round}
+#edges .wire-hit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted-2);font-size:13px;pointer-events:none}
+.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+
+/* ---------- 5) النودز ---------- */
+.node{position:absolute;width:186px;border-radius:14px;border:1px solid var(--line-strong);background:linear-gradient(180deg,rgba(24,17,54,.98),rgba(13,10,34,.98));box-shadow:0 16px 34px -20px rgba(0,0,0,.95);cursor:grab;user-select:none;touch-action:none;transition:box-shadow .15s,border-color .15s,transform .12s}
+.node:active{cursor:grabbing}
+.node .nhead{display:flex;align-items:center;gap:8px;padding:8px 9px;border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
+.node .nhead .ico{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex-shrink:0}
+.node .nhead .ico svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.node .nhead .t{font-size:12px;font-weight:800;line-height:1.2;direction:rtl;text-align:start;flex:1;min-width:0}
+.node .nhead .t small{display:block;font-size:9px;color:var(--muted-2);font-weight:600;font-family:var(--font-mono);letter-spacing:.3px;direction:ltr;text-align:start}
+.node .nbody{padding:7px 9px 9px;font-size:11px;color:var(--muted);direction:rtl;text-align:start;line-height:1.5;min-height:20px;word-break:break-word}
+.node .nbody .kv{display:flex;justify-content:space-between;gap:6px;font-size:10.5px}
+.node .nbody .kv b{color:var(--text);font-weight:700;font-family:var(--font-mono);direction:ltr}
+.node.sel{border-color:var(--purple-2);box-shadow:0 0 0 2px rgba(167,139,250,.35),0 18px 40px -20px rgba(0,0,0,.95)}
+.node.active{border-color:var(--warn);box-shadow:0 0 0 2px rgba(251,191,36,.4),0 0 26px -6px rgba(251,191,36,.5)}
+.node.done{border-color:rgba(74,222,128,.55)}
+.node.failed{border-color:rgba(248,113,113,.7)}
+.node .port{position:absolute;width:13px;height:13px;border-radius:50%;background:#0b0826;border:2px solid var(--purple-2);top:50%;transform:translateY(-50%);cursor:crosshair}
+.node .port.in{inset-inline-start:-7px}
+.node .port.out{inset-inline-end:-7px}
+.node .port.out:hover,.node .port.hot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,212,232,.2)}
+.node .port .lbl{position:absolute;top:-19px;inset-inline-start:50%;transform:translateX(-50%);font-size:9px;font-weight:800;color:var(--muted-2);white-space:nowrap;direction:rtl}
+.node .del{position:absolute;top:-9px;inset-inline-end:-9px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line-strong);background:#150b33;color:#fca5a5;font-size:13px;line-height:1;display:none;place-items:center;cursor:pointer;padding:0}
+.node.sel .del{display:grid}
+
+/* ---------- 6) لوحة الإعداد ---------- */
+.inspector{position:sticky;top:96px;overflow:hidden}
+.insp-body{padding:10px 12px 13px;display:flex;flex-direction:column;gap:9px;max-height:min(66vh,640px);overflow:auto}
+.insp-empty{font-size:12px;color:var(--muted-2);text-align:center;padding:18px 6px;line-height:1.8}
+.field label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.32);font-size:12.5px;outline:none}
+.field textarea{min-height:58px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple-2);box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+.field .sub{font-size:10.5px;color:var(--muted-2);margin-top:3px;line-height:1.5}
+.insp-note{font-size:10.5px;color:var(--muted-2);border-top:1px dashed var(--line);padding-top:8px;line-height:1.6}
+
+/* ---------- 7) السجل ---------- */
+.log-wrap{margin-top:12px;overflow:hidden}
+.log-body{max-height:300px;overflow:auto;padding:8px 10px 12px;display:flex;flex-direction:column;gap:6px}
+.log-empty{font-size:12.5px;color:var(--muted-2);padding:14px 6px;text-align:center}
+.log-item{display:flex;gap:9px;align-items:flex-start;padding:7px 9px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:12px;animation:slideIn .18s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(4px)}}
+.log-item .n{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:800;background:rgba(167,139,250,.18);color:var(--purple-2);flex-shrink:0;font-family:var(--font-mono)}
+.log-item .txt{flex:1;min-width:0}
+.log-item .txt b{display:block;font-size:12px;font-weight:800;margin-bottom:1px}
+.log-item .txt span{color:var(--muted);font-size:11.5px;line-height:1.55;display:block}
+.log-item .txt code{font-family:var(--font-mono);font-size:10.5px;direction:ltr;display:inline-block;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:#c7f9ff;margin-top:3px;word-break:break-all}
+.log-item.ok .n{background:rgba(74,222,128,.16);color:var(--ok)}
+.log-item.warn .n{background:rgba(251,191,36,.16);color:var(--warn)}
+.log-item.err .n{background:rgba(248,113,113,.18);color:var(--err)}
+.log-item.skip{opacity:.72}
+
+/* ---------- 8) الدروس ---------- */
+.drawer-mask{position:fixed;inset:0;background:rgba(3,2,10,.66);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:.2s}
+.drawer-mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(560px,94vw);z-index:90;background:linear-gradient(180deg,#0d0a26,#0a0719);border-inline-end:1px solid var(--line-strong);transform:translateX(-102%);transition:transform .26s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+[dir=rtl] .drawer{transform:translateX(102%)}
+.drawer.on{transform:none!important}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:16px;margin:0;font-weight:900}
+.drawer-head .x{margin-inline-start:auto}
+.drawer-body{overflow:auto;padding:12px 14px 24px;display:flex;flex-direction:column;gap:10px}
+.lesson{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);overflow:hidden}
+.lesson summary{cursor:pointer;padding:11px 13px;display:flex;align-items:center;gap:9px;list-style:none;font-weight:800;font-size:13.5px}
+.lesson summary::-webkit-details-marker{display:none}
+.lesson summary .lv{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(124,58,237,.24);color:#d8ccff;border:1px solid rgba(167,139,250,.3);white-space:nowrap}
+.lesson summary .idx{width:22px;height:22px;border-radius:7px;background:rgba(0,212,232,.14);color:var(--accent);display:grid;place-items:center;font-size:11px;font-family:var(--font-mono);flex-shrink:0}
+.lesson[open] summary{border-bottom:1px solid var(--line)}
+.lesson .lc{padding:11px 13px 14px}
+.lesson .goal{font-size:12px;color:var(--muted);margin:0 0 9px;line-height:1.7}
+.lesson ol{margin:0;padding-inline-start:20px;font-size:12.5px;color:var(--text);line-height:1.85}
+.lesson ol li{margin-bottom:3px}
+.lesson .sol{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+.lesson .sol h4{margin:0 0 4px;font-size:11.5px;color:var(--accent);font-weight:800}
+.lesson .sol p{margin:0 0 8px;font-size:12px;color:var(--muted);line-height:1.7}
+.lesson .sol code{font-family:var(--font-mono);font-size:10.5px;direction:ltr;display:inline-block;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:#c7f9ff}
+.lesson .load{margin-top:9px}
+
+/* مودال الحفظ */
+.modal-mask{position:fixed;inset:0;background:rgba(3,2,10,.7);backdrop-filter:blur(4px);z-index:95;display:none;place-items:center;padding:18px}
+.modal-mask.on{display:grid}
+.modal{width:min(460px,96vw);border-radius:18px;background:linear-gradient(180deg,#100c2b,#0a0719);border:1px solid var(--line-strong);box-shadow:var(--shadow);overflow:hidden}
+.modal-head{display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:900;font-size:14px}
+.modal-head .x{margin-inline-start:auto}
+.modal-body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto}
+.save-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.03);font-size:12.5px}
+.save-row .nm{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.save-row .dt{font-size:10.5px;color:var(--muted-2);font-family:var(--font-mono);direction:ltr}
+.save-row .mini{padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:11px;font-weight:800}
+.save-row .mini.del{color:#fca5a5}
+
+/* ---------- 10) الفوتر ---------- */
+.foot{margin:16px 0 26px;padding:13px 16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:11.5px;color:var(--muted-2);line-height:1.7}
+.foot .grow{flex:1}
+.foot b{color:var(--muted)}
+.foot .credit{font-weight:700;color:var(--muted)}
+.sim-note{display:flex;gap:7px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.28);font-size:11.5px;color:#fde8b8;line-height:1.7;margin-top:10px}
+.sim-note svg{width:15px;height:15px;flex-shrink:0;margin-top:2px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+/* ---------- 9) الموبايل ---------- */
+@media (max-width:900px){
+  .wrap{padding:0 10px}
+  .topbar{padding:8px 10px;border-radius:16px}
+  .brand{font-size:15px}
+  .brand small{display:none}
+  .top-actions .btn span.tx{display:none}
+  .top-actions .btn{padding:9px 11px}
+  .bar{padding:8px;gap:6px;border-radius:14px}
+  .bar .btn{padding:8px 11px;font-size:12.5px}
+  .bar .sep{display:none}
+  .status{width:100%;justify-content:space-between;font-size:11.5px;margin-top:2px}
+  .layout{grid-template-columns:1fr;gap:10px}
+  .palette{position:static;order:2}
+  .palette-list{flex-direction:row;overflow-x:auto;padding:8px;gap:7px;scrollbar-width:thin}
+  .node-chip{flex:0 0 auto;padding:7px 10px;border-radius:999px}
+  .node-chip .en{display:none}
+  .node-chip .nm{font-size:12px;white-space:nowrap}
+  .canvas-wrap{order:1}
+  .canvas-scroll{max-height:none}
+  #stage{height:430px;min-width:560px}
+  .node{width:158px}
+  .node .nhead .t{font-size:11px}
+  .inspector{display:none;order:3;position:static}
+  .inspector.on{display:block}
+  .log-wrap{order:4}
+  .log-body{max-height:340px}
+  .drawer{width:100vw}
+  .foot{flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media (max-width:420px){
+  #stage{height:400px;min-width:520px}
+  .node{width:148px}
+  .btn{padding:8px 10px;font-size:12px}
+  .bar .btn{padding:7px 9px;font-size:12px;gap:5px}
+  .bar .btn svg{width:14px;height:14px}
+  .status b{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="https://volt-hub-tau.vercel.app/#/f/automation" title="رجوع لمجال الأتمتة في VoltHub">
+      <span class="bolt"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6l-1.5 8L20 9.5h-6.5z"/></svg></span>
+      <span>محاكي الأتمتة<small>VOLTHUB · AUTOMATION LAB</small></span>
+    </a>
+    <div class="top-spacer"></div>
+    <div class="top-actions">
+      <button class="btn ghost" id="btnLessons" title="الدروس الستة">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>
+        <span class="tx">الدروس</span>
+      </button>
+      <button class="btn ghost" id="btnSave" title="حفظ الفلو">
+        <svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h7V4M8 20v-6h8v6"/></svg>
+        <span class="tx">حفظ</span>
+      </button>
+      <button class="btn ghost" id="btnLoad" title="تحميل فلو محفوظ">
+        <svg viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v10H4z"/><path d="M12 12v5M9.5 14.5 12 12l2.5 2.5"/></svg>
+        <span class="tx">تحميل</span>
+      </button>
+      <a class="btn ghost" href="https://volt-hub-tau.vercel.app/#/f/automation" title="رجوع للمجال">
+        <svg viewBox="0 0 24 24"><path d="M14 6l6 6-6 6M20 12H4"/></svg>
+        <span class="tx">المجال</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="bar">
+    <button class="btn primary" id="btnRun">
+      <svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5z"/></svg> تشغيل
+    </button>
+    <button class="btn" id="btnStep" title="نفّذ نود واحدة">
+      <svg viewBox="0 0 24 24"><path d="M6 4.5 15 12 6 19.5z"/><path d="M18 4.5v15"/></svg> خطوة
+    </button>
+    <button class="btn danger" id="btnStop" disabled>
+      <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.6"/></svg> إيقاف
+    </button>
+    <span class="sep"></span>
+    <button class="btn" id="btnClear" title="امسح الكانفس">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg> مسح
+    </button>
+    <button class="btn ghost" id="btnClearLog" title="امسح السجل">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg> مسح السجل
+    </button>
+    <button class="btn ghost" id="btnAuto" title="ترتيب النودز تلقائيًا">
+      <svg viewBox="0 0 24 24"><path d="M4 6h7M4 12h13M4 18h9"/><path d="M17 3v6M14 6h6"/></svg> ترتيب
+    </button>
+    <div class="status">
+      <span><span class="dot" id="runDot"></span><span id="runState">جاهز</span></span>
+      <span>نودز <b id="stNodes">0</b></span>
+      <span>خطوط <b id="stEdges">0</b></span>
+      <span>خطوات <b id="stSteps">0</b></span>
+    </div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div class="layout">
+
+    <!-- لوحة النودز -->
+    <aside class="palette glass">
+      <div class="panel-title">النودز <span class="hint">اسحب للكانفس</span></div>
+      <div class="palette-list" id="palette"></div>
+    </aside>
+
+    <!-- الكانفس -->
+    <section class="canvas-wrap">
+      <div class="canvas-head">
+        <span>الكانفس</span>
+        <span class="grow"></span>
+        <span>اسحب من دايرة الخروج (●) للنود اللي بعدها · الكانفس بيتسحب بالعرض</span>
+      </div>
+      <div class="canvas-scroll">
+        <div id="stage">
+          <svg id="edges" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0.6 L9 5 L0 9.4 z" fill="rgba(167,139,250,.9)"></path>
+              </marker>
+              <marker id="arrowHit" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0.6 L9 5 L0 9.4 z" fill="#00d4e8"></path>
+              </marker>
+            </defs>
+            <g id="edgeLayer"></g>
+            <path id="tempWire" class="temp" style="display:none"></path>
+          </svg>
+          <div class="empty" id="emptyHint">
+            <div><b>الكانفس فاضي</b>ابدأ بسحب «Form Trigger» من اللوحة، وبعدها وصّل رسالة. أو افتح الدروس وجرّب حل جاهز.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- لوحة الإعداد -->
+    <aside class="inspector glass">
+      <div class="panel-title">إعداد النود <span class="hint" id="inspType">—</span></div>
+      <div class="insp-body" id="inspector">
+        <div class="insp-empty">اختار نود من الكانفس عشان تعدّل إعداداتها.<br>الإعدادات دي محاكاة بس — مفيش اتصال حقيقي بأي خدمة.</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- السجل -->
+  <section class="log-wrap glass">
+    <div class="panel-title">سجل التنفيذ <span class="hint" id="logHint">لسه مفيش تشغيل</span></div>
+    <div class="log-body" id="log"><div class="log-empty">اضغط «تشغيل» أو «خطوة» عشان تشوف كل نود عملت إيه بالترتيب.</div></div>
+  </section>
+
+  <div class="sim-note">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+    <div><b>محاكاة تعليمية بالكامل:</b> مفيش أي طلب شبكة حقيقي، ولا مفاتيح API، ولا اتصال بأي خدمة. الأرقام والردود اللي بتظهر في السجل أمثلة للتوضيح بس.</div>
+  </div>
+
+  <footer class="foot">
+    <div class="grow">
+      <b>محاكي الأتمتة — VoltHub.</b> اتبنى من الأول بتصميم عمرو عيسى. الفكرة العامة (سحب نودز + تشغيل محاكاة) مستوحاة من أدوات الأتمتة التعليمية، وكل الكود والتصميم والنصوص هنا من VoltHub.
+    </div>
+    <div class="credit">Design by A. Essam · volt-hub-tau.vercel.app</div>
+  </footer>
+</div>
+
+<!-- الدروس -->
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>الدروس الستة</h2>
+    <span class="hint" style="font-size:11px;color:var(--muted-2)">من الصفر لآخر مستوى</span>
+    <button class="btn ghost x" id="btnCloseDrawer" title="قفل">✕</button>
+  </div>
+  <div class="drawer-body" id="lessonList"></div>
+</aside>
+
+<!-- مودال الحفظ -->
+<div class="modal-mask" id="saveMask">
+  <div class="modal">
+    <div class="modal-head">الفلوات المحفوظة <button class="btn ghost x" id="btnCloseSave" title="قفل">✕</button></div>
+    <div class="modal-body" id="saveList"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   محاكي الأتمتة — JavaScript
+   الأقسام: A) أدوات صغيرة + أنواع النودز  B) الحالة والتخزين
+            C) الرسم والسحب والتوصيل  D) لوحة الإعداد
+            E) محرك التشغيل والسجل  F) الدروس  G) الحفظ  H) التشغيل
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- A) أدوات صغيرة ---------- */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const el = (tag, cls, html) => { const d = document.createElement(tag); if (cls) d.className = cls; if (html != null) d.innerHTML = html; return d; };
+  const uid = () => 'n' + Math.random().toString(36).slice(2, 8);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const ICONS = {
+    form: '<path d="M5 3.5h14v17H5z"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    set: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/>',
+    filter: '<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',
+    loop: '<path d="M4 9a5 5 0 0 1 5-5h6a5 5 0 0 1 0 10H9a5 5 0 0 0 0 10h6"/><path d="M17 3.5 20 6l-3 2.5"/>',
+    delay: '<path d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z"/><path d="M12 7v5l3 2"/>',
+    http: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>',
+    sheet: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M10 4v16"/>',
+    ai: '<path d="M12 3.5 13.8 8.7 19 10.5 13.8 12.3 12 17.5 10.2 12.3 5 10.5 10.2 8.7z"/><path d="M18 17v3.5M16.2 18.7h3.6"/>',
+    msg: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>'
+  };
+  const ico = (k, color) => '<span class="ico" style="background:' + color + '22;color:' + color + '"><svg viewBox="0 0 24 24">' + (ICONS[k] || '') + '</svg></span>';
+
+  /* أنواع النودز العشرة */
+  const TYPES = {
+    form: {
+      ar: 'Form Trigger', short: 'فورم', en: 'form trigger', icon: 'form', color: '#00d4e8', trigger: true,
+      fields: [
+        { k: 'form', label: 'اسم الفورم', type: 'text', def: 'طلب خدمة' },
+        { k: 'name', label: 'اسم اللي بعت (بيانات التجربة)', type: 'text', def: 'سارة أحمد' },
+        { k: 'budget', label: 'الميزانية في الفورم (جنيه)', type: 'number', def: 8500 }
+      ],
+      sum: n => 'فورم: ' + n.data.form,
+      sim: (n, c) => {
+        c.data.name = n.data.name; c.data.budget = +n.data.budget || 0; c.data.email = 'sara@example.com'; c.data.source = 'form';
+        return { msg: 'وصل رد جديد من «' + n.data.form + '» — الاسم: ' + n.data.name + '، الميزانية: ' + c.data.budget + ' جنيه', out: c.data };
+      }
+    },
+    schedule: {
+      ar: 'Schedule', short: 'جدولة', en: 'schedule', icon: 'clock', color: '#22d3ee', trigger: true,
+      fields: [
+        { k: 'cron', label: 'التوقيت (cron)', type: 'text', def: '0 9 * * *' },
+        { k: 'note', label: 'بيشتغل إمتى؟', type: 'text', def: 'كل يوم ٩ الصبح' }
+      ],
+      sum: n => n.data.note + ' · ' + n.data.cron,
+      sim: (n, c) => {
+        c.data.date = '2026-12-14'; c.data.count = 3;
+        return { msg: 'الجدولة اشتغلت (' + n.data.cron + ') — ' + n.data.note + ' · التاريخ: ' + c.data.date, out: c.data };
+      }
+    },
+    set: {
+      ar: 'Set fields', short: 'حقول', en: 'set fields', icon: 'set', color: '#a78bfa',
+      fields: [
+        { k: 'field', label: 'اسم الحقل الجديد', type: 'text', def: 'status' },
+        { k: 'value', label: 'القيمة', type: 'text', def: 'new' }
+      ],
+      sum: n => n.data.field + ' = ' + n.data.value,
+      sim: (n, c) => { c.data[n.data.field] = n.data.value; return { msg: 'اتضاف الحقل: ' + n.data.field + ' = «' + n.data.value + '»', out: c.data }; }
+    },
+    filter: {
+      ar: 'Filter / IF', short: 'شرط', en: 'filter / if', icon: 'filter', color: '#fbbf24', branches: ['true', 'false'],
+      fields: [
+        { k: 'field', label: 'الحقل اللي بتقارنه', type: 'text', def: 'budget' },
+        { k: 'op', label: 'المقارنة', type: 'select', def: '>', options: ['>', '>=', '<', '=', '!='] },
+        { k: 'value', label: 'القيمة', type: 'number', def: 5000 }
+      ],
+      sum: n => n.data.field + ' ' + n.data.op + ' ' + n.data.value,
+      sim: (n, c) => {
+        const v = Number(c.data[n.data.field] || 0), t = Number(n.data.value || 0);
+        const ok = n.data.op === '>' ? v > t : n.data.op === '>=' ? v >= t : n.data.op === '<' ? v < t : n.data.op === '!=' ? v !== t : v === t;
+        c.branch = ok ? 'true' : 'false';
+        return { msg: 'الشرط (' + n.data.field + ' ' + n.data.op + ' ' + n.data.value + '): ' + v + ' ' + n.data.op + ' ' + n.data.value + ' → ' + (ok ? 'نعم، كمّل' : 'لا، الفلو بيقف هنا'), out: c.data, status: ok ? 'ok' : 'skip' };
+      }
+    },
+    loop: {
+      ar: 'Loop', short: 'تكرار', en: 'loop', icon: 'loop', color: '#60a5fa',
+      fields: [
+        { k: 'items', label: 'عدد التكرارات', type: 'number', def: 3 },
+        { k: 'label', label: 'بتكرر إيه؟', type: 'text', def: 'كل عميل في القائمة' }
+      ],
+      sum: n => n.data.items + ' × ' + n.data.label,
+      sim: (n, c) => { const k = +n.data.items || 1; c.data.loopCount = k; return { msg: 'التكرار اشتغل ' + k + ' مرات — ' + n.data.label + ' (المحاكي بينفّذ أول لفة ويعدّ الباقي)', out: c.data }; }
+    },
+    delay: {
+      ar: 'Delay', short: 'انتظار', en: 'delay', icon: 'delay', color: '#94a3b8',
+      fields: [
+        { k: 'sec', label: 'مدة الانتظار (ثانية)', type: 'number', def: 30 }
+      ],
+      sum: n => 'انتظار ' + n.data.sec + ' ثانية',
+      sim: n => ({ msg: 'الانتظار اتحسب: ' + n.data.sec + ' ثانية (محاكاة — مفيش انتظار حقيقي)', out: {} })
+    },
+    http: {
+      ar: 'HTTP Request', short: 'طلب', en: 'http request', icon: 'http', color: '#34d399',
+      fields: [
+        { k: 'method', label: 'الطريقة', type: 'select', def: 'GET', options: ['GET', 'POST', 'PUT', 'DELETE'] },
+        { k: 'url', label: 'اللينك (محاكاة)', type: 'text', def: 'https://api.example.com/orders' }
+      ],
+      sum: n => n.data.method + ' ' + n.data.url.replace(/^https?:\/\//, ''),
+      sim: n => ({ msg: 'الطلب اتبعت (محاكاة): ' + n.data.method + ' ' + n.data.url + ' → 200 OK · 3 عناصر راجعة', out: { status: 200, items: 3 } })
+    },
+    sheet: {
+      ar: 'Sheet', short: 'شيت', en: 'google sheet', icon: 'sheet', color: '#4ade80',
+      fields: [
+        { k: 'name', label: 'اسم الشيت', type: 'text', def: 'Leads 2026' },
+        { k: 'tab', label: 'الصفحة', type: 'text', def: 'Sheet1' }
+      ],
+      sum: n => n.data.name + ' / ' + n.data.tab,
+      sim: n => ({ msg: 'اتضاف صف جديد في «' + n.data.name + '» صفحة ' + n.data.tab + ' (محاكاة)', out: { appended: 1 } })
+    },
+    ai: {
+      ar: 'AI', short: 'ذكاء', en: 'ai step', icon: 'ai', color: '#f472b6',
+      fields: [
+        { k: 'prompt', label: 'الطلب (prompt)', type: 'textarea', def: 'لخّص بيانات الطلب في سطرين' },
+        { k: 'model', label: 'الموديل', type: 'select', def: 'gemini-flash', options: ['gemini-flash', 'gpt-4o-mini', 'claude-haiku'] }
+      ],
+      sum: n => n.data.model + ' · ' + n.data.prompt.slice(0, 26),
+      sim: n => ({ msg: 'الذكاء الاصطناعي رد (محاكاة): «طلب من ' + (n.data.prompt ? 'عميل جديد' : '') + ' بميزانية متوسطة — الأولوية: متابعة خلال ٢٤ ساعة»', out: { summary: 'طلب جديد بميزانية متوسطة' } })
+    },
+    message: {
+      ar: 'Message', short: 'رسالة', en: 'message', icon: 'msg', color: '#fb923c',
+      fields: [
+        { k: 'channel', label: 'القناة', type: 'select', def: 'WhatsApp', options: ['WhatsApp', 'Email', 'Slack', 'Telegram'] },
+        { k: 'to', label: 'لمين', type: 'text', def: 'العميل' },
+        { k: 'text', label: 'نص الرسالة', type: 'textarea', def: 'أهلًا، وصلنا طلبك وهنرد عليك خلال يوم.' }
+      ],
+      sum: n => n.data.channel + ' → ' + n.data.to,
+      sim: n => ({ msg: 'الرسالة اتبعتت (محاكاة) على ' + n.data.channel + ' لـ ' + n.data.to + ': «' + n.data.text.slice(0, 60) + '»', out: { sent: true } })
+    }
+  };
+  const TYPE_KEYS = Object.keys(TYPES);
+
+  /* ---------- B) الحالة والتخزين ---------- */
+  const KEY_CUR = 'vh_automation_current_v1';
+  const KEY_SAVED = 'vh_automation_saved_v1';
+  const NODE_W = 186;
+
+  const S = {
+    nodes: [], edges: [], sel: null, stepNo: 0,
+    run: { active: false, queue: [], current: null, cancelled: false, timer: null, ctx: null, done: {} }
+  };
+  const stage = $('#stage'), edgeLayer = $('#edgeLayer'), tempWire = $('#tempWire');
+
+  function defaultData(type) {
+    const d = {};
+    (TYPES[type].fields || []).forEach(f => { d[f.k] = f.def; });
+    return d;
+  }
+  function makeNode(type, x, y, data) {
+    return { id: uid(), type: type, x: Math.round(x), y: Math.round(y), data: Object.assign(defaultData(type), data || {}) };
+  }
+  function snapshot() {
+    return { nodes: S.nodes.map(n => ({ id: n.id, type: n.type, x: n.x, y: n.y, data: n.data })), edges: S.edges.map(e => ({ id: e.id, from: e.from, to: e.to, port: e.port })) };
+  }
+  function loadSnapshot(snap, silent) {
+    S.nodes = (snap.nodes || []).map(n => ({ id: n.id || uid(), type: TYPES[n.type] ? n.type : 'set', x: +n.x || 40, y: +n.y || 40, data: Object.assign(defaultData(TYPES[n.type] ? n.type : 'set'), n.data || {}) }));
+    const ids = {}; S.nodes.forEach(n => ids[n.id] = 1);
+    S.edges = (snap.edges || []).filter(e => ids[e.from] && ids[e.to]).map(e => ({ id: e.id || uid(), from: e.from, to: e.to, port: e.port || '' }));
+    S.sel = null; S.stepNo = 0; resetRun();
+    renderAll();
+    if (!silent) saveCurrent();
+  }
+  function saveCurrent() { try { localStorage.setItem(KEY_CUR, JSON.stringify(snapshot())); } catch (e) {} }
+  function readCurrent() { try { return JSON.parse(localStorage.getItem(KEY_CUR) || 'null'); } catch (e) { return null; } }
+  function readSaved() { try { return JSON.parse(localStorage.getItem(KEY_SAVED) || '{}'); } catch (e) { return {}; } }
+  function writeSaved(o) { try { localStorage.setItem(KEY_SAVED, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------- C) الرسم والسحب والتوصيل ---------- */
+  function nodeEl(n) { return stage.querySelector('.node[data-id="' + n.id + '"]'); }
+
+  function renderAll() {
+    renderNodes(); drawEdges(); renderInspector(); updateStats(); saveCurrent();
+  }
+
+  function renderNodes() {
+    $$('.node', stage).forEach(x => x.remove());
+    S.nodes.forEach(n => stage.appendChild(buildNode(n)));
+    $('#emptyHint').style.display = S.nodes.length ? 'none' : 'grid';
+    drawEdges();
+  }
+
+  function buildNode(n) {
+    const t = TYPES[n.type];
+    const d = el('div', 'node' + (S.sel === n.id ? ' sel' : ''));
+    d.dataset.id = n.id; d.dataset.type = n.type;
+    d.style.left = n.x + 'px'; d.style.top = n.y + 'px';
+    d.innerHTML =
+      '<div class="nhead">' + ico(t.icon, t.color) +
+      '<div class="t">' + esc(t.ar) + '<small>' + esc(t.en) + '</small></div></div>' +
+      '<div class="nbody"><div class="kv"><span>' + esc(t.sum(n)) + '</span></div></div>' +
+      '<span class="port in" data-port="in" title="مدخل"></span>' +
+      '<button class="del" title="امسح النود">✕</button>';
+
+    const outs = t.branches ? t.branches : [''];
+    outs.forEach((b, i) => {
+      const p = el('span', 'port out');
+      p.dataset.port = b || 'out';
+      if (outs.length > 1) { p.style.top = (i === 0 ? 34 : 66) + '%'; p.innerHTML = '<span class="lbl">' + (b === 'true' ? 'نعم' : 'لا') + '</span>'; }
+      p.title = 'اسحب من هنا للنود اللي بعدها';
+      d.appendChild(p);
+    });
+
+    d.addEventListener('pointerdown', onNodeDown);
+    d.querySelector('.del').addEventListener('click', ev => { ev.stopPropagation(); removeNode(n.id); });
+    return d;
+  }
+
+  function portPos(n, kind, port) {
+    const e = nodeEl(n); const h = e ? e.offsetHeight : 92;
+    const t = TYPES[n.type];
+    let dy = h / 2;
+    if (kind === 'out' && t.branches) dy = h * (port === 'false' ? 0.66 : 0.34);
+    return kind === 'out' ? { x: n.x + NODE_W, y: n.y + dy } : { x: n.x, y: n.y + dy };
+  }
+
+  function drawEdges() {
+    edgeLayer.innerHTML = '';
+    S.edges.forEach(ed => {
+      const a = S.nodes.find(n => n.id === ed.from), b = S.nodes.find(n => n.id === ed.to);
+      if (!a || !b) return;
+      const p1 = portPos(a, 'out', ed.port), p2 = portPos(b, 'in');
+      const dx = Math.max(50, Math.abs(p2.x - p1.x) * 0.45);
+      const d = 'M' + p1.x + ' ' + p1.y + ' C' + (p1.x + dx) + ' ' + p1.y + ' ' + (p2.x - dx) + ' ' + p2.y + ' ' + p2.x + ' ' + p2.y;
+      const hit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      hit.setAttribute('d', d); hit.setAttribute('class', 'wire-hit');
+      hit.addEventListener('click', ev => { ev.stopPropagation(); removeEdge(ed.id); });
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', d); p.setAttribute('class', 'wire'); p.setAttribute('marker-end', 'url(#arrow)');
+      p.dataset.edge = ed.id;
+      hit.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'title')).textContent = 'اضغط عشان تمسح الوصلة';
+      edgeLayer.appendChild(p); edgeLayer.appendChild(hit);
+    });
+    updateStats();
+  }
+
+  function updateStats() {
+    $('#stNodes').textContent = S.nodes.length;
+    $('#stEdges').textContent = S.edges.length;
+    $('#stSteps').textContent = S.stepNo;
+  }
+
+  function selectNode(id) {
+    S.sel = id;
+    $$('.node', stage).forEach(e => e.classList.toggle('sel', e.dataset.id === id));
+    renderInspector();
+    const insp = $('.inspector');
+    if (insp) { if (id && window.innerWidth <= 900) insp.classList.add('on'); else if (!id) insp.classList.remove('on'); }
+  }
+
+  function addNode(type, x, y) {
+    const n = makeNode(type, clamp(x, 8, Math.max(8, stage.clientWidth - NODE_W - 12)), clamp(y, 8, stage.clientHeight - 110));
+    S.nodes.push(n); stage.appendChild(buildNode(n));
+    $('#emptyHint').style.display = 'none';
+    selectNode(n.id); drawEdges(); updateStats(); saveCurrent();
+    return n;
+  }
+
+  function removeNode(id) {
+    S.nodes = S.nodes.filter(n => n.id !== id);
+    S.edges = S.edges.filter(e => e.from !== id && e.to !== id);
+    if (S.sel === id) S.sel = null;
+    renderAll();
+  }
+  function removeEdge(id) { S.edges = S.edges.filter(e => e.id !== id); drawEdges(); saveCurrent(); }
+
+  /* سحب النود */
+  let drag = null;
+  function onNodeDown(ev) {
+    if (ev.target.closest('.port') || ev.target.closest('.del')) return;
+    const node = ev.currentTarget; const id = node.dataset.id;
+    const n = S.nodes.find(x => x.id === id); if (!n) return;
+    selectNode(id);
+    const r = stage.getBoundingClientRect();
+    drag = { id: id, dx: ev.clientX - r.left - n.x, dy: ev.clientY - r.top - n.y, moved: false };
+    node.setPointerCapture(ev.pointerId);
+    node.addEventListener('pointermove', onNodeMove);
+    node.addEventListener('pointerup', onNodeUp);
+    node.addEventListener('pointercancel', onNodeUp);
+    ev.preventDefault();
+  }
+  function onNodeMove(ev) {
+    if (!drag) return;
+    const n = S.nodes.find(x => x.id === drag.id); if (!n) return;
+    const r = stage.getBoundingClientRect();
+    n.x = Math.round(clamp(ev.clientX - r.left - drag.dx, 0, stage.clientWidth - NODE_W));
+    n.y = Math.round(clamp(ev.clientY - r.top - drag.dy, 0, stage.clientHeight - 70));
+    drag.moved = true;
+    const e = nodeEl(n); if (e) { e.style.left = n.x + 'px'; e.style.top = n.y + 'px'; }
+    drawEdges();
+  }
+  function onNodeUp(ev) {
+    const node = ev.currentTarget;
+    node.removeEventListener('pointermove', onNodeMove);
+    node.removeEventListener('pointerup', onNodeUp);
+    node.removeEventListener('pointercancel', onNodeUp);
+    if (drag && drag.moved) saveCurrent();
+    drag = null;
+  }
+
+  /* التوصيل من بورت الخروج */
+  let wire = null;
+  stage.addEventListener('pointerdown', ev => {
+    const p = ev.target.closest('.port.out'); if (!p) return;
+    ev.preventDefault(); ev.stopPropagation();
+    const node = p.closest('.node'); const from = S.nodes.find(n => n.id === node.dataset.id);
+    if (!from) return;
+    const r = stage.getBoundingClientRect();
+    const a = portPos(from, 'out', p.dataset.port);
+    wire = { from: from.id, port: p.dataset.port, x1: a.x, y1: a.y };
+    p.classList.add('hot');
+    tempWire.style.display = 'block';
+    updateTempWire(ev.clientX - r.left, ev.clientY - r.top);
+    stage.setPointerCapture(ev.pointerId);
+  });
+  stage.addEventListener('pointermove', ev => {
+    if (!wire) return;
+    const r = stage.getBoundingClientRect();
+    updateTempWire(ev.clientX - r.left, ev.clientY - r.top);
+  });
+  stage.addEventListener('pointerup', ev => {
+    if (!wire) return;
+    const r = stage.getBoundingClientRect();
+    tempWire.style.display = 'none';
+    $$('.port.hot', stage).forEach(p => p.classList.remove('hot'));
+    const under = document.elementFromPoint(ev.clientX, ev.clientY);
+    const targetEl = under && under.closest ? under.closest('.node') : null;
+    if (targetEl && targetEl.dataset.id !== wire.from) {
+      const exists = S.edges.some(e => e.from === wire.from && e.to === targetEl.dataset.id && e.port === wire.port);
+      if (!exists) { S.edges.push({ id: uid(), from: wire.from, to: targetEl.dataset.id, port: wire.port }); }
+    }
+    wire = null; drawEdges(); saveCurrent();
+  });
+  function updateTempWire(x, y) {
+    const dx = Math.max(40, Math.abs(x - wire.x1) * 0.45);
+    tempWire.setAttribute('d', 'M' + wire.x1 + ' ' + wire.y1 + ' C' + (wire.x1 + dx) + ' ' + wire.y1 + ' ' + (x - dx) + ' ' + y + ' ' + x + ' ' + y);
+  }
+
+  /* لوحة النودز */
+  function renderPalette() {
+    const box = $('#palette'); box.innerHTML = '';
+    TYPE_KEYS.forEach(k => {
+      const t = TYPES[k];
+      const c = el('div', 'node-chip');
+      c.draggable = true; c.dataset.type = k;
+      c.innerHTML = ico(t.icon, t.color) + '<div class="nm">' + esc(t.ar) + '<span class="en">' + esc(t.en) + '</span></div>';
+      c.addEventListener('dragstart', ev => { ev.dataTransfer.setData('text/plain', k); ev.dataTransfer.effectAllowed = 'copy'; });
+      c.addEventListener('click', () => addNode(k, 30 + (S.nodes.length % 3) * 40, 30 + (S.nodes.length % 5) * 70));
+      box.appendChild(c);
+    });
+  }
+  stage.addEventListener('dragover', ev => { ev.preventDefault(); stage.classList.add('drop-hot'); });
+  stage.addEventListener('dragleave', () => stage.classList.remove('drop-hot'));
+  stage.addEventListener('drop', ev => {
+    ev.preventDefault(); stage.classList.remove('drop-hot');
+    const k = ev.dataTransfer.getData('text/plain');
+    if (!TYPES[k]) return;
+    const r = stage.getBoundingClientRect();
+    addNode(k, ev.clientX - r.left - NODE_W / 2, ev.clientY - r.top - 40);
+  });
+
+  /* ---------- D) لوحة الإعداد ---------- */
+  function renderInspector() {
+    const box = $('#inspector'); const n = S.nodes.find(x => x.id === S.sel);
+    $('#inspType').textContent = n ? TYPES[n.type].en : '—';
+    if (!n) {
+      box.innerHTML = '<div class="insp-empty">اختار نود من الكانفس عشان تعدّل إعداداتها.<br>الإعدادات دي محاكاة بس — مفيش اتصال حقيقي بأي خدمة.</div>';
+      return;
+    }
+    const t = TYPES[n.type];
+    box.innerHTML = '';
+    const head = el('div', 'field');
+    head.innerHTML = '<label>النوع</label><div style="font-size:12.5px;font-weight:800">' + esc(t.ar) + ' <span style="color:var(--muted-2);font-weight:600">· ' + esc(t.en) + '</span></div>';
+    box.appendChild(head);
+    (t.fields || []).forEach(f => {
+      const w = el('div', 'field');
+      let inp;
+      if (f.type === 'select') {
+        inp = el('select');
+        (f.options || []).forEach(o => { const op = el('option', null, esc(o)); op.value = o; inp.appendChild(op); });
+        inp.value = n.data[f.k];
+      } else if (f.type === 'textarea') {
+        inp = el('textarea'); inp.value = n.data[f.k];
+      } else {
+        inp = el('input'); inp.type = f.type === 'number' ? 'number' : 'text'; inp.value = n.data[f.k];
+      }
+      inp.addEventListener('input', () => {
+        n.data[f.k] = f.type === 'number' ? (+inp.value || 0) : inp.value;
+        const ne = nodeEl(n); if (ne) ne.querySelector('.nbody').innerHTML = '<div class="kv"><span>' + esc(t.sum(n)) + '</span></div>';
+        saveCurrent();
+      });
+      w.appendChild(el('label', null, esc(f.label)));
+      w.appendChild(inp);
+      box.appendChild(w);
+    });
+    const note = el('div', 'insp-note');
+    note.textContent = 'الإعدادات دي محاكاة تعليمية: القيم بتتخزن في الفلو بس، ومفيش أي طلب بيتنفّذ على خدمة حقيقية.';
+    box.appendChild(note);
+    const del = el('button', 'btn danger');
+    del.innerHTML = 'مسح النود';
+    del.style.marginTop = '4px';
+    del.addEventListener('click', () => removeNode(n.id));
+    box.appendChild(del);
+  }
+
+  /* ---------- E) محرك التشغيل والسجل ---------- */
+  const logBox = $('#log');
+  let logCount = 0;
+
+  function logClear() {
+    logBox.innerHTML = '<div class="log-empty">اضغط «تشغيل» أو «خطوة» عشان تشوف كل نود عملت إيه بالترتيب.</div>';
+    logCount = 0; S.stepNo = 0; updateStats();
+    $('#logHint').textContent = 'لسه مفيش تشغيل';
+  }
+  function logAdd(status, title, text, code) {
+    if (!logCount) logBox.innerHTML = '';
+    logCount++;
+    const it = el('div', 'log-item ' + (status || 'ok'));
+    it.innerHTML = '<div class="n">' + logCount + '</div><div class="txt"><b>' + esc(title) + '</b><span>' + esc(text) + '</span>' + (code ? '<code>' + esc(code) + '</code>' : '') + '</div>';
+    logBox.appendChild(it);
+    logBox.scrollTop = logBox.scrollHeight;
+    $('#logHint').textContent = logCount + ' خطوة';
+  }
+  function setRunState(txt, cls) {
+    $('#runState').textContent = txt;
+    const d = $('#runDot'); d.className = 'dot' + (cls ? ' ' + cls : '');
+  }
+
+  function resetRun() {
+    if (S.run.timer) clearTimeout(S.run.timer);
+    S.run = { active: false, queue: [], current: null, cancelled: false, timer: null, ctx: null, done: {} };
+    $('#btnStop').disabled = true;
+    $$('.node', stage).forEach(e => e.classList.remove('active', 'done', 'failed'));
+    $$('#edgeLayer path.wire').forEach(p => p.classList.remove('hit', 'dim'));
+    setRunState('جاهز', '');
+  }
+
+  function outgoing(id, port) {
+    return S.edges.filter(e => e.from === id && (!port || e.port === port || (e.port === '' && port === 'true')));
+  }
+
+  function beginRun(auto) {
+    resetRun();
+    logClear();
+    const incoming = {}; S.edges.forEach(e => incoming[e.to] = 1);
+    const starts = S.nodes.filter(n => TYPES[n.type].trigger && !incoming[n.id]);
+    const loose = S.nodes.filter(n => !TYPES[n.type].trigger && !incoming[n.id]);
+    if (!S.nodes.length) { logAdd('warn', 'الكانفس فاضي', 'اسحب نود من اللوحة الأول، أو حمّل حل درس من الدروس.'); return; }
+    if (!starts.length) { logAdd('warn', 'مفيش Trigger', 'الفلو محتاج يبدأ بـ Form Trigger أو Schedule. ضيف واحد ووصّله بأول خطوة.'); return; }
+    loose.forEach(n => logAdd('warn', 'نود مش متوصّلة: ' + TYPES[n.type].ar, 'النود دي مش واصلة من أي نود تانية، فهتتجاهل في التشغيل.'));
+
+    S.run.active = true; S.run.ctx = { data: {} };
+    S.run.queue = starts.map(n => n.id);
+    S.run.done = {};
+    $('#btnStop').disabled = false;
+    setRunState('بيشتغل', 'run');
+    logAdd('ok', 'بدأ التشغيل', 'المحاكي هيمشي من ' + starts.map(n => TYPES[n.type].ar).join(' و ') + ' على طول الخطوط اللي انت وصّلتها.');
+    if (auto) S.run.timer = setTimeout(tick, 350); else processOne();
+  }
+
+  /* على الموبايل: خلّي الكانفس يتحرك مع النود اللي بتتنفّذ */
+  function revealNode(n) {
+    const sc = stage.parentElement, e = nodeEl(n);
+    if (!sc || !e || sc.scrollWidth <= sc.clientWidth + 4) return;
+    const left = Math.max(0, n.x - (sc.clientWidth - NODE_W) / 2);
+    try { sc.scrollTo({ left: left, behavior: 'smooth' }); } catch (err) { sc.scrollLeft = left; }
+  }
+
+  function tick() {
+    if (!S.run.active) return;
+    processOne();
+    if (S.run.active) S.run.timer = setTimeout(tick, 650);
+  }
+
+  function processOne() {
+    if (!S.run.active) return;
+    if (!S.run.queue.length) { finishRun(); return; }
+    const id = S.run.queue.shift();
+    const n = S.nodes.find(x => x.id === id);
+    if (!n) return processOne();
+    if (S.run.done[id]) return processOne();
+    S.run.done[id] = 1;
+    S.run.current = id;
+    $$('.node', stage).forEach(e => e.classList.toggle('active', e.dataset.id === id));
+    revealNode(n);
+    const e = nodeEl(n); if (e) { e.classList.remove('done', 'failed'); }
+    const t = TYPES[n.type];
+    let res;
+    try { res = t.sim(n, S.run.ctx) || {}; } catch (err) { res = { status: 'err', msg: 'خطأ في النود: ' + err.message }; }
+    S.stepNo++;
+    logAdd(res.status || 'ok', t.ar + ' — ' + t.sum(n), res.msg || 'نفّذت', res.out ? JSON.stringify(res.out) : '');
+    if (e) { e.classList.remove('active'); e.classList.add(res.status === 'err' ? 'failed' : res.status === 'skip' ? 'done' : 'done'); }
+    updateStats();
+
+    const port = t.branches ? (S.run.ctx.branch || 'true') : '';
+    const nexts = outgoing(id, port);
+    if (t.branches) {
+      S.edges.filter(ed => ed.from === id).forEach(ed => {
+        const p = edgeLayer.querySelector('path.wire[data-edge="' + ed.id + '"]');
+        if (p) p.classList.toggle('dim', ed.port !== port && ed.port !== '');
+      });
+    }
+    nexts.forEach(ed => {
+      const p = edgeLayer.querySelector('path.wire[data-edge="' + ed.id + '"]');
+      if (p) p.classList.add('hit');
+      if (!S.run.done[ed.to]) S.run.queue.push(ed.to);
+    });
+    if (S.stepNo > 80) { logAdd('warn', 'وقف احترازي', 'عدد الخطوات عدى ٨٠ — ممكن يكون فيه لوب مش مقفول.'); finishRun(); }
+  }
+
+  function finishRun() {    if (!S.run.active) return;
+    S.run.active = false;
+    if (S.run.timer) clearTimeout(S.run.timer);
+    $('#btnStop').disabled = true;
+    $$('.node', stage).forEach(e => e.classList.remove('active'));
+    setRunState('خلص', 'ok');
+    logAdd('ok', 'خلص الفلو', 'كل النودز اللي وصلها التنفيذ نفّذت. شوف السجل فوق، وجرّب تعدّل شرط أو تضيف نود.');
+  }
+
+  function stopRun() {
+    if (!S.run.active) return;
+    S.run.active = false;
+    if (S.run.timer) clearTimeout(S.run.timer);
+    $('#btnStop').disabled = true;
+    $$('.node', stage).forEach(e => e.classList.remove('active'));
+    setRunState('اتوقف', '');
+    logAdd('warn', 'اتوقف', 'التشغيل وقف في نص الطريق. اللي اتنفّذ لحد دلوقتي متسجل فوق.');
+  }
+
+  /* ---------- F) الدروس ---------- */
+  const LESSONS = [
+    {
+      lv: 'مبتدئ', title: 'أول فلو: فورم بيبعت رسالة', goal: 'تفهم إن أي أتمتة = Trigger بيبدأ + خطوة بتعمل حاجة. أول فلو في ٣ دقايق.',
+      steps: [
+        'اسحب «Form Trigger» من اللوحة للكانفس.',
+        'اختار النود من الكانفس، وفي لوحة الإعداد غيّر اسم الفورم لـ«طلب خدمة».',
+        'اسحب «Message» وحطها على يمين الفورم (الكانفس بيمشي من الشمال لليمين).',
+        'اسحب من دايرة الخروج (●) في الفورم للنود بتاعة الرسالة. الخط بيظهر يعني الاتصال اتعمل.',
+        'اضغط «تشغيل» وشوف السجل: نود الفورم عملت إيه، والرسالة اتبعتت على أي قناة.'
+      ],
+      sol: 'فورم (طلب خدمة) → رسالة واتساب للعميل: «وصلنا طلبك».',
+      flow: { nodes: [{ type: 'form', x: 30, y: 60 }, { type: 'message', x: 300, y: 60 }], edges: [[0, 1, '']] }
+    },
+    {
+      lv: 'سهل', title: 'فورم → شيت → إيميل ترحيب', goal: 'أول أتمتة حقيقية بتوفر وقت: كل رد فورم بيتسجل لوحده، والعميل بياخد رد فوري.',
+      steps: [
+        'ابدأ بـ Form Trigger (اسمه «حجز استشارة»).',
+        'ضيف «Set fields» عشان تضيف حالة أولية للطلب: status = new.',
+        'ضيف «Sheet» واكتب اسم الشيت (Leads 2026) والصفحة (Sheet1) — دي الخطوة اللي بتسجّل الصف.',
+        'ضيف «Message» على قناة Email للعميل: رسالة ترحيب قصيرة.',
+        'وصّلهم بالترتيب: فورم → حقول → شيت → رسالة، وبعدها شغّل وشوف كل خطوة كتبت إيه في السجل.',
+        'لاحظ: لو الشيت وقع (مثلًا الصلاحيات)، الرسالة مش هتتبعت — ترتيب الخطوات هو اللي بيحدد ده.'
+      ],
+      sol: 'فورم → Set fields (status=new) → Sheet (Leads 2026) → Message (Email).',
+      flow: {
+        nodes: [{ type: 'form', x: 30, y: 60, data: { form: 'حجز استشارة' } }, { type: 'set', x: 240, y: 60 }, { type: 'sheet', x: 30, y: 260 }, { type: 'message', x: 240, y: 260, data: { channel: 'Email', to: 'العميل', text: 'أهلًا بيك، حجزك وصلنا وهنكلمك خلال يوم.' } }],
+        edges: [[0, 1, ''], [1, 2, ''], [2, 3, '']]
+      }
+    },
+    {
+      lv: 'متوسط', title: 'شرط IF: كل طلب ياخد طريقة مختلفة', goal: 'الشرط هو اللي بيخلي الأتمتة ذكية: مش كل الرسايل تستاهل نفس الرد.',
+      steps: [
+        'ابدأ بـ Form Trigger وخلّي الميزانية في بيانات التجربة 8500.',
+        'ضيف «Filter / IF» وحدد: budget > 5000.',
+        'من بورت «نعم» وصّل «Message»: رسالة أولوية «مسؤول حساب هيكلمك خلال ساعتين».',
+        'من بورت «لا» وصّل «Message» تانية: «شكرًا، هنجهزلك عرض مناسب».',
+        'شغّل وشوف الشرط راح فين — غيّر الميزانية لـ3000 وشغّل تاني: الخط هيمشي في الفرع التاني.',
+        'القاعدة: الشرط بيشتغل على قيمة واحدة واضحة. لو محتاج أكتر من شرط، حط شرطين ورا بعض.'
+      ],
+      sol: 'فورم → IF (budget > 5000): نعم → رسالة أولوية، لا → رسالة شكر.',
+      flow: {
+        nodes: [{ type: 'form', x: 30, y: 100 }, { type: 'filter', x: 240, y: 100 }, { type: 'message', x: 450, y: 30, data: { channel: 'WhatsApp', to: 'العميل', text: 'طلبك أولوية — مسؤول حساب هيكلمك خلال ساعتين.' } }, { type: 'message', x: 450, y: 210, data: { channel: 'Email', to: 'العميل', text: 'شكرًا ليك، هنجهزلك عرض مناسب ونبعتهولك.' } }],
+        edges: [[0, 1, ''], [1, 2, 'true'], [1, 3, 'false']]
+      }
+    },
+    {
+      lv: 'متوسط+', title: 'تقرير يومي أوتوماتيك', goal: 'أتمتة من غير أي trigger من حد: بتشتغل لوحدها كل يوم الصبح، وبتلخّص وتبعت.',
+      steps: [
+        'ابدأ بـ Schedule وخلّي التوقيت 0 9 * * * (كل يوم ٩ الصبح).',
+        'ضيف «HTTP Request» (GET) على لينك الـAPI اللي هتجيب منه الأرقام — في المحاكي بيرجع 3 عناصر.',
+        'ضيف «AI» واكتب الطلب: «لخّص أرقام اليوم في ٣ نقط».',
+        'ضيف «Sheet» عشان تحفظ ملخص التقرير اليومي، وبعدها «Message» على Slack لفريقك.',
+        'وصّلهم: جدولة → طلب → ذكاء → شيت → رسالة. شغّل وشوف الترتيب.',
+        'في الواقع: الجدولة بتشتغل على سيرفر شغال ٢٤ ساعة — لو الأداة على جهازك، التقرير مش هيطلع وأنت مقفّل.'
+      ],
+      sol: 'Schedule (9:00) → HTTP GET → AI (تلخيص) → Sheet (حفظ) → Message (Slack).',
+      flow: {
+        nodes: [{ type: 'schedule', x: 30, y: 60 }, { type: 'http', x: 240, y: 60 }, { type: 'ai', x: 450, y: 60, data: { prompt: 'لخّص أرقام اليوم في ٣ نقط' } }, { type: 'sheet', x: 240, y: 270, data: { name: 'Daily Report', tab: 'Sheet1' } }, { type: 'message', x: 450, y: 270, data: { channel: 'Slack', to: 'الفريق', text: 'تقرير اليوم جاهز في الشيت.' } }],
+        edges: [[0, 1, ''], [1, 2, ''], [2, 3, ''], [3, 4, '']]
+      }
+    },
+    {
+      lv: 'متقدم', title: 'اسحب بيانات من API وسجّلها', goal: 'أغلب الأتمتة الحقيقية بتقف على خطوة HTTP واحدة: تجيب بيانات من خدمة وتحطها في مكان تاني.',
+      steps: [
+        'Form Trigger بيستقبل رقم طلب (order id) من العميل.',
+        '«HTTP Request» بـGET على https://api.example.com/orders — في الواقع بتحط الـid في اللينك أو الهيدر.',
+        '«Set fields» يحوّل الرد لحقول نضيفة: status وtotal وdate.',
+        '«Sheet» بيسجّل الصف في شيت المتابعة.',
+        'شغّل وشوف الرد الراجع (200 OK وعدد العناصر) في السجل — ده اللي بيتحول بعدها لحقول.',
+        'قاعدة الأمان: أي مفتاح API بيتحط في متغيرات بيئة، مش جوه نص النود.'
+      ],
+      sol: 'فورم (رقم طلب) → HTTP GET /orders → Set fields (status, total) → Sheet (متابعة الطلبات).',
+      flow: {
+        nodes: [{ type: 'form', x: 30, y: 60, data: { form: 'متابعة طلب' } }, { type: 'http', x: 240, y: 60 }, { type: 'set', x: 450, y: 60, data: { field: 'status', value: 'processed' } }, { type: 'sheet', x: 240, y: 270, data: { name: 'Orders 2026', tab: 'Sheet1' } }],
+        edges: [[0, 1, ''], [1, 2, ''], [2, 3, '']]
+      }
+    },
+    {
+      lv: 'آخر مستوى', title: 'متابعة تلقائية لكل عميل', goal: 'المشروع اللي بيفرق في الشغل: مفيش عميل بيتنسى، ومفيش متابعة بتتعمل بإيد.',
+      steps: [
+        'Schedule كل يوم ١٠ الصبح: الفلو بيصحى لوحده.',
+        '«Sheet» بيقرا قايمة العملاء اللي محتاجين متابعة.',
+        '«Loop» بيلف على كل عميل (في المحاكي بينفّذ أول لفة ويعدّ الباقي).',
+        '«Delay» بيستنى ٣٠ ثانية بين الرسايل عشان ميتحسبش spam.',
+        '«Message» بيبعت تذكير مخصص لكل عميل على واتساب.',
+        'شغّل، وبعدها جرّب تضيف «Filter» قبل الرسالة: ابعت بس للعملاء اللي عدّى عليهم ٣ أيام.'
+      ],
+      sol: 'Schedule (10:00) → Sheet (قايمة المتابعة) → Loop (كل عميل) → Delay (30s) → Message (تذكير).',
+      flow: {
+        nodes: [{ type: 'schedule', x: 30, y: 60, data: { cron: '0 10 * * *', note: 'كل يوم ١٠ الصبح' } }, { type: 'sheet', x: 240, y: 60, data: { name: 'Follow-ups', tab: 'Sheet1' } }, { type: 'loop', x: 450, y: 60 }, { type: 'delay', x: 240, y: 270 }, { type: 'message', x: 450, y: 270, data: { channel: 'WhatsApp', to: 'كل عميل', text: 'تذكير ودّي: لسه محتاجين ردك على طلبك.' } }],
+        edges: [[0, 1, ''], [1, 2, ''], [2, 3, ''], [3, 4, '']]
+      }
+    }
+  ];
+
+  function renderLessons() {
+    const box = $('#lessonList'); box.innerHTML = '';
+    LESSONS.forEach((L, i) => {
+      const d = el('details', 'lesson'); if (i === 0) d.open = true;
+      d.innerHTML = '<summary><span class="idx">' + (i + 1) + '</span><span style="flex:1">' + esc(L.title) + '</span><span class="lv">' + esc(L.lv) + '</span></summary>' +
+        '<div class="lc"><p class="goal">' + esc(L.goal) + '</p><ol>' + L.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
+        '<div class="sol"><h4>الحل النموذجي</h4><p>' + esc(L.sol) + '</p></div>' +
+        '<button class="btn primary load" data-i="' + i + '">حمّل الحل على الكانفس</button></div>';
+      d.querySelector('.load').addEventListener('click', () => { loadLesson(i); closeDrawer(); });
+      box.appendChild(d);
+    });
+  }
+
+  function loadLesson(i) {
+    const L = LESSONS[i]; if (!L) return;
+    const nodes = L.flow.nodes.map(n => makeNode(n.type, n.x, n.y, n.data));
+    const edges = L.flow.edges.map(e => ({ id: uid(), from: nodes[e[0]].id, to: nodes[e[1]].id, port: e[2] || '' }));
+    S.nodes = nodes; S.edges = edges; S.sel = null; S.stepNo = 0; resetRun(); renderAll();
+    logClear();
+    logAdd('ok', 'تم تحميل الدرس ' + (i + 1) + ': ' + L.title, 'الفلو جاهز على الكانفس. اضغط «تشغيل» أو «خطوة» وشوف التنفيذ.');
+    setRunState('جاهز', '');
+  }
+
+  /* ---------- G) الحفظ والتحميل ---------- */
+  function openSaveModal(mode) {
+    const box = $('#saveList'); box.innerHTML = '';
+    if (mode === 'save') {
+      const w = el('div', 'field');
+      w.innerHTML = '<label>اسم الفلو</label><input id="saveName" placeholder="مثال: فلو الفورم اليومي" maxlength="60">';
+      box.appendChild(w);
+      const b = el('button', 'btn primary', 'احفظ الفلو الحالي');
+      b.addEventListener('click', () => {
+        const nm = ($('#saveName').value || '').trim() || ('فلو ' + new Date().toLocaleDateString('ar-EG'));
+        const all = readSaved(); all[nm] = { snap: snapshot(), ts: Date.now() };
+        writeSaved(all); closeSaveModal();
+        logAdd('ok', 'اتحفظ: ' + nm, 'الفلو محفوظ على الجهاز (localStorage). تقدر ترجعله في أي وقت من «تحميل».');
+      });
+      box.appendChild(b);
+      const hr = el('div', '', '<div style="font-size:11px;color:var(--muted-2);border-top:1px dashed var(--line);padding-top:8px">المحفوظ قبل كده</div>');
+      box.appendChild(hr);
+    }
+    const all = readSaved(); const names = Object.keys(all);
+    if (!names.length) { box.appendChild(el('div', 'log-empty', 'مفيش فلوات محفوظة لسه.')); return; }
+    names.sort((a, b) => all[b].ts - all[a].ts).forEach(nm => {
+      const row = el('div', 'save-row');
+      const d = new Date(all[nm].ts);
+      row.innerHTML = '<span class="nm">' + esc(nm) + '</span><span class="dt">' + d.toLocaleDateString('ar-EG') + '</span>';
+      const load = el('button', 'mini', 'تحميل'); load.addEventListener('click', () => { loadSnapshot(all[nm].snap); closeSaveModal(); logAdd('ok', 'اتحمّل: ' + nm, 'الفلو رجع على الكانفس.'); });
+      const del = el('button', 'mini del', 'مسح'); del.addEventListener('click', () => { const a = readSaved(); delete a[nm]; writeSaved(a); openSaveModal(mode); });
+      row.appendChild(load); row.appendChild(del); box.appendChild(row);
+    });
+  }
+  function closeSaveModal() { $('#saveMask').classList.remove('on'); }
+  function openDrawer() { $('#drawer').classList.add('on'); $('#drawerMask').classList.add('on'); $('#drawer').setAttribute('aria-hidden', 'false'); }
+  function closeDrawer() { $('#drawer').classList.remove('on'); $('#drawerMask').classList.remove('on'); $('#drawer').setAttribute('aria-hidden', 'true'); }
+
+  /* ترتيب تلقائي: الأعمدة على حسب العمق */
+  function autoLayout() {
+    const inc = {}; S.edges.forEach(e => inc[e.to] = 1);
+    const roots = S.nodes.filter(n => !inc[n.id]);
+    const depth = {}; const q = roots.map(n => ({ id: n.id, d: 0 }));
+    roots.forEach(n => depth[n.id] = 0);
+    while (q.length) {
+      const c = q.shift();
+      S.edges.filter(e => e.from === c.id).forEach(e => { if (depth[e.to] == null || depth[e.to] < c.d + 1) { depth[e.to] = c.d + 1; q.push({ id: e.to, d: c.d + 1 }); } });
+    }
+    const cols = {};
+    S.nodes.forEach(n => { const d = depth[n.id] || 0; cols[d] = (cols[d] || 0) + 1; n.x = 26 + d * 200; n.y = 26 + (cols[d] - 1) * 150; });
+    renderAll();
+  }
+
+  /* ---------- H) التشغيل ---------- */
+  function bind() {
+    $('#btnRun').addEventListener('click', () => beginRun(true));
+    $('#btnStep').addEventListener('click', () => { if (!S.run.active) beginRun(false); else processOne(); });
+    $('#btnStop').addEventListener('click', stopRun);
+    $('#btnClearLog').addEventListener('click', logClear);
+    $('#btnAuto').addEventListener('click', autoLayout);
+    $('#btnClear').addEventListener('click', () => {
+      if (!S.nodes.length) return;
+      if (!confirm('هتمسح كل النودز والخطوط من الكانفس. متأكد؟')) return;
+      S.nodes = []; S.edges = []; S.sel = null; resetRun(); renderAll(); logClear();
+      logAdd('warn', 'الكانفس اتمسح', 'ابدأ من جديد: اسحب نود، أو حمّل حل درس.');
+    });
+    $('#btnLessons').addEventListener('click', openDrawer);
+    $('#btnCloseDrawer').addEventListener('click', closeDrawer);
+    $('#drawerMask').addEventListener('click', closeDrawer);
+    $('#btnSave').addEventListener('click', () => { openSaveModal('save'); $('#saveMask').classList.add('on'); });
+    $('#btnLoad').addEventListener('click', () => { openSaveModal('load'); $('#saveMask').classList.add('on'); });
+    $('#btnCloseSave').addEventListener('click', closeSaveModal);
+    $('#saveMask').addEventListener('click', ev => { if (ev.target.id === 'saveMask') closeSaveModal(); });
+    document.addEventListener('keydown', ev => {
+      if ((ev.key === 'Delete' || ev.key === 'Backspace') && S.sel && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { ev.preventDefault(); removeNode(S.sel); }
+      if (ev.key === 'Escape') { closeDrawer(); closeSaveModal(); }
+    });
+    stage.addEventListener('pointerdown', ev => { if (!ev.target.closest('.node')) selectNode(null); });
+  }
+
+  function init() {
+    renderPalette(); renderLessons(); bind();
+    const cur = readCurrent();
+    if (cur && cur.nodes && cur.nodes.length) loadSnapshot(cur, true);
+    else { renderAll(); logClear(); }
+    window.addEventListener('resize', drawEdges);
+  }
+
+  /* واجهة صغيرة للاختبار والصور */
+  window.__vh = { loadLesson: loadLesson, runAll: () => beginRun(true), step: () => { if (!S.run.active) beginRun(false); else processOne(); }, state: S, lessons: LESSONS.length };
+
+  init();
+})();
+</script>
+</body>
+</html>
