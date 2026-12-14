@@ -92,7 +92,7 @@ module.exports = async function handler(req, res) {
     qrBuf = Buffer.from(qr, 'base64');
   }
 
-  const verify_url = L.SITE + '/verify/' + code;
+  const verify_url = L.SITE + '/v/' + code;
   const subject = 'شهادة إتمام ' + unit_name + ' من VoltHub';
   const text =
     'أهلاً ' + holder_name + '،\n\n' +

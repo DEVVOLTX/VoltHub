@@ -99,8 +99,17 @@ async function sb(path, opts) {
 }
 
 // بيصدر شهادة في جدول certificates وبيرجّع الكود
+// field_id / stage_index / stages_total: بتتخزن لو الطلب معاه بيانات المسار،
+// عشان زرار «اعمل زي فلان» في صفحة التحقق يودي على نفس المجال. لو الأعمدة دي
+// لسه مش متضافة في Supabase، الإصدار بيكمل من غيرها (الشهادة ما تقفش).
 async function issueCertificate(fields) {
   let lastError = null;
+  const extra = {
+    field_id: fields.field_id ? String(fields.field_id).slice(0, 60) : null,
+    stage_index: fields.stage_index ? Number(fields.stage_index) : null,
+    stages_total: fields.stages_total ? Number(fields.stages_total) : null
+  };
+  let withExtra = !!(extra.field_id || extra.stage_index);
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = randomCode();
     const row = {
@@ -112,9 +121,20 @@ async function issueCertificate(fields) {
       unit_sub: fields.unit_sub || null,
       issued_on: fields.issued_on || todayInCairo()
     };
+    if (withExtra) {
+      row.field_id = extra.field_id;
+      row.stage_index = extra.stage_index;
+      row.stages_total = extra.stages_total;
+    }
     const out = await sb('certificates', { method: 'POST', body: row });
     if (out.ok) {
       return { ok: true, code, row: (Array.isArray(out.data) && out.data[0]) ? out.data[0] : row };
+    }
+    // الأعمدة الجديدة لسه مش موجودة؟ نعيد من غيرها بدل ما الموافقة تفشل
+    if (withExtra && out.status === 400 && /field_id|stage_index|stages_total|column/i.test(String(out.text || ''))) {
+      withExtra = false;
+      attempt--;
+      continue;
     }
     if (out.status !== 409) { lastError = out; break; }
   }

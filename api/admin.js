@@ -54,6 +54,29 @@ async function patch(id, fields) {
   return L.sb('certificate_requests?id=eq.' + encodeURIComponent(id), { method: 'PATCH', body: fields });
 }
 
+// هدف «اعمل زي فلان»: المجال ورقم المرحلة بييجوا من الـevidence اللي المتصفح بعته،
+// ورقم المرحلة الإجمالي من نص unit_sub ("... · المرحلة 2 من 19").
+function evidenceOf(row) {
+  const ev = row && row.evidence && typeof row.evidence === 'object' ? row.evidence : {};
+  return ev;
+}
+function targetField(row) {
+  const ev = evidenceOf(row);
+  const id = ev.track && ev.track.id ? String(ev.track.id) : '';
+  return id ? id.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 60) : null;
+}
+function targetStage(row) {
+  const ev = evidenceOf(row);
+  const idx = ev.stage && ev.stage.index ? Number(ev.stage.index) : 0;
+  if (idx > 0 && idx < 1000) return idx;
+  const m = String(row && row.unit_sub || '').match(/المرحلة\s*(\d+)\s*من\s*(\d+)/);
+  return m ? Number(m[1]) : null;
+}
+function targetStages(row) {
+  const m = String(row && row.unit_sub || '').match(/المرحلة\s*(\d+)\s*من\s*(\d+)/);
+  return m ? Number(m[2]) : null;
+}
+
 module.exports = async function handler(req, res) {
   if (!L.configured()) return L.send(res, 503, { ok: false, error: 'server_not_configured' });
   const ip = L.clientIp(req);
@@ -139,7 +162,10 @@ module.exports = async function handler(req, res) {
       unit_name: row.unit_name,
       unit_type: row.unit_type,
       unit_sub: row.unit_sub,
-      issued_on: L.todayInCairo()
+      issued_on: L.todayInCairo(),
+      field_id: targetField(row),
+      stage_index: targetStage(row),
+      stages_total: targetStages(row)
     });
     if (!issued.ok) {
       return L.send(res, 502, {
@@ -159,14 +185,14 @@ module.exports = async function handler(req, res) {
       return L.send(res, 502, {
         ok: false, error: 'request_update_failed',
         code: issued.code,
-        verify_url: L.SITE + '/verify/' + issued.code,
+        verify_url: L.SITE + '/v/' + issued.code,
         status: out.status
       });
     }
     return L.send(res, 200, {
       ok: true,
       code: issued.code,
-      verify_url: L.SITE + '/verify/' + issued.code,
+      verify_url: L.SITE + '/v/' + issued.code,
       request: (Array.isArray(out.data) && out.data[0]) || null
     });
   }

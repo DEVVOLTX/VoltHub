@@ -52,7 +52,7 @@ module.exports = async function handler(req, res) {
   return L.send(res, 200, {
     ok: true,
     code: issued.code,
-    verify_url: L.SITE + '/verify/' + issued.code,
+    verify_url: L.SITE + '/v/' + issued.code,
     certificate: issued.row
   });
 };

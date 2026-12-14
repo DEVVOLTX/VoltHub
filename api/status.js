@@ -35,7 +35,7 @@ module.exports = async function handler(req, res) {
     ok: true,
     status: row.status,
     code: row.code || null,
-    verify_url: row.code ? L.SITE + '/verify/' + row.code : null,
+    verify_url: row.code ? L.SITE + '/v/' + row.code : null,
     unit_name: row.unit_name,
     unit_type: row.unit_type,
     created_at: row.created_at,
