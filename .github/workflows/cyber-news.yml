@@ -38,13 +38,17 @@ jobs:
           node-version: '22'
 
       - name: تحديث الثغرات والأخبار (CISA KEV + NVD)
-        run: node scripts/update-cyber-news.mjs
+        env:
+          # أكواد CVE تتحط فوق القايمة بالترتيب (مفصولة بفاصلة). سيبها فاضية لو
+          # عايز الترتيب بالدرجة بس. iis2bleed مثبّت هنا لأنه مش في KEV ودرجته 7.5.
+          CYBER_NEWS_PINNED: 'CVE-2026-145705'
+        run: node scripts/cyber-news.mjs
 
       - name: تحديث الفرص والكورسات والكتب والملاحظات (Gemini)
         # لو الـsecret مش موجود، السكربت بيعدّي بهدوء من غير ما يفشل الـAction
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/update-cyber-content.mjs
+        run: node scripts/cyber-content.mjs
 
       - name: commit وpush لو فيه تغيير بس
         run: |
