@@ -4,6 +4,10 @@
     {
       "source": "/verify/:code",
       "destination": "/verify"
+    },
+    {
+      "source": "/v/:code",
+      "destination": "/verify"
     }
   ],
   "headers": [

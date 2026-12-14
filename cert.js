@@ -301,8 +301,11 @@
   /* الأكواد المدمجة دي نماذج للتجربة المحلية بس. الموقع المنشور ميعرضهاش أبدًا،
      لأن أي كود مش في سجل الشهادات لازم يطلع «مش موجود» مش شهادة. */
   var ALLOW_DEMO = false;
-  var VERIFY_BASE = 'https://volt-hub-tau.vercel.app/verify/';
   var SITE = 'https://volt-hub-tau.vercel.app/';
+  /* اللينك القديم /verify/CODE — لسه شغال، وكل شهادة اتبعتت قبل كده بتتحقق منه */
+  var VERIFY_BASE = SITE + 'verify/';
+  /* اللينك القصير /v/CODE — ده اللي بيتطبع على الشهادة وبيتحط في الـQR */
+  var SHORT_BASE = SITE + 'v/';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -322,17 +325,24 @@
     for (var k in rec) out[k] = rec[k];
     out.id = c;
     out.typeLabel = (TYPES[rec.type] || { label: 'شهادة إتمام' }).label;
-    out.verifyUrl = VERIFY_BASE + c;
+    out.verifyUrl = SHORT_BASE + c;
+    out.longUrl = VERIFY_BASE + c;
     return out;
   }
   /* ---------- Supabase (anon key + RLS) مع رجوع للشهادات المدمجة ---------- */
   var SB = (typeof window !== 'undefined' && window.VOLTHUB_SB) || {};
   function sbReady() { return !!(SB.url && SB.anonKey); }
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   function fmtDate(iso) {
     var m = String(iso == null ? '' : iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return String(iso == null ? '' : iso);
     return parseInt(m[3], 10) + ' ' + MONTHS[parseInt(m[2], 10) - 1] + ' ' + m[1];
+  }
+  function fmtDateAr(iso) {
+    var m = String(iso == null ? '' : iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    return parseInt(m[3], 10) + ' ' + MONTHS_AR[parseInt(m[2], 10) - 1] + ' ' + m[1];
   }
   function fromRow(row) {
     var c = normalizeCode(row.code);
@@ -344,14 +354,41 @@
       unit: row.unit_name || '',
       sub: row.unit_sub || '',
       date: fmtDate(row.issued_on),
-      dateAr: row.issued_on_ar || ''
+      dateAr: row.issued_on_ar || fmtDateAr(row.issued_on),
+      iso: row.issued_on || '',
+      /* الأعمدة دي بتيجي من verify_certificate_v2 (بعد ما الـSQL Migration يتنفّذ).
+         لو لسه مش موجودة، الصفحة بتستنتج المجال من نص unit_sub. */
+      fieldId: row.field_id || '',
+      stageIndex: Number(row.stage_index) || 0,
+      stagesTotal: Number(row.stages_total) || 0
     };
     rec.id = c;
     rec.typeLabel = (TYPES[rec.type] || { label: 'شهادة إتمام' }).label;
-    rec.verifyUrl = VERIFY_BASE + c;
+    rec.verifyUrl = SHORT_BASE + c;
+    rec.longUrl = VERIFY_BASE + c;
     return rec;
   }
-  // بيرجع الشهادة من السيرفر (RPC verify_certificate). الأكواد المدمجة بتتقبل بس لو demo: true
+  // بيرجع الشهادة من السيرفر. الأول بيجرّب verify_certificate_v2 (بترجّع كمان
+  // رقم المجال والمرحلة عشان زرار «اعمل زي فلان»)، ولو الدالة دي لسه مش متعملة في
+  // Supabase بيرجع لـverify_certificate القديمة. الأكواد المدمجة بتتقبل بس لو demo: true
+  function rpcCall(name, code) {
+    var url = String(SB.url).replace(/\/+$/, '') + '/rest/v1/rpc/' + name;
+    return fetch(url, {
+      method: 'POST',
+      headers: {
+        apikey: SB.anonKey,
+        Authorization: 'Bearer ' + SB.anonKey,
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({ p_code: code }),
+      cache: 'no-store'
+    }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    });
+  }
+
   function lookupAsync(code, cb) {
     var c = normalizeCode(code);
     var fallback = lookup(c);
@@ -364,26 +401,14 @@
       cb(rec || null);
     }
     timer = setTimeout(function () { finish(fallback); }, SB.timeoutMs || 3500);
-    var url = String(SB.url).replace(/\/+$/, '') + '/rest/v1/rpc/verify_certificate';
     try {
-      fetch(url, {
-        method: 'POST',
-        headers: {
-          apikey: SB.anonKey,
-          Authorization: 'Bearer ' + SB.anonKey,
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({ p_code: c }),
-        cache: 'no-store'
-      }).then(function (r) {
-        if (!r.ok) throw new Error('http ' + r.status);
-        return r.json();
-      }).then(function (rows) {
-        /* مفيش صف = الكود مش موجود (مفيش رجوع للبيانات المدمجة غير للـdemo) */
-        if (rows && rows.length) finish(fromRow(rows[0]));
-        else finish(fallback);
-      }).catch(function () { finish(fallback); });
+      rpcCall('verify_certificate_v2', c)
+        .catch(function () { return rpcCall('verify_certificate', c); })
+        .then(function (rows) {
+          if (rows && rows.length) finish(fromRow(rows[0]));
+          else finish(fallback);
+        })
+        .catch(function () { finish(fallback); });
     } catch (e) { finish(fallback); }
   }
 
@@ -583,123 +608,226 @@
     return cv;
   }
 
-  /* ---------- 1920x1200 landscape certificate (بيتبعت في الإيميل) ---------- */
-  function buildLandscapeCanvas(rec) {
-    var W = 1920, H = 1200;
+  /* ============================================================
+     الشهادة (1920x1200، بالعرض) — تصميم «الدبلومة» المعتمد
+     بيترسم على canvas في المتصفح، وبيتبعت JPEG في الإيميل.
+     ============================================================ */
+  var CERT_W = 1920, CERT_H = 1200;
+  var VIO = '#7c3aed', VIO_B = '#8b5cf6', VIO_D = '#6d28d9', LAV = '#a78bfa';
+  var AR = 'Cairo, "Noto Sans Arabic", sans-serif';
+  var MONO = '"JetBrains Mono", ui-monospace, monospace';
+  var DIS = 'Anton, Impact, sans-serif';
+  var BOLT_PATH = 'M13.6 1.2 4.4 13.1c-.4.5 0 1.2.6 1.2h4.6l-1.5 8.1c-.1.7.7 1.1 1.2.6l9.4-12.1c.4-.5 0-1.2-.6-1.2h-4.7l1.6-7.9c.1-.7-.7-1.1-1.2-.6z';
+
+  function certCanvas(w, h) {
     var cv = document.createElement('canvas');
-    cv.width = W; cv.height = H;
-    var ctx = cv.getContext('2d');
-
-    var bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#05080a'); bg.addColorStop(.55, '#061018'); bg.addColorStop(1, '#05080a');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    function glow(x, y, r, color, alpha) {
-      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.globalAlpha = alpha; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
-    }
-    glow(W + 60, -80, 720, '#00d4e8', .50);
-    glow(-120, H + 60, 700, '#4b4df0', .42);
-    glow(W * .5, H * .55, 520, '#f04bad', .14);
-
-    var cardX = 56, cardY = 56, cardW = W - 112, cardH = H - 112, cardB = cardY + cardH;
-    var cx = W / 2;
-
-    ctx.save();
-    var cg = ctx.createLinearGradient(cardX, cardY, cardX, cardB);
-    cg.addColorStop(0, 'rgba(255,255,255,0.085)');
-    cg.addColorStop(.5, 'rgba(255,255,255,0.028)');
-    cg.addColorStop(1, 'rgba(0,212,232,0.06)');
-    roundRect(ctx, cardX, cardY, cardW, cardH, 44);
-    ctx.fillStyle = cg; ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(0,212,232,0.32)'; ctx.stroke();
-    roundRect(ctx, cardX + 18, cardY + 18, cardW - 36, cardH - 36, 32);
-    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(214,178,94,0.32)'; ctx.stroke();
-    ctx.restore();
-
-    var mono = '"JetBrains Mono", ui-monospace, monospace';
-    var ar = 'Cairo, sans-serif';
-
-    function text(str, x, y, font, color, opts) {
-      opts = opts || {};
-      ctx.save();
-      ctx.font = font; ctx.fillStyle = color;
-      ctx.textAlign = opts.align || 'center';
-      ctx.direction = opts.dir || 'rtl';
-      if (opts.ls && 'letterSpacing' in ctx) ctx.letterSpacing = opts.ls;
-      if (opts.shadow) { ctx.shadowColor = opts.shadow; ctx.shadowBlur = opts.blur || 40; }
-      ctx.fillText(str, x, y);
-      ctx.restore();
-    }
-
-    /* الصف اللي فوق */
-    text('VOLTHUB', cardX + 76, cardY + 100, '700 44px Anton, Impact, sans-serif', '#eafcff', { align: 'left', dir: 'ltr', ls: '7px' });
-    text('CERTIFICATE', cardX + cardW - 76, cardY + 100, '500 24px ' + mono, '#6f8c98', { align: 'right', dir: 'ltr', ls: '7px' });
-    ctx.save();
-    ctx.strokeStyle = 'rgba(0,212,232,0.16)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cardX + 76, cardY + 148); ctx.lineTo(cardX + cardW - 76, cardY + 148); ctx.stroke();
-    ctx.restore();
-
-    /* النص الأساسي في نص الشهادة */
-    text(rec.typeLabel, cx, cardY + 250, '400 52px ' + ar, '#8fd9e6');
-    text(rec.name, cx, cardY + 400, '900 130px ' + ar, '#f2fdff', { shadow: 'rgba(0,212,232,0.35)', blur: 48 });
-    text(rec.latin, cx, cardY + 470, '500 32px ' + mono, '#7fa6b3', { dir: 'ltr', ls: '14px' });
-    text(rec.unit, cx, cardY + 590, '900 100px ' + ar, '#00d4e8', { shadow: 'rgba(0,212,232,0.4)', blur: 36 });
-    text(rec.sub, cx, cardY + 672, '400 58px ' + ar, '#c6dde4');
-
-    ctx.save();
-    ctx.strokeStyle = 'rgba(0,212,232,0.18)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cx - 300, cardY + 716); ctx.lineTo(cx + 300, cardY + 716); ctx.stroke();
-    ctx.restore();
-
-    text('تاريخ الإتمام', cx, cardY + 770, '400 44px ' + ar, '#8ba3ad');
-    text(rec.date, cx, cardY + 834, '600 62px ' + mono, '#dfeef3', { dir: 'ltr', ls: '2px' });
-
-    /* صف أيقونات اللغات */
-    var show = LOGO_ORDER.slice(0, 12);
-    var size = 36, gap = 28, totalL = show.length * size + (show.length - 1) * gap;
-    var lx = cx - totalL / 2, ly = cardY + 894;
-    ctx.save();
-    ctx.fillStyle = 'rgba(255,255,255,0.34)';
-    for (var i = 0; i < show.length; i++) {
-      var path = new Path2D(LOGOS[show[i]]);
-      ctx.save();
-      ctx.translate(lx + i * (size + gap), ly);
-      ctx.scale(size / 24, size / 24);
-      ctx.fill(path);
-      ctx.restore();
-    }
-    ctx.restore();
-
-    /* ===== الفوتر: باند لوحده بمساحة كفاية، كل سطر بعيد عن التاني ===== */
-    var L = cardX + 76, R = cardX + cardW - 76;
-
-    /* QR تحت على اليمين */
-    var q = qrEncode(rec.verifyUrl);
-    var n = q.size, quiet = 4, totalQ = n + quiet * 2;
-    var qrPx = 240, cell = qrPx / totalQ;
-    var qx = R - qrPx, qy = 714;
-    ctx.save();
-    ctx.fillStyle = '#ffffff';
-    roundRect(ctx, qx - 14, qy - 14, qrPx + 28, qrPx + 28, 18); ctx.fill();
-    ctx.fillStyle = '#06131a';
-    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.modules[r][c]) {
-      ctx.fillRect(qx + (c + quiet) * cell, qy + (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
-    }
-    ctx.restore();
-    text('امسح للتحقق', qx + qrPx / 2, qy - 34, '400 36px ' + ar, '#8ba3ad');
-    text('تم التحقق الإلكتروني', qx - 46, qy + qrPx / 2 + 12, '400 34px ' + ar, '#7c96a1', { align: 'right' });
-
-    /* خط فاصل: بيفصل الفوتر عن باقي الشهادة */
-    ctx.save();
-    ctx.strokeStyle = 'rgba(0,212,232,0.16)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(L, 986); ctx.lineTo(R, 986); ctx.stroke();
-    ctx.restore();
-
-    text('volt-hub-tau.vercel.app', L, 1034, '400 34px ' + mono, '#7c96a1', { align: 'left', dir: 'ltr', ls: '1px' });
-    text('VOLTHUB · ID ' + rec.id, L, 1090, '500 38px ' + mono, '#9dbcc6', { align: 'left', dir: 'ltr', ls: '1px' });
-    text('شهادة موثّقة على VoltHub · امسح الكود أو افتح اللينك للتأكد', R, 1090, '300 30px ' + ar, 'rgba(233,245,248,0.55)', { align: 'right' });
+    cv.width = w || CERT_W;
+    cv.height = h || CERT_H;
     return cv;
+  }
+
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function bolt(ctx, cx, cy, size, color, glow) {
+    ctx.save();
+    ctx.translate(cx - size / 2, cy - size / 2);
+    ctx.scale(size / 24, size / 24);
+    if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = size * 0.9; }
+    ctx.fillStyle = color;
+    ctx.fill(new Path2D(BOLT_PATH));
+    ctx.restore();
+  }
+
+  function setFont(ctx, weight, size, family) {
+    ctx.font = weight + ' ' + size + 'px ' + family;
+  }
+
+  function draw(ctx, str, x, y, opts) {
+    opts = opts || {};
+    ctx.save();
+    if (opts.font) ctx.font = opts.font;
+    ctx.fillStyle = opts.color || '#f2f0ff';
+    ctx.textAlign = opts.align || 'center';
+    ctx.textBaseline = opts.baseline || 'alphabetic';
+    ctx.direction = opts.dir || 'rtl';
+    if (opts.ls && 'letterSpacing' in ctx) ctx.letterSpacing = opts.ls;
+    if (opts.alpha != null) ctx.globalAlpha = opts.alpha;
+    if (opts.glow) { ctx.shadowColor = opts.glow; ctx.shadowBlur = opts.blur || 40; }
+    ctx.fillText(String(str == null ? '' : str), x, y);
+    ctx.restore();
+  }
+
+  /* بيرجّع أصغر حجم خط يخلي النص يدخل في العرض */
+  function fitFont(ctx, str, family, weight, start, min, maxWidth) {
+    var size = start;
+    for (;;) {
+      setFont(ctx, weight, size, family);
+      if (ctx.measureText(String(str || '')).width <= maxWidth || size <= min) return size;
+      size -= 2;
+    }
+  }
+
+  function qrCanvasDraw(ctx, text, x, y, size, dark, light, pad) {
+    var q;
+    try { q = qrEncode(text); } catch (e) { return; }
+    var n = q.size, quiet = 4, total = n + quiet * 2;
+    var cell = size / total;
+    pad = pad == null ? 14 : pad;
+    ctx.save();
+    ctx.fillStyle = light || '#ffffff';
+    rr(ctx, x - pad, y - pad, size + pad * 2, size + pad * 2, 16);
+    ctx.fill();
+    ctx.fillStyle = dark || '#0b0826';
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (q.modules[r][c]) {
+          ctx.fillRect(x + (c + quiet) * cell, y + (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  function certLink(rec) {
+    return String(rec.verifyUrl || SHORT_BASE + rec.id).replace(/^https?:\/\//, '');
+  }
+  function certDate(rec) {
+    return rec.dateAr || fmtDateAr(rec.iso) || rec.date || '';
+  }
+  function stageLabel(d) {
+    return d.index && d.total ? 'المرحلة ' + d.index + ' من ' + d.total : '';
+  }
+
+  /* سطر معلومة: عنوان صغير فوقه القيمة */
+  function infoRow(ctx, x, y, label, value, o) {
+    o = o || {};
+    draw(ctx, label, x, y, { font: '400 21px ' + AR, color: o.labelColor || '#a79dcf', align: 'left', dir: 'rtl' });
+    draw(ctx, value, x, y + (o.gap || 34), {
+      font: (o.weight || '700') + ' ' + (o.size || 30) + 'px ' + (o.ar ? AR : MONO),
+      color: o.color || '#e9e3ff', align: 'left', dir: o.ar ? 'rtl' : 'ltr', ls: o.ar ? undefined : '1px'
+    });
+  }
+
+  function drawCertificate(rec) {
+    var W = CERT_W, H = CERT_H;
+    var cv = certCanvas();
+    var ctx = cv.getContext('2d');
+    var d = describe(rec);
+
+    ctx.fillStyle = '#fbf9ff';
+    ctx.fillRect(0, 0, W, H);
+    var g1 = ctx.createRadialGradient(W * 0.15, 0, 0, W * 0.15, 0, 900);
+    g1.addColorStop(0, 'rgba(124,58,237,0.1)');
+    g1.addColorStop(1, 'rgba(124,58,237,0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, W, H);
+    var g2 = ctx.createRadialGradient(W * 0.95, H, 0, W * 0.95, H, 800);
+    g2.addColorStop(0, 'rgba(76,29,149,0.1)');
+    g2.addColorStop(1, 'rgba(76,29,149,0)');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.strokeStyle = VIO_D;
+    ctx.lineWidth = 7;
+    ctx.strokeRect(40, 40, W - 80, H - 80);
+    ctx.strokeStyle = 'rgba(124,58,237,0.35)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(62, 62, W - 124, H - 124);
+    ctx.restore();
+
+    function corner(x, y, sx, sy) {
+      ctx.save();
+      ctx.strokeStyle = VIO;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(x, y + sy * 54);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x + sx * 54, y);
+      ctx.stroke();
+      ctx.restore();
+    }
+    corner(100, 100, 1, 1);
+    corner(W - 100, 100, -1, 1);
+    corner(100, H - 100, 1, -1);
+    corner(W - 100, H - 100, -1, -1);
+
+    ctx.save();
+    ctx.fillStyle = VIO_D;
+    ctx.beginPath();
+    ctx.arc(W / 2, 164, 44, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    bolt(ctx, W / 2, 164, 40, '#ffffff');
+    draw(ctx, 'VOLTHUB', W / 2, 242, { font: '400 26px ' + DIS, color: VIO_D, dir: 'ltr', ls: '8px' });
+
+    draw(ctx, rec.typeLabel || 'شهادة إتمام', W / 2, 314, { font: '700 30px ' + AR, color: '#5b21b6', ls: '2px' });
+
+    var nameSize = fitFont(ctx, rec.name, AR, '900', 118, 56, W - 400);
+    draw(ctx, rec.name, W / 2, 438, { font: '900 ' + nameSize + 'px ' + AR, color: '#1c0f42' });
+    if (rec.latin) draw(ctx, rec.latin, W / 2, 480, { font: '500 21px ' + MONO, color: '#7c6ea8', dir: 'ltr', ls: '10px' });
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(124,58,237,0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 280, 518); ctx.lineTo(W / 2 + 280, 518); ctx.stroke();
+    ctx.restore();
+
+    if (d.field) draw(ctx, d.field, W / 2, 576, { font: '700 30px ' + AR, color: '#6b5f9e' });
+    var stageSize = fitFont(ctx, d.stage, AR, '900', 76, 36, W - 400);
+    draw(ctx, d.stage, W / 2, 660, { font: '900 ' + stageSize + 'px ' + AR, color: VIO_D });
+
+    var sl = stageLabel(d);
+    if (sl) {
+      setFont(ctx, '700', 26, AR);
+      var lw = ctx.measureText(sl).width + 62;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(109,40,217,0.45)';
+      ctx.lineWidth = 1.5;
+      rr(ctx, W / 2 - lw / 2, 694, lw, 52, 26);
+      ctx.stroke();
+      ctx.restore();
+      draw(ctx, sl, W / 2, 730, { font: '700 26px ' + AR, color: '#4c1d95' });
+    }
+
+    draw(ctx, 'شهادة صادرة من سجل VoltHub · بتتحقق أونلاين بكود فريد', W / 2, sl ? 812 : 762, {
+      font: '400 24px ' + AR, color: '#8a7cb8'
+    });
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(124,58,237,0.22)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(150, 868); ctx.lineTo(W - 150, 868); ctx.stroke();
+    ctx.restore();
+
+    var qrSize = 168;
+    var qx = W - 160 - qrSize, qy = 896;
+    qrCanvasDraw(ctx, rec.verifyUrl, qx, qy, qrSize, '#1c0f42', '#ffffff', 12);
+    draw(ctx, 'امسح للتحقق', qx - 34, qy + qrSize / 2 + 9, { font: '600 26px ' + AR, color: '#6b5f9e', align: 'right' });
+
+    var LX = 168;
+    infoRow(ctx, LX, 896, 'تاريخ الإتمام', certDate(rec), { ar: true, size: 38, gap: 46, labelColor: '#7c6ea8', color: '#2a1b57' });
+    infoRow(ctx, LX + 480, 896, 'رقم الشهادة', rec.id, { size: 38, gap: 46, labelColor: '#7c6ea8', color: '#2a1b57' });
+
+    draw(ctx, 'لينك التحقق', LX, 1034, { font: '600 26px ' + AR, color: '#7c6ea8', align: 'left', dir: 'rtl' });
+    draw(ctx, certLink(rec), LX + 156, 1034, { font: '600 38px ' + MONO, color: VIO_D, align: 'left', dir: 'ltr' });
+    return cv;
+  }
+
+  function buildCertificate(rec) {
+    return drawCertificate(rec);
+  }
+
+  function buildLandscapeCanvas(rec) {
+    return drawCertificate(rec);
   }
 
   function canvasToBlob(cv) {
@@ -749,6 +877,197 @@
     });
   }
 
+
+  /* ---------- وصف الشهادة: المجال والمرحلة (للصفحة ولزرار «اعمل زي فلان») ---------- */
+  /* فهرس المجالات: [id, الاسم, عدد المراحل]. ده احتياطي بس — الشهادات الجديدة
+     بتيجي منها field_id من قاعدة البيانات. الفهرس ده بيغطي الشهادات القديمة. */
+  var FIELD_INDEX = [
+    ["programming","البرمجة",14],
+    ["cyber","الأمن السيبراني",31],
+    ["ai","الذكاء الاصطناعي",19],
+    ["networks","الشبكات",13],
+    ["vibe","الفايب كودينج",5],
+    ["ml","تعلم الآلة",5],
+    ["ctf","مسابقات CTF",5],
+    ["backend","الباك إند",7],
+    ["apidesign","تصميم الـ API",5],
+    ["sysdesign","تصميم الأنظمة",17],
+    ["devops","ديف أوبس",5],
+    ["seo","الـ SEO",5],
+    ["engineer","المهندس",5],
+    ["doctor","الدكتور",11],
+    ["farmer","المزارع",5],
+    ["employee","الموظف",5],
+    ["student","الطالب",11],
+    ["plumber","السباك",5],
+    ["carpenter","النجار",5],
+    ["merchant","التاجر",5],
+    ["eng-civil","الهندسة المدنية",4],
+    ["eng-mech","الهندسة الميكانيكية",4],
+    ["eng-elec","الهندسة الكهربائية",4],
+    ["eng-chem","الهندسة الكيميائية",4],
+    ["eng-arch","الهندسة المعمارية",4],
+    ["eng-ind","الهندسة الصناعية",4],
+    ["eng-mecha","الميكاترونيكس والروبوتيكس",4],
+    ["eng-aero","هندسة الفضاء",4],
+    ["eng-petr","هندسة البترول والتعدين",4],
+    ["eng-env","هندسة البيئة والمياه",4],
+    ["eng-bio","الهندسة الطبية الحيوية",4],
+    ["eng-mat","هندسة المواد واللحام",4],
+    ["med-internal","الباطنة",5],
+    ["med-surg","الجراحة العامة",5],
+    ["med-peds","الأطفال",5],
+    ["med-obgyn","النساء والتوليد",5],
+    ["med-ortho","العظام",5],
+    ["med-eye-ent","العيون والأنف والأذن",5],
+    ["med-neuro-psych","المخ والأعصاب والنفسية",5],
+    ["med-derm","الجلدية والتجميل",5],
+    ["med-rad-path","الأشعة والتحاليل والباثولوجي",5],
+    ["med-anes-er","التخدير والرعاية المركزة والطوارئ",5],
+    ["med-family","طب الأسرة والصحة العامة",5],
+    ["med-allied","مجالات صحية قريبة",5],
+    ["fitness","جيم وتمرين",7],
+    ["graphic","الجرافيك ديزاين",5],
+    ["motion","الموشن جرافيك",5],
+    ["editing","المونتاج",5],
+    ["photoedit","تعديل الصور والفيديو",5],
+    ["drawing","الرسم والتلوين",5],
+    ["cooking","الطبخ",5],
+    ["business","إدارة الأعمال",5],
+    ["islam","الدين الإسلامي",12],
+    ["games","ألعاب الفيديو",6],
+    ["anime","الأنمي والمانجا والمانهوا",5],
+    ["art3d","ثنائي وثلاثي الأبعاد",5],
+    ["music","صناعة الأغاني",5],
+    ["office","الأوفيس والإنتاجية",4],
+    ["sport","الرياضة",5],
+    ["skills","مهارات",6],
+    ["languages","اللغات",6],
+    ["law","القانون والمحاماة",5],
+    ["photography","التصوير الفوتوغرافي والفيديو",5],
+    ["marketing","التسويق الرقمي وريادة الأعمال",4],
+    ["writing","الكتابة والصحافة وصناعة المحتوى",5],
+    ["aviation","الطيران والطيّار",5],
+    ["tailoring","الخياطة والموضة",5],
+    ["fitpro","مدرب لياقة وأخصائي تغذية",5],
+    ["langs","لغات البرمجة",19],
+    ["uiux","واجهات وتجربة المستخدم",7],
+    ["data","تحليل البيانات",6],
+    ["freelance","الفريلانس",4],
+    ["softskills","المهارات الناعمة",6],
+    ["automation","الأتمتة",6],
+    ["teacher","المعلم",4],
+    ["prompt","هندسة البرومبت",7],
+    ["visual","المصمم المرئي",5],
+    ["algs","الخوارزميات وهياكل البيانات",5],
+    ["mobile","تطوير الموبايل",8],
+    ["os","أساسيات نظام التشغيل",7],
+    ["bugbounty","الباج باونتي",5],
+    ["opensource","المساهمة في مفتوح المصدر",5],
+    ["nextjs","Next.js",7],
+    ["laravel","Laravel",7],
+    ["aidev","الذكاء الاصطناعي في التطوير",6],
+    ["linkedin","لينكدإن",6],
+    ["claude","كلود",6],
+    ["german","الألمانية",6],
+    ["spanish","الإسبانية",6],
+    ["computerbasics","أساسيات الكمبيوتر",9],
+    ["dialects","اللهجات",0],
+    ["english","الإنجليزي",6],
+    ["crm","أنظمة إدارة العملاء",6],
+    ["cloud","الحوسبة السحابية",5],
+    ["qa","اختبار البرمجيات",5],
+    ["accounting","المحاسبة والمالية",5],
+    ["pm","إدارة المشاريع",5],
+    ["electrician","الكهرباء المنزلية والصناعية",5],
+    ["sales","المبيعات وخدمة العملاء",5],
+    ["product","إدارة المنتجات الرقمية",5],
+    ["iot","إنترنت الأشياء والأنظمة المدمجة",5],
+    ["psychology","علم النفس",5],
+    ["science","العلوم والرياضيات",5],
+    ["admissions","التقديم للجامعات والبحث العلمي",5],
+    ["hr","الموارد البشرية",5],
+    ["translation","الترجمة",5],
+    ["ecommerce","التجارة الإلكترونية",5],
+    ["solar","الطاقة المتجددة",5],
+    ["automech","ميكانيكا وصيانة السيارات",5],
+    ["hvac","التكييف والتبريد",5],
+    ["interior","التصميم الداخلي",5],
+    ["hospitality","السياحة والضيافة",5],
+    ["fashion","تصميم الأزياء",5],
+    ["beauty","الحلاقة والتجميل",5],
+    ["welding","اللحام وتشكيل المعادن",5],
+    ["hse","الأمن والسلامة المهنية",5],
+    ["blockchain","البلوكشين والعقود الذكية",5],
+    ["logistics","اللوجستيات وسلاسل الإمداد",5],
+    ["med-dentistry","طب الأسنان",5],
+    ["med-physio","العلاج الطبيعي",4],
+    ["med-vet","الطب البيطري",4],
+    ["print3d","الطباعة ثلاثية الأبعاد",5],
+    ["raspberry","راسبيري باي والذكاء الاصطناعي على الأجهزة الصغيرة",5],
+    ["phonerepair","صيانة الموبايل واللابتوب",5],
+    ["drones","الدرونز",5],
+    ["databases","قواعد البيانات",5]
+  ];
+
+  function normName(s) {
+    return String(s == null ? '' : s)
+      .replace(/^مسار\s+/, '')
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function resolveField(name) {
+    var n = normName(name);
+    if (!n) return null;
+    for (var i = 0; i < FIELD_INDEX.length; i++) {
+      if (normName(FIELD_INDEX[i][1]) === n) return FIELD_INDEX[i];
+    }
+    return null;
+  }
+
+  /* بيطلّع من الشهادة: المجال، المرحلة، رقم المرحلة من كام */
+  function describe(rec) {
+    rec = rec || {};
+    var t = String(rec.type || '').toLowerCase();
+    var sub = String(rec.sub || '');
+    var parts = sub.split('·').map(function (x) { return x.trim(); }).filter(Boolean);
+    var out = { field: '', stage: '', index: 0, total: 0, parts: parts };
+    var m = sub.match(/المرحلة\s*(\d+)\s*من\s*(\d+)/);
+    if (m) { out.index = parseInt(m[1], 10) || 0; out.total = parseInt(m[2], 10) || 0; }
+    if (t === 'stage') {
+      out.field = parts[0] || '';
+      out.stage = rec.unit || '';
+    } else if (t === 'track') {
+      out.field = rec.unit || parts[0] || '';
+      out.stage = 'المسار كامل';
+    } else if (t === 'language') {
+      out.field = normName(parts[0] || '');
+      out.stage = String(parts[1] || '').replace(/^المرحلة:\s*/, '');
+    } else {
+      out.field = rec.unit || parts[0] || '';
+      out.stage = parts[1] || '';
+    }
+    if (rec.stageIndex) out.index = Number(rec.stageIndex) || out.index;
+    if (rec.stagesTotal) out.total = Number(rec.stagesTotal) || out.total;
+    if (rec.fieldId) out.fieldId = String(rec.fieldId);
+    return out;
+  }
+
+  /* رابط «اعمل زي فلان»: صفحة نفس المجال. لو المجال مش معروف بيروح للرئيسية،
+     وapp.js نفسه بيرجّع للرئيسية لو المجال مش موجود — يعني مفيش 404 في أي حالة. */
+  function fieldHref(rec) {
+    var d = describe(rec);
+    var id = d.fieldId || '';
+    if (!id) {
+      var hit = resolveField(d.field);
+      if (hit) id = hit[0];
+    }
+    if (!id) return '/#/';
+    return '/#/f/' + encodeURIComponent(id) + '/roadmap';
+  }
+
   window.VoltCert = {
     CERTS: CERTS,
     normalizeCode: normalizeCode,
@@ -756,14 +1075,22 @@
     lookupAsync: lookupAsync,
     fromRow: fromRow,
     fmtDate: fmtDate,
+    fmtDateAr: fmtDateAr,
     sbReady: sbReady,
     titleOf: titleOf,
-    verifyUrl: function (code) { return VERIFY_BASE + normalizeCode(code); },
+    shortUrl: function (code) { return SHORT_BASE + normalizeCode(code); },
+    verifyUrl: function (code) { return SHORT_BASE + normalizeCode(code); },
+    longUrl: function (code) { return VERIFY_BASE + normalizeCode(code); },
+    describe: describe,
+    fieldHref: fieldHref,
+    resolveField: resolveField,
+    fieldIndex: FIELD_INDEX,
     qrSvg: qrSvg,
     cardHTML: cardHTML,
     renderCard: renderCard,
     buildStoryCanvas: buildStoryCanvas,
     buildLandscapeCanvas: buildLandscapeCanvas,
+    buildCertificate: buildCertificate,
     share: share,
     downloadBlob: downloadBlob,
     fileName: fileName

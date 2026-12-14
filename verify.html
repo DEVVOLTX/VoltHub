@@ -2,926 +2,678 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>التحقق من شهادة — VoltHub</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>تحقق من شهادة — VoltHub</title>
+    <meta name="description" content="شهادة VoltHub موثّقة بكود فريد. افتح اللينك تشوف اسم صاحب الشهادة والمجال والمرحلة اللي خلّصها، وتبدأ نفس المسار." />
+    <meta name="theme-color" content="#0b0826" />
+    <link rel="canonical" href="https://volt-hub-tau.vercel.app/verify" />
+    <meta property="og:site_name" content="VoltHub" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:title" content="شهادة موثّقة على VoltHub ⚡" />
+    <meta property="og:description" content="شهادة إتمام مسجّلة في سجل VoltHub — الاسم والمجال والمرحلة، وكود فريد للتحقق. افتح اللينك وابدأ نفس المسار." />
+    <meta property="og:url" content="https://volt-hub-tau.vercel.app/verify" />
+    <meta property="og:image" content="https://volt-hub-tau.vercel.app/assets/og-cert.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="شهادة موثّقة على VoltHub" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="شهادة موثّقة على VoltHub ⚡" />
+    <meta name="twitter:description" content="شهادة إتمام مسجّلة في سجل VoltHub — الاسم والمجال والمرحلة، وكود فريد للتحقق." />
+    <meta name="twitter:image" content="https://volt-hub-tau.vercel.app/assets/og-cert.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/neo-standalone.css" />
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;500;600&display=swap");
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        background: #05080a;
-        color: #e9f5f8;
-        font-family: "Cairo", "Noto Sans Arabic", sans-serif;
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body.vh-verify {
         -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
-      body {
-        min-height: 100vh;
-        background-image:
-          radial-gradient(
-            700px 500px at 88% -10%,
-            rgba(0, 212, 232, 0.16),
-            transparent 70%
-          ),
-          radial-gradient(
-            600px 500px at 0% 110%,
-            rgba(75, 77, 240, 0.16),
-            transparent 70%
-          );
-      }
-      .wrap {
-        max-width: 1180px;
+      .vw {
+        width: 100%;
+        max-width: 640px;
         margin: 0 auto;
-        padding: 26px 18px 70px;
+        padding: 14px 16px calc(96px + env(safe-area-inset-bottom));
       }
-      .bar {
+      /* ---------- البار ---------- */
+      .vbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 34px;
+        gap: 12px;
+        padding: 10px 4px 16px;
       }
-      .brand {
-        font-family: "Anton", Impact, sans-serif;
-        font-size: 24px;
-        letter-spacing: 2.4px;
-        color: #eafcff;
-        display: flex;
+      .vbrand {
+        display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
         text-decoration: none;
+        font-family: "Anton", Impact, sans-serif;
+        font-size: 21px;
+        letter-spacing: 2.2px;
+        color: #eafcff;
         direction: ltr;
       }
-      .brand .dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #00d4e8;
-        box-shadow: 0 0 16px #00d4e8;
+      .vbrand .bolt {
+        width: 22px;
+        height: 22px;
+        display: block;
+        filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.9));
       }
-      .brand b {
-        color: #00d4e8;
-      }
-      .bar .back {
-        font-size: 13.5px;
-        color: #8ba3ad;
+      .vbrand b { color: #a78bfa; }
+      .vback {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #c9c2ea;
         text-decoration: none;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 8px 14px;
-        border-radius: 11px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        padding: 7px 14px;
+        border-radius: 99px;
       }
-      .bar .back:hover {
-        color: #eafcff;
-        border-color: rgba(0, 212, 232, 0.4);
-      }
-      .status {
+      .vback:hover { color: #fff; border-color: rgba(167, 139, 250, 0.5); }
+
+      /* ---------- كارت الحالة ---------- */
+      .vstate {
         display: flex;
         align-items: center;
-        gap: 16px;
-        padding: 18px 22px;
+        gap: 12px;
+        padding: 14px 16px;
         border-radius: 18px;
-        margin-bottom: 22px;
-        background: linear-gradient(
-          160deg,
-          rgba(57, 229, 140, 0.14),
-          rgba(57, 229, 140, 0.04)
-        );
-        border: 1px solid rgba(57, 229, 140, 0.38);
+        margin-bottom: 14px;
+        background: linear-gradient(160deg, rgba(74, 222, 128, 0.14), rgba(74, 222, 128, 0.03));
+        border: 1px solid rgba(74, 222, 128, 0.34);
       }
-      .status .ico {
-        width: 46px;
-        height: 46px;
+      .vstate .ico {
+        width: 38px;
+        height: 38px;
         border-radius: 50%;
         display: grid;
         place-items: center;
-        font-size: 22px;
-        background: rgba(57, 229, 140, 0.18);
-        color: #39e58c;
+        font-size: 19px;
+        background: rgba(74, 222, 128, 0.18);
+        color: #4ade80;
         flex: 0 0 auto;
       }
-      .status h1 {
+      .vstate .txt { min-width: 0; }
+      .vstate h1 {
         margin: 0;
-        font-size: 22px;
-        color: #c9ffe4;
-        font-weight: 800;
+        font-size: 17px;
+        font-family: "Cairo", sans-serif;
+        font-weight: 900;
+        color: #d6ffe6;
+        letter-spacing: 0;
       }
-      .status p {
-        margin: 4px 0 0;
-        font-size: 13.5px;
-        color: #8fbfa8;
+      .vstate p { margin: 3px 0 0; font-size: 12.5px; color: #9fd0b6; line-height: 1.6; }
+      .vstate.bad {
+        background: linear-gradient(160deg, rgba(248, 113, 113, 0.15), rgba(248, 113, 113, 0.03));
+        border-color: rgba(248, 113, 113, 0.36);
       }
-      .status.bad {
-        background: linear-gradient(
-          160deg,
-          rgba(255, 107, 107, 0.14),
-          rgba(255, 107, 107, 0.04)
-        );
-        border-color: rgba(255, 107, 107, 0.38);
+      .vstate.bad .ico { background: rgba(248, 113, 113, 0.18); color: #f87171; }
+      .vstate.bad h1 { color: #ffd9d9; }
+      .vstate.bad p { color: #cfa6a6; }
+      .vstate.wait {
+        background: linear-gradient(160deg, rgba(139, 92, 246, 0.16), rgba(139, 92, 246, 0.03));
+        border-color: rgba(167, 139, 250, 0.34);
       }
-      .status.bad .ico {
-        background: rgba(255, 107, 107, 0.18);
-        color: #ff6b6b;
-      }
-      .status.bad h1 {
-        color: #ffd0d0;
-      }
-      .status.bad p {
-        color: #c9a3a3;
-      }
-      .meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-bottom: 26px;
-      }
-      .meta .cell {
-        flex: 1 1 200px;
-        min-width: 0;
-      }
-      .meta .cell {
-        padding: 14px 16px;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-      .meta .k {
-        display: block;
-        font-size: 11.5px;
-        color: #7c96a1;
-        letter-spacing: 0.08em;
-        margin-bottom: 6px;
-      }
-      .meta .v {
-        font-size: 16px;
-        color: #e9f5f8;
-        font-weight: 700;
-      }
-      .meta .v.mono {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 14.5px;
-        direction: ltr;
-        unicode-bidi: isolate;
-        display: inline-block;
-      }
-      .code-ltr {
-        direction: ltr;
-        unicode-bidi: isolate;
-        display: inline-block;
-        font-family: "JetBrains Mono", monospace;
-      }
-      .stage {
-        display: flex;
-        justify-content: center;
-      }
-      .vcard-wrap {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        overflow: hidden;
-      }
-      /* certificate styles (same as cert.html) */
-      .vcard {
+      .vstate.wait .ico { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+      .vstate.wait h1 { color: #e6dcff; }
+      .vstate.wait p { color: #b6a9dd; }
+
+      /* ---------- الشهادة ---------- */
+      .vcert {
         position: relative;
-        width: 1440px;
-        height: 1018px;
-        flex: 0 0 auto;
-        transform-origin: top center;
-        background: #05080a;
+        border-radius: 24px;
+        padding: 26px 20px 20px;
+        background:
+          radial-gradient(120% 80% at 50% -10%, rgba(139, 92, 246, 0.22), transparent 62%),
+          linear-gradient(170deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025) 46%, rgba(124, 58, 237, 0.1));
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        box-shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.12);
         overflow: hidden;
-        border-radius: 34px;
+        text-align: center;
       }
-      .glow {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(90px);
-        opacity: 0.5;
-      }
-      .g1 {
-        width: 720px;
-        height: 720px;
-        right: -160px;
-        top: -260px;
-        background: radial-gradient(
-          circle,
-          #00d4e8 0%,
-          rgba(0, 212, 232, 0) 70%
-        );
-      }
-      .g2 {
-        width: 640px;
-        height: 640px;
-        left: -180px;
-        bottom: -240px;
-        background: radial-gradient(
-          circle,
-          #4b4df0 0%,
-          rgba(75, 77, 240, 0) 70%
-        );
-        opacity: 0.42;
-      }
-      .g3 {
-        width: 520px;
-        height: 520px;
-        left: 44%;
-        top: 32%;
-        background: radial-gradient(
-          circle,
-          #f04bad 0%,
-          rgba(240, 75, 173, 0) 70%
-        );
-        opacity: 0.2;
-      }
-      .grid {
+      .vcert::after {
+        content: "";
         position: absolute;
         inset: 0;
-        background-image:
-          linear-gradient(rgba(0, 212, 232, 0.06) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(0, 212, 232, 0.06) 1px, transparent 1px);
-        background-size: 64px 64px;
-        -webkit-mask-image: radial-gradient(
-          circle at 50% 45%,
-          #000 0%,
-          transparent 78%
-        );
-        mask-image: radial-gradient(
-          circle at 50% 45%,
-          #000 0%,
-          transparent 78%
-        );
-      }
-      .card {
-        position: absolute;
-        inset: 64px;
-        border-radius: 30px;
-        padding: 46px 60px 34px;
-        display: flex;
-        flex-direction: column;
-        background: linear-gradient(
-          165deg,
-          rgba(255, 255, 255, 0.085),
-          rgba(255, 255, 255, 0.022) 46%,
-          rgba(0, 212, 232, 0.05)
-        );
-        border: 1px solid rgba(0, 212, 232, 0.3);
-        box-shadow:
-          0 40px 90px -40px rgba(0, 0, 0, 0.95),
-          inset 0 1px 0 rgba(255, 255, 255, 0.13),
-          inset 0 0 60px rgba(0, 212, 232, 0.05);
-        -webkit-backdrop-filter: blur(22px) saturate(150%);
-        backdrop-filter: blur(22px) saturate(150%);
-      }
-      .gold {
-        position: absolute;
-        inset: 15px;
-        border-radius: 20px;
-        border: 1px solid rgba(214, 178, 94, 0.3);
         pointer-events: none;
-        box-shadow: inset 0 0 40px rgba(214, 178, 94, 0.05);
+        border-radius: 24px;
+        box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.12);
       }
-      .stamp {
-        position: absolute;
-        left: 50%;
-        top: 66%;
-        transform: translate(-50%, -50%) rotate(-9deg);
-        font-family: "Anton", Impact, sans-serif;
-        font-size: 150px;
-        letter-spacing: 22px;
-        color: rgba(233, 245, 248, 0.013);
-        border: 2px solid rgba(233, 245, 248, 0.011);
-        padding: 4px 30px 0;
+      .vmark {
+        width: 54px;
+        height: 54px;
+        margin: 0 auto 10px;
+        display: grid;
+        place-items: center;
         border-radius: 16px;
-        pointer-events: none;
-        white-space: nowrap;
-        direction: ltr;
+        background: linear-gradient(150deg, #8b5cf6, #6d28d9);
+        box-shadow: 0 16px 34px -16px rgba(139, 92, 246, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.3);
       }
-      .top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        position: relative;
-        z-index: 1;
-      }
-      .brand2 {
-        font-family: "Anton", Impact, sans-serif;
-        font-size: 27px;
-        letter-spacing: 2.4px;
-        color: #eafcff;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        direction: ltr;
-      }
-      .brand2 span {
-        display: inline-block;
-      }
-      .brand2 .dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #00d4e8;
-        box-shadow: 0 0 16px #00d4e8;
-      }
-      .brand2 b {
-        color: #00d4e8;
-      }
-      .kicker {
-        font-family: "JetBrains Mono", monospace;
+      .vmark svg { width: 28px; height: 28px; display: block; }
+      .vkind {
         font-size: 11.5px;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        color: #6f8c98;
-      }
-      .mid {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        position: relative;
-        z-index: 1;
-        padding-bottom: 6px;
-      }
-      .eyebrow {
-        font-size: 15px;
-        color: #8fd9e6;
-        letter-spacing: 0.16em;
-        margin-bottom: 10px;
-      }
-      .eyebrow::before,
-      .eyebrow::after {
-        content: "";
-        display: inline-block;
-        width: 38px;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, #00d4e8);
-        vertical-align: middle;
-        margin: 0 14px;
-      }
-      .eyebrow::after {
-        background: linear-gradient(270deg, transparent, #00d4e8);
-      }
-      .vcard h1 {
-        margin: 0;
-        font-size: 74px;
-        line-height: 1.16;
-        font-weight: 900;
-        color: #f2fdff;
-        letter-spacing: -0.5px;
-        text-shadow: 0 0 46px rgba(0, 212, 232, 0.28);
-      }
-      .latin {
-        margin-top: 8px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 16px;
-        letter-spacing: 0.42em;
-        color: #7fa6b3;
-        text-transform: uppercase;
-        direction: ltr;
-      }
-      .unit {
-        margin-top: 24px;
-        font-size: 56px;
-        font-weight: 900;
-        line-height: 1.25;
-        color: #00d4e8;
-        text-shadow: 0 0 34px rgba(0, 212, 232, 0.35);
-      }
-      .csub {
-        margin-top: 10px;
-        font-size: 19px;
-        color: #c6dde4;
-        font-weight: 300;
-      }
-      .dateline {
-        margin-top: 22px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 13px;
-        letter-spacing: 0.06em;
-        color: #9dbcc6;
-        direction: rtl;
-      }
-      .dateline .k {
-        font-family: "Cairo", sans-serif;
-        font-size: 13.5px;
-        color: #8ba3ad;
-      }
-      .dateline .v {
-        color: #dfeef3;
-        unicode-bidi: isolate;
-        direction: ltr;
-      }
-      .dateline .sep {
-        color: #4d6673;
-      }
-      .dateline .k {
-        unicode-bidi: isolate;
-      }
-      .dateline::before {
-        content: "";
-        display: inline-block;
-        width: 34px;
-        height: 1px;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(0, 212, 232, 0.55)
-        );
-      }
-      .logos {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 26px;
-        padding: 18px 0 14px;
-        border-top: 1px solid rgba(0, 212, 232, 0.13);
-        position: relative;
-        z-index: 1;
-      }
-      .logos svg {
-        width: 27px;
-        height: 27px;
-        fill: rgba(255, 255, 255, 0.42);
-      }
-      .foot {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        border-top: 1px solid rgba(0, 212, 232, 0.16);
-        padding-top: 14px;
-        position: relative;
-        z-index: 1;
-        direction: ltr;
-      }
-      .foot-l {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11.5px;
-        letter-spacing: 0.06em;
-        color: #7c96a1;
-        unicode-bidi: isolate;
-      }
-      .foot-c {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11.5px;
-        letter-spacing: 0.06em;
-        color: #7c96a1;
-      }
-      .foot-c .ltr {
-        direction: ltr;
-        unicode-bidi: isolate;
-      }
-      .foot-c .ar {
-        direction: rtl;
-        unicode-bidi: isolate;
-        font-family: "Cairo", sans-serif;
-        letter-spacing: 0;
-        font-size: 12px;
-      }
-      .foot-c .sep {
-        color: #4d6673;
-      }
-      .foot-l {
-        direction: ltr;
-      }
-      .qr {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 5px;
-        margin-top: -6px;
-      }
-      .qrimg {
-        width: 84px;
-        height: 84px;
-        border-radius: 8px;
-        overflow: hidden;
-        background: #fff;
-        padding: 4px;
-        box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.9);
-      }
-      .qrimg svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-      .qr span {
-        font-size: 10.5px;
-        color: #7c96a1;
-      }
-      .badbox {
-        padding: 30px 26px;
-        border-radius: 20px;
-        background: rgba(255, 107, 107, 0.05);
-        border: 1px solid rgba(255, 107, 107, 0.22);
-        text-align: center;
-      }
-      .badbox h2 {
-        margin: 0 0 10px;
-        font-size: 20px;
-        color: #ffd0d0;
-      }
-      .badbox p {
-        margin: 0 auto;
-        max-width: 520px;
-        font-size: 14.5px;
-        color: #c9a3a3;
-        line-height: 1.9;
-      }
-      .badbox .codes {
-        margin-top: 18px;
-        display: flex;
-        gap: 10px;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-      .badbox .codes a {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12.5px;
-        color: #8fd9e6;
-        text-decoration: none;
-        border: 1px solid rgba(0, 212, 232, 0.3);
-        padding: 7px 12px;
-        border-radius: 10px;
-        direction: rtl;
-        unicode-bidi: isolate;
-      }
-      .retry {
-        margin: 20px auto 0;
-        max-width: 560px;
-      }
-      .retry label {
-        display: block;
-        font-size: 12.5px;
-        color: #9dbcc6;
-        margin-bottom: 8px;
-      }
-      .retry form {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-      .retry input {
-        flex: 1 1 210px;
-        min-width: 0;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(0, 212, 232, 0.28);
-        border-radius: 12px;
-        color: #eafcff;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 14px;
         letter-spacing: 0.14em;
+        color: #b7a7e8;
+        margin: 0 0 10px;
+        font-weight: 700;
+      }
+      .vname {
+        margin: 0;
+        font-family: "Cairo", sans-serif;
+        font-weight: 900;
+        font-size: clamp(26px, 8.4vw, 38px);
+        line-height: 1.2;
+        color: #f6f2ff;
+        letter-spacing: -0.01em;
+        text-shadow: 0 0 40px rgba(139, 92, 246, 0.35);
+        overflow-wrap: anywhere;
+      }
+      .vlatin {
+        margin: 6px 0 0;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.32em;
+        color: #9a8fc4;
+        text-transform: uppercase;
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+      .vrule {
+        height: 1px;
+        margin: 18px auto;
+        max-width: 220px;
+        background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.55), transparent);
+      }
+      .vunit {
+        font-family: "Cairo", sans-serif;
+        font-weight: 900;
+        font-size: clamp(19px, 5.6vw, 24px);
+        color: #a78bfa;
+        line-height: 1.35;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .vunit .fld {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #b9b2dc;
+        margin-bottom: 4px;
+        letter-spacing: 0;
+      }
+      .vprog { margin: 16px auto 0; max-width: 340px; }
+      .vprog .vpt {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: 11.5px;
+        color: #a79dcf;
+        font-weight: 700;
+        margin-bottom: 7px;
+      }
+      .vprog .vpt b { color: #e6dcff; font-weight: 800; }
+      .vprog .vpb {
+        height: 7px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.09);
+        overflow: hidden;
+      }
+      .vprog .vpb i {
+        display: block;
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #6d28d9, #a78bfa);
+        box-shadow: 0 0 14px rgba(139, 92, 246, 0.75);
+      }
+      .vgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 18px;
+        text-align: start;
+      }
+      .vgrid .cell {
+        padding: 11px 13px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        min-width: 0;
+      }
+      .vgrid .k {
+        display: block;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: #9a90c0;
+        margin-bottom: 5px;
+        font-weight: 700;
+      }
+      .vgrid .v {
+        font-size: 14px;
+        font-weight: 800;
+        color: #f2f0ff;
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      .vgrid .v.ar { direction: rtl; font-size: 13.5px; }
+      .vgrid .v.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13.5px; letter-spacing: 0.04em; }
+
+      .vqr {
+        margin: 18px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px;
+        border-radius: 18px;
+        background: rgba(10, 7, 28, 0.5);
+        border: 1px solid rgba(167, 139, 250, 0.2);
+        text-align: start;
+      }
+      .vqr .box {
+        width: 96px;
+        height: 96px;
+        flex: 0 0 auto;
+        border-radius: 12px;
+        background: #fff;
+        padding: 5px;
+      }
+      .vqr .box svg { width: 100%; height: 100%; display: block; }
+      .vqr .txt { min-width: 0; }
+      .vqr .txt b {
+        display: block;
+        font-size: 13px;
+        color: #e6dcff;
+        margin-bottom: 4px;
+        font-weight: 800;
+      }
+      .vqr .txt span {
+        display: block;
+        font-size: 11.5px;
+        color: #a79dcf;
+        line-height: 1.7;
+      }
+      .vshort {
+        display: block;
+        margin-top: 10px;
+        padding: 9px 12px;
+        border-radius: 12px;
+        background: rgba(139, 92, 246, 0.1);
+        border: 1px dashed rgba(167, 139, 250, 0.35);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.02em;
+        color: #d9cfff;
+        direction: ltr;
+        unicode-bidi: isolate;
         text-align: center;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+      .vshort:hover { background: rgba(139, 92, 246, 0.18); color: #fff; }
+
+      /* ---------- الأزرار ---------- */
+      .vactions { margin-top: 18px; display: grid; gap: 10px; }
+      .vcta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        width: 100%;
+        text-decoration: none;
+        font-family: "Cairo", sans-serif;
+        font-weight: 900;
+        font-size: 16px;
+        color: #fff;
+        background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+        border: 1px solid rgba(167, 139, 250, 0.5);
+        padding: 15px 18px;
+        border-radius: 16px;
+        box-shadow: 0 22px 46px -24px rgba(139, 92, 246, 0.95);
+        transition: filter 0.15s ease, transform 0.15s ease;
+        text-align: center;
+      }
+      .vcta:hover { filter: brightness(1.07); transform: translateY(-1px); }
+      .vcta .arw { font-size: 17px; opacity: 0.9; }
+      .vcta-note {
+        margin: 8px 2px 0;
+        font-size: 12px;
+        color: #a79dcf;
+        text-align: center;
+        line-height: 1.7;
+      }
+      .vrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .vghost {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        text-decoration: none;
+        font-family: "Cairo", sans-serif;
+        font-weight: 800;
+        font-size: 13.5px;
+        color: #ece8ff;
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         padding: 12px 14px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+        min-width: 0;
+      }
+      .vghost:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(167, 139, 250, 0.45); }
+      .vghost[disabled] { opacity: 0.6; cursor: default; }
+      .vhint {
+        margin: 20px 4px 0;
+        font-size: 11.5px;
+        line-height: 1.8;
+        color: #a79dcf;
+        text-align: center;
+      }
+      .vhint b { color: #b9b2dc; }
+
+      /* ---------- الكود الغلط ---------- */
+      .vbad { margin-top: 4px; }
+      .vbad .try {
+        margin-top: 14px;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .vbad .try label { display: block; font-size: 12px; color: #b9b2dc; margin-bottom: 8px; font-weight: 700; }
+      .vbad .try form { display: flex; gap: 8px; flex-wrap: wrap; }
+      .vbad .try input {
+        flex: 1 1 170px;
+        min-width: 0;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(167, 139, 250, 0.32);
+        border-radius: 13px;
+        color: #f2f0ff;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 15px;
+        letter-spacing: 0.16em;
+        text-align: center;
+        padding: 12px 12px;
         direction: ltr;
         unicode-bidi: isolate;
         outline: none;
         text-transform: uppercase;
       }
-      .retry input:focus {
-        border-color: rgba(0, 212, 232, 0.7);
-        box-shadow: 0 0 0 3px rgba(0, 212, 232, 0.13);
-      }
-      .retry input::placeholder {
-        color: #5f7c88;
-        letter-spacing: 0.14em;
-        text-transform: none;
-      }
-      .btn-retry {
+      .vbad .try input:focus { border-color: rgba(167, 139, 250, 0.75); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2); }
+      .vbad .try button {
         flex: 0 0 auto;
         border: 0;
         cursor: pointer;
         font-family: "Cairo", sans-serif;
-        font-weight: 800;
-        font-size: 14.5px;
-        color: #04161b;
-        background: linear-gradient(135deg, #00d4e8, #39e58c);
-        padding: 12px 22px;
-        border-radius: 12px;
-        box-shadow: 0 10px 26px -14px rgba(0, 212, 232, 0.9);
-      }
-      .btn-retry:hover {
-        filter: brightness(1.06);
-      }
-      .cta-line {
-        margin-top: 22px;
-        text-align: center;
-      }
-      .cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        text-decoration: none;
-        font-family: "Cairo", sans-serif;
-        font-weight: 800;
-        font-size: 15px;
-        color: #04161b;
-        background: linear-gradient(135deg, #00d4e8, #39e58c);
-        padding: 13px 24px;
+        font-weight: 900;
+        font-size: 14px;
+        color: #fff;
+        background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+        padding: 12px 20px;
         border-radius: 13px;
-        box-shadow: 0 14px 34px -16px rgba(0, 212, 232, 0.9);
       }
-      .cta:hover {
-        filter: brightness(1.06);
+      .vbad .vnote {
+        margin: 12px 0 0;
+        font-size: 12.5px;
+        line-height: 1.85;
+        color: #b0a7d3;
       }
-      .cta-link {
-        display: inline-block;
-        font-size: 13.5px;
-        color: #8fd9e6;
-        text-decoration: none;
-        border-bottom: 1px dashed rgba(143, 217, 230, 0.5);
-        padding-bottom: 2px;
+
+      @media (min-width: 720px) {
+        .vw { max-width: 720px; padding-top: 22px; }
+        .vcert { padding: 34px 40px 26px; border-radius: 28px; }
+        .vgrid { gap: 12px; }
+        .vqr .box { width: 116px; height: 116px; }
+        .vcta { font-size: 17px; }
       }
-      .cta-link:hover {
-        color: #eafcff;
-        border-bottom-color: rgba(234, 252, 255, 0.75);
-      }
-      /* ---------- زرار تحميل الشهادة ---------- */
-      .dlrow {
-        margin: 18px auto 0;
-        text-align: center;
-      }
-      .dlrow[hidden] { display: none; }
-      .dlbtn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        border: 0;
-        cursor: pointer;
-        font-family: "Cairo", sans-serif;
+
+      /* ---------- ترفيع الأولوية فوق قواعد neo-standalone ---------- */
+      body.vh-verify a.vcta { color: #fff; }
+      body.vh-verify .vname,
+      body.vh-verify .vunit,
+      body.vh-verify .vstate h1,
+      body.vh-verify .vbad .try button { font-family: "Cairo", sans-serif; }
+      body.vh-verify button.vghost {
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #ece8ff;
+        box-shadow: none;
         font-weight: 800;
-        font-size: 15px;
-        color: #04161b;
-        background: linear-gradient(135deg, #00d4e8, #39e58c);
-        padding: 13px 26px;
-        border-radius: 13px;
-        box-shadow: 0 14px 34px -16px rgba(0, 212, 232, 0.9);
       }
-      .dlbtn:hover { filter: brightness(1.06); }
-      .dlbtn:disabled { opacity: 0.75; cursor: default; }
-      [hidden] {
-        display: none !important;
+      body.vh-verify button.vghost:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(167, 139, 250, 0.45);
+        transform: none;
+        filter: none;
       }
-      .hint {
-        margin-top: 26px;
-        text-align: center;
-        font-size: 12.5px;
-        color: #5f7c88;
+      body.vh-verify .vprog .vpb i {
+        background: linear-gradient(90deg, #6d28d9, #a78bfa);
       }
-      @media (max-width: 820px) {
-        .meta .cell {
-          flex: 1 1 44%;
-        }
-        .status h1 {
-          font-size: 19px;
-        }
-        .bar {
-          margin-bottom: 22px;
-        }
+      body.vh-verify .vprog .vpb { height: 8px; background: rgba(255, 255, 255, 0.11); }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; animation: none !important; }
       }
-      /* ---------- QR بره الكارت: مقاس حقيقي مش متأثر بتصغير الكارت ---------- */
-      .qrbox {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        margin: 4px auto 6px;
-        padding: 16px 18px 12px;
-        width: max-content;
-        max-width: 100%;
-        border-radius: 20px;
-        border: 1px solid rgba(0, 212, 232, 0.22);
-        background: rgba(13, 21, 27, 0.72);
-      }
-      .qrbox[hidden] { display: none; }
-      .qrcode {
-        width: 168px;
-        height: 168px;
-        border-radius: 12px;
-        overflow: hidden;
-        background: #fff;
-        box-shadow: 0 10px 26px -16px rgba(0, 0, 0, 0.9);
-      }
-      .qrcode svg { width: 168px; height: 168px; display: block; }
-      .qrtxt {
-        margin: 0;
-        font-size: 12.5px;
-        line-height: 1.75;
-        color: #8ba3ad;
-        text-align: center;
-      }
-      .qrtxt b { color: #8fd9e6; font-weight: 600; }
+      [hidden] { display: none !important; }
     </style>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="neo-standalone.css">
-</head>
+  </head>
   <body class="vh-skin vh-verify">
-    <div class="wrap">
-      <div class="bar">
-        <a class="brand" href="/"
-          ><span class="dot"></span><span>VOLT<b>HUB</b></span></a
-        >
-        <a class="back" href="/">الموقع</a>
-      </div>
+    <div class="vw">
+      <header class="vbar">
+        <a class="vbrand" href="/" aria-label="VoltHub">
+          <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="bgrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c4b5fd" />
+                <stop offset="1" stop-color="#7c3aed" />
+              </linearGradient>
+            </defs>
+            <path d="M13.6 1.2 4.4 13.1c-.4.5 0 1.2.6 1.2h4.6l-1.5 8.1c-.1.7.7 1.1 1.2.6l9.4-12.1c.4-.5 0-1.2-.6-1.2h-4.7l1.6-7.9c.1-.7-.7-1.1-1.2-.6z" fill="url(#bgrad)" />
+          </svg>
+          <span>VOLT<b>HUB</b></span>
+        </a>
+        <a class="vback" href="/">الموقع</a>
+      </header>
+
       <div id="status"></div>
-      <div id="meta" class="meta"></div>
-      <div class="stage" id="stage">
-        <div class="vcard-wrap" id="wrap"><div id="cert"></div></div>
-      </div>
-      <div class="qrbox" id="qrbox" hidden>
-        <div class="qrcode" id="qrcode"></div>
-        <p class="qrtxt">
-          امسح الكود بكاميرا الموبايل للتأكد من الشهادة في أي وقت<br />
-          <b>أو افتح اللينك اللي مكتوب في الشهادة</b>
-        </p>
-      </div>
-      <div class="dlrow" id="dlrow" hidden>
-        <button class="dlbtn" id="downloadBtn" type="button">حمّل الشهادة</button>
-      </div>
-      <div id="bad" class="badbox" hidden></div>
-      <div id="good" class="cta-line" hidden>
-        <a class="cta-link" href="/#/">ابدأ مسارك انت كمان</a>
-      </div>
-      <p class="hint" id="hint">
-        كل شهادة على VoltHub ليها كود فريد — الكود ده هو اللي بيتحقق منه هنا.
+      <div id="body"></div>
+
+      <p class="vhint" id="hint">
+        الكود بيتحقق منه على السيرفر، مش صورة. والصفحة دي بتعرض بس اللي مكتوب
+        على الشهادة: الاسم، المجال، المرحلة، والتاريخ.
       </p>
     </div>
+
     <script src="/supabase-config.js"></script>
     <script src="/cert.js"></script>
     <script>
       (function () {
         var statusEl = document.getElementById("status");
-        var metaEl = document.getElementById("meta");
-        var certEl = document.getElementById("cert");
-        var wrap = document.getElementById("wrap");
-        var stage = document.getElementById("stage");
-        var badEl = document.getElementById("bad");
-        var goodEl = document.getElementById("good");
+        var bodyEl = document.getElementById("body");
+        var hintEl = document.getElementById("hint");
         var curRec = null;
+        var V = window.VoltCert;
 
         function esc(t) {
-          return String(t).replace(/[&<>"']/g, function (c) {
-            return {
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            }[c];
+          return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
           });
         }
 
-        function fit() {
-          var card = certEl.querySelector(".vcard");
-          if (!card) return;
-          var s = Math.min(1, wrap.clientWidth / 1440);
-          card.style.transform = "scale(" + s + ")";
-          wrap.style.height = 1018 * s + "px";
+        /* ---- مسار اللينك: /v/CODE أو /verify/CODE أو ?code= ---- */
+        function codeFromLocation() {
+          var path = location.pathname.replace(/\/+$/, "");
+          var m = path.match(/\/(?:verify|v)\/([^\/]+)$/i);
+          if (m) {
+            try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+          }
+          var params = new URLSearchParams(location.search);
+          return params.get("code") || "";
         }
-        window.addEventListener("resize", fit);
-
-        function setUrl(code) {
+        function isShortPath() {
+          return /\/v(\/|$)/i.test(location.pathname);
+        }
+        function syncUrl(code) {
           try {
-            history.replaceState(
-              null,
-              "",
-              code ? "/verify/" + code : "/verify",
-            );
+            var prefix = isShortPath() ? "/v/" : "/verify/";
+            history.replaceState(null, "", code ? prefix + code : prefix.slice(0, -1));
           } catch (e) {}
         }
 
-        function showQr(rec) {
-          var box = document.getElementById("qrbox");
-          var host = document.getElementById("qrcode");
-          if (!box || !host) return;
-          try {
-            host.innerHTML = window.VoltCert.qrSvg(
-              rec.verifyUrl,
-              168,
-              "#06131a",
-              "#ffffff",
-            );
-            box.hidden = false;
-          } catch (e) {
-            box.hidden = true;
-          }
+        function stateHTML(kind, icon, title, sub) {
+          return (
+            '<div class="vstate ' + kind + '"><div class="ico">' + icon + "</div>" +
+            '<div class="txt"><h1>' + title + "</h1><p>" + sub + "</p></div></div>"
+          );
+        }
+
+        function showWaiting() {
+          statusEl.innerHTML = stateHTML("wait", "⋯", "بنتحقق من الكود…", "ثانية واحدة.");
+          bodyEl.innerHTML = "";
+          hintEl.hidden = true;
         }
 
         function showBad(code) {
           document.title = "الكود مش موجود — VoltHub";
-          statusEl.innerHTML =
-            '<div class="status bad"><div class="ico">✕</div><div><h1>الكود مش موجود</h1><p>' +
-            (code
-              ? 'الكود <b class="code-ltr">' +
-                esc(code) +
-                "</b> مش مسجّل في سجل شهادات VoltHub."
-              : "اللينك مش فيه كود شهادة.") +
-            "</p></div></div>";
-          metaEl.style.display = "none";
-          metaEl.innerHTML = "";
-          stage.style.display = "none";
-          certEl.innerHTML = "";
-          goodEl.hidden = true;
-          var qb = document.getElementById("qrbox");
-          if (qb) qb.hidden = true;
-          var dr = document.getElementById("dlrow");
-          if (dr) dr.hidden = true;
-
-          badEl.hidden = false;
-          badEl.innerHTML =
-            "<h2>اتأكد من الكود أو اللينك</h2>" +
-            "<p>لو الكود مكتوب بالإيد، جرّب تنقله زي ما هو من الشهادة بالظبط (حروف كبيرة وأرقام وشرطة). ولو اللينك جاي من حد، اسأله يبعته تاني من الشهادة نفسها.</p>" +
-            '<div class="retry"><form id="retryForm" autocomplete="off" novalidate>' +
-            '<label for="codeInput">اكتب كود الشهادة</label>' +
-            '<input id="codeInput" type="text" dir="ltr" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="PY4N-2026" aria-label="كود الشهادة">' +
-            '<button class="btn-retry" type="submit">جرّب كود تاني</button>' +
-            "</form></div>" +
-            '<div class="cta-line"><a class="cta" href="/#/">ابدأ مسارك انت كمان</a></div>';
-
+          statusEl.innerHTML = stateHTML(
+            "bad",
+            "✕",
+            "الكود مش موجود",
+            code
+              ? 'الكود <b class="mono" dir="ltr">' + esc(code) + "</b> مش مسجّل في سجل شهادات VoltHub."
+              : "اللينك مش فيه كود شهادة."
+          );
+          hintEl.hidden = false;
+          bodyEl.innerHTML =
+            '<div class="vbad">' +
+            '<div class="try">' +
+            '<label for="codeInput">لو الكود مكتوب بالإيد، اكتبه هنا زي ما هو على الشهادة</label>' +
+            '<form id="retryForm" autocomplete="off" novalidate>' +
+            '<input id="codeInput" type="text" dir="ltr" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="YEEZ-D7F6" aria-label="كود الشهادة" />' +
+            '<button type="submit">جرّب كود تاني</button>' +
+            "</form>" +
+            '<p class="vnote">الحروف الكبيرة والصغيرة واحد، والشرطة جزء من الكود. لو اللينك جاي من حد، خليه يبعته تاني من الشهادة نفسها.</p>' +
+            "</div>" +
+            '<div class="vactions">' +
+            '<a class="vcta" href="/#/"><span>ابدأ مسارك انت كمان</span><span class="arw">←</span></a>' +
+            "</div>" +
+            "</div>";
           var form = document.getElementById("retryForm");
           var input = document.getElementById("codeInput");
-          form.addEventListener("submit", function (e) {
-            e.preventDefault();
-            var v = input.value.trim();
-            if (!v) {
-              input.value = "";
-              input.focus();
-              return;
-            }
-            check(v);
-          });
-          try {
-            input.focus();
-          } catch (e) {}
+          if (form && input) {
+            form.addEventListener("submit", function (e) {
+              e.preventDefault();
+              var v = input.value.trim();
+              if (!v) { input.focus(); return; }
+              check(v);
+            });
+            try { input.focus(); } catch (e) {}
+          }
         }
 
         function showGood(rec) {
           curRec = rec;
-          document.title = window.VoltCert.titleOf(rec) + " — VoltHub";
-          statusEl.innerHTML =
-            '<div class="status"><div class="ico">✓</div><div><h1>شهادة صحيحة</h1>' +
-            "<p>الشهادة دي مسجّلة في سجل VoltHub وبياناتها مطابقة للكود.</p></div></div>";
-          metaEl.style.display = "";
-          metaEl.innerHTML =
-            '<div class="cell"><span class="k">الاسم</span><span class="v">' +
-            esc(rec.name) +
-            "</span></div>" +
-            '<div class="cell"><span class="k">الشهادة</span><span class="v">' +
-            esc(rec.unit) +
-            "</span></div>" +
-            '<div class="cell"><span class="k">تاريخ الإتمام</span><span class="v" dir="ltr">' +
-            esc(rec.date) +
+          var d = V.describe(rec);
+          var href = V.fieldHref(rec);
+          var shortLink = V.shortUrl(rec.id).replace(/^https?:\/\//, "");
+          document.title = V.titleOf(rec) + " — VoltHub";
+
+          var pct = d.index && d.total ? Math.round((d.index / d.total) * 100) : 0;
+          var dateTxt = rec.dateAr || V.fmtDateAr(rec.iso) || rec.date;
+          var prog =
+            d.index && d.total
+              ? '<div class="vprog"><div class="vpt"><span>المرحلة <b>' +
+                esc(d.index) +
+                "</b> من " +
+                esc(d.total) +
+                "</span><span>" +
+                pct +
+                "%</span></div>" +
+                '<div class="vpb"><i style="width:' + pct + '%"></i></div></div>'
+              : "";
+
+          var unitHTML = d.stage
+            ? (d.field && d.field !== d.stage ? '<span class="fld">' + esc(d.field) + "</span>" : "") + esc(d.stage)
+            : esc(d.field || rec.unit);
+
+          statusEl.innerHTML = stateHTML(
+            "",
+            "✓",
+            "شهادة صحيحة",
+            "مسجّلة في سجل VoltHub وبياناتها مطابقة للكود."
+          );
+          hintEl.hidden = false;
+
+          bodyEl.innerHTML =
+            '<article class="vcert">' +
+            '<div class="vmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.2 4.4 13.1c-.4.5 0 1.2.6 1.2h4.6l-1.5 8.1c-.1.7.7 1.1 1.2.6l9.4-12.1c.4-.5 0-1.2-.6-1.2h-4.7l1.6-7.9c.1-.7-.7-1.1-1.2-.6z" fill="#fff"/></svg></div>' +
+            '<p class="vkind">' + esc(rec.typeLabel || "شهادة إتمام") + "</p>" +
+            '<h2 class="vname">' + esc(rec.name) + "</h2>" +
+            (rec.latin ? '<p class="vlatin">' + esc(rec.latin) + "</p>" : "") +
+            '<div class="vrule"></div>' +
+            '<p class="vunit">' + unitHTML + "</p>" +
+            prog +
+            '<div class="vgrid">' +
+            '<div class="cell"><span class="k">تاريخ الإتمام</span><span class="v ar">' +
+            esc(dateTxt) +
             "</span></div>" +
             '<div class="cell"><span class="k">رقم الشهادة</span><span class="v mono">' +
             esc(rec.id) +
-            "</span></div>";
-          stage.style.display = "";
-          certEl.innerHTML = "";
-          window.VoltCert.renderCard(certEl, rec);
-          showQr(rec);
-          var dr = document.getElementById("dlrow");
-          if (dr) dr.hidden = false;
-          badEl.hidden = true;
-          badEl.innerHTML = "";
-          goodEl.hidden = false;
-          fit();
-        }
+            "</span></div>" +
+            "</div>" +
+            '<div class="vqr"><div class="box" id="qrcode"></div><div class="txt">' +
+            "<b>امسح الكود بكاميرا الموبايل</b>" +
+            "<span>بيوصلك لنفس الصفحة دي في أي وقت، ومن غير ما تسأل حد.</span>" +
+            "</div></div>" +
+            '<a class="vshort" href="/v/' + esc(rec.id) + '">' + esc(shortLink) + "</a>" +
+            "</article>" +
+            '<div class="vactions">' +
+            '<a class="vcta" href="' + esc(href) + '"><span>اعمل زي ' + esc(rec.name) + '</span><span class="arw">←</span></a>' +
+            '<p class="vcta-note">نفس المجال من الأول، خطوة بخطوة، مجانًا.</p>' +
+            '<div class="vrow">' +
+            '<button class="vghost" type="button" id="downloadBtn">حمّل الشهادة</button>' +
+            '<button class="vghost" type="button" id="copyBtn">انسخ لينك الشهادة</button>' +
+            "</div></div>";
 
-        function check(raw) {
-          var code = window.VoltCert.normalizeCode(raw);
-          setUrl(code);
-          if (!code) {
-            showBad("");
-            return;
-          }
-          if (!statusEl.innerHTML && window.VoltCert.sbReady()) {
-            statusEl.innerHTML =
-              '<div class="status"><div class="ico">⋯</div><div><h1>بنتحقق من الكود…</h1>' +
-              "<p>ثانية واحدة.</p></div></div>";
-          }
-          window.VoltCert.lookupAsync(code, function (rec) {
-            if (rec) {
-              showGood(rec);
-            } else {
-              showBad(code);
+          try {
+            document.getElementById("qrcode").innerHTML = V.qrSvg(rec.verifyUrl, 176, "#06131a", "#ffffff");
+          } catch (e) {}
+
+          var dl = document.getElementById("downloadBtn");
+          if (dl) dl.addEventListener("click", function () { download(); });
+
+          var cp = document.getElementById("copyBtn");
+          if (cp) cp.addEventListener("click", function () {
+            var url = V.shortUrl(rec.id);
+            var done = function () {
+              cp.textContent = "اتنسخ ✓";
+              setTimeout(function () { cp.textContent = "انسخ لينك الشهادة"; }, 1800);
+            };
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(done, fallback);
+              } else fallback();
+            } catch (e) { fallback(); }
+            function fallback() {
+              var t = document.createElement("textarea");
+              t.value = url;
+              t.setAttribute("readonly", "");
+              t.style.position = "fixed";
+              t.style.opacity = "0";
+              document.body.appendChild(t);
+              try { t.select(); document.execCommand("copy"); done(); } catch (e) {}
+              setTimeout(function () { t.remove(); }, 500);
             }
           });
         }
 
-        /* ---------- تحميل الشهادة (نفس سلوك زرار /cert) ---------- */
         function dataUrlToBlob(dataUrl) {
           var parts = String(dataUrl).split(",");
           var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
@@ -931,39 +683,37 @@
           return new Blob([bytes], { type: mime });
         }
 
-        var dlBtn = document.getElementById("downloadBtn");
-        if (dlBtn) dlBtn.addEventListener("click", function () {
+        function download() {
           if (!curRec) return;
-          dlBtn.disabled = true;
-          var label = dlBtn.textContent;
-          dlBtn.textContent = "بنجهّز الشهادة…";
+          var btn = document.getElementById("downloadBtn");
+          var label = btn ? btn.textContent : "";
+          if (btn) { btn.disabled = true; btn.textContent = "بنجهّز الشهادة…"; }
           try {
-            var lcv = window.VoltCert.buildLandscapeCanvas(curRec);
-            var lname = "volthub-certificate-" + curRec.id + ".jpg";
-            window.VoltCert.downloadBlob(
-              dataUrlToBlob(lcv.toDataURL("image/jpeg", 0.92)),
-              lname,
-            );
-            dlBtn.textContent = "نزّلنا الشهادة";
+            var cv = V.buildLandscapeCanvas(curRec);
+            V.downloadBlob(dataUrlToBlob(cv.toDataURL("image/jpeg", 0.92)), "volthub-certificate-" + curRec.id + ".jpg");
+            if (btn) btn.textContent = "نزّلنا الشهادة";
           } catch (e) {
-            dlBtn.textContent = "حصلت مشكلة، جرّب تاني";
+            if (btn) btn.textContent = "حصلت مشكلة، جرّب تاني";
           }
           setTimeout(function () {
-            dlBtn.disabled = false;
-            dlBtn.textContent = label;
-          }, 1500);
-        });
+            if (btn) { btn.disabled = false; btn.textContent = label; }
+          }, 1600);
+        }
 
-        var path = location.pathname.replace(/\/+$/, "");
-        var fromPath = "";
-        var m = path.match(/\/verify\/([^\/]+)$/i);
-        if (m) fromPath = decodeURIComponent(m[1]);
-        var params = new URLSearchParams(location.search);
-        var raw = fromPath || params.get("code") || "";
+        function check(raw) {
+          var code = V.normalizeCode(raw);
+          syncUrl(code);
+          if (!code) { showBad(""); return; }
+          showWaiting();
+          V.lookupAsync(code, function (rec) {
+            if (rec) showGood(rec);
+            else showBad(code);
+          });
+        }
 
-        check(raw);
+        check(codeFromLocation());
       })();
     </script>
-  <script src="orientation.js"></script>
-</body>
+    <script src="/orientation.js"></script>
+  </body>
 </html>
