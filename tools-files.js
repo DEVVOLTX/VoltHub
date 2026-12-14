@@ -80,11 +80,11 @@
     return LIB[url];
   }
   var CDN = {
-    pdflib: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
-    pdfjs: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
-    pdfjsWorker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
-    fflate: 'https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js',
-    yaml: 'https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js'
+    pdflib: 'libs/pdf-lib.min.js',
+    pdfjs: 'libs/pdf.min.js',
+    pdfjsWorker: 'libs/pdf.worker.min.js',
+    fflate: 'libs/fflate.min.js',
+    yaml: 'libs/js-yaml.min.js'
   };
   function ensurePdfLib() {
     return loadScript(CDN.pdflib).then(function () {
