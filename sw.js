@@ -28,7 +28,7 @@ const SHELL = [
   './fonts/f4.woff2',
   './fonts/f5.woff2',
   './data.js',
-  './skills-phases-2026-12-c83f3eaf.js',
+  './skills.js',
   './exams.js',
   './tools.js',
   './tools-lab.js',
