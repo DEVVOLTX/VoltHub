@@ -10,7 +10,7 @@
     "books[].free": "true لو النص متاح مجانًا بشكل قانوني",
     "books[].chapters": "مصفوفة فصول (اختياري)"
   },
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "books": [
     {
       "title": "Security Engineering (3rd edition)",
@@ -52,6 +52,27 @@
       "author": "OWASP",
       "url": "https://cheatsheetseries.owasp.org/",
       "note": "مرجع سريع لكل موضوع أمني على شكل ورقة واحدة: كلمات السر، الجلسات، رفع الملفات، الـ API. بترجع له وانت بتكتب كود أو بتراجع تطبيق.",
+      "free": true
+    },
+    {
+      "title": "OWASP Web Security Testing Guide",
+      "author": "OWASP Foundation",
+      "url": "https://owasp.org/projects/web-security-testing-guide",
+      "note": "الدليل المرجعي لاختبار أمن تطبيقات الويب: كل نوع اختبار بخطواته وأمثلته، ومتاح مجانًا PDF وHTML.",
+      "free": true
+    },
+    {
+      "title": "Practical Cryptography for Developers",
+      "author": "Svetlin Nakov",
+      "url": "https://cryptobook.nakov.com/",
+      "note": "كتاب مجاني للمبرمجين: التشفير والهاش والتوقيعات الرقمية بأمثلة كود، من غير رياضيات زيادة عن اللزوم.",
+      "free": true
+    },
+    {
+      "title": "CIS Critical Security Controls Version 8",
+      "author": "Center for Internet Security",
+      "url": "https://www.cisecurity.org/controls/v8",
+      "note": "١٨ مجموعة تحكّم مرتبة بالأولوية، هي اللغة المشتركة اللي بيستخدمها فريق الأمن في الشركات: تنفعك تبدأ منها في أي شغل دفاعي.",
       "free": true
     }
   ]

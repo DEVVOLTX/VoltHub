@@ -11,7 +11,7 @@
     "courses[].note": "سطرين بالعربي: الكورس ده بيديك إيه بالظبط",
     "courses[].group": "عنوان المجموعة اللي بيتعرض تحتها في التاب (اختياري)"
   },
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "courses": [
     {
       "name": "Web Security Academy",
@@ -66,6 +66,33 @@
       "cert": false,
       "note": "تمارين أمن ويب مرتبة من الأساسيات لحد مراجعة الكود (code review)، وكل تمرين على ثغرة واحدة بشكل مركّز. مناسب بعد ما تخلص أساسيات الويب.",
       "group": "مدفوع · مضاف حديثًا"
+    },
+    {
+      "name": "CS50's Introduction to Cybersecurity",
+      "provider": "Harvard University",
+      "url": "https://cs50.harvard.edu/cybersecurity/",
+      "price": "مجاني",
+      "cert": false,
+      "note": "كورس هارفارد المجاني: التشفير، أمن الويب، أمن الشبكات، والخصوصية، بمحاضرات كاملة وتمارين عملية على النت.",
+      "group": "مجاني · مضاف حديثًا"
+    },
+    {
+      "name": "Introduction to Cybersecurity",
+      "provider": "Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+      "price": "مجاني",
+      "cert": true,
+      "note": "كورس تمهيدي مجاني من Cisco بيغطي أنواع الهجمات ومبادئ الحماية، وفي آخره بادج رقمي من Cisco.",
+      "group": "مجاني · مضاف حديثًا"
+    },
+    {
+      "name": "Describe concepts of security, compliance, and identity (SC-900)",
+      "provider": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/training/paths/describe-concepts-of-security-compliance-identity/",
+      "price": "مجاني",
+      "cert": false,
+      "note": "مسار تعلّم مجاني من مايكروسوفت في مفاهيم الأمن والهوية والامتثال على Azure، وبيجهّزك لامتحان SC-900 لو قررت تكمل.",
+      "group": "مجاني · مضاف حديثًا"
     }
   ]
 }

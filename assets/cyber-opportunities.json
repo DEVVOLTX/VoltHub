@@ -14,7 +14,7 @@
     "opportunities[].apply_url": "لينك التقديم أو الصفحة الرسمية (لازم يفتح)",
     "opportunities[].source_name": "اسم المصدر اللي بيتعرض على اللينك"
   },
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "opportunities": [
     {
       "title": "برامج تدريب المعهد القومي للاتصالات (NTI)",
@@ -75,6 +75,42 @@
       "deadline": null,
       "apply_url": "https://www.hackerone.com/",
       "source_name": "HackerOne · الصفحة الرسمية"
+    },
+    {
+      "title": "شهادة ISC2 CC مجانًا ضمن برنامج المليون",
+      "org": "ISC2",
+      "kind": "منحة",
+      "mode": "أونلاين",
+      "desc": "برنامج ISC2 بيدي تدريب مجاني وامتحان شهادة Certified in Cybersecurity (CC) مجانًا لفترة محدودة، والشهادة معتمدة عالميًا وبتنفع أول خطوة في السيرة.",
+      "who": "أي حد داخل المجال جديد، مفيش خبرة مطلوبة.",
+      "status": "مفتوح على دفعات",
+      "deadline": null,
+      "apply_url": "https://www.isc2.org/landing/1mcc",
+      "source_name": "ISC2 — One Million Certified"
+    },
+    {
+      "title": "Cisco Skills for All: مسارات أمن سيبراني مجانية",
+      "org": "Cisco Networking Academy",
+      "kind": "تعلّم مجاني",
+      "mode": "أونلاين",
+      "desc": "منصة Cisco المجانية: مسارات كاملة في الأمن والشبكات والبايثون، كل كورس بادج، ومفيش رسوم ولا شروط تقديم.",
+      "who": "أي حد بيبدأ، والمسارات مرتبة من الصفر.",
+      "status": "مفتوح طول السنة",
+      "deadline": null,
+      "apply_url": "https://www.netacad.com/",
+      "source_name": "Skills for All"
+    },
+    {
+      "title": "HTB Academy: مسارات اختبار اختراق بمستوى مجاني",
+      "org": "Hack The Box",
+      "kind": "تدريب",
+      "mode": "أونلاين",
+      "desc": "أكاديمية Hack The Box فيها وحدات مجانية في الشبكات والويب ولينكس، والمسار بيدّي شهادة معتمدة لو كمّلت الوحدات المدفوعة.",
+      "who": "اللي خلّص الأساسيات وعايز تدريب عملي على أهداف حقيقية.",
+      "status": "مفتوح طول السنة",
+      "deadline": null,
+      "apply_url": "https://academy.hackthebox.com/",
+      "source_name": "HTB Academy"
     }
   ]
 }
