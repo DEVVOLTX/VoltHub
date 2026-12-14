@@ -1,0 +1,61 @@
+name: تحديث محتوى فولتهب
+
+# بيحدّث ٥ ملفات بس، ولو مفيش تغيير مبيعملش commit:
+#   assets/cyber-news.json          ← CISA KEV + NVD (من غير أي مفتاح)
+#   assets/cyber-opportunities.json ← Gemini + تحقق من كل لينك
+#   assets/cyber-courses.json       ← Gemini + تحقق من كل لينك
+#   assets/cyber-books.json         ← Gemini + تحقق من كل لينك
+#   assets/cyber-notes.json         ← Gemini + تحقق من كل لينك
+
+on:
+  schedule:
+    # كل يوم 04:23 UTC = 06:23 صباحًا بتوقيت القاهرة
+    - cron: '23 4 * * *'
+  # زرار تشغيل يدوي من تاب Actions
+  workflow_dispatch:
+
+# أقل صلاحية ممكنة: كتابة محتوى الريبو وبس
+permissions:
+  contents: write
+
+# تشغيلة واحدة في نفس الوقت، ومش بنلغي اللي شغّالة
+concurrency:
+  group: volthub-content-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: سحب الريبو
+        uses: actions/checkout@v4
+
+      - name: تجهيز Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: تحديث الثغرات والأخبار (CISA KEV + NVD)
+        run: node scripts/update-cyber-news.mjs
+
+      - name: تحديث الفرص والكورسات والكتب والملاحظات (Gemini)
+        # لو الـsecret مش موجود، السكربت بيعدّي بهدوء من غير ما يفشل الـAction
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/update-cyber-content.mjs
+
+      - name: commit وpush لو فيه تغيير بس
+        run: |
+          set -euo pipefail
+          FILES="assets/cyber-news.json assets/cyber-opportunities.json assets/cyber-courses.json assets/cyber-books.json assets/cyber-notes.json"
+          if git diff --quiet -- $FILES; then
+            echo "مفيش تغيير — مش هنعمل commit"
+            exit 0
+          fi
+          git config user.name "volthub-bot"
+          git config user.email "volthub-bot@users.noreply.github.com"
+          git add $FILES
+          git commit -m "chore(content): تحديث تلقائي $(date -u '+%Y-%m-%d')"
+          git push
