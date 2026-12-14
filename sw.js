@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-14.7';
+const VERSION = '2026-12-14.8';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -13,6 +13,7 @@ const SHELL = [
   './index.html',
   './all.html',
   './app.js',
+  './icons.js',
   './orientation.js',
   './neo.css',
   './style.css',
@@ -27,6 +28,7 @@ const SHELL = [
   './fonts/f4.woff2',
   './fonts/f5.woff2',
   './data.js',
+  './skills-phases-2026-12-c83f3eaf.js',
   './exams.js',
   './tools.js',
   './tools-lab.js',
