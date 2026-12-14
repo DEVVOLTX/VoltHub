@@ -321,7 +321,7 @@
             <p class="lede">مسارات كاملة لكل مجال: مراحل، خطوات، كورسات وشهادة في الآخر. تختار مجالك وتكمّل من المكان اللي وقفت فيه.</p>
             <div class="hero-cta">
               <button class="btn" type="button" id="heroPick">اختار مجالك <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" width="15" height="15"><path d="M14 6l-6 6 6 6"/></svg></button>
-              <a class="btn ghost" href="all.html">شوف الأدوات</a>
+              <a class="btn ghost" href="/pages/all.html">شوف الأدوات</a>
               <a class="btn ghost" href="#/prompts">برومبتات جاهزة</a>
             </div>
           </div>
@@ -2386,7 +2386,7 @@
   /* القايمة بتتقرا من assets/cyber-tools.json وبتتضاف لمرحلة «أدوات بتطلع كل يوم»
      قبل الرسم. التحديث بعد كده = رفع الملف لوحده، من غير ما تلمس data.js.
      لو الـfetch فشل، المرحلة بتفضل زي ما هي في data.js ومفيش أي أثر للخطأ. */
-  const CTOOLS_URL = './assets/cyber-tools.json';
+  const CTOOLS_URL = '/assets/cyber-tools.json';
   const CTOOLS_CACHE = 'vh-cyber-tools-v1';
   const CTOOLS_PHASE = 'أدوات بتطلع كل يوم';
   let ctoolsTried = false;
@@ -2453,10 +2453,10 @@
      لو الـfetch فشل بنجرّب آخر نسخة محفوظة في الكاش، ولو مفيش كاش الصفحة بتفضل
      زي ما هي في data.js من غير أي رسالة خطأ. التحديث = رفع ملف الـjson بس. */
   const CYBER_DATA_FILES = [
-    { key: 'courses', url: './assets/cyber-courses.json', cache: 'vh-cyber-courses-v1' },
-    { key: 'books', url: './assets/cyber-books.json', cache: 'vh-cyber-books-v1' },
-    { key: 'notes', url: './assets/cyber-notes.json', cache: 'vh-cyber-notes-v1' },
-    { key: 'opps', url: './assets/cyber-opportunities.json', cache: 'vh-cyber-opps-v1' }
+    { key: 'courses', url: '/assets/cyber-courses.json', cache: 'vh-cyber-courses-v1' },
+    { key: 'books', url: '/assets/cyber-books.json', cache: 'vh-cyber-books-v1' },
+    { key: 'notes', url: '/assets/cyber-notes.json', cache: 'vh-cyber-notes-v1' },
+    { key: 'opps', url: '/assets/cyber-opportunities.json', cache: 'vh-cyber-opps-v1' }
   ];
   const cyberAssets = { courses: [], books: [], notes: [], opps: [] };
   let cyberDataPending = CYBER_DATA_FILES.length;
@@ -2684,7 +2684,7 @@
   /* القسم بيقرا assets/cyber-news.json أول ما يتفتح — مش من data.js.
      التحديث بعد كده = رفع ملف الـjson لوحده. الملف مش في precache الـsw
      عشان التحديث يبان على طول، ولو الـfetch فشل بنجيب آخر نسخة من الكاش. */
-  const NEWS_URL = './assets/cyber-news.json';
+  const NEWS_URL = '/assets/cyber-news.json';
   const NEWS_CACHE = 'vh-news-v1';
   const NEWS_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   const newsDate = (iso) => {
@@ -4593,7 +4593,7 @@
       reloading = true;
       location.reload();
     });
-    navigator.serviceWorker.register('sw.js', { scope: './' }).then((reg) => {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).then((reg) => {
       /* نسخة جديدة مستنية من زيارة فاتت */
       if (reg.waiting && navigator.serviceWorker.controller) vhUpdateBar(reg);
       reg.addEventListener('updatefound', () => {

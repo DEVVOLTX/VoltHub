@@ -841,7 +841,7 @@
       await fetch(CF + '/__down?bytes=0&r=' + Math.random().toString(36).slice(2), { cache: 'no-store', mode: 'cors', credentials: 'omit' });
     } catch (e) { useCF = false; }
 
-    var pingUrl = useCF ? CF + '/__down?bytes=0' : './manifest.webmanifest';
+    var pingUrl = useCF ? CF + '/__down?bytes=0' : '/manifest.webmanifest';
     var pings = [];
     for (var i = 0; i < 3; i++) {
       var p = await pingOnce(pingUrl);
@@ -857,7 +857,7 @@
       });
       if (note) note.innerHTML = 'ملف اختبار <b>' + settings.size + ' MB</b> من سيرفر قياس. الرقم بيختلف عن سرعة الخط على حسب الواي فاي والسيرفر.';
     } else {
-      down = await measureDown('./data.js', function (live) { setRing(live); setNum(live.toFixed(1)); }, 2);
+      down = await measureDown('/data/data.js', function (live) { setRing(live); setNum(live.toFixed(1)); }, 2);
       if (note) note.innerHTML = 'سيرفر القياس الخارجي مش متاح من الصفحة دي، فالقياس اتعمل من <b>سيرفر الموقع نفسه</b> — الرقم تقريبي.';
     }
     if (!isNaN(down)) { setRing(down, true); setNum(down.toFixed(1)); }

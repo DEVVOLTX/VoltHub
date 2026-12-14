@@ -11,127 +11,127 @@
     {
       id: 'voltx', name: 'فولتكس ريسينج', en: 'VOLTX Racing', kind: '3D', size: '١.٤ ميجا',
       desc: 'أول لعبة 3D في القاعة: عربية بتسوقها على تراك حقيقي، كاميرا خلف العربية، عداد سرعة، وفرامل. جلسة دقيقتين.',
-      href: 'games/voltx-racing/', art: 'vx', featured: true
+      href: '/games/voltx-racing/', art: 'vx', featured: true
     },
     {
       id: 'quran', name: 'رحلة الآيات', en: 'Verse Journey', kind: 'قصص', size: '٦٠ كيلو',
       desc: 'لعبة تعليمية: تمشي في عالم وتجمع آيات، وكل آية تفتح قصتها وسؤالها، وفي الآخر امتحان ترتيب أحداث. المرحلة الأولى: سفينة نوح.',
-      href: 'games/quran/', art: 'qr'
+      href: '/games/quran/', art: 'qr'
     },
     {
       id: 'logic', name: 'مختبر المنطق', en: 'Logic Lab', kind: 'ذكاء', size: '٣٦ كيلو',
       desc: 'بوابات AND و OR و NOT و NAND و NOR و XOR و XNOR: توصّل 0 و 1 وتشوف المخرج، والجدول بيتكتب قدامك. وفي الآخر جامع نصفي وكامل بـ1+1=10.',
-      href: 'games/logic/', art: 'lg'
+      href: '/games/logic/', art: 'lg'
     },
     {
       id: 'sudoku', name: 'سودوكو', en: 'Sudoku', kind: 'ذكاء', size: '١٨ كيلو',
       desc: '٩×٩ بتلات مستويات. ملاحظات صغيرة للمرشحين، عدّاد غلطات، مؤقت، واللعبة بتتحفظ لو خرجت ورجعت.',
-      href: 'games/sudoku/', art: 'sd'
+      href: '/games/sudoku/', art: 'sd'
     },
     {
       id: 'tetris', name: 'بلوك دروب', en: 'Block Drop', kind: 'كلاسيك', size: '١٥٦ كيلو',
       desc: 'الكلاسيك بتاع البلوكات. أسهم الكيبورد، والسرعة بتزيد كل مستوى.',
-      href: 'games/tetris/', art: 'tt'
+      href: '/games/tetris/', art: 'tt'
     },
     {
       id: 'snake', name: 'سنايك', en: 'Snake', kind: 'كلاسيك', size: '١٠ كيلو',
       desc: 'الحيّة الكلاسيكية: كُل النقط وطوّل، وخلي بالك من نفسك ومن الحيطة.',
-      href: 'games/snake/', art: 'sn'
+      href: '/games/snake/', art: 'sn'
     },
     {
       id: '2048', name: '٢٠٤٨', en: '2048', kind: 'أرقام', size: '١٠٠ كيلو',
       desc: 'اسحب واجمع الأرقام لحد ٢٠٤٨. أسهل واحدة تتعلمها، وأصعب واحدة تسيبها.',
-      href: 'games/2048/', art: 'tf'
+      href: '/games/2048/', art: 'tf'
     },
     {
       id: 'solitaire', name: 'سوليتير', en: 'Solitaire', kind: 'كوتشينة', size: '٥٦ كيلو',
       desc: 'كلوندايك كامل. تسحب، ترتّب، وتخلّص الطاولة في دقيقتين.',
-      href: 'games/solitaire/', art: 'sl'
+      href: '/games/solitaire/', art: 'sl'
     },
     {
       id: 'chess', name: 'شطرنج', en: 'Chess', kind: 'ذكاء', size: '٢٣٢ كيلو',
       desc: 'الشطرنج الكامل: حركات قانونية، تراجع عن النقلة، وتلعب ضد الكمبيوتر أو مع صاحبك.',
-      href: 'games/chess/', art: 'ch'
+      href: '/games/chess/', art: 'ch'
     },
     {
       id: 'wordle', name: 'كلمة اليوم', en: 'Word Day', kind: 'ذكاء', size: '١٨٤ كيلو',
       desc: '٦ محاولات تخمّن كلمة إنجليزي من ٥ حروف. الأخضر في مكانه، الأصفر في مكان تاني.',
-      href: 'games/wordle/', art: 'wd'
+      href: '/games/wordle/', art: 'wd'
     },
     {
       id: 'laser', name: 'ليزر فورتريس', en: 'Laser Fortress', kind: 'أكشن', size: '٥٣٢ كيلو',
       desc: 'دافع عن القلعة في الفضاء: عدو بيقرب، وإنت بتضرب بالليزر. جلسة ٣ دقايق.',
-      href: 'games/laser/', art: 'lz'
+      href: '/games/laser/', art: 'lz'
     },
     {
       id: 'blockworld', name: 'عالم المكعبات', en: 'Block World', kind: 'أكشن', size: '١.٤ ميجا',
       desc: 'عالم 3D مفتوح تبنيه وتكسر فيه بلوك بلوك: عشب وحجر وخشب وزجاج ونيون. بتمشي وتنط وتطير، والبناء بيتحفظ على جهازك.',
-      href: 'games/blockworld/', art: 'bw'
+      href: '/games/blockworld/', art: 'bw'
     },
     {
       id: 'cat-trap', name: 'مطاردة القطة', en: 'Cat Trap', kind: 'بازل', size: '٩٥٠ كيلو',
       desc: 'قطة بتتحرك كل ما تدوس. سدّ عليها الطرق بدواير قبل ما تلاقي مخرج — بازل تفكير سريع في أقل من دقيقة.',
-      href: 'games/cat-trap/', art: 'emCat'
+      href: '/games/cat-trap/', art: 'emCat'
     },
     {
       id: 'bubbles', name: 'فقاعات', en: 'Bubbles', kind: 'أرкад', size: '٨٤ كيلو',
       desc: 'صوّب وأطلق فقاعة بلون الفقاعات اللي جنبها، وفجّر ٣ أو أكتر قبل ما اللوح ينزل عليك.',
-      href: 'games/bubbles/', art: 'emBub'
+      href: '/games/bubbles/', art: 'emBub'
     },
     {
       id: 'match3', name: 'ثلاثة في صف', en: 'Match 3', kind: 'بازل', size: '٥٦ كيلو',
       desc: 'بدّل مربعين متجاورين واعمل صف ٣ ألوان. كل ما تعمل سلسلة أطول، السكور يزيد أسرع.',
-      href: 'games/match3/', art: 'emM3'
+      href: '/games/match3/', art: 'emM3'
     },
     {
       id: 'blocks', name: 'بلوك إت', en: 'Block It', kind: 'بازل', size: '٣٦ كيلو',
       desc: 'قطع بتنزل واحدة واحدة: لفّها وحطها في المكان اللي يكمّل صف أو عمود قبل ما اللوح يتملى.',
-      href: 'games/blocks/', art: 'emBlk'
+      href: '/games/blocks/', art: 'emBlk'
     },
     {
       id: 'mines', name: 'ألغام الإيموجي', en: 'Emoji Minesweeper', kind: 'ذكاء', size: '٦٨ كيلو',
       desc: 'كانسة ألغام بالإيموجي: الأرقام بتقول القنابل اللي حوالين المربع. كشف صح، وعلّم على القنابل.',
-      href: 'games/mines/', art: 'emMine'
+      href: '/games/mines/', art: 'emMine'
     },
     {
       id: 'hextris', name: 'هيكستريس', en: 'Hextris', kind: 'أرкад', size: '١.٧ ميجا',
       desc: 'قطع بتقع على سداسي بيلف. لفّه يمين وشمال عشان تجمّع ٣ ألوان وتفضّي قبل ما يتملى.',
-      href: 'games/hextris/', art: 'emHex'
+      href: '/games/hextris/', art: 'emHex'
     },
     {
       id: 'tower', name: 'أبراج الدفاع', en: 'Tower Defense', kind: 'استراتيجية', size: '٧٦ كيلو',
       desc: 'حط أبراج على الخريطة وأوقف الموجات. كل برج ليه سعر ومدى، والموجة الجاية أصعب.',
-      href: 'games/tower/', art: 'emTwr'
+      href: '/games/tower/', art: 'emTwr'
     },
     {
       id: 'racer', name: 'سباق الطريق', en: 'Pseudo-3D Racer', kind: 'سباق', size: '١.٢ ميجا',
       desc: 'طريق لانهائي بمنظور ثلاثي الأبعاد: خد الغرز، تفادى العربيات، وعدّي أطول مسافة.',
-      href: 'games/racer/', art: 'emRac'
+      href: '/games/racer/', art: 'emRac'
     },
     {
       id: 'chef', name: 'شيف', en: 'Chef', kind: 'طبخ', size: '٥٦ كيلو',
       desc: 'مطبخ في لعب: استقبل الطلبات، جهّز الأطباق، وارميها في السلة — كل ما تسرّع، السكور يعلى.',
-      href: 'games/chef/', art: 'emChef'
+      href: '/games/chef/', art: 'emChef'
     },
     {
       id: 'radius', name: 'ريديس ريد', en: 'Radius Raid', kind: 'تصويب', size: '١٦٠ كيلو',
       desc: 'مركبة في نص الشاشة بتضرب موجات من كل ناحية. اجمع النقط، طوّر نفسك، ومتسيبش حد يلمسك.',
-      href: 'games/radius/', art: 'emRad'
+      href: '/games/radius/', art: 'emRad'
     },
     {
       id: 'spartan', name: 'سبارتن', en: 'The Last Spartan', kind: 'أكشن', size: '٥٦ كيلو',
       desc: 'أرينا أرкад: عدو بيحيط بيك، اضرب وصدّ وانط، و«Spartan Charge» تكتسح بيه. جولة قصيرة وسكور.',
-      href: 'games/spartan/', art: 'emSp'
+      href: '/games/spartan/', art: 'emSp'
     },
     {
       id: 'code-quiz', name: 'كمّل الكود', en: 'Code Quiz', kind: 'ذكاء', size: '١٣ كيلو',
       desc: 'سطر كود ناقص و٣ اختيارات، وعندك ٧ ثواني. صح = سكور ووقت، غلط = قلب. ١٠ أسئلة من مواضيع المنصة.',
-      href: 'games/code-quiz/', art: 'emCq'
+      href: '/games/code-quiz/', art: 'emCq'
     },
     {
       id: 'charge-run', name: 'سباق الشحنة', en: 'Charge Run', kind: 'أرкад', size: '١٢ كيلو',
       desc: 'إنت شحنة كهرباء جوه كابل: انط واتزحلق، اجمع الڤولت، وابعد عن الشورت. السرعة بتزيد كل ما تطول.',
-      href: 'games/charge-run/', art: 'emCr'
+      href: '/games/charge-run/', art: 'emCr'
     }
   ];
 

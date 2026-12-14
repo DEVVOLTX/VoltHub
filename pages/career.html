@@ -6,7 +6,7 @@
 <title>VoltHub ⚡ اكتشف مجالك — كويز ومقارنة وتجارب صغيرة</title>
 <meta name="description" content="اكتشف أنسب مجال ليك من مجالات VoltHub: كويز سريع، مقارنة بين مجالين من الداتا نفسها، وتجارب صغيرة ١٠-١٥ دقيقة.">
 <meta name="theme-color" content="#06040f">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
   :root{
     --bg:#06040f;--panel:rgba(255,255,255,.055);--panel-2:rgba(255,255,255,.085);--panel-3:rgba(255,255,255,.11);
@@ -122,10 +122,10 @@
 <body>
 <div class="wrap">
   <div class="bar">
-    <a class="brand" href="index.html"><span>⚡</span><b>Volt<span class="hub">Hub</span></b></a>
+    <a class="brand" href="../index.html"><span>⚡</span><b>Volt<span class="hub">Hub</span></b></a>
     <span class="sub">اكتشف مجالك</span>
     <span class="spacer"></span>
-    <a class="back" href="index.html">رجوع للموقع</a>
+    <a class="back" href="../index.html">رجوع للموقع</a>
   </div>
 
   <div class="head">
@@ -170,7 +170,7 @@
   </section>
 </div>
 
-<script src="data.js"></script>
+<script src="../data/data.js"></script>
 <script>
 (function () {
   'use strict';
@@ -483,7 +483,7 @@
         '<span class="pct">' + pct + '٪</span></div>' +
         '<div class="meter"><i style="width:' + pct + '%"></i></div>' +
         '<p class="why">' + why + '</p>' +
-        '<a class="go" href="index.html#/f/' + f.id + '">افتح المسار ←</a>' +
+        '<a class="go" href="../index.html#/f/' + f.id + '">افتح المسار ←</a>' +
         '</div>';
     }).join('') + '<p class="note" style="margin:6px 0 0">النسب إرشادية: محسوبة من كلمات داتا المجال وتشابهها مع إجاباتك، مش اختبار نفسي معتمد.</p>';
   });
@@ -591,7 +591,7 @@
           '</select></div>';
       }).join('') + '</div>' +
       '<div class="verdict"></div>' +
-      '<a class="go" href="index.html#/f/' + t.fieldId + '" style="align-self:flex-start">افتح مسار ' + t.title + ' ←</a>' +
+      '<a class="go" href="../index.html#/f/' + t.fieldId + '" style="align-self:flex-start">افتح مسار ' + t.title + ' ←</a>' +
       '</div>';
   }).join('');
 

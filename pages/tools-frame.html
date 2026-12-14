@@ -6,10 +6,10 @@
 <title>أداة — VoltHub</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="neo.css">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="tools-lab.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/neo.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tools-lab.css">
 <style>
   html,body{margin:0;padding:0;background:#0c0819;color:#eae7f7;font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.65}
   /* مهم: style.css بيحط min-height على body، وده بيخلي ارتفاع المحتوى = ارتفاع الفريم
@@ -62,10 +62,10 @@
   window.VOLTHUB_TOOLS = window.VOLTHUB_TOOLS || { meta: {}, mount: function () { return false; } };
 
   var boot = chunk === 'extra'
-    ? load('tools-extra.js')
+    ? load('../js/tools-extra.js')
     : chunk === 'files'
-      ? load('tools-files.js')
-      : load('tools.js').then(function () { return load('tools-lab.js'); });
+      ? load('../js/tools-files.js')
+      : load('../js/tools.js').then(function () { return load('../js/tools-lab.js'); });
 
   boot.then(function () {
     var T = window.VOLTHUB_TOOLS;

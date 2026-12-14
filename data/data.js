@@ -14646,10 +14646,10 @@ https://api.example.com/v1
     ] },
 
     { title: 'المحاكي العملي — جرّب بإيدك', note: 'أول ما تسحب نود وتوصّلها وتشغّلها، الفكرة بتثبت. المحاكي بيشتغل في المتصفح: ١٠ أنواع نودز، تشغيل خطوة بخطوة، وسجل بيقولك كل نود عملت إيه — من غير حساب ولا مفتاح API.', steps: [
-      { title: 'افتح محاكي الفلو', desc: 'كانفس سحب وإفلات فيه ١٠ أنواع نودز: Form Trigger و Schedule و Set fields و Filter و Loop و Delay و HTTP Request و Sheet و AI و Message، وخطوط بتوصل بينهم. اختار أي نود تشوف إعداداتها في اللوحة، واضغط «تشغيل» أو «خطوة» عشان تشوف التنفيذ بالترتيب في السجل. فيه ٦ دروس عربي جوه المحاكي، وكل درس فيه حل نموذجي بيتحمّل على الكانفس بضغطة.', time: 'ساعة', links: [{ name: 'افتح محاكي الفلو ←', url: 'automation.html' }, { name: 'n8n Docs — مفاهيم الـ workflow', url: 'https://docs.n8n.io/workflows/' }] },
-      { title: 'أول فلو: فورم → شيت → رسالة', desc: 'نفس مشروع الدرس التاني: Form Trigger بيستقبل طلب، Set fields بيضيف الحالة، Sheet بيسجّل الصف، وMessage بيبعت الترحيب. في المحاكي افتح الدرس ٢، حمّل الحل النموذجي، وشغّله خطوة بخطوة — وشوف الفرق بين اللي متوقع واللي السجل بيقوله.', time: 'ساعة', links: [{ name: 'افتح المحاكي — الدرس ٢ ←', url: 'automation.html' }] },
-      { title: 'الشرط والفرع (IF)', desc: 'جرّب Filter: الطلبات فوق ٥٠٠٠ تاخد مسار أولوية، والباقي مسار شكر. غيّر الميزانية في إعداد الفورم من ٨٥٠٠ لـ٣٠٠٠ وشغّل تاني — الخط هيمشي في الفرع التاني، والسجل بيقولك الشرط طلع نعم ولا لا وليه.', time: 'ساعتين', links: [{ name: 'افتح المحاكي — الدرس ٣ ←', url: 'automation.html' }] },
-      { title: 'مشروع المحاكاة الأخير: متابعة تلقائية', desc: 'Schedule كل يوم ١٠ الصبح → Sheet قايمة العملاء → Loop على كل عميل → Delay بين الرسايل → Message تذكير. جرّب تضيف Filter قبل الرسالة يبعت بس للعملاء اللي عدّى عليهم ٣ أيام، وبعدها احفظ الفلو بـ«حفظ» وارجعله من «تحميل» في أي وقت.', time: '٣ ساعات', links: [{ name: 'افتح المحاكي — الدرس ٦ ←', url: 'automation.html' }, { name: 'n8n Academy — N8N103 In Practice', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N103+2026H2/about' }] }
+      { title: 'افتح محاكي الفلو', desc: 'كانفس سحب وإفلات فيه ١٠ أنواع نودز: Form Trigger و Schedule و Set fields و Filter و Loop و Delay و HTTP Request و Sheet و AI و Message، وخطوط بتوصل بينهم. اختار أي نود تشوف إعداداتها في اللوحة، واضغط «تشغيل» أو «خطوة» عشان تشوف التنفيذ بالترتيب في السجل. فيه ٦ دروس عربي جوه المحاكي، وكل درس فيه حل نموذجي بيتحمّل على الكانفس بضغطة.', time: 'ساعة', links: [{ name: 'افتح محاكي الفلو ←', url: '/pages/automation.html' }, { name: 'n8n Docs — مفاهيم الـ workflow', url: 'https://docs.n8n.io/workflows/' }] },
+      { title: 'أول فلو: فورم → شيت → رسالة', desc: 'نفس مشروع الدرس التاني: Form Trigger بيستقبل طلب، Set fields بيضيف الحالة، Sheet بيسجّل الصف، وMessage بيبعت الترحيب. في المحاكي افتح الدرس ٢، حمّل الحل النموذجي، وشغّله خطوة بخطوة — وشوف الفرق بين اللي متوقع واللي السجل بيقوله.', time: 'ساعة', links: [{ name: 'افتح المحاكي — الدرس ٢ ←', url: '/pages/automation.html' }] },
+      { title: 'الشرط والفرع (IF)', desc: 'جرّب Filter: الطلبات فوق ٥٠٠٠ تاخد مسار أولوية، والباقي مسار شكر. غيّر الميزانية في إعداد الفورم من ٨٥٠٠ لـ٣٠٠٠ وشغّل تاني — الخط هيمشي في الفرع التاني، والسجل بيقولك الشرط طلع نعم ولا لا وليه.', time: 'ساعتين', links: [{ name: 'افتح المحاكي — الدرس ٣ ←', url: '/pages/automation.html' }] },
+      { title: 'مشروع المحاكاة الأخير: متابعة تلقائية', desc: 'Schedule كل يوم ١٠ الصبح → Sheet قايمة العملاء → Loop على كل عميل → Delay بين الرسايل → Message تذكير. جرّب تضيف Filter قبل الرسالة يبعت بس للعملاء اللي عدّى عليهم ٣ أيام، وبعدها احفظ الفلو بـ«حفظ» وارجعله من «تحميل» في أي وقت.', time: '٣ ساعات', links: [{ name: 'افتح المحاكي — الدرس ٦ ←', url: '/pages/automation.html' }, { name: 'n8n Academy — N8N103 In Practice', url: 'https://learn.n8n.io/courses/course-v1:n8n+N8N103+2026H2/about' }] }
     ] }
     ],
     courses: [
@@ -19438,11 +19438,11 @@ window.VOLTHUB_DATA.quickRefs = {
 (function () {
   var D = window.VOLTHUB_DATA;
   var defs = [
-    { field: 'softskills', phase: 'الذكاء العاطفي', src: 'assets/ei-poster.webp', w: 1600, h: 1383,
+    { field: 'softskills', phase: 'الذكاء العاطفي', src: '/assets/ei-poster.webp', w: 1600, h: 1383,
         alt: 'إنفوجرافيك VoltHub: الذكاء العاطفي — 10 مهارات',
         caption: '«الذكاء العاطفي — 10 مهارات» — 10 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
-    { field: 'networks', phase: 'مكونات السويتش', src: 'assets/switch-poster.webp', w: 1600, h: 1437,
+    { field: 'networks', phase: 'مكونات السويتش', src: '/assets/switch-poster.webp', w: 1600, h: 1437,
         alt: 'إنفوجرافيك VoltHub: جوّه السويتش — كل مكوّن ووظيفته',
         caption: '«جوّه السويتش — كل مكوّن ووظيفته» — 11 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' }
@@ -19480,7 +19480,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: فورم لوجين بـ HTML و CSS.',
-    poster: { src: 'assets/login-poster.webp', w: 1600, h: 1338,
+    poster: { src: '/assets/login-poster.webp', w: 1600, h: 1338,
         alt: 'إنفوجرافيك VoltHub: فورم لوجين بـ HTML و CSS',
         caption: '«فورم لوجين بـ HTML و CSS» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -19524,7 +19524,7 @@ window.VOLTHUB_DATA.quickRefs = {
   var phase = {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أساسيات الشبكات للمبتدئين.',
-    poster: { src: 'assets/networking-basics.webp', w: 1600, h: 2013,
+    poster: { src: '/assets/networking-basics.webp', w: 1600, h: 2013,
         alt: 'إنفوجرافيك VoltHub: أساسيات الشبكات للمبتدئين',
         caption: '«أساسيات الشبكات للمبتدئين» — 15 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -19595,7 +19595,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.splice(pi, 0, {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: Nmap — مسح الشبكة صح.',
-    poster: { src: 'assets/nmap-poster.webp', w: 1600, h: 1736,
+    poster: { src: '/assets/nmap-poster.webp', w: 1600, h: 1736,
         alt: 'إنفوجرافيك VoltHub: Nmap — مسح الشبكة صح',
         caption: '«Nmap — مسح الشبكة صح» — 12 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -19676,7 +19676,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.splice(pi, 0, {
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: البنية التحتية للشبكات.',
-    poster: { src: 'assets/net-infra-poster.webp', w: 1600, h: 969,
+    poster: { src: '/assets/net-infra-poster.webp', w: 1600, h: 969,
         alt: 'إنفوجرافيك VoltHub: البنية التحتية للشبكات',
         caption: '«البنية التحتية للشبكات» — 8 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -19695,19 +19695,19 @@ window.VOLTHUB_DATA.quickRefs = {
     section: 'ميمز المبرمجين',
     intro: 'سبع ميمز من عالم البرمجة، كل واحد وراه حقيقة بتتقال بضحكة. دوس على أي صورة تشوفها بحجمها الكامل.',
     items: [
-      { src: 'assets/memes/m1.jpg', w: 1122, h: 1401, tag: 'Python · Arch', title: 'HelloWorld("print")',
+      { src: '/assets/memes/m1.jpg', w: 1122, h: 1401, tag: 'Python · Arch', title: 'HelloWorld("print")',
         caption: 'بايثون بيكتب print("Hello World") في سطر. آرتش بيقولك ابدأ من الأول — لدرجة إن الـ Hello World بيتكتب بالمقلوب.' },
-      { src: 'assets/memes/m2.jpg', w: 1122, h: 1401, tag: 'Java · Docker', title: 'When it works on my machine',
+      { src: '/assets/memes/m2.jpg', w: 1122, h: 1401, tag: 'Java · Docker', title: 'When it works on my machine',
         caption: '«شغال على جهازي» — الجملة اللي بتوصل الفريق كله قبل ما الدوكر يظبط الموضوع.' },
-      { src: 'assets/memes/m3.jpg', w: 1122, h: 1401, tag: 'C++ · Rust', title: 'fixed the bug without knowing why',
+      { src: '/assets/memes/m3.jpg', w: 1122, h: 1401, tag: 'C++ · Rust', title: 'fixed the bug without knowing why',
         caption: 'أصلحت الباج ومش عارف إزاي — والأخطر إنك مش عايز تعرف، عشان ممكن يرجع.' },
-      { src: 'assets/memes/m4.jpg', w: 1122, h: 1401, tag: 'Bash · Kali', title: 'sudo gives me confidence',
+      { src: '/assets/memes/m4.jpg', w: 1122, h: 1401, tag: 'Bash · Kali', title: 'sudo gives me confidence',
         caption: 'sudo بيديك ثقة — ونفس sudo ممكن يخليك تعيد تنصيب النظام في نفس اليوم.' },
-      { src: 'assets/memes/m5.jpg', w: 1122, h: 1401, tag: 'PyTorch · TensorFlow', title: 'When the model trains on the first try',
+      { src: '/assets/memes/m5.jpg', w: 1122, h: 1401, tag: 'PyTorch · TensorFlow', title: 'When the model trains on the first try',
         caption: 'الموديل اتدرب من أول مرة — لحظة بتحصل مرة واحدة في السنة، وبعدها تشك في الكود.' },
-      { src: 'assets/memes/m6.jpg', w: 1122, h: 1401, tag: 'JavaScript · Node.js', title: 'console.log fixed it somehow',
+      { src: '/assets/memes/m6.jpg', w: 1122, h: 1401, tag: 'JavaScript · Node.js', title: 'console.log fixed it somehow',
         caption: 'console.log ظبطها — محدش عارف إزاي، ومحدش هيسأل. أهم أداة تصحيح في جافاسكريبت.' },
-      { src: 'assets/memes/m7.jpg', w: 735, h: 968, tag: 'Run · Administrator · sudo', title: 'Run / Run as Administrator / sudo',
+      { src: '/assets/memes/m7.jpg', w: 735, h: 968, tag: 'Run · Administrator · sudo', title: 'Run / Run as Administrator / sudo',
         caption: 'sudo مش أمر، ده وضع الساموراي.' }
     ]
   };
@@ -19972,7 +19972,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: الشطرنج في دقيقة.',
-    poster: { src: 'assets/chess-poster.webp', w: 1600, h: 1034,
+    poster: { src: '/assets/chess-poster.webp', w: 1600, h: 1034,
         alt: 'إنفوجرافيك VoltHub: الشطرنج في دقيقة',
         caption: '«الشطرنج في دقيقة» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20061,7 +20061,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: قواعد الشطرنج كاملة.',
-    poster: { src: 'assets/chess-rules-poster.webp', w: 1600, h: 1568,
+    poster: { src: '/assets/chess-rules-poster.webp', w: 1600, h: 1568,
         alt: 'إنفوجرافيك VoltHub: قواعد الشطرنج كاملة',
         caption: '«قواعد الشطرنج كاملة» — 12 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20102,7 +20102,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أنواع الهجمات السيبرانية.',
-    poster: { src: 'assets/cyber-attacks-poster.webp', w: 1600, h: 1407,
+    poster: { src: '/assets/cyber-attacks-poster.webp', w: 1600, h: 1407,
         alt: 'إنفوجرافيك VoltHub: أنواع الهجمات السيبرانية',
         caption: '«أنواع الهجمات السيبرانية» — 8 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20159,7 +20159,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أدوات المطور.',
-    poster: { src: 'assets/dev-tools-poster.webp', w: 1600, h: 1328,
+    poster: { src: '/assets/dev-tools-poster.webp', w: 1600, h: 1328,
         alt: 'إنفوجرافيك VoltHub: أدوات المطور',
         caption: '«أدوات المطور» — 16 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20198,7 +20198,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: أوامر لينكس اللي بتستخدمها كل يوم.',
-    poster: { src: 'assets/linux-cmds-poster.webp', w: 1600, h: 1847,
+    poster: { src: '/assets/linux-cmds-poster.webp', w: 1600, h: 1847,
         alt: 'إنفوجرافيك VoltHub: أوامر لينكس اللي بتستخدمها كل يوم',
         caption: '«أوامر لينكس اللي بتستخدمها كل يوم» — 7 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20235,7 +20235,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: صلاة الجنازة خطوة بخطوة.',
-    poster: { src: 'assets/janazah-poster.webp', w: 1600, h: 974,
+    poster: { src: '/assets/janazah-poster.webp', w: 1600, h: 974,
         alt: 'إنفوجرافيك VoltHub: صلاة الجنازة خطوة بخطوة',
         caption: '«صلاة الجنازة خطوة بخطوة» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20276,7 +20276,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: SQL — ترتيب التنفيذ الحقيقي.',
-    poster: { src: 'assets/sql-order-poster.webp', w: 1600, h: 1437,
+    poster: { src: '/assets/sql-order-poster.webp', w: 1600, h: 1437,
         alt: 'إنفوجرافيك VoltHub: SQL — ترتيب التنفيذ الحقيقي',
         caption: '«SQL — ترتيب التنفيذ الحقيقي» — 8 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20313,7 +20313,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: مخططات بالكود بدل الماوس.',
-    poster: { src: 'assets/diagrams-code-poster.webp', w: 1600, h: 1226,
+    poster: { src: '/assets/diagrams-code-poster.webp', w: 1600, h: 1226,
         alt: 'إنفوجرافيك VoltHub: مخططات بالكود بدل الماوس',
         caption: '«مخططات بالكود بدل الماوس» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20350,7 +20350,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: اللغة اللي تحتاجها في كل مجال.',
-    poster: { src: 'assets/sector-skills-poster.webp', w: 1600, h: 1424,
+    poster: { src: '/assets/sector-skills-poster.webp', w: 1600, h: 1424,
         alt: 'إنفوجرافيك VoltHub: اللغة اللي تحتاجها في كل مجال',
         caption: '«اللغة اللي تحتاجها في كل مجال» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20387,7 +20387,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: خريطة الصلاة.',
-    poster: { src: 'assets/salah-map-poster.webp', w: 1600, h: 1211,
+    poster: { src: '/assets/salah-map-poster.webp', w: 1600, h: 1211,
         alt: 'إنفوجرافيك VoltHub: خريطة الصلاة',
         caption: '«خريطة الصلاة» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20420,7 +20420,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: صلاة الخسوف.',
-    poster: { src: 'assets/khusuf-poster.webp', w: 1600, h: 893,
+    poster: { src: '/assets/khusuf-poster.webp', w: 1600, h: 893,
         alt: 'إنفوجرافيك VoltHub: صلاة الخسوف',
         caption: '«صلاة الخسوف» — 4 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20457,7 +20457,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: كروت الشاشة — تير ليست.',
-    poster: { src: 'assets/gpu-tier-poster.webp', w: 1600, h: 1368,
+    poster: { src: '/assets/gpu-tier-poster.webp', w: 1600, h: 1368,
         alt: 'إنفوجرافيك VoltHub: كروت الشاشة — تير ليست',
         caption: '«كروت الشاشة — تير ليست» — 6 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20568,7 +20568,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: Honeypot — الفخ اللي بيكشف المهاجم.',
-    poster: { src: 'assets/honeypot-poster.webp', w: 1600, h: 991,
+    poster: { src: '/assets/honeypot-poster.webp', w: 1600, h: 991,
         alt: 'إنفوجرافيك VoltHub: Honeypot — الفخ اللي بيكشف المهاجم',
         caption: '«Honeypot — الفخ اللي بيكشف المهاجم» — 4 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20683,9 +20683,9 @@ window.VOLTHUB_DATA.quickRefs = {
   var q = D.quickRefs;
   if (!q || !q.refs) return;
   var map = {
-    'excel-format': { src: 'assets/excel-shortcuts-poster.webp', w: 1080, h: 1099,
+    'excel-format': { src: '/assets/excel-shortcuts-poster.webp', w: 1080, h: 1099,
       alt: 'بوستر إنجليزي: 4 جداول اختصارات Excel', caption: 'البوستر الأصلي لاختصارات Excel.', note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
-    'run-commands': { src: 'assets/run-commands-poster.webp', w: 1080, h: 1385,
+    'run-commands': { src: '/assets/run-commands-poster.webp', w: 1080, h: 1385,
       alt: 'بوستر إنجليزي: 25 أمر Run', caption: 'البوستر الأصلي لأوامر Run (فيه أخطاء اتصلحت في الجدول فوق).', note: 'دوس على الصورة تشوفها بحجمها الكامل.' }
   };
   q.refs.forEach(function (r) { if (map[r.id] && !r.poster) r.poster = map[r.id]; });
@@ -20723,7 +20723,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: مصادر تتعلم منها الأمن السيبراني.',
-    poster: { src: 'assets/cyber-sources-poster.webp', w: 1600, h: 1509,
+    poster: { src: '/assets/cyber-sources-poster.webp', w: 1600, h: 1509,
         alt: 'إنفوجرافيك VoltHub: مصادر تتعلم منها الأمن السيبراني',
         caption: '«مصادر تتعلم منها الأمن السيبراني» — 5 نقاط في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -20788,7 +20788,7 @@ window.VOLTHUB_DATA.quickRefs = {
   var days = [
     {
       t: 'برنامج 3 أيام — اليوم الأول: صدر + ظهر',
-      poster: 'assets/gym-day1-poster.webp',
+      poster: '/assets/gym-day1-poster.webp',
       w: 1600, h: 1543,
       alt: 'بوستر تمرين: اليوم الأول صدر + ظهر — 7 تمارين',
       ex: [
@@ -20803,7 +20803,7 @@ window.VOLTHUB_DATA.quickRefs = {
     },
     {
       t: 'برنامج 3 أيام — اليوم التاني: أكتاف + ذراعين',
-      poster: 'assets/gym-day2-poster.webp',
+      poster: '/assets/gym-day2-poster.webp',
       w: 1600, h: 1512,
       alt: 'بوستر تمرين: اليوم التاني أكتاف + ذراعين — 7 تمارين',
       ex: [
@@ -20818,7 +20818,7 @@ window.VOLTHUB_DATA.quickRefs = {
     },
     {
       t: 'برنامج 3 أيام — اليوم التالت: أرجل',
-      poster: 'assets/gym-day3-poster.webp',
+      poster: '/assets/gym-day3-poster.webp',
       w: 1600, h: 1543,
       alt: 'بوستر تمرين: اليوم التالت أرجل — 7 تمارين',
       ex: [
@@ -20897,7 +20897,7 @@ window.VOLTHUB_DATA.quickRefs = {
   f.phases.push({
     title: T,
     note: 'إنفوجرافيك VoltHub للمرحلة دي تحت الخطوات: التحاليل المخبرية — القيم الطبيعية.',
-    poster: { src: 'assets/lab-values-poster.webp', w: 1600, h: 2213,
+    poster: { src: '/assets/lab-values-poster.webp', w: 1600, h: 2213,
         alt: 'إنفوجرافيك VoltHub: التحاليل المخبرية — القيم الطبيعية',
         caption: '«التحاليل المخبرية — القيم الطبيعية» — 19 نقطة في صورة واحدة بتصميم VoltHub.',
       note: 'دوس على الصورة تشوفها بحجمها الكامل.' },
@@ -21155,7 +21155,7 @@ window.VOLTHUB_DATA.quickRefs = {
   var D = window.VOLTHUB_DATA;
   if (!D.memes || !D.memes.items) return;
   D.memes.items.forEach(function (it) {
-    if (it.src === 'assets/memes/m1.jpg') { it.w = 1117; it.h = 1395; }
+    if (it.src === '/assets/memes/m1.jpg') { it.w = 1117; it.h = 1395; }
   });
 })();
 
@@ -21170,34 +21170,34 @@ window.VOLTHUB_DATA.quickRefs = {
   var cards = [
     ['01 CODEBASE RECON & ATTACK SURFACE',
       'قبل ما تلمس سطر كود، ارسم خريطة كل مدخل للنظام: مسارات HTTP ونقاط الـAPI والويب هوكس ورفع الملفات والمهام المجدولة. ولكل مدخل سجّل مين بيوصله (زائر / مستخدم مسجل / أدمن) وإيه البيانات اللي بيقراها أو بيكتبها، وعلّم على أي مدخل بيلمس بيانات حساسة أو بيعمل أكشن إداري من غير فحص صلاحيات واضح.',
-      'assets/security/card-01.png'],
+      '/assets/security/card-01.png'],
     ['02 AUTHORIZATION & ACCESS CONTROL',
       'السيرفر هو اللي يثبت إن المستخدم مالك السجل أو مسموح له بيه، وأي ID أو دور أو tenant جاي من المتصفح يبقى ادعاء مش حقيقة. دوّر على IDOR (بحث بسجل بالـID اللي جاي من العميل من غير فحص ملكية)، وفحص أدوار معمول في الواجهة بس، وأكشنات أدمن يقدر يوصلها مستخدم عادي — والإصلاح يكون في السيرفر.',
-      'assets/security/card-02.png'],
+      '/assets/security/card-02.png'],
     ['03 AUTHENTICATION & SESSION SECURITY',
       'كلمات السر تتخزن بـargon2id أو bcrypt أو scrypt، وممنوع تتخزن أو تظهر في اللوج بنص صريح، والدخول واستعادة كلمة السر وتأكيد الإيميل كلهم بحد أقصى للمحاولات وبيستخدمون مرة واحدة. التوكنز طويلة وعشوائية وبتتغير عند الدخول وعند تغيير الصلاحيات، والجلسة بتنتهي وتتقفل عند الخروج، والـMFA متاح للحسابات الإدارية.',
-      'assets/security/card-03.png'],
+      '/assets/security/card-03.png'],
     ['04 RATE LIMITING & ABUSE CONTROL',
       'أي مسار بيتحقق من بيانات دخول أو بيبعت إيميل أو OTP أو بيكلف فلوس لازم يكون له سقف. الحد يكون لكل مستخدم ولكل IP ولكل حساب، ومطبّق على السيرفر في تخزين مشترك مش في ذاكرة العملية، وبيرجع 429 مع Retry-After، والفشل المتكرر بيعمل backoff أو قفل مش المهاجم يقدر يلتف عليه بتغيير الـID.',
-      'assets/security/card-04.png'],
+      '/assets/security/card-04.png'],
     ['05 ROW-LEVEL SECURITY & TENANT ISOLATION',
       'لو قاعدة البيانات نفسها مش عارفة مين يحق له يقرا الصف، فلتر واحد منسي بيسرّب بيانات كل العملاء. فعّل RLS على كل جدول فيه بيانات مستخدمين أو tenants، وسياسات تغطي select و insert و update و delete، ومفتاحها هوية القاعدة بتتحقق منها مش قيمة بتمررها الـAPI، والـservice role بس هو اللي بيتخطاها.',
-      'assets/security/card-05.png'],
+      '/assets/security/card-05.png'],
     ['06 SERVER-SIDE VALIDATION & INPUT TRUST',
       'المتصفح رفاهية، والفاليديشن الوحيد اللي يهم هو اللي على السيرفر. كل مدخل (body، query، path، headers، cookies، ملفات مرفوعة، ويب هوكس، رسايل طابور) بيتحقق من النوع والطول والمدى والشكل مقابل schema، وبيترفض أي حقل مش معروف، والمرفوعات بتتحقق من المحتوى مش من اسم الملف، وممنوع الإدخال الخام يدخل query أو shell أو template أو مسار ملف.',
-      'assets/security/card-06.png'],
+      '/assets/security/card-06.png'],
     ['07 SECRETS & API KEYS',
       'أي مفتاح في الريبو أو الـbundle أو اللوج يبقى اتسرب خلاص، والحل الوحيد اللي بيكبر هو التدوير. دور في تاريخ الريبو والمخرجات ولوجات الـCI وتقارير الأخطاء، وخلي الأسرار جاية من البيئة أو مدير أسرار، بأقل صلاحيات، ومنفصلة لكل بيئة، وعمرها ما توصل للمتصفح.',
-      'assets/security/card-07.png'],
+      '/assets/security/card-07.png'],
     ['08 DEPENDENCIES & SUPPLY CHAIN',
       'أغلب سطح الهجوم بتاعك حد تاني كتبه وجه في lockfile. اعمل جرد لكل التبعيات المباشرة وغير المباشرة بالنسخ، وعلّم على اللي فيه تنبيه أمني معروف، أو متوقف عن الصيانة أكتر من سنة، أو جاي من نطاق مش مثبت أو مصدر مش registry، أو فيه سكربت تنصيب بينفذ كود. والـlockfile لازم يكون متسجل ومفروض في الـCI.',
-      'assets/security/card-08.png'],
+      '/assets/security/card-08.png'],
     ['09 ERROR HANDLING & FAIL CLOSED',
       'رسالة الخطأ خريطة للنظام من جوه: المفروض تقول للمستخدم يعمل إيه وتقول للمهاجم ولا حاجة. الردود تكون عامة مع correlation id والتفاصيل في اللوج بس، وممنوع stack trace أو أجزاء SQL أو مسارات ملفات أو أسماء سيرفرات داخلية، وأي فحص صلاحيات فاشل يقفل الطلب مش يكمل، والكتابة الفاشلة بترجع (rollback) مش بتسيب حالة ناقصة.',
-      'assets/security/card-09.png'],
+      '/assets/security/card-09.png'],
     ['10 SECURITY HEADERS & TRANSPORT',
       'اقفل القناة والرد: HTTPS في كل حاجة مع HSTS، وكوكيز الجلسة بـSecure · HttpOnly · SameSite، وCSP بيمنع السكربت الإنلاين والطرف التالت. ضيف X-Content-Type-Options · X-Frame-Options (أو frame-ancestors) وReferrer-Policy · Permissions-Policy، وشيل أي CORS wildcard بيوصل لنقاط محتاجة تسجيل دخول.',
-      'assets/security/card-10.png']
+      '/assets/security/card-10.png']
   ];
   var steps = cards.map(function (c, si) {
     return {
@@ -22123,7 +22123,7 @@ window.VOLTHUB_DATA.library = {
         n: 1,
         title: 'أوامر لينكس',
         sub: 'لينكس للأمن السيبراني — دليل الأوامر اللي تحتاج معرفتها',
-        cover: 'assets/cyber-library/book-1.webp',
+        cover: '/assets/cyber-library/book-1.webp',
         desc: 'مرجع أوامر لينكس اللي بتستخدمها كل يوم في الشغل الأمني: التنقل في الملفات، الصلاحيات، العمليات، الشبكة، وفحص النظام — مرتب بطريقة تخليك تلاقي الأمر بسرعة وقت الحاجة.',
         learn: [
           'التنقل وإدارة الملفات والصلاحيات من التيرمنال',
@@ -22136,7 +22136,7 @@ window.VOLTHUB_DATA.library = {
         n: 2,
         title: 'خريطة البداية',
         sub: 'ابدأ رحلتك في اختبار الاختراق: أدوات، خطوات، تطبيقات',
-        cover: 'assets/cyber-library/book-2.webp',
+        cover: '/assets/cyber-library/book-2.webp',
         desc: 'خريطة مرتبة للمبتدئ: تبدأ منين، تتعلم إيه بالترتيب، وأنهي أدوات في كل مرحلة — بدل ما تتوه بين فيديوهات ومقالات متفرقة.',
         learn: [
           'ترتيب مراحل التعلم من الشبكات واللينكس لحد المعمل',
@@ -22149,7 +22149,7 @@ window.VOLTHUB_DATA.library = {
         n: 3,
         title: 'فحص المنافذ — Nmap',
         sub: 'أداة Nmap: دليلك العملي لفحص الشبكات واكتشاف الثغرات',
-        cover: 'assets/cyber-library/book-3.webp',
+        cover: '/assets/cyber-library/book-3.webp',
         desc: 'دليل عملي لأشهر أداة فحص شبكات: تكتشف الأجهزة الشغالة على الشبكة، المنافذ المفتوحة، والخدمات اللي شغالة عليها، وتقرا النتيجة صح بدل ما ترمي أوامر وخلاص.',
         learn: [
           'أنواع الفحص TCP و UDP ومتى تستخدم كل نوع',
@@ -22165,7 +22165,7 @@ window.VOLTHUB_DATA.library = {
         n: 4,
         title: 'جمع المعلومات — OSINT',
         sub: 'فن جمع المعلومات: البحث المتقدم على جوجل وأساسيات OSINT',
-        cover: 'assets/cyber-library/book-4.webp',
+        cover: '/assets/cyber-library/book-4.webp',
         desc: 'قبل أي فحص، بتجمع معلومات عن الهدف من مصادر مفتوحة: بحث جوجل المتقدم، السجلات العامة، وحسابات التواصل — كلها من غير ما تلمس سيرفرات الهدف.',
         learn: [
           'أوامر البحث المتقدم في جوجل (Google Dorks) وفلترتها',
@@ -22178,7 +22178,7 @@ window.VOLTHUB_DATA.library = {
         n: 5,
         title: 'دليل شامل — من صفر لهكر',
         sub: 'من صفر إلى هكر: دليلك الكامل لاختبار الاختراق',
-        cover: 'assets/cyber-library/book-5.webp',
+        cover: '/assets/cyber-library/book-5.webp',
         desc: 'الصورة الكبيرة في كتاب واحد: من أساسيات الشبكات واللينكس، لمراحل الاختراق، لحد كتابة التقرير النهائي — بشكل أخلاقي وقانوني.',
         learn: [
           'منهجية اختبار الاختراق كاملة من التخطيط للتقرير',
@@ -22191,7 +22191,7 @@ window.VOLTHUB_DATA.library = {
         n: 6,
         title: 'طريقة التفكير',
         sub: 'ما وراء الإنترنت المظلم: كيف يفكر القراصنة ويعملون؟',
-        cover: 'assets/cyber-library/book-6.webp',
+        cover: '/assets/cyber-library/book-6.webp',
         desc: 'مش كتاب أدوات، ده كتاب طريقة تفكير: إزاي المهاجم بيختار الهدف ويبني خطته، وإيه اللي بيحصل فعليًا في الويب المظلم — من غير ما تدخل حاجة مش قانونية.',
         learn: [
           'إزاي المهاجم بيبني خطة هجوم من برّه النظام',
@@ -22204,7 +22204,7 @@ window.VOLTHUB_DATA.library = {
         n: 7,
         title: 'بعد الدخول',
         sub: 'ما بعد الاختراق وتصعيد الصلاحيات',
-        cover: 'assets/cyber-library/book-7.webp',
+        cover: '/assets/cyber-library/book-7.webp',
         desc: 'أول ما تدخل جهاز في المعمل، إيه اللي بعد كده؟ جمع بيانات، حسابات، حركة جوه الشبكة، وتصعيد صلاحياتك من مستخدم عادي لـ root — الخطوة اللي بتفرق بين مبتدئ ومحترف.',
         learn: [
           'جمع المعلومات من الجهاز اللي دخلته (Enumeration)',
@@ -22217,7 +22217,7 @@ window.VOLTHUB_DATA.library = {
         n: 8,
         title: 'فهم المواقع',
         sub: 'دليل 404 الشامل لقراءة استجابة الخادم',
-        cover: 'assets/cyber-library/book-8.webp',
+        cover: '/assets/cyber-library/book-8.webp',
         desc: 'كل كود بيرجعه السيرفر بيقولك حاجة. الكتاب بيفكّك أكواد الحالة والهيدرز والاستجابة، وإزاي تقراها أثناء اختبار موقع وتعرف منها فين الثغرة.',
         learn: [
           'معنى 403 و404 و500 والفرق بينهم في الاختبار',
@@ -23128,7 +23128,7 @@ window.VOLTHUB_DATA.library = {
   ];
   M.forEach(function (m) {
     D.memes.items.push({
-      src: 'assets/memes/meme-' + m[0] + '.png',
+      src: '/assets/memes/meme-' + m[0] + '.png',
       w: 1080, h: 1080,
       tag: m[1], title: m[2], caption: m[3]
     });

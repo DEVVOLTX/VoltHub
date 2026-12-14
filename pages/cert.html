@@ -99,8 +99,8 @@ h1{margin:0;font-size:74px;line-height:1.16;font-weight:900;color:#f2fdff;letter
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="neo-standalone.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/neo-standalone.css">
 </head>
 <body class="vh-skin vh-cert">
 <div class="page">
@@ -122,12 +122,12 @@ h1{margin:0;font-size:74px;line-height:1.16;font-weight:900;color:#f2fdff;letter
   <div class="actions">
     <button class="share-btn" id="shareBtn" type="button">شارك شهادتك</button>
     <span class="hint">صورة ستوري 1080×1920 جاهزة لواتساب وإنستجرام</span>
-    <a class="req-link" href="/request">اطلب شهادتك</a>
+    <a class="req-link" href="/pages/request">اطلب شهادتك</a>
   </div>
 </div>
 <div class="toast" id="toast"></div>
-<script src="/supabase-config.js"></script>
-<script src="/cert.js"></script>
+<script src="/js/supabase-config.js"></script>
+<script src="/js/cert.js"></script>
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
@@ -254,6 +254,6 @@ h1{margin:0;font-size:74px;line-height:1.16;font-weight:900;color:#f2fdff;letter
   }
 })();
 </script>
-<script src="orientation.js"></script>
+<script src="../js/orientation.js"></script>
 </body>
 </html>

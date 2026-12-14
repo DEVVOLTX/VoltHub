@@ -7,19 +7,19 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://volt-hub-tau.vercel.app/all</loc>
+    <loc>https://volt-hub-tau.vercel.app/pages/all</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://volt-hub-tau.vercel.app/career</loc>
+    <loc>https://volt-hub-tau.vercel.app/pages/career</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://volt-hub-tau.vercel.app/playground</loc>
+    <loc>https://volt-hub-tau.vercel.app/pages/playground</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

@@ -1,13 +1,65 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "/pages/admin",
+      "permanent": true
+    },
+    {
+      "source": "/all",
+      "destination": "/pages/all",
+      "permanent": true
+    },
+    {
+      "source": "/automation",
+      "destination": "/pages/automation",
+      "permanent": true
+    },
+    {
+      "source": "/career",
+      "destination": "/pages/career",
+      "permanent": true
+    },
+    {
+      "source": "/cert",
+      "destination": "/pages/cert",
+      "permanent": true
+    },
+    {
+      "source": "/playground",
+      "destination": "/pages/playground",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/pages/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/request",
+      "destination": "/pages/request",
+      "permanent": true
+    },
+    {
+      "source": "/tools-frame",
+      "destination": "/pages/tools-frame",
+      "permanent": true
+    },
+    {
+      "source": "/verify",
+      "destination": "/pages/verify",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/verify/:code",
-      "destination": "/verify"
+      "destination": "/pages/verify"
     },
     {
       "source": "/v/:code",
-      "destination": "/verify"
+      "destination": "/pages/verify"
     }
   ],
   "headers": [

@@ -80,11 +80,11 @@
     return LIB[url];
   }
   var CDN = {
-    pdflib: 'libs/pdf-lib.min.js',
-    pdfjs: 'libs/pdf.min.js',
-    pdfjsWorker: 'libs/pdf.worker.min.js',
-    fflate: 'libs/fflate.min.js',
-    yaml: 'libs/js-yaml.min.js'
+    pdflib: '/libs/pdf-lib.min.js',
+    pdfjs: '/libs/pdf.min.js',
+    pdfjsWorker: '/libs/pdf.worker.min.js',
+    fflate: '/libs/fflate.min.js',
+    yaml: '/libs/js-yaml.min.js'
   };
   function ensurePdfLib() {
     return loadScript(CDN.pdflib).then(function () {
