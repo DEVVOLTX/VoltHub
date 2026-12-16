@@ -34,6 +34,32 @@
       "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
     },
     {
+      "date": "2026-12-16",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-153405",
+      "product": "Tenda AC18",
+      "title": "ثغرة حرجة في Tenda AC18",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-77` و`CWE-78`. الوصف الرسمي: `A vulnerability was determined in Tenda AC18 15.03.05.19. Affected is the function tpi_set_user_policy of the component netctrl. Executing a manipulation can lead to os command injection. The attack can be launched remotely. The exploit has been publicly disclosed and may be utilized.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Tenda AC18`. النسخ المتأثرة: `15.03.05.19`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Tenda الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-153405",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153405"
+    },
+    {
+      "date": "2026-12-16",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-153349",
+      "product": "Tenda AC6",
+      "title": "ثغرة حرجة في Tenda AC6",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-77` و`CWE-78`. الوصف الرسمي: `A security vulnerability has been detected in Tenda AC6 15.03.05.16. Affected by this issue is some unknown functionality of the file /goform/fast_setting_internet_set of the component httpd. Such manipulation of the argument mac/staticIp leads to os command injection. The attack may be performed from remote. The exploit has been disclosed publicly and may be used.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Tenda AC6`. النسخ المتأثرة: `15.03.05.16`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Tenda الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-153349",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153349"
+    },
+    {
       "date": "2026-12-15",
       "severity": "عالي",
       "score": 10,
@@ -138,6 +164,19 @@
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151621"
     },
     {
+      "date": "2026-12-15",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-151571",
+      "product": "D-Link DIR 651",
+      "title": "ثغرة حرجة في D-Link DIR 651",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-862` و`CWE-863`. الوصف الرسمي: `A vulnerability was determined in D-Link DIR-651 1.10NA B02. This vulnerability affects unknown code of the file /mp_mode.ccp. This manipulation of the argument resetLed causes missing authorization. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `D-Link DIR 651`. النسخ المتأثرة: `1.10NA B02`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث D-Link الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-151571",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151571"
+    },
+    {
       "date": "2026-12-14",
       "severity": "عالي",
       "score": 10,
@@ -216,6 +255,19 @@
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151156"
     },
     {
+      "date": "2026-12-14",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-151302",
+      "product": "Tenda W18E",
+      "title": "ثغرة حرجة في Tenda W18E",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-77` و`CWE-78`. الوصف الرسمي: `A vulnerability was identified in Tenda W18E 16.01.0.23(5258). This issue affects some unknown processing of the component httpd. The manipulation of the argument logoUrl leads to os command injection. The attack may be initiated remotely. The exploit is publicly available and might be used.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Tenda W18E`. النسخ المتأثرة: `16.01.0.23(5258)`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Tenda الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-151302",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151302"
+    },
+    {
       "date": "2026-12-13",
       "severity": "عالي",
       "score": 10,
@@ -266,6 +318,58 @@
       "action": "نزّل تحديث Ping Identity الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-07). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
       "source_name": "CISA KEV — CVE-2026-80325",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325"
+    },
+    {
+      "date": "2026-12-15",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-127583",
+      "product": "Oracle Corporation Oracle Hyperion Calculation Manager",
+      "title": "ثغرة حرجة في Oracle Corporation Oracle Hyperion Calculation Manager",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-306`. الوصف الرسمي: `Vulnerability in the Oracle Hyperion Calculation Manager product of Oracle Hyperion (component: Rules). The supported version that is affected is 11.2.26. Easily exploitable vulnerability allows low privileged attacker with network access via HTTP to compromise Oracle Hyperion Calculation Manager. While the vulnerability is in Oracle Hyperion Calculation Manager, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in takeover of Oracle Hyperion C…`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Oracle Corporation Oracle Hyperion Calculation Manager`. النسخ المتأثرة: `11.2.26`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Oracle Corporation الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-127583",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127583"
+    },
+    {
+      "date": "2026-12-15",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-127506",
+      "product": "Oracle Corporation Oracle Text",
+      "title": "ثغرة حرجة في Oracle Corporation Oracle Text",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-306`. الوصف الرسمي: `Vulnerability in the Oracle Text component of Oracle Database Server. Supported versions that are affected are 19.3-19.33, 21.3-21.24 and 23.4.0-23.26.4. Easily exploitable vulnerability allows low privileged attacker having Create Session privilege with network access via Oracle Net to compromise Oracle Text. While the vulnerability is in Oracle Text, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in takeover of Oracle Text. CVSS 3.1 Base S…`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Oracle Corporation Oracle Text`. النسخ المتأثرة: `19.3 لحد 19.33` و`21.3 لحد 21.24` و`23.4.0 لحد 23.26.4`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Oracle Corporation الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-127506",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127506"
+    },
+    {
+      "date": "2026-12-15",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-127470",
+      "product": "Oracle Corporation Oracle Forms",
+      "title": "ثغرة حرجة في Oracle Corporation Oracle Forms",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-306`. الوصف الرسمي: `Vulnerability in the Oracle Forms product of Oracle Fusion Middleware (component: Forms Services, C/S, Charmode). Supported versions that are affected are 12.2.1.19.0 and 14.1.2.0.0. Easily exploitable vulnerability allows low privileged attacker with network access via HTTP to compromise Oracle Forms. While the vulnerability is in Oracle Forms, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in takeover of Oracle Forms. CVSS 3.1 Base Score 9…`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Oracle Corporation Oracle Forms`. النسخ المتأثرة: `12.2.1.19.0` و`14.1.2.0.0`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Oracle Corporation الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-127470",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127470"
+    },
+    {
+      "date": "2026-12-15",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-127430",
+      "product": "Oracle Corporation Service Delivery Platform",
+      "title": "ثغرة حرجة في Oracle Corporation Service Delivery Platform",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-306`. الوصف الرسمي: `Vulnerability in the Service Delivery Platform product of Oracle Fusion Middleware (component: Messaging Enabler). Supported versions that are affected are 12.2.1.4.0 and 14.1.2.0.0. Easily exploitable vulnerability allows low privileged attacker with network access via T3, IIOP to compromise Service Delivery Platform. While the vulnerability is in Service Delivery Platform, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in takeover of Servi…`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Oracle Corporation Service Delivery Platform`. النسخ المتأثرة: `12.2.1.4.0` و`14.1.2.0.0`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Oracle Corporation الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-127430",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127430"
     },
     {
       "date": "2026-12-14",
@@ -411,6 +515,19 @@
       "source_url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
     },
     {
+      "date": "2026-12-11",
+      "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2026-140097",
+      "product": "Vite Vite",
+      "title": "Vite Vite: ثغرة بتتستغل فعلًا في الهجوم",
+      "problem": "CISA ضافت `CVE-2026-140097` لكتالوج الثغرات المستغلة فعلًا (KEV). الوصف الرسمي: `Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.`",
+      "affected": "أي جهاز أو خدمة شغّالة بـVite Vite (المشكلة من نوع `CWE-116`). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
+      "action": "نزّل تحديث Vite الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-14). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
+      "source_name": "CISA KEV — CVE-2026-140097",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
+    },
+    {
       "date": "2026-12-10",
       "severity": "عالي",
       "score": 9.8,
@@ -422,123 +539,6 @@
       "action": "طبّق تحديث Fortinet (FG-IR-26-290) قبل 13 ديسمبر 2026، واقفل وصول الإدارة من الإنترنت، وراجع الحسابات والأوامر الغريبة في اللوجز.",
       "source_name": "Fortinet — FG-IR-26-290",
       "source_url": "https://www.fortiguard.com/psirt/FG-IR-26-290"
-    },
-    {
-      "date": "2026-12-09",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-142748",
-      "product": "Microsoft IIS / ASP.NET (.NET Framework)",
-      "title": "NemesIIS: تنفيذ كود عن بعد من غير تسجيل دخول في IIS و ASP.NET — في كتالوج CISA KEV",
-      "problem": "خطأ في طريقة ASP.NET وهو بيبني كود الصفحات على الطاير (dynamic compilation): حروف متشفّرة في مسار الطلب — زي علامات تنصيص أو فواصل أسطر — بتكسر سطر تعليمات المترجِم، فالكود اللي المهاجم كتبه بيتحوّل لكود شغّال على السيرفر. طلب HTTP واحد كفاية، من غير تسجيل دخول ومن غير إعداد خاص.",
-      "affected": "أي IIS مع ASP.NET على .NET Framework من Windows Server 2012 لـ 2025، بما فيها Exchange و SharePoint و RD Web Access و WSUS. التحديث الرسمي بيغطي .NET Framework 3.5 و 4.6.2–4.8.1 على Windows 10 و 11 و Server 2016–2025. ASP.NET Core و .NET 5+ مش متأثرين.",
-      "action": "نزّل تحديث .NET Framework لشهر ديسمبر ٢٠٢٦ (تحديث ويندوز لوحده مش كفاية) واعمل ريستارت — مهلة CISA كانت 12 ديسمبر 2026. بعد التحديث دوّر على web shells أو عمليات فرعية غريبة من `w3wp.exe`، وغيّر الـ`machineKey` وأي أسرار في `web.config`.",
-      "source_name": "Microsoft MSRC — CVE-2026-142748",
-      "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
-    },
-    {
-      "date": "2026-12-04",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-139934",
-      "product": "Microsoft Azure API Management (APIM)",
-      "title": "Microsoft Azure API Management (APIM): ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-139934` لكتالوج الثغرات المستغلة فعلًا (KEV). الوصف الرسمي: `Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.`",
-      "affected": "أي جهاز أو خدمة شغّالة بـMicrosoft Azure API Management (APIM) (المشكلة من نوع `CWE-863`). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
-      "action": "نزّل تحديث Microsoft الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-07). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
-      "source_name": "CISA KEV — CVE-2026-139934",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934"
-    },
-    {
-      "date": "2026-11-30",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-61500",
-      "product": "Rejetto HTTP File Server (HFS)",
-      "title": "Rejetto HTTP File Server (HFS): ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-61500` لكتالوج الثغرات المستغلة فعلًا (KEV). الوصف الرسمي: `Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.`",
-      "affected": "أي جهاز أو خدمة شغّالة بـRejetto HTTP File Server (HFS) (المشكلة من نوع `CWE-338`). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
-      "action": "نزّل تحديث Rejetto الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-03). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
-      "source_name": "CISA KEV — CVE-2026-61500",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500"
-    },
-    {
-      "date": "2026-11-27",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-136716",
-      "product": "Drupal Core",
-      "title": "Drupal Core: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-136716` لكتالوج الثغرات المستغلة فعلًا (KEV). الوصف الرسمي: `Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the site is in one of the affected unusual or incomplete installation states.`",
-      "affected": "أي جهاز أو خدمة شغّالة بـDrupal Core (المشكلة من نوع `CWE-754`). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
-      "action": "نزّل تحديث Drupal الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-11-30). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
-      "source_name": "CISA KEV — CVE-2026-136716",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716"
-    },
-    {
-      "date": "2026-11-25",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-103406",
-      "product": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router",
-      "title": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-103406` لكتالوج الثغرات المستغلة فعلًا (KEV). الوصف الرسمي: `Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.`",
-      "affected": "أي جهاز أو خدمة شغّالة بـHewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router (المشكلة من نوع `CWE-78`). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
-      "action": "نزّل تحديث Hewlett Packard Enterprise (HPE) الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-11-28). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
-      "source_name": "CISA KEV — CVE-2026-103406",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406"
-    },
-    {
-      "date": "2026-11-25",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-133469",
-      "product": "Vates Xen Orchestra",
-      "title": "Vates Xen Orchestra: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-133469` لكتالوج الثغرات المستغلة فعلًا (KEV). الوصف الرسمي: `Vates Xen Orchestra contains an improper validation of specified type of input vulnerability that could allow an unauthenticated attacker to bypass authentication and perform actions with administrative privileges via a specially crafted authentication token containing an empty JSON object.`",
-      "affected": "أي جهاز أو خدمة شغّالة بـVates Xen Orchestra (المشكلة من نوع `CWE-287` و`CWE-1287`). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
-      "action": "نزّل تحديث Vates الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-11-28). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
-      "source_name": "CISA KEV — CVE-2026-133469",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133469"
-    },
-    {
-      "date": "2026-12-14",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-151154",
-      "product": "Fusionpbx Fusionpbx",
-      "title": "ثغرة حرجة في Fusionpbx Fusionpbx",
-      "problem": "NVD سجلتها بدرجة 9.8 من 10 (CRITICAL)، نوع المشكلة: `CWE-78`. الوصف الرسمي: `FusionPBX through 5.6.5 contains an OS command injection vulnerability in the inbound fax hangup hook hangup_rx.lua that allows unauthenticated remote attackers to execute commands via a crafted caller ID name. Attackers can call an inbound fax destination with a whitespace-free shell payload that bypasses quote() and shell_esc() escaping, so os.execute() runs it as the FreeSWITCH service account.`",
-      "affected": "المنتجات اللي في بيانات الثغرة: `Fusionpbx Fusionpbx`. النسخ المتأثرة: `لحد 5.6.5`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث Fusionpbx الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-151154",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151154"
-    },
-    {
-      "date": "2026-12-13",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-151073",
-      "product": "D-Link DIR 820LW",
-      "title": "ثغرة حرجة في D-Link DIR 820LW",
-      "problem": "NVD سجلتها بدرجة 9.8 من 10 (CRITICAL)، نوع المشكلة: `CWE-78`. الوصف الرسمي: `D-Link DIR-820LW rev A1 firmware through 1.01ALB12 contains an os command injection vulnerability in the ncc2 mydlink dispatcher via the api_page parameter. Unauthenticated attackers can send a crafted request with api_name=login and an api_page value containing shell metacharacters to execute arbitrary commands as root.`",
-      "affected": "المنتجات اللي في بيانات الثغرة: `D-Link DIR 820LW`. النسخ المتأثرة: `لحد 1.01ALB12`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث D-Link الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-151073",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151073"
-    },
-    {
-      "date": "2026-12-09",
-      "severity": "عالي",
-      "score": 9.3,
-      "cve": "CVE-2026-145717",
-      "product": "F5 BIG-IP APM",
-      "title": "تنفيذ كود على F5 BIG-IP APM من غير تسجيل دخول",
-      "problem": "خطأ في تنفيذ الكود الديناميكي في BIG-IP APM: لما الـAPM يكون مفعّل وعليه VDI profile، طلبات متصممة بتخلي الـTMM (نواة إدارة الترافيك) ينفّذ كود المهاجم — من غير تسجيل دخول.",
-      "affected": "أجهزة F5 BIG-IP اللي عليها APM مفعّل ومعمول لها VDI profile ومتاحة من الشبكة.",
-      "action": "طبّق تحديث F5 (K000163963) قبل 12 ديسمبر 2026، ولو مش قادر تصلّح اعزل الوصول للـAPM من الإنترنت.",
-      "source_name": "F5 — K000163963",
-      "source_url": "https://my.f5.com/manage/s/article/K000163963"
     }
   ],
   "sources": [
