@@ -60,6 +60,19 @@
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153349"
     },
     {
+      "date": "2026-12-16",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-153406",
+      "product": "TOTOLINK EX200",
+      "title": "ثغرة حرجة في TOTOLINK EX200",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-266` و`CWE-284`. الوصف الرسمي: `A vulnerability was identified in TOTOLINK EX200 5.2.3c.7200_B20190524. Affected by this vulnerability is the function setPasswordCfg of the file /tmp/loginAuth of the component Page Authentication. The manipulation of the argument admpass/oldadmpass leads to improper access controls. The attack may be initiated remotely. The exploit is publicly available and might be used.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `TOTOLINK EX200`. النسخ المتأثرة: `5.2.3c.7200_B20190524`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث TOTOLINK الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-153406",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153406"
+    },
+    {
       "date": "2026-12-15",
       "severity": "عالي",
       "score": 10,
@@ -372,6 +385,45 @@
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127430"
     },
     {
+      "date": "2026-12-15",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-152697",
+      "product": "Red Hat Compliance Operator",
+      "title": "ثغرة حرجة في Red Hat Compliance Operator",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-269`. الوصف الرسمي: `A privilege escalation flaw was found in the Compliance Operator. A user with permission to create or modify certain Compliance Operator custom resources in a namespace watched by the operator can cause it to perform cluster-level actions using its privileged service account. For example, a crafted ComplianceRemediation can cause the operator to apply a cluster-scoped resource that the user could not modify directly. Depending on the operator’s permissions and configuration, this may result in node or cluster comp…`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Red Hat Compliance Operator`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Red Hat الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-152697",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152697"
+    },
+    {
+      "date": "2026-12-15",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-152603",
+      "product": "D-Link DIR 629",
+      "title": "ثغرة حرجة في D-Link DIR 629",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-77` و`CWE-78`. الوصف الرسمي: `A vulnerability was detected in D-Link DIR-629 1.03.B01_CN. This issue affects the function pigwidgeoncgi_main of the file /htdocs/webinc/wand.php of the component WAND Protocol Handler. The manipulation of the argument service results in os command injection. The attack can be executed remotely. The exploit is now public and may be used.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `D-Link DIR 629`. النسخ المتأثرة: `1.03.B01_CN`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث D-Link الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-152603",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152603"
+    },
+    {
+      "date": "2026-12-15",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-151616",
+      "product": "D-Link DIR 651",
+      "title": "ثغرة حرجة في D-Link DIR 651",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-285` و`CWE-863`. الوصف الرسمي: `A vulnerability has been found in D-Link DIR-651 1.10NA B02. Affected is the function callback_ccp_get_set of the file /get_set.ccp of the component ncc. Such manipulation of the argument loginInfo_Password_1.1.1.0.0 leads to incorrect authorization. The attack may be performed from remote. The exploit has been disclosed to the public and may be used.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `D-Link DIR 651`. النسخ المتأثرة: `1.10NA B02`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث D-Link الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-151616",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151616"
+    },
+    {
       "date": "2026-12-14",
       "severity": "عالي",
       "score": 9.9,
@@ -487,58 +539,6 @@
       "action": "نزّل تحديث ONLYOFFICE الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-18). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
       "source_name": "CISA KEV — CVE-2026-142119",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
-    },
-    {
-      "date": "2026-12-15",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-123903",
-      "product": "Broadcom VMware vCenter Server",
-      "title": "Broadcom VMware vCenter Server: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-123903` لكتالوج الثغرات المستغلة فعلًا (KEV). الوصف الرسمي: `Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged directory operations, potentially allowing administrator account creation and access to sensitive vCenter SSO information.`",
-      "affected": "أي جهاز أو خدمة شغّالة بـBroadcom VMware vCenter Server (المشكلة من نوع `CWE-287`). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
-      "action": "نزّل تحديث Broadcom الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-18). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
-      "source_name": "CISA KEV — CVE-2026-123903",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
-    },
-    {
-      "date": "2026-12-11",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-56164",
-      "product": "Microsoft SharePoint Server",
-      "title": "مجموعة تجسس استغلت ثغرة SharePoint شهرين قبل الباتش وحقنت كود في الذاكرة",
-      "problem": "استغلال الثغرة بيسمح بتنفيذ كود جوه ذاكرة سيرفر الويب من غير ملفات على الديسك، ومعاه أدوات ثبات زي bootkit على NetScaler.",
-      "affected": "سيرفرات SharePoint المكشوفة، وأجهزة Citrix NetScaler المتصلة بيها.",
-      "action": "اتأكد إن باتش يوليو 2026 متطبق، وشغّل الـIoC scanner المحدّث من Citrix لو عندك NetScaler.",
-      "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
-    },
-    {
-      "date": "2026-12-11",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-140097",
-      "product": "Vite Vite",
-      "title": "Vite Vite: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-140097` لكتالوج الثغرات المستغلة فعلًا (KEV). الوصف الرسمي: `Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.`",
-      "affected": "أي جهاز أو خدمة شغّالة بـVite Vite (المشكلة من نوع `CWE-116`). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
-      "action": "نزّل تحديث Vite الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-14). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
-      "source_name": "CISA KEV — CVE-2026-140097",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
-    },
-    {
-      "date": "2026-12-10",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-147577",
-      "product": "Fortinet FortiAnalyzer and FortiManager",
-      "title": "مهاجم من غير تسجيل دخول بينفّذ أوامر إدارية على FortiAnalyzer و FortiManager",
-      "problem": "خطأ في المصادقة في FortiAnalyzer و FortiManager: طلب HTTP أو HTTPS متصمم من غير أي تسجيل دخول بيخلّي المهاجم ينفّذ أوامر إدارية على الجهاز — يعني تحكم كامل في أداة إدارة الشبكة نفسها، وده معناه إنه يشوف إعدادات كل الأجهزة اللي بتديرها.",
-      "affected": "أجهزة FortiAnalyzer و FortiManager المتاحة على الشبكة أو من الإنترنت بنسخ متأثرة.",
-      "action": "طبّق تحديث Fortinet (FG-IR-26-290) قبل 13 ديسمبر 2026، واقفل وصول الإدارة من الإنترنت، وراجع الحسابات والأوامر الغريبة في اللوجز.",
-      "source_name": "Fortinet — FG-IR-26-290",
-      "source_url": "https://www.fortiguard.com/psirt/FG-IR-26-290"
     }
   ],
   "sources": [
