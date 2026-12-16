@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-14.9';
+const VERSION = '2026-12-16.6';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -28,15 +28,26 @@ const SHELL = [
   './fonts/f4.woff2',
   './fonts/f5.woff2',
   './data/data.js',
+  './data/fields-pack-2026-12-16.js',
+  './data/channels.js',
   './data/skills.js',
   './data/exams.js',
   './js/tools.js',
   './js/tools-lab.js',
+  './js/pixelfx.js',
+  './js/ui-prompts.js',
+  './js/general-prompts.js',
+  './js/suggest.js',
   './js/tools-meta.js',
   './js/tools-files.js',
   './js/tools-extra.js',
   './pages/tools-frame.html',
   './css/tools-lab.css',
+  './css/uv-card.css',
+  './css/pixelfx.css',
+  './css/ui-fixes.css',
+  './css/vh-nav.css',
+  './js/vh-nav.js',
   './js/dl.js',
   './css/dl.css',
   './student.js',
@@ -147,6 +158,7 @@ const SHELL = [
   './games/royale/game.js',
   './games/royale/three.module.js',
   './projects/lyrics/',
+  './projects/lyrics/index.html',
   './projects/lyrics/style.css',
   './projects/lyrics/script.js',
   './games/orient.js',

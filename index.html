@@ -111,7 +111,10 @@
 <link rel="stylesheet" href="css/dl.css">
 <link rel="stylesheet" href="css/games.css">
 <link rel="stylesheet" href="css/prompts.css">
+<link rel="stylesheet" href="css/uv-card.css">
 <link rel="stylesheet" href="css/tools-lab.css">
+<link rel="stylesheet" href="css/pixelfx.css">
+<link rel="stylesheet" href="css/ui-fixes.css">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body class="vhx-nav-body">
@@ -167,7 +170,7 @@
       <span class="vhx-brand-mark"><svg class="vhx-brand-bolt" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.7 2.4 5.4 13.4h4.9L9.6 21.6 18.6 10.6h-5z" fill="currentColor" stroke="none"/></svg></span>
       <span class="vhx-brand-tx"><b>Volt<span>Hub</span></b><i>ROADMAPS</i></span>
     </a>
-    <span class="vhx-menu-title">القائمة <b>١٧ وجهة</b></span>
+    <span class="vhx-menu-title">القائمة <b>١٨ وجهة</b></span>
     <button class="vhx-menu-x" id="vhMenuClose" type="button" aria-label="إغلاق القائمة">✕</button>
   </div>
 
@@ -195,6 +198,7 @@
         <a class="vhx-row" href="#/ref" data-nav="ref"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 12.8h3.6L9.6 7l3 10 2-4.2h5.8"/></svg><span>مرجع الأمراض والأدوية</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
         <a class="vhx-row" href="#/playbook" data-nav="playbook"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 7h.01M8.4 7h11M4.6 12h.01M8.4 12h11M4.6 17h.01M8.4 17h11"/></svg><span>٥٠ حاجة تعملها</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
         <a class="vhx-row" href="#/stats" data-nav="stats"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 4.2v15.6h15.6"/><path d="M7.8 16.4v-4M12 16.4V8.2M16.2 16.4v-2.6"/></svg><span>إحصائيات</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/suggest" data-nav="suggest"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 12.6a7.4 7.4 0 0 1-8 7.4 8.6 8.6 0 0 1-2.5-.5L4.6 21l1.2-4.2a7.3 7.3 0 0 1-1.2-4A7.4 7.4 0 0 1 12 5.4a7.4 7.4 0 0 1 8.4 7.2z"/><path d="M12 9.4l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.5 2.1-.3z"/></svg><span>اقتراحات</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
         <a class="vhx-row" href="#/memes" data-nav="memes"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M8.8 14.4c.8 1.2 1.9 1.8 3.2 1.8s2.4-.6 3.2-1.8"/><path d="M9.3 9.6h.01M14.7 9.6h.01"/></svg><span>ميمز المبرمجين</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
         <a class="vhx-row" href="pages/playground.html" data-nav="editor"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 8.2 5 12l4.2 3.8M14.8 8.2 19 12l-4.2 3.8"/></svg><span>محرر</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
         <a class="vhx-row" href="#/about" data-nav="about"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 11.2v5.2M12 8.1h.01"/></svg><span>من أنا</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
@@ -216,6 +220,7 @@
         <a class="vhx-row" href="#/favorites" data-nav="favorites"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2l2.5 5 5.5.8-4 3.9.95 5.5L12 16.8l-4.95 2.6.95-5.5-4-3.9 5.5-.8z"/></svg><span>المفضلة</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
         <a class="vhx-row" href="#/playbook" data-nav="playbook"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 7h.01M8.4 7h11M4.6 12h.01M8.4 12h11M4.6 17h.01M8.4 17h11"/></svg><span>٥٠ حاجة تعملها</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
         <a class="vhx-row" href="#/stats" data-nav="stats"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 4.2v15.6h15.6"/><path d="M7.8 16.4v-4M12 16.4V8.2M16.2 16.4v-2.6"/></svg><span>إحصائيات</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
+        <a class="vhx-row" href="#/suggest" data-nav="suggest"><svg class="vhx-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 12.6a7.4 7.4 0 0 1-8 7.4 8.6 8.6 0 0 1-2.5-.5L4.6 21l1.2-4.2a7.3 7.3 0 0 1-1.2-4A7.4 7.4 0 0 1 12 5.4a7.4 7.4 0 0 1 8.4 7.2z"/><path d="M12 9.4l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.5 2.1-.3z"/></svg><span>اقتراحات</span><i class="vhx-chev" aria-hidden="true">‹</i></a>
       </div>
       <div class="vhx-grp">
 <div class="vhx-grp-h">أدوات</div>
@@ -252,10 +257,13 @@
 </footer>
 
 <script src="data/data.js"></script>
+<script src="data/fields-pack-2026-12-16.js"></script>
+<script src="data/channels.js"></script>
 <script src="data/skills.js"></script>
 <script src="data/exams.js"></script>
 <script src="js/tools.js"></script>
 <script src="js/tools-lab.js"></script>
+<script src="js/pixelfx.js"></script>
 <script src="js/dl.js"></script>
 <script src="data/ref.js"></script>
 <script src="js/games.js"></script>
@@ -264,6 +272,9 @@
 <script src="js/supabase-auth.js"></script>
 <script src="js/orientation.js"></script>
 <script src="js/app.js"></script>
+<script src="js/ui-prompts.js"></script>
+<script src="js/general-prompts.js"></script>
+<script src="js/suggest.js"></script>
 
 <script>
 /* حاجز أمان: لو التطبيق مارسمش خلال ١.٥ ثانية، أو ملف أساسي فشل تحميله،
