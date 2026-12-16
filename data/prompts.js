@@ -1,5 +1,5 @@
 /* ============================================================
-   VoltHub — prompts.js · قسم «برومبتات جاهزة»
+   VoltHub — prompts.js · قسم «برومبتات عامة»
    مكتبة برومبتات مقسّمة على مجالات، كل برومبت كارت + زرار «انسخ».
    الصفحة: #/prompts
    الستايل: prompts.css (كل الكلاسات تحت .vhp)
@@ -480,7 +480,7 @@ window.VHL_PROMPTS = (function () {
         '<a class="vhp-back" href="#/">→ الرئيسية</a>' +
         '<section class="vhp-hero">' +
           '<p class="vhp-eyebrow">VoltHub · مكتبة البرومبتات</p>' +
-          '<h1 class="vhp-h1">برومبتات <span>جاهزة</span></h1>' +
+          '<h1 class="vhp-h1">برومبتات <span>عامة</span></h1>' +
           '<p class="vhp-lede">برومبتات مجرّبة تكتبها زي ما هي وتاخد نتيجة من أول مرة. غيّر اللي بين الأقواس [زي ده] بس، والباقي سايبه.</p>' +
           '<div class="vhp-stats">' +
             '<span class="vhp-pill"><b dir="ltr">' + P.length + '</b> برومبت</span>' +
@@ -582,7 +582,7 @@ window.VHL_PROMPTS = (function () {
       }
     });
 
-    document.title = 'برومبتات جاهزة — VoltHub ⚡';
+    document.title = 'برومبتات عامة — VoltHub ⚡';
     apply();
   }
 

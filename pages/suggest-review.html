@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>مراجعة الاقتراحات — VoltHub</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/neo.css">
+<style>
+  html,body{margin:0;background:#0c0819;color:#eae7f7;font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.7}
+  .rw{max-width:980px;margin:0 auto;padding:26px 18px 60px}
+  h1{font:900 26px 'Cairo',sans-serif;margin:0 0 6px;color:#fff}
+  .sub{margin:0 0 20px;color:#b9b2dc;font-size:13px}
+  .keyrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+  input[type=password],input[type=text]{flex:1 1 260px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:400 13px 'Cairo',sans-serif}
+  button{min-height:42px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e6e2ff;font:700 12.5px 'Cairo',sans-serif;cursor:pointer}
+  button:hover{background:rgba(255,255,255,.12)}
+  button.pri{background:linear-gradient(135deg,#7c3aed,#00d4e8);border:0;color:#fff}
+  button.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.14);color:#9df3bd}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .tabs button.on{background:rgba(124,58,237,.3);border-color:rgba(167,139,250,.5);color:#fff}
+  .card{padding:15px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);margin:0 0 11px}
+  .card.done{border-color:rgba(74,222,128,.3)}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:11px;color:#b9b2dc}
+  .tag{padding:2px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
+  .msg{margin:0 0 10px;font-size:13.5px;color:#f0edff;white-space:pre-wrap;overflow-wrap:anywhere}
+  .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .empty{padding:22px;border-radius:16px;border:1px dashed rgba(255,255,255,.16);color:#b9b2dc;font-size:13px;text-align:center}
+  .note{margin:18px 0 0;padding:13px 15px;border-radius:14px;border:1px solid rgba(0,212,232,.25);background:rgba(0,212,232,.07);color:#bfe9f2;font-size:12px;line-height:1.85}
+  .err{color:#ff9a9a;font-size:12.5px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="rw">
+  <h1>مراجعة الاقتراحات</h1>
+  <p class="sub">الصفحة دي لصاحب الموقع بس. المفتاح هو نفسه مفتاح الإدارة بتاع الشهادات (<code>x-issue-key</code> = <code>CERT_ISSUE_SECRET</code>) وبيتحفظ في التاب ده بس، ومش بيتبعت لأي مكان غير <code>/api/suggest-mod</code>.</p>
+
+  <div class="keyrow">
+    <input id="key" type="password" placeholder="مفتاح الإدارة" autocomplete="off">
+    <button class="pri" id="load" type="button">اعرض الاقتراحات</button>
+  </div>
+  <p class="err" id="err" hidden></p>
+
+  <div class="tabs" id="tabs">
+    <button type="button" data-st="pending" class="on">مستنية المراجعة</button>
+    <button type="button" data-st="open">منشورة (مفتوحة)</button>
+    <button type="button" data-st="done"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg> اتنفّذت</button>
+  </div>
+
+  <div id="list"><div class="empty">اكتب المفتاح واضغط «اعرض الاقتراحات».</div></div>
+
+  <p class="note">
+    النشر بيخلي الاقتراح يظهر لكل زوار الموقع في <code>#/suggest</code>. «اتنفّذ» بيحوّل حالته لحالة مغلقة وبيظهر عليها علامة صح خضرا للكل — ومبيتحذفش.
+    تقدر كمان تعمل نفس الحاجة من Supabase → Table Editor → <code>suggestions</code> وتغيّر عمود <code>status</code> بين <code>pending</code> و <code>open</code> و <code>done</code>.
+  </p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var K = 'volthub.modkey';
+  var keyEl = document.getElementById('key');
+  var listEl = document.getElementById('list');
+  var errEl = document.getElementById('err');
+  var status = 'pending';
+
+  try { var saved = sessionStorage.getItem(K); if (saved) keyEl.value = saved; } catch (e) {}
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fail(msg) { errEl.textContent = msg; errEl.hidden = false; }
+  function clearErr() { errEl.hidden = true; }
+
+  function api(body) {
+    return fetch('/api/suggest-mod', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-issue-key': keyEl.value.trim() },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+    });
+  }
+
+  function card(it) {
+    var acts = '';
+    if (status !== 'open') acts += '<button class="ok" data-set="' + esc(it.id) + '" data-to="open" type="button">انشر</button>';
+    if (status !== 'done') acts += '<button class="ok" data-set="' + esc(it.id) + '" data-to="done" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg> اتنفّذ</button>';
+    if (status !== 'pending') acts += '<button data-set="' + esc(it.id) + '" data-to="pending" type="button">رجّعه للمراجعة</button>';
+    return '<article class="card' + (it.status === 'done' ? ' done' : '') + '">' +
+      '<div class="meta">' +
+        '<span class="tag">' + esc(it.status) + '</span>' +
+        (it.kind ? '<span class="tag">' + esc(it.kind) + '</span>' : '') +
+        (it.rating ? '<span class="tag">★ ' + esc(it.rating) + '/5</span>' : '<span class="tag">من غير تقييم</span>') +
+        '<span class="tag">▲ ' + esc(it.votes || 0) + '</span>' +
+        '<span>' + esc((it.created_at || '').slice(0, 16).replace('T', ' ')) + '</span>' +
+        (it.page ? '<span class="tag">' + esc(it.page) + '</span>' : '') +
+      '</div>' +
+      '<p class="msg">' + esc(it.message) + '</p>' +
+      '<div class="acts">' + acts + '</div>' +
+    '</article>';
+  }
+
+  function paint(items) {
+    if (!items || !items.length) {
+      listEl.innerHTML = '<div class="empty">مفيش حاجة في الحالة دي.</div>';
+      return;
+    }
+    listEl.innerHTML = items.map(card).join('');
+    Array.prototype.forEach.call(listEl.querySelectorAll('[data-set]'), function (b) {
+      b.addEventListener('click', function () {
+        b.disabled = true;
+        api({ action: 'set', id: b.getAttribute('data-set'), status: b.getAttribute('data-to') })
+          .then(function (r) {
+            if (!r.ok || !r.j || r.j.ok !== true) throw new Error((r.j && r.j.error) || 'failed');
+            load();
+          })
+          .catch(function (e) { b.disabled = false; fail('التعديل ماحصلش: ' + e.message); });
+      });
+    });
+  }
+
+  function load() {
+    clearErr();
+    if (!keyEl.value.trim()) { fail('اكتب مفتاح الإدارة الأول.'); return; }
+    try { sessionStorage.setItem(K, keyEl.value.trim()); } catch (e) {}
+    listEl.innerHTML = '<div class="empty">بيحمّل…</div>';
+    api({ action: 'list', status: status })
+      .then(function (r) {
+        if (r.ok === false && r.j && r.j.error === 'unauthorized') { listEl.innerHTML = '<div class="empty">المفتاح غلط.</div>'; return; }
+        if (!r.ok || !r.j || r.j.ok !== true) throw new Error((r.j && r.j.error) || 'failed');
+        paint(r.j.items);
+      })
+      .catch(function (e) { listEl.innerHTML = '<div class="empty">مش قادر أجيب القايمة: ' + esc(e.message) + '</div>'; });
+  }
+
+  document.getElementById('load').addEventListener('click', load);
+  keyEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') load(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) {
+    b.addEventListener('click', function () {
+      status = b.getAttribute('data-st');
+      Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (x) { x.classList.toggle('on', x === b); });
+      load();
+    });
+  });
+})();
+</script>
+</body>
+</html>

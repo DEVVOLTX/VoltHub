@@ -1,0 +1,201 @@
+/* ============================================================
+   VoltHub — إصلاحات الواجهة (١٦ ديسمبر ٢٠٢٦)
+   طبقة أخيرة فوق style.css و neo.css، بتحل الـ١٢ مشكلة اللي في
+   تقرير المراجعة. واجهة بس: مفيش أي تغيير في المحتوى ولا الداتا.
+   الترقيم تحت زي ترقيم التقرير.
+   ============================================================ */
+
+/* ---------- (١) كارت المرحلة: الفيديو والخطوات في عمودين ----------
+   قبل كده الفيديو كان عرضه ثابت (~٥٢٠ بكسل) وملزوق على طرف الكارت،
+   فنص الكارت الشمال كان فاضي في كل مرحلة. دلوقتي: فيديو ٤٥٪ +
+   خطوات ٥٥٪ جنب بعض على الديسكتوب، وتحت بعض على الموبايل. */
+.phs-split{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.phs-side,.phs-main{min-width:0}
+@media (min-width:900px){
+  .phs-split{grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:22px;align-items:start}
+  .phs-side .vid{max-width:100%;margin-top:0}
+  .phs-side .featured{margin-bottom:10px}
+  .phs-main .step{padding-inline:8px}
+}
+
+/* ---------- (٢) الموبايل: مساحة سفلية فوق الشريط السفلي ----------
+   الشريط السفلي + زرار «بالعرض» + فقاعة المساعد بيقعدوا فوق آخر
+   المحتوى. المساحة المحجوزة كانت ٨٤ بكسل (ارتفاع الشريط بس)،
+   ودلوقتي بقت ١٥٠ عشان تغطي التلاتة. */
+@media (max-width:1023px){
+  body.vhx-nav-body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- (٣) تابات صفحة المجال: مؤشر تمرير على الموبايل ----------
+   التابات بتتزحلق أفقي، وكان مفيش أي حاجة بتقول إن فيه تابات تانية.
+   دلوقتي: تلاتش (fade) على طرف الشريط + سهم بيمرّر للي بعده. */
+.tabs-wrap{position:relative;margin:20px 0 24px}
+.tabs-wrap .tabs{margin:0;padding-inline-end:30px;scroll-behavior:smooth;scroll-snap-type:x proximity}
+.tabs-wrap .tab{scroll-snap-align:start}
+.tabs-wrap .tabs.is-over{-webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 46px),transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 46px),transparent 100%)}
+.tabs-wrap .tabs.is-over.at-end{-webkit-mask-image:none;mask-image:none}
+.tabs-next{
+  position:absolute;top:50%;inset-inline-end:-2px;transform:translateY(-50%);
+  width:34px;height:34px;border-radius:50%;display:none;place-items:center;
+  cursor:pointer;z-index:4;padding:0;
+  border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(160deg,rgba(34,24,74,.99),rgba(13,9,32,.99));
+  color:#22d3ee;box-shadow:0 12px 26px -12px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.tabs-next svg{width:16px;height:16px}
+.tabs-wrap.is-over .tabs-next{display:grid}
+.tabs-wrap.is-over.at-end .tabs-next{display:none}
+.tabs-next:hover{color:#fff;border-color:rgba(34,211,238,.6)}
+
+/* ---------- (٤) هيرو الموبايل: طول أقصر وزرار واحد + «المزيد» ----------
+   الهيرو كان ١١٥٤ بكسل على ٣٩٠ (شاشة وربع) قبل أول تصنيف، وصف
+   الزراير التلاتة كان أوسع من الشاشة. */
+.hero-cta .hero-more-btn{display:none}
+@media (max-width:820px){
+  .hero.neo-stage{padding:14px 0 18px}
+  .neo-grid{gap:12px}
+  .neo-stage .bigword{font-size:clamp(64px,21.5vw,150px)}
+  .boltwrap{height:190px;margin:0}
+  .boltsvg{width:126px}
+  .boltwrap .glow{height:170px;bottom:0}
+  .boltwrap .glow.cy{width:150px;height:120px;bottom:14%}
+  .neo-copy h1{margin-top:12px;font-size:27px;line-height:1.28}
+  .neo-copy .lede{margin-top:10px;font-size:14px;line-height:1.7}
+  .neo-copy .hero-cta{margin-top:16px;gap:8px;flex-wrap:wrap}
+  .neo-copy .hero-cta .btn{flex:1 1 auto;justify-content:center;padding:12px 16px}
+  .neo-stats{padding:13px 14px 12px}
+  .neo-stats .big b{font-size:30px}
+  .neo-stats .three{margin:10px 0 8px;padding-top:10px}
+  .neo-stats .trust{padding-top:10px}
+  .neo-map .map{height:78px}
+}
+@media (max-width:640px){
+  /* الزرار الأساسي + «المزيد» بس، والاتنين التانيين بيتفتحوا منه */
+  .neo-copy .hero-cta .hero-secondary{display:none}
+  .neo-copy .hero-cta .hero-more-btn{display:inline-flex}
+  .neo-copy .hero-cta.expanded .hero-secondary{display:inline-flex}
+  .neo-copy .hero-cta .hero-more-btn[aria-expanded="true"]{color:#fff;border-color:rgba(167,139,250,.6)}
+  /* كارت الخريطة (سباركلاين + «وقفت عند») بيتشال على الموبايل الصغير
+     عشان الهيرو يقصر؛ نفس المعلومة موجودة في شريط «خطتي» تحت الهيرو */
+  .neo-map{display:none}
+}
+
+/* ---------- (٥) أغلفة الكورسات: لون المنصة واسمها ----------
+   كل الكروت كانت بنفس الأيقونة ونفس التدرج. دلوقتي كل غلاف بياخد
+   درجة لون من اسم المنصة + اسمها مكتوب عليه + حروفها في السداسية. */
+.cv{background:
+  radial-gradient(120% 120% at 22% 8%,hsl(var(--cvh,196) 78% 56% / .42),transparent 58%),
+  radial-gradient(120% 120% at 88% 96%,hsl(calc(var(--cvh,196) + 38) 72% 46% / .40),transparent 62%),
+  linear-gradient(160deg,#12102a,#0a0818)}
+.cv::before{background:radial-gradient(circle,hsl(var(--cvh,196) 80% 55% / .26),transparent 68%)}
+.cv .cv-sig path,.cv .cv-sig circle{stroke:hsl(var(--cvh,196) 82% 68%)}
+.cv .cv-ring path,.cv .cv-ring circle{stroke:#fff;opacity:.30}
+.cv .cv-plate{fill:hsl(var(--cvh,196) 40% 12% / .62);stroke:hsl(var(--cvh,196) 70% 70% / .55)}
+.cv .cv-mono{
+  font-family:var(--font-dis,'Anton',sans-serif);font-size:40px;font-weight:900;
+  fill:#fff;opacity:.95;letter-spacing:.04em;
+  paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:1px;
+}
+.cv .cv-word{
+  position:absolute;inset-inline:12px;bottom:9px;z-index:2;
+  display:flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:800;letter-spacing:.02em;color:rgba(255,255,255,.92);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cv .cv-word::before{
+  content:'';width:7px;height:7px;border-radius:50%;flex:0 0 auto;
+  background:hsl(var(--cvh,196) 85% 62%);
+  box-shadow:0 0 10px hsl(var(--cvh,196) 85% 62% / .9);
+}
+.cv.gold{background:
+  radial-gradient(120% 120% at 24% 6%,rgba(224,179,65,.34),transparent 58%),
+  radial-gradient(120% 120% at 88% 96%,rgba(140,96,20,.34),transparent 62%),
+  linear-gradient(160deg,#1a1408,#0a0818)}
+.cv.gold .cv-word::before{background:#f0c66a;box-shadow:0 0 10px rgba(240,198,106,.9)}
+.cv.gold .cv-mono{fill:#f7e3b0;stroke:none}
+
+/* كارت الكورس: الغلاف فوق، والعنوان والتفاصيل تحته في المتن */
+.course{display:flex;flex-direction:column}
+.course-cover::after{background:linear-gradient(180deg,rgba(5,8,14,.02) 0%,rgba(5,8,14,.26) 58%,rgba(5,8,14,.74) 100%)}
+.course-body{display:flex;flex-direction:column;gap:8px;padding:12px 13px 13px;min-width:0}
+.course-body h3{
+  position:static;inset:auto;text-shadow:none;margin:0;font-size:15px;font-weight:800;line-height:1.5;color:#fff;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.course-body .course-strip{padding:0;margin:0}
+.course-body .course-note{margin:0;padding:0;font-size:12px;line-height:1.7}
+@media (max-width:640px){
+  /* موبايل: كارت أفقي مضغوط — غلاف صغير + العنوان + الشارة */
+  .course-grid{grid-template-columns:1fr;gap:10px}
+  .course{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto;
+    align-items:start;column-gap:11px;padding:9px}
+  .course-cover{grid-row:1 / span 2;aspect-ratio:1/1;border-radius:13px;padding-bottom:0}
+  .course-cover .cv-word{display:none}
+  .course-cover .cv-mono{display:none}
+  /* الشارة واحدة بس على الغلاف الصغير، والباقي ماله لازمة في ١٠٤ بكسل */
+  .course-tags{inset:auto 5px 5px;gap:3px;flex-wrap:nowrap;overflow:hidden;justify-content:flex-start}
+  .course-tags .course-badge{display:none}
+  .course-tags .course-badge:first-child{display:inline-block;font-size:10px;padding:1px 6px;max-width:94px}
+  .course-body{grid-column:2;padding:0;gap:5px}
+  .course-body h3{font-size:14px;-webkit-line-clamp:2}
+  .course-body .course-note{display:none}
+  .course-line{display:none}
+}
+
+/* ---------- (٦) أيقونات التابات: طقم SVG واحد ---------- */
+.tab .tab-ic{display:grid;place-items:center;width:16px;height:16px;flex:0 0 auto;opacity:.92}
+.tab .tab-ic svg{width:16px;height:16px;display:block}
+.tab.active .tab-ic{opacity:1}
+
+/* ---------- (٩) شبكات متوازنة ---------- */
+/* التصنيفات: ٦ كروت كانت في شبكة ٤ أعمدة → ٤ + ٢ بسايب فراغ */
+.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cat-grid{grid-template-columns:1fr}}
+/* فلتر الألعاب: ١٣ زرار في صف واحد بتمرير أفقي بدل ما آخر واحد ينزل لوحده */
+.arc-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.arc-chips::-webkit-scrollbar{display:none}
+.arc-chips button{flex:0 0 auto}
+
+/* ---------- (١٠) مقياس الخط: ١٢ / ١٤ / ١٨ / ٢٤ وأرضية ١٢ ---------- */
+.wrap,.hero{
+  --fs-xs:12px;--fs-sm:14px;--fs-md:18px;--fs-lg:24px;
+}
+/* أرضية ١٢ بكسل لكل نص صغير */
+.tab,.tab .count,.meta-pill,.pill,.res,.s-num,.s-count,.dock-num,.vid-ch,.vid-num,
+.phase-head .ph-meta,.fx .fx-chip,.fx .fx-k,.s-part-copy,.xh-meta,.wp-label,
+.course-badge,.course-prov,.course-note,.feat-label,.phase-note,.s-more,.tpl-note,
+.sum-part-n,.lf-chip,.dock-reset,.spec-card .sc-m,.jn-node,.jn-node b,.php-cap,.php-foot{
+  font-size:var(--fs-xs,12px);
+}
+/* النص الأساسي ١٤ */
+.s-title,.s-desc,.fh-sub,.step .s-desc{font-size:var(--fs-sm,14px)}
+/* العناوين الفرعية ١٨ */
+.phase-head h3{font-size:var(--fs-md,18px)}
+.sec-head h2,.courses-block .sec-head h2{font-size:var(--fs-md,18px)}
+/* العناوين ٢٤ */
+.fh-title{font-size:var(--fs-lg,24px)}
+@media (min-width:900px){.fh-title{font-size:28px}}
+.course-body h3{font-size:15px}
+
+/* ---------- (١١) مساحات اللمس ---------- */
+@media (max-width:1023px){
+  .tab{min-height:44px;padding-block:8px}
+  .fx .fx-chip{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px}
+  .meta-pill{min-height:40px;display:inline-flex;align-items:center;padding-block:6px}
+  .s-head{min-height:44px}
+  .s-part-copy,.lf-chip{min-height:40px}
+  .dock-reset{min-height:40px}
+  .sum-lang{min-height:40px;display:inline-flex;align-items:center}
+}
+/* النجمة في صفحة الأدوات: ١٦×١٨ كانت أصغر من حد الإصبع */
+.star{width:44px;height:44px;display:grid;place-items:center;margin:-8px -8px 0 0;border-radius:12px}
+.star:focus-visible{outline:2px solid var(--acc,#a855f7);outline-offset:1px}
+
+/* ---------- (١٢) الكلمة العملاقة ورا البرق ----------
+   «فولت هب» كانت أعرض من الصفحة فبتتقص من الطرفين وبتطلع أشكال
+   رمادية. دلوقتي عرضها = عرض الشاشة تقريبًا (نسبة ٤.٥٢ من حجم الخط). */
+.neo-stage .bigword{
+  font-size:clamp(64px,21.5vw,400px);
+  left:50%;transform:translate(-50%,-50%);
+}

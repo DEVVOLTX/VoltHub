@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/vh-nav.css">
 <style>
   *{box-sizing:border-box}
   :root{
@@ -27,7 +28,7 @@
   }
   .wrap{max-width:1080px;margin:0 auto;padding:14px 14px 80px}
   /* ---------- هيدر ---------- */
-  header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  header.top{position:static;z-index:20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
     background:linear-gradient(180deg,rgba(10,8,24,.92),rgba(10,8,24,.72));border-bottom:1px solid var(--line);
     padding:10px 14px 12px;margin:0 -14px 14px}
   .top-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1080px;margin:0 auto}
@@ -79,7 +80,9 @@
     background:rgba(61,220,151,.14);color:var(--ok);border:1px solid rgba(61,220,151,.3)}
   .badge.lnk{background:rgba(168,85,247,.16);color:#d8b4fe;border-color:rgba(168,85,247,.35)}
   .star{grid-area:star;background:transparent;border:0;font-family:inherit;color:rgba(234,231,247,.32);
-    font-size:1rem;cursor:pointer;padding:0 2px;line-height:1;align-self:start}
+    font-size:1rem;cursor:pointer;padding:0;line-height:1;align-self:start;
+    width:44px;height:44px;display:grid;place-items:center;margin:-10px -10px 0 0;border-radius:12px}
+  .star:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
   .star:hover{color:#ffd166}
   .star.on{color:#ffd166}
   .empty{text-align:center;color:var(--dim);padding:44px 0;font-size:.9rem}
@@ -109,6 +112,7 @@
 </style>
 </head>
 <body>
+<div id="vhNavMount" data-active="tools"></div>
 <div class="wrap">
   <header class="top">
     <div class="top-row">
@@ -253,12 +257,11 @@
 
   /* ---------- هيدر ---------- */
   var ar = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
+  /* سطر الأرقام بقى بتاع صفحة الأدوات بس: عدد الأدوات وعدد الأقسام.
+     (كان بيعرض عدد المجالات والخطوات والكورسات — أرقام مش بتاعة الصفحة) */
+  var nSecs = CATS.filter(function (c) { return ALL.some(function (t) { return t.cat === c.id; }); }).length || CATS.length;
   document.getElementById('stats').innerHTML =
-    '<span><b>' + ar(ALL.length) + '</b> أداة</span>' +
-    (STATS.fields ? '<span><b>' + ar(STATS.fields) + '</b> مجال</span>' : '') +
-    (STATS.steps ? '<span><b>' + ar(STATS.steps) + '</b> خطوة</span>' : '') +
-    (STATS.courses ? '<span><b>' + ar(STATS.courses) + '</b> كورس</span>' : '') +
-    (STATS.books ? '<span><b>' + ar(STATS.books) + '</b> كتاب</span>' : '');
+    '<span><b>' + ar(ALL.length) + '</b> أداة في <b>' + ar(nSecs) + '</b> أقسام</span>';
 
   /* ---------- الشيبس ---------- */
   var chipsEl = document.getElementById('chips');
@@ -481,6 +484,7 @@
   fromHash();
 })();
 </script>
+<script src="../js/vh-nav.js"></script>
 <script src="../js/orientation.js"></script>
 </body>
 </html>

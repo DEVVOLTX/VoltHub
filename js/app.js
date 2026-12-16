@@ -209,6 +209,21 @@
       fields: ['islam'] }
   ];
 
+  /* مجالات جديدة بتيجي من ملفات منفصلة (زي data/fields-pack-*.js):
+     الملف بيحط window.VH_EXTRA_FIELD_CATS = { fieldId: 'catId' }،
+     وهنا بنضيفها لتصنيفها من غير ما نلمس قايمة CATEGORIES نفسها.
+     التصنيف اللي فيه groups محتاج المجال يتضاف للجروب كمان — سيبناها
+     للتصنيفات اللي من غير جروبات (study / creative / fun / trades) عن قصد. */
+  (function () {
+    const extra = (typeof window !== 'undefined' && window.VH_EXTRA_FIELD_CATS) || {};
+    Object.keys(extra).forEach(function (fid) {
+      const cat = CATEGORIES.filter(function (c) { return c.id === extra[fid]; })[0];
+      if (!cat) return;
+      cat.fields = cat.fields || [];
+      if (cat.fields.indexOf(fid) === -1) cat.fields.push(fid);
+    });
+  })();
+
   function fieldsOf(cat) {
     return (cat.fields || []).map(id => D.fields.find(f => f.id === id)).filter(Boolean);
   }
@@ -319,10 +334,11 @@
             <span class="badge"><span class="dot"></span>جديد · <b>${nFields} مجال</b> جاهز تختار منهم</span>
             <h1>من أول سطر كود<br>لشغل <em>حقيقي</em></h1>
             <p class="lede">مسارات كاملة لكل مجال: مراحل، خطوات، كورسات وشهادة في الآخر. تختار مجالك وتكمّل من المكان اللي وقفت فيه.</p>
-            <div class="hero-cta">
+            <div class="hero-cta" id="heroCta">
               <button class="btn" type="button" id="heroPick">اختار مجالك <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" width="15" height="15"><path d="M14 6l-6 6 6 6"/></svg></button>
-              <a class="btn ghost" href="/pages/all.html">شوف الأدوات</a>
-              <a class="btn ghost" href="#/prompts">برومبتات جاهزة</a>
+              <a class="btn ghost hero-secondary" href="/pages/all.html">شوف الأدوات</a>
+              <a class="btn ghost hero-secondary" href="#/prompts">برومبتات عامة</a>
+              <button class="btn ghost hero-more-btn" type="button" id="heroMore" aria-expanded="false">المزيد <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
             </div>
           </div>
 
@@ -426,7 +442,7 @@
             <p>٦ تصنيفات · كل تصنيف فيه مجالاته · ${D.fields.length} مجال إجمالًا</p>
             <div class="rule"></div>
           </div>
-          <div class="grid">
+          <div class="grid cat-grid">
             ${CATEGORIES.map(catCardHTML).join('')}
           </div>
 </section>
@@ -438,10 +454,41 @@
       if (!target) return;
       window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 68, behavior: 'smooth' });
     });
+    /* موبايل: زرار أساسي واحد + «المزيد» بيفتح الاتنين التانيين
+       (التلاتة في سطر كانوا أوسع من الشاشة) */
+    const heroMore = document.getElementById('heroMore');
+    const heroCta = document.getElementById('heroCta');
+    if (heroMore && heroCta) heroMore.addEventListener('click', () => {
+      const on = heroCta.classList.toggle('expanded');
+      heroMore.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
     const top = document.getElementById('topSearch');
     if (top) top.value = '';
     renderPlanHome();
     renderRecentHome();
+  }
+
+  /* ---------- طقم أيقونات واحد للتابات ----------
+     كل تابات صفحة المجال من نفس العيلة: SVG، ٢٤×٢٤، خط ١.٧، rounded.
+     قبل كده كان فيه إيموجي ملّون + رموز نصية (◈ ★ ▶ ▤) + SVG،
+     والرموز النصية كانت بتطلع مربعات على الأجهزة اللي مفيهاش الخط. */
+  const TAB_ICON = {
+    roadmap: '<circle cx="5.8" cy="18.2" r="2.1"/><circle cx="18.2" cy="5.8" r="2.1"/><path d="M7.9 18.2h4.6a2.9 2.9 0 0 0 0-5.8H11a2.9 2.9 0 0 1 0-5.8h5.1"/>',
+    videos: '<rect x="3.6" y="5.4" width="16.8" height="13.2" rx="3.2"/><path d="m10.6 9.4 4.6 2.6-4.6 2.6z"/>',
+    courses: '<path d="M3.4 9.1 12 5.3l8.6 3.8-8.6 3.8z"/><path d="M7 11v3.5c0 1.7 2.2 2.7 5 2.7s5-1 5-2.7V11"/>',
+    books: '<path d="M12 6.3c-1.7-1.4-3.9-1.9-6.6-1.9v12.9c2.7 0 4.9.5 6.6 1.9 1.7-1.4 3.9-1.9 6.6-1.9V4.4c-2.7 0-4.9.5-6.6 1.9z"/><path d="M12 6.3v12.9"/>',
+    summary: '<path d="M8.4 7h11M8.4 12h11M8.4 17h7"/><path d="M4.7 7h.01M4.7 12h.01M4.7 17h.01"/>',
+    tools: '<path d="M3 8.6h18v9.9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M8.6 8.6V6.2a1.6 1.6 0 0 1 1.6-1.6h3.6a1.6 1.6 0 0 1 1.6 1.6v2.4"/><path d="M3 13.2h18"/>',
+    templates: '<path d="M6.8 3.8h6.6L18.8 9.3v10.9H6.8z"/><path d="M13.4 3.8v5.5h5.4"/>',
+    files: '<path d="M3.6 7.4h5.1l1.9 2.2h9.8v9.2H3.6z"/>',
+    notes: '<path d="M15.4 4.7 19.3 8.6 8.7 19.2H4.8v-3.9z"/><path d="m13.6 6.5 3.9 3.9"/>',
+    creators: '<circle cx="12" cy="8.2" r="3.5"/><path d="M5.4 19.6c.6-3.2 3.3-5.1 6.6-5.1s6 1.9 6.6 5.1"/>',
+    news: '<path d="M12 4.5 20.6 19.4H3.4z"/><path d="M12 9.6v4.2M12 16.5h.01"/>',
+    opportunities: '<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.5"/>'
+  };
+  function tabIco(name) {
+    const p = TAB_ICON[name] || '';
+    return `<span class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
   }
 
   function svgIcon(name) {
@@ -451,8 +498,8 @@
   /* صورة مصغّرة ليوتيوب: i.ytimg.com الأول (نفس الـCDN من غير redirect)،
      ولو فشلت بنجرّب img.youtube.com، ولو فشلت برضه بنشيل الصورة ونسيب
      البلاسهولدر (مفيش أيقونة صورة مكسورة في الواجهة). */
-  function ytThumbHTML(id, alt) {
-    return `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(alt || '')}" data-ytid="${esc(id)}" data-try="0" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" onerror="vhThumbFail(this)">`;
+  function ytThumbHTML(id, alt, cls) {
+    return `<img${cls ? ` class="${esc(cls)}"` : ''} loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(alt || '')}" data-ytid="${esc(id)}" data-try="0" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" onerror="vhThumbFail(this)">`;
   }
   window.vhThumbFail = function (im) {
     const id = im.getAttribute('data-ytid') || '';
@@ -478,6 +525,46 @@
       <span class="vid-shot">${ytThumbHTML(v.id, v.title)}<span class="vid-scrim"></span><span class="vid-play">▶</span>${chip}<b class="vid-title" dir="auto">${esc(v.title)}</b></span>
       <span class="vid-strip"><span class="vid-av">${VH_BOLT}</span><span class="vid-ch">${esc(v.channel)}</span>${num}</span>
       <span class="vid-line"><i></i></span></a>`;
+  }
+
+  /* كارت الفيديو الجديد (Uiverse · EddyBel stale-mule-90) — تاب «فيديوهات» بس.
+     الستايل كله في css/uv-card.css وكل الكلاسات uv- عشان ماتلمسش حاجة في الموقع.
+     نفس بيانات الفيديو اللي في data.js: id / title / channel / views / dur|lessons. */
+  const UV_PLAY = '<svg width="8" height="8" viewBox="-0.5 0 7 7" aria-hidden="true"><path fill="#EAECEE" d="M296.494737,3608.57322 L292.500752,3606.14219 C291.83208,3605.73542 291,3606.25002 291,3607.06891 L291,3611.93095 C291,3612.7509 291.83208,3613.26444 292.500752,3612.85767 L296.494737,3610.42771 C297.168421,3610.01774 297.168421,3608.98319 296.494737,3608.57322"/></svg>';
+  /* صور القنوات: data/channels.js — الاسم زي ما هو في data.js، والقيمة ملف محلي.
+     لو القناة مش موجودة أو الصورة فشلت، الصورة بتتشال ودايرة التدرّج الأصلية بتبان. */
+  const UV_CHANNELS = (typeof window !== 'undefined' && window.VH_CHANNELS) || {};
+  function uvChannelAvatar(channel) {
+    const src = UV_CHANNELS[channel];
+    if (!src) return '';
+    return `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
+  }
+  function uvVideoCard(v) {
+    const url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
+    const dur = v.dur || v.lessons || '';
+    const len = dur ? `<p class="uv-card__len">${esc(dur)}</p>` : '';
+    return `<a class="uv-card" href="${url}" target="_blank" rel="noopener noreferrer">
+      <div class="uv-card__view">
+        ${ytThumbHTML(v.id, v.title, 'uv-card__thumb')}
+        <div class="uv-card__view__data">
+          <p class="uv-card__view__preview">معاينة</p>
+          <p class="uv-card__play__icon">${UV_PLAY}</p>
+          ${len}
+        </div>
+      </div>
+      <div class="uv-card__content">
+        <p class="uv-channel__video__name" dir="auto">${esc(v.title)}</p>
+        <div class="uv-channel__data">
+          <div class="uv-channel__img">${uvChannelAvatar(v.channel)}</div>
+          <div class="uv-channel__data__text">
+            <p class="uv-channel__name">${esc(v.channel || 'يوتيوب')}</p>
+            <div class="uv-channel__subdata">
+              <p class="uv-channel__views">${esc(v.views || 'يوتيوب')}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>`;
   }
 
   function cardHTML(f) {
@@ -640,11 +727,47 @@
       : `<div class="empty">مفيش نتايج لـ «${esc(q)}». جرّب كلمة تانية زي: python، VLAN، أو محوّل.</div>`;
   }
 
+  function extensionGroupsHTML(groups) {
+    return `<div class="vscode-ext-groups">${groups.map(group => `
+      <section class="vscode-ext-group">
+        <header class="vscode-ext-group-head">
+          <h4>${esc(group.title)}</h4>
+          <span>${group.items.length} إضافة</span>
+        </header>
+        <div class="vscode-ext-grid">${group.items.map(ext => `
+          <article class="vscode-ext-card">
+            <div class="vscode-ext-top"><span class="vscode-ext-mark" aria-hidden="true">&lt;/&gt;</span><span class="vscode-ext-kicker">VS CODE EXTENSION</span></div>
+            <h5 class="vscode-ext-name" dir="ltr">${esc(ext.name)}</h5>
+            <code class="vscode-ext-id" dir="ltr">${esc(ext.id)}</code>
+            <p>${esc(ext.desc)}</p>
+            <a class="btn ghost vscode-ext-link" href="${esc(ext.url)}" target="_blank" rel="noopener noreferrer">افتح صفحة الإضافة ↗</a>
+          </article>`).join('')}</div>
+      </section>`).join('')}</div>`;
+  }
+
+  function renderVscodeExtensions(root, f) {
+    const data = f.vscodeExtensions || {};
+    const groups = data.groups || [];
+    const count = groups.reduce((sum, group) => sum + group.items.length, 0);
+    root.innerHTML = `
+      <section class="vscode-ext-section">
+        <header class="vscode-ext-intro">
+          <div>
+            <span class="vscode-ext-intro-kicker">PROGRAMMER TOOLKIT</span>
+            <h2>إضافات VS Code</h2>
+            <p>${esc(data.note || 'اختار الإضافات اللي تناسب شغلك.')}</p>
+          </div>
+          <div class="vscode-ext-intro-count"><b dir="ltr">${count}</b><span>إضافة · ${groups.length} مجموعات</span></div>
+        </header>
+        ${extensionGroupsHTML(groups)}
+      </section>`;
+  }
+
   /* ---------- صفحة المجال ---------- */
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
-    tab = ['roadmap', 'videos', 'courses', 'books', 'library', 'summary', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    tab = ['roadmap', 'extensions', 'videos', 'courses', 'books', 'library', 'summary', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
     /* لينكات قديمة: #/f/<id>/library بقت بتفتح تاب الكتب */
     if (tab === 'library') tab = 'books';
     const p = fieldProgress(f);
@@ -657,27 +780,28 @@
     const _nSum = ((D.summaries || {})[f.id] || []).length;
     const _nTips = (f.tips || []).length;
     const _ownNote = !!(notes[f.id] || '').trim();
-    const TOOLS_ICO = '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 8.6h18v9.9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M8.6 8.6V6.2a1.6 1.6 0 0 1 1.6-1.6h3.6a1.6 1.6 0 0 1 1.6 1.6v2.4"/><path d="M3 13.2h18"/></svg></span>';
+    const TOOLS_ICO = tabIco('tools');
     const tabList = [
-      { id: 'roadmap', label: 'المسار', ico: '<span class="ico">◈</span>', n: steps.length, show: steps.length > 0 },
-      { id: 'videos', label: 'فيديوهات', ico: '<span class="ico">▶</span>', n: _vids.length, show: _vids.length > 0 },
-      { id: 'courses', label: 'كورسات', ico: '<span class="ico">★</span>', n: (f.courses || []).length, show: (f.courses || []).length > 0 },
-      { id: 'books', label: 'كتب', ico: '<span class="ico">▤</span>', n: _nBooks, show: _nBooks > 0 },
-      { id: 'summary', label: 'الملخصات', ico: '<span class="ico">▤</span>', n: _nSum, show: _nSum > 0 },
+      { id: 'roadmap', label: 'المسار', ico: tabIco('roadmap'), n: steps.length, show: steps.length > 0 },
+      { id: 'extensions', label: 'إضافات VS Code', ico: '<span class="ico">&lt;/&gt;</span>', n: (f.vscodeExtensions && f.vscodeExtensions.groups || []).reduce((sum, group) => sum + group.items.length, 0), show: f.id === 'programming' && !!f.vscodeExtensions },
+      { id: 'videos', label: 'فيديوهات', ico: tabIco('videos'), n: _vids.length, show: _vids.length > 0 },
+      { id: 'courses', label: 'كورسات', ico: tabIco('courses'), n: (f.courses || []).length, show: (f.courses || []).length > 0 },
+      { id: 'books', label: 'كتب', ico: tabIco('books'), n: _nBooks, show: _nBooks > 0 },
+      { id: 'summary', label: 'الملخصات', ico: tabIco('summary'), n: _nSum, show: _nSum > 0 },
       { id: 'tools', label: 'أدوات', ico: TOOLS_ICO, n: (f.tools || []).length, show: (f.tools || []).length > 0 },
-      { id: 'templates', label: 'قوالب', ico: '<span class="ico">📄</span>', n: (f.templates || []).length, show: (f.templates || []).length > 0 },
-      { id: 'files', label: 'ملفات', ico: '<span class="ico">🗂</span>', n: (f.files || []).length, show: (f.files || []).length > 0 },
-      { id: 'notes', label: 'ملاحظات', ico: '<span class="ico">✎</span>', n: _nTips, show: _nTips > 0 || _ownNote },
-      { id: 'creators', label: 'صنّاع المحتوى', ico: '<span class="ico">▶</span>', n: (f.creators || []).length, show: (f.creators || []).length > 0 },
-      { id: 'news', label: 'أخبار وثغرات', ico: '<span class="ico">⚠</span>', n: 0, show: f.id === 'cyber' },
-      { id: 'opportunities', label: 'فرص', ico: '<span class="ico">◎</span>', n: 0, show: f.id === 'cyber' }
+      { id: 'templates', label: 'قوالب', ico: tabIco('templates'), n: (f.templates || []).length, show: (f.templates || []).length > 0 },
+      { id: 'files', label: 'ملفات', ico: tabIco('files'), n: (f.files || []).length, show: (f.files || []).length > 0 },
+      { id: 'notes', label: 'ملاحظات', ico: tabIco('notes'), n: _nTips, show: _nTips > 0 || _ownNote },
+      { id: 'creators', label: 'صنّاع المحتوى', ico: tabIco('creators'), n: (f.creators || []).length, show: (f.creators || []).length > 0 },
+      { id: 'news', label: 'أخبار وثغرات', ico: tabIco('news'), n: 0, show: f.id === 'cyber' },
+      { id: 'opportunities', label: 'فرص', ico: tabIco('opportunities'), n: 0, show: f.id === 'cyber' }
     ];
     const visibleTabs = tabList.filter(t => t.show);
     if (visibleTabs.length && !visibleTabs.some(t => t.id === tab)) tab = visibleTabs[0].id;
-    const tabsHTML = `<nav class="tabs">` + visibleTabs.map(t =>
+    const tabsHTML = `<div class="tabs-wrap"><nav class="tabs">` + visibleTabs.map(t =>
       `<button class="tab ${tab === t.id ? 'active' : ''}" data-tab="${t.id}">
             ${t.ico} ${t.label}${t.n ? ` <span class="count">${t.n}</span>` : ''}
-          </button>`).join('') + `</nav>`;
+          </button>`).join('') + `</nav><button class="tabs-next" type="button" aria-label="تابات تانية" title="تابات تانية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button></div>`;
 
     app.innerHTML = `
       <div class="wrap">
@@ -728,6 +852,26 @@
     document.querySelectorAll('.tab').forEach(b => {
       b.addEventListener('click', () => { location.hash = `#/f/${f.id}/${b.dataset.tab}`; });
     });
+    /* شريط التابات: لو فيه تابات مخفية (موبايل) بنطلّع تلاتش على الطرف
+       + سهم بيمرّر للي بعده، عشان يبان إن فيه تابات تانية */
+    const tabsWrap = document.querySelector('.tabs-wrap');
+    const tabsEl = tabsWrap ? tabsWrap.querySelector('.tabs') : null;
+    const tabsNext = tabsWrap ? tabsWrap.querySelector('.tabs-next') : null;
+    if (tabsEl) {
+      const syncTabs = () => {
+        const max = tabsEl.scrollWidth - tabsEl.clientWidth;
+        const over = max > 6;
+        const pos = Math.abs(tabsEl.scrollLeft);
+        tabsWrap.classList.toggle('is-over', over);
+        tabsWrap.classList.toggle('at-end', !over || pos >= max - 6);
+      };
+      tabsEl.addEventListener('scroll', syncTabs, { passive: true });
+      window.addEventListener('resize', syncTabs);
+      syncTabs();
+      if (tabsNext) tabsNext.addEventListener('click', () => {
+        tabsEl.scrollBy({ left: -Math.max(160, tabsEl.clientWidth * 0.8), behavior: 'smooth' });
+      });
+    }
     /* التابات بتتزحلق أفقيًا على الموبايل — لو التاب المفتوح على الطرف، بنجيبها في النص
        عشان يبان إنه هو اللي مفتوح (مش بيأثر على أي حاجة لو التابات كلها ظاهرة) */
     const _actTab = document.querySelector('.tab.active');
@@ -761,7 +905,8 @@
     if (tab === 'roadmap') {
       renderRoadmap(body, f, stepId);
       if (f.id === 'langs') mountToday(f);
-    } else if (tab === 'videos') renderVideos(body, f);
+    } else if (tab === 'extensions') renderVscodeExtensions(body, f);
+    else if (tab === 'videos') renderVideos(body, f);
     else if (tab === 'courses') renderCourses(body, f);
     else if (tab === 'books') renderBooks(body, f);
     else if (tab === 'files') renderFiles(body, f);
@@ -1322,6 +1467,13 @@
   }
 
   function phaseHTML(f, phase, pi) {
+    /* الفيديو والقنوات في عمود، والخطوات في عمود تاني جنبه — بدل ما نص
+       الكارت يفضل فاضي على الديسكتوب (الـCSS في css/ui-fixes.css) */
+    const phVid = phase.video ? `<div class="featured ph-video"><div class="feat-label">فيديو المرحلة</div>${videoCard(phase.video)}</div>` : '';
+    const phExtra = (f.extras && f.extras[pi]) ? stageExtraHTML(f.extras[pi]) : '';
+    const phSide = (phVid || phExtra) ? `<div class="phs-side">${phVid}${phExtra}</div>` : '';
+    const phSteps = phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('');
+    const phBody = phSide ? `<div class="phs-split">${phSide}<div class="phs-main">${phSteps}</div></div>` : phSteps;
     return `
       <section class="phase${phase.accent ? ' ph-accent' : ''}" id="stage-${pi}"${phase.accent ? ` style="--acc:${phase.accent};--accL:${phase.accent}55;--accBg:${phase.accent}1f"` : ''}${(phase.tags && phase.tags.length) ? ` data-ptags="${esc(phase.tags.join(' '))}"` : ''}>
         <div class="phase-head">
@@ -1330,10 +1482,8 @@
           <span class="ph-meta">${phase.steps.length} خطوات</span>
         </div>
         ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
-        ${phase.video ? `<div class="featured ph-video"><div class="feat-label">فيديو المرحلة</div>${videoCard(phase.video)}</div>` : ''}
-        ${(f.extras && f.extras[pi]) ? stageExtraHTML(f.extras[pi]) : ''}
         ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
-        ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
+        ${phBody}
         ${posterHTML(phase)}
         ${examSlot(f.id, pi)}
       </section>`;
@@ -1987,52 +2137,56 @@
     const m = raw.match(/<svg[^>]*>([\s\S]*)<\/svg>/);
     return m ? m[1] : '';
   }
+  /* لون المنصة: كل مزوّد كورسات بياخد درجة لون ثابتة من اسمه (Cisco غير
+     Microsoft غير IBM)، فالغلاف بيتفرّق من أول نظرة بدل ما كل الكروت
+     تبقى بنفس التدرج ونفس الأيقونة. */
+  function providerHue(s) {
+    const str = String(s || '');
+    let h = 0;
+    for (let i = 0; i < str.length; i++) h = (h * 37 + str.charCodeAt(i)) % 360;
+    return h;
+  }
+  /* حروف المنصة اللي بتقعد جوه السداسية في نص الغلاف */
+  function providerMono(s) {
+    const parts = String(s || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '·';
+    const two = parts.length > 1 ? (parts[0][0] + parts[1][0]) : parts[0].slice(0, 2);
+    return two.toUpperCase();
+  }
   function coverArt(c, f, isCert) {
-    const seed = courseSeed((c.name || '') + '|' + (c.provider || ''));
-    const glyph = glyphPaths(f && f.icon);
-    const CX = isCert ? 152 : 136;
-    const CY = isCert ? 100 : 96;
+    const prov = String(c.provider || '').trim() || String((f && f.name) || '');
+    const hue = providerHue(prov);
+    const mono = providerMono(prov);
+    const seed = courseSeed((c.name || '') + '|' + prov);
+    const CX = 200, CY = 112;
     const rot = (seed % 23) - 11;
     let art = '';
     if (isCert) {
-      /* الشهادة: إطار مستدير + شرطات شعاعية حواليه */
-      let ticks = '', fine = '';
-      for (let i = 0; i < 8; i++) {
-        const a = (i * 45) * Math.PI / 180;
-        const x1 = CX + Math.cos(a) * 94, y1 = CY + Math.sin(a) * 94;
-        const x2 = CX + Math.cos(a) * 105, y2 = CY + Math.sin(a) * 105;
-        ticks += 'M' + Math.round(x1) + ' ' + Math.round(y1) + 'L' + Math.round(x2) + ' ' + Math.round(y2);
-      }
-      for (let i = 0; i < 24; i++) {
-        const a = (i * 15 + 7) * Math.PI / 180;
-        const x1 = CX + Math.cos(a) * 66, y1 = CY + Math.sin(a) * 66;
-        const x2 = CX + Math.cos(a) * 71, y2 = CY + Math.sin(a) * 71;
-        fine += 'M' + Math.round(x1) + ' ' + Math.round(y1) + 'L' + Math.round(x2) + ' ' + Math.round(y2);
-      }
-      art = `<g class="cv-ticks"><path d="${ticks}"/><path d="${fine}" class="fine"/></g>
-        <g class="cv-ring"><circle cx="${CX}" cy="${CY}" r="86" class="dash"/><circle cx="${CX}" cy="${CY}" r="74"/><circle cx="${CX}" cy="${CY}" r="58" class="dash2"/></g>
-        <circle class="cv-plate" cx="${CX}" cy="${CY}" r="52"/>`;
+      /* الشهادة الاحترافية: إطار ذهبي بس، نفس الفكرة */
+      art = `<g class="cv-ring" transform="rotate(${rot} ${CX} ${CY})"><circle cx="${CX}" cy="${CY}" r="74" class="dash"/><circle cx="${CX}" cy="${CY}" r="63"/></g>
+        <circle class="cv-plate" cx="${CX}" cy="${CY}" r="46"/>`;
     } else {
-      /* الكورس: سداسيات + خط إشارة بيتغيّر مع كل كورس */
+      /* الكورس: خط إشارة بيتغيّر مع كل كورس + سداسية */
       const n = 3 + (seed % 3);
-      const amp = 14 + (seed % 30);
+      const amp = 12 + (seed % 26);
       const phase = (seed % 29) / 4;
       let d = '', dots = '';
       for (let i = 0; i <= n; i++) {
         const x = 24 + Math.round((352 / n) * i);
-        const y = Math.round((96 + Math.sin(phase + i * 1.55) * amp) * 10) / 10;
+        const y = Math.round((112 + Math.sin(phase + i * 1.55) * amp) * 10) / 10;
         d += (i ? 'L' : 'M') + x + ' ' + y;
         if (i === 1 || i === n - 1) dots += `<circle cx="${x}" cy="${y}" r="3"/>`;
       }
       art = `<g class="cv-sig"><path d="${d}"/>${dots}</g>
-        <g class="cv-ring" transform="rotate(${rot} ${CX} ${CY})"><path d="${hexPoints(CX, CY, 86)}" class="dash"/><path d="${hexPoints(CX, CY, 72)}"/></g>
-        <path class="cv-plate" d="${hexPoints(CX, CY, 58)}"/>`;
+        <g class="cv-ring" transform="rotate(${rot} ${CX} ${CY})"><path d="${hexPoints(CX, CY, 74)}" class="dash"/><path d="${hexPoints(CX, CY, 63)}"/></g>
+        <path class="cv-plate" d="${hexPoints(CX, CY, 48)}"/>`;
     }
-    return `<span class="cv${isCert ? ' gold' : ''}" aria-hidden="true">
-      <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+    return `<span class="cv${isCert ? ' gold' : ''}" style="--cvh:${hue}" aria-hidden="true">
+      <svg class="cv-art" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
         ${art}
-        <g class="cv-glyph" transform="translate(${CX} ${CY}) scale(2.2) translate(-12 -12)">${glyph}</g>
+        <text class="cv-mono" x="${CX}" y="${CY + 12}" text-anchor="middle">${esc(mono)}</text>
       </svg>
+      <span class="cv-word">${esc(prov)}</span>
     </span>`;
   }
 
@@ -2070,14 +2224,16 @@
     const lvl = c.level ? `<span class="course-badge lvl">${esc(c.level)}</span>` : '';
     const kind = isCert ? '<span class="course-badge kind">شهادة احترافية</span>' : '';
     const cover = coverArt(c, f, isCert);
-    return `<a class="course${isCert ? ' cert' : ''}" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="--ch:${courseHue(c.provider || c.name)}">
+    return `<a class="course${isCert ? ' cert' : ''}" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="--ch:${providerHue(c.provider || c.name)}">
       <span class="course-cover">
         ${cover}
         <span class="course-tags">${kind}${priceTags(c.price)}${certMark}${lvl}</span>
-        <h3 dir="auto">${esc(c.name)}</h3>
       </span>
-      <span class="course-strip"><span class="course-av">${isCert ? VH_SEAL : VH_BOLT}</span><span class="course-prov">${esc(c.provider)}</span><span class="course-go">افتح ←</span></span>
-      ${c.note ? `<span class="course-note">${esc(c.note)}</span>` : ''}
+      <span class="course-body">
+        <h3 dir="auto">${esc(c.name)}</h3>
+        <span class="course-strip"><span class="course-av">${isCert ? VH_SEAL : VH_BOLT}</span><span class="course-prov">${esc(c.provider)}</span><span class="course-go">افتح ←</span></span>
+        ${c.note ? `<span class="course-note">${esc(c.note)}</span>` : ''}
+      </span>
       <span class="course-line"><i></i></span>
     </a>`;
   }
@@ -2273,27 +2429,14 @@
     return out;
   }
 
-  function ensureVidListCSS() {
-    if (document.getElementById('vidListCSS')) return;
-    const st = document.createElement('style');
-    st.id = 'vidListCSS';
-    st.textContent = [
-      '.vid-list{display:flex;flex-direction:column;gap:16px}',
-      '.vid-item{display:flex;flex-direction:column;gap:6px}',
-      '.vid-lbl{font-size:11.5px;color:#8b98a6;padding-inline-start:2px}'
-    ].join('');
-    document.head.appendChild(st);
-  }
-
   function renderVideos(root, f) {
     const items = videosOf(f);
     if (!items.length) { root.innerHTML = `<div class="empty">مفيش فيديوهات للمجال ده لسه.</div>`; return; }
-    ensureVidListCSS();
     root.innerHTML = `
       <section class="courses-block">
         <div class="sec-head"><h2>فيديوهات ${esc(f.name)}</h2><p>${items.length} فيديو · كلهم متأكدين من يوتيوب</p><div class="rule"></div></div>
-        <div class="vid-list">
-          ${items.map(it => `<div class="vid-item"><div class="vid-lbl">${esc(it.label)}</div>${videoCard(it.v)}</div>`).join('')}
+        <div class="uv-grid">
+          ${items.map(it => `<div class="uv-item"><div class="uv-item__lbl">${esc(it.label)}</div>${uvVideoCard(it.v)}</div>`).join('')}
         </div>
       </section>`;
   }
@@ -4750,6 +4893,10 @@
       title = 'التحديات — ' + SITE_NAME;
       desc = 'تحدي ٧ أيام لكل مجال: خطوة كل يوم، وتقدمك محفوظ على جهازك.';
       ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    } else if (parts[0] === 'suggest') {
+      title = 'اقتراحات الزوار — ' + SITE_NAME;
+      desc = 'لوحة اقتراحات VoltHub: اكتب اقتراحك وقيّم الموقع بالنجوم، وشوف اقتراحات الزوار التانية وصوّت للأهم.';
+      ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
     } else if (parts[0] === 'playbook') {
       title = '٥٠ حاجة تقدر تعملها بعد ما تتعلم — ' + SITE_NAME;
       desc = 'خمسين مهمة عملية، كل واحدة مربوطة بمجال في VoltHub والخطوة اللي بتوصلك ليها.';
@@ -5711,6 +5858,8 @@
       renderAbout();
     } else if (parts[0] === 'stats') {
       renderStats();
+    } else if (parts[0] === 'suggest' && window.VHL_SUGGEST) {
+      window.VHL_SUGGEST.render(app);
     } else if (parts[0] === 'plan') {
       renderPlan();
     } else if (parts[0] === 'account') {

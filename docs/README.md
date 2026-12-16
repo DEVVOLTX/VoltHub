@@ -104,6 +104,14 @@ The functions read these environment variables: `SUPABASE_URL`, `SUPABASE_SERVIC
 | `games.js`, `games.css`, `games/` | Arcade shell, with one standalone page per game |
 | `ref.js` | Medical reference |
 | `prompts.js`, `prompts.css` | Ready-made prompt library |
+| `uv-card.css` | Video card (Uiverse · EddyBel stale-mule-90, MIT) used in the videos tab |
+| `channels.js`, `assets/channels/` | YouTube channel avatars (64×64 webp) for the video card, keyed by channel name |
+| `ui-prompts.js` | UI prompt library (384 prompts, 53 sections) inside the prompt-engineering field, its own tab |
+| `pixelfx.js`, `pixelfx.css` | Pixel effects lab: 58 animated effects, live preview, transparent PNG / sprite-sheet export |
+| `suggest.js`, `api/suggest.js` | Suggestions page (`#/suggest`): free text, 1–5 stars, optional type, queued locally if sending fails |
+| `general-prompts.js` | General prompt library (612 prompts, 54 sections) in the prompt-engineering field, tab `#/f/prompt/gen` |
+| `fields-pack-2026-12-16.js` | Eight extra fields, loaded right after `data.js` |
+| `docs/sql-suggestions.sql` | One-time SQL for the `suggestions` table in Supabase |
 | `orientation.js` | Fullscreen and landscape helper for phones |
 | `playground.html` | HTML/CSS/JS playground |
 | `career.html` | Discover your field: quiz, comparison, mini-experiences |

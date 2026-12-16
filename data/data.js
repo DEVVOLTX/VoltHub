@@ -613,6 +613,74 @@ const TOOLS_BASIC = ['calculator', 'converter', 'percentage', 'datetime', 'digit
     ]
   };
 
+  /* --- إضافات VS Code: صفحة مرجعية داخل مسار البرمجة --- */
+  const vscodeGroups = [
+    { title: 'إضافات أساسية', items: [
+      ['Prettier', 'esbenp.prettier-vscode', 'ينسّق الكود تلقائيًا بقواعد موحّدة.'],
+      ['Path Intellisense', 'christian-kohler.path-intellisense', 'يقترح مسارات الملفات أثناء كتابة الاستيراد.'],
+      ['Material Icon Theme', 'PKief.material-icon-theme', 'يعرض أيقونات مميّزة للملفات والمجلدات.'],
+      ['CodeSnap', 'adpyke.codesnap', 'يجهّز صورة مرتبة لمقطع الكود الذي تحدده.'],
+      ['Code Spell Checker', 'streetsidesoftware.code-spell-checker', 'يفحص الإملاء في التعليقات والنصوص البرمجية.'],
+      ['Better Comments', 'aaron-bond.better-comments', 'يميّز أنواع التعليقات لتسهل مراجعتها.'],
+      ['Indent-Rainbow', 'oderwat.indent-rainbow', 'يلوّن مستويات المسافة البادئة لتوضيح التداخل.'],
+      ['One Dark Pro', 'zhuangtongfa.material-theme', 'يضيف ثيم One Dark Pro للمحرر.'],
+      ['Auto Rename Tag', 'formulahendry.auto-rename-tag', 'يغيّر وسم HTML المقابل عند إعادة التسمية.'],
+      ['Auto Close Tag', 'formulahendry.auto-close-tag', 'يغلق وسوم HTML تلقائيًا عند كتابة وسم البداية.'],
+      ['Error Lens', 'usernamehw.errorlens', 'يعرض رسائل الأخطاء والتحذيرات بجوار السطر.'],
+      ['GitLens', 'eamodio.gitlens', 'يعرض سجل Git وتفاصيل تغييرات الأسطر داخل المحرر.'],
+      ['Todo Tree', 'gruntfuggly.todo-tree', 'يجمع تعليقات TODO وFIXME في شجرة للمراجعة.']
+    ]},
+    { title: 'تطوير الواجهات الأمامية', items: [
+      ['Live Server', 'ritwickdey.LiveServer', 'يشغّل صفحة محلية ويحدّثها عند حفظ التغييرات.'],
+      ['Live Preview', 'ms-vscode.live-server', 'يستضيف معاينة محلية للصفحات؛ الإصدار الحالي تجريبي ويعمل أفضل مع VS Code Insiders.'],
+      ['CSS Peek', 'pranaygp.vscode-css-peek', 'ينقلك بين عناصر HTML وتعريفات CSS المرتبطة بها.'],
+      ['HTML CSS Support', 'ecmel.vscode-html-css', 'يضيف اقتراحات CSS إلى ملفات HTML.'],
+      ['IntelliSense for CSS class names', 'Zignd.html-css-class-completion', 'يكمل أسماء كلاسات CSS أثناء كتابتها في HTML.'],
+      ['Color Highlight', 'naumovs.color-highlight', 'يظهر معاينة اللون بجوار قيمته في الكود.'],
+      ['SVG Preview', 'jock.svg', 'يفتح معاينة لملفات SVG داخل المحرر.'],
+      ['ES7+ React Snippets', 'dsznajder.es7-react-js-snippets', 'يوفّر اختصارات جاهزة لكتابة مكوّنات React وغيرها.'],
+      ['Tailwind CSS IntelliSense', 'bradlc.vscode-tailwindcss', 'يقترح كلاسات Tailwind ويعرض معلومات عنها.'],
+      ['ESLint', 'dbaeumer.vscode-eslint', 'يعرض ملاحظات ESLint ويساعد على تطبيق إصلاحاتها.']
+    ]},
+    { title: 'تطوير الخلفية', items: [
+      ['Thunder Client', 'rangav.vscode-thunder-client', 'يرسل طلبات API من المحرر وينظّمها في مجموعات.'],
+      ['REST Client', 'humao.rest-client', 'يرسل طلبات HTTP مكتوبة داخل ملفات المشروع.'],
+      ['npm Intellisense', 'christian-kohler.npm-intellisense', 'يقترح حزم npm عند كتابة الاستيراد.'],
+      ['DotENV', 'mikestead.dotenv', 'يضيف تلوينًا نحويًا لملفات البيئة .env.'],
+      ['Node.js Modules Intellisense', 'leizongmin.node-module-intellisense', 'يقترح وحدات Node.js أثناء الاستيراد.'],
+      ['Prisma', 'Prisma.prisma', 'يضيف دعمًا لمخططات Prisma من إكمال وتنسيق وفحص.'],
+      ['MongoDB for VS Code', 'mongodb.mongodb-vscode', 'يتصل بقواعد MongoDB ويتيح استعراضها والعمل عليها.']
+    ]},
+    { title: 'بايثون', items: [
+      ['Python', 'ms-python.python', 'يدعم اختيار بيئة بايثون وتشغيل الملفات والتكامل مع أدوات اللغة.'],
+      ['Pylance', 'ms-python.vscode-pylance', 'يضيف الإكمال الذكي وفحص الأنواع والتنقل في كود بايثون.'],
+      ['Python Debugger', 'ms-python.debugpy', 'يشغّل جلسات التصحيح التفاعلي لبرامج بايثون.'],
+      ['Ruff', 'charliermarsh.ruff', 'يفحص تنسيق وجودة كود بايثون بسرعة.'],
+      ['Jupyter', 'ms-toolsai.jupyter', 'يفتح دفاتر Jupyter ويشغّل خلاياها داخل VS Code.']
+    ]},
+    { title: 'PHP وLaravel', items: [
+      ['PHP Intelephense', 'bmewburn.vscode-intelephense-client', 'يضيف إكمالًا ذكيًا وتشخيصًا وتنقلًا في ملفات PHP.'],
+      ['Laravel Extra Intellisense', 'amiralizadeh9480.laravel-extra-intellisense', 'يوسّع الاقتراحات الذكية لعناصر Laravel داخل المشروع.'],
+      ['Laravel Blade Snippets', 'onecentlin.laravel-blade', 'يوفّر اختصارات لكتابة قوالب Blade.'],
+      ['Laravel Blade Formatter', 'shufo.vscode-blade-formatter', 'ينسّق ملفات قوالب Blade.'],
+      ['PHP Debug', 'xdebug.php-debug', 'يربط VS Code بـ Xdebug لتصحيح تطبيقات PHP.'],
+      ['Composer', 'DEVSENSE.composer-php-vscode', 'يساعد على إدارة حزم Composer داخل مشاريع PHP.']
+    ]},
+    { title: 'قواعد البيانات', items: [
+      ['SQLTools', 'mtxr.sqltools', 'يكتب وينفّذ استعلامات SQL من اتصال داخل VS Code.'],
+      ['SQLite', 'alexcvzz.vscode-sqlite', 'يفتح قواعد SQLite ويتيح تشغيل الاستعلامات عليها.'],
+      ['MongoDB for VS Code', 'mongodb.mongodb-vscode', 'يتصل بقواعد MongoDB ويتيح استعراضها والعمل عليها.']
+    ]},
+    { title: 'أدوات احترافية', items: [
+      ['GitHub Copilot', 'GitHub.copilot', 'يقدّم اقتراحات كود ومساعدة برمجية داخل المحرر.'],
+      ['Docker', 'ms-azuretools.vscode-docker', 'حزمة Docker لبناء وإدارة وتصحيح التطبيقات الحاوية من VS Code.'],
+      ['Git Graph', 'mhutchie.git-graph', 'يعرض فروع وسجل Git في مخطط مرئي.'],
+      ['Remote - SSH', 'ms-vscode-remote.remote-ssh', 'يفتح مجلدًا على جهاز بعيد للعمل عليه عبر SSH.'],
+      ['Code Runner', 'formulahendry.code-runner', 'يشغّل ملفات أو مقاطع كود بسرعة من المحرر.']
+    ]}
+  ];
+  programming.__vscodeExtensionGroups = vscodeGroups;
+
   /* ============================================================
      6) تعلم الآلة
      ============================================================ */
@@ -6362,7 +6430,7 @@ https://api.example.com/v1
       C('المراجعات المجانية — فيديو و PDF', 'إنجلشاوي (مستر محمود رضوان)', 'https://www.mrenglishawy.com/ar/free-revisions', 'مجاني', false, 'مراجعات وحدات مجانية بالفيديو مع ملفات.', 'اللغة الإنجليزية'),
       C('البرمجة والذكاء الاصطناعي (عربي) — الثانية بكالوريا', 'جوبكالوريا', 'https://gobachaloria.com/ar/subjects/year-2-programming', 'راجع الموقع', false, 'منصة فيها مادة البرمجة والذكاء الاصطناعي للصف التاني. السعر مش متأكد منه.', 'البرمجة والذكاء الاصطناعي'),
       C('Oracle University — تدريب وشهادات Foundations مجانية', 'Oracle', 'https://www.oracle.com/education/', 'مجاني جزئيًا', true, 'تدريب Foundations على السحابة والـ AI مجاني بشهادات حسب صفحة أوراكل، وباقي المسارات والشهادات أسعارها على الموقع.', 'البرمجة والذكاء الاصطناعي'),
-      C('مهارة-تك (Mahara-Tech) — مسارات ITI مجانية بشهادات', 'معهد تكنولوجيا المعلومات (ITI)', 'https://maharatech.gov.eg/', 'مجاني', true, 'منصة معهد تكنولوجيا المعلومات تحت إشراف وزارة الاتصالات: مسارات برمجة و AI وأمن سيبراني، مجانية وشهادة إتمام.', 'البرمجة والذكاء الاصطناعي'),
+      C('مهارة-تك (Mahara-Tech) — مسارات ITI مجانية بشهادات', 'معهد تكنولوجيا المعلومات (ITI)', 'https://maharatech.gov.eg/course/index.php', 'مجاني', true, 'منصة معهد تكنولوجيا المعلومات تحت إشراف وزارة الاتصالات: مسارات برمجة و AI وأمن سيبراني، مجانية وشهادة إتمام.', 'البرمجة والذكاء الاصطناعي'),
       C('منصة كيرو (Qureo) — المحتوى التدريبي للثقافة المالية', 'البكالوريا دوت كوم (شرح المنصة)', 'https://elbakalorya.com/mansa/qureo/', 'راجع الموقع', false, 'صفحة بتشرح إزاي تشتغل منصة Qureo اللي عليها المحتوى التدريبي للمادة.', 'الثقافة المالية'),
       C('فيزياء تانية بكالوريا — الدرس الأول: السرعة النسبية', 'Eng Fadi Tawfek (يوتيوب)', 'https://www.youtube.com/watch?v=LI7zj8clkJU', 'مجاني', false, 'شرح الدرس الأول من منهج الجزء الأول، من قناة مدرس تاني.', 'الفيزياء'),
       C('وحدة الفيزياء — تانية بكالوريا', 'الحامول', 'https://edu.elhamul.com/unit/physic-bacloria', 'راجع الموقع', false, 'منصة بتشرح وحدات الفيزياء بالدروس. السعر مش متأكد منه.', 'الفيزياء'),
@@ -6370,7 +6438,7 @@ https://api.example.com/v1
     ],
     programming: [
       C('CS50x — مقدمة علوم الحاسب', 'Harvard', 'https://cs50.harvard.edu/x/', 'مجاني', true, 'منهج كامل من أول سطر لمشروع نهائي. الشهادة المجانية من CS50 نفسها.'),
-      C('شهادات freeCodeCamp', 'freeCodeCamp', 'https://www.freecodecamp.org/', 'مجاني', true, 'مسارات كاملة بمشاريع، وكل مسار فيه شهادة مجانية.'),
+      C('شهادات freeCodeCamp', 'freeCodeCamp', 'https://www.freecodecamp.org/learn', 'مجاني', true, 'مسارات كاملة بمشاريع، وكل مسار فيه شهادة مجانية.'),
       C('The Odin Project', 'The Odin Project', 'https://www.theodinproject.com/paths', 'مجاني', false, 'مسار بمشاريع حقيقية، من غير شهادة.'),
       C('javascript.info', 'Ilya Kantor', 'https://javascript.info/', 'مجاني', false, 'أدق مرجع لجافاسكريبت، وبيتبني عليه أساس قوي.'),
       C('Meta Front-End Developer', 'Coursera', 'https://www.coursera.org/professional-certificates/meta-front-end-developer', 'مدفوع', true, 'شهادة مهنية معترف بيها، بفلوس أو بمساعد مالي.'),
@@ -6381,35 +6449,35 @@ https://api.example.com/v1
       C('Command Line — كورس عربي', 'Elzero Web School (يوتيوب)', 'https://www.youtube.com/playlist?list=PLPekubhUiZ90', 'مجاني', false, '٢٧ فيديو: الطرفية والشل والأوامر الأساسية من الصفر — مهارة لازمة لأي مبرمج.'),
       C('Learn Reactjs — كورس عربي', 'Elzero Web School (يوتيوب)', 'https://www.youtube.com/playlist?list=PLOORLoXkJA58', 'مجاني', false, '٥٠ فيديو: React من الصفر — المكونات والـ Hooks وبناء الواجهات.'),
       C('Oracle University — تدريب وشهادات Foundations مجانية', 'Oracle', 'https://www.oracle.com/education/', 'مجاني جزئيًا', true, 'تدريب Foundations على السحابة والـ AI مجاني بشهادات حسب صفحة أوراكل، وباقي المسارات والشهادات أسعارها على الموقع.'),
-      C('مهارة-تك (Mahara-Tech) — مسارات ITI مجانية بشهادات', 'معهد تكنولوجيا المعلومات (ITI)', 'https://maharatech.gov.eg/', 'مجاني', true, 'منصة معهد تكنولوجيا المعلومات تحت إشراف وزارة الاتصالات: مسارات برمجة و AI وأمن سيبراني، مجانية وشهادة إتمام.'),
+      C('مهارة-تك (Mahara-Tech) — مسارات ITI مجانية بشهادات', 'معهد تكنولوجيا المعلومات (ITI)', 'https://maharatech.gov.eg/course/index.php', 'مجاني', true, 'منصة معهد تكنولوجيا المعلومات تحت إشراف وزارة الاتصالات: مسارات برمجة و AI وأمن سيبراني، مجانية وشهادة إتمام.'),
       C('GDG Cairo — مجتمع مطورين جوجل', 'Google Developer Groups', 'https://gdg.community.dev/gdg-cairo/', 'راجع الموقع', false, 'فصل GDG القاهرة: فعاليات ولقاءات وورش من مجتمع مطورين جوجل، والتسجيل على صفحة الفصل.'),
       C('Creativa — مراكز إبداع مصر الرقمية', 'وزارة الاتصالات', 'https://creativa.gov.eg/', 'راجع الموقع', false, 'مراكز إبداع مصر الرقمية: ورش ومحاضرات وفعاليات تقنية في فروع المحافظات.'),
-      C('Route Academy — برامج ودبلومات برمجة', 'Route', 'https://routeeg.com/', 'راجع الموقع', false, 'أكاديمية مصرية ببرامج ودبلومات في البرمجة والتقنية، بفروع في القاهرة والإسكندرية وأونلاين.'),
-      C('Instant Courses — برمجة وذكاء اصطناعي', 'Instant', 'https://instanteg.com/', 'راجع الموقع', false, 'أكاديمية مصرية بمسارات في البرمجة وعلوم البيانات والذكاء الاصطناعي من الصفر للاحتراف.'),
+      C('Route Academy — برامج ودبلومات برمجة', 'Route', 'https://routeeg.com/courses', 'راجع الموقع', false, 'أكاديمية مصرية ببرامج ودبلومات في البرمجة والتقنية، بفروع في القاهرة والإسكندرية وأونلاين.'),
+      C('Instant Courses — برمجة وذكاء اصطناعي', 'Instant', 'https://instanteg.com/courses', 'راجع الموقع', false, 'أكاديمية مصرية بمسارات في البرمجة وعلوم البيانات والذكاء الاصطناعي من الصفر للاحتراف.'),
       C('مسار Full-Stack .NET', 'منصة سطر (أكاديمية طويق)', 'https://satr.tuwaiq.edu.sa/path/iIWcLjNxYU/view', 'مجاني', 'وسام', 'مسار مجاني بالعربي: ١١ دورة و١٤ ساعة و٢٧ دقيقة، من HTML و CSS و SQL لـ C# و ASP.NET Core MVC و Git. المنصة بتديك وسام على ملفك الشخصي بعد إتمام كل دورة، مش شهادة PDF.'),
     ],
     cyber: [
       C('Introduction to Cybersecurity', 'Cisco Networking Academy', 'https://www.netacad.com/courses/introduction-to-cybersecurity', 'مجاني', true, 'أول كورس رسمي من سيسكو، وبياخد بادج.'),
       C('Networking Basics', 'Cisco Networking Academy', 'https://www.netacad.com/courses/networking-basics', 'مجاني', true, 'كورس مجاني بشهادة من سيسكو — أساس الشبكات وأي مسار أمن سيبراني.'),
       C('Cybersecurity Fundamentals', 'IBM SkillsBuild', 'https://skills.yourlearning.ibm.com/activity/PLAN-4FB8400F05FC', 'مجاني', true, 'أساسيات الأمن السيبراني من IBM SkillsBuild، وعليه Digital Credential من IBM. الدخول بحساب IBMid مجاني والكورس مجاني.'),
-      C('Certified Cybersecurity Foundations (CORE)', 'Hackviser', 'https://hackviser.com/', 'حسب الصفحة', true, 'معامل تدريب عملية في الأمن السيبراني من الصفر — خطة مجانية وخطة شهرية، والأسعار على الموقع.'),
+      C('Certified Cybersecurity Foundations (CORE)', 'Hackviser', 'https://hackviser.com/core', 'حسب الصفحة', true, 'معامل تدريب عملية في الأمن السيبراني من الصفر — خطة مجانية وخطة شهرية، والأسعار على الموقع.'),
       C('Pre Security', 'TryHackMe', 'https://tryhackme.com/path/outline/presecurity', 'مجاني جزئيًا', false, 'مسار موجه للمبتدئين، وفيه غرف مجانية كتير.'),
-      C('Academy', 'Hack The Box', 'https://academy.hackthebox.com/', 'مجاني جزئيًا', true, 'موديولات عملية، والشهادات بفلوس.'),
+      C('Academy', 'Hack The Box', 'https://academy.hackthebox.com/catalogue', 'مجاني جزئيًا', true, 'موديولات عملية، والشهادات بفلوس.'),
       C('Google Cybersecurity Professional Certificate', 'Coursera', 'https://www.coursera.org/professional-certificates/google-cybersecurity', 'مدفوع · شهادة', true, 'شهادة جوجل للأمن السيبراني: ٨ كورسات من أساسيات الأمن وتحليل التهديدات لـ Linux و SQL و Python وأدوات SIEM، بمعامل تدريب. السعر على صفحة Coursera وقت الفحص (ديسمبر ٢٠٢٦).'),
-      C('مهارة-تك (Mahara-Tech) — مسارات ITI مجانية بشهادات', 'معهد تكنولوجيا المعلومات (ITI)', 'https://maharatech.gov.eg/', 'مجاني', true, 'منصة معهد تكنولوجيا المعلومات تحت إشراف وزارة الاتصالات: مسارات برمجة و AI وأمن سيبراني، مجانية وشهادة إتمام.'),
+      C('مهارة-تك (Mahara-Tech) — مسارات ITI مجانية بشهادات', 'معهد تكنولوجيا المعلومات (ITI)', 'https://maharatech.gov.eg/course/index.php', 'مجاني', true, 'منصة معهد تكنولوجيا المعلومات تحت إشراف وزارة الاتصالات: مسارات برمجة و AI وأمن سيبراني، مجانية وشهادة إتمام.'),
       C('Creativa — مراكز إبداع مصر الرقمية', 'وزارة الاتصالات', 'https://creativa.gov.eg/', 'راجع الموقع', false, 'مراكز إبداع مصر الرقمية: ورش ومحاضرات وفعاليات تقنية في فروع المحافظات.'),
     ],
     ai: [
       C('Machine Learning Crash Course', 'Google', 'https://developers.google.com/machine-learning/crash-course', 'مجاني', false, 'أسرع طريق لفهم الأساسيات بمثال عملي.'),
       C('Short Courses', 'DeepLearning.AI', 'https://www.deeplearning.ai/short-courses/', 'مجاني', false, 'كورسات قصيرة (ساعة لساعتين) عن LLMs والوكلاء والبرومبتنج.'),
       C('Practical Deep Learning for Coders', 'fast.ai', 'https://course.fast.ai/', 'مجاني', false, 'ديب ليرنينج بالكود من أول درس.'),
-      C('AI Fundamentals', 'IBM SkillsBuild', 'https://skillsbuild.org/', 'مجاني', true, 'أساسيات AI بشهادات مجانية من IBM.'),
+      C('AI Fundamentals', 'IBM SkillsBuild', 'https://skillsbuild.org/learning-catalog', 'مجاني', true, 'أساسيات AI بشهادات مجانية من IBM.'),
       C('CS229: Machine Learning', 'Stanford', 'https://cs229.stanford.edu/', 'مجاني', false, 'الكورس الجامعي الكامل، محاضرات وملفات مفتوحة.'),
       C('Oracle University — تدريب وشهادات Foundations مجانية', 'Oracle', 'https://www.oracle.com/education/', 'مجاني جزئيًا', true, 'تدريب Foundations على السحابة والـ AI مجاني بشهادات حسب صفحة أوراكل، وباقي المسارات والشهادات أسعارها على الموقع.'),
-      C('مهارة-تك (Mahara-Tech) — مسارات ITI مجانية بشهادات', 'معهد تكنولوجيا المعلومات (ITI)', 'https://maharatech.gov.eg/', 'مجاني', true, 'منصة معهد تكنولوجيا المعلومات تحت إشراف وزارة الاتصالات: مسارات برمجة و AI وأمن سيبراني، مجانية وشهادة إتمام.'),
+      C('مهارة-تك (Mahara-Tech) — مسارات ITI مجانية بشهادات', 'معهد تكنولوجيا المعلومات (ITI)', 'https://maharatech.gov.eg/course/index.php', 'مجاني', true, 'منصة معهد تكنولوجيا المعلومات تحت إشراف وزارة الاتصالات: مسارات برمجة و AI وأمن سيبراني، مجانية وشهادة إتمام.'),
       C('GDG Cairo — مجتمع مطورين جوجل', 'Google Developer Groups', 'https://gdg.community.dev/gdg-cairo/', 'راجع الموقع', false, 'فصل GDG القاهرة: فعاليات ولقاءات وورش من مجتمع مطورين جوجل، والتسجيل على صفحة الفصل.'),
       C('Creativa — مراكز إبداع مصر الرقمية', 'وزارة الاتصالات', 'https://creativa.gov.eg/', 'راجع الموقع', false, 'مراكز إبداع مصر الرقمية: ورش ومحاضرات وفعاليات تقنية في فروع المحافظات.'),
-      C('Instant Courses — برمجة وذكاء اصطناعي', 'Instant', 'https://instanteg.com/', 'راجع الموقع', false, 'أكاديمية مصرية بمسارات في البرمجة وعلوم البيانات والذكاء الاصطناعي من الصفر للاحتراف.'),
+      C('Instant Courses — برمجة وذكاء اصطناعي', 'Instant', 'https://instanteg.com/courses', 'راجع الموقع', false, 'أكاديمية مصرية بمسارات في البرمجة وعلوم البيانات والذكاء الاصطناعي من الصفر للاحتراف.'),
       C('Build AI Agents From Scratch — كورس عربي', 'Amr Lotfy (يوتيوب)', 'https://www.youtube.com/playlist?list=PLdYRjtcmHo-E', 'مجاني', false, '٢٠ فيديو بالعربي: بناء AI Agent من الصفر بـ NestJS — حلقة الوكيل، الأدوات والـ Function Calling، الـ Skills والذاكرة، وآخر فيديو عن RAG و MCP و Human-in-the-Loop.'),
       C('OCI AI Foundations Associate (1Z0-1122-26)', 'Oracle', 'https://education.oracle.com/oracle-cloud-infrastructure-ai-foundations-associate/pexam_1Z0-1122-26', 'مجاني', true, 'شهادة أوراكل الرسمية في أساسيات AI: كورس مجاني على MyLearn وامتحان ٦٠ دقيقة (٤٠ سؤال، النجاح ٦٥٪) بمراقبة أونلاين، وصالحة ٢٤ شهر.'),
       C('Agentic AI Foundations Associate (1Z0-1157-26)', 'Oracle', 'https://mylearn.oracle.com/ou/learning-path/become-an-oracle-agentic-ai-foundations-associate-2026/163239', 'مجاني', true, 'أحدث شهادة أوراكل: مسار تدريب مجاني ٩+ ساعات في وكلاء AI (LangChain و MCP و OCI) وامتحان ٦٠ دقيقة، كله مجاني.'),
@@ -6423,8 +6491,8 @@ https://api.example.com/v1
       C('CCNA', 'Cisco', 'https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html', 'مدفوع', true, 'أشهر شهادة شبكات. الامتحان بفلوس، والمصادر المجانية كتير.'),
       C('Network+', 'CompTIA', 'https://www.comptia.org/certifications/network', 'مدفوع', true, 'شهادة محايدة عن الشركات، بتفتح شغل IT.'),
       C('Learning Center', 'Cloudflare', 'https://www.cloudflare.com/learning/', 'مجاني', false, 'شرح مجاني ومرتب لكل مفاهيم الشبكة والإنترنت.'),
-      C('Cisco Networking Academy', 'Cisco', 'https://www.netacad.com/', 'مجاني جزئيًا', true, 'كل كورسات سيسكو في مكان واحد: سايبر، بايثون، شبكات.'),
-      C('مهارة-تك (Mahara-Tech) — مسارات ITI مجانية بشهادات', 'معهد تكنولوجيا المعلومات (ITI)', 'https://maharatech.gov.eg/', 'مجاني', true, 'منصة معهد تكنولوجيا المعلومات تحت إشراف وزارة الاتصالات: مسارات برمجة و AI وأمن سيبراني، مجانية وشهادة إتمام.'),
+      C('Cisco Networking Academy', 'Cisco', 'https://www.netacad.com/catalogs/learn?category=course', 'مجاني جزئيًا', true, 'كل كورسات سيسكو في مكان واحد: سايبر، بايثون، شبكات.'),
+      C('مهارة-تك (Mahara-Tech) — مسارات ITI مجانية بشهادات', 'معهد تكنولوجيا المعلومات (ITI)', 'https://maharatech.gov.eg/course/index.php', 'مجاني', true, 'منصة معهد تكنولوجيا المعلومات تحت إشراف وزارة الاتصالات: مسارات برمجة و AI وأمن سيبراني، مجانية وشهادة إتمام.'),
     ],
     vibe: [
       C('Claude Code docs', 'Anthropic', 'https://docs.anthropic.com/en/docs/claude-code/overview', 'مجاني', false, 'الدليل الرسمي: التخطيط، ملف السياق، والصلاحيات.'),
@@ -6442,21 +6510,21 @@ https://api.example.com/v1
     ],
     ctf: [
       C('picoCTF', 'Carnegie Mellon', 'https://picoctf.org/', 'مجاني', false, 'أحسن مكان للبداية: تحديات مرتبة ومكتوبة للمبتدئين.'),
-      C('Pre Security', 'TryHackMe', 'https://tryhackme.com/', 'مجاني جزئيًا', false, 'غرف موجهة خطوة بخطوة، فيها المجاني والمدفوع.'),
+      C('Pre Security', 'TryHackMe', 'https://tryhackme.com/paths', 'مجاني جزئيًا', false, 'غرف موجهة خطوة بخطوة، فيها المجاني والمدفوع.'),
       C('Web Security Academy', 'PortSwigger', 'https://portswigger.net/web-security', 'مجاني', false, 'لابات ويب مجانية بالكامل من فريق Burp Suite.'),
-      C('Academy', 'Hack The Box', 'https://academy.hackthebox.com/', 'مجاني جزئيًا', true, 'موديولات عملية وشهادات (HTB CPTS وغيرها).'),
+      C('Academy', 'Hack The Box', 'https://academy.hackthebox.com/catalogue', 'مجاني جزئيًا', true, 'موديولات عملية وشهادات (HTB CPTS وغيرها).'),
       C('pwn.college', 'Arizona State University', 'https://pwn.college/', 'مجاني', false, 'تعلم pwn والذاكرة بشكل أكاديمي مجاني.'),
-      C('CryptoHack', 'CryptoHack', 'https://cryptohack.org/', 'مجاني', false, 'تحديات تشفير مرتبة من الصفر.')
+      C('CryptoHack', 'CryptoHack', 'https://cryptohack.org/challenges/', 'مجاني', false, 'تحديات تشفير مرتبة من الصفر.')
     ],
     backend: [
       C('CS50x', 'Harvard', 'https://cs50.harvard.edu/x/', 'مجاني', true, 'أساس قوي في البرمجة وقواعد البيانات والويب.'),
-      C('شهادات freeCodeCamp', 'freeCodeCamp', 'https://www.freecodecamp.org/', 'مجاني', true, 'فيها مسار كامل للباك إند والـ APIs.'),
+      C('شهادات freeCodeCamp', 'freeCodeCamp', 'https://www.freecodecamp.org/learn', 'مجاني', true, 'فيها مسار كامل للباك إند والـ APIs.'),
       C('Full Stack JavaScript', 'The Odin Project', 'https://www.theodinproject.com/paths', 'مجاني', false, 'مسار كامل بمشاريع: Node، Express، قواعد بيانات.'),
-      C('MongoDB University', 'MongoDB', 'https://learn.mongodb.com/', 'مجاني', true, 'كورسات مجانية بشهادات في قواعد البيانات.'),
+      C('MongoDB University', 'MongoDB', 'https://learn.mongodb.com/catalog', 'مجاني', true, 'كورسات مجانية بشهادات في قواعد البيانات.'),
       C('Learn Node.js', 'Node.js', 'https://nodejs.org/en/learn', 'مجاني', false, 'الدليل الرسمي من الصفر.'),
       C('Oracle University — تدريب وشهادات Foundations مجانية', 'Oracle', 'https://www.oracle.com/education/', 'مجاني جزئيًا', true, 'تدريب Foundations على السحابة والـ AI مجاني بشهادات حسب صفحة أوراكل، وباقي المسارات والشهادات أسعارها على الموقع.'),
-      C('Route Academy — برامج ودبلومات برمجة', 'Route', 'https://routeeg.com/', 'راجع الموقع', false, 'أكاديمية مصرية ببرامج ودبلومات في البرمجة والتقنية، بفروع في القاهرة والإسكندرية وأونلاين.'),
-      C('Instant Courses — برمجة وذكاء اصطناعي', 'Instant', 'https://instanteg.com/', 'راجع الموقع', false, 'أكاديمية مصرية بمسارات في البرمجة وعلوم البيانات والذكاء الاصطناعي من الصفر للاحتراف.'),
+      C('Route Academy — برامج ودبلومات برمجة', 'Route', 'https://routeeg.com/courses', 'راجع الموقع', false, 'أكاديمية مصرية ببرامج ودبلومات في البرمجة والتقنية، بفروع في القاهرة والإسكندرية وأونلاين.'),
+      C('Instant Courses — برمجة وذكاء اصطناعي', 'Instant', 'https://instanteg.com/courses', 'راجع الموقع', false, 'أكاديمية مصرية بمسارات في البرمجة وعلوم البيانات والذكاء الاصطناعي من الصفر للاحتراف.'),
     ],
     apidesign: [
       C('Postman Academy', 'Postman', 'https://academy.postman.com/', 'مجاني', true, 'كورسات API مجانية، وفيها شهادة Student Expert.'),
@@ -6464,20 +6532,20 @@ https://api.example.com/v1
       C('API Design Guide', 'Google', 'https://cloud.google.com/apis/design', 'مجاني', false, 'قواعد تصميم API من جوجل، عملي ومباشر.'),
       C('RESTful API Guidelines', 'Zalando', 'https://opensource.zalando.com/restful-api-guidelines/', 'مجاني', false, 'دليل شركة حقيقي لتصميم API كبير.'),
       C('API Design Roadmap', 'roadmap.sh', 'https://roadmap.sh/api-design', 'مجاني', false, 'خريطة الموضوع كله في صفحة واحدة.'),
-      C('Route Academy — برامج ودبلومات برمجة', 'Route', 'https://routeeg.com/', 'راجع الموقع', false, 'أكاديمية مصرية ببرامج ودبلومات في البرمجة والتقنية، بفروع في القاهرة والإسكندرية وأونلاين.'),
+      C('Route Academy — برامج ودبلومات برمجة', 'Route', 'https://routeeg.com/courses', 'راجع الموقع', false, 'أكاديمية مصرية ببرامج ودبلومات في البرمجة والتقنية، بفروع في القاهرة والإسكندرية وأونلاين.'),
     ],
     devops: [
       C('Introduction to Linux', 'Linux Foundation (edX)', 'https://www.edx.org/learn/linux/the-linux-foundation-introduction-to-linux', 'مجاني', false, 'أساس لينكس بشكل مرتب (مجاني للاستماع).'),
       C('Get Started', 'Docker', 'https://docs.docker.com/get-started/', 'مجاني', false, 'التوتوريال الرسمي: من الصفر لصورة شغالة.'),
       C('Tutorials', 'Kubernetes', 'https://kubernetes.io/docs/tutorials/', 'مجاني', false, 'التوتوريال الرسمي لـ K8s.'),
       C('AWS Skill Builder', 'AWS', 'https://skillbuilder.aws/', 'مجاني جزئيًا', true, 'كورسات AWS، فيها المجاني والمدفوع.'),
-      C('Google Skills', 'Google Cloud', 'https://www.cloudskillsboost.google/', 'مجاني جزئيًا', true, 'كورسات سحابة وشارات (badges) مجانية.'),
+      C('Google Skills', 'Google Cloud', 'https://www.skills.google/catalog', 'مجاني جزئيًا', true, 'كورسات سحابة وشارات (badges) مجانية.'),
       C('Oracle University — تدريب وشهادات Foundations مجانية', 'Oracle', 'https://www.oracle.com/education/', 'مجاني جزئيًا', true, 'تدريب Foundations على السحابة والـ AI مجاني بشهادات حسب صفحة أوراكل، وباقي المسارات والشهادات أسعارها على الموقع.'),
       C('GDG Cairo — مجتمع مطورين جوجل', 'Google Developer Groups', 'https://gdg.community.dev/gdg-cairo/', 'راجع الموقع', false, 'فصل GDG القاهرة: فعاليات ولقاءات وورش من مجتمع مطورين جوجل، والتسجيل على صفحة الفصل.'),
     ],
     seo: [
       C('SEO Starter Guide', 'Google Search Central', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide', 'مجاني', false, 'أول حاجة تقراها. من جوجل نفسها.'),
-      C('Search Central Documentation', 'Google', 'https://developers.google.com/search', 'مجاني', false, 'المرجع الرسمي لكل حاجة في جوجل سرش.'),
+      C('Search Central Documentation', 'Google', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide', 'مجاني', false, 'المرجع الرسمي لكل حاجة في جوجل سرش.'),
       C('Ahrefs Academy', 'Ahrefs', 'https://ahrefs.com/academy', 'مجاني', true, 'كورسات مجانية بشهادات في SEO والكلمات المفتاحية.'),
       C('Semrush Academy', 'Semrush', 'https://www.semrush.com/academy/', 'مجاني', true, 'كورسات مجانية بشهادات معتمدة.'),
       C('Skillshop', 'Google', 'https://skillshop.withgoogle.com/', 'مجاني', true, 'شهادات جوجل الرسمية في Analytics و Ads.')
@@ -6673,9 +6741,9 @@ https://api.example.com/v1
   COURSES.doctor = [
     C('Health and Medicine', 'Khan Academy', 'https://www.khanacademy.org/science/health-and-medicine', 'مجاني', false, 'شروحات بسيطة لفسيولوجي وأمراض وصحة عامة، بداية كويسة.'),
     C('Osmosis', 'Osmosis', 'https://www.osmosis.org/', 'مجاني جزئيًا', false, 'فيديوهات مصورة وبطاقات مراجعة لمعظم المواد الطبية.'),
-    C('Kenhub', 'Kenhub', 'https://www.kenhub.com/', 'مجاني جزئيًا', false, 'تشريح بالصور والـ 3D وأسئلة.'),
+    C('Kenhub', 'Kenhub', 'https://www.kenhub.com/en/library/education/the-human-anatomy', 'مجاني جزئيًا', false, 'تشريح بالصور والـ 3D وأسئلة.'),
     C('Fundamentals of Biology', 'MIT OpenCourseWare', 'https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/', 'مجاني', false, 'أساس البيولوجي والكيمياء الحيوية بمستوى جامعي.'),
-    C('OpenWHO', 'منظمة الصحة العالمية', 'https://openwho.org/', 'مجاني', true, 'كورسات مجانية عن الأوبئة والطوارئ الصحية، وبعضها بشهادة.'),
+    C('OpenWHO', 'منظمة الصحة العالمية', 'https://openwho.org/channels/', 'مجاني', true, 'كورسات مجانية عن الأوبئة والطوارئ الصحية، وبعضها بشهادة.'),
     C('Geeky Medics', 'Geeky Medics', 'https://www.geekymedics.com/', 'مجاني جزئيًا', false, 'شروحات مهارات إكلينيكية وفحوصات OSCE خطوة بخطوة.'),
     C('[تشريح] AnatomyZone', 'AnatomyZone (YouTube)', 'https://www.youtube.com/@AnatomyZone', 'مجاني', false, 'شروحات تشريح بالرسم والـ 3D، منظمة حسب الجسم.'),
     C('[تشريح] TeachMeAnatomy', 'TeachMeAnatomy', 'https://teachmeanatomy.info/', 'مجاني جزئيًا', false, 'ملخصات تشريح مكتوبة بالصور، وفيها بنك أسئلة.'),
@@ -6694,7 +6762,7 @@ https://api.example.com/v1
     C('[أسئلة وملخصات] AMBOSS', 'AMBOSS', 'https://www.amboss.com/us', 'مدفوع', false, 'مكتبة وبنك أسئلة كبير. مفيد في السنين الأخيرة.'),
     C('[عربي] التشريح للسنة الأولى', 'د. محمد الفار', 'https://www.drmohamed-elfar.com/courses/anatomy', 'محاضرة مجانية والباقي حسب الموقع', false, 'شرح تشريح بالعربي لطلاب السنة الأولى مع ملفات وكويزات. اتأكد من السعر في الموقع.'),
     C('[عربي] Brocali', 'Brocali', 'https://www.brocali.co/', 'غير مؤكد (اتأكد في الموقع)', false, 'منصة طبية بالعربي: كورسات وبنك أسئلة وفلاش كاردز وخطط مذاكرة.'),
-    C('[عربي] إدراك', 'Edraak', 'https://edraak.org/', 'اتأكد في الموقع', false, 'منصة كورسات بالعربي. فتّش على الكورسات الصحية والعلوم الأساسية.'),
+    C('[عربي] إدراك', 'Edraak', 'https://www.edraak.org/explore/', 'اتأكد في الموقع', false, 'منصة كورسات بالعربي. فتّش على الكورسات الصحية والعلوم الأساسية.'),
     C('[فسيولوجي] TeachMePhysiology', 'TeachMePhysiology', 'https://teachmephysiology.com/', 'مجاني جزئيًا', false, 'ملخصات فسيولوجي مكتوبة بالصور والمخططات.'),
     C('[علاج طبيعي] Physiopedia', 'Physiopedia', 'https://www.physio-pedia.com/', 'مجاني', false, 'موسوعة للعلاج الطبيعي والتشريح الحركي.'),
     C('[تشريح 3D] Visible Body', 'Visible Body', 'https://www.visiblebody.com/', 'اتأكد في الموقع', false, 'تشريح ثلاثي الأبعاد. الاشتراك الكامل غالبًا مدفوع.'),
@@ -10439,10 +10507,10 @@ https://api.example.com/v1
   /* --- مصادر عربية إضافية: منصات عربية موثقة، بتتضاف لكورسات المجال --- */
   const AR_SOURCES = {
     'apidesign': [
-      { name: 'أكاديمية حسوب — تطوير الويب والـ API', provider: 'أكاديمية حسوب', url: 'https://academy.hsoub.com', price: 'مجاني جزئيًا', cert: false, note: 'دورات عربية في تطوير الويب والـ API وقواعد البيانات — بعض الدورات مجاني وبعضها مدفوع (اتأكد من الصفحة).' },
+      { name: 'أكاديمية حسوب — تطوير الويب والـ API', provider: 'أكاديمية حسوب', url: 'https://academy.hsoub.com/courses/', price: 'مجاني جزئيًا', cert: false, note: 'دورات عربية في تطوير الويب والـ API وقواعد البيانات — بعض الدورات مجاني وبعضها مدفوع (اتأكد من الصفحة).' },
     ],
     'devops': [
-      { name: 'أكاديمية حسوب — البرمجة والسيرفرات', provider: 'أكاديمية حسوب', url: 'https://academy.hsoub.com', price: 'مجاني جزئيًا', cert: false, note: 'شرح عربي للينكس والسيرفرات والنشر — بعض الدورات مجاني وبعضها مدفوع (اتأكد من الصفحة).' },
+      { name: 'أكاديمية حسوب — البرمجة والسيرفرات', provider: 'أكاديمية حسوب', url: 'https://academy.hsoub.com/courses/', price: 'مجاني جزئيًا', cert: false, note: 'شرح عربي للينكس والسيرفرات والنشر — بعض الدورات مجاني وبعضها مدفوع (اتأكد من الصفحة).' },
     ],
     'motion': [
       { name: 'رواق — التصميم والإبداع', provider: 'رواق', url: 'https://www.rwaq.org/courses', price: 'مجاني', cert: false, note: 'مسارات عربية مفتوحة في التصميم والإبداع — التسجيل مجاني.' },
@@ -10833,7 +10901,7 @@ https://api.example.com/v1
       courses: [
         { name: 'FAO — منظمة الأغذية والزراعة', provider: 'FAO', url: 'https://www.fao.org', price: 'مجاني', cert: false, note: 'مراجع وأدلة إرشادية مجانية في المحاصيل والتربة والري والآفات.' },
         { name: 'OpenStax: Biology 2e', provider: 'OpenStax', url: 'https://openstax.org/details/books/biology-2e', price: 'مجاني', cert: false, note: 'أساس علمي للنبات والنمو والتربة والأمراض.' },
-        { name: 'OSHA — السلامة في الزراعة', provider: 'OSHA', url: 'https://www.osha.gov', price: 'مجاني', cert: false, note: 'مخاطر المعدات والمبيدات والحرارة في العمل الزراعي.' },
+        { name: 'OSHA — السلامة في الزراعة', provider: 'OSHA', url: 'https://www.osha.gov/agricultural-operations', price: 'مجاني', cert: false, note: 'مخاطر المعدات والمبيدات والحرارة في العمل الزراعي.' },
       ],
       videos: [
         [0, 0, 'bVYInsXDlYE', 'Definition of Agriculture, Meaning and Scope of Agronomy', 'Babu Jagjivan Ram Agricultural College'],
@@ -10863,7 +10931,7 @@ https://api.example.com/v1
       ] }
       ],
       courses: [
-        { name: 'This Old House — سباكة', provider: 'This Old House', url: 'https://www.thisoldhouse.com', price: 'مجاني', cert: false, note: 'شروحات وفيديوهات تركيب وإصلاح بالخطوات.' },
+        { name: 'This Old House — سباكة', provider: 'This Old House', url: 'https://www.thisoldhouse.com/plumbing', price: 'مجاني', cert: false, note: 'شروحات وفيديوهات تركيب وإصلاح بالخطوات.' },
         { name: 'OSHA — السلامة والصحة المهنية', provider: 'OSHA', url: 'https://www.osha.gov', price: 'مجاني', cert: false, note: 'قواعد السلامة في العمل اليدوي والغاز والكهرباء.' },
       ],
       videos: [
@@ -10894,8 +10962,8 @@ https://api.example.com/v1
       ],
       courses: [
         { name: 'FineWoodworking — نجارة', provider: 'FineWoodworking', url: 'https://www.finewoodworking.com', price: 'مجاني جزئيًا', cert: false, note: 'شروحات ومشاريع وخطط نجارة بالخطوات.' },
-        { name: 'OSHA — سلامة العدة', provider: 'OSHA', url: 'https://www.osha.gov', price: 'مجاني', cert: false, note: 'مخاطر المناشير والراوتر وحماية السمع والعين.' },
-        { name: 'This Old House — ورشة', provider: 'This Old House', url: 'https://www.thisoldhouse.com', price: 'مجاني', cert: false, note: 'مشاريع تنفيذ وتركيب بالخطوات.' },
+        { name: 'OSHA — سلامة العدة', provider: 'OSHA', url: 'https://www.osha.gov/woodworking', price: 'مجاني', cert: false, note: 'مخاطر المناشير والراوتر وحماية السمع والعين.' },
+        { name: 'This Old House — ورشة', provider: 'This Old House', url: 'https://www.thisoldhouse.com/the-workshop', price: 'مجاني', cert: false, note: 'مشاريع تنفيذ وتركيب بالخطوات.' },
       ],
       videos: [
         [0, 1, 'zCNgrOR8FEU', "A Total Beginner's Guide to Woodworking", 'Steve Ramsey - Woodworking for Mere Mortals'],
@@ -11138,8 +11206,8 @@ https://api.example.com/v1
       ] }
       ],
       courses: [
-        { name: 'Unity Learn — تعلّم يونتي', provider: 'Unity', url: 'https://unity.com/learn', price: 'مجاني', cert: false, note: 'مسارات رسمية مجانية من Unity.' },
-        { name: 'Microsoft Learn — C#', provider: 'Microsoft', url: 'https://learn.microsoft.com', price: 'مجاني', cert: false, note: 'أساسيات C# مجانًا من مايكروسوفت.' },
+        { name: 'Unity Learn — تعلّم يونتي', provider: 'Unity', url: 'https://learn.unity.com/', price: 'مجاني', cert: false, note: 'مسارات رسمية مجانية من Unity.' },
+        { name: 'Microsoft Learn — C#', provider: 'Microsoft', url: 'https://learn.microsoft.com/en-us/dotnet/csharp/', price: 'مجاني', cert: false, note: 'أساسيات C# مجانًا من مايكروسوفت.' },
         { name: 'Blender — مجاني', provider: 'Blender', url: 'https://www.blender.org', price: 'مجاني', cert: false, note: 'مودلينج مجاني لأصول اللعبة.' },
         { name: 'Godot Docs — ابدأ مع Godot', provider: 'Godot', url: 'https://docs.godotengine.org/en/stable/getting_started/step_by_step/index.html', price: 'مجاني', cert: false, note: 'دليل رسمي مجاني: من الصفر لأول لعبة.' },
         { name: 'Epic — توثيق Unreal الرسمي', provider: 'Epic Games', url: 'https://dev.epicgames.com/documentation/en-us/unreal-engine', price: 'مجاني', cert: false, note: 'توثيق رسمي مجاني للمحرك بالكامل.' },
@@ -11216,7 +11284,7 @@ https://api.example.com/v1
       ],
       courses: [
         { name: 'Blender — مجاني', provider: 'Blender', url: 'https://www.blender.org', price: 'مجاني', cert: false, note: 'برنامج ثري دي مفتوح المصدر مجاني بالكامل.' },
-        { name: 'Unity Learn — مجاني', provider: 'Unity', url: 'https://unity.com/learn', price: 'مجاني', cert: false, note: 'استيراد الأصول والـ pipeline مع الألعاب.' },
+        { name: 'Unity Learn — مجاني', provider: 'Unity', url: 'https://learn.unity.com/', price: 'مجاني', cert: false, note: 'استيراد الأصول والـ pipeline مع الألعاب.' },
         { name: 'GIMP — مجاني', provider: 'GIMP', url: 'https://www.gimp.org', price: 'مجاني', cert: false, note: 'تعديل الخامات والصور للمجسمات.' },
       ],
       videos: [
@@ -11276,7 +11344,7 @@ https://api.example.com/v1
       ] }
       ],
       courses: [
-        { name: 'Microsoft Learn — مجاني', provider: 'Microsoft', url: 'https://learn.microsoft.com', price: 'مجاني', cert: false, note: 'Excel و Office وأساسيات التقنية مجانًا.' },
+        { name: 'Microsoft Learn — مجاني', provider: 'Microsoft', url: 'https://learn.microsoft.com/en-us/training/', price: 'مجاني', cert: false, note: 'Excel و Office وأساسيات التقنية مجانًا.' },
         { name: 'Google Workspace Learning Center', provider: 'Google', url: 'https://support.google.com/a/users', price: 'مجاني', cert: false, note: 'دروس Docs و Sheets و Gmail و Meet.' },
         { name: 'Grow with Google', provider: 'Google', url: 'https://grow.google/', price: 'مجاني', cert: false, note: 'مهارات مهنية ومسار وظيفي وشهادات مجانية.' },
       ],
@@ -11449,7 +11517,7 @@ https://api.example.com/v1
     ],
     'cyber': [
       { name: 'Ethical Hacker', provider: 'Cisco Networking Academy', url: 'https://www.netacad.com/courses/ethical-hacker', price: 'مجاني · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'مجاني من Cisco Networking Academy بشهادة إتمام (سعر صفحة netacad وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
-      { name: 'Hackviser — معامل اختبار اختراق عملية', provider: 'Hackviser', url: 'https://hackviser.com/', price: 'مجاني جزئيًا', cert: false, group: 'مدفوع · شهادة معتمدة', note: 'خطة مجانية $0 للأبد وخطة $10/شهر (سعر صفحة Hackviser وقت الفحص ٤ ديسمبر ٢٠٢٦) — معامل تدريب عملية في الأمن السيبراني، مفيش شهادة رسمية' },
+      { name: 'Hackviser — معامل اختبار اختراق عملية', provider: 'Hackviser', url: 'https://hackviser.com/labs', price: 'مجاني جزئيًا', cert: false, group: 'مدفوع · شهادة معتمدة', note: 'خطة مجانية $0 للأبد وخطة $10/شهر (سعر صفحة Hackviser وقت الفحص ٤ ديسمبر ٢٠٢٦) — معامل تدريب عملية في الأمن السيبراني، مفيش شهادة رسمية' },
     ],
     'networks': [
       { name: 'Cybersecurity Essentials', provider: 'Cisco Networking Academy', url: 'https://www.netacad.com/courses/cybersecurity-essentials', price: 'مجاني · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'مجاني من Cisco Networking Academy بشهادة إتمام (سعر صفحة netacad وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
@@ -11464,7 +11532,7 @@ https://api.example.com/v1
       { name: "CS50's Introduction to Artificial Intelligence with Python", provider: 'edX · HarvardX', url: 'https://www.edx.org/learn/artificial-intelligence/harvard-university-cs50-s-introduction-to-artificial-intelligence-with-python', price: 'مجاني · شهادة مدفوعة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'شهادة edX موثقة بـ$299 · الدراسة مجانية والامتحان المدفوع هو اللي بيطلع الشهادة (سعر صفحة edX وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
     ],
     'ctf': [
-      { name: 'Hackviser — معامل اختبار اختراق عملية', provider: 'Hackviser', url: 'https://hackviser.com/', price: 'مجاني جزئيًا', cert: false, group: 'مدفوع · شهادة معتمدة', note: 'خطة مجانية $0 للأبد وخطة $10/شهر (سعر صفحة Hackviser وقت الفحص ٤ ديسمبر ٢٠٢٦) — معامل تدريب عملية في الأمن السيبراني، مفيش شهادة رسمية' },
+      { name: 'Hackviser — معامل اختبار اختراق عملية', provider: 'Hackviser', url: 'https://hackviser.com/labs', price: 'مجاني جزئيًا', cert: false, group: 'مدفوع · شهادة معتمدة', note: 'خطة مجانية $0 للأبد وخطة $10/شهر (سعر صفحة Hackviser وقت الفحص ٤ ديسمبر ٢٠٢٦) — معامل تدريب عملية في الأمن السيبراني، مفيش شهادة رسمية' },
       { name: 'Ethical Hacker', provider: 'Cisco Networking Academy', url: 'https://www.netacad.com/courses/ethical-hacker', price: 'مجاني · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'مجاني من Cisco Networking Academy بشهادة إتمام (سعر صفحة netacad وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
       { name: 'IBM SkillsBuild — مسار الأمن السيبراني', provider: 'IBM SkillsBuild', url: 'https://skillsbuild.org/learning-catalog?topic=security', price: 'مجاني · شهادة', cert: true, group: 'مدفوع · شهادة معتمدة', note: 'مجاني من IBM SkillsBuild مع شهادة رقمية (Digital Credential) — سعر صفحة SkillsBuild وقت الفحص ٤ ديسمبر ٢٠٢٦' },
     ],
@@ -11639,8 +11707,8 @@ https://api.example.com/v1
       { name: 'OpenStax: Anatomy & Physiology 2e', provider: 'OpenStax', url: 'https://openstax.org/details/books/anatomy-and-physiology-2e', price: 'مجاني', cert: false, note: 'كتاب مجاني كامل في التشريح والفسيولوجيا — الأساس العلمي للمدرب.' },
       { name: 'ACSM — الكلية الأمريكية للطب الرياضي', provider: 'ACSM', url: 'https://www.acsm.org/', price: 'مجاني', cert: false, note: 'إرشادات ومصادر رسمية في التمرين والوصفات الصحية.' },
       { name: 'ISSN — الجمعية الدولية لتغذية الرياضة', provider: 'ISSN', url: 'https://www.issn.org/', price: 'مجاني جزئيًا', cert: false, note: 'مواقف علمية رسمية في التغذية والمكملات — المرجع اللي بترجع له.' },
-      { name: 'NASM — شهادات تدريب معتمدة', provider: 'NASM', url: 'https://www.nasm.org/', price: 'مدفوع', cert: true, note: 'شهادة مدرب شخصي معتمدة (CPT) وغيرها — السعر بيظهر على صفحة NASM وقت التسجيل.' },
-      { name: 'ACE — شهادة مدرب شخصي (CPT)', provider: 'ACE', url: 'https://www.acefitness.org/', price: 'مدفوع · شهادة', cert: true, note: 'سعر الامتحان الرسمي $609، وكان معروض $304.50 وقت الفحص (٤ ديسمبر ٢٠٢٦) — راجع صفحة ACE قبل الدفع.' },
+      { name: 'NASM — شهادات تدريب معتمدة', provider: 'NASM', url: 'https://www.nasm.org/certified-personal-trainer-exam-info', price: 'مدفوع', cert: true, note: 'شهادة مدرب شخصي معتمدة (CPT) وغيرها — السعر بيظهر على صفحة NASM وقت التسجيل.' },
+      { name: 'ACE — شهادة مدرب شخصي (CPT)', provider: 'ACE', url: 'https://www.acefitness.org/get-certified/personal-trainer/', price: 'مدفوع · شهادة', cert: true, note: 'سعر الامتحان الرسمي $609، وكان معروض $304.50 وقت الفحص (٤ ديسمبر ٢٠٢٦) — راجع صفحة ACE قبل الدفع.' },
       { name: 'Nutrition for a Healthy and Sustainable Lifestyle', provider: 'edX · DoaneX', url: 'https://www.edx.org/learn/nutrition/doane-university-nutrition-for-a-healthy-and-sustainable-lifestyle', price: 'مجاني · شهادة مدفوعة', cert: true, note: 'شهادة edX موثقة بـ$119 · الدراسة مجانية (سعر صفحة edX وقت الفحص ٤ ديسمبر ٢٠٢٦).' },
       { name: 'Clinical Nutrition – evidence-based practice', provider: 'edX · KULeuvenX', url: 'https://www.edx.org/learn/nutrition/ku-leuven-clinical-nutrition-evidence-based-practice', price: 'مجاني · شهادة مدفوعة', cert: true, note: 'شهادة edX موثقة بـ$59 · تغذية إكلينيكية على الأدلة (سعر صفحة edX وقت الفحص ٤ ديسمبر ٢٠٢٦).' },
       { name: 'Science of Diet and Exercise (NASM)', provider: 'Coursera', url: 'https://www.coursera.org/specializations/nasm-science-of-diet-and-exercise', price: 'مجاني · شهادة مدفوعة', cert: true, note: 'شهادة Coursera · مشمول في Coursera Plus بـ$59/شهر (أسعار صفحة Coursera وقت الفحص ٤ ديسمبر ٢٠٢٦).' },
@@ -11680,7 +11748,7 @@ https://api.example.com/v1
     'fitness': ['bmi', 'calories', 'water', 'calculator', 'percentage'],
     'fitpro': ['bmi', 'calories', 'water', 'percentage', 'calculator'],
     'islam': ['calculator', 'percentage', 'datetime'],
-    'games': ['calculator', 'json', 'datetime'],
+    'games': ['pixelfx', 'calculator', 'json', 'datetime'],
     'music': ['calculator', 'datetime', 'percentage']
   };
   Object.keys(FIELD_TOOLS).forEach(function (id) {
@@ -12875,9 +12943,9 @@ https://api.example.com/v1
   const STUDENT_FILES = [
     { f: 'student', pi: 0, si: 4,  name: 'ملف PDF — مراجعة نوفمبر في التاريخ (11 صفحة)', url: 'files/student/history-nov-review.pdf' },
     { f: 'student', pi: 0, si: 5,  name: 'ملف PDF — الوحدة 1، الدرس الأول: بناء الدولة المصرية واستمرارها عبر التاريخ (129 صفحة)', url: 'files/student/history-unit1-lesson1.pdf' },
-    { f: 'student', pi: 2, si: 4,  name: 'ملف PDF — Unit 21: Performance Tasks & Assessments (139 صفحة)', url: 'files/student/english-unit21-performance-tasks.pdf' },
-    { f: 'student', pi: 2, si: 4,  name: 'ملف PDF — إجابات Performance Tasks (101 صفحة)', url: 'files/student/english-performance-tasks-answers.pdf' },
-    { f: 'student', pi: 2, si: 51, name: 'ملف PDF — Gerunds & Infinitives (9 صفحات)', url: 'files/student/english-gerund-infinitive.pdf' },
+    { f: 'student', pi: 2, si: 4,  name: 'ملف PDF — Unit 21: Performance Tasks & Assessments (139 صفحة)', url: 'assets/pdf/english-unit21-performance-tasks.pdf' },
+    { f: 'student', pi: 2, si: 4,  name: 'ملف PDF — إجابات Performance Tasks (101 صفحة)', url: 'assets/pdf/english-performance-tasks-answers.pdf' },
+    { f: 'student', pi: 2, si: 51, name: 'ملف PDF — Gerunds & Infinitives (9 صفحات)', url: 'assets/pdf/english-gerund-infinitive.pdf' },
     { f: 'student', pi: 3, si: 1,  name: 'ملف PDF — ورشة الوحدة الأولى (27 صفحة)', url: 'files/student/prog-unit1-workshop.pdf' },
     { f: 'student', pi: 3, si: 5,  name: 'ملف PDF — مذكرة الإجابات النموذجية الموسعة (إعداد: ABDO HASSAN · 56 صفحة)', url: 'files/student/prog-model-answers.pdf' },
     { f: 'student', pi: 3, si: 5,  name: 'ملف PDF — حل تقييمات الترم الأول (72 صفحة)', url: 'files/student/prog-term1-assessments-solutions.pdf' },
@@ -14153,7 +14221,7 @@ https://api.example.com/v1
   LANGS_FIELD.courses = [
     C("CS50x — مقدمة علوم الحاسب", "Harvard", "https://cs50.harvard.edu/x/", "مجاني", true, "منهج كامل بيعدّي على C و Python و SQL و JavaScript، وبينتهي بمشروع. أقوى بداية عامة."),
     C("CS50P — مقدمة البرمجة بـ Python", "Harvard", "https://cs50.harvard.edu/python/", "مجاني", true, "نسخة مركزة على Python لوحدها، بنفس أسلوب CS50."),
-    C("شهادات freeCodeCamp", "freeCodeCamp", "https://www.freecodecamp.org/", "مجاني", true, "مسارات JavaScript و Python و SQL ومشاريع، وكل مسار فيه شهادة مجانية."),
+    C("شهادات freeCodeCamp", "freeCodeCamp", "https://www.freecodecamp.org/learn", "مجاني", true, "مسارات JavaScript و Python و SQL ومشاريع، وكل مسار فيه شهادة مجانية."),
     C("Exercism — تمارين في ٧٠ لغة", "Exercism", "https://exercism.org/", "مجاني", false, "تمارين بمراجعة بشرية لكل لغة، وممتازة عشان تنقل مهارتك من لغة للتانية."),
     C("The Odin Project", "The Odin Project", "https://www.theodinproject.com/", "مجاني", false, "مسار ويب بمشاريع حقيقية من أول يوم، بيعتمد على JavaScript."),
     C("MDN — تعلّم الويب", "Mozilla", "https://developer.mozilla.org/en-US/docs/Learn", "مجاني", false, "المرجع الرسمي لـ HTML و CSS و JavaScript، ومحدّث باستمرار."),
@@ -14161,7 +14229,7 @@ https://api.example.com/v1
     C("Python for Everybody", "University of Michigan", "https://www.py4e.com/", "مجاني", false, "كورس Python كامل بفيديوهات وكتاب وتمارين، مناسب من الصفر."),
     C("Kotlin Koans", "JetBrains", "https://play.kotlinlang.org/koans/overview", "مجاني", false, "تمارين تفاعلية في المتصفح تخلّص بيها أساسيات Kotlin."),
     C("Rustlings", "Rust Team", "https://github.com/rust-lang/rustlings", "مجاني", false, "تمارين صغيرة بتتصلح بالترتيب مع كتاب Rust — أفضل طريقة تثبّت اللغة."),
-    C("مهارة-تك — مسارات ITI", "معهد تكنولوجيا المعلومات (ITI)", "https://maharatech.gov.eg/", "مجاني", true, "منصة وزارة الاتصالات المصرية: مسارات برمجة وأمن و AI بالعربي، بشهادة إتمام."),
+    C("مهارة-تك — مسارات ITI", "معهد تكنولوجيا المعلومات (ITI)", "https://maharatech.gov.eg/course/index.php", "مجاني", true, "منصة وزارة الاتصالات المصرية: مسارات برمجة وأمن و AI بالعربي، بشهادة إتمام."),
     C("Elzero Web School — كورسات عربي", "أسامة الزيرو", "https://www.youtube.com/@ElzeroWebSchool", "مجاني", false, "أشهر قناة عربية لتعليم الويب: JavaScript و PHP و MySQL و Linux، بشرح مرتب من الصفر."),
   ];
   LANGS_FIELD.books = [
@@ -14493,7 +14561,7 @@ https://api.example.com/v1
       B('Financial Analysis using Excel', 'غير محدد (مستند مجاني)', '', 'تحليل مالي على Excel: القوائم المالية والنسب والتوقّعات، يفيدك لو دخلت شغل محاسبة أو تحليل شركات.', true),
       B('Learning SQL', 'Alan Beaulieu', 'https://www.oreilly.com/library/view/learning-sql-3rd/9781492057604/', 'SQL من الصفر لحد joins و subqueries نضيفة، وده الأساس اللي أي شغل داتا بيقف عليه.', false),
       B('Data Analysis Expressions (DAX) Reference', 'Microsoft', 'https://learn.microsoft.com/en-us/dax/', 'مرجع دوال DAX الرسمي، تفتحه وقت ما تحتاج دالة في Power BI مش تقراه من أوله.', true),
-      B('SQL For Dummies', 'Allen G. Taylor', 'https://www.wiley.com/en-gb/SQL+For+Dummies%2C+7th+Edition-p-9780470557419', 'شرح SQL بأسلوب مبسط مع تمارين، بديل أخف من Learning SQL لو حسّيت إن الأخير تقيل عليك في البداية.', false),
+      B('SQL For Dummies', 'Allen G. Taylor', 'https://www.wiley.com/en-us/sql-for-dummies-9th-edition-p-9781119527091', 'شرح SQL بأسلوب مبسط مع تمارين، بديل أخف من Learning SQL لو حسّيت إن الأخير تقيل عليك في البداية.', false),
       B('Data Analysis and Decision Making with Microsoft Excel', 'S. Christian Albright, Wayne L. Winston & Christopher Zappe', 'https://faculty.cengage.com/works/9781133629603', 'مش تعليم دوال، ده تعليم قرار: إزاي تحط نموذج وتحلل سيناريوهات وتختار، وهو الأساس النظري اللي Power Query و Power BI بيخدموه.', false),
       B('Excel 2016 Formulas and Functions', 'Paul McFedries', 'https://paulmcfedries.com/books/excel-2016-formulas-and-functions/', 'أعمق من أي كتاب Excel تاني عندك في الدوال: يخليك تبني معادلات مركبة بدل ما تلف حولها بخطوات زيادة.', false)
     ],
@@ -14539,7 +14607,7 @@ https://api.example.com/v1
       { name: 'خمسات — سوق الخدمات العربي', provider: 'Hsoub', url: 'https://khamsat.com/', price: 'مجاني', cert: false, note: 'منصة الخدمات الصغيرة الأشهر عربيًا: ابدأ بخدمة واحدة بسعر ثابت واجمع تقييمات.', group: 'مجاني' },
       { name: 'مستقل — منصة المشاريع العربية', provider: 'Hsoub', url: 'https://mostaql.com/', price: 'مجاني', cert: false, note: 'منصة المشاريع بالمزايدة: عقود أكبر وميزانيات أعلى من خمسات.', group: 'مجاني' },
       { name: 'مدونة مستقل', provider: 'Hsoub', url: 'https://blog.mostaql.com/', price: 'مجاني', cert: false, note: 'مقالات عملية في العمل الحر: التسعير، العروض، إدارة العميل، والتسويق.', group: 'مجاني' },
-      { name: 'أكاديمية حسوب', provider: 'Hsoub', url: 'https://academy.hsoub.com/', price: 'مجاني جزئيًا', cert: false, note: 'دورات عربية في العمل الحر والتسويق والبرمجة، بأسعار محلية.', group: 'مجاني جزئيًا' },
+      { name: 'أكاديمية حسوب', provider: 'Hsoub', url: 'https://academy.hsoub.com/courses/', price: 'مجاني جزئيًا', cert: false, note: 'دورات عربية في العمل الحر والتسويق والبرمجة، بأسعار محلية.', group: 'مجاني جزئيًا' },
       { name: 'Freelancers Union — موارد المستقلين', provider: 'Freelancers Union', url: 'https://www.freelancersunion.org/', price: 'مجاني', cert: false, note: 'مرجع أمريكي للعقود والتسعير وحقوق المستقل — القواعد مختلفة عن مصر بس المفاهيم واحدة.', group: 'مجاني' },
       { name: 'Upwork', provider: 'Upwork', url: 'https://www.upwork.com/', price: 'مجاني', cert: false, note: 'أكبر منصة مشاريع عالمية: عقود موثقة ودفع مضمون، ومحتاج بروفايل إنجليزي قوي.', group: 'مجاني' },
       { name: 'Fiverr', provider: 'Fiverr', url: 'https://www.fiverr.com/', price: 'مجاني', cert: false, note: 'بيع خدمة جاهزة بباقات وسعر ثابت — أسرع بداية للعميل الأجنبي.', group: 'مجاني' },
@@ -20717,7 +20785,7 @@ window.VOLTHUB_DATA.quickRefs = {
       'الترتيب اللي بيفرق: تبدأ بـ Professor Messer أو Cyberspatial للأساسيات، بعدين TryHackMe للتمرين الموجه، وبعدها OverTheWire للينكس. لما تحس إنك مستعد: Hack The Box · PentesterLab للتحدي الحقيقي. LetsDefend لو هدفك الفريق الأزرق (SOC) مش الاختراق. ومتشتريش كورس مدفوع قبل ما تخلص مسار مجاني كامل — الفرق مش في المحتوى، في الالتزام.']
   ];
   var steps = items.map(function (it, si) {
-    return { title: it[0], desc: it[1], time: 'مرجع', links: it[2] || [],
+    return { title: it[0], desc: it[1], time: 'مرجع', links: (it[2] || []).map(function (p) { return { name: p[0], url: p[1] }; }),
       id: 'cyber:' + pi + ':' + si, fieldId: 'cyber', phaseTitle: T, phaseIndex: pi, order: si };
   });
   f.phases.push({
@@ -21770,7 +21838,7 @@ window.VOLTHUB_DATA.quickRefs = {
     add('business', { name: 'ITC SME Trade Academy — كورسات تصدير وتجارة', provider: 'International Trade Centre', url: 'https://learning.intracen.org/', price: 'مجاني', cert: false, note: 'منصة مركز التجارة الدولي: كورسات مجانية للكل في التصدير والتجارة الإلكترونية وريادة الأعمال، وبتُصدر شهادات للمتعلمين.', group: 'مجاني' });
     add('business', { name: 'Great Learning Academy — كورسات مجانية بشهادات', provider: 'Great Learning', url: 'https://www.mygreatlearning.com/academy', price: 'مجاني · شهادة', cert: true, note: 'كورسات قصيرة مجانية في الذكاء الاصطناعي وتحليل البيانات والتسويق الرقمي، وكل كورس مجاني بيطلع بشهادة إتمام مجانية.', group: 'مجاني · شهادة' });
     add('student', { name: 'OpenLearn — كورسات جامعة Open University', provider: 'The Open University', url: 'https://www.open.edu/openlearn/', price: 'مجاني', cert: 'وسام', note: 'كل حاجة على OpenLearn مجانية: كورسات في مواد كتير، وأغلبها بيطلع ببادج رقمي أو إفادة مشاركة مجانية.', group: 'مجاني' });
-    add('student', { name: 'Saylor Academy — كورسات جامعية بدون رسوم', provider: 'Saylor Academy', url: 'https://www.saylor.org/', price: 'مجاني', cert: false, note: 'كورسات جامعية مجانية بالكامل وبتذاكرها في وقتك من غير رسوم دراسية — بتفيدك لو عايز تبني أساس أكاديمي في موضوع مش في منهجك.', group: 'مجاني' });
+    add('student', { name: 'Saylor Academy — كورسات جامعية بدون رسوم', provider: 'Saylor Academy', url: 'https://learn.saylor.org/', price: 'مجاني', cert: false, note: 'كورسات جامعية مجانية بالكامل وبتذاكرها في وقتك من غير رسوم دراسية — بتفيدك لو عايز تبني أساس أكاديمي في موضوع مش في منهجك.', group: 'مجاني' });
     add('student', { name: 'GitHub Student Developer Pack', provider: 'GitHub Education', url: 'https://education.github.com/pack', price: 'مجاني', cert: false, note: 'باقة أدوات وخطط مدفوعة من شركات كتير بتتحول مجانية للطلبة، بشرط إثبات إنك طالب (بريد جامعي أو إثبات تسجيل).', group: 'مجاني' });
     add('student', { name: 'JetBrains Student Pack — أدوات JetBrains مجانًا للطلبة', provider: 'JetBrains', url: 'https://www.jetbrains.com/academy/student-pack/', price: 'مجاني', cert: false, note: 'تراخيص مجانية للطلبة على IntelliJ · PyCharm · WebStorm وغيرهم، بتتفعّل بالبريد الجامعي أو إثبات تسجيل.', group: 'مجاني' });
     add('student', { name: 'Azure for Students — رصيد وخدمات مجانية للطلبة', provider: 'Microsoft', url: 'https://azure.microsoft.com/en-us/free/students', price: 'مجاني', cert: false, note: 'رصيد مجاني في Azure وخدمات مجانية دايمة، بيتفعّل ببريد الجامعة — مفيد لو عايز تستضيف مشروع أو تجرب خدمات سحابية.', group: 'مجاني' });
@@ -21786,7 +21854,7 @@ window.VOLTHUB_DATA.quickRefs = {
     add('uiux', { name: 'Figma for Education — أدوات Figma مجانًا للطلبة', provider: 'Figma', url: 'https://www.figma.com/education/', price: 'مجاني', cert: false, note: 'الطلبة والمدرسين الموثّقين بياخدوا أدوات Figma كاملة مجانًا، ومعاها FigJam للسبورة الجماعية — نفس الأدوات اللي بتشتغل بيها الشركات.', group: 'مجاني' });
     add('uiux', { name: 'Excalidraw — سبورة رسم سريعة', provider: 'Excalidraw', url: 'https://excalidraw.com/', price: 'مجاني', cert: false, note: 'سبورة أونلاين للرسم والشرح، من غير تسجيل ولا تحميل — أسرع طريقة ترسم فكرة أو workflow وتشاركها بلينك.', group: 'أدوات' });
     add('freelance', { name: 'Forage — محاكاة شغل من شركات حقيقية', provider: 'Forage', url: 'https://www.theforage.com/', price: 'مجاني', cert: false, note: 'محاكاة لمهام شغل حقيقية (مالية، تحليل بيانات، تسويق…) من شركات كبيرة، مجانية ١٠٠٪ وبمجهودك وفي وقتك، وفيه حاجة بتعرضها في الآخر.', group: 'مجاني' });
-    add('programming', { name: 'Visual Studio Code — محرر الكود', provider: 'Microsoft', url: 'https://code.visualstudio.com/', price: 'مجاني', cert: false, note: 'محرر الكود الأكتر استخدامًا: إضافات لكل لغة، وتيرمنال مدمج، وديبج — مجاني على ويندوز وماك ولينكس.', group: 'أدوات' });
+    add('programming', { name: 'Visual Studio Code — محرر الكود', provider: 'Microsoft', url: 'https://code.visualstudio.com/docs', price: 'مجاني', cert: false, note: 'محرر الكود الأكتر استخدامًا: إضافات لكل لغة، وتيرمنال مدمج، وديبج — مجاني على ويندوز وماك ولينكس.', group: 'أدوات' });
     add('office', { name: 'LibreOffice — حزمة أوفيس مجانية', provider: 'The Document Foundation', url: 'https://www.libreoffice.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'بديل مجاني ومفتوح المصدر لـ Word · Excel · PowerPoint: Writer · Calc · Impress، بيفتح ملفات الأوفيس وبيصدّر PDF.', group: 'أدوات مفتوحة المصدر' });
     add('office', { name: '7-Zip — ضغط وفك الملفات', provider: '7-Zip', url: 'https://www.7-zip.org/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج ضغط مجاني ومفتوح المصدر بيدعم ZIP و7z وفك RAR، وبيشتغل على ويندوز — بديل خفيف للبرامج المدفوعة.', group: 'أدوات مفتوحة المصدر' });
     add('office', { name: 'ShareX — تصوير الشاشة والتسجيل', provider: 'ShareX', url: 'https://getsharex.com/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج ويندوز مجاني ومفتوح المصدر لتصوير الشاشة وتسجيلها ورفع الملفات — بيغطي أغلب اللي محتاجه في شرح أو تسليم شغل.', group: 'أدوات مفتوحة المصدر' });
@@ -21819,12 +21887,12 @@ window.VOLTHUB_DATA.quickRefs = {
     add('music', { name: 'Freesound — مكتبة أصوات مجانية', provider: 'Freesound', url: 'https://freesound.org/', price: 'مجاني', cert: false, note: 'مكتبة تعاونية فيها أكتر من ٧٤٥ ألف صوت ومؤثر مجاني بتراخيص مفتوحة — بتنفع في المونتاج وصناعة الموسيقى.', group: 'أدوات' });
     add('music', { name: 'BandLab — استوديو موسيقى مجاني في المتصفح', provider: 'BandLab', url: 'https://www.bandlab.com/', price: 'مجاني', cert: false, note: 'استوديو كامل في المتصفح: تسجيل وميكساج وتعاون على المشاريع، مع مكتبة لووبات ومؤثرات — الاستوديو مجاني ١٠٠٪.', group: 'أدوات' });
     add('music', { name: 'Waveform Free — DAW مجاني بدون حدود', provider: 'Tracktion', url: 'https://www.tracktion.com/products/waveform-free', price: 'مجاني', cert: false, note: 'برنامج تسجيل وميكساج مجاني بالكامل على ويندوز وماك ولينكس، من غير حد لعدد المسارات ولا فترة تجربة.', group: 'أدوات' });
-    add('data', { name: 'Neo4j GraphAcademy — كورسات قواعد البيانات الرسومية', provider: 'Neo4j', url: 'https://graphacademy.neo4j.com/', price: 'مجاني · شهادة', cert: true, note: 'منصة Neo4j الرسمية: كورسات self-paced مجانية ١٠٠٪ في Cypher وقواعد البيانات الرسومية، وكل كورس بيطلع بشهادة إتمام مجانية.', group: 'مجاني · شهادة' });
-    add('devops', { name: 'Datadog Learning Center — كورسات مراقبة الأنظمة', provider: 'Datadog', url: 'https://learn.datadoghq.com/', price: 'مجاني', cert: false, note: 'كورسات مجانية على منصة تدريب تفاعلية في المراقبة واللوجات والتتبع الموزع، وفيها مسارات تحضير لامتحانات شهادات Datadog.', group: 'مجاني' });
+    add('data', { name: 'Neo4j GraphAcademy — كورسات قواعد البيانات الرسومية', provider: 'Neo4j', url: 'https://graphacademy.neo4j.com/courses', price: 'مجاني · شهادة', cert: true, note: 'منصة Neo4j الرسمية: كورسات self-paced مجانية ١٠٠٪ في Cypher وقواعد البيانات الرسومية، وكل كورس بيطلع بشهادة إتمام مجانية.', group: 'مجاني · شهادة' });
+    add('devops', { name: 'Datadog Learning Center — كورسات مراقبة الأنظمة', provider: 'Datadog', url: 'https://learn.datadoghq.com/collections', price: 'مجاني', cert: false, note: 'كورسات مجانية على منصة تدريب تفاعلية في المراقبة واللوجات والتتبع الموزع، وفيها مسارات تحضير لامتحانات شهادات Datadog.', group: 'مجاني' });
     add('photoedit', { name: 'Paint.NET — تحرير صور على ويندوز', provider: 'Paint.NET', url: 'https://www.getpaint.net/', price: 'مجاني', cert: false, note: 'محرر صور مجاني لويندوز: طبقات وأدوات تحديد ومؤثرات، أخف من Photoshop وبيكفي لتحرير الصور والتصاميم البسيطة.', group: 'أدوات' });
     add('photoedit', { name: 'RawTherapee — معالجة صور RAW', provider: 'RawTherapee', url: 'https://www.rawtherapee.com/', price: 'مجاني · مفتوح المصدر', cert: false, note: 'برنامج مجاني ومفتوح المصدر لمعالجة ملفات RAW من الكاميرات، بديل لبرامج المعالجة المدفوعة.', group: 'أدوات مفتوحة المصدر' });
     add('farmer', { name: 'FAO elearning Academy — كورسات بشهادات مجانية', provider: 'Food and Agriculture Organization', url: 'https://elearning.fao.org/', price: 'مجاني · شهادة', cert: false, note: 'أكاديمية منظمة الأغذية والزراعة: كورسات إلكترونية مجانية بلغات متعددة، منها العربي، بشهادات مجانية في الأمن الغذائي والزراعة وسلاسل الإمداد.', group: 'مجاني' });
-    add('eng-env', { name: 'UN CC:Learn — تعلّم تغيّر المناخ', provider: 'UN CC:Learn', url: 'https://www.unccelearn.org/', price: 'مجاني · شهادة مدفوعة', cert: false, note: 'كورسات مجانية في تغيّر المناخ والاستدامة من منظومة الأمم المتحدة. الكورس مجاني، لكن الشهادة المعتمدة اختيارية ومدفوعة (١٠-٣٠ دولار حسب الكورس).', group: 'مجاني' });
+    add('eng-env', { name: 'UN CC:Learn — تعلّم تغيّر المناخ', provider: 'UN CC:Learn', url: 'https://unccelearn.org/courses/', price: 'مجاني · شهادة مدفوعة', cert: false, note: 'كورسات مجانية في تغيّر المناخ والاستدامة من منظومة الأمم المتحدة. الكورس مجاني، لكن الشهادة المعتمدة اختيارية ومدفوعة (١٠-٣٠ دولار حسب الكورس).', group: 'مجاني' });
     addBook('music', { title: 'Open Music Theory', author: 'Mark Gotham وآخرون · Virginia Tech Open Publishing', url: 'https://viva.pressbooks.pub/openmusictheory/', note: 'كتاب مرجعي مفتوح في نظريات الموسيقى: الأساسيات والهارموني والشكل والتوزيع، ومكتوب صريح إنه مجاني للأبد.', free: true });
   })();
 })();
@@ -25089,7 +25157,7 @@ window.VOLTHUB_DATA.library = {
   {
    "name": "ÖSD-Zertifikat",
    "provider": "ÖSD",
-   "url": "https://www.osd.at/",
+   "url": "https://osd.at/oesd-pruefungen/",
    "price": "مدفوع (رسوم امتحان)",
    "cert": true,
    "note": "شهادة نمساوية معتمدة على نفس الإطار الأوروبي CEFR.",
@@ -25235,7 +25303,7 @@ window.VOLTHUB_DATA.library = {
   {
    "name": "PJPT — Practical Junior Penetration Tester",
    "provider": "TCM Security",
-   "url": "https://certifications.tcm-sec.com/",
+   "url": "https://certifications.tcm-sec.com/pjpt/",
    "price": "مدفوع (امتحان عملي)",
    "cert": true,
    "note": "شهادة عملية أرخص وأسرع من CPTS، مناسبة كأول شهادة.",
@@ -28460,7 +28528,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "AWS Skill Builder — Cloud Practitioner Essentials",
     "provider": "AWS",
-    "url": "https://skillbuilder.aws/",
+    "url": "https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials/",
     "price": "مجاني",
     "cert": false,
     "note": "الكورس الرسمي المجاني من AWS على أساسيات السحابة والخدمات — نفس مستوى محتوى الامتحان. أفضل نقطة بداية، والجزء التفاعلي منه مدفوع.",
@@ -28534,7 +28602,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "AWS Certified Cloud Practitioner Study Guide (CLF-C02)",
     "author": "Ben Piper & David Clinton — Sybex",
-    "url": "https://www.wiley.com/en-us/AWS+Certified+Cloud+Practitioner+Study+Guide%3A+Foundational+%28CLF-C02%29+Exam-p-9781394219520",
+    "url": "https://www.wiley.com/en-us/AWS+Certified+Cloud+Practitioner+Study+Guide+With+500+Practice+Test+Questions%3A+Foundational+(CLF-C02)+Exam%2C+2nd+Edition-p-9781394235636",
     "note": "الكتاب اللي بيغطي أهداف الامتحان نقطة نقطة، وفيه أسئلة تدريب في آخر كل فصل. مدفوع.",
     "free": false
    },
@@ -28674,7 +28742,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Atlassian — Writing test cases",
-        "url": "https://www.atlassian.com/software/jira/testing/test-case"
+        "url": "https://www.atlassian.com/devops/testing-tutorials/jira-xray-integration-manage-test-cases"
        }
       ],
       "id": "qa:0:1",
@@ -28851,7 +28919,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "ISTQB — Syllabus downloads",
-        "url": "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/ctfl-syllabus"
+        "url": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
        }
       ],
       "id": "qa:3:1",
@@ -29017,7 +29085,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "The Art of Software Testing",
     "author": "Glenford Myers",
-    "url": "https://www.wiley.com/en-us/The+Art+of+Software+Testing%2C+3rd+Edition-p-9781118031964",
+    "url": "https://www.wiley.com/en-us/The+Art+of+Software+Testing%2C+3rd+Edition-p-9781119202486",
     "note": "الكلاسيكي في تصميم الحالات وأساليب الاختبار — لسه بيتقري لحد اليوم. مدفوع.",
     "free": false
    },
@@ -29324,7 +29392,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "مصلحة الضرائب — الخدمات",
-        "url": "https://www.eta.gov.eg/ar/services"
+        "url": "https://www.eta.gov.eg/"
        }
       ],
       "id": "accounting:3:2",
@@ -29440,7 +29508,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "منصة إدراك — المحاسبة",
     "provider": "إدراك",
-    "url": "https://www.edraak.org/",
+    "url": "https://www.edraak.org/explore/",
     "price": "مجاني",
     "cert": true,
     "note": "كورسات عربية مجانية في أساسيات المحاسبة بشهادة إتمام.",
@@ -29458,7 +29526,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "Accounting Made Simple",
     "author": "Mike Piper",
-    "url": "https://obliviousinvestor.com/accounting-made-simple/",
+    "url": "https://obliviousinvestor.com/category/accounting/",
     "note": "شرح مختصر لأساسيات القيد والقوائم في ساعات — مناسب لغير المتخصص. مدفوع.",
     "free": false
    },
@@ -29572,7 +29640,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "ProjectManager — Project life cycle",
-        "url": "https://www.projectmanager.com/blog/project-life-cycle"
+        "url": "https://www.projectmanager.com/blog/project-management-phases"
        }
       ],
       "id": "pm:0:1",
@@ -29631,7 +29699,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Microsoft — Project scheduling basics",
-        "url": "https://support.microsoft.com/en-us/office/project-management-quick-start-6c1f9a5e-3f8e-4f2a-9d3b-1b1b0c3c7a0f"
+        "url": "https://support.microsoft.com/en-us/project/how-project-schedules-tasks-behind-the-scenes"
        }
       ],
       "id": "pm:1:1",
@@ -29706,7 +29774,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Atlassian — Status reports",
-        "url": "https://www.atlassian.com/software/confluence/templates/status-report"
+        "url": "https://www.atlassian.com/software/confluence/templates/project-status"
        }
       ],
       "id": "pm:2:2",
@@ -30329,7 +30397,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "OSHA Electrical Safety — Handbook",
     "author": "OSHA (مجاني)",
-    "url": "https://www.osha.gov/sites/default/files/publications/3078.pdf",
+    "url": "https://www.osha.gov/publications/bytopic/electrical",
     "note": "دليل السلامة الكهربائية الرسمي المجاني — أهم مستند في المسار.",
     "free": true
    }
@@ -30420,7 +30488,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "HubSpot — Sales vs marketing",
-        "url": "https://blog.hubspot.com/sales/sales-vs-marketing"
+        "url": "https://blog.hubspot.com/sales/sales-and-marketing"
        }
       ],
       "id": "sales:0:0",
@@ -30452,7 +30520,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "HubSpot — Ideal customer profile",
-        "url": "https://blog.hubspot.com/sales/ideal-customer-profile-framework"
+        "url": "https://blog.hubspot.com/customers/ideal-customer-profiles-and-buyer-personas-are-they-different"
        }
       ],
       "id": "sales:0:2",
@@ -30479,7 +30547,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "HubSpot — Discovery questions",
-        "url": "https://blog.hubspot.com/sales/discovery-questions"
+        "url": "https://blog.hubspot.com/sales/discovery-call-questions"
        }
       ],
       "id": "sales:1:0",
@@ -30538,7 +30606,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "HubSpot — Handling objections",
-        "url": "https://blog.hubspot.com/sales/handling-objections"
+        "url": "https://blog.hubspot.com/sales/handling-common-sales-objections"
        }
       ],
       "id": "sales:2:0",
@@ -30554,7 +30622,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "HubSpot — Closing techniques",
-        "url": "https://blog.hubspot.com/sales/closing-techniques"
+        "url": "https://blog.hubspot.com/sales/sales-closing-techniques-and-why-they-work"
        }
       ],
       "id": "sales:2:1",
@@ -30570,7 +30638,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "HubSpot — Sales qualification",
-        "url": "https://blog.hubspot.com/sales/sales-qualification"
+        "url": "https://blog.hubspot.com/sales/ultimate-guide-to-sales-qualification"
        }
       ],
       "id": "sales:2:2",
@@ -30597,7 +30665,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Zendesk — Customer service metrics",
-        "url": "https://www.zendesk.com/blog/customer-service-metrics/"
+        "url": "https://www.zendesk.com/blog/customer-service/satisfaction/customer-service-metrics-matter/"
        }
       ],
       "id": "sales:3:0",
@@ -30613,7 +30681,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Zendesk — Angry customers",
-        "url": "https://www.zendesk.com/blog/dealing-with-angry-customers/"
+        "url": "https://www.zendesk.com/blog/customer-service/support/difficult-customers-types-strategies/"
        }
       ],
       "id": "sales:3:1",
@@ -30688,7 +30756,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Zendesk — Call center metrics",
-        "url": "https://www.zendesk.com/blog/call-center-metrics/"
+        "url": "https://www.zendesk.com/blog/ccaas/call-center/ultimate-guide-call-centers/call-center-metrics/"
        }
       ],
       "id": "sales:4:2",
@@ -30884,7 +30952,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Reforge — Product blog",
-        "url": "https://www.reforge.com/blog"
+        "url": "https://www.reforge.com/"
        }
       ],
       "id": "product:0:2",
@@ -30970,7 +31038,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Atlassian — Product vision",
-        "url": "https://www.atlassian.com/agile/product-management/product-vision"
+        "url": "https://www.atlassian.com/agile/product-management"
        }
       ],
       "id": "product:2:0",
@@ -31045,7 +31113,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Mixpanel — Retention",
-        "url": "https://mixpanel.com/blog/retention-analysis/"
+        "url": "https://docs.mixpanel.com/docs/reports/retention"
        }
       ],
       "id": "product:3:1",
@@ -31573,7 +31641,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Introduction to the Internet of Things",
     "provider": "Coursera — Cisco",
-    "url": "https://www.coursera.org/learn/internet-of-things",
+    "url": "https://www.coursera.org/learn/iot",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "مدخل منظم للمجال من سيسكو: معمارية وأجهزة وشبكات.",
@@ -31908,7 +31976,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "OpenStax — Statistics",
-        "url": "https://openstax.org/books/introduction-psychology/pages/2-introduction"
+        "url": "https://openstax.org/books/psychology-2e/pages/2-introduction"
        }
       ],
       "id": "psychology:3:1",
@@ -31951,7 +32019,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "نقابة الأخصائيين الاجتماعيين والنفسيين",
-        "url": "https://www.egyptpsychology.com/"
+        "url": "https://www.ranm.ngo/"
        }
       ],
       "id": "psychology:4:0",
@@ -32163,7 +32231,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "OpenStax — College Physics",
-        "url": "https://openstax.org/books/college-physics-2e/pages/4-introduction-to-dynamics"
+        "url": "https://openstax.org/books/college-physics-2e/pages/4-introduction-to-dynamics-newtons-laws-of-motion"
        }
       ],
       "id": "science:0:1",
@@ -32238,7 +32306,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "OpenStax — Stoichiometry",
-        "url": "https://openstax.org/books/chemistry-2e/pages/4-introduction-to-stoichiometry-of-chemical-reactions"
+        "url": "https://openstax.org/books/chemistry-2e/pages/4-introduction"
        }
       ],
       "id": "science:1:2",
@@ -32281,7 +32349,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "OpenStax — Biology 2e",
-        "url": "https://openstax.org/books/biology-2e/pages/12-introduction-to-mendelian-genetics"
+        "url": "https://openstax.org/books/biology-2e/pages/12-introduction"
        }
       ],
       "id": "science:2:1",
@@ -32297,7 +32365,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "OpenStax — Cellular respiration",
-        "url": "https://openstax.org/books/biology-2e/pages/7-introduction-to-cellular-respiration"
+        "url": "https://openstax.org/books/biology-2e/pages/7-introduction"
        }
       ],
       "id": "science:2:2",
@@ -32445,7 +32513,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "OpenStax — College Physics 2e",
     "provider": "OpenStax",
-    "url": "https://openstax.org/books/college-physics-2e/pages/1-introduction",
+    "url": "https://openstax.org/details/books/college-physics-2e",
     "price": "مجاني",
     "cert": false,
     "note": "كتاب جامعي كامل مجاني في الفيزياء بأمثلة محلولة.",
@@ -32474,7 +32542,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "College Physics 2e",
     "author": "OpenStax",
-    "url": "https://openstax.org/books/college-physics-2e/pages/1-introduction",
+    "url": "https://openstax.org/details/books/college-physics-2e",
     "note": "مرجع كامل مجاني بأمثلة محلولة — يكفي عن أي كتاب مدفوع في البداية.",
     "free": true
    },
@@ -32654,7 +32722,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "DAAD — Motivation letter",
-        "url": "https://www.daad.de/en/studying-in-germany/application/motivation-letter/"
+        "url": "https://www2.daad.de/medien/deutschland/stipendien/formulare/advice-for-motivation-letter.pdf"
        }
       ],
       "id": "admissions:1:1",
@@ -32872,7 +32940,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "How to Write a Thesis",
     "provider": "Coursera — UC Irvine",
-    "url": "https://www.coursera.org/learn/how-to-write-a-thesis",
+    "url": "https://www.coursera.org/learn/plan-and-write-your-research-project",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "منهج كامل للبحث والكتابة الأكاديمية بشهادة.",
@@ -32917,7 +32985,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "The Craft of Research",
     "author": "Wayne Booth et al.",
-    "url": "https://press.uchicago.edu/ucp/books/book/chicago/C/bo22787185.html",
+    "url": "https://press.uchicago.edu/ucp/books/book/chicago/C/bo215874008.html",
     "note": "المرجع الكلاسيكي في منهجية البحث — مدفوع.",
     "free": false
    },
@@ -33047,7 +33115,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "BambooHR — Employee lifecycle",
-        "url": "https://www.bamboohr.com/resources/hr-glossary/employee-lifecycle"
+        "url": "https://www.bamboohr.com/resources/hr-glossary/"
        }
       ],
       "id": "hr:0:2",
@@ -33106,7 +33174,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Indeed — Reference checks",
-        "url": "https://www.indeed.com/hire/c/info/reference-checks"
+        "url": "https://www.indeed.com/hire/c/info/check-candidate-references"
        }
       ],
       "id": "hr:1:2",
@@ -33304,7 +33372,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "HRCI — Human Resource Management",
     "provider": "Coursera — HRCI",
-    "url": "https://www.coursera.org/professional-certificates/hrci-human-resource-management",
+    "url": "https://www.coursera.org/professional-certificates/hrci-human-resources-professional",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "شهادة مهنية من HRCI عبر Coursera — الأقرب لمتطلبات السوق.",
@@ -33568,7 +33636,7 @@ window.VOLTHUB_DATA.library = {
        },
        {
         "name": "memoQ — Academy",
-        "url": "https://www.memoq.com/academy"
+        "url": "https://academy.memoq.com/collections/free-courses"
        }
       ],
       "id": "translation:2:0",
@@ -33643,7 +33711,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Interpreter Training Resources",
-        "url": "https://interpreters.training/"
+        "url": "https://interpretertrainingresources.eu/studying/finding-practice-material/"
        }
       ],
       "id": "translation:3:1",
@@ -33739,7 +33807,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Translation and Interpretation",
     "provider": "Coursera — University of Geneva",
-    "url": "https://www.coursera.org/learn/translation",
+    "url": "https://www.coursera.org/learn/translation-in-practice",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "مدخل أكاديمي للترجمة من جامعة جنيف بشهادة.",
@@ -33748,7 +33816,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "memoQ Academy",
     "provider": "memoQ",
-    "url": "https://www.memoq.com/academy",
+    "url": "https://academy.memoq.com/collections/free-courses",
     "price": "مجاني/مدفوع",
     "cert": true,
     "note": "تدريب رسمي على أداة CAT الأشهر — فيديوهات مجانية وشهادات مدفوعة.",
@@ -33777,14 +33845,14 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "In Other Words",
     "author": "Mona Baker",
-    "url": "https://www.routledge.com/In-Other-Words-A-Coursebook-on-Translation/Baker/p/book/9781138012887",
+    "url": "https://www.routledge.com/In-Other-Words-A-Coursebook-on-Translation/Baker-Jones/p/book/9781032569413",
     "note": "أشهر كتاب تدريبي في الترجمة — تمارين ومواقف حقيقية. مدفوع.",
     "free": false
    },
    {
     "title": "Introducing Translation Studies",
     "author": "Jeremy Munday",
-    "url": "https://www.routledge.com/Introducing-Translation-Studies-Theories-and-Applications/Munday/p/book/9781138915510",
+    "url": "https://www.routledge.com/Introducing-Translation-Studies-Theories-and-Applications/Munday-RamosPinto-Blakesley/p/book/9781032516561",
     "note": "نظريات الترجمة بشرح واضح — للمعمّقين. مدفوع.",
     "free": false
    },
@@ -33898,7 +33966,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Shopify — Selling channels",
-        "url": "https://www.shopify.com/blog/sales-channels"
+        "url": "https://www.shopify.com/blog/sales-channel"
        }
       ],
       "id": "ecommerce:0:1",
@@ -34095,7 +34163,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Zendesk — Ecommerce support",
-        "url": "https://www.zendesk.com/blog/ecommerce-customer-service/"
+        "url": "https://www.zendesk.com/service/ticketing-system/ecommerce-customer-service/"
        }
       ],
       "id": "ecommerce:3:2",
@@ -34175,7 +34243,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Shopify Learn",
     "provider": "Shopify",
-    "url": "https://learn.shopify.com/",
+    "url": "https://help.shopify.com/en/manual",
     "price": "مجاني",
     "cert": false,
     "note": "كورسات رسمية مجانية في بناء المتجر والتسويق.",
@@ -34350,7 +34418,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "PVWatts Calculator",
-        "url": "https://pvwatts.nrel.gov/"
+        "url": "https://pvwatts.nlr.gov/"
        }
       ],
       "id": "solar:0:2",
@@ -34377,7 +34445,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Energy.gov — Estimating loads",
-        "url": "https://www.energy.gov/energysaver/estimating-appliance-and-home-electronic-energy-use"
+        "url": "https://alaskarenewableenergy.org/library/appliance-energy-calculator/"
        }
       ],
       "id": "solar:1:0",
@@ -34393,7 +34461,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "PVWatts — Sizing",
-        "url": "https://pvwatts.nrel.gov/"
+        "url": "https://pvwatts.nlr.gov/"
        }
       ],
       "id": "solar:1:1",
@@ -34409,7 +34477,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "NREL — System advisor",
-        "url": "https://sam.nrel.gov/"
+        "url": "https://sam.nlr.gov/"
        }
       ],
       "id": "solar:1:2",
@@ -34452,7 +34520,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "Energy.gov — Inverters",
-        "url": "https://www.energy.gov/eere/solar/solar-integration"
+        "url": "https://www.energy.gov/cmei/systems/solar-integration-inverters-and-grid-services-basics"
        }
       ],
       "id": "solar:2:1",
@@ -34495,7 +34563,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "NREL — Shading",
-        "url": "https://pvwatts.nrel.gov/"
+        "url": "https://pvwatts.nlr.gov/"
        }
       ],
       "id": "solar:3:0",
@@ -34554,7 +34622,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "NREL — Proposal basics",
-        "url": "https://www.nrel.gov/"
+        "url": "https://www.nlr.gov/"
        }
       ],
       "id": "solar:4:0",
@@ -34616,7 +34684,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "PVWatts",
     "provider": "NREL (مجاني)",
-    "url": "https://pvwatts.nrel.gov/",
+    "url": "https://pvwatts.nlr.gov/",
     "price": "مجاني",
     "cert": false,
     "note": "أداة رسمية أمريكية لحساب إنتاج أي نظام شمسي في أي موقع.",
@@ -34659,7 +34727,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "PVWatts / NREL Resources",
     "author": "NREL (مجاني)",
-    "url": "https://pvwatts.nrel.gov/",
+    "url": "https://pvwatts.nlr.gov/",
     "note": "أدوات وبيانات مجانية رسمية — أساس أي حساب.",
     "free": true
    }
@@ -34750,7 +34818,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "How a Car Works",
-        "url": "https://www.howacarworks.com/basics/how-a-car-engine-works"
+        "url": "https://www.howacarworks.com/basics/the-engine-how-power-is-created"
        }
       ],
       "id": "automech:0:0",
@@ -34900,7 +34968,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "DOE — Electric vehicles",
-        "url": "https://www.energy.gov/eere/electricvehicles"
+        "url": "https://afdc.energy.gov/vehicles/electric.html"
        }
       ],
       "id": "automech:2:2",
@@ -35039,7 +35107,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Automotive Technology",
     "provider": "Coursera — Penn State",
-    "url": "https://www.coursera.org/specializations/automotive-technology",
+    "url": "https://www.coursera.org/learn/automotive-industrial-engineering",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "تخصص في تقنية السيارات بشهادة — أساس نظري قوي.",
@@ -35066,7 +35134,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Electric Vehicle Technology",
     "provider": "Coursera — CU Boulder",
-    "url": "https://www.coursera.org/learn/electric-vehicle-technology",
+    "url": "https://www.coursera.org/learn/packt-electric-vehicle-technology-a-beginners-course-uirm9",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "مدخل للسيارات الكهربائية والبطاريات — تخصص المستقبل.",
@@ -35084,7 +35152,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "How Cars Work",
     "author": "Tom Newton",
-    "url": "https://www.howcars.work/",
+    "url": "https://www.howacarworks.com/",
     "note": "شرح مبسط بالمخططات — ممتاز للبداية. مدفوع.",
     "free": false
    },
@@ -35540,7 +35608,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Coursera — دورات الهندسة الميكانيكية والتبريد",
     "provider": "Coursera",
-    "url": "https://www.coursera.org/",
+    "url": "https://www.coursera.org/learn/designing-air-conditioning-systems-and-heat-load-calculation",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "لو عايز أساس أكاديمي في الديناميكا الحرارية وانتقال الحرارة جانب الشغل العملي، دورات الهندسة الميكانيكية هنا هي الأنسب. اختار الكورس بالاسم مش بالتصنيف.",
@@ -36007,7 +36075,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Coursera — دورات التصميم الداخلي",
     "provider": "Coursera",
-    "url": "https://www.coursera.org/",
+    "url": "https://www.coursera.org/learn/blueprint-to-brilliance-through-interior-design",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "دورات جامعية في التصميم الداخلي بمتابعة أسبوعية وشهادة. تنفع لو عايز أساس نظري منظم جانب الشغل العملي.",
@@ -36466,7 +36534,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Coursera — إدارة الضيافة",
     "provider": "Coursera",
-    "url": "https://www.coursera.org/",
+    "url": "https://www.coursera.org/specializations/hotel-management",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "دورات جامعية في إدارة الفنادق وتجربة الضيف بمتابعة أسبوعية وشهادة. مناسبة لو عايز أساس أكاديمي بالتوازي مع الشغل.",
@@ -36942,7 +37010,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Coursera — دورات تصميم الأزياء",
     "provider": "Coursera",
-    "url": "https://www.coursera.org/",
+    "url": "https://www.coursera.org/specializations/fashionasdesign",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "دورات جامعية في تصميم الأزياء والباترون بمتابعة أسبوعية. مناسبة لو عايز منهج منظم جانب التطبيق العملي.",
@@ -37400,7 +37468,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Coursera — دورات التجميل وإدارة الصالون",
     "provider": "Coursera",
-    "url": "https://www.coursera.org/",
+    "url": "https://www.coursera.org/learn/introduction-to-cosmetic-and-skin-care-science",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "دورات في إدارة الأعمال الصغيرة والتسويق — الجزء اللي بينقص أغلب الحلاقين لما يفتحوا محلهم.",
@@ -37867,7 +37935,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "OSHA — السلامة في اللحام والقطع",
     "provider": "US Department of Labor",
-    "url": "https://www.osha.gov/",
+    "url": "https://www.osha.gov/welding-cutting-brazing",
     "price": "مجاني",
     "cert": false,
     "note": "معايير السلامة الرسمية: تهوية، حماية عين، وحرائق. مرجع مجاني لازم تقراه قبل أول شغل حقيقي.",
@@ -38278,7 +38346,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "NEBOSH IGC — الشهادة الدولية",
     "provider": "NEBOSH",
-    "url": "https://www.nebosh.org.uk/",
+    "url": "https://www.nebosh.org.uk/qualifications/international-general-certificate-in-occupational-health-and-safety",
     "price": "مدفوع (دورة وامتحان)",
     "cert": true,
     "note": "أشهر شهادة سلامة في مصر والخليج. بتغطي تحديد المخاطر وتقييمها والتحكم والحوادث. الامتحان بيسأل حالات عملية مش حفظ تعريفات.",
@@ -38296,7 +38364,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "IOSH — Managing Safely",
     "provider": "IOSH",
-    "url": "https://iosh.com/",
+    "url": "https://iosh.com/qualifications-and-courses/courses/awareness-courses/managing-safely",
     "price": "مدفوع",
     "cert": true,
     "note": "شهادة موجهة للمديرين والمشرفين: إدارة المخاطر وقيادة ثقافة السلامة. أسهل من NEBOSH وبيفتح باب الشغل الإداري.",
@@ -39745,7 +39813,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Coursera — دورات طب الأسنان",
     "provider": "Coursera",
-    "url": "https://www.coursera.org/",
+    "url": "https://www.coursera.org/learn/dental-medicine-penn",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "دورات جامعية في تشريح وأساسيات الأسنان بمتابعة أسبوعية وشهادة. تنفع كتأسيس نظري جانب الكلية.",
@@ -40109,7 +40177,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Coursera — دورات التأهيل",
     "provider": "Coursera",
-    "url": "https://www.coursera.org/",
+    "url": "https://www.coursera.org/learn/physical-therapy-exercise",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "دورات في التشريح والتأهيل وإدارة الألم بشهادة. مفيدة كتأسيس منظم جانب الشغل العملي.",
@@ -40492,7 +40560,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Coursera — دورات بيطرية",
     "provider": "Coursera",
-    "url": "https://www.coursera.org/",
+    "url": "https://www.coursera.org/learn/becoming-a-veterinarian",
     "price": "مدفوع · شهادة",
     "cert": true,
     "note": "دورات في صحة الحيوان والتغذية والسلوك بشهادة. مفيدة كتأسيس جانب الكلية.",
@@ -40604,7 +40672,7 @@ window.VOLTHUB_DATA.library = {
   if (!f || !f.phases || !f.phases.length) return;
   if (!f.extras) f.extras = [];
   var e = f.extras[0] || {};
-  e.tk = (e.tk || []).concat([{ n: 'مكتبة البرومبتات الجاهزة (٦٧ برومبت) ←', u: '#/prompts' }]);
+  e.tk = (e.tk || []).concat([{ n: 'مكتبة البرومبتات العامة (٣٢ برومبت) ←', u: '#/prompts' }]);
   f.extras[0] = e;
 })();
 
@@ -46888,7 +46956,7 @@ window.VOLTHUB_DATA.library = {
      "links": [
       {
        "name": "WHO — تغذية الحامل",
-       "url": "https://www.who.int/tools/elena/interventions/antenatal-nutrition"
+       "url": "https://www.who.int/publications/i/item/9789241549912"
       }
      ]
     }
@@ -46916,7 +46984,7 @@ window.VOLTHUB_DATA.library = {
      "links": [
       {
        "name": "WHO — القيصرية",
-       "url": "https://www.who.int/news-room/fact-sheets/detail/caesarean-section"
+       "url": "https://www.who.int/teams/sexual-and-reproductive-health-and-research-(srh)/areas-of-work/maternal-and-perinatal-health/caesarean-section"
       }
      ]
     },
@@ -47007,7 +47075,7 @@ window.VOLTHUB_DATA.library = {
      "links": [
       {
        "name": "NHS — بحة الصوت",
-       "url": "https://www.nhs.uk/conditions/hoarse-voice/"
+       "url": "https://www.nhs.uk/conditions/laryngitis/"
       }
      ]
     }
@@ -47207,7 +47275,7 @@ window.VOLTHUB_DATA.library = {
      "links": [
       {
        "name": "WHO — الفرز في الطوارئ",
-       "url": "https://www.who.int/publications/i/item/9789241549791"
+       "url": "https://www.who.int/tools/triage"
       }
      ]
     },
@@ -47872,7 +47940,7 @@ window.VOLTHUB_DATA.library = {
   {
    "name": "MongoDB University",
    "provider": "MongoDB",
-   "url": "https://learn.mongodb.com/",
+   "url": "https://learn.mongodb.com/catalog",
    "price": "مجاني",
    "cert": true,
    "note": "كورسات رسمية من MongoDB بمستويات مختلفة، وفيها شهادات مجانية بعد الامتحان.",
@@ -48377,7 +48445,7 @@ window.VOLTHUB_DATA.library = {
      },
      {
       "name": "ITU — التشريعات السيبرانية",
-      "url": "https://www.itu.int/en/ITU-D/Cybersecurity/Pages/National-Cybersecurity-Strategies.aspx"
+      "url": "https://www.itu.int/en/ITU-D/Cybersecurity/Pages/cybersecurity-national-strategies.aspx"
      }
     ]
    },
@@ -48836,7 +48904,7 @@ window.VOLTHUB_DATA.library = {
     },
     {
      "name": "Microsoft — تقوية RDP",
-     "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/remote-management/remote-desktop-services-security"
+     "url": "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/overview"
     }
    ]
   },
@@ -49383,6 +49451,221 @@ window.VOLTHUB_DATA.library = {
   f.phases.push({
     title: PLAN_TITLE,
     note: 'من الأساسيات للامتحان في ٦ خطوات، والطريق الرخيص: ذاكر مجانًا الأول، واشتري فاوتشر الامتحان بس لما تحس إنك جاهز.',
+    steps: steps
+  });
+})();
+
+/* ===== مكتبة إضافات VS Code: ألحقها بعد بقية مراحل مسار البرمجة ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = D && D.fields && D.fields.find(function (field) { return field.id === 'programming'; });
+  if (!f || !f.__vscodeExtensionGroups) return;
+  f.vscodeExtensions = {
+    note: 'اختار الإضافات اللي تحتاجها فعلًا حسب شغلك. صفحة كل إضافة تفتح من الزر. MongoDB for VS Code موجود مع الخلفية وقواعد البيانات لأنه يخدم المجالين.',
+    groups: f.__vscodeExtensionGroups.map(function (group) {
+      return {
+        title: group.title,
+        items: group.items.map(function (item) {
+          return { name: item[0], id: item[1], desc: item[2], url: 'https://marketplace.visualstudio.com/items?itemName=' + item[1] };
+        })
+      };
+    })
+  };
+  delete f.__vscodeExtensionGroups;
+})();
+
+/* ===== إضافة: مرحلة «شبكة إنترنت خاصة بيك (Tailscale)» — مجال الأمن السيبراني =====
+   مبنية على فيديو دكتور ميكر «كيف تصنع شبكة إنترنت خاصة فيك؟» (youtu.be/cdUoHS7QTss).
+   بتتزاد في آخر مراحل المجال عشان معرّفات التقدم المحفوظة عند المستخدمين (cyber:pi:si)
+   ما تتزحلقش. كل اللينكات اتفتحت واتأكد منها ١٦ ديسمبر ٢٠٢٦:
+   tailscale.com (docs/install، exit-nodes، pricing، reserved-ip-addresses) و wireguard.com. */
+;(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__tailnet) return;
+  f.__tailnet = true;
+  if (!f.phases) f.phases = [];
+  var T = 'شبكة إنترنت خاصة بيك (Tailscale)';
+  if (f.phases.some(function (p) { return p && p.title === T; })) return;
+
+  var steps = [
+    {
+      title: 'الفكرة: شبكة خاصة فوق الإنترنت العام',
+      desc: 'الشبكة الخاصة مش بديل لاشتراك النت. انت بتستخدم الإنترنت الموجود كطريق، وبتعمل فوقه شبكة تانية أجهزتك انت بس اللي شايفاها.',
+      time: '١٥ دقيقة',
+      links: [
+        { name: 'Tailscale — إيه هو (الوثائق الرسمية)', url: 'https://tailscale.com/kb/1151/what-is-tailscale' },
+        { name: 'WireGuard — الموقع الرسمي', url: 'https://www.wireguard.com/' }
+      ],
+      explain: { lines: [
+        'الإنترنت اتصال فيزيائي حقيقي مش حاجة في الهوا: جهازك → الراوتر → مزود الخدمة → العالم. حتى الموبايل متصل ببرج، والبرج نفسه متوصل بالشبكة. عشان كده انت ما تقدرش تبني «إنترنت» من الصفر بدل مزود الخدمة.',
+        'اللي تقدر تعمله إنك تبني شبكة تانية فوق الإنترنت ده: كل جهاز عندك بيدخلها ببرنامج صغير بيفتح نفق مشفّر، والأجهزة تشوف بعض بعناوين داخلية كأنها على نفس السويتش — حتى لو واحد في البيت وواحد في بلد تانية.',
+        'الفرق عن الـ VPN التقليدي: الـ VPN نقطة لنقطة (جهازك بس لسيرفر)، إنما هنا كل الأجهزة في شبكة واحدة (mesh) وكل واحد يشوف التاني من غير ما يعدّي على سيرفر واحد.',
+        'أهم تصحيح للناس: ده مش بديل لاشتراك النت ولا بيخفي كل ترافيكك أوتوماتيك. الترافيك بيعدّي من الإنترنت العادي، واللي بيتغير إن أجهزتك بقى بينها خط مشفّر خاص.',
+        'تسمية الشغلة: الشبكة اللي بتعملها اسمها tailnet، ولوحة التحكم اللي بتشوف فيها أجهزتك اسمها admin console.'
+      ] }
+    },
+    {
+      title: 'Tailscale إيه بالظبط: WireGuard جوه شبكة أجهزتك',
+      desc: 'Tailscale مش بروتوكول تشفير جديد. هو طبقة بتنظّم مين بيتكلم مع مين، والبروتوكول اللي بيشفّر الترافيك هو WireGuard.',
+      time: '٢٠ دقيقة',
+      links: [
+        { name: 'Tailscale — What is Tailscale', url: 'https://tailscale.com/kb/1151/what-is-tailscale' },
+        { name: 'Tailscale على GitHub (مكتوب بـ Go)', url: 'https://github.com/tailscale/tailscale' },
+        { name: 'WireGuard — البروتوكول', url: 'https://www.wireguard.com/' }
+      ],
+      explain: { lines: [
+        'WireGuard بروتوكول نفق حديث: كود صغير، سريع، وتشفيره ChaCha20-Poly1305 بمفاتيح ٢٥٦ بت. الشرح في الفيديو بيقول نفس الكلام: كسر التشفير ده محتاج قوة حسابية مالهاش معنى عملي.',
+        'اللي Tailscale بيضيفه فوق WireGuard: توزيع المفاتيح بين أجهزتك، واختراق الـ NAT عشان جهازين ورا راوترين مختلفين يوصلوا لبعض من غير فتح بورت ولا IP عام.',
+        'كل جهاز بياخد عنوان من نطاق 100.64.0.0/10 (نطاق CGNAT في RFC 6598) وبيبقى ثابت مهما غيّر شبكته. العنوان ده جوّه شبكتك بس — مش عنوان على الإنترنت العام.',
+        'مكتوب بـ Go، وده سبب إنه بيشتغل على ويندوز وماك ولينكس وأندرويد وiOS وتلفزيونات أندرويد وApple TV — نفس الفكرة على أي جهاز عنده إنترنت.',
+        'اللي بيدير الشبكة: حسابك انت. الأجهزة بتظهر في اللوحة، وانت اللي بتسمّيها وتشيلها وتحدد مين يشوف مين.'
+      ] }
+    },
+    {
+      title: 'اعمل الحساب ونزّل التطبيق على الموبايل',
+      desc: 'دقيقتين: حساب واحد، وتسجيل دخول بنفس الحساب على كل جهاز. أول جهاز بيظهر في اللوحة بعنوانه.',
+      time: '١٠ دقايق',
+      links: [
+        { name: 'Tailscale — صفحة التحميل', url: 'https://tailscale.com/download' },
+        { name: 'Tailscale — التثبيت على أي جهاز', url: 'https://tailscale.com/docs/install' }
+      ],
+      explain: { lines: [
+        'افتح tailscale.com واعمل حساب. التسجيل بجوجل أو مايكروسوفت أو جيتهاب — الفيديو استخدم جوجل، والفرق مش مهم، المهم تفتكر انت سجّلت بأنهي حساب.',
+        'بعد التسجيل بتظهر شاشة تعريف سريعة (اسم الشبكة وبياناتك). عبّيها واضغط Next، وبعدها بيقولك ابدأ تضيف أجهزتك.',
+        'نزّل تطبيق Tailscale على الموبايل من متجر جهازك، افتحه، سجّل دخول بنفس الحساب، واضغط Connect. لو طلب إذن VPN من النظام، ده طبيعي: التطبيق بيعمل النفق من خلاله.',
+        'أول ما يتوصل، الجهاز بيظهر في اللوحة على طول بعنوان زي 100.x.y.z. العنوان ده هو اللي هتستخدمه بعد كده في مشاركة الملفات والـ exit node.',
+        'قاعدة مهمة: أي جهاز بيدخل بحسابك بيبقى جوّه شبكتك ويشوف باقي الأجهزة. متسجّلش حسابك على جهاز مش بتاعك، ولو حد تاني هيستخدم جهاز خليه في حسابه هو.'
+      ] }
+    },
+    {
+      title: 'ضيف الكمبيوتر (ويندوز / ماك / لينكس)',
+      desc: 'نفس الحساب على الكمبيوتر. بعد الخطوة دي الموبايل والكمبيوتر بيشوفوا بعض، وده اللي بيخلي مشاركة الملفات ممكنة.',
+      time: '١٥ دقيقة',
+      links: [
+        { name: 'التثبيت على ويندوز', url: 'https://tailscale.com/docs/install/windows' },
+        { name: 'التثبيت على لينكس', url: 'https://tailscale.com/docs/install/linux' }
+      ],
+      explain: {
+        lines: [
+          'ويندوز: نزّل المثبّت من صفحة التحميل، ثبّته زي أي برنامج، وبعدها Sign in بنفس الحساب. بيقعد في الـ system tray وبيشتغل مع الويندوز من أول ما يفتح.',
+          'لينكس: أمر واحد بينزّل الحزمة الرسمية، وبعدها أمر تسجيل الدخول. لو الجهاز سيرفر من غير شاشة، الأمر التاني بيطلّع لينك تفتحه من أي متصفح وتوافق منه.',
+          'ماك: من الـ App Store أو التحميل المباشر. لو الماك بيتنقل بين شبكات كتير، فعّل الاتصال التلقائي من إعدادات التطبيق.',
+          'اتأكد إن كل حاجة شغالة بأمر واحد: tailscale status بيعرض كل الأجهزة في شبكتك وعناوينها وحالتها. أي جهاز مش ظاهر = ما دخلش الحساب أو التطبيق واقف.',
+          'بعد ما تضيف الكمبيوتر، جرّب ping على عنوان الموبايل من التيرمنال (ping 100.x.y.z). لو رد، الشبكة شغالة وسيبك من أي إعداد تاني.'
+        ],
+        ex: {
+          label: 'تثبيت Tailscale وتسجيل الدخول على لينكس',
+          code: 'curl -fsSL https://tailscale.com/install.sh | sh\nsudo tailscale up\ntailscale status',
+          note: 'الأمر التاني بيطلّع لينك تسجيل دخول في التيرمنال. الأمر التالت بيتأكد إن الأجهزة ظاهرة عندك.'
+        }
+      }
+    },
+    {
+      title: 'ضيف أي جهاز تاني: تلفزيون، راوتر، سيرفر',
+      desc: 'التلفزيون أو الراسبيري باي أو سيرفر البيت: نفس الحساب، وبعدها كلهم في شبكة واحدة مهما كان مكانهم.',
+      time: '١٥ دقيقة',
+      links: [
+        { name: 'Tailscale — كل الأجهزة المدعومة', url: 'https://tailscale.com/docs/install' },
+        { name: 'التثبيت على أندرويد (ومنها تلفزيونات أندرويد)', url: 'https://tailscale.com/docs/install/android' }
+      ],
+      explain: { lines: [
+        'تلفزيون أندرويد: من متجر Play دوّر على Tailscale، نزّله، Open، وبعدها Sign in. لو الكتابة على الريموت متعبة، التطبيق بيسمح تسجّل بالـ QR من الموبايل.',
+        'راوتر أو سيرفر أو راسبيري باي: نفس أمر اللينكس. الجهاز الصغير اللي شغال ٢٤ ساعة هو أحسن مكان لملفاتك أو للـ exit node، لأنه مش بيطفي.',
+        'الأجهزة مش لازم تكون على نفس شبكة الواي فاي ولا في نفس البيت. الشرط الوحيد إن كل جهاز عنده إنترنت.',
+        'سمّي كل جهاز باسم تفهمه من اللوحة (تلفزيون البيت، لابتوب الشغل، السيرفر). بعد أسبوع هتلاقي عندك ٦ أجهزة وعناوين، والأسماء هي اللي بتنقذك.',
+        'لو جهاز اتحمّل عليه التطبيق ومش ظاهر: اتأكد إنه عمل Connect بعد تسجيل الدخول، وإن الحساب نفسه. ولو ظهر مقفول، شوف صفحة الأجهزة في اللوحة — فيه أجهزة بتحتاج موافقة من صاحب الشبكة.'
+      ] }
+    },
+    {
+      title: 'شارك فولدر من الكمبيوتر وشوفه من الموبايل',
+      desc: 'شير فولدر من الويندوز، وبعدها افتحه من الموبايل أو التلفزيون بـ smb:// وعنوان الجهاز في Tailscale. كده بقى عندك سيرفر ملفات من غير NAS.',
+      time: '٣٠ دقيقة',
+      links: [
+        { name: 'Tailscale — الوصول لملفات وناس وميديا من أي مكان', url: 'https://tailscale.com/docs/use-cases/personal-or-at-home-use/access-nas-media-file-servers' }
+      ],
+      explain: { lines: [
+        'على الويندوز: كليك يمين على الفولدر → Properties → تبويب Sharing → Advanced Sharing → علّم Share this folder. أي حاجة تحطها جوه الفولدر ده بتبقى متاحة لباقي أجهزتك.',
+        'من الموبايل: تطبيق الملفات → القائمة (التلات نقط) → Connect to server → اكتب smb://100.x.y.z بعنوان الكمبيوتر من اللوحة → اسم المستخدم وباسورد حساب ويندوز بتاعك.',
+        'من التلفزيون: VLC أو أي مدير ملفات → New server → النوع SMB → نفس العنوان. بعدها بتشوف الفولدر وتشغّل الفيديو منه على طول.',
+        'في الاتجاه التاني: من الموبايل اختار الصورة → Share → Save to Files → السيرفر بتاعك → Save. الصورة بتبقى في فولدر الكمبيوتر.',
+        'لو بتقرا وبتكتب لأ، المشكلة في الصلاحيات: المشاركة المتقدمة بتحتاج كمان صلاحيات NTFS على الفولدر (Security → Edit → Full control للمستخدم). الفيديو بيشير للنقطة دي لأنها أشهر وقفة.',
+        'الأمان هنا إنك مش فاتح الفولدر على الإنترنت: SMB مقفول على شبكة Tailscale بس، ومش محتاج فتح بورت 445 على الراوتر.'
+      ] }
+    },
+    {
+      title: 'خلي جهاز Exit Node (زي سيرفر VPN)',
+      desc: 'اختار جهاز في مكان تاني وخلي كل ترافيك الإنترنت بتاع أجهزتك يعدّي منه. نفس فكرة سيرفر الـ VPN، بس من غير ما تجيب سيرفر.',
+      time: '٢٠ دقيقة',
+      links: [
+        { name: 'Tailscale — Exit nodes', url: 'https://tailscale.com/docs/features/exit-nodes' },
+        { name: 'Tailscale CLI — كل الأوامر', url: 'https://tailscale.com/docs/reference/tailscale-cli' }
+      ],
+      explain: {
+        lines: [
+          'الـ exit node جهاز في شبكتك بياخد ترافيك الإنترنت بتاع باقي الأجهزة ويطلّعه هو للعالم. النتيجة إن المواقع بتشوف عنوان الجهاز ده، مش عنوانك.',
+          'فعّله على الجهاز اللي هيبقى البوابة: من التطبيق على ويندوز/ماك/أندرويد اختار Run exit node، أو في لينكس بالعلم --advertise-exit-node.',
+          'لازم توافق عليه من اللوحة: قايمة النقط التلاتة جنب الجهاز في Machines → Edit route settings → فعّل Use as exit node. من غير الموافقة دي الطلب بيقعد معلّق ومش بيشتغل.',
+          'على جهازك انت: اختار الـ exit node من التطبيق، أو من التيرمنال. عشان ترجّع كل حاجة زي ما كانت، اختاره بقيمة فاضية.',
+          'أهم سطر في المرحلة: كل ترافيكك بيعدّي من الجهاز ده، يعني اللي ماسك الجهاز ده يشوف الترافيك اللي بيعدّي منه. اختيارك للـ exit node = اختيارك لمين تثق فيه.',
+          'الفيديو اختار التلفزيون لأنه شغال طول الوقت. ده منطق سليم: exit node بيقفل = النت بيقف على الأجهزة اللي بتعدّي منه.'
+        ],
+        ex: {
+          label: 'تفعيل exit node على لينكس واستخدامه من جهاز تاني',
+          code: '# on the device that will be the gateway\nsudo tailscale up --advertise-exit-node\n\n# on the device that routes through it\nsudo tailscale set --exit-node=100.x.y.z\n\n# back to your normal connection\nsudo tailscale set --exit-node=',
+          note: 'السطر الأخير بيرجّع الترافيك على شبكتك العادية. بعد التفعيل لازم توافق على الجهاز من اللوحة.'
+        }
+      }
+    },
+    {
+      title: 'أفكار تستخدمها بيها بعد ما الشبكة قامت',
+      desc: 'الشبكة نفسها هي البداية بس. دي ٥ استخدامات بتخلي الأجهزة اللي عندك شغالة لصالحك من أي مكان.',
+      time: 'مرجع',
+      links: [
+        { name: 'Tailscale — Subnet routers (أجهزة مش بتقبل التطبيق)', url: 'https://tailscale.com/docs/features/subnet-routers' },
+        { name: 'Tailscale — حالات استخدام شخصية', url: 'https://tailscale.com/docs/use-cases/personal-or-at-home-use' }
+      ],
+      explain: { lines: [
+        'سيرفر ملفات: اللي عملناه في المرحلة. أي جهاز في البيت يبقى متاح من موبايلك وانت في أي مكان، من غير ما تفتح راوتر ولا IP ثابت.',
+        'سطح مكتب بعيد: فعّل Remote Desktop على ويندوز ووصّله بعنوان Tailscale بدل ما تفتح 3389 على الإنترنت — نفس الشغل بأمان أعلى بكتير.',
+        'أجهزة مش بتقبل التطبيق: الطابعة أو كاميرا المراقبة أو الراوتر. خلي جهاز في نفس الشبكة يبقى subnet router وتوصلهم منه.',
+        'سيرفر البيت أو الداتابيز: تشتغل على جهازك في أي مكان كأنك قاعد جنب السيرفر، من غير ما تحط الداتابيز على الإنترنت.',
+        'أجهزة العيلة: تضيف جهاز والدك أو أخوك في نفس الشبكة وتوصل لملفاتهم أو تساعدهم من بعيد — بموافقتهم وبحسابهم.'
+      ] }
+    },
+    {
+      title: 'Tailscale ولا سيرفر WireGuard خاص؟ والأمان',
+      desc: 'المقارنة اللي في آخر الفيديو، بالأرقام الحالية: الخطة المجانية اتغيرت، والـ CGNAT هو اللي بيحسم الاختيار لناس كتير.',
+      time: 'مرجع',
+      links: [
+        { name: 'Tailscale — الأسعار والخطة المجانية', url: 'https://tailscale.com/pricing' },
+        { name: 'Tailscale — عناوين 100.x وإشكالات CGNAT', url: 'https://tailscale.com/docs/reference/troubleshooting/network-configuration/cgnat-conflicts' },
+        { name: 'WireGuard — الموقع الرسمي', url: 'https://www.wireguard.com/' }
+      ],
+      explain: { lines: [
+        'الطريقة التقليدية: سيرفر VPS + WireGuard بإيدك. مش محدودة بأي خطة، وانت مالك كل حاجة، بس محتاجة IP عام أو فتح بورت وإعدادات أكتر.',
+        'مشكلة CGNAT: شركات المحمول بتشارك عنوان IP واحد على مشتركين كتير. يعني مفيش IP عام ومفيش فتح بورت، فالطريقة التقليدية بتقف. Tailscale بيشتغل هنا عادي لأنه بيعمل اختراق للـ NAT.',
+        'الخطة المجانية الشخصية دلوقتي (ديسمبر ٢٠٢٦): ٠ دولار للأبد، أجهزة غير محدودة، ولحد ٦ مستخدمين. الفيديو قال ٣ مستخدمين و١٠٠ جهاز — الرقم ده اتغير، والصح هو صفحة الأسعار.',
+        'الأمان في الاتنين واحد: WireGuard بتشفير ChaCha20 ومفاتيح ٢٥٦ بت. اللي بيختلف هو مين بيدير المفاتيح — Tailscale بيخزّن مفاتيح أجهزتك عندهم، والسيرفر بتاعك المفاتيح عندك انت.',
+        'الخلاصة العملية: لو عندك IP عام وعايز تحكم كامل ومفيش حدود → سيرفرك. لو ورا CGNAT أو عايز ٦ أجهزة شغالة في نص ساعة → Tailscale.',
+        'وفي الحالتين: اللي بيشوف الترافيك هو الطرف اللي بيطلّعه للإنترنت. لو انت مش بامان على الـ exit node، متعدّيش عليه حساباتك الحساسة.'
+      ] }
+    }
+  ];
+
+  var pi = f.phases.length;
+  steps.forEach(function (st, si) {
+    st.id = 'cyber:' + pi + ':' + si;
+    st.fieldId = 'cyber';
+    st.phaseTitle = T;
+    st.phaseIndex = pi;
+    st.order = pi * 100 + si;
+  });
+
+  f.phases.push({
+    title: T,
+    note: 'أجهزتك في أي مكان تشوف بعض في شبكة واحدة مخفية، من غير IP عام ولا فتح بورت. المرحلة دي من فيديو دكتور ميكر: الفكرة، التثبيت على الموبايل والكمبيوتر والتلفزيون، مشاركة الملفات، والـ exit node — وبعدها مقارنة صريحة مع سيرفر WireGuard خاص.',
+    video: { id: 'cdUoHS7QTss', title: 'كيف تصنع شبكة إنترنت خاصة فيك؟', channel: 'Dr Maker | دكتور ميكر' },
     steps: steps
   });
 })();

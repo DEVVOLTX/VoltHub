@@ -1,0 +1,300 @@
+/* ============================================================
+   VoltHub — uv-card.css · كارت الفيديو في تاب «فيديوهات»
+   From Uiverse.io by EddyBel - https://uiverse.io/EddyBel/stale-mule-90
+   MIT License, Copyright (c) EddyBel (Eduardo Rangel)
+
+   الأصل HTML/CSS عادي، وكل الكلاسات هنا اتسمّت uv- واتلمّت تحت
+   .uv-card عشان ماتلمسش حاجة في الموقع (.card و .channel__name
+   أسماء عامة جدًا). الشكل والحركة زي الأصل بالظبط:
+   - بلوبس ملوّنة متبلورة ورا كارت أبيض (5 تدرّجات بتتبدّل بالترتيب)
+   - الصورة بتبان كاملة على الهوفر، وشريحة «معاينة» بتنزل من فوق
+   - صورة القناة بتكبر شوية على الهوفر
+   المتغيرات من neo.css: --muted --accent --font-ar
+   ============================================================ */
+
+/* ---------- شبكة التاب ---------- */
+.uv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.uv-item{display:flex;flex-direction:column;gap:8px;min-width:0}
+.uv-item__lbl{font-size:11.5px;color:var(--muted);padding-inline-start:2px}
+
+/* ---------- الكارت ---------- */
+.uv-card{
+  --rounded:20px;
+  --size:270px;
+  width:var(--size);
+  max-width:100%;
+  aspect-ratio:270/260;
+  border-radius:var(--rounded);
+  background:#fff;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  display:block;
+  margin-inline:auto;
+  text-decoration:none;
+  color:#000;
+  font-family:var(--font-ar);
+  font-size:15px;
+  line-height:1.45;
+}
+.uv-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.uv-card::before{
+  --size:100%;
+  --blur:20px;
+  content:"";
+  position:absolute;
+  width:var(--size);
+  height:var(--size);
+  filter:blur(var(--blur));
+  background-color:#faff99;
+  background-image:radial-gradient(at 33% 82%, hsla(254,71%,69%,1) 0px, transparent 50%),
+  radial-gradient(at 28% 4%, hsla(289,96%,63%,1) 0px, transparent 50%),
+  radial-gradient(at 69% 49%, hsla(309,91%,71%,1) 0px, transparent 50%),
+  radial-gradient(at 94% 14%, hsla(232,66%,62%,1) 0px, transparent 50%),
+  radial-gradient(at 19% 93%, hsla(51,98%,74%,1) 0px, transparent 50%),
+  radial-gradient(at 15% 80%, hsla(194,87%,63%,1) 0px, transparent 50%),
+  radial-gradient(at 56% 52%, hsla(109,71%,61%,1) 0px, transparent 50%);
+}
+
+.uv-card::after{
+  --size:100%;
+  content:"";
+  position:absolute;
+  width:var(--size);
+  height:var(--size);
+  background:rgba(255,255,255,0.5);
+}
+
+/* ---------- منطقة الصورة ---------- */
+.uv-card__view{
+  position:absolute;
+  height:55%;
+  left:0;
+  top:0;
+  right:0;
+  margin:auto;
+  z-index:1;
+  overflow:hidden;
+  background-image:linear-gradient(to right bottom,#fff,#e2e2e2);
+  background-repeat:no-repeat;
+  background-size:cover;
+}
+
+/* الصورة نفسها: نص شفافية في الأول وبتظهر كاملة على الهوفر (نفس فكرة .preview__video) */
+.uv-card__thumb{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  opacity:.78;
+  transition:opacity 300ms;
+}
+.uv-card:hover .uv-card__thumb,
+.uv-card:focus-visible .uv-card__thumb{opacity:1}
+
+.uv-card__view__data{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  padding:8px;
+  box-sizing:border-box;
+  pointer-events:none;
+}
+
+.uv-card__len,
+.uv-card__play__icon,
+.uv-card__view__preview{
+  background:rgba(0,0,0,0.5);
+  padding:5px;
+  border-radius:6px;
+  font-size:0.6em;
+  font-weight:bold;
+  color:rgba(255,255,255,0.7);
+  margin:0;
+}
+
+.uv-card__play__icon{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-width:30px;
+}
+.uv-card__play__icon svg{display:block}
+
+.uv-card__view__preview{
+  opacity:0;
+  transform:translateY(-10px);
+  transition:opacity 900ms, transform 900ms;
+}
+.uv-card:hover .uv-card__view__preview,
+.uv-card:focus-visible .uv-card__view__preview{
+  opacity:1;
+  transform:translateY(0px);
+}
+
+/* ---------- نص الكارت ---------- */
+.uv-card__content{
+  position:absolute;
+  z-index:2;
+  width:100%;
+  height:40%;
+  left:0;
+  right:0;
+  bottom:0;
+  padding-inline:10px;
+  color:#000;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.uv-channel__video__name{
+  font-size:0.82em;
+  margin:0 0 8px;
+  max-height:50%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  font-weight:bold;
+  color:#000;
+}
+
+.uv-channel__data{
+  display:flex;
+  align-items:center;
+  width:100%;
+  gap:10px;
+  margin-bottom:8px;
+}
+
+.uv-channel__img{
+  --size-channel:35px;
+  --rounded:50%;
+  --duration:300ms;
+  width:var(--size-channel);
+  height:var(--size-channel);
+  min-width:var(--size-channel);
+  min-height:var(--size-channel);
+  border-radius:var(--rounded);
+  overflow:hidden;
+  transition:transform var(--duration);
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-color:#99cfff;
+  background-image:radial-gradient(at 6% 14%, hsla(234,90%,72%,1) 0px, transparent 50%),
+  radial-gradient(at 9% 73%, hsla(298,79%,64%,1) 0px, transparent 50%),
+  radial-gradient(at 50% 38%, hsla(196,72%,75%,1) 0px, transparent 50%),
+  radial-gradient(at 61% 82%, hsla(288,92%,79%,1) 0px, transparent 50%),
+  radial-gradient(at 91% 67%, hsla(170,86%,66%,1) 0px, transparent 50%),
+  radial-gradient(at 83% 29%, hsla(289,73%,63%,1) 0px, transparent 50%),
+  radial-gradient(at 93% 34%, hsla(191,88%,75%,1) 0px, transparent 50%);
+}
+.uv-card:hover .uv-channel__img{transform:scale(1.08)}
+/* صورة القناة الحقيقية فوق دايرة التدرّج؛ لو اتشالت (مفيش صورة) التدرّج بيرجع */
+.uv-channel__img img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+
+.uv-channel__data__text{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  width:100%;
+  min-width:0;
+}
+
+.uv-channel__subdata{
+  display:flex;
+  gap:10px;
+  min-width:0;
+}
+
+.uv-channel__name{
+  font-size:0.8em;
+  margin:0;
+  transition:color 400ms;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.uv-channel__views,
+.uv-channel__date{
+  font-size:0.62em;
+  margin:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* ---------- تدرّجات البلوبس (5 نسخ بتتبدّل بالترتيب زي الأصل) ---------- */
+.uv-item:nth-child(2n) .uv-card::before,
+.uv-card:nth-child(2n)::before{
+  background-color:#ffd399;
+  background-image:radial-gradient(at 15% 65%, hsla(249,84%,60%,1) 0px, transparent 50%),
+  radial-gradient(at 38% 24%, hsla(197,80%,66%,1) 0px, transparent 50%),
+  radial-gradient(at 65% 93%, hsla(228,83%,60%,1) 0px, transparent 50%),
+  radial-gradient(at 16% 58%, hsla(314,83%,72%,1) 0px, transparent 50%),
+  radial-gradient(at 77% 57%, hsla(298,90%,78%,1) 0px, transparent 50%),
+  radial-gradient(at 76% 95%, hsla(178,64%,76%,1) 0px, transparent 50%),
+  radial-gradient(at 15% 61%, hsla(248,75%,64%,1) 0px, transparent 50%);
+}
+.uv-item:nth-child(3n) .uv-card::before,
+.uv-card:nth-child(3n)::before{
+  background-color:#99b3ff;
+  background-image:radial-gradient(at 93% 72%, hsla(293,71%,70%,1) 0px, transparent 50%),
+  radial-gradient(at 28% 37%, hsla(252,81%,71%,1) 0px, transparent 50%),
+  radial-gradient(at 25% 59%, hsla(158,67%,62%,1) 0px, transparent 50%),
+  radial-gradient(at 48% 16%, hsla(197,69%,63%,1) 0px, transparent 50%),
+  radial-gradient(at 70% 56%, hsla(171,69%,70%,1) 0px, transparent 50%),
+  radial-gradient(at 7% 33%, hsla(65,65%,79%,1) 0px, transparent 50%),
+  radial-gradient(at 89% 22%, hsla(286,64%,72%,1) 0px, transparent 50%);
+}
+.uv-item:nth-child(4n) .uv-card::before,
+.uv-card:nth-child(4n)::before{
+  background-color:#e2ff99;
+  background-image:radial-gradient(at 22% 80%, hsla(265,77%,67%,1) 0px, transparent 50%),
+  radial-gradient(at 91% 77%, hsla(292,60%,78%,1) 0px, transparent 50%),
+  radial-gradient(at 66% 7%, hsla(46,95%,76%,1) 0px, transparent 50%),
+  radial-gradient(at 16% 32%, hsla(275,90%,75%,1) 0px, transparent 50%),
+  radial-gradient(at 26% 23%, hsla(283,60%,69%,1) 0px, transparent 50%),
+  radial-gradient(at 2% 64%, hsla(208,62%,62%,1) 0px, transparent 50%),
+  radial-gradient(at 62% 77%, hsla(112,88%,75%,1) 0px, transparent 50%);
+}
+.uv-item:nth-child(5n) .uv-card::before,
+.uv-card:nth-child(5n)::before{
+  background-color:#99d1ff;
+  background-image:radial-gradient(at 21% 94%, hsla(270,95%,76%,1) 0px, transparent 50%),
+  radial-gradient(at 56% 5%, hsla(252,65%,79%,1) 0px, transparent 50%),
+  radial-gradient(at 67% 94%, hsla(194,81%,67%,1) 0px, transparent 50%),
+  radial-gradient(at 15% 72%, hsla(304,97%,77%,1) 0px, transparent 50%),
+  radial-gradient(at 63% 56%, hsla(38,98%,63%,1) 0px, transparent 50%),
+  radial-gradient(at 41% 67%, hsla(321,61%,77%,1) 0px, transparent 50%),
+  radial-gradient(at 68% 68%, hsla(263,67%,69%,1) 0px, transparent 50%);
+}
+
+/* ---------- الموبايل ---------- */
+@media(max-width:560px){
+  .uv-grid{grid-template-columns:1fr;gap:16px}
+  .uv-card{--size:100%;max-width:340px}
+}
+
+/* على التاتش مفيش هوفر، فالصورة بتفضل كاملة وشريحة «معاينة» بتتشال */
+@media (hover:none){
+  .uv-card__thumb{opacity:1}
+  .uv-card__view__preview{display:none}
+}
+
+/* ---------- احترام تقليل الحركة (زي باقي الموقع) ---------- */
+@media (prefers-reduced-motion:reduce){
+  .uv-card__thumb,
+  .uv-card__view__preview,
+  .uv-channel__img{transition:none}
+  .uv-card:hover .uv-channel__img{transform:none}
+}
