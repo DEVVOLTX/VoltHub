@@ -40672,7 +40672,7 @@ window.VOLTHUB_DATA.library = {
   if (!f || !f.phases || !f.phases.length) return;
   if (!f.extras) f.extras = [];
   var e = f.extras[0] || {};
-  e.tk = (e.tk || []).concat([{ n: 'مكتبة البرومبتات العامة (٣٢ برومبت) ←', u: '#/prompts' }]);
+  e.tk = (e.tk || []).concat([{ n: 'مكتبة البرومبتات العامة ←', u: '#/f/prompt/gen' }]);
   f.extras[0] = e;
 })();
 

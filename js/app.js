@@ -337,7 +337,7 @@
             <div class="hero-cta" id="heroCta">
               <button class="btn" type="button" id="heroPick">اختار مجالك <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" width="15" height="15"><path d="M14 6l-6 6 6 6"/></svg></button>
               <a class="btn ghost hero-secondary" href="/pages/all.html">شوف الأدوات</a>
-              <a class="btn ghost hero-secondary" href="#/prompts">برومبتات عامة</a>
+              <a class="btn ghost hero-secondary" href="#/f/prompt/gen">برومبتات عامة</a>
               <button class="btn ghost hero-more-btn" type="button" id="heroMore" aria-expanded="false">المزيد <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
             </div>
           </div>
@@ -5848,8 +5848,8 @@
       window.VOLTHUB_REF.render(app, parts.slice(1));
     } else if (parts[0] === 'c' && parts[1]) {
       renderCategory(parts[1]);
-    } else if (parts[0] === 'prompts' && window.VHL_PROMPTS) {
-      window.VHL_PROMPTS.render(app);
+    } else if (parts[0] === 'prompts') {
+      location.replace('#/f/prompt/gen'); return;
     } else if (parts[0] === 'dl' && window.VHL_DL) {
       window.VHL_DL.render(app);
     } else if (parts[0] === 'games' && window.VHL_GAMES) {
