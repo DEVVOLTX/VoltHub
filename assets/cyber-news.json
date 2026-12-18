@@ -17,7 +17,7 @@
     "items[].source_url": "لينك المصدر الرسمي (advisory البائع أو NVD)",
     "sources": "مصادر ثابتة بتتعرض تحت القائمة (اختياري — لو مش موجودة بيستخدم اللي في data.js)"
   },
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "source": "CISA KEV + MSRC + The Hacker News + Trail of Bits + GitHub Advisory Database + NVD",
   "items": [
     {
@@ -45,6 +45,32 @@
       "action": "نزّل تحديث SAP الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-19). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
       "source_name": "CISA KEV — CVE-2026-120017",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017"
+    },
+    {
+      "date": "2026-12-18",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-155217",
+      "product": "Tenda HG9",
+      "title": "ثغرة حرجة في Tenda HG9",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-77` و`CWE-78`. الوصف الرسمي: `A security vulnerability has been detected in Tenda HG9 and HG10 3.3.0-250113. This affects the function generic_ate of the file /bin/ate of the component ATE Factory Service. The manipulation leads to os command injection. The attack is possible to be carried out remotely. The exploit has been disclosed publicly and may be used.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Tenda HG9` و`Tenda HG10`. النسخ المتأثرة: `3.3.0-250113`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Tenda الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-155217",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155217"
+    },
+    {
+      "date": "2026-12-17",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-154860",
+      "product": "BiJetSoft BIOS Report",
+      "title": "ثغرة حرجة في BiJetSoft BIOS Report",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-320` و`CWE-321`. الوصف الرسمي: `A vulnerability was found in BiJetSoft BIOS Report 6.1 B20240815/7.0 B20260212. Impacted is an unknown function of the file bios/platform/common/f/u.class of the component Authentication Remember-Me Cookie Handler. The manipulation results in use of hard-coded cryptographic key . The attack may be performed from remote. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `BiJetSoft BIOS Report`. النسخ المتأثرة: `6.1 B20240815` و`7.0 B20260212`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث BiJetSoft الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-154860",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154860"
     },
     {
       "date": "2026-12-16",
@@ -333,6 +359,58 @@
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325"
     },
     {
+      "date": "2026-12-18",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-154903",
+      "product": "Red Hat Bpfman Operator",
+      "title": "ثغرة حرجة في Red Hat Bpfman Operator",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-269`. الوصف الرسمي: `A flaw was found in the Red Hat eBPF Manager Operator (bpfman). When the operator is installed through Operator Lifecycle Manager (OLM) v0 on clusters with role aggregation enabled, a user holding namespace-scoped edit or admin permissions inherits the ability to create BpfApplication custom resources. The operator acts on those resources using its own privileged service account: user-supplied eBPF bytecode can be loaded into the kernel of any node the user names, including control-plane nodes, via an arbitrary OC…`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Red Hat Bpfman Operator`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Red Hat الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-154903",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154903"
+    },
+    {
+      "date": "2026-12-18",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-155182",
+      "product": "DrayTek Vigor2960",
+      "title": "ثغرة حرجة في DrayTek Vigor2960",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-77` و`CWE-78`. الوصف الرسمي: `A security flaw has been discovered in DrayTek Vigor2960 1.5.1.6. The affected element is an unknown function of the file mainfunction.cgi of the component cvmupload. The manipulation results in os command injection. The attack can be executed remotely. The exploit has been released to the public and may be used for attacks. Upgrading to version 1.5.1.7 is sufficient to fix this issue. You should upgrade the affected component. The vendor explains: \"1.5.1.6 isn't the latest version of 2960, the latest version fixe…`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `DrayTek Vigor2960`. النسخ المتأثرة: `1.5.1.6`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث DrayTek الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-155182",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155182"
+    },
+    {
+      "date": "2026-12-18",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-155181",
+      "product": "DrayTek Vigor2960",
+      "title": "ثغرة حرجة في DrayTek Vigor2960",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-74` و`CWE-77`. الوصف الرسمي: `A vulnerability was identified in DrayTek Vigor2960 1.5.1.6. Impacted is the function doAPMUpload of the file mainfunction.cgi of the component apmupload Handler. The manipulation leads to command injection. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. Upgrading to version 1.5.1.7 is recommended to address this issue. It is advisable to upgrade the affected component. The vendor explains: \"1.5.1.6 isn't the latest version of 2960, the latest version fixes many…`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `DrayTek Vigor2960`. النسخ المتأثرة: `1.5.1.6`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث DrayTek الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-155181",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155181"
+    },
+    {
+      "date": "2026-12-18",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-155178",
+      "product": "DrayTek Vigor2960",
+      "title": "ثغرة حرجة في DrayTek Vigor2960",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-119` و`CWE-122`. الوصف الرسمي: `A vulnerability was found in DrayTek Vigor2960 1.5.1.6. This vulnerability affects the function app_guest_export of the file /cgi-bin/mainfunction.cgi. Performing a manipulation of the argument filename results in heap-based buffer overflow. The attack may be initiated remotely. The exploit has been made public and could be used. Upgrading to version 1.5.1.7 is able to resolve this issue. It is recommended to upgrade the affected component. The vendor explains: \"1.5.1.6 isn't the latest version of 2960, the latest…`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `DrayTek Vigor2960`. النسخ المتأثرة: `1.5.1.6`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث DrayTek الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-155178",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155178"
+    },
+    {
       "date": "2026-12-16",
       "severity": "عالي",
       "score": 9.9,
@@ -357,6 +435,19 @@
       "action": "دوّر على تحديث N/a الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
       "source_name": "NVD — CVE-2026-154143",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154143"
+    },
+    {
+      "date": "2026-12-16",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-154329",
+      "product": "Red Hat Logging Subsystem For Red Hat OpenShift",
+      "title": "ثغرة حرجة في Red Hat Logging Subsystem For Red Hat OpenShift",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-269`. الوصف الرسمي: `A privilege escalation flaw was found in the Red Hat OpenShift Logging Operator (Cluster Logging Operator). When a ClusterLogForwarder custom resource that declares only receiver-type inputs is created in a tenant namespace, the operator reconciles it using its own cluster-wide privileges without verifying that the creator is authorized: it binds the cluster-wide metadata-reader ClusterRole (get, list, and watch on all pods, namespaces, and nodes across the cluster) to a ServiceAccount named in the custom resource…`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Red Hat Logging Subsystem For Red Hat OpenShift`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Red Hat الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-154329",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154329"
     },
     {
       "date": "2026-12-15",
@@ -448,97 +539,6 @@
       "action": "دوّر على تحديث Tenda الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
       "source_name": "NVD — CVE-2026-150737",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150737"
-    },
-    {
-      "date": "2026-12-12",
-      "severity": "عالي",
-      "score": 9.9,
-      "cve": "CVE-2026-130877",
-      "product": "Red Hat External Secrets Operator For Red Hat OpenShift",
-      "title": "ثغرة حرجة في Red Hat External Secrets Operator For Red Hat OpenShift",
-      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-200`. الوصف الرسمي: `A flaw was found in external-secrets-operator. This issue allows privilege escalation when an authenticated user with permissions to manage secret resources configures provider settings that force the controller to send its internal service account token to an attacker-controlled destination. An attacker can use this intercepted credential to access sensitive cluster data and obtain full cluster administrator privileges.`",
-      "affected": "المنتجات اللي في بيانات الثغرة: `Red Hat External Secrets Operator For Red Hat OpenShift`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث Red Hat الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-130877",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130877"
-    },
-    {
-      "date": "2026-12-12",
-      "severity": "عالي",
-      "score": 9.9,
-      "cve": "CVE-2026-150684",
-      "product": "LXC Incus",
-      "title": "ثغرة حرجة في LXC Incus",
-      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-863`. الوصف الرسمي: `Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted CA-issued clients to bypass project restrictions when core.trust_ca_certificates is enabled. Attackers can delete or re-key their trust entry, re-encode certificate signatures, abuse metrics certificates, or call /internal/sql during startup to gain unrestricted server control.`",
-      "affected": "المنتجات اللي في بيانات الثغرة: `LXC Incus`. النسخ المتأثرة: `قبل 7.7.0`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث LXC الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-150684",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150684"
-    },
-    {
-      "date": "2026-12-12",
-      "severity": "عالي",
-      "score": 9.9,
-      "cve": "CVE-2026-150683",
-      "product": "LXC Incus",
-      "title": "ثغرة حرجة في LXC Incus",
-      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-290`. الوصف الرسمي: `Incus before 7.7.0 contains an authentication bypass vulnerability that allows restricted TLS certificate holders to impersonate other users by supplying X-Incus-forwarded-* headers on forwarded cluster requests. Attackers can send requests targeting instances on another member with headers claiming local administrator identity, passing permission checks and gaining unrestricted cluster access.`",
-      "affected": "المنتجات اللي في بيانات الثغرة: `LXC Incus`. النسخ المتأثرة: `قبل 7.7.0`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث LXC الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-150683",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150683"
-    },
-    {
-      "date": "2026-12-15",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-142119",
-      "product": "ONLYOFFICE Workspace",
-      "title": "ONLYOFFICE Workspace: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-142119` لكتالوج الثغرات المستغلة فعلًا (KEV). الوصف الرسمي: `ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account.`",
-      "affected": "أي جهاز أو خدمة شغّالة بـONLYOFFICE Workspace (المشكلة من نوع `CWE-345` و`CWE-502`). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
-      "action": "نزّل تحديث ONLYOFFICE الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-18). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
-      "source_name": "CISA KEV — CVE-2026-142119",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
-    },
-    {
-      "date": "2026-12-15",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-123903",
-      "product": "Broadcom VMware vCenter Server",
-      "title": "Broadcom VMware vCenter Server: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-123903` لكتالوج الثغرات المستغلة فعلًا (KEV). الوصف الرسمي: `Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can bypass authentication and perform unauthorized privileged directory operations, potentially allowing administrator account creation and access to sensitive vCenter SSO information.`",
-      "affected": "أي جهاز أو خدمة شغّالة بـBroadcom VMware vCenter Server (المشكلة من نوع `CWE-287`). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
-      "action": "نزّل تحديث Broadcom الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-18). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
-      "source_name": "CISA KEV — CVE-2026-123903",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
-    },
-    {
-      "date": "2026-12-11",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-56164",
-      "product": "Microsoft SharePoint Server",
-      "title": "مجموعة تجسس استغلت ثغرة SharePoint شهرين قبل الباتش وحقنت كود في الذاكرة",
-      "problem": "استغلال الثغرة بيسمح بتنفيذ كود جوه ذاكرة سيرفر الويب من غير ملفات على الديسك، ومعاه أدوات ثبات زي bootkit على NetScaler.",
-      "affected": "سيرفرات SharePoint المكشوفة، وأجهزة Citrix NetScaler المتصلة بيها.",
-      "action": "اتأكد إن باتش يوليو 2026 متطبق، وشغّل الـIoC scanner المحدّث من Citrix لو عندك NetScaler.",
-      "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
-    },
-    {
-      "date": "2026-12-10",
-      "severity": "عالي",
-      "score": 9.8,
-      "cve": "CVE-2026-147577",
-      "product": "Fortinet FortiAnalyzer and FortiManager",
-      "title": "مهاجم من غير تسجيل دخول بينفّذ أوامر إدارية على FortiAnalyzer و FortiManager",
-      "problem": "خطأ في المصادقة في FortiAnalyzer و FortiManager: طلب HTTP أو HTTPS متصمم من غير أي تسجيل دخول بيخلّي المهاجم ينفّذ أوامر إدارية على الجهاز — يعني تحكم كامل في أداة إدارة الشبكة نفسها، وده معناه إنه يشوف إعدادات كل الأجهزة اللي بتديرها.",
-      "affected": "أجهزة FortiAnalyzer و FortiManager المتاحة على الشبكة أو من الإنترنت بنسخ متأثرة.",
-      "action": "طبّق تحديث Fortinet (FG-IR-26-290) قبل 13 ديسمبر 2026، واقفل وصول الإدارة من الإنترنت، وراجع الحسابات والأوامر الغريبة في اللوجز.",
-      "source_name": "Fortinet — FG-IR-26-290",
-      "source_url": "https://www.fortiguard.com/psirt/FG-IR-26-290"
     }
   ],
   "sources": [
