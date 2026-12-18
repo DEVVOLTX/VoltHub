@@ -158,6 +158,7 @@
 </div>
 
 <script src="../js/tools-meta.js"></script>
+<script src="../js/icons.js"></script>
 <script>
 (function () {
   'use strict';
@@ -288,12 +289,18 @@
 
   function cardHTML(t) {
     return '<div class="card" role="button" tabindex="0" data-id="' + t.id + '">' +
-      '<span class="ic">' + t.i + '</span>' +
+      '<span class="ic">' + ico(t) + '</span>' +
       '<span class="nm">' + esc(t.t) + '</span>' +
       '<button type="button" class="star' + (isFav(t.id) ? ' on' : '') + '" data-fav="' + t.id + '" aria-label="مفضلة" title="مفضلة">' + (isFav(t.id) ? '★' : '☆') + '</button>' +
       '<span class="ds">' + esc(t.d) + '</span>' +
       (t.l ? '<span class="badge lnk">روابط</span>' : (t.c === 'files' ? '<span class="badge">ملف</span>' : '')) +
       '</div>';
+  }
+  /* أيقونة الأداة: أيقونة VoltHub المرسومة لو موجودة، وإلا الإيموجي القديم */
+  function ico(t) {
+    var I = window.VoltHubIcons;
+    if (I && I.has && I.has(t.id)) return I.svg(t.id, 26);
+    return t.i;
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 

@@ -1798,6 +1798,14 @@
       });
   }
 
+  /* أيقونة الأداة: أيقونة VoltHub المرسومة (icons.js) لو موجودة، وإلا الإيموجي القديم */
+  function toolIco(id, fallback, size) {
+    const I = window.VoltHubIcons;
+    /* لو الأداة عندها أيقونة SVG مرسومة في tools.js، منلمسهاش */
+    if (typeof fallback === 'string' && fallback.trim().charAt(0) === '<') return fallback;
+    return (I && I.has && I.has(id)) ? I.svg(id, size || 46) : fallback;
+  }
+
   function renderTools(root, f, openId) {
     const groups = toolGroups(f);
     const total = groups.reduce((n, g) => n + g.ids.length, 0);
@@ -1811,7 +1819,7 @@
     const cardHTML = (id) => {
       const m = T.meta[id];
       return `<button type="button" class="tcard" data-open="${id}">
-          <span class="tcard-ico" aria-hidden="true">${m.icon}</span>
+          <span class="tcard-ico" aria-hidden="true">${toolIco(id, m.icon)}</span>
           <span class="tcard-name">${esc(m.title)}</span>
           <span class="tcard-desc">${esc(m.desc)}</span>
         </button>`;
@@ -2960,7 +2968,7 @@
             عملت الموقع ده عشان أرتب اللي بتعلمه، وأخليه في مكان واحد أرجع له بدل ما أضيّع اللينكات.
           </p>
           <div class="about-actions">
-            <a class="btn about-btn" href="https://amressam.is-a.dev/" target="_blank" rel="noopener noreferrer">البورتفوليو ↗</a>
+            <a class="btn about-btn" href="https://amressam.is-a.dev/" target="_blank" rel="noopener noreferrer">بورتفوليو Amr Essam ↗</a>
             <a class="btn ghost about-btn" href="https://devvoltx.github.io/DESIGN-HUB/" target="_blank" rel="noopener noreferrer">DevVoltX Design Hub ↗</a>
             <a class="btn ghost about-btn" href="https://t.me/MoraEditz_official" target="_blank" rel="noopener noreferrer">VOLT ASSETS PIXEL ⚡</a>
             <a class="btn ghost about-btn" href="#/f/programming/roadmap">شوف المسارات</a>
@@ -4787,7 +4795,7 @@
     const base = baseUrl();
     let crumbTab = '';
     let crumbField = null;
-    const site = { '@type': 'WebSite', name: SITE_NAME, url: base, inLanguage: 'ar' };
+    const site = { '@type': 'WebSite', '@id': base + '#website', name: SITE_NAME, url: base, inLanguage: 'ar' };
     let title = SITE_NAME + ' — مسارات تعلم لكل المجالات';
     let desc = SITE_DESC;
     let ld = {
@@ -4929,6 +4937,26 @@
       inLanguage: 'ar',
       areaServed: 'EG',
       knowsLanguage: ['ar', 'en']
+    });
+    graph.push({
+      '@type': 'WebApplication',
+      '@id': base + '#webapp',
+      name: SITE_NAME,
+      alternateName: 'VoltHub by Amr Essam',
+      url: base,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Any (web browser)',
+      inLanguage: 'ar',
+      isPartOf: { '@id': base + '#website' },
+      author: { '@id': 'https://amressam.is-a.dev/#person' }
+    });
+    graph.push({
+      '@type': 'Person',
+      '@id': 'https://amressam.is-a.dev/#person',
+      name: 'Amr Essam',
+      alternateName: 'DevVoltX',
+      url: 'https://amressam.is-a.dev/',
+      jobTitle: 'Student & Aspiring Developer'
     });
     const crumbs = [{ name: 'الرئيسية', url: base }];
     if (crumbField) {
