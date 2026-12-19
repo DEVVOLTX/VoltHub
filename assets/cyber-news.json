@@ -17,7 +17,7 @@
     "items[].source_url": "لينك المصدر الرسمي (advisory البائع أو NVD)",
     "sources": "مصادر ثابتة بتتعرض تحت القائمة (اختياري — لو مش موجودة بيستخدم اللي في data.js)"
   },
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "source": "CISA KEV + MSRC + The Hacker News + Trail of Bits + GitHub Advisory Database + NVD",
   "items": [
     {
@@ -58,6 +58,19 @@
       "action": "دوّر على تحديث Tenda الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
       "source_name": "NVD — CVE-2026-155217",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155217"
+    },
+    {
+      "date": "2026-12-18",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-155295",
+      "product": "TOTOLINK X6000R",
+      "title": "ثغرة حرجة في TOTOLINK X6000R",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-287` و`CWE-306`. الوصف الرسمي: `A security vulnerability has been detected in TOTOLINK X6000R 9.4.0cu.1640_B20260528. Impacted is the function getVpnAccountCfg/setVpnAccountCfg/delVpnAccountCfg of the component shttpd. The manipulation leads to missing authentication. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `TOTOLINK X6000R`. النسخ المتأثرة: `9.4.0cu.1640_B20260528`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث TOTOLINK الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-155295",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155295"
     },
     {
       "date": "2026-12-17",
@@ -346,6 +359,19 @@
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150421"
     },
     {
+      "date": "2026-12-18",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-146868",
+      "product": "Mitel MiCollab and MiVoice",
+      "title": "Mitel MiCollab and MiVoice: ثغرة بتتستغل فعلًا في الهجوم",
+      "problem": "CISA ضافت `CVE-2026-146868` لكتالوج الثغرات المستغلة فعلًا (KEV). الوصف الرسمي: `Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system config…`",
+      "affected": "أي جهاز أو خدمة شغّالة بـMitel MiCollab and MiVoice (المشكلة من نوع `CWE-434`). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
+      "action": "نزّل تحديث Mitel الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-21). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
+      "source_name": "CISA KEV — CVE-2026-146868",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
+    },
+    {
       "date": "2026-12-04",
       "severity": "عالي",
       "score": 9.9,
@@ -513,32 +539,6 @@
       "action": "دوّر على تحديث Red Hat الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
       "source_name": "NVD — CVE-2026-151681",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151681"
-    },
-    {
-      "date": "2026-12-14",
-      "severity": "عالي",
-      "score": 9.9,
-      "cve": "CVE-2026-151117",
-      "product": "TRENDnet TEW 635BRM",
-      "title": "ثغرة حرجة في TRENDnet TEW 635BRM",
-      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-77` و`CWE-78`. الوصف الرسمي: `A vulnerability has been found in TRENDnet TEW-635BRM up to 20261115. Affected by this issue is the function ping_test/vpn_connect/vpn_drop of the file /usr/sbin/setup.cgi. The manipulation of the argument c4_IPAddr/policy_name leads to os command injection. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.`",
-      "affected": "المنتجات اللي في بيانات الثغرة: `TRENDnet TEW 635BRM`. النسخ المتأثرة: `20261115`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث TRENDnet الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-151117",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151117"
-    },
-    {
-      "date": "2026-12-13",
-      "severity": "عالي",
-      "score": 9.9,
-      "cve": "CVE-2026-150737",
-      "product": "Tenda AC8",
-      "title": "ثغرة حرجة في Tenda AC8",
-      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: `CWE-119` و`CWE-121`. الوصف الرسمي: `A flaw has been found in Tenda AC8 02.03.01.90_multi. The impacted element is an unknown function of the file /goform/setWifi. Executing a manipulation of the argument wifiSSID can lead to stack-based buffer overflow. It is possible to launch the attack remotely. The exploit has been published and may be used.`",
-      "affected": "المنتجات اللي في بيانات الثغرة: `Tenda AC8`. النسخ المتأثرة: `02.03.01.90_multi`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث Tenda الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-150737",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150737"
     }
   ],
   "sources": [
