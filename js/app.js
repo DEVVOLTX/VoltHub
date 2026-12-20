@@ -338,7 +338,6 @@
               <button class="btn" type="button" id="heroPick">اختار مجالك <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" width="15" height="15"><path d="M14 6l-6 6 6 6"/></svg></button>
               <a class="btn ghost hero-secondary" href="/pages/all.html">شوف الأدوات</a>
               <a class="btn ghost hero-secondary" href="#/f/prompt/gen">برومبتات عامة</a>
-              <button class="btn ghost hero-more-btn" type="button" id="heroMore" aria-expanded="false">المزيد <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
             </div>
           </div>
 
@@ -431,11 +430,6 @@
       <div class="wrap">
         <div id="planHome"></div>
         <div id="recentHome"></div>
-        <section id="searchArea" hidden>
-          <div class="sec-head"><h2>نتايج البحث</h2><p id="searchCount"></p><div class="rule"></div></div>
-          <div class="results" id="searchResults"></div>
-        </section>
-
         <section id="homeBody">
           <div class="sec-head">
             <h2>التصنيفات</h2>
@@ -454,14 +448,7 @@
       if (!target) return;
       window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 68, behavior: 'smooth' });
     });
-    /* موبايل: زرار أساسي واحد + «المزيد» بيفتح الاتنين التانيين
-       (التلاتة في سطر كانوا أوسع من الشاشة) */
-    const heroMore = document.getElementById('heroMore');
-    const heroCta = document.getElementById('heroCta');
-    if (heroMore && heroCta) heroMore.addEventListener('click', () => {
-      const on = heroCta.classList.toggle('expanded');
-      heroMore.setAttribute('aria-expanded', on ? 'true' : 'false');
-    });
+    /* زرار «المزيد» اتشال: التلاتة بيظهروا مع بعض على الموبايل وبيلفّوا سطرين */
     const top = document.getElementById('topSearch');
     if (top) top.value = '';
     renderPlanHome();
@@ -484,7 +471,8 @@
     notes: '<path d="M15.4 4.7 19.3 8.6 8.7 19.2H4.8v-3.9z"/><path d="m13.6 6.5 3.9 3.9"/>',
     creators: '<circle cx="12" cy="8.2" r="3.5"/><path d="M5.4 19.6c.6-3.2 3.3-5.1 6.6-5.1s6 1.9 6.6 5.1"/>',
     news: '<path d="M12 4.5 20.6 19.4H3.4z"/><path d="M12 9.6v4.2M12 16.5h.01"/>',
-    opportunities: '<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.5"/>'
+    opportunities: '<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.5"/>',
+    prompts: '<path d="M20.4 5.6H3.6v10.6h4.3v3.5l4.4-3.5h8.1z"/><path d="M7.6 9.4h8.8M7.6 12.4h5.6"/>'
   };
   function tabIco(name) {
     const p = TAB_ICON[name] || '';
@@ -642,52 +630,18 @@
     return out;
   }
 
-  /* ---------- البحث ---------- */
-  function searchIndex(q) {
-    const needle = q.trim().toLowerCase();
-    if (needle.length < 2) return null;
-    const hits = [];
-    D.fields.forEach(f => {
-      (f.phases || []).forEach(ph => {
-        ph.steps.forEach(s => {
-          const hay = (s.title + ' ' + s.desc + ' ' + ph.title + ' ' + f.name + ' ' + f.en).toLowerCase();
-          if (hay.indexOf(needle) !== -1) {
-            hits.push({ kind: 'خطوة', field: f, title: s.title, sub: ph.title, href: `#/f/${f.id}/roadmap/${encodeURIComponent(s.id)}`, done: !!(progress[f.id] && progress[f.id][s.id]) });
-          }
-        });
-      });
-      (f.templates || []).forEach(tid => {
-        const tpl = D.templates[tid];
-        if (tpl && (tpl.title + ' ' + tpl.desc).toLowerCase().indexOf(needle) !== -1) {
-          hits.push({ kind: 'قالب', field: f, title: tpl.title, sub: tpl.filename, href: `#/f/${f.id}/templates` });
-        }
-      });
-      (f.courses || []).forEach(c => {
-        if ((c.name + ' ' + c.provider + ' ' + c.note).toLowerCase().indexOf(needle) !== -1) {
-          hits.push({ kind: 'كورس', field: f, title: c.name, sub: c.provider, href: `#/f/${f.id}/courses` });
-        }
-      });
-      (f.books || []).forEach(b => {
-        if ((b.title + ' ' + b.author + ' ' + b.note).toLowerCase().indexOf(needle) !== -1) {
-          hits.push({ kind: 'مرجع', field: f, title: b.title, sub: b.author, href: `#/f/${f.id}/books` });
-        }
-      });
-      (f.tools || []).forEach(toolId => {
-        const m = T.meta[toolId];
-        if (m && (m.title + ' ' + m.desc).toLowerCase().indexOf(needle) !== -1) {
-          hits.push({ kind: 'أداة', field: f, title: m.title, sub: m.desc, href: `#/f/${f.id}/tools/${encodeURIComponent(toolId)}` });
-        }
-      });
-    });
-    return hits;
-  }
+  /* ============================================================
+     البحث (ديسمبر ٢٠٢٦)
+     لوحة بحث كاملة: آخر عمليات البحث، آخر حاجة اتفتحت، فلاتر بالنوع،
+     تمييز الكلمة اللي اتكتبت، «يمكن تقصد»، عدّاد نتايج + وقت، لينك لكل
+     نتيجة، Ctrl+K و«/»، وبحث جوّه المجال الواحد مع زرار يوسّعه للموقع.
+     كلها على الجهاز: مفيش سيرفر ولا مكتبة برا.
+     ============================================================ */
 
-  /* خانة البحث بقت واحدة في الناف بار (والنسخة اللي جوه درج القائمة).
-     الدالتين دول بيمسكوا أي واحدة منهم، والصفحات القديمة لسه بتشتغل. */
+  /* خانة البحث بقت واحدة في الناف بار (والنسخة اللي جوه درج القائمة). */
   function navSearchEl() {
     return document.getElementById('vhSearch') || document.getElementById('topSearch');
   }
-
   function navSearchSync(v, source) {
     ['vhSearch', 'topSearch', 'vhSearchDrawer'].forEach((id) => {
       const el = document.getElementById(id);
@@ -695,36 +649,2010 @@
     });
   }
 
-  function searchFromAnywhere(v, source) {
-    if (document.getElementById('searchArea')) { runSearch(v, source); return; }
-    location.hash = '#/';
-    setTimeout(() => runSearch(v, source), 60);
+  /* ---------- تطبيع النص: عربي (همزات/تاء مربوطة/تشكيل) + إنجليزي ---------- */
+  const SX_TASHKEEL = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  const SX_LETTER = /[\p{L}\p{N}]/u;
+  const SX_ARABIC_FIX = /[أإآٱىؤئة]/g;
+  const SX_FIX_MAP = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ؤ': 'و', 'ئ': 'ي', 'ة': 'ه' };
+  const SX_NON_WORD = /[^\p{L}\p{N}]+/gu;
+
+  /* بيرجّع النص المطبَّع + خريطة لكل حرف مطبَّع بيرجّعه لمكانه في الأصل
+     (عشان نعلّم الكلمة اللي اتكتبت في العنوان الأصلي) */
+  function sxNormMap(str) {
+    const s = String(str == null ? '' : str);
+    let norm = '';
+    const map = [];
+    for (let i = 0; i < s.length; i++) {
+      let ch = s.charAt(i);
+      if (SX_TASHKEEL.test(ch)) continue;
+      ch = ch.toLowerCase();
+      if (SX_FIX_MAP[ch]) ch = SX_FIX_MAP[ch];
+      if (!SX_LETTER.test(ch)) {
+        if (norm && norm.charAt(norm.length - 1) !== ' ') { norm += ' '; map.push(i); }
+        continue;
+      }
+      norm += ch; map.push(i);
+    }
+    while (norm.charAt(norm.length - 1) === ' ') { norm = norm.slice(0, -1); map.pop(); }
+    return { norm, map };
+  }
+  /* نسخة سريعة: بترجّع النص المطبَّع وبس (من غير خريطة) — دي اللي بيستخدمها الفهرس */
+  function sxNorm(str) {
+    if (str == null) return '';
+    return String(str)
+      .toLowerCase()
+      .replace(SX_TASHKEEL, '')
+      .replace(SX_ARABIC_FIX, (c) => SX_FIX_MAP[c])
+      .replace(SX_NON_WORD, ' ')
+      .trim();
   }
 
-  function runSearch(q, source) {
-    navSearchSync(q, source);
+  /* بيلوّن الكلمات المطلوبة جوه النص الأصلي بأمان (كل حاجة بتتعمل escape) */
+  function sxHighlight(text, tokens) {
+    const src = String(text == null ? '' : text);
+    if (!tokens || !tokens.length) return esc(src);
+    const nm = sxNormMap(src);
+    if (!nm.norm) return esc(src);
+    const ranges = [];
+    tokens.forEach((t) => {
+      if (!t) return;
+      let from = 0, at;
+      while ((at = nm.norm.indexOf(t, from)) !== -1) {
+        const a = nm.map[at], b = nm.map[at + t.length - 1];
+        if (a != null && b != null) ranges.push([a, b + 1]);
+        from = at + t.length;
+      }
+    });
+    if (!ranges.length) return esc(src);
+    ranges.sort((x, y) => x[0] - y[0]);
+    const merged = [];
+    ranges.forEach((r) => {
+      const last = merged[merged.length - 1];
+      if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
+      else merged.push([r[0], r[1]]);
+    });
+    let out = '', cur = 0;
+    merged.forEach((r) => {
+      out += esc(src.slice(cur, r[0])) + '<mark class="sx-mark">' + esc(src.slice(r[0], r[1])) + '</mark>';
+      cur = r[1];
+    });
+    return out + esc(src.slice(cur));
+  }
 
-    const area = document.getElementById('searchArea');
-    const body = document.getElementById('homeBody');
-    const box = document.getElementById('searchResults');
-    if (!area) return;
+  /* ---------- أنواع المحتوى في البحث ---------- */
+  const SX_KINDS = [
+    ['field', 'مجال'], ['stage', 'مرحلة'], ['step', 'خطوة'], ['course', 'كورس'],
+    ['book', 'كتاب'], ['tool', 'أداة'], ['video', 'فيديو'], ['tpl', 'قالب']
+  ];
+  const SX_LABEL = {};
+  SX_KINDS.forEach((k) => { SX_LABEL[k[0]] = k[1]; });
+  const SX_W = { field: 26, stage: 18, step: 20, course: 14, book: 12, tool: 13, video: 11, tpl: 9 };
 
-    const hits = searchIndex(q);
-    if (!hits) { area.hidden = true; body.hidden = false; return; }
+  /* ---------- فهرس البحث (بيتبني مرة واحدة عند أول بحث) ---------- */
+  let SX = null;
 
-    area.hidden = false;
-    body.hidden = true;
-    document.getElementById('searchCount').textContent = hits.length ? hits.length + ' نتيجة' : '';
-    box.innerHTML = hits.length ? hits.slice(0, 60).map(h => `
-      <a class="res-item" href="${h.href}">
-        <span class="res-kind">${h.kind}</span>
-        <span class="res-main">
-          <b>${esc(h.title)}</b>
-          <span>${esc(h.sub)}</span>
-        </span>
-        <span class="res-field">${esc(h.field.name)}</span>
-      </a>`).join('')
-      : `<div class="empty">مفيش نتايج لـ «${esc(q)}». جرّب كلمة تانية زي: python، VLAN، أو محوّل.</div>`;
+  function sxItem(k, f, title, sub, href, hayTail, nt, pi) {
+    const t = nt == null ? sxNorm(title) : nt;
+    return {
+      k, fid: f.id, fname: f.name, title: String(title || ''), sub: String(sub || ''), href,
+      nt: t, hay: t + ' ' + f.sxHay + (hayTail ? ' ' + hayTail : ''), done: 0,
+      pi: (pi == null ? -1 : pi)   /* رقم المرحلة جوه المجال — منه بنقدّر المستوى */
+    };
+  }
+
+  function sxBuild() {
+    if (SX) return SX;
+    const items = [], byField = {};
+    D.fields.forEach((f) => {
+      const list = byField[f.id] = [];
+      const add = (it) => { items.push(it); list.push(it); };
+      f.sxHay = sxNorm(f.name) + ' ' + sxNorm(f.en || '') + ' ' + sxNorm(f.tagline || '');
+      add(sxItem('field', f, f.name, (f.en ? f.en + ' · ' : '') + (f.tagline || ''), '#/f/' + f.id + '/roadmap', ''));
+      (f.phases || []).forEach((ph, pi) => {
+        const nPh = sxNorm(ph.title);
+        add(sxItem('stage', f, ph.title, f.name + ' · مرحلة ' + (pi + 1), '#/f/' + f.id + '/roadmap/stage-' + pi, nPh + ' ' + sxNorm(ph.note || ''), null, pi));
+        (ph.steps || []).forEach((s) => {
+          const it = sxItem('step', f, s.title, f.name + ' · ' + ph.title, '#/f/' + f.id + '/roadmap/' + encodeURIComponent(s.id), nPh + ' ' + sxNorm(s.desc || ''), null, pi);
+          it.sid = s.id;
+          if (progress[f.id] && progress[f.id][s.id]) it.done = 1;
+          add(it);
+        });
+        if (ph.video && ph.video.title) add(sxItem('video', f, ph.video.title, f.name + ' · ' + ph.title, '#/f/' + f.id + '/videos', nPh + ' ' + sxNorm(ph.video.channel || ''), null, pi));
+      });
+      if (f.featured && f.featured.title) add(sxItem('video', f, f.featured.title, f.name + ' · فيديو البداية', '#/f/' + f.id + '/videos', sxNorm(f.featured.channel || '')));
+      (f.courses || []).forEach((c, i) => {
+        add(sxItem('course', f, c.name, f.name + ' · ' + (c.provider || 'كورس'), '#/f/' + f.id + '/courses/course-' + i, sxNorm(c.provider || '') + ' ' + sxNorm(c.note || '') + ' ' + sxNorm(c.group || '')));
+      });
+      (f.books || []).forEach((b, i) => {
+        add(sxItem('book', f, b.title, f.name + ' · ' + (b.author || 'كتاب'), '#/f/' + f.id + '/books/book-' + i, sxNorm(b.author || '') + ' ' + sxNorm(b.note || '')));
+      });
+      (f.tools || []).forEach((tid) => {
+        const m = (T && T.meta) ? T.meta[tid] : null;
+        if (m) add(sxItem('tool', f, m.title, f.name + ' · أداة', '#/f/' + f.id + '/tools/' + encodeURIComponent(tid), sxNorm(m.desc || '')));
+      });
+      (f.templates || []).forEach((tid, i) => {
+        const tp = (D.templates || {})[tid];
+        if (tp) add(sxItem('tpl', f, tp.title, f.name + ' · قالب', '#/f/' + f.id + '/templates/tpl-' + i, sxNorm(tp.desc || '')));
+      });
+    });
+    /* كلمات العناوين بس — دي اللي «يمكن تقصد» بتقترح منها */
+    const vocab = [], seen = {};
+    items.forEach((it) => {
+      it.nt.split(' ').forEach((w) => {
+        if (w.length < 3 || seen[w]) return;
+        seen[w] = 1; vocab.push(w);
+      });
+    });
+    SX = { items, byField, vocab };
+    return SX;
+  }
+
+  /* مسافة الحروف — بترجع أكبر من الحد بسرعة لو الكلمتين بعيدين */
+  function sxLev(a, b, max) {
+    if (a === b) return 0;
+    const la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > max) return max + 1;
+    let prev = new Array(lb + 1), cur = new Array(lb + 1), i, j;
+    for (j = 0; j <= lb; j++) prev[j] = j;
+    for (i = 1; i <= la; i++) {
+      cur[0] = i;
+      let best = cur[0];
+      for (j = 1; j <= lb; j++) {
+        const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return max + 1;
+      const t = prev; prev = cur; cur = t;
+    }
+    return prev[lb];
+  }
+
+  /* «يمكن قصد»: أقرب كلمة في العناوين لكل كلمة كتبها */
+  function sxDidYouMean(tokens) {
+    if (!tokens.length) return [];
+    const idx = sxBuild();
+    const out = [];
+    tokens.forEach((t) => {
+      if (t.length < 3) return;
+      const max = t.length <= 4 ? 1 : (t.length <= 7 ? 2 : 3);
+      let best = '', bestD = max + 1;
+      for (let i = 0; i < idx.vocab.length; i++) {
+        const w = idx.vocab[i];
+        if (Math.abs(w.length - t.length) > max) continue;
+        const d = sxLev(t, w, bestD - 1);
+        if (d < bestD) { bestD = d; best = w; if (d === 1) break; }
+      }
+      if (best && bestD <= max) out.push({ from: t, to: best, d: bestD });
+    });
+    return out;
+  }
+
+  /* fuse.min.js محلي في libs/ (الـCSP بيمنع الـCDN) وبيتحمّل بدري في الخلفية
+     عشان يبقى جاهز أول ما حد يكتب كلمة فيها غلطة. لو ماوصلش لأي سبب، البحث
+     الحرفي بيفضل شغال عادي — مفيش أي حاجة بتقف على المكتبة دي. */
+  (function vhLoadFuse() {
+    if (window.Fuse || typeof document === 'undefined') return;
+    try {
+      const sc = document.createElement('script');
+      sc.src = 'libs/fuse.min.js';
+      sc.async = true;
+      document.head.appendChild(sc);
+    } catch (e) {}
+  })();
+
+  /* ============================================================
+     مطابقة تقريبية بـfuse.js — للغلطات الإملائية
+     بتشتغل بس لما المطابقة الحرفية متلاقيش ولا نتيجة. المكتبة محلية في
+     libs/fuse.min.js (الـCSP بيمنع الـCDN) وبتتحمّل من نفس الملف فوق.
+     ============================================================ */
+  const SX_FUZZY_LIMIT = 200;
+
+  /* قد إيه نسمح بغلطات في الكلمة: ٤ حروف أو أقل مفيش سماح أصلًا (غلطة واحدة
+     في ٤ حروف معناها إن أي كلمة فيها تلات حروف منها هتتطابق)، وبعد كده غلطة
+     لحد ٩ حروف، اتنين لحد ١٣، وتلات بعد كده. */
+  function sxFuzzyMax(word) {
+    const n = word.length;
+    if (n < 5) return 0;
+    const errors = n < 10 ? 1 : n < 14 ? 2 : 3;
+    return Math.min(0.3, (errors + 0.5) / n);
+  }
+
+  /* ثلاثيات حروف من العناوين — بتختار المرشحين قبل فايز. من غيرها البحث
+     التقريبي على ٥٦٠٠ عنصر بياخد ١٠٠ مللي في كل حرف؛ معاها ٢–٥ مللي. */
+  let sxTri = null;
+  function sxTriIndex() {
+    if (sxTri) return sxTri;
+    const map = new Map();
+    sxBuild().items.forEach((it, i) => {
+      const str = it.nt;
+      const used = Object.create(null);
+      for (let p = 0; p + 3 <= str.length; p++) {
+        const g = str.slice(p, p + 3);
+        if (used[g]) continue;
+        used[g] = 1;
+        const list = map.get(g);
+        if (list) list.push(i); else map.set(g, [i]);
+      }
+    });
+    sxTri = map;
+    return map;
+  }
+  function sxTriCandidates(word) {
+    const map = sxTriIndex();
+    const picked = Object.create(null);
+    const out = [];
+    for (let p = 0; p + 3 <= word.length; p++) {
+      const list = map.get(word.slice(p, p + 3));
+      if (!list) continue;
+      for (let k = 0; k < list.length; k++) {
+        const idx = list[k];
+        if (picked[idx]) continue;
+        picked[idx] = 1;
+        out.push(idx);
+      }
+    }
+    return out;
+  }
+
+  /* مطابقة كلمة واحدة جوه مجموعة عناصر: بترجّع خريطة (رقم العنصر → الدرجة).
+     الكلمة القصيرة (٤ حروف أو أقل) لازم تكون موجودة زي ما هي؛ الأطول بيدوّر
+     عليها فايز بالسماح المناسب لطولها. */
+  function sxFuzzyToken(tok, ids, docs) {
+    const out = Object.create(null);
+    const max = sxFuzzyMax(tok);
+    if (max === 0) {
+      for (let i = 0; i < ids.length; i++) {
+        if (docs[ids[i]].hay.indexOf(tok) !== -1) out[ids[i]] = 0;
+      }
+      return out;
+    }
+    if (!ids.length) return out;
+    const fz = new window.Fuse(ids.map((i) => docs[i]), {
+      includeScore: true,
+      ignoreLocation: true,
+      ignoreFieldNorm: true,
+      minMatchCharLength: 2,
+      threshold: max,                  /* لازم هنا: fuse ٧ مابيقراش threshold من search() */
+      keys: [
+        { name: 'nt', weight: 0.6 },   /* العنوان */
+        { name: 'hay', weight: 0.4 }   /* العنوان + المجال + الشرح */
+      ]
+    });
+    fz.search(tok, { limit: SX_FUZZY_LIMIT }).forEach((r) => {
+      out[ids[r.refIndex]] = (typeof r.score === 'number' ? r.score : 1);
+    });
+    return out;
+  }
+
+  /* بترجّع [{it, score}] مرتبة بالأنسب. كل كلمة في البحث بتتطابق لوحدها،
+     والعنصر لازم تلاقيه كل الكلمات (مش أي كلمة) — عشان غلطة في كلمة واحدة
+     ما تفتحش الباب لكلام مالوش علاقة.
+     بنبدأ بالكلمة اللي مرشحيها أقل، وكل كلمة بعدها بتدور جوه اللي فاضل بس،
+     فالبحث بكلمتين مش بيبقى أبطأ من كلمة واحدة. */
+  function sxFuzzyHits(nq, pool, scoped) {
+    if (typeof window.Fuse !== 'function') return [];
+    const tokens = nq.split(' ').filter(Boolean);
+    if (!tokens.length) return [];
+    if (!tokens.some((t) => sxFuzzyMax(t) > 0)) return [];
+    const docs = scoped ? pool : sxBuild().items;
+    const all = scoped ? docs.map((_, i) => i) : null;
+    const jobs = tokens.map((tok) => ({
+      tok: tok,
+      ids: all || (sxFuzzyMax(tok) === 0 ? null : sxTriCandidates(tok))
+    }));
+    if (jobs.some((j) => j.ids && !j.ids.length)) return [];
+    jobs.sort((a, b) => ((a.ids ? a.ids.length : Infinity) - (b.ids ? b.ids.length : Infinity)));
+
+    let cur = jobs[0].ids || all;
+    let acc = null;
+    for (let j = 0; j < jobs.length; j++) {
+      const job = jobs[j];
+      let ids;
+      if (j === 0) ids = job.ids || all;
+      else if (job.ids) {
+        const keep = Object.create(null);
+        for (let q = 0; q < job.ids.length; q++) keep[job.ids[q]] = 1;
+        ids = cur.filter((id) => keep[id]);
+      } else ids = cur;
+      if (!ids.length) return [];
+      const map = sxFuzzyToken(job.tok, ids, docs);
+      const next = Object.create(null);
+      const out = [];
+      for (let i = 0; i < ids.length; i++) {
+        const id = ids[i];
+        const sc = map[id];
+        if (sc === undefined) continue;
+        next[id] = (acc ? acc[id] : 0) + sc;
+        out.push(id);
+      }
+      if (!out.length) return [];
+      acc = next;
+      cur = out;
+    }
+    const res = cur.map((id) => ({ it: docs[id], score: acc[id] }));
+    res.sort((a, b) => (a.score - b.score) || (a.it.nt.length - b.it.nt.length) || (a.it.title < b.it.title ? -1 : 1));
+    return res;
+  }
+
+  /* ---------- المحرّك ---------- */
+  function sxSearch(q, opts) {
+    const o = opts || {};
+    const nq = sxNorm(q);
+    const tokens = nq ? nq.split(' ').filter(Boolean) : [];
+    const res = { q: String(q || ''), nq, tokens, hits: [], counts: {}, total: 0, ms: 0, scopeFid: o.scopeFid || null, suggest: [] };
+    if (!tokens.length) return res;
+
+    const idx = sxBuild();
+    const pool = res.scopeFid ? (idx.byField[res.scopeFid] || []) : idx.items;
+    SX_KINDS.forEach((k) => { res.counts[k[0]] = 0; });
+    const t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+
+    for (let i = 0; i < pool.length; i++) {
+      const it = pool[i];
+      let ok = true;
+      for (let t = 0; t < tokens.length; t++) {
+        if (it.hay.indexOf(tokens[t]) === -1) { ok = false; break; }
+      }
+      if (!ok) continue;
+      let score = SX_W[it.k] || 0;
+      if (it.nt.indexOf(nq) !== -1) score += 60;
+      if (it.nt.indexOf(nq) === 0) score += 40;
+      for (let t = 0; t < tokens.length; t++) {
+        const at = it.nt.indexOf(tokens[t]);
+        if (at !== -1) score += 18;
+        if (at === 0) score += 12;
+      }
+      score -= Math.min(12, Math.floor(it.nt.length / 12));
+      if (it.done) score -= 3;
+      res.counts[it.k] = (res.counts[it.k] || 0) + 1;
+      res.hits.push({ it, score });
+    }
+    res.hits.sort((a, b) => (b.score - a.score) || (a.it.nt.length - b.it.nt.length) || (a.it.title < b.it.title ? -1 : 1));
+    res.total = res.hits.length;
+    res.ms = ((window.performance && performance.now) ? performance.now() : Date.now()) - t0;
+
+    /* مفيش ولا نتيجة حرفية؟ نجرّب المطابقة التقريبية (غلطة إملائية أو حرف
+       ناقص أو زيادة) — النتايج بتتحسب بنفس شكل الكروت، وبتتعلّم بـres.fuzzy
+       عشان السطر اللي فوق يقول إنها قريبة من اللي اتكتب مش مطابقة له. */
+    if (!res.total) {
+      const fz = sxFuzzyHits(nq, pool, !!res.scopeFid);
+      if (fz.length) {
+        res.fuzzy = true;
+        res.hits = fz.map((x) => ({ it: x.it, score: -x.score }));
+        res.total = res.hits.length;
+        SX_KINDS.forEach((k) => { res.counts[k[0]] = 0; });
+        res.hits.forEach((h) => { res.counts[h.it.k] = (res.counts[h.it.k] || 0) + 1; });
+        res.ms = ((window.performance && performance.now) ? performance.now() : Date.now()) - t0;
+      }
+    }
+
+    if (!res.total && res.scopeFid) {
+      /* مفيش نتايج جوّه المجال — نشوف لو فيه برا؟ لو فيه منقترحش «يمكن تقصد» */
+      let n = 0;
+      const all = idx.items;
+      for (let i = 0; i < all.length && !n; i++) {
+        let ok = true;
+        for (let t = 0; t < tokens.length; t++) { if (all[i].hay.indexOf(tokens[t]) === -1) { ok = false; break; } }
+        if (ok) n = 1;
+      }
+      res.widen = !!n;
+    }
+    if (!res.total && !res.widen) res.suggest = sxDidYouMean(tokens);
+    return res;
+  }
+
+  /* ---------- آخر عمليات البحث (على الجهاز) ---------- */
+  const K_SRECENT = 'volthub.search.recent.v1';
+  let sxRecentQ = load(K_SRECENT, []);
+  if (!Array.isArray(sxRecentQ)) sxRecentQ = [];
+
+  function sxRecentAdd(q) {
+    const s = String(q || '').trim();
+    if (sxNorm(s).length < 2) return;
+    const key = sxNorm(s);
+    sxRecentQ = sxRecentQ.filter((r) => r && sxNorm(r.q) !== key);
+    sxRecentQ.unshift({ q: s, t: Date.now() });
+    sxRecentQ = sxRecentQ.slice(0, 8);
+    save(K_SRECENT, sxRecentQ);
+  }
+  function sxRecentClear() {
+    sxRecentQ = [];
+    save(K_SRECENT, sxRecentQ);
+    toast('اتمسح تاريخ البحث');
+  }
+
+  /* آخر حاجة اتفتحت فعلًا (مش بحث) — من نفس قايمة «كمّل من مكانك» */
+  function sxViewed() {
+    const out = [];
+    (recent || []).forEach((r) => {
+      if (!r || !r.fid || !r.sid || out.length >= 4) return;
+      const f = fieldById(r.fid);
+      if (!f) return;
+      const st = allSteps(f).filter((x) => x.id === r.sid)[0];
+      if (!st) return;
+      if (out.some((x) => x.fid === f.id && x.sid === st.id)) return;
+      out.push({ fid: f.id, sid: st.id, title: st.title, field: f.name, href: '#/f/' + f.id + '/roadmap/' + encodeURIComponent(st.id) });
+    });
+    return out;
+  }
+
+  /* مجالات بيبدأ بيها أغلب الناس + كلمات بتجيب نتايج فعلًا */
+  const SX_POPULAR = ['programming', 'cyber', 'ai', 'data', 'graphic', 'uiux', 'languages', 'student'];
+  const SX_TRIES = ['python', 'sql', 'vlan', 'excel', 'تصميم', 'امن سيبراني', 'ذكاء اصطناعي', 'انجليزي'];
+
+  /* ---------- حالة اللوحة ---------- */
+  let sxPanel = null;
+  let sxKind = 'all';
+  let sxScopeAll = false;
+  let sxScopeFid = null;
+  let sxActive = -1;
+  let sxTimer = null;
+
+  const sxAbsUrl = (href) => { try { return new URL(href, location.href).href; } catch (e) { return href; } };
+
+  function sxCurrentField() {
+    const m = String(location.hash || '').match(/^#\/f\/([A-Za-z0-9_-]+)/);
+    return m ? fieldById(m[1]) : null;
+  }
+  function sxSyncScope() {
+    const f = sxCurrentField();
+    if (!f) { sxScopeFid = null; sxScopeAll = true; return; }
+    if (sxScopeFid !== f.id) { sxScopeFid = f.id; sxScopeAll = false; }
+  }
+
+  /* ============================================================
+     البحث — الدفعة التانية (ديسمبر ٢٠٢٦)
+     ٩) بحث بالصوت (Web Speech، ar-EG) · ١٠) بحث بصورة (مفتاح الزائر)
+     ١١) تثبيت نتيجة · ١٢) فلتر المستوى (تقديري من ترتيب المرحلة)
+     ١٥) مقترحات قريبة من المحتوى · ١٦) وضع التركيز · ١٨) بحث أوفلاين
+     كله على الجهاز، مفيش مكتبة جديدة ولا سيرفر.
+     ============================================================ */
+
+  /* ---------- أيقونات صغيرة (SVG زي باقي الموقع) ---------- */
+  const SX_PIN_ICO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 4h5.6l-.6 5.1 3 2.5V14H6.8v-2.4l3-2.5z"/><path d="M12 14v6"/></svg>';
+  const SX_FOCUS_ICO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.4 9.2V5.9c0-.8.7-1.5 1.5-1.5h3.3M15 4.4h3.2c.8 0 1.5.7 1.5 1.5v3.3M19.6 14.8v3.3c0 .8-.7 1.5-1.5 1.5H15M9.2 19.6H5.9c-.8 0-1.5-.7-1.5-1.5v-3.3"/></svg>';
+  const SX_MIC_ICO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9.2" y="3.2" width="5.6" height="10.6" rx="2.8"/><path d="M5.9 11.4a6.1 6.1 0 0 0 12.2 0M12 17.6v3"/></svg>';
+  const SX_IMG_ICO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="4.8" width="16.8" height="14.4" rx="2.6"/><circle cx="8.6" cy="10" r="1.5"/><path d="M4.4 16.6l4.6-4.1 3.1 2.7 3-2.6 4.5 4"/></svg>';
+
+  /* ---------- ١١) تثبيت نتيجة (محفوظة على الجهاز) ---------- */
+  const K_SPIN = 'volthub.search.pins.v1';
+  let sxPins = load(K_SPIN, []);
+  if (!Array.isArray(sxPins)) sxPins = [];
+  sxPins = sxPins.filter((p) => p && p.href && p.title).slice(0, 12);
+
+  const sxPinHas = (href) => sxPins.some((p) => p.href === href);
+
+  function sxPinToggle(it) {
+    if (sxPinHas(it.href)) {
+      sxPins = sxPins.filter((p) => p.href !== it.href);
+      save(K_SPIN, sxPins);
+      toast('اتشالت من المثبتة');
+    } else {
+      sxPins.unshift({ href: it.href, k: it.k, fid: it.fid, title: it.title, sub: it.sub || '', t: Date.now() });
+      sxPins = sxPins.slice(0, 12);
+      save(K_SPIN, sxPins);
+      toast('اتثبتت فوق اللوحة');
+    }
+    sxRender();
+  }
+
+  function sxPinRowHTML(p) {
+    return '<div class="sx-res sx-is-pin">' +
+      '<a class="sx-hit" href="' + esc(p.href) + '">' +
+        '<span class="sx-k sx-k-' + esc(p.k || 'step') + '">' + esc(SX_LABEL[p.k] || 'نتيجة') + '</span>' +
+        '<span class="sx-tx"><b class="sx-t">' + esc(p.title) + '</b>' +
+        '<span class="sx-s">' + esc(p.sub || '') + '</span></span>' +
+      '</a>' +
+      '<button type="button" class="sx-ib on" data-unpin="' + esc(p.href) + '" aria-label="شيل التثبيت" title="شيل التثبيت">' + SX_PIN_ICO + '</button>' +
+    '</div>';
+  }
+
+  function sxPinnedHTML() {
+    if (!sxPins.length) return '';
+    return '<section class="sx-pin-sec"><div class="sx-sec-h"><span>مثبتة</span><i>' + sxPins.length + ' محفوظة على الجهاز</i></div>' +
+      '<div class="sx-list">' + sxPins.map(sxPinRowHTML).join('') + '</div></section>';
+  }
+
+  /* ---------- ١٢) فلتر المستوى (تقديري من ترتيب المرحلة جوه المجال) ---------- */
+  const SX_LEVELS = [['all', 'الكل'], ['beginner', 'مبتدئ'], ['mid', 'متوسط'], ['adv', 'متقدم']];
+  const SX_LEVEL_NAME = { beginner: 'مبتدئ', mid: 'متوسط', adv: 'متقدم' };
+  let sxLevel = 'all';
+
+  /* مفيش حقل مستوى حقيقي في البيانات، فبنقدّره من موقع المرحلة:
+     أول تلت المراحل مبتدئ، الوسط متوسط، الآخر متقدم. تقدير مش تصنيف رسمي. */
+  function sxLevelOf(f, pi) {
+    const n = (f && f.phases) ? f.phases.length : 0;
+    if (!n || pi < 0) return '';
+    const r = pi / n;
+    return r < 1 / 3 ? 'beginner' : (r < 2 / 3 ? 'mid' : 'adv');
+  }
+
+  function sxLevelHTML(r) {
+    if (!r || !r.total || r.fromCache) return '';
+    if (sxKind !== 'all' && sxKind !== 'stage' && sxKind !== 'step') return '';
+    const out = SX_LEVELS.map((l) =>
+      '<button type="button" class="sx-chip sx-lchip' + (sxLevel === l[0] ? ' on' : '') + '" data-lvl="' + l[0] + '">' + l[1] + '</button>').join('');
+    return '<div class="sx-lvrow"><div class="sx-lvchips">' + out + '</div>' +
+      '<span class="sx-lvnote">المستوى تقديري من ترتيب المرحلة جوه المجال، مش تصنيف رسمي — الفلتر على المراحل والخطوات.</span></div>';
+  }
+
+  /* ---------- ١٥) مقترحات قريبة (من المحتوى بس) ---------- */
+  function sxRelated(r, list) {
+    const out = { stages: [], fields: [] };
+    if (!list.length) return out;
+    const cnt = {}, seenS = {}, seenF = {};
+    list.forEach((h) => { cnt[h.it.fid] = (cnt[h.it.fid] || 0) + 1; });
+    const topFid = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+    /* المراحل اللي جنب أول نتيجة — قبلها وبعدها */
+    list.filter((h) => h.it.fid === topFid && h.it.k === 'step' && h.it.pi >= 0).slice(0, 2).forEach((h) => {
+      const f = fieldById(h.it.fid);
+      if (!f) return;
+      [h.it.pi - 1, h.it.pi + 1].forEach((x) => {
+        const ph = (f.phases || [])[x];
+        if (!ph || seenS[f.id + ':' + x]) return;
+        seenS[f.id + ':' + x] = 1;
+        out.stages.push({ fid: f.id, pi: x, title: ph.title, field: f.name });
+      });
+    });
+    /* مجالات تانية فيها نفس الكلمة */
+    Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).forEach((fid) => {
+      if (fid === topFid || seenF[fid] || out.fields.length >= 3) return;
+      const f = fieldById(fid);
+      if (!f) return;
+      seenF[fid] = 1;
+      out.fields.push({ id: fid, name: f.name, n: cnt[fid] });
+    });
+    out.stages = out.stages.slice(0, 3);
+    return out;
+  }
+
+  function sxRelatedHTML(r, list) {
+    if (!r || !r.total || r.fromCache || list.length < 3) return '';
+    const rel = sxRelated(r, list);
+    if (!rel.stages.length && !rel.fields.length) return '';
+    let out = '';
+    if (rel.stages.length) {
+      out += rel.stages.map((s) =>
+        '<a class="sx-tag sx-tag-s" href="#/f/' + esc(s.fid) + '/roadmap/stage-' + s.pi + '">' +
+        '<span>' + esc(s.title) + '</span><i>' + esc(s.field) + ' · مرحلة ' + (s.pi + 1) + '</i></a>').join('');
+    }
+    if (rel.fields.length) {
+      out += rel.fields.map((f) =>
+        '<a class="sx-tag sx-tag-f" href="#/f/' + esc(f.id) + '/roadmap">' + esc(f.name) + ' <i>' + f.n + '</i></a>').join('');
+    }
+    return '<section class="sx-rel"><div class="sx-sec-h"><span>مقترحات قريبة</span></div>' +
+      '<div class="sx-tags">' + out + '</div>' +
+      '<p class="sx-rel-note">من المحتوى نفسه: المراحل اللي جنب النتيجة، ومجالات فيها نفس الكلمة — مش من بحث ناس تانية.</p></section>';
+  }
+
+  /* ---------- ١٨) بحث أوفلاين: آخر ٢٠ بحث بنتايجهم ---------- */
+  const K_SCACHE = 'volthub.search.cache.v1';
+  let sxCache = load(K_SCACHE, []);
+  if (!Array.isArray(sxCache)) sxCache = [];
+  const SX_CACHE_MAX = 20, SX_CACHE_HITS = 20;
+
+  const sxOffline = () => (typeof navigator !== 'undefined' && navigator.onLine === false);
+
+  function sxCachePut(q, list) {
+    const key = sxNorm(q);
+    if (!key || !list || !list.length) return;
+    sxCache = sxCache.filter((c) => c && sxNorm(c.q) !== key);
+    sxCache.unshift({
+      q: String(q).trim().slice(0, 60), t: Date.now(), total: list.length,
+      hits: list.slice(0, SX_CACHE_HITS).map((h) => ({ k: h.it.k, fid: h.it.fid, title: h.it.title, sub: h.it.sub, href: h.it.href, done: h.it.done }))
+    });
+    sxCache = sxCache.slice(0, SX_CACHE_MAX);
+    save(K_SCACHE, sxCache);
+  }
+
+  function sxCacheGet(q) {
+    const key = sxNorm(q);
+    if (!key) return null;
+    return sxCache.filter((c) => c && sxNorm(c.q) === key)[0] || null;
+  }
+
+  /* بنأجّل كتابة الكاش شوية: الكتابة بتحصل بعد ما الكتابة في الخانة تهدى،
+     مش مع كل حرف — عشان الموبايلات الضعيفة ماتتقلش. */
+  let sxCacheT = null, sxCachePend = null;
+
+  function sxCacheSoon(q, hits) {
+    /* لو المستخدم بدأ بحث جديد، بنحفظ اللي قبله على طول بدل ما نلغيه */
+    if (sxCachePend && sxNorm(sxCachePend.q) !== sxNorm(q)) sxCacheFlush();
+    sxCachePend = { q: q, hits: hits };
+    clearTimeout(sxCacheT);
+    sxCacheT = setTimeout(sxCacheFlush, 600);
+  }
+
+  function sxCacheFlush() {
+    clearTimeout(sxCacheT);
+    const p = sxCachePend;
+    sxCachePend = null;
+    if (p) sxCachePut(p.q, p.hits);
+  }
+
+  function sxCacheClear() {
+    sxCache = [];
+    save(K_SCACHE, sxCache);
+    toast('امسح كاش البحث');
+  }
+
+  function sxOfflineHTML() {
+    if (!sxCache.length) return '';
+    return '<section class="sx-sec"><div class="sx-sec-h"><span>بحث أوفلاين</span>' +
+      '<button type="button" class="sx-clear" data-clear-cache>امسح</button></div>' +
+      '<div class="sx-tags">' + sxCache.slice(0, 8).map((c) =>
+        '<button type="button" class="sx-tag sx-tag-off" data-cached="' + esc(c.q) + '">' + esc(c.q) +
+        ' <i>' + (c.total || c.hits.length) + '</i></button>').join('') + '</div>' +
+      '<p class="sx-off-note">آخر ' + sxCache.length + ' بحث محفوظين على جهازك بنتايجهم — بيفتحوا من غير إنترنت.</p></section>';
+  }
+
+  /* ---------- ١٦) وضع التركيز: الخطوة لوحدها ----------
+     دخول وخروج بأنيميشن ٢٨٠ms (وبيتشال خالص لو الجهاز مفعّل عليه
+     prefers-reduced-motion)، مؤقت بومودورو (٢٥ تركيز / ٥ راحة) جوه البار،
+     والحالة محفوظة على الجهاز: لو قفل الصفحة ورجع على نفس الخطوة بيرجع لوضع
+     التركيز. الخروج الصريح (زرار الخروج أو Escape) بيمسح الحالة. */
+  const K_FOCUS = 'volthub.focus.v1';
+  const SX_FOCUS_MS = 280;
+  let sxFocus = null;        /* { fid, sid, el, parent, next, startedAt, closing } */
+  let sxFocusPending = null; /* { fid, sid } مستنيين الرسم */
+  let sxFocusTimer = null;   /* مؤقت تحديث «انت بقالك…» */
+  let sxFocusMinute = -1;
+
+  function sxReduceMotion() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+
+  /* ---------- محرك بومودورو واحد ----------
+     محرك مشترك (window.VHPomo) بدل محركين منفصلين: بيحسب بالوقت الحقيقي
+     (Date.now) مش بعدّ تنازلي كل ثانية، عشان لما التاب ينام أو المتصفح يخنق
+     المؤقتات ميعوّجش الوقت. بار وضع التركيز بيرسمه دلوقتي، وأي حاجة تانية
+     (المحرر مثلًا) تقدر تشترك فيه بـ VHPomo.on بدل ما تعمل محرك جديد. */
+  const VHPomo = (function () {
+    const DUR = { focus: 25 * 60, break: 5 * 60 };
+    const K_SESS = 'volthub.pomo.sessions.v1';
+    const MAX_DAYS = 30;
+    let st = { mode: 'focus', left: DUR.focus, run: false, endsAt: 0 };
+    let timer = null;
+    const subs = [];
+
+    function dayKey(d) {
+      const x = d || new Date();
+      return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    }
+    function sessions() {
+      const o = load(K_SESS, {});
+      return (o && typeof o === 'object') ? o : {};
+    }
+    function sessionsToday() { return sessions()[dayKey()] || 0; }
+    function addSession() {
+      const o = sessions();
+      o[dayKey()] = (o[dayKey()] || 0) + 1;
+      const keys = Object.keys(o).sort();
+      while (keys.length > MAX_DAYS) { delete o[keys.shift()]; }
+      save(K_SESS, o);
+    }
+    function snap() {
+      return { mode: st.mode, left: st.left, run: st.run, endsAt: st.endsAt, total: DUR[st.mode], sessions: sessionsToday() };
+    }
+    function emit() {
+      const s = snap();
+      subs.forEach((f) => { try { f(s); } catch (e) {} });
+    }
+    function stopLoop() { if (timer) { clearInterval(timer); timer = null; } }
+    function loop() { stopLoop(); timer = setInterval(tick, 500); }
+    function fmt(sec) {
+      const s = Math.max(0, Math.round(sec));
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+    function finish() {
+      stopLoop();
+      st.run = false;
+      st.endsAt = 0;
+      const wasFocus = st.mode === 'focus';
+      if (wasFocus) addSession();
+      const nx = wasFocus ? 'break' : 'focus';
+      st.mode = nx;
+      st.left = DUR[nx];
+      emit();
+      try { if (navigator.vibrate) navigator.vibrate([300, 120, 300]); } catch (e) {}
+      toast(wasFocus ? 'خلصت ٢٥ دقيقة تركيز — خد ٥ دقايق راحة ⚡' : 'خلصت الراحة — يلا نرجع للتركيز ⚡');
+    }
+    function tick() {
+      if (!st.run) return;
+      const left = Math.max(0, Math.round((st.endsAt - Date.now()) / 1000));
+      if (left <= 0) { finish(); return; }
+      if (left !== st.left) { st.left = left; emit(); }
+    }
+    function start() {
+      if (st.run) return;
+      if (st.left <= 0) st.left = DUR[st.mode];
+      st.run = true;
+      st.endsAt = Date.now() + st.left * 1000;
+      loop();
+      emit();
+    }
+    function pause() {
+      if (!st.run) return;
+      st.left = Math.max(0, Math.round((st.endsAt - Date.now()) / 1000));
+      st.run = false;
+      st.endsAt = 0;
+      stopLoop();
+      emit();
+    }
+    function reset(mode) {
+      stopLoop();
+      const m = (mode === 'break') ? 'break' : 'focus';
+      st = { mode: m, left: DUR[m], run: false, endsAt: 0 };
+      emit();
+    }
+    function restore(saved) {
+      stopLoop();
+      const mode = (saved && saved.mode === 'break') ? 'break' : 'focus';
+      let left = DUR[mode];
+      if (saved && typeof saved.left === 'number' && isFinite(saved.left)) {
+        left = Math.max(0, Math.min(DUR[mode], Math.round(saved.left)));
+      }
+      st = { mode: mode, left: left, run: false, endsAt: 0 };
+      if (saved && saved.run && saved.endsAt) {
+        const rem = Math.round((saved.endsAt - Date.now()) / 1000);
+        if (rem > 0) {
+          st.left = Math.min(DUR[mode], rem);
+          st.run = true;
+          st.endsAt = saved.endsAt;
+          loop();
+        } else if (mode === 'focus') {
+          /* خلص وهو قافل الصفحة: بنسجّل الجلسة وننقله للراحة من غير صوت */
+          addSession();
+          st = { mode: 'break', left: DUR.break, run: false, endsAt: 0 };
+        }
+      }
+      emit();
+    }
+
+    return {
+      DUR: DUR,
+      fmt: fmt,
+      state: snap,
+      on(fn) {
+        subs.push(fn);
+        try { fn(snap()); } catch (e) {}
+        return function () { const i = subs.indexOf(fn); if (i >= 0) subs.splice(i, 1); };
+      },
+      start: start,
+      pause: pause,
+      toggle() { if (st.run) pause(); else start(); },
+      reset: reset,
+      toggleMode() { reset(st.mode === 'focus' ? 'break' : 'focus'); },
+      restore: restore,
+      stop: stopLoop
+    };
+  })();
+  try { window.VHPomo = VHPomo; } catch (e) {}
+
+  /* «دقيقة / دقيقتين / ٣ دقايق / ١٢ دقيقة» */
+  function sxArMin(n) {
+    if (n <= 0) return '';
+    if (n === 1) return 'دقيقة واحدة';
+    if (n === 2) return 'دقيقتين';
+    if (n <= 10) return n + ' دقايق';
+    return n + ' دقيقة';
+  }
+
+  function sxPomoElapsed() {
+    const el = document.getElementById('sxPomoEl');
+    if (!el) return;
+    if (!sxFocus) { el.textContent = ''; return; }
+    const mins = Math.floor((Date.now() - sxFocus.startedAt) / 60000);
+    const s = VHPomo.state();
+    const word = (s.mode === 'break') ? 'راحة' : 'مركز';
+    const txt = (mins <= 0)
+      ? 'انت لسه في أول دقيقة ' + word
+      : 'انت بقالك ' + sxArMin(mins) + ' ' + word;
+    if (el.textContent !== txt) el.textContent = txt;
+  }
+
+  function sxPomoPaint(s) {
+    const st = s || VHPomo.state();
+    const clock = document.getElementById('sxPomoClock');
+    const ico = document.getElementById('sxPomoIco');
+    const mode = document.getElementById('sxPomoM');
+    const t = document.getElementById('sxPomoT');
+    if (clock) clock.textContent = VHPomo.fmt(st.left);
+    if (ico) ico.textContent = st.run ? '⏸' : '▶';
+    if (t) {
+      t.classList.toggle('on', !!st.run);
+      t.setAttribute('aria-pressed', st.run ? 'true' : 'false');
+      t.title = st.run ? 'وقّف المؤقت' : 'ابدأ المؤقت';
+    }
+    if (mode) {
+      mode.textContent = (st.mode === 'focus') ? 'تركيز' : 'راحة';
+      mode.classList.toggle('brk', st.mode === 'break');
+      mode.title = 'بدّل بين تركيز ٢٥ وراحة ٥ — جلسات مكتملة النهارده: ' + st.sessions;
+    }
+    sxPomoElapsed();
+  }
+
+  function sxFocusBuild() {
+    let wrap = document.getElementById('sxFocus');
+    if (wrap) return wrap;
+    wrap = document.createElement('div');
+    wrap.id = 'sxFocus';
+    wrap.className = 'sx-focus';
+    wrap.hidden = true;
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.setAttribute('aria-label', 'وضع التركيز');
+    wrap.innerHTML =
+      '<div class="sx-focus-bar">' +
+        '<div class="sx-focus-top">' +
+          '<span class="sx-focus-k">وضع التركيز</span>' +
+          '<b class="sx-focus-t" id="sxFocusTitle"></b>' +
+        '</div>' +
+        '<div class="sx-pomo">' +
+          '<span class="sx-pomo-el" id="sxPomoEl"></span>' +
+          '<button type="button" class="sx-pomo-t" id="sxPomoT" aria-pressed="false" aria-label="ابدأ أو وقّف مؤقت التركيز" title="ابدأ المؤقت"><span id="sxPomoIco">▶</span><span id="sxPomoClock">25:00</span></button>' +
+          '<button type="button" class="sx-pomo-m" id="sxPomoM" title="بدّل بين تركيز ٢٥ وراحة ٥">تركيز</button>' +
+          '<button type="button" class="sx-pomo-r" id="sxPomoR" aria-label="ابدأ المؤقت من الأول" title="ابدأ المؤقت من الأول">⟲</button>' +
+        '</div>' +
+        '<button type="button" class="sx-focus-x" id="sxFocusExit">خروج ✕</button>' +
+      '</div>' +
+      '<div class="sx-focus-body" id="sxFocusBody"></div>';
+    document.body.appendChild(wrap);
+    wrap.querySelector('#sxFocusExit').addEventListener('click', function () { sxFocusExit(); });
+    wrap.querySelector('#sxPomoT').addEventListener('click', function () { VHPomo.toggle(); sxFocusSave(); });
+    wrap.querySelector('#sxPomoM').addEventListener('click', function () { VHPomo.toggleMode(); sxFocusSave(); });
+    wrap.querySelector('#sxPomoR').addEventListener('click', function () { VHPomo.reset(); sxFocusSave(); });
+    VHPomo.on(sxPomoPaint);
+    return wrap;
+  }
+
+  function sxFocusSave() {
+    if (!sxFocus) return;
+    save(K_FOCUS, {
+      fid: sxFocus.fid,
+      sid: sxFocus.sid,
+      startedAt: sxFocus.startedAt,
+      pomo: VHPomo.state()
+    });
+  }
+
+  function sxFocusClear() {
+    try { localStorage.removeItem(K_FOCUS); } catch (e) {}
+    try { localStorage.removeItem(K_FOCUS + '.bak'); } catch (e) {}
+  }
+
+  function sxFocusStopTick() {
+    if (sxFocusTimer) { clearInterval(sxFocusTimer); sxFocusTimer = null; }
+  }
+
+  function sxFocusStartTick() {
+    sxFocusStopTick();
+    sxFocusMinute = -1;
+    sxPomoElapsed();
+    sxFocusTimer = setInterval(function () {
+      sxPomoElapsed();
+      if (!sxFocus) return;
+      const m = Math.floor((Date.now() - sxFocus.startedAt) / 60000);
+      if (m !== sxFocusMinute) { sxFocusMinute = m; sxFocusSave(); }
+    }, 15000);
+  }
+
+  function sxFocusEnter(fid, sid) {
+    const href = '#/f/' + fid + '/roadmap/' + encodeURIComponent(sid);
+    sxClosePanel();
+    if (location.hash === href) { sxFocusApply(fid, sid); return; }
+    sxFocusPending = { fid: fid, sid: sid };
+    location.hash = href;
+  }
+
+  function sxFocusApply(fid, sid, opts) {
+    const el = document.getElementById('step-' + cssId(sid));
+    if (!el) return;
+    const wrap = sxFocusBuild();
+    const body = wrap.querySelector('#sxFocusBody');
+    const o = opts || {};
+    const wasOpen = (!wrap.hidden && !!sxFocus);
+    /* لو كان في خطوة تانية مفتوحة، بنرجّعها لمكانها الأول قبل ما نفتح الجديدة */
+    if (wasOpen && sxFocus.el && sxFocus.el !== el) {
+      const prev = sxFocus;
+      prev.el.classList.remove('sx-focus-target');
+      if (prev.parent && prev.parent.nodeType === 1 && prev.parent.isConnected) {
+        try { prev.parent.insertBefore(prev.el, prev.next || null); } catch (e) { try { prev.parent.appendChild(prev.el); } catch (e2) {} }
+      } else {
+        try { prev.el.remove(); } catch (e3) {}
+      }
+    }
+    sxFocus = {
+      fid: fid,
+      sid: sid,
+      el: el,
+      parent: el.parentNode,
+      next: el.nextSibling,
+      startedAt: (o.restore && o.restore.startedAt) || Date.now(),
+      closing: false
+    };
+    try { toggleStep(el, true); } catch (e) {}
+    el.classList.add('sx-focus-target');
+    body.appendChild(el);
+    const t = wrap.querySelector('#sxFocusTitle');
+    const titleEl = el.querySelector('.s-title');
+    if (t) t.textContent = titleEl ? titleEl.textContent : 'خطوة';
+    wrap.hidden = false;
+    wrap.classList.remove('sx-out');
+    if (wasOpen) {
+      wrap.classList.add('sx-in');
+    } else {
+      /* دخول ناعم: أول فريم مخفي، وبعدها بنرفع الكلاس عشان الـtransition يشتغل */
+      wrap.classList.remove('sx-in');
+      void wrap.offsetWidth;
+      wrap.classList.add('sx-in');
+    }
+    document.body.classList.add('sx-focus-on');
+    body.scrollTop = 0;
+    window.scrollTo(0, 0);
+    sxPomoPaint();
+    sxFocusStartTick();
+    sxFocusSave();
+  }
+
+  /* الخروج: بنرجّع الخطوة والصفحة الأول، وبعدين الستارة بتختفي بأنيميشن */
+  function sxFocusExit() {
+    const wrap = document.getElementById('sxFocus');
+    if (!sxFocus) {
+      if (wrap) { wrap.hidden = true; wrap.classList.remove('sx-in', 'sx-out'); }
+      return;
+    }
+    if (sxFocus.closing) return;
+    const st = sxFocus;
+    st.closing = true;
+    sxFocusStopTick();
+    VHPomo.pause();
+    sxFocusClear();
+    if (st.el) {
+      st.el.classList.remove('sx-focus-target');
+      if (st.parent && st.parent.nodeType === 1 && st.parent.isConnected) {
+        try { st.parent.insertBefore(st.el, st.next || null); } catch (e) { try { st.parent.appendChild(st.el); } catch (e2) {} }
+      } else {
+        /* الصفحة اتعاد رسمها (hashchange) — العنصر القديم مالوش لازمة */
+        try { st.el.remove(); } catch (e3) {}
+      }
+    }
+    document.body.classList.remove('sx-focus-on');
+    sxFocus = null;
+    if (!wrap) return;
+    wrap.classList.add('sx-out');
+    const done = function () {
+      wrap.hidden = true;
+      wrap.classList.remove('sx-in', 'sx-out');
+    };
+    if (sxReduceMotion()) done();
+    else setTimeout(done, SX_FOCUS_MS);
+  }
+
+  /* لو قفل الصفحة وهو في وضع التركيز ورجع على نفس الخطوة، بيرجعله */
+  function sxFocusRestore(tried) {
+    if (sxFocus || sxFocusPending) return;
+    const saved = load(K_FOCUS, null);
+    if (!saved || !saved.fid || !saved.sid) return;
+    /* جلسة قديمة بقالها أكتر من ١٢ ساعة مش بنكمّلها */
+    if (!saved.startedAt || (Date.now() - saved.startedAt) > 12 * 3600 * 1000) { sxFocusClear(); return; }
+    const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const sameField = parts[0] === 'f' && parts[1] === saved.fid && (!parts[2] || parts[2] === 'roadmap');
+    if (!sameField) { sxFocusClear(); return; }
+    const el = document.getElementById('step-' + cssId(saved.sid));
+    if (!el) {
+      /* الصفحة لسه بترسم (مجال بقوايم مواد مثلًا) — محاولة تانية واحدة */
+      if (!tried) setTimeout(function () { sxFocusRestore(true); }, 600);
+      return;
+    }
+    if (saved.pomo) { try { VHPomo.restore(saved.pomo); } catch (e) {} }
+    sxFocusApply(saved.fid, saved.sid, { restore: saved });
+  }
+
+  window.addEventListener('pagehide', function () { try { sxFocusSave(); } catch (e) {} });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { try { sxFocusSave(); } catch (e) {} }
+  });
+
+  /* ---------- ٩) البحث بالصوت ---------- */
+  const SX_SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  let sxMicRec = null, sxMicOn = false, sxMicGot = '', sxMicErr = '';
+
+  function sxVoiceNote(msg, bad) {
+    const el = document.getElementById('sxVoice');
+    if (!el) { if (msg) toast(msg); return; }
+    if (!msg) { el.hidden = true; el.textContent = ''; el.classList.remove('bad'); return; }
+    el.hidden = false;
+    el.textContent = msg;
+    el.classList.toggle('bad', !!bad);
+  }
+
+  function sxMicUI() {
+    const b = document.querySelector('.sx-mic');
+    if (b) { b.classList.toggle('on', sxMicOn); b.setAttribute('aria-pressed', sxMicOn ? 'true' : 'false'); }
+  }
+
+  function sxMicStop() {
+    sxMicOn = false;
+    if (sxMicRec) { try { sxMicRec.stop(); } catch (e) {} }
+    sxMicUI();
+  }
+
+  function sxMicStart() {
+    if (!SX_SR) { toast('المتصفح ده مش بيدعم البحث بالصوت'); return; }
+    if (sxMicOn) { sxMicStop(); return; }
+    let rec;
+    try { rec = new SX_SR(); } catch (e) { toast('مش قادر أفتح المايك في المتصفح ده'); return; }
+    rec.lang = 'ar-EG';
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    sxMicRec = rec;
+    sxMicOn = true;
+    sxMicGot = '';
+    sxMicErr = '';
+    if (!sxPanel || sxPanel.hidden) sxOpenPanel();
+    sxMicUI();
+    sxVoiceNote('بتسمعك… اتكلم دلوقتي');
+    rec.onresult = (ev) => {
+      let txt = '';
+      for (let i = ev.resultIndex; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+      txt = txt.trim();
+      if (!txt) return;
+      sxMicGot = txt;
+      const inp = navSearchEl();
+      if (inp) inp.value = txt;
+      navSearchSync(txt, inp);
+      sxRender();
+    };
+    rec.onerror = (ev) => {
+      const err = (ev && ev.error) ? String(ev.error) : 'unknown';
+      sxMicErr = err;
+      sxMicOn = false;
+      sxMicUI();
+      let msg = 'الصوت مظبوطش، جرّب تاني.';
+      if (err === 'not-allowed' || err === 'service-not-allowed') msg = 'المايك مقفول. اسمح للموقع بالمايك من إعدادات المتصفح.';
+      else if (err === 'no-speech') msg = 'مسمعتش حاجة — جرّب تاني.';
+      else if (err === 'audio-capture') msg = 'مفيش مايك متاح على الجهاز ده.';
+      else if (err === 'network') msg = 'تحويل الكلام لنص محتاج إنترنت.';
+      sxVoiceNote(msg, true);
+    };
+    rec.onend = () => {
+      const had = sxMicGot, bad = sxMicErr;
+      sxMicOn = false;
+      sxMicUI();
+      if (had) { sxRecentAdd(had); sxVoiceNote(''); }
+      else if (!bad) sxVoiceNote('مسمعتش حاجة — دوس على المايك وجرّب تاني.', true);
+    };
+    try { rec.start(); } catch (e) { sxMicStop(); sxVoiceNote('مش قادر أبدأ التسجيل، جرّب تاني.', true); }
+  }
+
+  function sxBuildMic() {
+    if (!SX_SR) return;   /* المتصفح مش بيدعم — الزرار مش بيظهر خالص */
+    const box = document.querySelector('.vhx-search');
+    if (!box || box.querySelector('.sx-mic')) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sx-mic';
+    b.title = 'دوّر بصوتك — عربي';
+    b.setAttribute('aria-label', 'بحث بالصوت');
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = SX_MIC_ICO;
+    box.classList.add('sx-has-mic');
+    box.appendChild(b);
+    b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); sxMicStart(); });
+  }
+
+  /* ---------- ١٠) البحث بصورة (بمفتاح الزائر، ومش بيتبعت غير لما يدوس) ---------- */
+  const SX_IMG_SYS = 'انت بتساعد في البحث جوه موقع VoltHub لمسارات التعلم العربي. ' +
+    'بتشوف سكرين شوت وبتطلع منه كلمات بحث قصيرة تدور بيها في المنصة. ' +
+    'متألفش حاجة مش باينة في الصورة، ومتكتبش أي كلام غير الـJSON المطلوب.';
+  const SX_IMG_PROMPT = 'شوف الصورة دي وطلّع منها كلمات البحث اللي تنفع تدوّر بيها في منصة مسارات تعلم (بالعربي أو الإنجليزي زي ما الصورة). ' +
+    'لو الصورة فيها كود أو اسم أداة أو خطأ، خد الاسم المهم بس. ' +
+    'رجّع JSON بالشكل ده بالظبط: {"q":"كلمات البحث","what":"وصف قصير للصورة في ٥ كلمات"}';
+
+  let sxImg = null;      /* { dataUrl, b64, mime, w, h, name } */
+  let sxImgBusy = false;
+
+  function sxImgBoxOpen() {
+    const box = document.getElementById('sxImgBox');
+    if (box) box.hidden = false;
+  }
+
+  function sxImgBoxClose() {
+    const box = document.getElementById('sxImgBox');
+    if (box) { box.hidden = true; box.innerHTML = ''; }
+    sxImg = null;
+  }
+
+  function sxImgNote(msg, kind) {
+    const box = document.getElementById('sxImgBox');
+    if (!box) { toast(msg); return; }
+    sxImgBoxOpen();
+    box.innerHTML = '<div class="sx-img-msg ' + (kind || '') + '">' + esc(msg) + '</div>' +
+      '<div class="sx-img-acts sx-img-acts-row"><button type="button" class="sx-img-x" id="sxImgClear">تمام</button></div>';
+  }
+
+  function sxImgRender() {
+    const box = document.getElementById('sxImgBox');
+    if (!box) return;
+    if (!sxImg) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="sx-img-row">' +
+        '<img class="sx-img-thumb" src="' + esc(sxImg.dataUrl) + '" alt="الصورة اللي اخترتها">' +
+        '<div class="sx-img-tx"><b>الصورة جاهزة</b><span>مفيش حاجة اتبعتت لسه</span></div>' +
+      '</div>' +
+      '<div class="sx-img-acts sx-img-acts-row">' +
+        '<button type="button" class="sx-img-go" id="sxImgGo">ابحث بالصورة</button>' +
+        '<button type="button" class="sx-img-x" id="sxImgClear">إلغاء</button>' +
+      '</div>';
+  }
+
+  function sxImgLoad(file) {
+    if (!file) return;
+    if (!/^image\//.test(String(file.type || ''))) { sxImgNote('اختار صورة بس (PNG أو JPG أو سكرين شوت).', 'bad'); return; }
+    if (file.size > 8 * 1024 * 1024) { sxImgNote('الصورة كبيرة أوي — خد سكرين شوت أصغر من ٨ ميجا.', 'bad'); return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const MAX = 1280;
+        let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) { sxImgNote('مش قادر أقرا الصورة دي.', 'bad'); return; }
+        const sc = Math.min(1, MAX / Math.max(w, h));
+        w = Math.round(w * sc); h = Math.round(h * sc);
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const cx = cv.getContext('2d');
+        cx.fillStyle = '#ffffff';
+        cx.fillRect(0, 0, w, h);
+        cx.drawImage(img, 0, 0, w, h);
+        let dataUrl = '';
+        try { dataUrl = cv.toDataURL('image/jpeg', 0.82); } catch (e) { dataUrl = ''; }
+        if (!dataUrl) { sxImgNote('مش قادر أجهّز الصورة دي، جرّب صورة تانية.', 'bad'); return; }
+        sxImg = { dataUrl: dataUrl, b64: dataUrl.split(',')[1] || '', mime: 'image/jpeg', w: w, h: h, name: String(file.name || 'screenshot') };
+        sxImgRender();
+      };
+      img.onerror = () => sxImgNote('الصورة مش مقروءة، جرّب صورة تانية.', 'bad');
+      img.src = String(fr.result || '');
+    };
+    fr.onerror = () => sxImgNote('مش قادر أقرا الملف ده.', 'bad');
+    fr.readAsDataURL(file);
+  }
+
+  function sxImgParse(out) {
+    const txt = String(out || '').trim();
+    if (!txt) return '';
+    try {
+      const j = JSON.parse(txt);
+      const v = j && (j.q || j.query || j.keywords);
+      if (Array.isArray(v)) return v.filter(Boolean).join(' ').slice(0, 80).trim();
+      if (v) return String(v).slice(0, 80).trim();
+    } catch (e) { /* مش JSON — بنكمّل */ }
+    const m = /"q"\s*:\s*"([^"]{2,80})"/.exec(txt);
+    if (m) return m[1].trim();
+    const first = txt.split('\n')[0].replace(/^[{"\s]+|[}"\s]+$/g, '').trim();
+    return first.length <= 80 ? first : first.slice(0, 80);
+  }
+
+  async function sxImgRun() {
+    if (!sxImg || sxImgBusy) return;
+    if (!aiCfg.key) {
+      const box = document.getElementById('sxImgBox');
+      if (box) {
+        sxImgBoxOpen();
+        box.innerHTML =
+          '<div class="sx-img-msg bad">البحث بالصورة بيستخدم مفتاح Gemini بتاعك انت (نفس مفتاح المساعد)، ومفيش مفتاح محفوظ على الجهاز ده. ' +
+          'المفتاح بيتحفظ في المتصفح بس.</div>' +
+          '<div class="sx-img-acts sx-img-acts-row">' +
+            '<button type="button" class="sx-img-go" id="sxImgCfg">افتح إعدادات المساعد</button>' +
+            '<button type="button" class="sx-img-x" id="sxImgClear">إلغاء</button>' +
+          '</div>';
+      }
+      return;
+    }
+    sxImgBusy = true;
+    const go = document.getElementById('sxImgGo');
+    if (go) { go.disabled = true; go.textContent = 'بيدوّر…'; }
+    try {
+      const model = (aiCfg.model || AI_MODEL_DEFAULT).trim();
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/'
+        + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(aiCfg.key);
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SX_IMG_SYS }] },
+          contents: [{ role: 'user', parts: [
+            { inlineData: { mimeType: sxImg.mime, data: sxImg.b64 } },
+            { text: SX_IMG_PROMPT }
+          ] }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 220, responseMimeType: 'application/json' }
+        })
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw aiUserError(aiErrMsg(res.status, data));
+      const cand = data && data.candidates && data.candidates[0];
+      const out = (cand && cand.content && cand.content.parts) ? cand.content.parts.map((p) => p.text || '').join('').trim() : '';
+      const q = sxImgParse(out);
+      if (!q) throw aiUserError('مش قادر أطلع كلمة بحث من الصورة دي. جرّب سكرين شوت أوضح.');
+      sxImgBoxClose();
+      sxSetQuery(q);
+      toast('بحث من الصورة: ' + q);
+    } catch (e) {
+      let msg;
+      if (e && e.vhUser) msg = e.message;
+      else if (e && e.name === 'TypeError') msg = 'مفيش اتصال بالإنترنت، أو المتصفح منع الطلب.';
+      else msg = 'حصلت مشكلة في الاتصال، جرب تاني.';
+      sxImgNote(msg, 'bad');
+    } finally {
+      sxImgBusy = false;
+      const b2 = document.getElementById('sxImgGo');
+      if (b2) { b2.disabled = false; b2.textContent = 'ابحث بالصورة'; }
+    }
+  }
+
+  /* ---------- اللوحة ---------- */
+  function sxEnsurePanel() {
+    if (sxPanel) return sxPanel;
+    ensureSearchCSS();
+    const el = document.createElement('div');
+    el.id = 'vhSearchPanel';
+    el.className = 'sx-panel';
+    el.hidden = true;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'بحث VoltHub');
+    el.innerHTML = `
+      <div class="sx-head">
+        <div class="sx-scope" id="sxScope" hidden></div>
+        <button class="sx-x" id="sxClose" type="button" aria-label="اقفل البحث">✕</button>
+      </div>
+      <div class="sx-tools" id="sxTools">
+        <button type="button" class="sx-img-btn" id="sxImgPick" title="اختار سكرين شوت أو اسحبها على اللوحة">${SX_IMG_ICO}<span>ابحث بصورة</span></button>
+        <span class="sx-voice" id="sxVoice" hidden></span>
+        <span class="sx-off" id="sxOff" hidden>أوفلاين</span>
+      </div>
+      <div class="sx-imgbox" id="sxImgBox" hidden></div>
+      <div class="sx-chips" id="sxChips" role="group" aria-label="فلتر نوع المحتوى" hidden></div>
+      <div class="sx-body" id="sxBody" aria-live="polite"></div>
+      <div class="sx-foot"><span class="sx-hint">↑↓ تنقّل · Enter يفتح · Esc يقفل · Ctrl K يفتح البحث</span></div>`;
+    document.body.appendChild(el);
+
+    /* ١٠) البحث بصورة: input مخفي + سحب وإفلات على اللوحة */
+    const fi = document.createElement('input');
+    fi.type = 'file';
+    fi.accept = 'image/*';
+    fi.id = 'sxImgInput';
+    fi.hidden = true;
+    el.appendChild(fi);
+    fi.addEventListener('change', () => {
+      const f = fi.files && fi.files[0];
+      fi.value = '';
+      if (f) sxImgLoad(f);
+    });
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('#sxImgPick')) { fi.click(); return; }
+      if (e.target.closest('#sxImgGo')) { sxImgRun(); return; }
+      if (e.target.closest('#sxImgCfg')) { sxImgBoxClose(); openAISettings(); return; }
+      if (e.target.closest('#sxImgClear')) { sxImgBoxClose(); return; }
+    });
+    el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('sx-drag'); });
+    el.addEventListener('dragleave', (e) => { if (!el.contains(e.relatedTarget)) el.classList.remove('sx-drag'); });
+    el.addEventListener('drop', (e) => {
+      e.preventDefault();
+      el.classList.remove('sx-drag');
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) sxImgLoad(f);
+    });
+
+    el.querySelector('#sxClose').addEventListener('click', () => { sxClearInput(); sxClosePanel(); });
+    el.querySelector('#sxBody').addEventListener('click', sxBodyClick);
+    el.addEventListener('click', (e) => {
+      const sb = e.target.closest('[data-scope]');
+      if (!sb) return;
+      sxScopeAll = sb.getAttribute('data-scope') === 'all';
+      sxRender();
+      const inp = navSearchEl();
+      if (inp) { try { inp.focus({ preventScroll: true }); } catch (err) {} }
+    });
+    el.querySelector('#sxChips').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-kind]');
+      if (!b) return;
+      sxKind = b.getAttribute('data-kind');
+      sxRender();
+    });
+    sxPanel = el;
+    return el;
+  }
+
+  function sxPlace() {
+    const input = navSearchEl();
+    if (!sxPanel || !input) return;
+    const r = input.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+    const wide = vw >= 640;
+    const w = wide ? Math.min(520, vw - 24) : vw - 16;
+    const bottomRoom = wide ? 24 : 96;   /* الشريط السفلي في الموبايل */
+    sxPanel.style.width = w + 'px';
+    sxPanel.style.top = Math.round(r.bottom + 8) + 'px';
+    /* بنلزق اللوحة في خانة البحث: لو فيه مكان على الشمال نمدّ من اليمين،
+       ولو الخانة على الطرف نفتح ناحية اليمين بدل ما نخرج برا الشاشة */
+    if (!wide || r.left >= w - 8) {
+      sxPanel.style.right = Math.max(8, Math.min(vw - r.right, vw - w - 8)) + 'px';
+      sxPanel.style.left = 'auto';
+    } else {
+      sxPanel.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + 'px';
+      sxPanel.style.right = 'auto';
+    }
+    sxPanel.style.maxHeight = Math.max(240, Math.round(vh - r.bottom - 8 - bottomRoom)) + 'px';
+  }
+
+  function sxInputValue() {
+    const input = navSearchEl();
+    return input ? input.value : '';
+  }
+
+  function sxOpenPanel(v, src) {
+    sxEnsurePanel();
+    const input = navSearchEl();
+    if (input && typeof v === 'string' && input.value !== v) input.value = v;
+    navSearchSync(input ? input.value : '', src || input);
+    sxSyncScope();
+    sxPanel.hidden = false;
+    document.body.classList.add('sx-open');
+    sxPlace();
+    sxRender();
+    if (input && src !== 'keep') { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }
+  }
+
+  function sxClosePanel() {
+    if (!sxPanel) return;
+    sxPanel.hidden = true;
+    document.body.classList.remove('sx-open');
+    sxActive = -1;
+    sxCacheFlush();
+    if (sxMicOn) sxMicStop();
+    sxVoiceNote('');
+  }
+
+  /* بتفضّي الخانة من غير ما تعيد الرسم */
+  function sxClearInput() {
+    const input = navSearchEl();
+    if (input) input.value = '';
+    navSearchSync('', input);
+  }
+
+  function sxSetQuery(q) {
+    const input = navSearchEl();
+    if (input) input.value = q;
+    navSearchSync(q, input);
+    sxRender();
+    if (input) { try { input.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  const SX_COPY_ICO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10.5" height="10.5" rx="2.6"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg>';
+
+  function sxChipsHTML(r) {
+    const out = ['<button type="button" class="sx-chip' + (sxKind === 'all' ? ' on' : '') + '" data-kind="all">الكل <b>' + r.total + '</b></button>'];
+    SX_KINDS.forEach((k) => {
+      const n = r.counts[k[0]] || 0;
+      out.push('<button type="button" class="sx-chip' + (sxKind === k[0] ? ' on' : '') + '" data-kind="' + k[0] + '"' + (n ? '' : ' data-zero="1"') + '>' + k[1] + (n ? ' <b>' + n + '</b>' : '') + '</button>');
+    });
+    return out.join('');
+  }
+
+  /* آخر لستة اتفرزت — زراير التثبيت والتركيز بتشاور عليها بالرقم */
+  let sxLast = { q: '', list: [] };
+
+  function sxRowHTML(it, tokens, i) {
+    const pinned = sxPinHas(it.href);
+    const lv = (it.k === 'stage' || it.k === 'step') ? sxLevelOf(fieldById(it.fid), it.pi) : '';
+    const lvHTML = lv ? '<span class="sx-lv sx-lv-' + lv + '">' + SX_LEVEL_NAME[lv] + '</span>' : '';
+    return '<div class="sx-res" role="option" data-i="' + i + '">' +
+      '<a class="sx-hit" href="' + esc(it.href) + '" data-i="' + i + '">' +
+        '<span class="sx-k sx-k-' + it.k + '">' + SX_LABEL[it.k] + '</span>' +
+        '<span class="sx-tx"><b class="sx-t">' + sxHighlight(it.title, tokens) + '</b>' +
+        '<span class="sx-meta"><span class="sx-s">' + esc(it.sub) + '</span>' + lvHTML + (it.done ? '<i class="sx-done">خلصتها</i>' : '') + '</span></span>' +
+      '</a>' +
+      '<div class="sx-acts">' +
+        '<button type="button" class="sx-ib' + (pinned ? ' on' : '') + '" data-pin="' + i + '" aria-label="' + (pinned ? 'شيل التثبيت' : 'ثبّت النتيجة') + '" title="' + (pinned ? 'شيل التثبيت' : 'ثبّت فوق') + '">' + SX_PIN_ICO + '</button>' +
+        (it.k === 'step' ? '<button type="button" class="sx-ib" data-focus="' + i + '" aria-label="وضع التركيز" title="وضع التركيز — الخطوة لوحدها">' + SX_FOCUS_ICO + '</button>' : '') +
+        '<button type="button" class="sx-copy" data-copy="' + esc(sxAbsUrl(it.href)) + '" aria-label="انسخ لينك النتيجة" title="انسخ اللينك">' + SX_COPY_ICO + '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function sxTag(q) {
+    return '<button type="button" class="sx-tag" data-q="' + esc(q) + '">' + esc(q) + '</button>';
+  }
+
+  function sxNoResultsExtra(r) {
+    let out = '';
+    if (!r.widen && r.suggest && r.suggest.length) {
+      let sq = r.nq;
+      r.suggest.forEach((s) => { sq = sq.split(s.from).join(s.to); });
+      const full = sq !== r.nq;
+      out += '<div class="sx-sug"><span>يمكن تقصد</span>' + (full ? sxTag(sq) : '') +
+        r.suggest.map((s) => (full && s.to === sq ? '' : sxTag(s.to))).join('') + '</div>';
+    }
+    if (r.scopeFid) out += '<button type="button" class="sx-wide" data-scope-all>دوّر في الموقع كله بدل المجال ده</button>';
+    out += '<div class="sx-tries"><span>جرّب كلمة تانية</span>' + SX_TRIES.slice(0, 5).map(sxTag).join('') + '</div>';
+    return out;
+  }
+
+  function sxResultsHTML(r) {
+    let list = sxKind === 'all' ? r.hits : r.hits.filter((h) => h.it.k === sxKind);
+    /* فلتر المستوى: بيطبّق على المراحل والخطوات بس (دول اللي ليهم موقع في المسار) */
+    if (sxLevel !== 'all' && !r.fromCache) {
+      list = list.filter((h) => (h.it.k === 'stage' || h.it.k === 'step') && sxLevelOf(fieldById(h.it.fid), h.it.pi) === sxLevel);
+    }
+    sxLast = { q: r.q, list: list };
+    const total = list.length;
+    const LIMIT = 60;
+    const sec = r.ms < 10 ? '0.01' : (r.ms / 1000).toFixed(2);
+    const head = total
+      ? (r.fromCache
+        ? '<div class="sx-status"><b>' + total + '</b> نتيجة محفوظة من بحث سابق على جهازك</div>'
+        : '<div class="sx-status"><b>' + total + '</b> نتيجة في <b>' + sec + '</b> ثانية' + (total > LIMIT ? ' · بيظهر أول ' + LIMIT : '') + (r.fuzzy ? ' · قريبة من اللي كتبته — مفيش تطابق حرفي' : '') + '</div>')
+      : '<div class="sx-status sx-none">مفيش نتايج لـ «' + esc(String(r.q).trim()) + '»' + (r.scopeFid ? ' جوّه المجال ده' : '') + (sxLevel !== 'all' ? ' بالمستوى اللي اخترته' : '') + '</div>';
+    const offBar = r.fromCache
+      ? '<div class="sx-offbar">أوفلاين · النتايج دي من الكاش على جهازك' + ((r.cachedTotal && r.cachedTotal > total) ? ' (أول ' + total + ' من ' + r.cachedTotal + ')' : '') + '</div>'
+      : '';
+    if (!total) return head + offBar + sxLevelHTML(r) + sxPinnedHTML() + sxNoResultsExtra(r);
+    return head + offBar + sxLevelHTML(r) + sxPinnedHTML() +
+      '<div class="sx-list" role="listbox" aria-label="نتايج البحث">' +
+      list.slice(0, LIMIT).map((h, i) => sxRowHTML(h.it, r.tokens, i)).join('') + '</div>' +
+      sxRelatedHTML(r, list);
+  }
+
+  function sxEmptyHTML() {
+    const parts = [];
+    if (sxPins.length) parts.push(sxPinnedHTML());
+    if (sxRecentQ.length) {
+      parts.push('<section class="sx-sec"><div class="sx-sec-h"><span>آخر عمليات البحث</span>' +
+        '<button type="button" class="sx-clear" data-clear-recent>امسح</button></div>' +
+        '<div class="sx-tags">' + sxRecentQ.map((r) => sxTag(r.q)).join('') + '</div></section>');
+    }
+    const viewed = sxViewed();
+    if (viewed.length) {
+      parts.push('<section class="sx-sec"><div class="sx-sec-h"><span>آخر حاجة فتحتها</span><i>كمّل من مكانك</i></div>' +
+        '<div class="sx-list sx-list-view">' + viewed.map((v) =>
+          '<a class="sx-view" href="' + esc(v.href) + '"><b>' + esc(v.title) + '</b><span>' + esc(v.field) + '</span></a>').join('') +
+        '</div></section>');
+    }
+    const pop = SX_POPULAR.map(fieldById).filter(Boolean).slice(0, 6);
+    if (pop.length) {
+      parts.push('<section class="sx-sec"><div class="sx-sec-h"><span>مجالات يبدأ بيها أغلب الناس</span></div>' +
+        '<div class="sx-tags">' + pop.map((f) => '<a class="sx-tag sx-tag-f" href="#/f/' + f.id + '/roadmap">' + esc(f.name) + '</a>').join('') + '</div></section>');
+    }
+    parts.push('<section class="sx-sec"><div class="sx-sec-h"><span>جرّب تدور على</span></div>' +
+      '<div class="sx-tags">' + SX_TRIES.map(sxTag).join('') + '</div></section>');
+    parts.push(sxOfflineHTML());
+    return '<div class="sx-empty">' + parts.join('') + '</div>';
+  }
+
+  /* علامة «أوفلاين» في شريط أدوات اللوحة */
+  function sxSyncOffline() {
+    const off = document.getElementById('sxOff');
+    if (off) off.hidden = !sxOffline();
+  }
+
+  function sxRender() {
+    const panel = sxEnsurePanel();
+    const q = sxInputValue();
+    const nq = sxNorm(q);
+    const chips = panel.querySelector('#sxChips');
+    const body = panel.querySelector('#sxBody');
+    const scope = panel.querySelector('#sxScope');
+
+    const cf = sxScopeFid ? fieldById(sxScopeFid) : null;
+    if (cf) {
+      scope.hidden = false;
+      scope.innerHTML =
+        '<button type="button" class="sx-scope-btn' + (sxScopeAll ? '' : ' on') + '" data-scope="field" title="ابحث جوّه المجال ده بس">جوّه ' + esc(cf.name) + '</button>' +
+        '<button type="button" class="sx-scope-btn' + (sxScopeAll ? ' on' : '') + '" data-scope="all" title="ابحث في كل الموقع">الموقع كله</button>';
+    } else { scope.hidden = true; scope.innerHTML = ''; }
+
+    sxSyncOffline();
+    if (!nq) {
+      chips.hidden = true;
+      body.innerHTML = sxEmptyHTML();
+      sxActive = -1;
+      return;
+    }
+    /* أوفلاين وبحث محفوظ قبل كده: بنعرض النتايج المحفوظة زي ما هي */
+    const cached = sxOffline() ? sxCacheGet(q) : null;
+    let r;
+    if (cached) {
+      const counts = {};
+      SX_KINDS.forEach((k) => { counts[k[0]] = 0; });
+      const hits = (cached.hits || []).map((h) => {
+        counts[h.k] = (counts[h.k] || 0) + 1;
+        return { it: { k: h.k, fid: h.fid, fname: '', title: h.title, sub: h.sub || '', href: h.href, done: h.done ? 1 : 0, pi: -1, nt: '', hay: '' }, score: 0 };
+      });
+      r = { q: String(q), nq, tokens: nq.split(' ').filter(Boolean), hits: hits, counts: counts,
+        total: hits.length, ms: 0, scopeFid: null, suggest: [], fromCache: true, cachedTotal: cached.total || hits.length };
+    } else {
+      r = sxSearch(q, { scopeFid: sxScopeAll ? null : sxScopeFid });
+      if (!sxOffline() && r.total) sxCacheSoon(q, r.hits);
+    }
+    chips.hidden = false;
+    chips.innerHTML = sxChipsHTML(r);
+    body.innerHTML = sxResultsHTML(r);
+    body.scrollTop = 0;
+    sxActive = -1;
+  }
+
+  function sxCopy(text, btn) {
+    const done = () => { if (btn) { btn.classList.add('on'); setTimeout(() => btn.classList.remove('on'), 1400); } toast('اللينك اتنسخ'); };
+    const fb = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('مش قادر أنسخ'); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fb);
+    else fb();
+  }
+
+  function sxBodyClick(e) {
+    const cp = e.target.closest('[data-copy]');
+    if (cp) { e.preventDefault(); e.stopPropagation(); sxCopy(cp.getAttribute('data-copy'), cp); return; }
+    if (e.target.closest('[data-clear-recent]')) { sxRecentClear(); sxRender(); return; }
+    if (e.target.closest('[data-clear-cache]')) { sxCacheClear(); sxRender(); return; }
+    if (e.target.closest('[data-scope-all]')) { sxScopeAll = true; sxRender(); return; }
+    /* ١١) تثبيت/فك تثبيت */
+    const pb = e.target.closest('[data-pin]');
+    if (pb) {
+      e.preventDefault(); e.stopPropagation();
+      const h = sxLast.list[+pb.getAttribute('data-pin')];
+      if (h) sxPinToggle(h.it);
+      return;
+    }
+    const ub = e.target.closest('[data-unpin]');
+    if (ub) {
+      e.preventDefault(); e.stopPropagation();
+      sxPins = sxPins.filter((p) => p.href !== ub.getAttribute('data-unpin'));
+      save(K_SPIN, sxPins);
+      toast('اتشالت من المثبتة');
+      sxRender();
+      return;
+    }
+    /* ١٦) وضع التركيز */
+    const fb = e.target.closest('[data-focus]');
+    if (fb) {
+      e.preventDefault(); e.stopPropagation();
+      const h = sxLast.list[+fb.getAttribute('data-focus')];
+      if (h && h.it.sid) sxFocusEnter(h.it.fid, h.it.sid);
+      return;
+    }
+    /* ١٢) فلتر المستوى */
+    const lb = e.target.closest('[data-lvl]');
+    if (lb) {
+      e.preventDefault(); e.stopPropagation();
+      sxLevel = lb.getAttribute('data-lvl');
+      if (sxKind !== 'all' && sxKind !== 'stage' && sxKind !== 'step') sxKind = 'all';
+      sxRender();
+      return;
+    }
+    /* ١٨) بحث محفوظ للأوفلاين */
+    const cb = e.target.closest('[data-cached]');
+    if (cb) { e.preventDefault(); sxSetQuery(cb.getAttribute('data-cached')); return; }
+    const qb = e.target.closest('[data-q]');
+    if (qb) { e.preventDefault(); sxSetQuery(qb.getAttribute('data-q')); return; }
+    const hit = e.target.closest('.sx-hit');
+    if (hit) { sxRecentAdd(sxInputValue()); sxClearInput(); sxClosePanel(); }
+  }
+
+  function sxKey(e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const hits = sxPanel ? Array.prototype.slice.call(sxPanel.querySelectorAll('.sx-hit')) : [];
+      if (!hits.length) return;
+      e.preventDefault();
+      sxActive += (e.key === 'ArrowDown' ? 1 : -1);
+      if (sxActive < 0) sxActive = hits.length - 1;
+      if (sxActive >= hits.length) sxActive = 0;
+      hits.forEach((h, i) => h.classList.toggle('is-on', i === sxActive));
+      try { hits[sxActive].scrollIntoView({ block: 'nearest' }); } catch (err) {}
+      return;
+    }
+    if (e.key === 'Enter') {
+      if (!sxPanel || sxPanel.hidden) { sxOpenPanel(); return; }
+      const hits = sxPanel.querySelectorAll('.sx-hit');
+      const el = hits[sxActive] || hits[0];
+      if (el) {
+        e.preventDefault();
+        sxRecentAdd(sxInputValue());
+        sxClearInput();
+        sxClosePanel();
+        location.hash = el.getAttribute('href');
+      }
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (sxPanel && !sxPanel.hidden) {
+        e.preventDefault();
+        if (sxInputValue()) sxSetQuery(''); else sxClosePanel();
+      }
+    }
+  }
+
+  function sxOnInput(src) {
+    navSearchSync(src.value, src);
+    if (!sxPanel || sxPanel.hidden) { sxOpenPanel(src.value, 'keep'); return; }
+    clearTimeout(sxTimer);
+    sxTimer = setTimeout(sxRender, 70);
+  }
+
+  /* بينزّل على عنصر معيّن بعد الرسم + بيعمل وميض عليه */
+  function sxLand(el, block) {
+    if (!el) return;
+    el.classList.add('sx-land');
+    setTimeout(() => {
+      try { el.scrollIntoView({ block: block || 'start', behavior: 'smooth' }); } catch (e) {}
+      el.classList.add('sx-flash');
+      setTimeout(() => el.classList.remove('sx-flash'), 1800);
+    }, 60);
+  }
+
+  function sxOpenFromDrawer(dr) {
+    const v = dr ? dr.value : '';
+    const closeBtn = document.getElementById('vhMenuClose');
+    if (closeBtn) closeBtn.click();
+    const input = navSearchEl();
+    if (input) input.value = v;
+    sxOpenPanel(v, 'keep');
+  }
+
+  function sxGlobalKey(e) {
+    if (e.key === 'Escape' && sxFocus) { e.preventDefault(); sxFocusExit(); return; }
+    const t = e.target || {};
+    const tag = String(t.tagName || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || !!t.isContentEditable;
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      sxOpenPanel();
+      const inp = navSearchEl();
+      if (inp) { try { inp.select(); } catch (err) {} }
+      return;
+    }
+    if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      sxOpenPanel();
+      return;
+    }
+    if (e.key === 'Escape' && !e.defaultPrevented && sxPanel && !sxPanel.hidden) sxClosePanel();
+  }
+
+  function sxOutside(e) {
+    if (!sxPanel || sxPanel.hidden) return;
+    if (sxPanel.contains(e.target)) return;
+    const inp = navSearchEl();
+    if (inp && (inp === e.target || inp.contains(e.target))) return;
+    const dr = document.getElementById('vhSearchDrawer');
+    if (dr && (dr === e.target || dr.contains(e.target))) return;
+    sxClosePanel();
+  }
+
+  function sxInit() {
+    sxEnsurePanel();
+    const inp = navSearchEl();
+    if (inp) {
+      inp.setAttribute('aria-controls', 'vhSearchPanel');
+      inp.addEventListener('input', () => sxOnInput(inp));
+      inp.addEventListener('focus', () => { if (sxPanel && sxPanel.hidden) { sxSyncScope(); sxOpenPanel(inp.value, 'keep'); } });
+      /* الخانة ممكن تفضل focused بعد ما اللوحة تقفل بـEsc — دوسة تانية لازم تفتحها تاني */
+      inp.addEventListener('click', () => { if (sxPanel && sxPanel.hidden) { sxSyncScope(); sxOpenPanel(inp.value, 'keep'); } });
+      inp.addEventListener('keydown', sxKey);
+    }
+    const dr = document.getElementById('vhSearchDrawer');
+    if (dr) {
+      dr.addEventListener('input', () => navSearchSync(dr.value, dr));
+      dr.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); sxOpenFromDrawer(dr); }
+        if (e.key === 'Escape') { dr.value = ''; navSearchSync('', dr); }
+      });
+    }
+    sxBuildMic();
+    window.addEventListener('online', () => { sxSyncOffline(); if (sxPanel && !sxPanel.hidden) sxRender(); });
+    /* لو المستخدم قفل التاب أو خرج من الصفحة، بنحفظ آخر بحث في الكاش على طول */
+    window.addEventListener('pagehide', sxCacheFlush);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sxCacheFlush(); });
+    window.addEventListener('offline', () => { sxSyncOffline(); if (sxPanel && !sxPanel.hidden) sxRender(); });
+    /* وضع التركيز: بنطبّقه بعد ما الصفحة ترسم، وبنسيب الوضع لو اتنقلنا لغيره */
+    window.addEventListener('hashchange', () => {
+      if (sxFocusPending) {
+        const pf = sxFocusPending;
+        sxFocusPending = null;
+        setTimeout(() => sxFocusApply(pf.fid, pf.sid), 90);
+        return;
+      }
+      if (sxFocus) sxFocusExit();
+    });
+    document.addEventListener('keydown', sxGlobalKey);
+    document.addEventListener('pointerdown', sxOutside, true);
+    window.addEventListener('resize', () => { if (sxPanel && !sxPanel.hidden) sxPlace(); });
+    window.addEventListener('scroll', () => { if (sxPanel && !sxPanel.hidden) sxPlace(); }, { passive: true });
+    window.addEventListener('hashchange', () => sxClosePanel());
+    /* بنجهّز الفهرس في وقت الفراغ عشان أول بحث يبقى فوري */
+    const warm = () => { try { sxBuild(); } catch (e) {} };
+    if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 2000);
+  }
+
+  /* ---------- ستايل اللوحة (موبايل الأول، نفس هوية VoltHub) ---------- */
+  function ensureSearchCSS() {
+    if (document.getElementById('vhSearchCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'vhSearchCSS';
+    st.textContent = `
+.sx-panel{position:fixed;z-index:125;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:18px;border:1px solid rgba(255,255,255,.13);color:#e9eef6;text-align:right;direction:rtl;
+  background:linear-gradient(180deg,rgba(16,21,40,.985),rgba(8,11,22,.995));
+  box-shadow:0 34px 80px -34px rgba(0,0,0,.98),inset 0 1px 0 rgba(255,255,255,.07);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.sx-panel[hidden]{display:none}
+.sx-head{display:flex;align-items:center;gap:8px;padding:9px 10px 0}
+.sx-scope{display:flex;gap:5px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.sx-scope::-webkit-scrollbar{display:none}
+.sx-scope[hidden]{display:none}
+.sx-scope-btn{flex:0 0 auto;font:inherit;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);color:#9fb0c4;white-space:nowrap}
+.sx-scope-btn.on{background:linear-gradient(160deg,rgba(0,212,232,.20),rgba(124,58,237,.24));border-color:rgba(34,211,238,.5);color:#e8fdff}
+.sx-x{margin-inline-start:auto;flex:0 0 auto;width:30px;height:30px;border-radius:50%;cursor:pointer;line-height:1;font-size:13px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#cbd5e1}
+.sx-x:hover{background:rgba(255,255,255,.12);color:#fff}
+.sx-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.07);
+  -webkit-mask-image:linear-gradient(to left,#000 88%,transparent);mask-image:linear-gradient(to left,#000 88%,transparent)}
+.sx-chips::-webkit-scrollbar{display:none}
+.sx-chips[hidden]{display:none}
+.sx-chip{flex:0 0 auto;font:inherit;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.035);color:#a9b7c8}
+.sx-chip b{font-family:var(--font-mono,monospace);font-size:10.5px;color:#7f8ea3}
+.sx-chip.on{background:linear-gradient(160deg,rgba(0,212,232,.20),rgba(124,58,237,.22));border-color:rgba(34,211,238,.52);color:#eafcff}
+.sx-chip.on b{color:#bff4ff}
+.sx-chip[data-zero="1"]{opacity:.42}
+.sx-body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 8px 10px}
+.sx-status{display:block;font-size:11.5px;color:#8fa0b4;padding:3px 6px 8px}
+.sx-status b{color:#dbe7f2;font-family:var(--font-mono,monospace);font-size:12px}
+.sx-status.sx-none{color:#c3cfdd}
+.sx-list{display:flex;flex-direction:column;gap:2px}
+.sx-res{display:flex;align-items:stretch;gap:4px;border-radius:12px;border:1px solid transparent}
+.sx-res:hover{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
+.sx-hit{display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:9px 8px;text-decoration:none;color:inherit;border-radius:12px}
+.sx-hit.is-on{background:rgba(34,211,238,.10);outline:1px solid rgba(34,211,238,.35)}
+.sx-k{flex:0 0 auto;font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;letter-spacing:.2px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#9fb0c4}
+.sx-k-field{background:rgba(0,212,232,.14);border-color:rgba(0,212,232,.35);color:#8ef0ff}
+.sx-k-stage{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.32);color:#d8cbff}
+.sx-k-step{background:rgba(57,229,140,.12);border-color:rgba(57,229,140,.3);color:#9bf3c4}
+.sx-k-course{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3);color:#ffd98a}
+.sx-k-book{background:rgba(96,165,250,.13);border-color:rgba(96,165,250,.3);color:#a9caff}
+.sx-k-tool{background:rgba(244,114,182,.12);border-color:rgba(244,114,182,.28);color:#ffb4d4}
+.sx-k-video{background:rgba(239,71,111,.12);border-color:rgba(239,71,111,.3);color:#ffb0bd}
+.sx-k-tpl{background:rgba(148,163,184,.13);border-color:rgba(148,163,184,.28);color:#cbd5e1}
+.sx-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.sx-t{font-size:13.5px;font-weight:600;color:#eef4fa;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sx-s{font-size:10.5px;color:#8b98a6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-done{font-style:normal;color:#39e58c}
+.sx-mark{background:rgba(0,212,232,.22);color:#d9feff;border-radius:3px;padding:0 1px}
+.sx-copy{flex:0 0 auto;align-self:center;width:32px;height:32px;border-radius:9px;cursor:pointer;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#8fa0b4}
+.sx-copy:hover{color:#eafcff;border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.12)}
+.sx-copy.on{color:#39e58c;border-color:rgba(57,229,140,.5)}
+.sx-empty{padding:2px}
+.sx-sec{padding:6px 4px 10px}
+.sx-sec + .sx-sec{border-top:1px solid rgba(255,255,255,.06);padding-top:10px}
+.sx-sec-h{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:11px;font-weight:800;color:#9fb0c4}
+.sx-sec-h i{margin-inline-start:auto;font-style:normal;font-size:10.5px;color:#6f7d8f;font-weight:600}
+.sx-clear{margin-inline-start:auto;font:inherit;font-size:10.5px;font-weight:700;color:#8fa0b4;background:transparent;border:0;cursor:pointer;padding:2px 4px}
+.sx-clear:hover{color:#ff8fa3}
+.sx-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sx-tag{font:inherit;font-size:12px;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none;
+  border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.04);color:#cfd9e6}
+.sx-tag:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);color:#fff}
+.sx-tag-f{color:#a9f0ff;border-color:rgba(0,212,232,.3);background:rgba(0,212,232,.08)}
+.sx-view{display:flex;flex-direction:column;gap:1px;padding:8px 9px;border-radius:10px;text-decoration:none;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.sx-view b{font-size:12.5px;color:#eef4fa;font-weight:600}
+.sx-view span{font-size:10.5px;color:#8b98a6}
+.sx-view:hover{border-color:rgba(34,211,238,.4)}
+.sx-sug{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 6px 4px;font-size:11.5px;color:#9fb0c4}
+.sx-tries{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:12px 6px 4px;font-size:11.5px;color:#9fb0c4}
+.sx-wide{margin:8px 6px;width:calc(100% - 12px);font:inherit;font-size:12px;font-weight:700;padding:9px 12px;border-radius:11px;cursor:pointer;
+  border:1px dashed rgba(34,211,238,.45);background:rgba(0,212,232,.07);color:#a9f0ff}
+.sx-wide:hover{background:rgba(0,212,232,.13)}
+.sx-foot{display:none;border-top:1px solid rgba(255,255,255,.07);padding:6px 12px;font-size:10.5px;color:#6f7d8f}
+.sx-flash{outline:2px solid rgba(34,211,238,.8);outline-offset:4px;border-radius:14px}
+.sx-land{scroll-margin-top:84px}
+@media (min-width:640px){.sx-land{scroll-margin-top:100px}}
+@media (min-width:640px){.sx-foot{display:block}}
+/* ---------- الدفعة التانية: صوت · صورة · تثبيت · مستوى · تركيز · أوفلاين ---------- */
+.sx-tools{display:flex;align-items:center;gap:6px;padding:8px 10px 2px}
+.sx-img-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+  padding:6px 10px;border-radius:999px;border:1px solid rgba(34,211,238,.35);background:rgba(0,212,232,.10);color:#bff4ff}
+.sx-img-btn:hover{background:rgba(0,212,232,.18);color:#eafcff}
+.sx-voice{font-size:11px;font-weight:700;color:#8ef0ff;display:inline-flex;align-items:center;gap:5px}
+.sx-voice::before{content:"";width:6px;height:6px;border-radius:50%;background:#22d3ee;animation:sxPulse 1.1s ease-in-out infinite}
+.sx-voice.bad{color:#ffb4c2}
+.sx-voice.bad::before{background:#ef476f;animation:none}
+.sx-voice[hidden]{display:none}
+@keyframes sxPulse{0%,100%{opacity:.25}50%{opacity:1}}
+.sx-off{margin-inline-start:auto;font-size:10.5px;font-weight:800;color:#ffd98a;border:1px solid rgba(251,191,36,.45);
+  background:rgba(251,191,36,.12);border-radius:999px;padding:3px 9px}
+.sx-off[hidden]{display:none}
+.sx-imgbox{border-bottom:1px solid rgba(255,255,255,.07);padding:8px 10px}
+.sx-imgbox[hidden]{display:none}
+.sx-img-row{display:flex;align-items:center;gap:9px}
+.sx-img-thumb{width:56px;height:56px;object-fit:cover;border-radius:9px;border:1px solid rgba(255,255,255,.16);flex:0 0 auto;background:#0b1116}
+.sx-img-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.sx-img-tx b{font-size:12px;color:#eaf2fa}
+.sx-img-tx span{font-size:10.5px;color:#8b98a6;line-height:1.5}
+.sx-img-acts{display:flex;gap:6px;flex:0 0 auto}
+.sx-img-acts-row{margin-top:8px}
+.sx-img-go{font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;padding:7px 12px;border-radius:10px;border:0;
+  background:linear-gradient(160deg,#22d3ee,#7c3aed);color:#04121a}
+.sx-img-go[disabled]{opacity:.6;cursor:progress}
+.sx-img-x{font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;padding:7px 12px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cfd9e6}
+.sx-img-msg{font-size:11.5px;line-height:1.7;color:#cfd9e6;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;padding:8px 10px}
+.sx-img-msg.bad{color:#ffd7de;border-color:rgba(239,71,111,.35);background:rgba(239,71,111,.10)}
+.sx-panel.sx-drag{outline:2px dashed rgba(34,211,238,.7);outline-offset:-6px}
+.sx-acts{display:flex;align-items:center;gap:2px;flex:0 0 auto;padding-inline-end:2px}
+.sx-ib{width:30px;height:30px;border-radius:9px;cursor:pointer;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#8fa0b4}
+.sx-ib:hover{color:#eafcff;border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.12)}
+.sx-ib.on{color:#ffd98a;border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.14)}
+.sx-pin-sec{border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:6px;padding:2px 2px 8px}
+.sx-is-pin{background:rgba(251,191,36,.05)}
+.sx-lvrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 4px 8px}
+.sx-lvchips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.sx-lvchips::-webkit-scrollbar{display:none}
+.sx-lchip{font-size:11px;padding:4px 9px}
+.sx-lvnote{flex:1 1 100%;font-size:10px;line-height:1.6;color:#7f8ea3}
+.sx-meta{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden}
+.sx-meta .sx-s{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-meta .sx-lv,.sx-meta .sx-done{flex:0 0 auto}
+.sx-lv{font-weight:800;font-size:10px;padding:1px 5px;border-radius:5px}
+.sx-lv-beginner{color:#9bf3c4;background:rgba(57,229,140,.14)}
+.sx-lv-mid{color:#ffd98a;background:rgba(251,191,36,.14)}
+.sx-lv-adv{color:#ffb4d4;background:rgba(244,114,182,.14)}
+.sx-rel{border-top:1px solid rgba(255,255,255,.07);margin-top:8px;padding:10px 4px 4px}
+.sx-tag-s{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;text-decoration:none;text-align:start}
+.sx-tag-s i{font-style:normal;font-size:9.5px;color:#8b98a6}
+.sx-tag-f i{font-style:normal;font-size:9.5px;color:#7f8ea3}
+.sx-rel-note{margin:7px 2px 0;font-size:10px;line-height:1.7;color:#6f7d8f}
+.sx-offbar{margin:0 4px 8px;font-size:11px;font-weight:700;color:#ffd98a;background:rgba(251,191,36,.10);
+  border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:7px 10px}
+.sx-tag-off i{font-style:normal;color:#7f8ea3;font-size:9.5px}
+.sx-off-note{margin:7px 2px 0;font-size:10px;line-height:1.7;color:#6f7d8f}
+.sx-focus{position:fixed;inset:0;z-index:145;display:flex;flex-direction:column;overflow:auto;
+  direction:rtl;text-align:right;color:#e9eef6;background:linear-gradient(180deg,#0a1020,#050810);
+  opacity:0}
+.sx-focus[hidden]{display:none}
+.sx-focus.sx-in{animation:sxFocusIn .28s cubic-bezier(.2,.8,.2,1) both}
+.sx-focus.sx-out{animation:sxFocusOut .26s ease both;pointer-events:none}
+@keyframes sxFocusIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes sxFocusOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px) scale(.99)}}
+@media (prefers-reduced-motion:reduce){
+  .sx-focus{opacity:1;transform:none}
+  .sx-focus.sx-in,.sx-focus.sx-out{animation:none}
+  .sx-focus.sx-out{opacity:0}
+}
+.sx-focus-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:rgba(8,12,22,.94);border-bottom:1px solid rgba(255,255,255,.1)}
+.sx-focus-top{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0;order:1}
+.sx-focus-k{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#8ef0ff;background:rgba(0,212,232,.14);
+  border:1px solid rgba(34,211,238,.4);border-radius:999px;padding:4px 9px}
+.sx-focus-t{flex:1;min-width:0;font-size:13px;font-weight:700;color:#eaf2fa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-focus-x{order:3;flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:8px 14px;border-radius:11px;
+  border:1px solid rgba(255,120,140,.45);background:rgba(239,71,111,.16);color:#ffd7de}
+.sx-focus-x:hover{background:rgba(239,71,111,.26);border-color:rgba(255,120,140,.7)}
+.sx-pomo{display:flex;align-items:center;gap:7px;flex:0 0 auto;order:2}
+.sx-pomo-el{font-size:11px;font-weight:700;color:#9fb0c4;white-space:nowrap}
+.sx-pomo-t{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:800;
+  cursor:pointer;padding:6px 11px;border-radius:10px;border:1px solid rgba(34,211,238,.42);
+  background:rgba(34,211,238,.10);color:#bff4ff;direction:ltr;font-variant-numeric:tabular-nums}
+.sx-pomo-t:hover{background:rgba(34,211,238,.18)}
+.sx-pomo-t.on{background:rgba(34,211,238,.22);border-color:rgba(34,211,238,.75);color:#eafcff}
+.sx-pomo-t span:first-child{font-size:10px}
+.sx-pomo-m{font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;padding:4px 9px;border-radius:999px;
+  border:1px solid rgba(167,139,250,.45);background:rgba(167,139,250,.14);color:#e3d9ff}
+.sx-pomo-m.brk{border-color:rgba(57,229,140,.5);background:rgba(57,229,140,.14);color:#c8ffdf}
+.sx-pomo-r{font:inherit;font-size:13px;line-height:1;cursor:pointer;width:28px;height:28px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#c3d2e2}
+.sx-pomo-r:hover{color:#eafcff;border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.12)}
+@media (max-width:760px){
+  .sx-focus-bar{flex-wrap:wrap;gap:8px;padding:8px 12px}
+  .sx-focus-top{flex:1 1 auto}
+  .sx-focus-x{order:2;padding:7px 11px}
+  .sx-pomo{order:3;flex:1 1 100%;justify-content:space-between;gap:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
+  .sx-pomo-el{font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+}
+.sx-focus-body{flex:1 1 auto;width:100%;max-width:780px;margin:0 auto;padding:14px 12px 70px}
+body.sx-focus-on #app,body.sx-focus-on .vhx-nav,body.sx-focus-on .vhx-tabs,body.sx-focus-on .ai-fab,body.sx-focus-on .ai-bub{display:none!important}
+body.sx-focus-on{overflow:hidden}
+.sx-focus-btn{display:inline-flex;align-items:center;gap:6px}
+.sx-mic{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;
+  display:grid;place-items:center;cursor:pointer;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#b9c6d6}
+.sx-mic:hover{color:#eafcff;border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.14)}
+.sx-mic.on{color:#04121a;background:#22d3ee;border-color:#22d3ee;animation:sxMicGlow 1.2s ease-in-out infinite}
+@keyframes sxMicGlow{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.5)}50%{box-shadow:0 0 0 5px rgba(34,211,238,0)}}
+.vhx-search.sx-has-mic input{padding-inline-end:40px}
+@media (max-width:639px){
+  .sx-t{font-size:14px}
+  .sx-hit{padding:10px 8px}
+  .sx-copy{width:32px;height:32px}
+  .sx-ib{width:32px;height:32px}
+  .sx-mic{width:24px;height:24px;inset-inline-end:5px}
+  .vhx-search.sx-has-mic input{padding-inline-end:36px}
+}
+`;
+    document.head.appendChild(st);
+  }
+
+  /* ---------- إضافات VS Code: بحث + فلاتر + نسخ الأمر ----------
+     التصنيف يدوي ومكتوب هنا، مفيش علامة في البيانات:
+     «الأهم» = إضافات المبتدئ محتاجها فعلًا وآمنة تتثبّت من غير إعداد،
+     «للمبتدئين» = بسيطة، من غير إعداد ولا مخاطرة، وبتفرق في الشغل اليومي.
+     لو عايز تعدّل التصنيف، عدّل القائمتين دول وبس. */
+  const VSCODE_ESSENTIAL_IDS = [
+    'esbenp.prettier-vscode',
+    'christian-kohler.path-intellisense',
+    'streetsidesoftware.code-spell-checker',
+    'formulahendry.auto-rename-tag',
+    'usernamehw.errorlens',
+    'eamodio.gitlens',
+    'ritwickdey.LiveServer',
+    'dbaeumer.vscode-eslint',
+    'rangav.vscode-thunder-client',
+    'ms-python.python',
+    'ms-python.vscode-pylance',
+    'formulahendry.code-runner'
+  ];
+  const VSCODE_BEGINNER_IDS = [
+    'esbenp.prettier-vscode',
+    'PKief.material-icon-theme',
+    'adpyke.codesnap',
+    'streetsidesoftware.code-spell-checker',
+    'aaron-bond.better-comments',
+    'oderwat.indent-rainbow',
+    'zhuangtongfa.material-theme',
+    'formulahendry.auto-rename-tag',
+    'formulahendry.auto-close-tag',
+    'usernamehw.errorlens',
+    'gruntfuggly.todo-tree',
+    'christian-kohler.path-intellisense',
+    'ritwickdey.LiveServer',
+    'pranaygp.vscode-css-peek',
+    'ecmel.vscode-html-css',
+    'Zignd.html-css-class-completion',
+    'naumovs.color-highlight',
+    'jock.svg',
+    'dsznajder.es7-react-js-snippets',
+    'christian-kohler.npm-intellisense',
+    'mikestead.dotenv',
+    'formulahendry.code-runner',
+    'mhutchie.git-graph'
+  ];
+
+  function vscodeExtCardHTML(ext) {
+    const cmd = 'code --install-extension ' + ext.id;
+    return `
+          <article class="vscode-ext-card">
+            <div class="vscode-ext-top"><span class="vscode-ext-mark" aria-hidden="true">&lt;/&gt;</span><span class="vscode-ext-kicker">VS CODE EXTENSION</span></div>
+            <h5 class="vscode-ext-name" dir="ltr">${esc(ext.name)}</h5>
+            <code class="vscode-ext-id" dir="ltr">${esc(ext.id)}</code>
+            <p>${esc(ext.desc)}</p>
+            <div class="vscode-ext-actions">
+              <button type="button" class="btn ghost vscode-ext-copy" data-copy="${esc(cmd)}" title="${esc(cmd)}">نسخ الأمر</button>
+              <a class="btn ghost vscode-ext-link" href="${esc(ext.url)}" target="_blank" rel="noopener noreferrer">افتح صفحة الإضافة ↗</a>
+            </div>
+          </article>`;
   }
 
   function extensionGroupsHTML(groups) {
@@ -734,14 +2662,7 @@
           <h4>${esc(group.title)}</h4>
           <span>${group.items.length} إضافة</span>
         </header>
-        <div class="vscode-ext-grid">${group.items.map(ext => `
-          <article class="vscode-ext-card">
-            <div class="vscode-ext-top"><span class="vscode-ext-mark" aria-hidden="true">&lt;/&gt;</span><span class="vscode-ext-kicker">VS CODE EXTENSION</span></div>
-            <h5 class="vscode-ext-name" dir="ltr">${esc(ext.name)}</h5>
-            <code class="vscode-ext-id" dir="ltr">${esc(ext.id)}</code>
-            <p>${esc(ext.desc)}</p>
-            <a class="btn ghost vscode-ext-link" href="${esc(ext.url)}" target="_blank" rel="noopener noreferrer">افتح صفحة الإضافة ↗</a>
-          </article>`).join('')}</div>
+        <div class="vscode-ext-grid">${group.items.map(vscodeExtCardHTML).join('')}</div>
       </section>`).join('')}</div>`;
   }
 
@@ -749,6 +2670,9 @@
     const data = f.vscodeExtensions || {};
     const groups = data.groups || [];
     const count = groups.reduce((sum, group) => sum + group.items.length, 0);
+    const all = [];
+    groups.forEach((group, gi) => (group.items || []).forEach(ext => all.push({ ext: ext, gi: gi })));
+
     root.innerHTML = `
       <section class="vscode-ext-section">
         <header class="vscode-ext-intro">
@@ -759,15 +2683,97 @@
           </div>
           <div class="vscode-ext-intro-count"><b dir="ltr">${count}</b><span>إضافة · ${groups.length} مجموعات</span></div>
         </header>
-        ${extensionGroupsHTML(groups)}
+        <div class="vscode-ext-toolbar">
+          <label class="vscode-ext-search">
+            <span class="vscode-ext-search-ico" aria-hidden="true">⌕</span>
+            <input type="search" id="vscodeExtSearch" autocomplete="off" placeholder="ابحث بالاسم أو المعرّف أو الوصف…" aria-label="ابحث في إضافات VS Code">
+          </label>
+          <div class="vscode-ext-chips" role="group" aria-label="فلتر الإضافات">
+            <button type="button" class="vscode-ext-chip on" data-ext-filter="all" aria-pressed="true">الكل</button>
+            <button type="button" class="vscode-ext-chip" data-ext-filter="essential" aria-pressed="false">الأهم</button>
+            <button type="button" class="vscode-ext-chip" data-ext-filter="beginner" aria-pressed="false">للمبتدئين</button>
+          </div>
+        </div>
+        <p class="vscode-ext-status" id="vscodeExtStatus" role="status" aria-live="polite"></p>
+        <div id="vscodeExtList"></div>
       </section>`;
+
+    const input = root.querySelector('#vscodeExtSearch');
+    const status = root.querySelector('#vscodeExtStatus');
+    const list = root.querySelector('#vscodeExtList');
+    const chips = Array.prototype.slice.call(root.querySelectorAll('[data-ext-filter]'));
+    let mode = 'all';
+    /* بحث عربي متسامح: نشيل التشكيل والتطويل ونوحّد الألف والياء والتاء المربوطة */
+    const norm = (s) => String(s == null ? '' : s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647');
+
+    function paint() {
+      const q = norm(input.value).trim();
+      const matched = all.filter(function (row) {
+        const id = row.ext.id;
+        if (mode === 'essential' && VSCODE_ESSENTIAL_IDS.indexOf(id) === -1) return false;
+        if (mode === 'beginner' && VSCODE_BEGINNER_IDS.indexOf(id) === -1) return false;
+        if (!q) return true;
+        return norm(row.ext.name).indexOf(q) !== -1 || norm(id).indexOf(q) !== -1 || norm(row.ext.desc).indexOf(q) !== -1;
+      });
+      const visible = groups.map(function (group, gi) {
+        return {
+          title: group.title,
+          items: matched.filter(function (row) { return row.gi === gi; }).map(function (row) { return row.ext; })
+        };
+      }).filter(function (group) { return group.items.length; });
+      list.innerHTML = visible.length
+        ? extensionGroupsHTML(visible)
+        : `<div class="vscode-ext-empty">مفيش إضافة مطابقة${q ? ' لـ «' + esc(input.value.trim()) + '»' : ''}. جرّب كلمة تانية أو ارجع لـ «الكل».</div>`;
+      status.textContent = (q || mode !== 'all') ? `${matched.length} من ${count} إضافة` : '';
+    }
+
+    input.addEventListener('input', paint);
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        mode = chip.getAttribute('data-ext-filter');
+        chips.forEach(function (c) {
+          const on = c === chip;
+          c.classList.toggle('on', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        paint();
+      });
+    });
+
+    /* نسخ الأمر: code --install-extension <id> */
+    list.addEventListener('click', function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest('.vscode-ext-copy') : null;
+      if (!btn) return;
+      const txt = btn.getAttribute('data-copy') || '';
+      const done = function () {
+        btn.textContent = 'اتنسخ ✓';
+        btn.classList.add('on');
+        setTimeout(function () { btn.textContent = 'نسخ الأمر'; btn.classList.remove('on'); }, 1600);
+      };
+      const fb = function () {
+        const ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) { toast('مش قادر أنسخ'); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb);
+      else fb();
+    });
+
+    paint();
   }
+
 
   /* ---------- صفحة المجال ---------- */
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
-    tab = ['roadmap', 'extensions', 'videos', 'courses', 'books', 'library', 'summary', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    tab = ['roadmap', 'extensions', 'videos', 'courses', 'books', 'library', 'summary', 'prompts', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
     /* لينكات قديمة: #/f/<id>/library بقت بتفتح تاب الكتب */
     if (tab === 'library') tab = 'books';
     const p = fieldProgress(f);
@@ -778,6 +2784,7 @@
     const _vids = videosOf(f);
     const _nBooks = (f.books || []).length + (((D.library || {})[f.id] || {}).books || []).length;
     const _nSum = ((D.summaries || {})[f.id] || []).length;
+    const _nPrompts = fieldPrompts(f.id).length;
     const _nTips = (f.tips || []).length;
     const _ownNote = !!(notes[f.id] || '').trim();
     const TOOLS_ICO = tabIco('tools');
@@ -788,6 +2795,7 @@
       { id: 'courses', label: 'كورسات', ico: tabIco('courses'), n: (f.courses || []).length, show: (f.courses || []).length > 0 },
       { id: 'books', label: 'كتب', ico: tabIco('books'), n: _nBooks, show: _nBooks > 0 },
       { id: 'summary', label: 'الملخصات', ico: tabIco('summary'), n: _nSum, show: _nSum > 0 },
+      { id: 'prompts', label: 'برومبتات', ico: tabIco('prompts'), n: _nPrompts, show: _nPrompts > 0 },
       { id: 'tools', label: 'أدوات', ico: TOOLS_ICO, n: (f.tools || []).length, show: (f.tools || []).length > 0 },
       { id: 'templates', label: 'قوالب', ico: tabIco('templates'), n: (f.templates || []).length, show: (f.templates || []).length > 0 },
       { id: 'files', label: 'ملفات', ico: tabIco('files'), n: (f.files || []).length, show: (f.files || []).length > 0 },
@@ -848,6 +2856,25 @@
 
         <div id="tabBody"></div>
       </div>`;
+
+    /* الهيدر مايعتمدش على أنيميشن الدخول:
+       .field-head>* عندها animation-fill-mode: backwards، ولو الأنيميشن ما اشتغلتش
+       (تبويب في الخلفية، كاش مختلط، تقليل حركة متأخر) العناصر بتفضل على opacity:0
+       ومساحتها محجوزة — يعني هيدر فاضي بفراغ مكانه. بنأكد الظهور بعد الرسم. */
+    (function () {
+      const headParts = app.querySelectorAll('.field-head > *');
+      headParts.forEach(el => {
+        el.addEventListener('animationend', () => { el.style.opacity = '1'; }, { once: true });
+      });
+      setTimeout(() => {
+        headParts.forEach(el => {
+          if (parseFloat(getComputedStyle(el).opacity) < 1) {
+            el.style.animation = 'none';
+            el.style.opacity = '1';
+          }
+        });
+      }, 800);
+    })();
 
     document.querySelectorAll('.tab').forEach(b => {
       b.addEventListener('click', () => { location.hash = `#/f/${f.id}/${b.dataset.tab}`; });
@@ -912,6 +2939,7 @@
     else if (tab === 'files') renderFiles(body, f);
     else if (tab === 'library') renderLibrary(body, f);
     else if (tab === 'summary') renderSummaries(body, f, stepId);
+    else if (tab === 'prompts') renderFieldPrompts(body, f);
     else if (tab === 'news') renderNews(body, f);
     else if (tab === 'opportunities') renderOpportunities(body, f);
     else if (tab === 'creators') renderCreators(body, f);
@@ -919,16 +2947,16 @@
     else if (tab === 'templates') renderTemplates(body, f);
     else renderNotes(body, f);
 
-    if (tab === 'roadmap' && stepId) {
-      const target = document.getElementById('step-' + cssId(stepId));
-      if (target) {
-        toggleStep(target, true);
+    /* النزول على المكان بالظبط: خطوة · مرحلة · كورس · كتاب · فيديو · قالب */
+    if (stepId) {
+      const stepEl = (tab === 'roadmap') ? document.getElementById('step-' + cssId(stepId)) : null;
+      if (stepEl) {
+        toggleStep(stepEl, true);
         recordOpen(f, stepId);
-        setTimeout(() => {
-          target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-          target.classList.add('flash');
-          setTimeout(() => target.classList.remove('flash'), 1800);
-        }, 60);
+        sxLand(stepEl, 'start');
+      } else {
+        const anyEl = document.getElementById(cssId(stepId));
+        if (anyEl) sxLand(anyEl, 'start');
       }
     }
   }
@@ -1140,7 +3168,7 @@
         <span class="so-title">${esc(phase.title)}</span>
         <span class="sc-meta" dir="ltr">${sp.done}/${sp.total} · ${sp.pct}%</span>
       </div>
-      <section class="phase">
+      <section class="phase" id="stage-${idx}">
         ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
         ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
         ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
@@ -1182,6 +3210,24 @@
 
     root.querySelectorAll('[data-explain]').forEach(btn => {
       btn.addEventListener('click', () => openAI(f, btn.dataset.explain));
+    });
+
+    /* ١٦) وضع التركيز: زرار على كل خطوة */
+    root.querySelectorAll('.step').forEach((st) => {
+      const acts = st.querySelector('.s-actions');
+      const inp = st.querySelector('.chk input');
+      if (!acts || !inp || acts.querySelector('[data-focusbtn]')) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ai-btn sx-focus-btn';
+      b.setAttribute('data-focusbtn', '1');
+      b.title = 'وضع التركيز — الخطوة لوحدها';
+      b.innerHTML = SX_FOCUS_ICO + '<span>تركيز</span>';
+      b.addEventListener('click', () => {
+        if (sxFocus && sxFocus.sid === inp.dataset.step) { sxFocusExit(); return; }
+        sxFocusApply(f.id, inp.dataset.step);
+      });
+      acts.appendChild(b);
     });
   }
 
@@ -1358,6 +3404,8 @@
     if (groupSubjects(f)) {
       ensureSubjectCSS();
       let idx = phaseIndexForStep(f, stepId);
+      const mStage = /^stage-(\d+)$/.exec(stepId || '');
+      if (mStage) idx = parseInt(mStage[1], 10);
       if (idx === -1 && typeof openSubject[f.id] === 'number') idx = openSubject[f.id];
       if (idx >= 0 && idx < f.phases.length) {
         openSubject[f.id] = idx;
@@ -1887,10 +3935,10 @@
   function renderTemplates(root, f) {
     const ids = f.templates || [];
     if (!ids.length) { root.innerHTML = `<div class="empty">مفيش قوالب للمجال ده لسه.</div>`; return; }
-    root.innerHTML = `<div class="tpl-grid">${ids.map(tid => {
+    root.innerHTML = `<div class="tpl-grid">${ids.map((tid, ti) => {
       const t = D.templates[tid];
       return `
-        <article class="tpl" data-tpl="${tid}">
+        <article class="tpl" data-tpl="${tid}" id="tpl-${ti}">
           <span class="tpl-file">${esc(t.filename)}</span>
           <h3>${esc(t.title)}</h3>
           <p>${esc(t.desc)}</p>
@@ -2219,7 +4267,7 @@
     }).join('');
   }
   const VH_SEAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 12.6 4.2 4.2 8.8-9"/></svg>';
-  function courseCard(c, f) {
+  function courseCard(c, f, idx) {
     /* كارت الشهادة الاحترافية: اللي متجمّع تحت «شهادات احترافية» أو c.kind === 'cert' */
     const isCert = c.kind === 'cert' || (!c.kind && /شهادات احترافية/.test(String(c.group || '')));
     const priceTxt = String(c.price || '');
@@ -2232,7 +4280,7 @@
     const lvl = c.level ? `<span class="course-badge lvl">${esc(c.level)}</span>` : '';
     const kind = isCert ? '<span class="course-badge kind">شهادة احترافية</span>' : '';
     const cover = coverArt(c, f, isCert);
-    return `<a class="course${isCert ? ' cert' : ''}" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="--ch:${providerHue(c.provider || c.name)}">
+    return `<a class="course${isCert ? ' cert' : ''}"${idx == null ? '' : ` id="course-${idx}"`} href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="--ch:${providerHue(c.provider || c.name)}">
       <span class="course-cover">
         ${cover}
         <span class="course-tags">${kind}${priceTags(c.price)}${certMark}${lvl}</span>
@@ -2244,6 +4292,128 @@
       </span>
       <span class="course-line"><i></i></span>
     </a>`;
+  }
+
+  /* ---------- برومبتات المجال (البيانات في data/field-prompts.js) ---------- */
+  function fieldPrompts(fieldId) {
+    const all = window.VH_FIELD_PROMPTS || {};
+    const list = all[fieldId];
+    return Array.isArray(list) ? list : [];
+  }
+
+  function ensureFpCSS() {
+    if (document.getElementById('fpCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'fpCSS';
+    st.textContent = [
+      '.fp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:2px 0 16px}',
+      '.fp-kicker{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;color:var(--accent-2);margin-bottom:6px}',
+      '.fp-h{margin:0 0 6px;font-size:1.12rem;font-weight:800}',
+      '.fp-sub{margin:0;font-size:.86rem;color:var(--muted);line-height:1.85;max-width:62ch}',
+      '.fp-count{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 15px;border-radius:14px;border:1px solid var(--line);background:var(--panel);min-width:80px}',
+      '.fp-count b{font-family:var(--font-dis);font-size:1.45rem;line-height:1;color:var(--accent-2)}',
+      '.fp-count span{font-size:.72rem;color:var(--muted-2)}',
+      '.fp-grid{display:grid;gap:14px;grid-template-columns:1fr}',
+      '@media(min-width:1000px){.fp-grid{grid-template-columns:1fr 1fr;align-items:start}}',
+      '.fp-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .18s}',
+      '.fp-card:hover{border-color:var(--line-strong)}',
+      '.fp-top{display:flex;align-items:center;gap:10px}',
+      '.fp-n{flex:0 0 auto;width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-2);font-family:var(--font-mono);font-size:11.5px;font-weight:700}',
+      '.fp-t{margin:0;font-size:.97rem;font-weight:800;line-height:1.55}',
+      '.fp-for{margin:0;font-size:.83rem;color:var(--muted);line-height:1.8}',
+      '.fp-box{position:relative;border:1px solid var(--line);border-radius:13px;background:rgba(0,0,0,.34);padding:12px 13px;max-height:232px;overflow:hidden}',
+      '.fp-box.is-open{max-height:none}',
+      '.fp-box.is-clamped:not(.is-open){-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 52px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 52px),transparent 100%)}',
+      '.fp-pre{margin:0;font-family:var(--font-ar);font-size:.86rem;line-height:1.95;color:#ece8ff;white-space:pre-wrap;overflow-wrap:anywhere;direction:rtl;text-align:start}',
+      '.fp-ph{display:inline-block;text-align:start;max-width:100%;color:var(--accent-2);background:rgba(167,139,250,.14);border-radius:6px;padding:1px 6px;vertical-align:baseline}',
+      '.fp-more{align-self:flex-start;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-size:.79rem;font-weight:700;cursor:pointer}',
+      '.fp-more[hidden]{display:none}',
+      '.fp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto}',
+      '.fp-copy{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid rgba(167,139,250,.45);background:linear-gradient(145deg,rgba(167,139,250,.26),rgba(124,58,237,.24));color:#fff;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}',
+      '.fp-copy:hover{transform:translateY(-1px);border-color:rgba(167,139,250,.8)}',
+      '.fp-copy svg{width:15px;height:15px;flex:0 0 auto}',
+      '.fp-copy.on{border-color:rgba(74,222,128,.6);background:rgba(74,222,128,.16);color:#c8f8d8}',
+      '.fp-hint{font-size:.74rem;color:var(--muted-2)}',
+      '.fp-empty{padding:26px 0;text-align:center;color:var(--muted);font-size:.9rem}',
+      '@media(max-width:520px){.fp-head{gap:10px}.fp-h{font-size:1.04rem}.fp-count{flex-direction:row;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;min-width:0}.fp-count b{font-size:1.05rem}.fp-count span{font-size:.75rem}.fp-card{padding:13px 13px 12px;border-radius:16px}.fp-pre{font-size:.83rem;line-height:1.9}.fp-box{max-height:212px;padding:11px}.fp-copy{width:100%;justify-content:center}.fp-hint{width:100%;text-align:center}}',
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  function fpBody(t) {
+    /* كل [بليس هولدر] بيتعزل لوحده وباتجاه محتواه: لو أول حرف قوي لاتيني
+       يبقى LTR فالقوس [ على الشمال، ولو عربي يبقى RTL فالقوس على اليمين
+       زي الكتابة العربي. من غير العزل ده الترتيب بيتلخبط جوه جملة عربي */
+    return esc(String(t)).replace(/\[([^\]]+)\]/g, (m, inner) => {
+      const firstStrong = (inner.match(/[A-Za-z\u0600-\u06FF]/) || [''])[0];
+      const dir = /[\u0600-\u06FF]/.test(firstStrong) ? 'rtl' : 'ltr';
+      return '<span class="fp-ph" dir="' + dir + '">[' + inner + ']</span>';
+    });
+  }
+
+  function renderFieldPrompts(body, f) {
+    ensureFpCSS();
+    const list = fieldPrompts(f.id);
+    if (!list.length) { body.innerHTML = '<div class="fp-empty">مفيش برومبتات للمجال ده لسه.</div>'; return; }
+    const COPY_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.4" y="8.4" width="11.2" height="11.2" rx="2.6"/><path d="M15.6 8.4V6.2A2.2 2.2 0 0 0 13.4 4H6.2A2.2 2.2 0 0 0 4 6.2v7.2a2.2 2.2 0 0 0 2.2 2.2h2.2"/></svg>';
+    body.innerHTML = `
+      <section class="fp">
+        <header class="fp-head">
+          <div>
+            <span class="fp-kicker">PROMPT PACK</span>
+            <h2 class="fp-h">برومبتات ${esc(f.name)}</h2>
+            <p class="fp-sub">${list.length} برومبت معمولين لشغل المجال ده بالتحديد، مش كلام عام. كل واحد انسخه زي ما هو، وبدّل اللي بين [الأقواس] بكودك أو هدفك.</p>
+          </div>
+          <div class="fp-count"><b dir="ltr">${list.length}</b><span>برومبت</span></div>
+        </header>
+        <div class="fp-grid">
+          ${list.map((it, i) => `<article class="fp-card" id="fp-${esc(it.id)}">
+            <div class="fp-top"><span class="fp-n">${String(i + 1).padStart(2, '0')}</span><h3 class="fp-t">${esc(it.t)}</h3></div>
+            <p class="fp-for">${esc(it.what)}</p>
+            <div class="fp-box"><pre class="fp-pre">${fpBody(it.p)}</pre></div>
+            <button class="fp-more" type="button" hidden>عرض البرومبت كامل</button>
+            <div class="fp-foot">
+              <button class="fp-copy" type="button" data-i="${i}">${COPY_ICO} انسخ البرومبت</button>
+              <span class="fp-hint">بدّل اللي بين [ ] بمعلوماتك</span>
+            </div>
+          </article>`).join('')}
+        </div>
+      </section>`;
+
+    body.querySelectorAll('.fp-card').forEach(card => {
+      const box = card.querySelector('.fp-box');
+      const more = card.querySelector('.fp-more');
+      if (box && more && box.scrollHeight > box.clientHeight + 8) {
+        box.classList.add('is-clamped');
+        more.hidden = false;
+        more.addEventListener('click', () => {
+          const open = box.classList.toggle('is-open');
+          more.textContent = open ? 'اقفل البرومبت' : 'عرض البرومبت كامل';
+        });
+      }
+    });
+
+    body.querySelectorAll('.fp-copy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = list[+btn.dataset.i];
+        if (!item) return;
+        const txt = String(item.p);
+        const done = () => {
+          btn.innerHTML = COPY_ICO + ' اتنسخ ✓';
+          btn.classList.add('on');
+          setTimeout(() => { btn.innerHTML = COPY_ICO + ' انسخ البرومبت'; btn.classList.remove('on'); }, 1700);
+        };
+        const fb = () => {
+          const ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) { toast('مش قادر أنسخ، اختار النص وانسخه بإيدك'); }
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb);
+        else fb();
+      });
+    });
   }
 
   /* ---------- الملخصات (محتوى الكروت كنص حقيقي) ---------- */
@@ -2444,7 +4614,7 @@
       <section class="courses-block">
         <div class="sec-head"><h2>فيديوهات ${esc(f.name)}</h2><p>${items.length} فيديو · كلهم متأكدين من يوتيوب</p><div class="rule"></div></div>
         <div class="uv-grid">
-          ${items.map(it => `<div class="uv-item"><div class="uv-item__lbl">${esc(it.label)}</div>${uvVideoCard(it.v)}</div>`).join('')}
+          ${items.map((it, vi) => `<div class="uv-item" id="video-${vi}"><div class="uv-item__lbl">${esc(it.label)}</div>${uvVideoCard(it.v)}</div>`).join('')}
         </div>
       </section>`;
   }
@@ -2457,6 +4627,7 @@
       return;
     }
     const runs = [];
+    let cIdx = 0;
     cs.forEach(c => {
       const g = c.group || '';
       const last = runs[runs.length - 1];
@@ -2468,7 +4639,7 @@
         <div class="sec-head"><h2>أحسن كورسات وشهادات</h2><p>${cs.length} اختيار · كلهم لينكات متأكدين منها</p><div class="rule"></div></div>
         ${runs.map(r => `${r.group ? `<div class="sec-head"><h2>${esc(r.group)}</h2><div class="rule"></div></div>` : ''}
         <div class="course-grid">
-          ${r.items.map(c => courseCard(c, f)).join('')}
+          ${r.items.map(c => courseCard(c, f, cIdx++)).join('')}
         </div>`).join('')}
       </section>`;
   }
@@ -2486,8 +4657,8 @@
       <section class="books-block">
         <div class="sec-head"><h2>كتب ومراجع</h2><p>${bs.length} مرجع · أغلبهم مجاني أونلاين</p><div class="rule"></div></div>
         <div class="book-list">
-          ${bs.map(b => `
-            <article class="book">
+          ${bs.map((b, bi) => `
+            <article class="book" id="book-${bi}">
               <div class="book-head">
                 <h3>${esc(b.title)}</h3>
                 <span class="book-author">${esc(b.author)}</span>
@@ -3594,6 +5765,7 @@
   }
 
   function openAIAssistant(field, step) {
+    fabBubHide();
     const el = buildAIPanel();
     aiCtx = field ? { field: field, step: step || null } : null;
     aiHistory = [];
@@ -3614,16 +5786,427 @@
     openAIAssistant(field, step);
   }
 
+  /* ===================== ماسكوت «فولت»: سحب + فقاعة سريعة =====================
+     (٢٠ ديسمبر ٢٠٢٦) الماسكوت بقى:
+       • بيتسحب بالـpointer (ماوس ولمس) وبيفضل في مكانه بعد الريلود (localStorage)،
+         ومحصور جوه الشاشة — ومابيركبش على الشريط السفلي (بيوقف فوقه بالظبط).
+       • ضغطة خفيفة = فقاعة صغيرة: «كمل» · «امتحني» · «اسألني».
+       • ضغطة مطوّلة (أو «افتح صفحة المساعد») = المساعد الكامل زي الأول بالظبط.
+       • السحب مابيعملش click خالص (بنحرس الـclick بـfabGuard). */
+  const K_FABPOS = 'volthub.mascot.pos.v1';
+  const FAB_PAD = 8;      /* مسافة أمان من حواف الشاشة */
+  const FAB_LONG = 550;   /* مدة الضغطة المطوّلة */
+  const FAB_SLOP = 6;     /* أقل حركة بتتحسب سحب مش ضغطة */
+  const FAB_TABS = ['roadmap', 'extensions', 'videos', 'courses', 'books', 'library', 'summary',
+    'prompts', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes'];
+
+  let fabEl = null, fabBub = null, fabDrag = null, fabLP = 0, fabGuard = 0, fabBubOpen = false;
+
+  function fabReadPos() {
+    try {
+      const p = JSON.parse(localStorage.getItem(K_FABPOS) || 'null');
+      if (p && isFinite(p.l) && isFinite(p.t)) return { l: +p.l, t: +p.t };
+    } catch (e) { /* مش مشكلة */ }
+    return null;
+  }
+  function fabSavePos(l, t) {
+    try { localStorage.setItem(K_FABPOS, JSON.stringify({ l: Math.round(l), t: Math.round(t), at: Date.now() })); } catch (e) {}
+  }
+  function fabSize() {
+    const r = fabEl ? fabEl.getBoundingClientRect() : null;
+    return { w: (r && r.width) || 54, h: (r && r.height) || 54 };
+  }
+
+  /* الحدود المسموح بيها: الشاشة نفسها، تحت البار العلوي، وفوق الشريط السفلي */
+  function fabBounds() {
+    const s = fabSize();
+    let minX = FAB_PAD, maxX = window.innerWidth - s.w - FAB_PAD;
+    let minY = FAB_PAD, maxY = window.innerHeight - s.h - FAB_PAD;
+    const top = document.querySelector('.vhx-nav');
+    if (top) {
+      const tr = top.getBoundingClientRect();
+      if (tr.height && getComputedStyle(top).position !== 'static') minY = Math.max(minY, tr.bottom + 6);
+    }
+    const nav = document.querySelector('.vhx-tabs');
+    if (nav) {
+      const nr = nav.getBoundingClientRect();
+      const vis = getComputedStyle(nav).display !== 'none' && nr.height > 0 && nr.width > 0;
+      if (vis) {
+        if (nr.height > nr.width * 1.4) {
+          /* موبايل بالعرض: الشريط بقى rail رأسي — بنحصر ضده أفقيًا */
+          if (nr.left > window.innerWidth / 2) maxX = Math.min(maxX, nr.left - s.w - FAB_PAD);
+          else minX = Math.max(minX, nr.right + FAB_PAD);
+        } else {
+          /* الشريط السفلي العايم: الماسكوت بيقف فوقه بالظبط */
+          maxY = Math.min(maxY, nr.top - s.h - FAB_PAD);
+        }
+      }
+    }
+    if (maxX < minX) maxX = minX;
+    if (maxY < minY) maxY = minY;
+    return { minX: minX, maxX: maxX, minY: minY, maxY: maxY };
+  }
+
+  /* تثبيت المكان (بـleft/top عشان مايتأثرش باتجاه الصفحة) + حصر + حفظ
+     persist = المكان ده المستخدم هو اللي اختاره (بيتحفظ ويثبت بعد الريلود). */
+  function fabPlace(l, t, persist) {
+    if (!fabEl) return null;
+    const b = fabBounds();
+    const x = Math.max(b.minX, Math.min(b.maxX, l));
+    const y = Math.max(b.minY, Math.min(b.maxY, t));
+    fabEl.classList.add('is-moved');
+    if (persist) fabEl.classList.add('is-user');
+    fabEl.style.left = Math.round(x) + 'px';
+    fabEl.style.top = Math.round(y) + 'px';
+    if (persist) fabSavePos(x, y);
+    if (fabBubOpen) fabBubPlace();
+    return { x: x, y: y };
+  }
+  function fabClamp() {
+    if (!fabEl || !fabEl.classList.contains('is-moved')) return;
+    fabPlace(parseFloat(fabEl.style.left) || 0, parseFloat(fabEl.style.top) || 0,
+      fabEl.classList.contains('is-user'));
+  }
+  /* المكان الافتراضي (بتاع الـCSS) ممكن يقع فوق الشريط — زي الموبايل بالعرض
+     لما الشريط يبقى rail على اليمين. بنزحزحه لأقرب مكان فاضي من غير ما نحفظه،
+     فأول ما الشاشة ترجع بورتريه بيرجع لمكانه الافتراضي. */
+  function fabAutoAvoid() {
+    if (!fabEl || fabEl.classList.contains('is-user')) return;
+    const nav = document.querySelector('.vhx-tabs');
+    if (!nav) return;
+    const n = nav.getBoundingClientRect();
+    if (!n.width || !n.height || getComputedStyle(nav).display === 'none') return;
+    const f = fabEl.getBoundingClientRect();
+    const overlap = f.left < n.right && f.right > n.left && f.top < n.bottom && f.bottom > n.top;
+    if (!overlap) return;
+    if (n.height > n.width * 1.4) {
+      fabPlace(n.left > window.innerWidth / 2 ? (n.left - f.width - FAB_PAD) : (n.right + FAB_PAD), f.top, false);
+    } else {
+      fabPlace(f.left, n.top - f.height - FAB_PAD, false);
+    }
+  }
+  /* الشاشة اتغيرت: لو المستخدم سحب الماسكوت بنحصر مكانه، ولو لسه في مكانه
+     الافتراضي بنرجّعه للافتراضي ونتأكد إنه مش راكب على الشريط */
+  function fabOnResize() {
+    if (!fabEl) return;
+    if (fabEl.classList.contains('is-user')) fabClamp();
+    else {
+      fabEl.classList.remove('is-moved');
+      fabEl.style.left = '';
+      fabEl.style.top = '';
+      fabAutoAvoid();
+    }
+    syncBottomReserve();
+  }
+
+  /* مساحة سفلية محسوبة: الشريط السفلي + الماسكوت نفسه — عشان آخر كارت مايتغطاش */
+  function syncBottomReserve() {
+    let v = 0;
+    const nav = document.querySelector('.vhx-tabs');
+    if (nav) {
+      const nr = nav.getBoundingClientRect();
+      if (getComputedStyle(nav).display !== 'none' && nr.height > 0) v = Math.max(0, window.innerHeight - nr.top) + 10;
+    }
+    const fh = fabEl ? fabEl.getBoundingClientRect().height : 0;
+    if (fh) v += fh + 12;
+    v += 14;
+    try { document.documentElement.style.setProperty('--vh-bottom', Math.round(v) + 'px'); } catch (e) {}
+  }
+
+  /* ---------- سياق «المرحلة اللي هو فيها» ---------- */
+  function fabFirstOpenStep(f) {
+    const bag = progress[f.id] || {};
+    const phases = f.phases || [];
+    for (let i = 0; i < phases.length; i++) {
+      const ph = phases[i];
+      const open = (ph.steps || []).filter(function (s) { return !bag[s.id]; })[0];
+      if (open) return { pi: i, phase: ph, step: open };
+    }
+    const ph0 = phases[0];
+    return ph0 ? { pi: 0, phase: ph0, step: (ph0.steps || [])[0] || null } : null;
+  }
+
+  function fabCtx() {
+    let f = null, pi = -1, phase = null, step = null, fromRoute = false;
+    const m = (location.hash || '').match(/^#\/f\/([A-Za-z0-9_-]+)(?:\/([^/?#]+))?(?:\/([^/?#]+))?/);
+    if (m) {
+      f = fieldById(m[1]) || null;
+      let tab = m[2] || '', sid = m[3] || '';
+      /* لو الراوت مش فيه تاب (خطوة بس) بنعرفها من القايمة */
+      if (tab && !sid && FAB_TABS.indexOf(tab) === -1) { sid = tab; tab = ''; }
+      if (f && sid) {
+        const p = phaseIndexForStep(f, decodeURIComponent(sid));
+        if (p >= 0) {
+          pi = p;
+          phase = f.phases[p];
+          step = (phase.steps || []).filter(function (s) { return s.id === decodeURIComponent(sid); })[0] || null;
+          fromRoute = !!step;
+        }
+      }
+      if (f && !step) {
+        const o = fabFirstOpenStep(f);
+        if (o) { pi = o.pi; phase = o.phase; step = o.step; }
+      }
+    } else {
+      const r = aiResume();
+      if (r) { f = r.f; pi = r.pi; phase = r.ph; step = r.step; }
+    }
+    if (!f) return null;
+    const bag = progress[f.id] || {};
+    const steps = (phase && phase.steps) || [];
+    let done = 0;
+    steps.forEach(function (s) { if (bag[s.id]) done++; });
+    return {
+      f: f, pi: pi, phase: phase, step: step, done: done, total: steps.length, fromRoute: fromRoute,
+      started: !!(progress[f.id] && Object.keys(progress[f.id]).length)
+    };
+  }
+
+  /* ---------- الفقاعة الصغيرة ---------- */
+  function fabBubBuild() {
+    if (fabBub) return fabBub;
+    const el = document.createElement('div');
+    el.className = 'ai-bub';
+    el.id = 'aiBub';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'مساعد فولت السريع');
+    el.innerHTML = '<p class="ai-bub-t">عايز ايه يا DevVoltX؟</p>' +
+      '<p class="ai-bub-s" id="aiBubSub"></p>' +
+      '<div class="ai-bub-rows">' +
+        '<button class="ai-bub-b main" type="button" data-bub="resume"><i aria-hidden="true">▸</i><b>كمل</b></button>' +
+        '<div class="ai-bub-two">' +
+          '<button class="ai-bub-b" type="button" data-bub="exam"><i aria-hidden="true">✓</i><b>امتحني</b></button>' +
+          '<button class="ai-bub-b" type="button" data-bub="ask"><i aria-hidden="true">✎</i><b>اسألني</b></button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="ai-bub-hint" id="aiBubHint" hidden></p>' +
+      '<button class="ai-bub-open" type="button" data-bub="open">افتح صفحة المساعد</button>';
+    document.body.appendChild(el);
+    el.addEventListener('click', function (e) {
+      const t = e.target && e.target.closest ? e.target.closest('[data-bub]') : null;
+      if (!t || t.disabled) return;
+      e.preventDefault();
+      fabBubAct(t.getAttribute('data-bub'));
+    });
+    fabBub = el;
+    return el;
+  }
+
+  function fabBubFill() {
+    const c = fabCtx();
+    const sub = fabBub.querySelector('#aiBubSub');
+    const hint = fabBub.querySelector('#aiBubHint');
+    const bResume = fabBub.querySelector('[data-bub="resume"]');
+    const bExam = fabBub.querySelector('[data-bub="exam"]');
+    const ex = window.VOLTHUB_EXAMS;
+
+    if (!c) {
+      sub.textContent = 'لسه مفيش مجال مفتوح';
+    } else if (!c.started && !c.fromRoute) {
+      sub.textContent = 'أول خطوة في «' + c.f.name + '»';
+    } else {
+      sub.textContent = 'المرحلة ' + (c.pi + 1) + (c.phase ? (' · ' + c.phase.title) : '') + ' · ' + c.done + '/' + c.total + ' خطوة';
+    }
+    sub.title = sub.textContent;
+
+    bResume.disabled = !(c && c.step);
+    bResume.title = bResume.disabled ? 'مفيش خطوة جاهزة دلوقتي' : ('روح لـ«' + (c.step.title || '') + '»');
+
+    const stageOk = !!(c && c.f && c.pi >= 0 && ex && ex.hasStage && ex.hasStage(c.f.id, c.pi));
+    const fieldOk = !!(c && c.f && ex && ex.hasField && ex.hasField(c.f.id));
+    bExam.disabled = !stageOk;
+
+    if (stageOk) {
+      hint.hidden = true;
+      hint.innerHTML = '';
+      bExam.title = 'اختبار المرحلة ' + (c.pi + 1);
+    } else {
+      hint.hidden = false;
+      if (!c) {
+        hint.textContent = 'اختار مجال الأول عشان أقدر أمتحنك.';
+      } else if (fieldOk) {
+        hint.innerHTML = 'المرحلة دي ملهاش اختبار لسه — بس تقدر ' +
+          '<button class="ai-bub-link" type="button" data-bub="fieldexam">تختبر المجال كامل</button>.';
+      } else {
+        hint.textContent = 'مفيش اختبار جاهز للمرحلة دي لسه.';
+      }
+      bExam.title = 'مفيش اختبار للمرحلة دي';
+    }
+  }
+
+  function fabBubPlace() {
+    if (!fabBub || !fabEl) return;
+    const r = fabEl.getBoundingClientRect();
+    const bw = fabBub.offsetWidth, bh = fabBub.offsetHeight;
+    const gap = 10;
+    let top = r.top - bh - gap;
+    if (top < 8) top = Math.min(window.innerHeight - bh - 12, r.bottom + gap);
+    let left = r.left + (r.width / 2) - (bw / 2);
+    left = Math.max(10, Math.min(window.innerWidth - bw - 10, left));
+    fabBub.style.top = Math.round(Math.max(8, top)) + 'px';
+    fabBub.style.left = Math.round(left) + 'px';
+  }
+
+  function fabBubShow() {
+    fabBubBuild();
+    fabBubFill();
+    fabBubOpen = true;
+    fabBub.classList.add('is-on');
+    fabBubPlace();
+    requestAnimationFrame(fabBubPlace);
+  }
+  function fabBubHide() {
+    fabBubOpen = false;
+    if (fabBub) fabBub.classList.remove('is-on');
+  }
+  function fabBubToggle() {
+    if (fabBubOpen) fabBubHide(); else fabBubShow();
+  }
+
+  function fabFlashStep(stepId) {
+    const el = document.getElementById('step-' + cssId(stepId));
+    if (!el) return;
+    toggleStep(el, true);
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { el.scrollIntoView(); }
+    el.classList.add('ai-flash');
+    setTimeout(function () { el.classList.remove('ai-flash'); }, 1900);
+  }
+
+  /* تنفيذ أزرار الفقاعة */
+  function fabBubAct(kind) {
+    const c = fabCtx();
+    if (kind === 'open') { fabBubHide(); openAIAssistant(); return; }
+    if (kind === 'ask') { fabBubHide(); openAIAssistant(c && c.f, c && c.step); return; }
+    if (kind === 'resume') {
+      if (!c || !c.step) return;
+      fabBubHide();
+      const target = '#/f/' + c.f.id + '/roadmap/' + encodeURIComponent(c.step.id);
+      if (location.hash === target) { fabFlashStep(c.step.id); return; }
+      location.hash = target;
+      return;
+    }
+    if (kind === 'exam' || kind === 'fieldexam') {
+      const ex = window.VOLTHUB_EXAMS;
+      if (!c || !c.f || !ex) return;
+      fabBubHide();
+      const ok = kind === 'exam' ? ex.open(c.f.id, c.pi) : ex.open(c.f.id, 'f');
+      if (!ok) toast(kind === 'exam' ? 'مفيش أسئلة جاهزة للمرحلة دي' : 'مفيش أسئلة جاهزة للمجال ده');
+    }
+  }
+
   function buildAIFab() {
     if (document.querySelector('.ai-fab')) return;
     const b = document.createElement('button');
     b.className = 'ai-fab';
     b.type = 'button';
-    b.title = 'مساعد الموقع';
-    b.setAttribute('aria-label', 'مساعد الموقع');
-    b.innerHTML = '<img src="' + AI_AV_MID + '" width="56" height="56" alt="" decoding="async">';
-    b.addEventListener('click', () => openAIAssistant());
+    b.title = 'مساعد الموقع — اسحبني من مكاني';
+    b.setAttribute('aria-label', 'مساعد الموقع — ضغطة تفتح الفقاعة، وضغطة مطوّلة تفتح المساعد الكامل');
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.innerHTML = '<img src="' + AI_AV_MID + '" width="56" height="56" alt="" decoding="async" draggable="false">';
     document.body.appendChild(b);
+    fabEl = b;
+
+    /* المكان المحفوظ من آخر مرة (لو مفيش، بنتأكد إن الافتراضي مش راكب على الشريط) */
+    const saved = fabReadPos();
+    requestAnimationFrame(function () {
+      if (saved) fabPlace(saved.l, saved.t, true);
+      else fabAutoAvoid();
+      syncBottomReserve();
+    });
+
+    b.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const r = b.getBoundingClientRect();
+      fabDrag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, l0: r.left, t0: r.top, moved: false, long: false };
+      try { b.setPointerCapture(e.pointerId); } catch (err) {}
+      b.classList.add('is-grab');
+      clearTimeout(fabLP);
+      fabLP = setTimeout(function () {
+        if (!fabDrag || fabDrag.moved) return;
+        fabDrag.long = true;
+        fabGuard = performance.now() + 700;
+        b.classList.remove('is-grab');
+        fabBubHide();
+        if (navigator.vibrate) { try { navigator.vibrate(12); } catch (err) {} }
+        openAIAssistant();   /* الضغطة المطوّلة = المساعد الكامل زي الأول */
+      }, FAB_LONG);
+    });
+
+    b.addEventListener('pointermove', function (e) {
+      if (!fabDrag || e.pointerId !== fabDrag.id) return;
+      const dx = e.clientX - fabDrag.x0, dy = e.clientY - fabDrag.y0;
+      if (!fabDrag.moved && (Math.abs(dx) > FAB_SLOP || Math.abs(dy) > FAB_SLOP)) {
+        fabDrag.moved = true;
+        clearTimeout(fabLP);
+        b.classList.add('is-drag');
+        document.body.classList.add('ai-fab-dragging');
+        fabBubHide();
+      }
+      if (!fabDrag.moved) return;
+      if (e.cancelable) e.preventDefault();
+      fabPlace(fabDrag.l0 + dx, fabDrag.t0 + dy, false);
+    });
+
+    b.addEventListener('pointerup', function (e) {
+      if (!fabDrag || e.pointerId !== fabDrag.id) return;
+      clearTimeout(fabLP);
+      const moved = fabDrag.moved, long = fabDrag.long;
+      fabDrag = null;
+      b.classList.remove('is-grab', 'is-drag');
+      document.body.classList.remove('ai-fab-dragging');
+      try { b.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (moved) {
+        fabGuard = performance.now() + 500;
+        const r = b.getBoundingClientRect();
+        b.classList.add('is-snap');
+        fabPlace(r.left, r.top, true);   /* snap جوه الحدود + حفظ المكان */
+        setTimeout(function () { b.classList.remove('is-snap'); }, 240);
+        return;
+      }
+      if (long) { fabGuard = performance.now() + 500; return; }
+      fabGuard = performance.now() + 500;
+      fabBubToggle();                    /* ضغطة خفيفة = الفقاعة */
+    });
+
+    b.addEventListener('pointercancel', function () {
+      if (!fabDrag) return;
+      const wasMoved = fabDrag.moved;
+      fabDrag = null;
+      clearTimeout(fabLP);
+      b.classList.remove('is-grab', 'is-drag');
+      document.body.classList.remove('ai-fab-dragging');
+      if (wasMoved) {
+        const r = b.getBoundingClientRect();
+        fabPlace(r.left, r.top, true);
+      }
+    });
+
+    /* الكيبورد (Enter/Space) بيفتح الفقاعة — والسحب مابيوصلش هنا خالص */
+    b.addEventListener('click', function (e) {
+      if (performance.now() < fabGuard) { e.preventDefault(); e.stopPropagation(); return; }
+      fabBubToggle();
+    });
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+    /* قفل الفقاعة: ضغطة برّا أو Escape أو تغيير الصفحة */
+    document.addEventListener('pointerdown', function (e) {
+      if (!fabBubOpen) return;
+      const t = e.target;
+      if (fabBub && fabBub.contains(t)) return;
+      if (fabEl && fabEl.contains(t)) return;
+      fabBubHide();
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && fabBubOpen) fabBubHide();
+    });
+    window.addEventListener('hashchange', fabBubHide);
+
+    /* الشاشة اتغيرت (لف الموبايل/تصغير النافذة): نحصر المكان ونجدد المساحة السفلية */
+    window.addEventListener('resize', fabOnResize);
+    window.addEventListener('orientationchange', function () { setTimeout(fabOnResize, 280); });
+
+    fabBubBuild();
+    syncBottomReserve();
   }
 
   /* رسالة عربية قصيرة للمستخدم. نص الـAPI الخام بيروح للكونسول بس
@@ -3914,6 +6497,8 @@
   let accPass = '';
   let accConfirmReset = false;
   let accOff = null;
+  let accPreview = null;     /* صورة متختارة ولسه متحفظتش: {url, small, big} */
+  let accNameDraft = null;   /* اللي المستخدم بيكتبه في خانة الاسم دلوقتي */
 
   function accTime(ts) {
     if (!ts) return 'لسه';
@@ -3962,14 +6547,58 @@
   }
 
   function accProfileHTML(s) {
+    const av = (s.user && s.user.avatar) || {};
+    const preview = accPreview;
+    const shown = preview ? { url: preview.url, url2x: '', initial: av.initial } : av;
+    const mode = preview ? 'preview' : (av.mode || 'letter');
+    const nameVal = accNameDraft !== null ? accNameDraft : (s.user.name || '');
     return `<div class="wrap"><section class="panel acc-card">
       <h1>حسابك</h1>
-      ${s.user.name ? `<div class="acc-row"><span>الاسم</span><b>${esc(s.user.name)}</b></div>` : ''}
-      <div class="acc-row"><span>الإيميل</span><b dir="ltr">${esc(s.user.email || '')}</b></div>
-      <div class="acc-row"><span>آخر مزامنة</span><b>${accTime(s.lastSync)}</b></div>
-      <div class="acc-row"><span>الحالة</span><b>${s.busy ? 'بيزامن…' : 'متزامن'}</b></div>
+      <div class="acc-head">
+        <div class="acc-av${preview ? ' acc-av-preview' : ''}">${accAvatarHTML(shown)}</div>
+        <div class="acc-head-info">
+          <b class="acc-head-name">${esc(s.user.name || 'من غير اسم')}</b>
+          <span class="acc-head-mail" dir="ltr">${esc(s.user.email || '')}</span>
+        </div>
+      </div>
+
+      <div class="acc-sec">
+        <div class="acc-sec-t">الصورة</div>
+        <div class="acc-chips">
+          <button type="button" class="acc-chip" id="accPick">اختار صورة</button>
+          ${av.hasProvider ? `<button type="button" class="acc-chip${mode === 'provider' ? ' on' : ''}" id="accAvProvider"${s.busy ? ' disabled' : ''}>صورة الحساب الأصلية</button>` : ''}
+          ${av.hasCustom ? `<button type="button" class="acc-chip${mode === 'custom' ? ' on' : ''}" id="accAvCustom"${s.busy ? ' disabled' : ''}>صورتي المرفوعة</button>` : ''}
+          <button type="button" class="acc-chip${mode === 'letter' ? ' on' : ''}" id="accAvLetter"${s.busy ? ' disabled' : ''}>الحرف الأول</button>
+        </div>
+        <p class="acc-fine">${preview
+          ? 'دي معاينة بس، لسه متحفظتش.'
+          : 'بتتقصّر مربع ١٢٨×١٢٨، وبنرفع معاها نسخة ٢٥٦ للشاشات الريتينا.'}</p>
+        ${preview ? `<div class="acc-prevbar">
+          <b>معاينة</b>
+          <div class="acc-actions">
+            <button class="btn" type="button" id="accAvatarSave"${s.busy ? ' disabled' : ''}>${s.busy ? 'بيرفع…' : 'احفظ الصورة'}</button>
+            <button class="btn ghost" type="button" id="accAvatarCancel"${s.busy ? ' disabled' : ''}>إلغاء</button>
+          </div>
+        </div>` : ''}
+        <input type="file" id="accAvatarFile" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+
+      <div class="acc-sec">
+        <div class="acc-sec-t">الاسم</div>
+        <label class="acc-lbl" for="accNameEdit">الاسم اللي بيظهر في حسابك</label>
+        <input id="accNameEdit" type="text" maxlength="40" autocomplete="name" placeholder="اكتب اسمك" value="${esc(nameVal)}">
+        <div class="acc-actions">
+          <button class="btn" type="button" id="accNameSave"${s.busy ? ' disabled' : ''}>احفظ الاسم</button>
+        </div>
+      </div>
+
       ${s.error ? `<p class="acc-err">${esc(s.error)}</p>` : ''}
       ${s.note ? `<p class="acc-note">${esc(s.note)}</p>` : ''}
+      <div class="acc-sec">
+        <div class="acc-row"><span>الإيميل</span><b dir="ltr">${esc(s.user.email || '')}</b></div>
+        <div class="acc-row"><span>آخر مزامنة</span><b>${accTime(s.lastSync)}</b></div>
+        <div class="acc-row"><span>الحالة</span><b>${s.busy ? 'بيزامن…' : 'متزامن'}</b></div>
+      </div>
       <div class="acc-actions">
         <button class="btn ghost" type="button" id="accSync"${s.busy ? ' disabled' : ''}>زامن دلوقتي</button>
         <button class="btn ghost" type="button" id="accOut"${s.busy ? ' disabled' : ''}>تسجيل خروج</button>
@@ -3985,6 +6614,109 @@
           : `<button class="btn acc-del" type="button" id="accReset">رستر التطبيق</button>`}
       </div>
     </section></div>`;
+  }
+
+  /* ---------- صورة الحساب: قراءة الملف، قص مربع، معاينة، وبعدين الرفع ---------- */
+  const ACC_AV = 128;              /* المقاس اللي بيتحفظ */
+  const ACC_AV_2X = 256;           /* نسخة الريتينا */
+  const ACC_AV_MAX_FILE = 15 * 1024 * 1024;
+  const ACC_AV_BG = '#0b0826';     /* ورا الصور الشفافة (JPEG مش بيعرف شفافية) */
+
+  /* الحرف دايمًا موجود تحت الصورة: لو لينك الصورة باظ (صورة جوجل بتبوظ
+     لما الحساب يتغيّر) الصورة بتتشال والحرف بيبان مكانها. */
+  function accAvatarHTML(av) {
+    const a = av || {};
+    const letter = `<span class="acc-av-letter" aria-hidden="true">${esc(a.initial || '؟')}</span>`;
+    if (!a.url) return letter;
+    return letter + `<img src="${esc(a.url)}"${a.url2x ? ` srcset="${esc(a.url2x)} 2x"` : ''} alt="" width="${ACC_AV}" height="${ACC_AV}" decoding="async" referrerpolicy="no-referrer">`;
+  }
+
+  function accWatchAvatarImg() {
+    const img = document.querySelector('.acc-head .acc-av img');
+    if (!img) return;
+    const drop = () => { try { img.remove(); } catch (e) {} };
+    img.addEventListener('error', drop);
+    img.addEventListener('load', () => { if (!img.naturalWidth) drop(); });
+  }
+
+  /* فك الصورة: createImageBitmap بتصلّح دوران الكاميرا (EXIF) لوحدها،
+     ولو المتصفح ميعرفهاش بنرجع لـ<Image>. */
+  function accDecode(file) {
+    const viaBitmap = () => (window.createImageBitmap
+      ? createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(file))
+      : Promise.reject(new Error('no-bitmap')));
+    return viaBitmap()
+      .then(b => ({ src: b, w: b.width, h: b.height }))
+      .catch(() => new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => resolve({ src: img, w: img.naturalWidth, h: img.naturalHeight, url });
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad-image')); };
+        img.src = url;
+      }));
+  }
+
+  /* قص مربع من نص الصورة + تصغير لمقاس واحد */
+  function accSquare(src, w, h, size) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = ACC_AV_BG;
+    ctx.fillRect(0, 0, size, size);
+    const side = Math.min(w, h);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(src, (w - side) / 2, (h - side) / 2, side, side, 0, 0, size, size);
+    return canvas;
+  }
+
+  function accCanvasBlob(canvas) {
+    return new Promise(resolve => {
+      try { canvas.toBlob(b => resolve(b), 'image/jpeg', 0.92); } catch (e) { resolve(null); }
+    });
+  }
+
+  function accPickAvatar(file) {
+    if (!file) return;
+    if (!/^image\//i.test(file.type || '')) { toast('اختار صورة (jpg أو png أو webp)'); return; }
+    if (file.size > ACC_AV_MAX_FILE) { toast('الصورة كبيرة أوي، اختار صورة أقل من ١٥ ميجا'); return; }
+    accDecode(file).then(async (d) => {
+      if (!d.w || !d.h) throw new Error('empty');
+      const small = accSquare(d.src, d.w, d.h, ACC_AV);
+      const big = accSquare(d.src, d.w, d.h, ACC_AV_2X);
+      const b1 = await accCanvasBlob(small);
+      const b2 = await accCanvasBlob(big);
+      if (d.url) URL.revokeObjectURL(d.url);
+      if (d.src && d.src.close) { try { d.src.close(); } catch (e) {} }
+      if (!b1) throw new Error('encode');
+      accPreview = { url: small.toDataURL('image/jpeg', 0.92), small: b1, big: b2 };
+      renderAccount();
+      toast('دي معاينة — اضغط «احفظ الصورة»');
+    }).catch(() => toast('مش قادر أقرا الصورة دي، جرّب صورة تانية'));
+  }
+
+  function accSaveAvatar() {
+    const A = window.VHAuth;
+    if (!accPreview || !accPreview.small) { toast('اختار صورة الأول'); return; }
+    if (!A || !A.uploadAvatar) { toast('مكتبة الحساب مش متحمّلة، اعمل تحديث للصفحة'); return; }
+    const sending = accPreview;
+    A.uploadAvatar(sending.small, sending.big).then(good => {
+      if (good) { accPreview = null; toast('صورتك اتحفظت'); }
+      renderAccount();
+    });
+  }
+
+  function accSaveName() {
+    const A = window.VHAuth;
+    const el = document.getElementById('accNameEdit');
+    const v = el ? el.value : '';
+    if (!String(v || '').trim()) { toast('اكتب اسمك الأول'); return; }
+    if (!A || !A.setName) { toast('مكتبة الحساب مش متحمّلة، اعمل تحديث للصفحة'); return; }
+    accNameDraft = v;
+    A.setName(v).then(good => {
+      if (good) { accNameDraft = null; toast('الاسم اتحدّث'); }
+      renderAccount();
+    });
   }
 
   function bindAccForm() {
@@ -4021,6 +6753,34 @@
 
   function bindAccProfile() {
     const A = window.VHAuth;
+    const file = document.getElementById('accAvatarFile');
+    const pick = document.getElementById('accPick');
+    if (pick && file) pick.addEventListener('click', () => file.click());
+    if (file) file.addEventListener('change', () => {
+      const f = file.files && file.files[0];
+      file.value = '';
+      if (f) accPickAvatar(f);
+    });
+    accWatchAvatarImg();
+    const avSave = document.getElementById('accAvatarSave');
+    if (avSave) avSave.addEventListener('click', accSaveAvatar);
+    const avCancel = document.getElementById('accAvatarCancel');
+    if (avCancel) avCancel.addEventListener('click', () => { accPreview = null; renderAccount(); });
+    const avProvider = document.getElementById('accAvProvider');
+    if (avProvider) avProvider.addEventListener('click', () => { accPreview = null; A.setAvatarMode('provider'); });
+    const avCustom = document.getElementById('accAvCustom');
+    if (avCustom) avCustom.addEventListener('click', () => { accPreview = null; A.setAvatarMode('custom'); });
+    const avLetter = document.getElementById('accAvLetter');
+    if (avLetter) avLetter.addEventListener('click', () => { accPreview = null; A.setAvatarMode('letter'); });
+    const nameEl = document.getElementById('accNameEdit');
+    if (nameEl) {
+      nameEl.addEventListener('input', () => { accNameDraft = nameEl.value; });
+      nameEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); accSaveName(); }
+      });
+    }
+    const nameSave = document.getElementById('accNameSave');
+    if (nameSave) nameSave.addEventListener('click', accSaveName);
     const s = document.getElementById('accSync');
     if (s) s.addEventListener('click', () => A.syncNow());
     const o = document.getElementById('accOut');
@@ -4031,6 +6791,40 @@
     if (no) no.addEventListener('click', () => { accConfirmReset = false; renderAccount(); });
     const yes = document.getElementById('accResetYes');
     if (yes) yes.addEventListener('click', () => { accConfirmReset = false; A.resetApp(); });
+  }
+
+  /* ستايل الصورة والاسم في صفحة الحساب — مرة واحدة بس */
+  function ensureAccCSS() {
+    if (document.getElementById('accProfileStyles')) return;
+    const st = document.createElement('style');
+    st.id = 'accProfileStyles';
+    st.textContent = [
+      '.acc-head{display:flex;align-items:center;gap:16px;margin:2px 0 20px}',
+      '.acc-av{position:relative;flex:none;width:96px;height:96px;border-radius:50%;overflow:hidden;display:grid;place-items:center;',
+      '  background:linear-gradient(135deg,rgba(139,92,246,.6),rgba(0,212,232,.35));border:1px solid rgba(167,139,250,.45);',
+      '  box-shadow:0 14px 34px -18px rgba(124,58,237,.9)}',
+      '.acc-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
+      '.acc-av-letter{font-family:var(--font-dis);font-size:38px;font-weight:900;color:#fff;line-height:1}',
+      '.acc-av-preview{box-shadow:0 0 0 3px rgba(167,139,250,.6),0 14px 34px -18px rgba(124,58,237,.9)}',
+      '.acc-head-info{min-width:0}',
+      '.acc-head-name{display:block;font-family:var(--font-dis);font-size:21px;font-weight:900;line-height:1.45;word-break:break-word}',
+      '.acc-head-mail{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.acc-sec{margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line)}',
+      '.acc-sec-t{font-size:13px;font-weight:800;color:var(--muted);margin:0 0 10px}',
+      '.acc-chips{display:flex;gap:8px;flex-wrap:wrap}',
+      '.acc-chip{font:inherit;font-size:12.5px;font-weight:800;padding:8px 13px;border-radius:99px;border:1px solid var(--line-strong);',
+      '  background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}',
+      '.acc-chip:hover:not(:disabled){border-color:rgba(167,139,250,.5)}',
+      '.acc-chip.on{border-color:rgba(167,139,250,.8);background:rgba(124,58,237,.28);color:#fff}',
+      '.acc-chip:disabled{opacity:.45;cursor:default}',
+      '.acc-prevbar{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;',
+      '  background:rgba(167,139,250,.1);border:1px dashed rgba(167,139,250,.45);font-size:12.5px;color:var(--muted)}',
+      '.acc-prevbar>b{color:#fff;font-weight:800;flex:none}',
+      '.acc-prevbar .acc-actions{margin:0;margin-inline-start:auto;flex:none}',
+      '.acc-prevbar .btn{flex:none;min-width:0;padding:8px 12px;font-size:12.5px}',
+      '@media(max-width:640px){.acc-head{gap:12px}.acc-av{width:80px;height:80px}.acc-av-letter{font-size:32px}.acc-head-name{font-size:19px}}'
+    ].join('\n');
+    document.head.appendChild(st);
   }
 
   function accRecoveryHTML(s) {
@@ -4081,11 +6875,29 @@
       </section></div>`;
       return;
     }
+    ensureAccCSS();
     const draw = () => {
       const st = A.state();
+      /* لو المستخدم واقف بيكتب اسمه، الصفحة بتترسم من جديد مع كل تغيير حالة
+         (مزامنة مثلاً) — بنرجّع الفوكس والكيرسور مكانهم بعد الرسم. */
+      const act = document.activeElement;
+      const keepFocus = !!(act && act.id === 'accNameEdit');
+      const caret = keepFocus ? act.selectionStart : 0;
       if (st.recovery) { app.innerHTML = accRecoveryHTML(st); bindAccRecovery(); }
-      else if (!st.user) { app.innerHTML = accFormHTML(st); bindAccForm(); }
+      else if (!st.user) {
+        accPreview = null;
+        accNameDraft = null;
+        app.innerHTML = accFormHTML(st);
+        bindAccForm();
+      }
       else { app.innerHTML = accProfileHTML(st); bindAccProfile(); }
+      if (keepFocus) {
+        const el = document.getElementById('accNameEdit');
+        if (el) {
+          el.focus();
+          try { el.setSelectionRange(caret, caret); } catch (e) {}
+        }
+      }
     };
     accOff = A.onChange(draw);
     draw();
@@ -4821,7 +7633,7 @@
       const f = fieldById(parts[1]);
       if (f) {
         const st = allSteps(f);
-        const tabs = { roadmap: 'المسار', videos: 'فيديوهات', courses: 'كورسات', books: 'كتب', library: 'كتب', summary: 'الملخصات', creators: 'صنّاع المحتوى', tools: 'أدوات', templates: 'قوالب', files: 'ملفات', notes: 'ملاحظات', news: 'أخبار وثغرات' };
+        const tabs = { roadmap: 'المسار', videos: 'فيديوهات', courses: 'كورسات', books: 'كتب', library: 'كتب', summary: 'الملخصات', prompts: 'برومبتات', creators: 'صنّاع المحتوى', tools: 'أدوات', templates: 'قوالب', files: 'ملفات', notes: 'ملاحظات', news: 'أخبار وثغرات' };
         const tabName = tabs[parts[2]] || 'المسار';
         crumbField = f;
         crumbTab = parts[2] ? tabName : '';
@@ -6302,19 +9114,7 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setOpen(false); });
     menu.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
 
-    /* البحث اللي جوه الدرج = نفس البحث اللي في البار */
-    const dr = document.getElementById('vhSearchDrawer');
-    if (dr) {
-      dr.addEventListener('input', () => {
-        navSearchSync(dr.value, dr);
-        if (dr.value) setOpen(false);
-        searchFromAnywhere(dr.value, dr);
-      });
-      dr.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { dr.value = ''; navSearchSync('', dr); runSearch('', dr); }
-        if (e.key === 'Enter') setOpen(false);
-      });
-    }
+    /* البحث اللي جوه الدرج بقى بيتمسك من sxInit (نفس لوحة بحث البار) */
 
     const inst = document.getElementById('vhInstall');
     if (inst) inst.addEventListener('click', () => { setOpen(false); doInstall(); });
@@ -6330,16 +9130,7 @@
   loadCyberAssets();
 
   document.addEventListener('DOMContentLoaded', () => {
-    const top = navSearchEl();
-    if (top) {
-      top.addEventListener('input', () => {
-        navSearchSync(top.value, top);
-        searchFromAnywhere(top.value, top);
-      });
-      top.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { top.value = ''; navSearchSync('', top); runSearch('', top); }
-      });
-    }
+    sxInit();
     (function addQuickNav() {
       /* الروابط دي بقت جوه منيو «المزيد» في الشريط؛ لو المنيو مش موجودة
          (نسخة قديمة من index.html) بنرجع نحطها في الشريط نفسه. */
@@ -6363,6 +9154,8 @@
     vhNavInit();
     buildAIFab();
     route();
+    /* وضع التركيز: لو المستخدم قفل الصفحة وهو جواه، بيرجع لنفس الخطوة */
+    setTimeout(function () { try { sxFocusRestore(false); } catch (e) {} }, 220);
   });
 })();
 

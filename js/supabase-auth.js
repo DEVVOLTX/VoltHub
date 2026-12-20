@@ -45,6 +45,7 @@
     ready: false,
     busy: false,
     user: null,
+    meta: {},          /* user_metadata الخام آخر مرة قاريناه — بنبني عليه أي تعديل */
     error: '',
     note: '',
     lastSync: 0,
@@ -60,7 +61,10 @@
   function snapshot() {
     return {
       enabled: st.enabled, ready: st.ready, busy: st.busy,
-      user: st.user ? { id: st.user.id, email: st.user.email, name: st.user.name || '' } : null,
+      user: st.user ? {
+        id: st.user.id, email: st.user.email, name: st.user.name || '',
+        avatar: st.user.avatar || { mode: 'letter', url: '', url2x: '', initial: '؟' }
+      } : null,
       error: st.error, note: st.note, lastSync: st.lastSync, needsConfirm: st.needsConfirm,
       recovery: st.recovery
     };
@@ -85,7 +89,10 @@
       over_request_rate_limit: 'محاولات كتير، استنى شوية وجرّب تاني.',
       same_password: 'الباسورد الجديد لازم يختلف عن القديم.',
       validation_failed: 'البيانات مش مظبوطة، راجع الإيميل والباسورد.',
-      user_not_found: 'مفيش حساب بالإيميل ده.'
+      user_not_found: 'مفيش حساب بالإيميل ده.',
+      bucket_not_found: 'باكت الصور «avatars» مش موجود في Supabase.',
+      payload_too_large: 'الصورة كبيرة على الرفع، جرّب صورة أصغر.',
+      invalid_mime_type: 'نوع الملف مش مسموح في الباكت (لازم jpg أو png).'
     };
     for (var k in map) { if (c.indexOf(k) !== -1) return map[k]; }
     if (status === 401 || status === 403) return 'الإيميل أو الباسورد غلط.';
@@ -137,22 +144,59 @@
   function clearSession() {
     try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
   }
-  /* اسم المستخدم من بروفايل Supabase (بيجي من user_metadata: OAuth أو حقل الاسم وقت التسجيل) */
+  /* اسم المستخدم من بروفايل Supabase (بيجي من user_metadata: OAuth أو حقل الاسم وقت التسجيل).
+     • custom_name: الاسم اللي المستخدم كتبه بنفسه — بياخد الأولوية، لأن جوجل/GitHub
+       بيرجّعوا full_name بتاعهم مع كل دخول فممكن يكتبوا فوقه.
+     • user_name: حسابات GitHub كتير بروفايلها مفيهوش الاسم، فبنجرّب اسم المستخدم قبل ما نرجّع فاضي. */
   function nameOf(u) {
     if (!u) return '';
     var m = u.user_metadata || {};
-    var n = m.full_name || m.name || m.given_name || m.nickname || m.display_name || '';
+    var n = m.custom_name || m.full_name || m.name || m.given_name || m.nickname || m.display_name || m.user_name || '';
     return String(n || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  }
+
+  /* ---------- الصورة الشخصية ----------
+     الصورة بقت في user_metadata:
+     • avatar_mode: 'provider' (صورة جوجل/GitHub) أو 'custom' (اللي رفعها) أو 'letter' (الحرف الأول)
+     • avatar_provider_url: الصورة الأصلية بتتحفظ أول مرة نغيّرها، عشان الرجوع ليها
+     • avatar_custom_url + avatar_url_2x: آخر صورة اترفعت (١٢٨ و٢٥٦)
+     • avatar_url: اللي بيتعرض دلوقتي — ده اللي أي حاجة برّه بتقراه */
+  function initialsOf(name, email) {
+    var n = String(name || '').replace(/\s+/g, ' ').trim();
+    if (!n) n = String(email || '').trim();
+    var ch = n ? n.charAt(0) : '';
+    if (!ch || ch === '@') return '؟';
+    return ch.toUpperCase();
+  }
+  function avatarOf(u) {
+    var m = (u && u.user_metadata) || {};
+    var initial = initialsOf(nameOf(u), u && u.email);
+    var provider = String(m.avatar_provider_url || '').trim();
+    var custom = String(m.avatar_custom_url || '').trim();
+    var current = String(m.avatar_url || m.picture || '').trim();
+    var mode = String(m.avatar_mode || '').trim();
+    if (mode !== 'custom' && mode !== 'letter') mode = 'provider';
+    if (mode === 'custom' && !custom) mode = 'provider';
+    if (mode === 'provider' && !provider) provider = current;
+    if (mode === 'custom') return { mode: mode, url: custom, url2x: String(m.avatar_url_2x || ''), initial: initial, hasProvider: !!provider, hasCustom: !!custom };
+    if (mode === 'provider' && provider) return { mode: mode, url: provider, url2x: '', initial: initial, hasProvider: true, hasCustom: !!custom };
+    return { mode: 'letter', url: '', url2x: '', initial: initial, hasProvider: !!provider, hasCustom: !!custom };
+  }
+  /* شكل المستخدم اللي بنحفظه في الجلسة وفي st.user — الاسم والصورة جاهزين للعرض */
+  function userFrom(u) {
+    if (!u || !u.id) return null;
+    return { id: u.id, email: u.email || '', name: nameOf(u), avatar: avatarOf(u) };
   }
   function storeFromAuth(data) {
     var s = {
       access_token: data.access_token,
       refresh_token: data.refresh_token,
       expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
-      user: data.user ? { id: data.user.id, email: data.user.email, name: nameOf(data.user) } : null
+      user: data.user ? userFrom(data.user) : null
     };
     writeSession(s);
     st.user = s.user;
+    st.meta = (data.user && data.user.user_metadata) || {};
     return s;
   }
   function refreshSession() {
@@ -213,7 +257,8 @@
     if (!s || !s.access_token) return Promise.resolve(null);
     return api('/auth/v1/user', { token: s.access_token }).then(function (u) {
       if (!u || !u.id) return null;
-      s.user = { id: u.id, email: u.email || '', name: nameOf(u) };
+      s.user = userFrom(u);
+      st.meta = u.user_metadata || {};
       writeSession(s);
       st.user = s.user;
       return st.user;
@@ -388,6 +433,7 @@
     }).then(function () {
       clearSession();
       st.user = null;
+      st.meta = {};
       ok('خرجت من الحساب. تقدمك على الجهاز زي ما هو.');
     });
   }
@@ -416,6 +462,190 @@
   function cancelRecovery() {
     st.recovery = false;
     return signOutUser();
+  }
+
+  /* ============================================================
+     البروفايل: الاسم والصورة
+     كل حاجة هنا بتعدّل user_metadata عن طريق PUT /auth/v1/user.
+     بنبعت الميتاداتا كاملة (القديمة + الجديدة) عشان ما نضيّعش
+     بيانات جوجل/GitHub اللي سوبابيز حطتها وقت الدخول.
+     ============================================================ */
+  function notSignedIn() { var e = new Error('no session'); e.status = 401; return e; }
+
+  function metaPatch(patch) {
+    var out = {};
+    Object.keys(st.meta || {}).forEach(function (k) { out[k] = st.meta[k]; });
+    Object.keys(patch || {}).forEach(function (k) {
+      if (patch[k] === null || patch[k] === undefined) delete out[k];
+      else out[k] = patch[k];
+    });
+    return out;
+  }
+
+  /* بتبعت تعديل واحد للميتاداتا وبتحدّث المستخدم اللي في الذاكرة والجلسة */
+  function saveMeta(patch, note) {
+    st.busy = true; st.error = ''; st.note = ''; emit();
+    return withSession().then(function (s) {
+      if (!s || !s.user) throw notSignedIn();
+      return api('/auth/v1/user', { method: 'PUT', token: s.access_token, body: { data: metaPatch(patch) } });
+    }).then(function (u) {
+      if (u && u.id) {
+        st.meta = u.user_metadata || metaPatch(patch);
+        st.user = userFrom(u);
+      } else if (st.user) {
+        st.meta = metaPatch(patch);
+        st.user = userFrom({ id: st.user.id, email: st.user.email, user_metadata: st.meta });
+      }
+      var s = readSession();
+      if (s && st.user) { s.user = st.user; writeSession(s); }
+      ok(note || 'اتحفظ.');
+      return true;
+    }).catch(function (e) { fail(profileError(e)); return false; });
+  }
+
+  /* الاسم اللي المستخدم بيكتبه — بيحل مكان أي اسم جاي من جوجل/GitHub */
+  function setName(name) {
+    var nm = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!nm) { fail('اكتب اسمك الأول.'); return Promise.resolve(false); }
+    if (nm === nameOf({ user_metadata: st.meta })) { ok('الاسم زي ما هو.'); return Promise.resolve(true); }
+    /* full_name هو اللي بيتعرض، وcustom_name بيفضل محفوظ لو المزوّد كتب فوق الأول */
+    return saveMeta({ full_name: nm, custom_name: nm }, 'الاسم اتحدّث.');
+  }
+
+  /* تبديل الصورة بين: صورة الحساب الأصلية / اللي رفعها / الحرف الأول */
+  function setAvatarMode(mode) {
+    mode = (mode === 'custom' || mode === 'letter') ? mode : 'provider';
+    var m = st.meta || {};
+    var provider = String(m.avatar_provider_url || '').trim();
+    var custom = String(m.avatar_custom_url || '').trim();
+    var current = String(m.avatar_url || m.picture || '').trim();
+    var patch = { avatar_mode: mode };
+    if (mode === 'custom') {
+      if (!custom) { fail('مفيش صورة رفعتها لسه، اختار صورة الأول.'); return Promise.resolve(false); }
+      patch.avatar_url = custom;
+      if (!provider && current && current !== custom) patch.avatar_provider_url = current;
+    } else if (mode === 'provider') {
+      if (!provider) provider = (current && current !== custom) ? current : '';
+      if (!provider) { fail('الحساب ده مالوش صورة أصلية، تقدر ترفع صورة أو تسيب الحرف.'); return Promise.resolve(false); }
+      patch.avatar_provider_url = provider;
+      patch.avatar_url = provider;
+    } else if (!provider && current && current !== custom) {
+      patch.avatar_provider_url = current;
+    }
+    return saveMeta(patch, mode === 'letter' ? 'الصورة اتشالت، اسمك بيظهر بحرفه.' :
+      (mode === 'custom' ? 'رجّعنا صورتك اللي رفعتها.' : 'رجّعنا صورة حسابك الأصلية.'));
+  }
+
+  /* ---------- الرفع على Supabase Storage ----------
+     الباكت «avatars» عام للقراءة، والكتابة لصاحب الصورة بس (سياسة على
+     الفولدر اللي اسمه نفس user_id)، فبنرفع بجلسة المستخدم نفسه. */
+  var BUCKET = 'avatars';
+
+  function objectPath(path) {
+    return path.split('/').map(function (p) { return encodeURIComponent(p); }).join('/');
+  }
+  function publicUrl(path) {
+    return URL_BASE + '/storage/v1/object/public/' + BUCKET + '/' + objectPath(path);
+  }
+
+  function storagePut(token, path, blob) {
+    return fetch(URL_BASE + '/storage/v1/object/' + BUCKET + '/' + objectPath(path), {
+      method: 'POST',
+      headers: {
+        apikey: KEY,
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'image/jpeg',
+        'x-upsert': 'false'
+      },
+      body: blob,
+      cache: 'no-store'
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+        if (!r.ok) {
+          var err = new Error((data && (data.message || data.error)) || ('HTTP ' + r.status));
+          err.payload = data; err.status = r.status;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  /* بنمسح الصور القديمة بعد ما الجديدة تنجح — لو فشل مش مشكلة */
+  function storageRemove(token, paths) {
+    if (!paths || !paths.length) return Promise.resolve(null);
+    return fetch(URL_BASE + '/storage/v1/object/' + BUCKET, {
+      method: 'DELETE',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prefixes: paths })
+    }).then(function (r) { return r.text(); }).catch(function () { return null; });
+  }
+
+  /* 401/403 هنا معناها الجلسة خلصت، مش باسورد غلط */
+  function profileError(e) {
+    if (e && (e.status === 401 || e.status === 403)) return 'جلسة الدخول خلصت، اعمل تسجيل خروج وادخل تاني.';
+    return arabicError(e && e.payload, e && e.status);
+  }
+
+  function avatarError(e) {
+    var msg = String((e.payload && (e.payload.message || e.payload.error || e.payload.code)) || e.message || '');
+    if (/bucket not found/i.test(msg)) return 'باكت الصور «avatars» مش موجود في Supabase. اعمل الباكت الأول (public) وشغّل السياسات.';
+    if (/row-level security|new row violates|not authorized|unauthorized|permission/i.test(msg)) {
+      return 'سوبابيز رفضت الرفع. اتأكد إن سياسات الـavatars بتسمح للمستخدم يرفع/يعدّل/يمسح في فولدره هو بس.';
+    }
+    if (/too large|payload too large|maximum allowed size/i.test(msg)) return 'الصورة كبيرة على الرفع، جرّب صورة أصغر.';
+    if (/mime|content type/i.test(msg)) return 'نوع الملف مش مسموح في الباكت (لازم jpg أو png أو webp).';
+    return profileError(e);
+  }
+
+  /* الصورة بتوصل هنا جاهزة: مربع ١٢٨ ونسخة ٢٥٦ للريتينا */
+  function uploadAvatar(small, big) {
+    if (!small) { fail('اختار صورة الأول.'); return Promise.resolve(false); }
+    st.busy = true; st.error = ''; st.note = ''; emit();
+    var oldPaths = [];
+    return withSession().then(function (s) {
+      if (!s || !s.user) throw notSignedIn();
+      var uid = s.user.id;
+      var stamp = Date.now();
+      var p1 = uid + '/avatar-' + stamp + '.jpg';
+      var p2 = uid + '/avatar-' + stamp + '@2x.jpg';
+      var marker = '/object/public/' + BUCKET + '/';
+      [String((st.meta || {}).avatar_custom_url || ''), String((st.meta || {}).avatar_url_2x || '')]
+        .forEach(function (u) {
+          var i = u.indexOf(marker);
+          if (i !== -1) {
+            var p = u.slice(i + marker.length);
+            try { p = decodeURIComponent(p); } catch (e) {}
+            if (p && oldPaths.indexOf(p) === -1) oldPaths.push(p);
+          }
+        });
+      return storagePut(s.access_token, p1, small).then(function () {
+        if (!big) return null;
+        return storagePut(s.access_token, p2, big).catch(function () { return null; });
+      }).then(function () {
+        var url = publicUrl(p1);
+        var patch = {
+          avatar_mode: 'custom',
+          avatar_custom_url: url,
+          avatar_url: url,
+          avatar_url_2x: big ? publicUrl(p2) : ''
+        };
+        var m = st.meta || {};
+        if (!m.avatar_provider_url) {
+          var orig = String(m.avatar_url || m.picture || '').trim();
+          if (orig && orig !== url) patch.avatar_provider_url = orig;
+        }
+        return saveMeta(patch, 'صورتك اتحفظت.');
+      }).then(function (good) {
+        if (good && oldPaths.length) storageRemove(s.access_token, oldPaths);
+        return good;
+      });
+    }).catch(function (e) {
+      fail(avatarError(e));
+      return false;
+    });
   }
 
   function resetApp() {
@@ -503,7 +733,9 @@
     if (!st.enabled) return;
     var cameFromLink = consumeUrlAuth();
     var sess = readSession();
-    var boot = (sess && !sess.user) ? loadUser() : Promise.resolve(null);
+    /* الجلسة المحفوظة فيها الاسم والصورة من آخر مرة؛ بنسأل السيرفر برضه
+       عشان لو الاسم/الصورة اتغيّروا من جهاز تاني يبانوا هنا. */
+    var boot = sess ? loadUser() : Promise.resolve(null);
     boot.then(function () { return withSession(); }).then(function (s) {
       st.user = s && s.user ? s.user : null;
       st.ready = true;
@@ -533,6 +765,9 @@
     providerState: providerState,
     updatePassword: updatePassword,
     cancelRecovery: cancelRecovery,
+    setName: setName,
+    setAvatarMode: setAvatarMode,
+    uploadAvatar: uploadAvatar,
     resetApp: resetApp,
     syncNow: function () {
       st.busy = true; emit();

@@ -47,10 +47,8 @@
 .tabs-wrap.is-over.at-end .tabs-next{display:none}
 .tabs-next:hover{color:#fff;border-color:rgba(34,211,238,.6)}
 
-/* ---------- (٤) هيرو الموبايل: طول أقصر وزرار واحد + «المزيد» ----------
-   الهيرو كان ١١٥٤ بكسل على ٣٩٠ (شاشة وربع) قبل أول تصنيف، وصف
-   الزراير التلاتة كان أوسع من الشاشة. */
-.hero-cta .hero-more-btn{display:none}
+/* ---------- (٤) هيرو الموبايل: طول أقصر ----------
+   الهيرو كان ١١٥٤ بكسل على ٣٩٠ (شاشة وربع) قبل أول تصنيف. */
 @media (max-width:820px){
   .hero.neo-stage{padding:14px 0 18px}
   .neo-grid{gap:12px}
@@ -70,11 +68,8 @@
   .neo-map .map{height:78px}
 }
 @media (max-width:640px){
-  /* الزرار الأساسي + «المزيد» بس، والاتنين التانيين بيتفتحوا منه */
-  .neo-copy .hero-cta .hero-secondary{display:none}
-  .neo-copy .hero-cta .hero-more-btn{display:inline-flex}
-  .neo-copy .hero-cta.expanded .hero-secondary{display:inline-flex}
-  .neo-copy .hero-cta .hero-more-btn[aria-expanded="true"]{color:#fff;border-color:rgba(167,139,250,.6)}
+  /* التلات زراير بيظهروا كلهم (بعد ما «المزيد» اتشال) وبيلفّوا سطرين */
+  .neo-copy .hero-cta #heroPick{flex:1 1 100%}
   /* كارت الخريطة (سباركلاين + «وقفت عند») بيتشال على الموبايل الصغير
      عشان الهيرو يقصر؛ نفس المعلومة موجودة في شريط «خطتي» تحت الهيرو */
   .neo-map{display:none}
