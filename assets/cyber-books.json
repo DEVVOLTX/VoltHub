@@ -10,7 +10,7 @@
     "books[].free": "true لو النص متاح مجانًا بشكل قانوني",
     "books[].chapters": "مصفوفة فصول (اختياري)"
   },
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "books": [
     {
       "title": "Security Engineering (3rd edition)",
@@ -73,6 +73,27 @@
       "author": "Center for Internet Security",
       "url": "https://www.cisecurity.org/controls/v8",
       "note": "١٨ مجموعة تحكّم مرتبة بالأولوية، هي اللغة المشتركة اللي بيستخدمها فريق الأمن في الشركات: تنفعك تبدأ منها في أي شغل دفاعي.",
+      "free": true
+    },
+    {
+      "title": "Reverse Engineering for Beginners",
+      "author": "Dennis Yurichev",
+      "url": "https://beginners.re/",
+      "note": "بيشرح أساسيات الهندسة العكسية ولغة التجميع (Assembly) لمعماريات زي x86 وARM من الصفر. مناسب لو عايز تفهم إزاي البرامج بتشتغل على مستوى الكود المترجم وتقرأ ملفات التنفيذ.",
+      "free": true
+    },
+    {
+      "title": "A Graduate Course in Applied Cryptography",
+      "author": "Dan Boneh and Victor Shoup",
+      "url": "https://toc.cryptobook.us/",
+      "note": "مرجع أكاديمي وعملي بيشرح التشفير الحديث بداية من التشفير المتماثل ودوال التجزئة لحد البروتوكولات المعقدة. بيركز على الأساس الرياضي وإزاي تستخدم خوارزميات التشفير بشكل سليم.",
+      "free": true
+    },
+    {
+      "title": "MITRE ATT&CK",
+      "author": "MITRE",
+      "url": "https://attack.mitre.org/",
+      "note": "قاعدة معرفية ومرجع أساسي بيوثق التكتيكات والتقنيات اللي بيستخدمها المهاجمون في الهجمات السيبرانية الحقيقية. بيساعد فرق الحماية والاختبار على تصنيف التهديدات وتقييم كفاءة أنظمة الرصد.",
       "free": true
     }
   ]
