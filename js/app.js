@@ -12,6 +12,9 @@
   const K_PROGRESS = 'volthub.roadmaps.progress.v1';
   const K_NOTES = 'volthub.roadmaps.notes.v1';
   const K_DATES = 'volthub.roadmaps.dates.v1';
+  const K_FOLLOWS = 'volthub.roadmaps.follows.v1';
+  const K_ARCHIVED = 'volthub.roadmaps.archived.v1';
+  const K_FOLLOW_NOTIFY = 'volthub.roadmaps.follownotify.v1';
 
   /* ---------- تخزين ---------- */
   const STORE_TAG = '__volthub';
@@ -53,6 +56,12 @@
     }
   }
   let progress = load(K_PROGRESS, {});
+  /* مجالات بتتابعها + مجالات مؤرشفة. نفس شكل التخزين بتاع التقدم
+     ({__volthub:2,t,data}) عشان تتنقل مع المزامنة زي أي مفتاح تاني. */
+  let follows = load(K_FOLLOWS, {});
+  if (!follows || typeof follows !== 'object' || Array.isArray(follows)) follows = {};
+  let archived = load(K_ARCHIVED, {});
+  if (!archived || typeof archived !== 'object' || Array.isArray(archived)) archived = {};
   /* ترحيل أرقام خطوات الأمن السيبراني بعد إصلاح تكرار الأرقام بين المرحلة 3 و4.
      المرحلة 4 بقت cyber:4:x (بتاخد نسخة من تقدم cyber:3:x القديم)،
      والمرحلة 5 بقت cyber:5:x (بتاخد نسخة من تقدم cyber:4:x القديم). بيحصل مرة واحدة. */
@@ -165,7 +174,575 @@
     const was = !!(progress[fieldId] && progress[fieldId][stepId]);
     if (on) progress[fieldId][stepId] = 1; else delete progress[fieldId][stepId];
     save(K_PROGRESS, progress);
-    if (on !== was) { recordStudyDates(fieldId, stepId, on); bumpActivity(on ? 1 : -1); }
+    if (on !== was) {
+      recordStudyDates(fieldId, stepId, on);
+      bumpActivity(on ? 1 : -1);
+      if (on) questRefreshIfVisible();
+    }
+  }
+
+
+  /* ============================================================
+     تابع مجال · أرشفة مجال · تصدير الخطة .ics · لينك خطة مشترك
+     كلها على نفس التخزين المحلي ({__volthub:2,t,data}) وبتنزل مع المزامنة.
+     ============================================================ */
+
+  /* نسخة محتوى المنصة: بتتغيّر لما data.js يتحدّث بشكل كبير.
+     البصمة = أعداد المحتوى + هاش أسماء الخطوات/الكورسات + النسخة دي. */
+  const FOLLOW_CONTENT_V = '2026-12-20';
+
+  function arDigits(n) {
+    return String(n == null ? '' : n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  }
+
+  /* ---------- أرشفة مجال ---------- */
+  function isArchived(id) { return !!(archived && archived[id]); }
+  function liveFields() { return D.fields.filter(f => !isArchived(f.id)); }
+
+  function archiveField(f) {
+    if (!f) return;
+    archived[f.id] = { t: f.name, at: Date.now() };
+    save(K_ARCHIVED, archived);
+  }
+
+  function restoreField(id) {
+    if (!archived[id]) return;
+    delete archived[id];
+    save(K_ARCHIVED, archived);
+  }
+
+  /* ---------- تابع مجال ---------- */
+  function fpHash(str) {
+    let h = 2166136261;
+    const t = String(str || '');
+    for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(36);
+  }
+
+  function fieldFingerprint(f) {
+    const steps = allSteps(f);
+    const libBooks = ((D.library || {})[f.id] || {}).books || [];
+    const counts = {
+      phases: (f.phases || []).length,
+      steps: steps.length,
+      courses: (f.courses || []).length,
+      books: (f.books || []).length + libBooks.length,
+      tools: (f.tools || []).length,
+      videos: videosOf(f).length
+    };
+    const names = steps.map(x => x.title).join('\u0001') + '\u0002' +
+      (f.courses || []).map(x => x.name).join('\u0001') + '\u0002' +
+      (f.books || []).map(x => x.title).join('\u0001');
+    return { c: counts, h: fpHash(names), v: FOLLOW_CONTENT_V };
+  }
+
+  function isFollowing(id) { return !!(follows && follows[id]); }
+
+  function followField(f) {
+    if (!f) return;
+    follows[f.id] = { t: f.name, at: Date.now(), fp: fieldFingerprint(f), chg: null };
+    save(K_FOLLOWS, follows);
+  }
+
+  function unfollowField(id) {
+    if (!follows[id]) return;
+    delete follows[id];
+    save(K_FOLLOWS, follows);
+  }
+
+  /* صيغ الجمع العربي على قد اللي محتاجينه هنا */
+  const FOLLOW_WORDS = {
+    steps: ['خطوة جديدة', 'خطوتين جديدتين', n => arDigits(n) + ' خطوات جديدة', n => arDigits(n) + ' خطوة جديدة'],
+    phases: ['مرحلة جديدة', 'مرحلتين جديدتين', n => arDigits(n) + ' مراحل جديدة', n => arDigits(n) + ' مرحلة جديدة'],
+    courses: ['كورس جديد', 'كورسين جداد', n => arDigits(n) + ' كورسات جداد', n => arDigits(n) + ' كورس جديد'],
+    books: ['كتاب جديد', 'كتابين جداد', n => arDigits(n) + ' كتب جديدة', n => arDigits(n) + ' كتاب جديد'],
+    tools: ['أداة جديدة', 'أداتين جداد', n => arDigits(n) + ' أدوات جديدة', n => arDigits(n) + ' أداة جديدة'],
+    videos: ['فيديو جديد', 'فيديوهين جداد', n => arDigits(n) + ' فيديوهات جديدة', n => arDigits(n) + ' فيديو جديد']
+  };
+
+  function pluralAr(key, n) {
+    const w = FOLLOW_WORDS[key];
+    if (!w || !n) return '';
+    if (n === 1) return w[0];
+    if (n === 2) return w[1];
+    return (n >= 3 && n <= 10) ? w[2](n) : w[3](n);
+  }
+
+  /* «٤ خطوات جديدة · ٢ كورس جديد» — ولو الأعداد ما اتغيرتش بس المحتوى اتغيّر */
+  function followChangeText(chg) {
+    if (!chg) return '';
+    const d = chg.d || {};
+    const parts = [];
+    ['steps', 'phases', 'courses', 'books', 'tools', 'videos'].forEach(k => {
+      const n = d[k] || 0;
+      if (n > 0) { const t = pluralAr(k, n); if (t) parts.push(t); }
+    });
+    if (!parts.length) return 'المحتوى اتحدّث في المسار';
+    return parts.join(' · ');
+  }
+
+  function sameCounts(a, b) {
+    const ka = Object.keys(a || {}), kb = Object.keys(b || {});
+    if (ka.length !== kb.length) return false;
+    for (let i = 0; i < ka.length; i++) { if ((a[ka[i]] || 0) !== (b[ka[i]] || 0)) return false; }
+    return true;
+  }
+
+  let followCheckDone = false;
+  let followToastShown = false;
+
+  /* المقارنة بعد أول رسم (idle) — ومش بتقارن قبل ما JSON بتاع الأمن السيبراني
+     يستقر، عشان ما يطلعش «جديد» وهمي من محتوى لسه بيوصل. */
+  function checkFollows(tries) {
+    if (followCheckDone) return;
+    if (typeof cyberDataPending === 'number' && cyberDataPending > 0 && (tries || 0) < 40) {
+      setTimeout(() => checkFollows((tries || 0) + 1), 150);
+      return;
+    }
+    followCheckDone = true;
+    let changed = 0;
+    Object.keys(follows).forEach(id => {
+      const f = fieldById(id);
+      const st = follows[id];
+      if (!f || !st) return;
+      const now = fieldFingerprint(f);
+      const prev = st.fp;
+      if (!prev || !prev.c) { st.fp = now; return; }   /* أول مرة — مفيش مقارنة */
+      if (prev.h === now.h && prev.v === now.v && sameCounts(prev.c, now.c)) return;
+      const d = {};
+      Object.keys(now.c).forEach(k => {
+        const diff = (now.c[k] || 0) - ((prev.c || {})[k] || 0);
+        if (diff > 0) d[k] = diff;
+      });
+      st.chg = { d: d, at: Date.now() };
+      st.fp = now;
+      changed++;
+    });
+    if (changed) { save(K_FOLLOWS, follows); updateFollowBadge(); }
+  }
+
+  function scheduleFollowCheck() {
+    if (!Object.keys(follows).length) return;
+    const run = () => { setTimeout(() => { try { checkFollows(0); } catch (e) {} }, 120); };
+    if (window.requestIdleCallback) {
+      try { window.requestIdleCallback(run, { timeout: 2500 }); return; } catch (e) {}
+    }
+    setTimeout(run, 1200);
+  }
+
+  function followPendingCount() {
+    return Object.keys(follows).filter(id => follows[id] && follows[id].chg).length;
+  }
+
+  function updateFollowBadge() {
+    const n = followPendingCount();
+    const els = document.querySelectorAll('.vhx-nb, [data-follow-badge]');
+    for (let i = 0; i < els.length; i++) {
+      const el = els[i];
+      if (n > 0) {
+        el.textContent = n > 9 ? '+٩' : arDigits(n);
+        el.classList.add('is-on');
+        el.removeAttribute('hidden');
+        el.setAttribute('aria-label', n + ' مجال فيهم جديد');
+      } else {
+        el.textContent = '';
+        el.classList.remove('is-on');
+        el.setAttribute('hidden', '');
+        el.removeAttribute('aria-label');
+      }
+    }
+  }
+
+  function clearFollowChanges() {
+    let any = false;
+    Object.keys(follows).forEach(id => {
+      const st = follows[id];
+      if (st && st.chg) { st.chg = null; st.seenAt = Date.now(); any = true; }
+    });
+    if (any) { save(K_FOLLOWS, follows); updateFollowBadge(); }
+  }
+
+  function followNotifyOn() {
+    try { return localStorage.getItem(K_FOLLOW_NOTIFY) === '1'; } catch (e) { return false; }
+  }
+
+  function setFollowNotify(on) {
+    try { localStorage.setItem(K_FOLLOW_NOTIFY, on ? '1' : '0'); } catch (e) {}
+  }
+
+  /* إشعار المتصفح — بيتبعت بس لو المستخدم فعّله بنفسه والجديد لسه ما اتشافش */
+  function maybeNotifyFollows() {
+    if (!followNotifyOn()) return;
+    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+    const pending = Object.keys(follows).filter(id => follows[id] && follows[id].chg);
+    if (!pending.length) return;
+    try {
+      const names = pending.slice(0, 3).map(id => (follows[id].t || (fieldById(id) || {}).name || '')).filter(Boolean);
+      new Notification('VoltHub — فيه جديد في مجالات بتتابعها', {
+        body: names.join(' · ') + (pending.length > 3 ? ' وغيرهم' : ''),
+        tag: 'volthub-follows',
+        icon: 'icons/apple-touch-icon.png'
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- تصدير الخطة .ics (RFC 5545) ---------- */
+  function icsEsc(v) {
+    return String(v == null ? '' : v)
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\r\n|\r|\n/g, '\\n');
+  }
+
+  /* الطي على ٧٥ أوكتيت بحساب UTF-8 — بنمشي على الحروف (code points)
+     عشان ما نقسمش حرف عربي نصين. سطر الاستكمال بيبدأ بمسافة. */
+  function icsFold(line) {
+    const txt = String(line == null ? '' : line);
+    let enc = null;
+    try { if (typeof TextEncoder !== 'undefined') enc = new TextEncoder(); } catch (e) { enc = null; }
+    const size = (ch) => {
+      if (enc) return enc.encode(ch).length;
+      const c = ch.codePointAt(0);
+      return c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4;
+    };
+    const out = [];
+    let cur = '';
+    let len = 0;
+    for (const ch of txt) {
+      const b = size(ch);
+      if (len + b > 75) { out.push(cur); cur = ' '; len = 1; }
+      cur += ch;
+      len += b;
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+
+  function icsStamp() {
+    const d = new Date();
+    const p2 = n => (n < 10 ? '0' : '') + n;
+    return d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate()) + 'T' +
+      p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + p2(d.getUTCSeconds()) + 'Z';
+  }
+
+  const icsDay = (s) => String(s || '').replace(/-/g, '');
+
+  function planToIcs(pl) {
+    if (!pl || !pl.days || !pl.days.length) return '';
+    const f = fieldById(pl.fieldId) || { name: 'خطة' };
+    const stamp = icsStamp();
+    const L = [];
+    L.push('BEGIN:VCALENDAR');
+    L.push('VERSION:2.0');
+    L.push('PRODID:-//VoltHub//Study Plan//AR');
+    L.push('CALSCALE:GREGORIAN');
+    L.push('METHOD:PUBLISH');
+    L.push('X-WR-CALNAME:' + icsEsc('خطة VoltHub — ' + f.name));
+    pl.days.forEach((day, i) => {
+      const tasks = day.steps.map((st, k) => (k + 1) + '. ' + st.title + ' (' + st.minutes + ' دقيقة)');
+      L.push('BEGIN:VEVENT');
+      L.push('UID:volthub-plan-' + pl.fieldId + '-' + icsDay(pl.created || pl.days[0].date) + '-' + (i + 1) + '@volthub');
+      L.push('DTSTAMP:' + stamp);
+      L.push('DTSTART;VALUE=DATE:' + icsDay(day.date));
+      L.push('DTEND;VALUE=DATE:' + icsDay(addDays(day.date, 1)));
+      L.push('SUMMARY:' + icsEsc(f.name + ' · يوم ' + (i + 1) + ' من ' + pl.days.length));
+      L.push('DESCRIPTION:' + icsEsc(tasks.join('\n') + '\n\n' + fmtMins(day.minutes) + ' · VoltHub'));
+      L.push('TRANSP:TRANSPARENT');
+      L.push('STATUS:CONFIRMED');
+      L.push('END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return L.map(icsFold).join('\r\n') + '\r\n';
+  }
+
+  function downloadText(name, text, mime) {
+    try {
+      const blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }, 500);
+      return true;
+    } catch (e) {
+      toast('المتصفح مش قادر ينزّل الملف');
+      return false;
+    }
+  }
+
+  function exportPlanIcs(pl) {
+    if (!pl || !pl.days || !pl.days.length) { toast('مفيش خطة لتصديرها'); return; }
+    const name = 'volthub-plan-' + (pl.fieldId || 'plan') + '-' + ymd(new Date()) + '.ics';
+    if (downloadText(name, planToIcs(pl), 'text/calendar;charset=utf-8')) {
+      toast('اتنزّل ' + name + ' — افتحه في تقويمك');
+    }
+  }
+
+  /* ---------- لينك خطة مشترك (إعدادات بس، مفيش تقدم) ---------- */
+  function planShareUrl(pl) {
+    if (!pl) return '';
+    const base = (location.origin + location.pathname).replace(/[^/]*$/, '');
+    return base + '#/plan/p/' + encodeURIComponent(pl.fieldId) + '/' + pl.hours + '/' + pl.target;
+  }
+
+  function copyText(txt, done) {
+    const fb = () => {
+      let ok = false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      if (done) done(ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => { if (done) done(true); }).catch(fb);
+    } else fb();
+  }
+
+  function showPlanLink(url) {
+    const old = document.getElementById('vhLinkOv');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    const ov = document.createElement('div');
+    ov.id = 'vhLinkOv';
+    ov.className = 'vh-link-ov';
+    ov.innerHTML = '<div class="vh-link-panel" role="dialog" aria-modal="true" aria-labelledby="vhLinkT">' +
+      '<h3 id="vhLinkT">لينك الخطة</h3>' +
+      '<p>اللينك فيه إعدادات الخطة بس: المسار والساعات والتاريخ. تقدمك ومفضلتك مش جواه.</p>' +
+      '<input id="vhLinkIn" dir="ltr" readonly value="' + esc(url) + '">' +
+      '<div class="vh-link-acts">' +
+        '<button class="btn" type="button" id="vhLinkCopy">انسخ اللينك</button>' +
+        '<button class="btn ghost" type="button" id="vhLinkClose">قفل</button>' +
+      '</div></div>';
+    document.body.appendChild(ov);
+    const close = () => {
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      document.removeEventListener('keydown', onKey);
+    };
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    ov.addEventListener('click', e => { if (e.target === ov) close(); });
+    document.getElementById('vhLinkClose').addEventListener('click', close);
+    document.getElementById('vhLinkCopy').addEventListener('click', () => {
+      copyText(url, ok => toast(ok ? 'اتنسخ اللينك' : 'انسخه من الخانة فوق'));
+    });
+    const inp = document.getElementById('vhLinkIn');
+    setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 40);
+  }
+
+  /* ---------- ستايل الميزات الجديدة (بيتحقن مرة واحدة) ---------- */
+  function ensureFollowCSS() {
+    if (document.getElementById('vhFollowCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'vhFollowCSS';
+    st.textContent = [
+      /* شارة «جديد» على المفضلة في المنيو */
+      '.vhx-nb{display:none;min-width:18px;height:18px;padding:0 5px;border-radius:99px;align-items:center;justify-content:center;',
+      '  font:inherit;font-size:10.5px;font-weight:900;line-height:1;color:#0b0e18;background:#00d4e8;',
+      '  box-shadow:0 0 0 2px rgba(11,14,24,.9);margin-inline-start:6px}',
+      '.vhx-nb.is-on{display:inline-flex}',
+      /* زرار «تابع» في صف معلومات المجال */
+      '.fh-follow.on{border-color:rgba(0,212,232,.65);color:#6cf3ff}',
+      /* قسم «بتتابعها» في المفضلة */
+      '.fv-sec{margin:0 0 30px}',
+      '.fv-new{display:inline-flex;align-items:center;gap:4px;margin-inline-start:8px;padding:2px 8px;border-radius:99px;',
+      '  font-size:10.5px;font-weight:900;letter-spacing:.02em;color:#0b0e18;background:linear-gradient(180deg,#7df3ff,#00d4e8);',
+      '  vertical-align:middle;box-shadow:0 4px 12px -6px rgba(0,212,232,.9)}',
+      '.fv-chg{margin:2px 0 10px;font-size:12.5px;line-height:1.7;color:#9fe9f5}',
+      '.fv-chg.dim{color:var(--muted,#8b98a6)}',
+      '.fv-notif{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;',
+      '  border-radius:14px;border:1px dashed rgba(0,212,232,.35);background:rgba(0,212,232,.06);font-size:12.5px}',
+      '.fv-notif>span{font-weight:800;color:#cfe9f2}',
+      '.fv-notif>i{color:var(--muted,#8b98a6);font-style:normal;font-size:12px}',
+      '.fv-notif .btn{margin-inline-start:auto;padding:7px 13px;font-size:12.5px;min-width:0}',
+      /* أزرار الخطة */
+      '.plan-acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}',
+      '.plan-acts .btn{flex:0 1 auto}',
+      /* لوحة لينك الخطة */
+      '.vh-link-ov{position:fixed;inset:0;z-index:11000;display:flex;align-items:center;justify-content:center;padding:18px;',
+      '  background:rgba(5,6,14,.72);backdrop-filter:blur(6px)}',
+      '.vh-link-panel{width:100%;max-width:460px;border-radius:20px;padding:20px;color:#eef2fb;',
+      '  border:1px solid rgba(255,255,255,.16);background:linear-gradient(170deg,#151a30,#0b0e1c 70%);',
+      '  box-shadow:0 40px 90px -40px #000}',
+      '.vh-link-panel h3{margin:0 0 6px;font-size:18px;font-weight:900}',
+      '.vh-link-panel p{margin:0 0 12px;font-size:12.5px;line-height:1.8;color:#a9b4c9}',
+      '.vh-link-panel input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);',
+      '  background:rgba(255,255,255,.06);color:#e8eef7;font-family:var(--font-mono,monospace);font-size:12px}',
+      '.vh-link-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}',
+      '.vh-link-acts .btn{flex:1 1 120px}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  /* ---------- قسم «بتتابعها» في صفحة المفضلة ---------- */
+  function followNotifyControlHTML() {
+    if (typeof Notification === 'undefined') return '';
+    const perm = Notification.permission;
+    const on = followNotifyOn() && perm === 'granted';
+    let label = on ? 'إشعار المتصفح مفعّل' : 'إشعار المتصفح (اختياري)';
+    if (perm === 'denied') label = 'الإشعارات مرفوضة من المتصفح';
+    return '<div class="fv-notif"><span>' + esc(label) + '</span>' +
+      (perm === 'denied'
+        ? '<i>لو عايزها، فعّلها من إعدادات المتصفح للموقع ده.</i>'
+        : '<button class="btn ghost" type="button" id="fvNotifyBtn" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          (on ? 'اقفله' : 'فعّله') + '</button>') +
+      '</div>';
+  }
+
+  function followSectionHTML() {
+    const ids = Object.keys(follows).filter(id => follows[id]);
+    if (!ids.length) return '';
+    ids.sort((a, b) => (follows[b].at || 0) - (follows[a].at || 0));
+    const cards = ids.map(id => {
+      const f = fieldById(id);
+      if (!f) return '';
+      const p = fieldProgress(f);
+      const chg = follows[id].chg;
+      return '<div class="fav-wrap">' +
+        '<a class="field-card" href="#/f/' + f.id + '/roadmap">' +
+          '<div class="fc-top"><div class="fc-ico">' + svgIcon(f.icon) + '</div>' +
+            '<div><h3 class="fc-title">' + esc(f.name) + (chg ? '<span class="fv-new">جديد</span>' : '') + '</h3>' +
+            '<div class="fc-en">' + esc(f.en || '') + '</div></div></div>' +
+          '<p class="fv-chg' + (chg ? '' : ' dim') + '">' + esc(chg ? followChangeText(chg) : 'مفيش جديد من آخر مرة') + '</p>' +
+          '<div class="fc-bar"><i style="width:' + p.pct + '%"></i></div>' +
+          '<div class="fc-foot"><span><b dir="ltr">' + p.done + '/' + p.total + '</b> خطوة · <b dir="ltr">' + p.pct + '%</b></span>' +
+          '<span class="fc-go">افتح ←</span></div>' +
+        '</a>' +
+        '<button class="btn ghost" type="button" data-unfollow="' + esc(f.id) + '">إلغاء المتابعة</button>' +
+      '</div>';
+    }).join('');
+    return '<section class="fv-sec">' +
+      '<div class="sec-head"><h2>بتتابعها</h2>' +
+      '<p>أول ما يتضاف محتوى جديد في مجال بتتابعه، بيظهر «جديد» وبنقولك اتغيّر إيه بالكلام.</p>' +
+      '<div class="rule"></div></div>' +
+      followNotifyControlHTML() +
+      '<div class="grid">' + cards + '</div>' +
+    '</section>';
+  }
+
+  /* ---------- صفحة الأرشيف ---------- */
+  function renderArchive() {
+    ensurePageCSS();
+    ensureFollowCSS();
+    const ids = Object.keys(archived).filter(id => archived[id] && fieldById(id));
+    ids.sort((a, b) => (archived[b].at || 0) - (archived[a].at || 0));
+    const cards = ids.map(id => {
+      const f = fieldById(id);
+      const p = fieldProgress(f);
+      return '<div class="fav-wrap">' +
+        '<a class="field-card" href="#/f/' + f.id + '/roadmap">' +
+          '<div class="fc-top"><div class="fc-ico">' + svgIcon(f.icon) + '</div>' +
+            '<div><h3 class="fc-title">' + esc(f.name) + '</h3>' +
+            '<div class="fc-en">' + esc(f.en || '') + '</div></div></div>' +
+          '<p class="fc-desc">' + esc(f.tagline || '') + '</p>' +
+          '<div class="fc-bar"><i style="width:' + p.pct + '%"></i></div>' +
+          '<div class="fc-foot"><span><b dir="ltr">' + p.done + '/' + p.total + '</b> خطوة · <b dir="ltr">' + p.pct + '%</b></span>' +
+          '<span class="fc-go">افتح ←</span></div>' +
+        '</a>' +
+        '<button class="btn" type="button" data-restore="' + esc(f.id) + '">استرجاع</button>' +
+      '</div>';
+    }).join('');
+
+    app.innerHTML = `
+      <div class="wrap">
+        <section class="field-head">
+          <a class="back" href="#/">→ كل المجالات</a>
+          <h1 class="fh-title">الأرشيف</h1>
+          <p class="fh-sub">المجالات المؤرشفة بتخرج من التصنيفات والصفحة الرئيسية، لكن تقدمك فيها لسه محفوظ زي ما هو. ترجّع أي واحد في أي وقت.</p>
+        </section>
+        <div class="sec-head">
+          <h2>${ids.length ? ids.length + ' مجال مؤرشف' : 'الأرشيف فاضي'}</h2>
+          <p>${ids.length ? 'الاسترجاع بيرجّع المجال للتصنيفات وللعدّاد على الرئيسية.' : 'لما تأرشف مجال، هتلاقيه هنا.'}</p>
+          <div class="rule"></div>
+        </div>
+        ${ids.length ? '<div class="grid">' + cards + '</div>'
+          : '<div class="empty">مفيش مجالات مؤرشفة. من صفحة أي مجال، دوس «أرشفة» في صف المعلومات.</div>'}
+      </div>`;
+
+    app.querySelectorAll('[data-restore]').forEach(b => b.addEventListener('click', () => {
+      restoreField(b.getAttribute('data-restore'));
+      toast('رجع من الأرشيف');
+      renderArchive();
+    }));
+  }
+
+  /* ---------- معاينة خطة مشتركة (#/plan/p/<field>/<hours>/<date>) ---------- */
+  function renderPlanShare(fieldId, hours, target) {
+    ensurePageCSS();
+    ensureFollowCSS();
+    const f = fieldById(fieldId);
+    const today = ymd(new Date());
+    const hrs = Math.max(0.5, Math.min(10, parseFloat(hours) || 2));
+    const tgt = /^\d{4}-\d{2}-\d{2}$/.test(String(target || '')) ? String(target) : addDays(today, 29);
+    const preview = f ? buildPlan(fieldId, hrs, tgt) : null;
+
+    if (!f || !preview) {
+      app.innerHTML = `<div class="wrap"><section class="field-head"><a class="back" href="#/plan">→ خطتي</a>
+        <h1 class="fh-title">لينك الخطة</h1>
+        <p class="fh-sub">اللينك ده مش مظبوط — المسار اللي جواه مش موجود.</p></section>
+        <div class="empty">اطلب لينك جديد من صفحة «خطتي».</div></div>`;
+      return;
+    }
+
+    app.innerHTML = `
+      <div class="wrap">
+        <section class="field-head plan-head">
+          <a class="back" href="#/">→ الرئيسية</a>
+          <h1 class="fh-title">خطة مشتركة</h1>
+          <p class="fh-sub">دي معاينة لخطة حد بعتلك لينكها: الإعدادات بس، مفيش تقدم ولا ملاحظات. لو عجبتك، احفظها على جهازك.</p>
+        </section>
+        <section class="plan-sum">
+          <div class="ps-cards">
+            <div class="ps-card"><b>${esc(f.name)}</b><span>المسار</span></div>
+            <div class="ps-card"><b>${hrs}</b><span>ساعة في اليوم</span></div>
+            <div class="ps-card"><b>${preview.days.length}</b><span>يوم</span></div>
+            <div class="ps-card"><b>${preview.totalSteps}</b><span>خطوة</span></div>
+          </div>
+          <p class="ps-note">
+            أول يوم: <b>${fmtDay(preview.days[0].date)}</b> · آخر يوم: <b>${fmtDay(preview.days[preview.days.length - 1].date)}</b>
+            ${preview.squeezed ? ' · الجدول ضاغط شوية لأن الساعات أقل من تقدير الخطوات.' : ''}
+          </p>
+        </section>
+        <div class="plan-acts">
+          <button class="btn" type="button" id="shareUse">ابدأ الخطة دي</button>
+          <button class="btn ghost" type="button" id="shareIcs">صدّر .ics للتقويم</button>
+          <a class="btn ghost" href="#/plan">خطتي</a>
+        </div>
+        <div class="plan-weeks">
+          ${preview.days.slice(0, 7).map((d, i) => `
+            <section class="plan-week">
+              <div class="pw-head"><span class="pw-num">يوم ${i + 1}</span>
+                <span class="pw-range">${fmtDay(d.date)}</span>
+                <span class="pw-mins">${fmtMins(d.minutes)}</span></div>
+              <div class="pw-day"><div class="pw-date"><b>${fmtDay(d.date)}</b><span>${fmtMins(d.minutes)}</span></div>
+                <ul class="pw-steps">${d.steps.map(st => `<li><span class="pw-min">${st.minutes} د</span><span>${esc(st.title)}</span></li>`).join('')}</ul>
+              </div>
+            </section>`).join('')}
+        </div>
+        ${preview.days.length > 7 ? `<p class="ps-note">… و${preview.days.length - 7} يوم كمان بعد ما تحفظها.</p>` : ''}
+      </div>`;
+
+    const use = document.getElementById('shareUse');
+    if (use) use.addEventListener('click', () => {
+      plan = preview;
+      save(K_PLAN, plan);
+      toast('اتحفظت الخطة · ' + preview.days.length + ' يوم');
+      location.hash = '#/plan';
+    });
+    const ics = document.getElementById('shareIcs');
+    if (ics) ics.addEventListener('click', () => exportPlanIcs(preview));
   }
 
   let toastTimer = null;
@@ -225,7 +802,8 @@
   })();
 
   function fieldsOf(cat) {
-    return (cat.fields || []).map(id => D.fields.find(f => f.id === id)).filter(Boolean);
+    /* المؤرشف بيخرج من التصنيفات ومن كروت التصنيف على الرئيسية */
+    return (cat.fields || []).map(id => D.fields.find(f => f.id === id)).filter(f => f && !isArchived(f.id));
   }
 
   function catOf(fieldId) {
@@ -294,7 +872,7 @@
           <div class="rule"></div>
         </div>
         ${cat.groups && cat.groups.length ? cat.groups.map(g => {
-          const gfs = (g.fields || []).map(id => D.fields.find(x => x.id === id)).filter(Boolean);
+          const gfs = (g.fields || []).map(id => D.fields.find(x => x.id === id)).filter(x => x && !isArchived(x.id));
           if (!gfs.length) return '';
           const gLive = gfs.filter(x => !x.soon);
           const gSoon = gfs.filter(x => x.soon);
@@ -313,7 +891,7 @@
     const tech = D.fields.filter(f => !f.soon);
     const rest = D.fields.filter(f => f.soon);
 
-    const nFields = D.fields.length;
+    const nFields = liveFields().length;
     const nPhases = D.fields.reduce((n, f) => n + (f.phases || []).length, 0);
     const nCert = D.fields.reduce((n, f) => n + (f.courses || []).filter(c => c.cert).length, 0);
     const nSteps = totalSteps.toLocaleString('en-US');
@@ -384,7 +962,7 @@
           <ellipse cx="92" cy="96" rx="120" ry="96" fill="url(#hi)" filter="url(#soft)" opacity=".6"/>
           <ellipse cx="210" cy="300" rx="90" ry="120" fill="#7c3aed" opacity=".28" filter="url(#soft)"/>
           <ellipse cx="120" cy="380" rx="80" ry="60" fill="#00d4e8" opacity=".22" filter="url(#soft)"/>
-          <rect id="sheen" x="0" y="-60" width="86" height="600" fill="url(#sheenG)" opacity=".55" transform="translate(-260,0) rotate(16deg)"/>
+          <rect id="sheen" x="0" y="-60" width="86" height="600" fill="url(#sheenG)" opacity=".55" transform="translate(-260,0) rotate(16)"/>
           <rect x="150" y="-20" width="16" height="520" fill="#ffffff" opacity=".55" transform="rotate(6 158 240)"/>
           <rect x="172" y="-20" width="6" height="520" fill="#ffffff" opacity=".3" transform="rotate(6 175 240)"/>
           <path d="M188 8 74 250h62L104 462l132-248h-66L188 8Z" fill="none" stroke="#05070f" stroke-width="7" opacity=".55"/>
@@ -428,12 +1006,13 @@
       </section>
 
       <div class="wrap">
+        <div id="questHome"></div>
         <div id="planHome"></div>
         <div id="recentHome"></div>
         <section id="homeBody">
           <div class="sec-head">
             <h2>التصنيفات</h2>
-            <p>٦ تصنيفات · كل تصنيف فيه مجالاته · ${D.fields.length} مجال إجمالًا</p>
+            <p>٦ تصنيفات · كل تصنيف فيه مجالاته · ${nFields} مجال إجمالًا</p>
             <div class="rule"></div>
           </div>
           <div class="grid cat-grid">
@@ -451,6 +1030,7 @@
     /* زرار «المزيد» اتشال: التلاتة بيظهروا مع بعض على الموبايل وبيلفّوا سطرين */
     const top = document.getElementById('topSearch');
     if (top) top.value = '';
+    renderQuestHome();
     renderPlanHome();
     renderRecentHome();
   }
@@ -472,7 +1052,16 @@
     creators: '<circle cx="12" cy="8.2" r="3.5"/><path d="M5.4 19.6c.6-3.2 3.3-5.1 6.6-5.1s6 1.9 6.6 5.1"/>',
     news: '<path d="M12 4.5 20.6 19.4H3.4z"/><path d="M12 9.6v4.2M12 16.5h.01"/>',
     opportunities: '<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.5"/>',
-    prompts: '<path d="M20.4 5.6H3.6v10.6h4.3v3.5l4.4-3.5h8.1z"/><path d="M7.6 9.4h8.8M7.6 12.4h5.6"/>'
+    prompts: '<path d="M20.4 5.6H3.6v10.6h4.3v3.5l4.4-3.5h8.1z"/><path d="M7.6 9.4h8.8M7.6 12.4h5.6"/>',
+    vocab: '<path d="M4.4 5.4h8.8a2.6 2.6 0 0 1 2.6 2.6v10.4H7a2.6 2.6 0 0 1-2.6-2.6z"/><path d="M15.8 8h2.2a1.6 1.6 0 0 1 1.6 1.6v8.8H9.4"/><path d="M7.4 9.2h5.2M7.4 12.2h5.2"/>',
+    grammar: '<path d="M8.6 8.2 5.4 12l3.2 3.8M15.4 8.2 18.6 12l-3.2 3.8"/><path d="M13.4 6.4l-2.8 11.2"/>',
+    listening: '<path d="M4.2 13.6v-1.8a7.8 7.8 0 0 1 15.6 0v1.8"/><path d="M4.2 13.4h2.4v5.2H5.6a1.4 1.4 0 0 1-1.4-1.4zM19.8 13.4h-2.4v5.2h1a1.4 1.4 0 0 0 1.4-1.4z"/>',
+    shadowing: '<circle cx="12" cy="16.4" r="2.2"/><path d="M12 4.4v9.8M6.4 8.4v3.2M17.6 8.4v3.2M3.4 10v1.2M20.6 10v1.2"/>',
+    podcasts: '<rect x="9.2" y="3.4" width="5.6" height="10" rx="2.8"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0M12 17.8v2.6M9 20.4h6"/>',
+    speaking: '<path d="M20.2 11.2c0 3.4-3.6 6.2-8.2 6.2-1 0-2-.1-2.9-.4L4.2 19l1.2-3.4c-1-1.1-1.6-2.5-1.6-4.4 0-3.4 3.6-6.2 8.2-6.2s8.2 2.8 8.2 6.2z"/><path d="M9 8.8h6M9 11.6h4"/>',
+    writing: '<path d="M4.6 19.4l1-4.2L15.9 5a1.9 1.9 0 0 1 2.7 0l.4.4a1.9 1.9 0 0 1 0 2.7L8.8 18.4z"/><path d="M14.4 6.6l3 3"/>',
+    formats: '<rect x="4.4" y="3.8" width="15.2" height="16.4" rx="2"/><path d="M8 8.2h8M8 11.6h8M8 15h5"/>',
+    quiz: '<circle cx="12" cy="12" r="8.2"/><path d="M9.4 9.4a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.8.7-.8 1.3v.6"/><path d="M12 16.9h.01"/>'
   };
   function tabIco(name) {
     const p = TAB_ICON[name] || '';
@@ -652,8 +1241,13 @@
   /* ---------- تطبيع النص: عربي (همزات/تاء مربوطة/تشكيل) + إنجليزي ---------- */
   const SX_TASHKEEL = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
   const SX_LETTER = /[\p{L}\p{N}]/u;
-  const SX_ARABIC_FIX = /[أإآٱىؤئة]/g;
-  const SX_FIX_MAP = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ؤ': 'و', 'ئ': 'ي', 'ة': 'ه' };
+  const SX_ARABIC_FIX = /[أإآٱىؤئةڤڢڥڪڰکگﻜ]/g;
+  const SX_FIX_MAP = {
+    'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ؤ': 'و', 'ئ': 'ي', 'ة': 'ه',
+    /* نفس الحرف مكتوب بشكل تاني: ڤ/ڢ/ڥ = ف · ڪ/ڰ/ک/گ/ﻜ = ك */
+    'ڤ': 'ف', 'ڢ': 'ف', 'ڥ': 'ف',
+    'ڪ': 'ك', 'ڰ': 'ك', 'ک': 'ك', 'گ': 'ك', 'ﻜ': 'ك'
+  };
   const SX_NON_WORD = /[^\p{L}\p{N}]+/gu;
 
   /* بيرجّع النص المطبَّع + خريطة لكل حرف مطبَّع بيرجّعه لمكانه في الأصل
@@ -976,6 +1570,27 @@
   }
 
   /* ---------- المحرّك ---------- */
+  /* محاولة احتياطية: ق ↔ ك و ج ↔ ك و ق ↔ ج — بتتعمل بس لما المحاولة الأولى
+     ترجّع صفر نتايج، عشان «كلب» مايرجعش «قلب» في المحاولة العادية.
+     التبديل بيتم على الكلمة كلها، والأشكال بتتجرب بالترتيب لحد أول واحد يلاقي نتايج. */
+  const SX_CONFUSE = [
+    { 'ق': 'ك', 'ك': 'ق' },
+    { 'ج': 'ك', 'ك': 'ج' },
+    { 'ق': 'ج', 'ج': 'ق' }
+  ];
+  function sxConfuseVariants(str) {
+    if (!str) return [];
+    const src = String(str);
+    const out = [], seen = {};
+    seen[src] = 1;
+    for (let i = 0; i < SX_CONFUSE.length; i++) {
+      const m = SX_CONFUSE[i];
+      const v = src.replace(/[قكج]/g, (c) => (m[c] || c));
+      if (v !== src && !seen[v]) { seen[v] = 1; out.push(v); }
+    }
+    return out;
+  }
+
   function sxSearch(q, opts) {
     const o = opts || {};
     const nq = sxNorm(q);
@@ -988,26 +1603,46 @@
     SX_KINDS.forEach((k) => { res.counts[k[0]] = 0; });
     const t0 = (window.performance && performance.now) ? performance.now() : Date.now();
 
-    for (let i = 0; i < pool.length; i++) {
-      const it = pool[i];
-      let ok = true;
-      for (let t = 0; t < tokens.length; t++) {
-        if (it.hay.indexOf(tokens[t]) === -1) { ok = false; break; }
+    /* مسحة واحدة على الفهرس بعدّاد نتايج جديد — نفس الترتيب والتقييم بالحرف */
+    const scan = (tks, full) => {
+      const hits = [], counts = {};
+      SX_KINDS.forEach((k) => { counts[k[0]] = 0; });
+      for (let i = 0; i < pool.length; i++) {
+        const it = pool[i];
+        let ok = true;
+        for (let t = 0; t < tks.length; t++) {
+          if (it.hay.indexOf(tks[t]) === -1) { ok = false; break; }
+        }
+        if (!ok) continue;
+        let score = SX_W[it.k] || 0;
+        if (it.nt.indexOf(full) !== -1) score += 60;
+        if (it.nt.indexOf(full) === 0) score += 40;
+        for (let t = 0; t < tks.length; t++) {
+          const at = it.nt.indexOf(tks[t]);
+          if (at !== -1) score += 18;
+          if (at === 0) score += 12;
+        }
+        score -= Math.min(12, Math.floor(it.nt.length / 12));
+        if (it.done) score -= 3;
+        counts[it.k] = (counts[it.k] || 0) + 1;
+        hits.push({ it, score });
       }
-      if (!ok) continue;
-      let score = SX_W[it.k] || 0;
-      if (it.nt.indexOf(nq) !== -1) score += 60;
-      if (it.nt.indexOf(nq) === 0) score += 40;
-      for (let t = 0; t < tokens.length; t++) {
-        const at = it.nt.indexOf(tokens[t]);
-        if (at !== -1) score += 18;
-        if (at === 0) score += 12;
+      return { hits, counts };
+    };
+
+    let pass = scan(tokens, nq);
+    /* المحاولة الأولى خلصت بصفر؟ جرّب نسخ تبديل الحروف المتشابهة — مش قبل كده */
+    if (!pass.hits.length) {
+      const alts = sxConfuseVariants(nq);
+      for (let vi = 0; vi < alts.length; vi++) {
+        const alt = alts[vi];
+        const altTokens = alt.split(' ').filter(Boolean);
+        const pass2 = scan(altTokens, alt);
+        if (pass2.hits.length) { pass = pass2; res.variant = true; res.variantQ = alt; break; }
       }
-      score -= Math.min(12, Math.floor(it.nt.length / 12));
-      if (it.done) score -= 3;
-      res.counts[it.k] = (res.counts[it.k] || 0) + 1;
-      res.hits.push({ it, score });
     }
+    res.hits = pass.hits;
+    res.counts = pass.counts;
     res.hits.sort((a, b) => (b.score - a.score) || (a.it.nt.length - b.it.nt.length) || (a.it.title < b.it.title ? -1 : 1));
     res.total = res.hits.length;
     res.ms = ((window.performance && performance.now) ? performance.now() : Date.now()) - t0;
@@ -2770,10 +3405,16 @@ body.sx-focus-on{overflow:hidden}
 
 
   /* ---------- صفحة المجال ---------- */
+  /* محتوى تابات اللغة لمجال معين (الإنجليزي حاليًا) — أو null لو المجال مش لغة */
+  function langOf(f) {
+    const t = (D.langTabs || {})[f && f.id];
+    return (t && (t.vocab || t.grammar)) ? t : null;
+  }
+
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
-    tab = ['roadmap', 'extensions', 'videos', 'courses', 'books', 'library', 'summary', 'prompts', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    tab = ['roadmap', 'extensions', 'videos', 'courses', 'books', 'library', 'summary', 'prompts', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes', 'vocab', 'grammar', 'listening', 'shadowing', 'podcasts', 'speaking', 'writing', 'formats', 'quiz'].indexOf(tab) !== -1 ? tab : 'roadmap';
     /* لينكات قديمة: #/f/<id>/library بقت بتفتح تاب الكتب */
     if (tab === 'library') tab = 'books';
     const p = fieldProgress(f);
@@ -2782,28 +3423,45 @@ body.sx-focus-on{overflow:hidden}
 
     /* التبويبات اللي وراها محتوى فعلي بس — أي تاب فاضي بيتخفي، ويرجع لوحده أول ما المحتوى يوصل */
     const _vids = videosOf(f);
-    const _nBooks = (f.books || []).length + (((D.library || {})[f.id] || {}).books || []).length;
+    /* تابات اللغة: المحتوى في D.langTabs[fieldId] — مجالات اللغة بس، وباقي المجالات مالهاش أي أثر */
+    const _lang = langOf(f);
+    const _nBooks = (f.books || []).length + ((_lang && _lang.books) || []).length + (((D.library || {})[f.id] || {}).books || []).length;
     const _nSum = ((D.summaries || {})[f.id] || []).length;
     const _nPrompts = fieldPrompts(f.id).length;
-    const _nTips = (f.tips || []).length;
+    const _nTips = (f.tips || []).length + ((_lang && _lang.tips) || []).length;
     const _ownNote = !!(notes[f.id] || '').trim();
     const TOOLS_ICO = tabIco('tools');
-    const tabList = [
-      { id: 'roadmap', label: 'المسار', ico: tabIco('roadmap'), n: steps.length, show: steps.length > 0 },
-      { id: 'extensions', label: 'إضافات VS Code', ico: '<span class="ico">&lt;/&gt;</span>', n: (f.vscodeExtensions && f.vscodeExtensions.groups || []).reduce((sum, group) => sum + group.items.length, 0), show: f.id === 'programming' && !!f.vscodeExtensions },
-      { id: 'videos', label: 'فيديوهات', ico: tabIco('videos'), n: _vids.length, show: _vids.length > 0 },
-      { id: 'courses', label: 'كورسات', ico: tabIco('courses'), n: (f.courses || []).length, show: (f.courses || []).length > 0 },
-      { id: 'books', label: 'كتب', ico: tabIco('books'), n: _nBooks, show: _nBooks > 0 },
-      { id: 'summary', label: 'الملخصات', ico: tabIco('summary'), n: _nSum, show: _nSum > 0 },
-      { id: 'prompts', label: 'برومبتات', ico: tabIco('prompts'), n: _nPrompts, show: _nPrompts > 0 },
-      { id: 'tools', label: 'أدوات', ico: TOOLS_ICO, n: (f.tools || []).length, show: (f.tools || []).length > 0 },
-      { id: 'templates', label: 'قوالب', ico: tabIco('templates'), n: (f.templates || []).length, show: (f.templates || []).length > 0 },
-      { id: 'files', label: 'ملفات', ico: tabIco('files'), n: (f.files || []).length, show: (f.files || []).length > 0 },
-      { id: 'notes', label: 'ملاحظات', ico: tabIco('notes'), n: _nTips, show: _nTips > 0 || _ownNote },
-      { id: 'creators', label: 'صنّاع المحتوى', ico: tabIco('creators'), n: (f.creators || []).length, show: (f.creators || []).length > 0 },
-      { id: 'news', label: 'أخبار وثغرات', ico: tabIco('news'), n: 0, show: f.id === 'cyber' },
-      { id: 'opportunities', label: 'فرص', ico: tabIco('opportunities'), n: 0, show: f.id === 'cyber' }
-    ];
+    const _sum = (arr) => arr.reduce((s, x) => s + ((x.items || []).length), 0);
+    const _tabEntries = {
+      roadmap: { id: 'roadmap', label: 'المسار', ico: tabIco('roadmap'), n: steps.length, show: steps.length > 0 },
+      extensions: { id: 'extensions', label: 'إضافات VS Code', ico: '<span class="ico">&lt;/&gt;</span>', n: (f.vscodeExtensions && f.vscodeExtensions.groups || []).reduce((sum, group) => sum + group.items.length, 0), show: f.id === 'programming' && !!f.vscodeExtensions },
+      vocab: { id: 'vocab', label: 'كلمات وجمل', ico: tabIco('vocab'), n: _lang ? _lang.vocab.sets.length + _lang.vocab.phrases.length : 0, show: !!(_lang && _lang.vocab) },
+      grammar: { id: 'grammar', label: 'جرامر', ico: tabIco('grammar'), n: _lang ? _lang.grammar.topics.length : 0, show: !!(_lang && _lang.grammar) },
+      listening: { id: 'listening', label: 'استماع', ico: tabIco('listening'), n: _lang ? _sum(_lang.listening.levels) : 0, show: !!(_lang && _lang.listening) },
+      shadowing: { id: 'shadowing', label: 'شادوينج', ico: tabIco('shadowing'), n: _lang ? _lang.shadowing.clips.length + _lang.shadowing.scripts.length : 0, show: !!(_lang && _lang.shadowing) },
+      podcasts: { id: 'podcasts', label: 'بودكاست', ico: tabIco('podcasts'), n: _lang ? _lang.podcasts.items.length : 0, show: !!(_lang && _lang.podcasts) },
+      speaking: { id: 'speaking', label: 'محادثة', ico: tabIco('speaking'), n: _lang ? _sum(_lang.speaking.prompts) : 0, show: !!(_lang && _lang.speaking) },
+      writing: { id: 'writing', label: 'كتابة', ico: tabIco('writing'), n: _lang ? _lang.writing.types.length : 0, show: !!(_lang && _lang.writing) },
+      formats: { id: 'formats', label: 'صيغ', ico: tabIco('formats'), n: _lang ? _lang.formats.items.length : 0, show: !!(_lang && _lang.formats) },
+      quiz: { id: 'quiz', label: 'اختار الغلط', ico: tabIco('quiz'), n: _lang && _lang.quiz ? _lang.quiz.items.length : 0, show: !!(_lang && _lang.quiz) },
+      videos: { id: 'videos', label: 'فيديوهات', ico: tabIco('videos'), n: _vids.length, show: _vids.length > 0 },
+      courses: { id: 'courses', label: 'كورسات', ico: tabIco('courses'), n: (f.courses || []).length, show: (f.courses || []).length > 0 },
+      books: { id: 'books', label: 'كتب', ico: tabIco('books'), n: _nBooks, show: _nBooks > 0 },
+      summary: { id: 'summary', label: 'الملخصات', ico: tabIco('summary'), n: _nSum, show: _nSum > 0 },
+      prompts: { id: 'prompts', label: 'برومبتات', ico: tabIco('prompts'), n: _nPrompts, show: _nPrompts > 0 },
+      tools: { id: 'tools', label: 'أدوات', ico: TOOLS_ICO, n: (f.tools || []).length, show: (f.tools || []).length > 0 },
+      templates: { id: 'templates', label: 'قوالب', ico: tabIco('templates'), n: (f.templates || []).length, show: (f.templates || []).length > 0 },
+      files: { id: 'files', label: 'ملفات', ico: tabIco('files'), n: (f.files || []).length, show: (f.files || []).length > 0 },
+      notes: { id: 'notes', label: 'ملاحظات', ico: tabIco('notes'), n: _nTips, show: _nTips > 0 || _ownNote },
+      creators: { id: 'creators', label: 'صنّاع المحتوى', ico: tabIco('creators'), n: (f.creators || []).length, show: (f.creators || []).length > 0 },
+      news: { id: 'news', label: 'أخبار وثغرات', ico: tabIco('news'), n: 0, show: f.id === 'cyber' },
+      opportunities: { id: 'opportunities', label: 'فرص', ico: tabIco('opportunities'), n: _lang && _lang.opportunities ? _lang.opportunities.items.length : 0, show: f.id === 'cyber' || !!(_lang && _lang.opportunities) }
+    };
+    /* ترتيب تابات اللغة زي ما عمرو طلبه بالحرف: المسار · كلمات وجمل · جرامر · استماع · شادوينج · بودكاست · محادثة · كتابة · صيغ · ملاحظات · كورسات · كتب · فرص، وبعدها أي تاب تاني فيه محتوى */
+    const _tabOrder = _lang
+      ? ['roadmap', 'vocab', 'grammar', 'listening', 'shadowing', 'podcasts', 'speaking', 'writing', 'formats', 'quiz', 'notes', 'courses', 'books', 'opportunities', 'videos', 'creators', 'summary', 'prompts', 'tools', 'templates', 'files', 'extensions', 'news']
+      : ['roadmap', 'extensions', 'videos', 'courses', 'books', 'summary', 'prompts', 'tools', 'templates', 'files', 'notes', 'creators', 'news', 'opportunities'];
+    const tabList = _tabOrder.map(function (id) { return _tabEntries[id]; }).filter(function (t) { return t && t.show; });
     const visibleTabs = tabList.filter(t => t.show);
     if (visibleTabs.length && !visibleTabs.some(t => t.id === tab)) tab = visibleTabs[0].id;
     const tabsHTML = `<div class="tabs-wrap"><nav class="tabs">` + visibleTabs.map(t =>
@@ -2814,10 +3472,7 @@ body.sx-focus-on{overflow:hidden}
     app.innerHTML = `
       <div class="wrap">
         <section class="field-head">
-          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px">
-            <a class="back" href="#/">→ كل المجالات</a>
-            ${parentFieldOf(f.id) ? `<a class="back" href="#/f/${parentFieldOf(f.id).id}/roadmap">→ رجوع لـ«${esc(parentFieldOf(f.id).name)}»</a>` : (catOf(f.id) ? `<a class="back" href="#/c/${catOf(f.id).id}">→ رجوع لتصنيف ${esc(catOf(f.id).name)}</a>` : '')}
-          </div>
+          ${vhFieldHead(f, stepId)}
           <div class="fh-top">
             ${ico}
             <div>
@@ -2833,6 +3488,8 @@ body.sx-focus-on{overflow:hidden}
             <span class="meta-pill">أدوات: <b>${(f.tools || []).length}</b></span>
             <button class="meta-pill fh-share" type="button" id="sharePlan" style="cursor:pointer;font:inherit;color:inherit;background:transparent">صوّر الخطة PNG</button>
             <button class="meta-pill" type="button" id="favField" style="cursor:pointer;font:inherit;color:inherit;background:transparent">${favHas('field:' + f.id) ? '★ في المفضلة' : '☆ احفظ المسار'}</button>
+            <button class="meta-pill fh-follow ${isFollowing(f.id) ? 'on' : ''}" type="button" id="followField" aria-pressed="${isFollowing(f.id) ? 'true' : 'false'}" style="cursor:pointer;font:inherit;color:inherit;background:transparent">${isFollowing(f.id) ? '✓ إلغاء المتابعة' : '+ تابع'}</button>
+            <button class="meta-pill" type="button" id="archiveField" style="cursor:pointer;font:inherit;color:inherit;background:transparent">${isArchived(f.id) ? '↩ استرجاع من الأرشيف' : 'أرشفة'}</button>
           </div>
         </section>
 
@@ -2844,7 +3501,7 @@ body.sx-focus-on{overflow:hidden}
         </div>` : ''}
 
         ${(() => {
-          const kids = childFieldsOf(f.id).filter(k => !catOf(k.id));
+          const kids = childFieldsOf(f.id).filter(k => !catOf(k.id) && !isArchived(k.id));
           if (!kids.length) return '';
           return `<section class="subs">
             <div class="cg-head"><h3>التخصصات جوه ${esc(f.name)}</h3><span class="cg-n">${kids.length} تخصص</span><i></i></div>
@@ -2915,6 +3572,40 @@ body.sx-focus-on{overflow:hidden}
       favFieldBtn.textContent = on ? '★ في المفضلة' : '☆ احفظ المسار';
     });
 
+    const followBtn = document.getElementById('followField');
+    if (followBtn) followBtn.addEventListener('click', () => {
+      if (isFollowing(f.id)) {
+        unfollowField(f.id);
+        followBtn.textContent = '+ تابع';
+        followBtn.classList.remove('on');
+        followBtn.setAttribute('aria-pressed', 'false');
+        toast('اتلغت متابعة ' + f.name);
+      } else {
+        followField(f);
+        followBtn.textContent = '✓ إلغاء المتابعة';
+        followBtn.classList.add('on');
+        followBtn.setAttribute('aria-pressed', 'true');
+        toast('بتتابع ' + f.name + ' — هنقولك أول ما يتضاف جديد');
+      }
+      updateFollowBadge();
+    });
+
+    const archBtn = document.getElementById('archiveField');
+    if (archBtn) archBtn.addEventListener('click', () => {
+      if (isArchived(f.id)) {
+        restoreField(f.id);
+        toast('رجع من الأرشيف');
+        renderField(f.id, tab, stepId);
+        return;
+      }
+      const p2 = fieldProgress(f);
+      const left = p2.total - p2.done;
+      if (left > 0 && !confirm('لسه فاضل ' + left + ' خطوة في «' + f.name + '». تأرشفه برضه؟')) return;
+      archiveField(f);
+      toast('اتأرشف — تلاقيه في «الأرشيف» وترجّعه وقت ما تحب');
+      location.hash = '#/archive';
+    });
+
     const reset = document.getElementById('resetBtn');
     if (reset) reset.addEventListener('click', () => {
       if (!confirm('هتمسح كل علامات الخطوات في ' + f.name + '؟')) return;
@@ -2941,7 +3632,16 @@ body.sx-focus-on{overflow:hidden}
     else if (tab === 'summary') renderSummaries(body, f, stepId);
     else if (tab === 'prompts') renderFieldPrompts(body, f);
     else if (tab === 'news') renderNews(body, f);
-    else if (tab === 'opportunities') renderOpportunities(body, f);
+    else if (tab === 'opportunities') { if (_lang) renderLangOpportunities(body, f); else renderOpportunities(body, f); }
+    else if (tab === 'vocab') renderLangVocab(body, f);
+    else if (tab === 'grammar') renderLangGrammar(body, f);
+    else if (tab === 'listening') renderLangListening(body, f);
+    else if (tab === 'shadowing') renderLangShadowing(body, f);
+    else if (tab === 'podcasts') renderLangPodcasts(body, f);
+    else if (tab === 'speaking') renderLangSpeaking(body, f);
+    else if (tab === 'writing') renderLangWriting(body, f);
+    else if (tab === 'formats') renderLangFormats(body, f);
+    else if (tab === 'quiz') renderLangQuiz(body, f);
     else if (tab === 'creators') renderCreators(body, f);
     else if (tab === 'tools') renderTools(body, f, stepId);
     else if (tab === 'templates') renderTemplates(body, f);
@@ -3170,6 +3870,7 @@ body.sx-focus-on{overflow:hidden}
       </div>
       <section class="phase" id="stage-${idx}">
         ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
+        <div class="ph-skill-line" data-phskills="${f.id}:${idx}" hidden></div>
         ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
         ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
         ${examSlot(f.id, idx)}
@@ -3181,6 +3882,7 @@ body.sx-focus-on{overflow:hidden}
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     wireSteps(root, f);
+    mountPhaseSkills(root, f);
     const subjFieldSlot = examFieldSlot(f.id);
     if (subjFieldSlot) root.insertAdjacentHTML('beforeend', subjFieldSlot);
   }
@@ -3424,6 +4126,18 @@ body.sx-focus-on{overflow:hidden}
 
     wireSteps(root, f);
     mountSkillTree(root, f);
+    mountPhaseSkills(root, f);
+    /* لينك جاي على مرحلة معيّنة (stage-N) — بننزل عليها بعد ما الصفحة ترسم،
+       عشان الراوتر بيرجّع السكرول لفوق بعد الرسم على طول */
+    const _mStage = /^stage-(\d+)$/.exec(stepId || '');
+    if (_mStage) {
+      setTimeout(function () {
+        const el = document.getElementById('stage-' + _mStage[1]);
+        if (!el) return;
+        try { el.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (e) {}
+        el.classList.add('flash-stage');
+      }, 90);
+    }
     if (f.id === 'langs') { wireLangFilter(root); wireJourney(root); }
   }
 
@@ -3530,6 +4244,7 @@ body.sx-focus-on{overflow:hidden}
           <span class="ph-meta">${phase.steps.length} خطوات</span>
         </div>
         ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
+        <div class="ph-skill-line" data-phskills="${f.id}:${pi}" hidden></div>
         ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
         ${phBody}
         ${posterHTML(phase)}
@@ -3931,6 +4646,556 @@ body.sx-focus-on{overflow:hidden}
     if (direct) showTool(direct);
   }
 
+  /* ============================================================
+     تابات اللغة (الدفعة الأولى: الإنجليزي)
+     كل التابات بتقرا من D.langTabs[fieldId] — مفيش أي بيانات متكررة في الكود.
+     الستايل هنا لوحده (vhl-*) عشان ميتعارضش مع أي تاب تاني.
+     ============================================================ */
+  function ensureLangCSS() {
+    if (document.getElementById('langTabsCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'langTabsCSS';
+    st.textContent = [
+      '.vhl-note{font-size:.88rem;line-height:1.95;color:var(--muted);margin:0 0 16px;max-width:860px;text-align:start}',
+      '.vhl-note b{color:var(--text)}',
+      '.vhl-sec{margin:26px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}',
+      '.vhl-sec h2{margin:0;font-size:1.02rem;font-weight:800;letter-spacing:-.01em}',
+      '.vhl-sec .vhl-count{font:600 11px var(--font-mono);color:var(--muted-2)}',
+      '.vhl-sec .rule{flex:1;height:1px;background:var(--line);min-width:30px}',
+      '.vhl-lvl{display:inline-block;font:800 10.5px var(--font-mono);letter-spacing:.06em;padding:2px 7px;border-radius:6px;border:1px solid rgba(0,212,232,.34);color:#9fe9f4;background:rgba(0,212,232,.10);direction:ltr;white-space:nowrap}',
+      '.vhl-lvl[data-lvl^="A"]{border-color:rgba(0,212,232,.34);color:#9fe9f4;background:rgba(0,212,232,.10)}',
+      '.vhl-lvl[data-lvl^="B"]{border-color:rgba(167,139,250,.36);color:#d3c6ff;background:rgba(124,58,237,.16)}',
+      '.vhl-lvl[data-lvl^="C"]{border-color:rgba(250,204,21,.34);color:#ffe79a;background:rgba(250,204,21,.10)}',
+      '.vhl-jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}',
+      '.vhl-jump a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:600 .78rem var(--font-sans,inherit);text-decoration:none}',
+      '.vhl-jump a:hover{border-color:var(--accent);color:var(--accent)}',
+      '.vhl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:12px}',
+      '.vhl-grid.two{grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr))}',
+      '.vhl-card{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px;min-width:0}',
+      '.vhl-card>h3{margin:0;font-size:.98rem;font-weight:800;line-height:1.5;display:flex;gap:8px;align-items:center;flex-wrap:wrap}',
+      '.vhl-sub{margin:6px 0 0;font-size:.82rem;line-height:1.8;color:var(--muted)}',
+      '.vhl-meta{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0}',
+      '.vhl-chip{font:600 .7rem var(--font-mono);padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03);direction:ltr}',
+      '.vhl-chip.free{color:#8ff0c0;border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.10)}',
+      '.vhl-chip.paid{color:#ffd08a;border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.10)}',
+      '.vhl-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--accent);text-decoration:none}',
+      '.vhl-link:hover{text-decoration:underline}',
+      '.vhl-words{list-style:none;margin:10px 0 0;padding:0}',
+      '.vhl-wtop{display:flex;align-items:center;gap:8px;margin-bottom:4px}',
+      '.vhl-wtype{display:inline-flex;align-items:center;gap:5px;font:700 .68rem var(--font-mono);letter-spacing:.02em;color:#9fe9f4;background:rgba(0,212,232,.08);border:1px solid rgba(0,212,232,.22);border-radius:6px;padding:2px 7px 2px 5px}',
+      '.vhl-pico{display:inline-flex;width:12px;height:12px}',
+      '.vhl-pico svg{width:12px;height:12px}',
+      '.vhl-wlvl{font:700 .66rem var(--font-mono);color:var(--muted-2);border:1px solid var(--line);border-radius:6px;padding:2px 7px}',
+      '.vhl-eq{color:var(--muted-2);font-weight:700;margin:0 2px}',
+      '.vhl-pron{margin:2px 0 0;font-size:.78rem;color:#bff4ff;line-height:1.7}',
+      '.vhl-word{padding:8px 0;border-top:1px dashed rgba(255,255,255,.08)}',
+      '.vhl-word:first-child{border-top:0}',
+      '.vhl-word-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}',
+      '.vhl-en{direction:ltr;text-align:left;font-weight:700;font-size:.9rem;color:#fff}',
+      '.vhl-ar{font-size:.85rem;color:var(--text)}',
+      '.vhl-ex{margin:3px 0 0;direction:ltr;text-align:left;font-size:.78rem;color:var(--muted);line-height:1.6}',
+      '.vhl-exar{margin:1px 0 0;font-size:.76rem;color:var(--muted-2);line-height:1.6}',
+      '.vhl-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}',
+      '.vhl-list li{display:flex;gap:9px;align-items:flex-start;font-size:.85rem;line-height:1.8}',
+      '.vhl-list .vhl-num{flex:0 0 22px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(0,212,232,.12);border:1px solid rgba(0,212,232,.28);color:#9fe9f4;font:800 11px var(--font-mono)}',
+      '.vhl-topic{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px;margin:0 0 12px}',
+      '.vhl-topic h3{margin:0;font-size:.98rem;font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap}',
+      '.vhl-topic h3 .vhl-en-t{font:600 .72rem var(--font-mono);color:var(--muted-2);direction:ltr}',
+      '.vhl-topic p{margin:8px 0 0;font-size:.87rem;line-height:1.95;color:var(--text)}',
+      '.vhl-exs{margin:10px 0 0;padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}',
+      '.vhl-exs div{font-size:.82rem;line-height:1.8}',
+      '.vhl-exs .e{direction:ltr;text-align:left;color:#eaf7ff}',
+      '.vhl-exs .a{color:var(--muted-2);font-size:.78rem}',
+      '.vhl-tip{margin:10px 0 0;font-size:.8rem;line-height:1.85;padding:9px 12px;border-radius:11px;border:1px solid rgba(245,158,11,.28);background:rgba(245,158,11,.08);color:#ffe0ad}',
+      '.vhl-tip b{color:#ffd08a}',
+      '.vhl-pre{margin:10px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.30);color:#dfe8ff;font:12.5px/1.75 var(--font-mono);direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto}',
+      '.vhl-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}',
+      '.vhl-btn{padding:6px 12px;border-radius:9px;border:1px solid var(--line-strong,rgba(255,255,255,.18));background:rgba(0,212,232,.10);color:var(--accent);font:700 .78rem var(--font-sans,inherit);cursor:pointer}',
+      '.vhl-btn.ghost{background:transparent;color:var(--muted)}',
+      '.vhl-btn:hover{border-color:var(--accent)}',
+      '.vhl-stage{font-size:.8rem;line-height:1.8;color:var(--muted-2);margin:0 0 14px;padding:9px 12px;border-radius:11px;border:1px dashed var(--line);background:rgba(255,255,255,.02)}',
+      '.vhl-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}',
+      '.vhl-tool{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font-size:.79rem;text-decoration:none}',
+      '.vhl-tool:hover{border-color:var(--accent);color:var(--accent)}',
+      '.vhl-quiz{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:16px 18px;max-width:900px}',
+      '.vhl-qbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font:700 .8rem var(--font-mono);color:var(--muted)}',
+      '.vhl-qscore{margin-inline-start:auto;color:var(--accent);font-weight:800}',
+      '.vhl-qsent{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr;justify-content:flex-start;margin:6px 0 4px}',
+      '.vhl-qpart{font:600 .95rem/1.5 var(--font-sans,inherit);padding:8px 12px;border-radius:11px;border:1px solid var(--line-strong,rgba(255,255,255,.18));background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;direction:ltr;text-align:left;transition:border-color .12s,background .12s}',
+      '.vhl-qpart:hover{border-color:var(--accent)}',
+      '.vhl-qpart.ok{border-color:rgba(34,197,94,.7);background:rgba(34,197,94,.18);color:#c8ffd9}',
+      '.vhl-qpart.bad{border-color:rgba(239,68,68,.7);background:rgba(239,68,68,.16);color:#ffc9c9}',
+      '.vhl-qpart[disabled]{cursor:default;opacity:.95}',
+      '.vhl-qfb{margin:12px 0 0;padding:10px 12px;border-radius:11px;font-size:.85rem;line-height:1.9}',
+      '.vhl-qfb.ok{background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.35);color:#c8ffd9}',
+      '.vhl-qfb.bad{background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.35);color:#ffc9c9}',
+      '.vhl-qfb .fx{direction:ltr;display:inline-block;font-weight:800;color:#fff}',
+      '.vhl-qnext{margin-top:12px}',
+      '.vhl-btn{padding:8px 16px;border-radius:10px;border:1px solid rgba(0,212,232,.45);background:rgba(0,212,232,.14);color:#bff4ff;font:800 .84rem var(--font-sans,inherit);cursor:pointer}',
+      '.vhl-btn:hover{background:rgba(0,212,232,.24)}',
+      '.vhl-qres{max-width:900px}',
+      '.vhl-qres .big{font-size:2rem;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}',
+      '@media(max-width:560px){.vhl-quiz{padding:13px 13px;border-radius:15px}.vhl-qpart{font-size:.88rem;padding:7px 10px}.vhl-card,.vhl-topic{padding:12px 13px;border-radius:14px}.vhl-grid{gap:10px}.vhl-note{font-size:.84rem}.vhl-pre{font-size:11.5px;max-height:200px}}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  /* أيقونة صغيرة لنوع الكلمة (فعل · اسم · صفة · تعبير · حرف) */
+  function vhlPosIcon(pos) {
+    const p = String(pos || '');
+    let d = '<path d="M4 12h13M12 6l6 6-6 6"/>';
+    if (/اسم/.test(p)) d = '<rect x="4.6" y="5.4" width="14.8" height="13.2" rx="2.4"/><path d="M8.4 9.4h7.2M8.4 12.6h4.6"/>';
+    else if (/صفة/.test(p)) d = '<path d="M12 4.2l1.9 5.4 5.4 1.9-5.4 1.9L12 18.8l-1.9-5.4-5.4-1.9 5.4-1.9z"/>';
+    else if (/تعبير/.test(p)) d = '<path d="M20 11.2c0 3.2-3.6 5.8-8 5.8-.9 0-1.9-.1-2.7-.4L4.6 18.6l1.2-3.2c-.9-1-1.4-2.4-1.4-4.2 0-3.2 3.6-5.8 8-5.8s7.6 2.6 7.6 5.8z"/>';
+    else if (/حرف/.test(p)) d = '<path d="M9.6 14.4l4.8-4.8"/><path d="M8.2 12.2l-1.8 1.8a3.4 3.4 0 0 0 4.8 4.8l1.8-1.8"/><path d="M15.8 11.8l1.8-1.8a3.4 3.4 0 0 0-4.8-4.8l-1.8 1.8"/>';
+    return '<span class="vhl-pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg></span>';
+  }
+
+  function lgLvl(l) {
+    return l ? '<span class="vhl-lvl" data-lvl="' + esc(String(l)) + '">' + esc(String(l)) + '</span>' : '';
+  }
+  function lgPriceChip(p) {
+    const t = String(p || '');
+    if (!t) return '';
+    const cls = /مدفوع/.test(t) && !/مجاني/.test(t) ? 'paid' : (/مجاني/.test(t) ? 'free' : '');
+    return '<span class="vhl-chip ' + cls + '">' + esc(t) + '</span>';
+  }
+  function lgSection(title, count, sub) {
+    return '<div class="vhl-sec"><h2>' + esc(title) + '</h2>' +
+      (count ? '<span class="vhl-count">' + count + '</span>' : '') +
+      (sub ? '<span class="vhl-count">' + esc(sub) + '</span>' : '') + '<i class="rule"></i></div>';
+  }
+  function lgJump(levels) {
+    if (!levels || !levels.length) return '';
+    return '<div class="vhl-jump">' + levels.map(function (l) {
+      return '<a href="#vhl-' + esc(String(l).replace(/[^A-Za-z0-9]/g, '-')) + '">' + esc(l) + '</a>';
+    }).join('') + '</div>';
+  }
+  function lgAnchor(level) {
+    return 'vhl-' + String(level).replace(/[^A-Za-z0-9]/g, '-');
+  }
+  function lgCopyBtn(text, label) {
+    return '<button class="vhl-btn" type="button" data-lgcopy="' + esc(text) + '">' + esc(label || 'نسخ') + '</button>';
+  }
+  function wireLangCopy(root) {
+    root.querySelectorAll('[data-lgcopy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const txt = b.getAttribute('data-lgcopy') || '';
+        const done = function () { toast('اتنسخ ✓'); };
+        const fb = function () {
+          const ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) { toast('مش قادر ينسخ'); }
+          ta.remove();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb);
+        else fb();
+      });
+    });
+  }
+
+  /* ---------- تاب كلمات وجمل ---------- */
+  function renderLangVocab(root, f) {
+    const L = langOf(f); if (!L || !L.vocab) { root.innerHTML = '<div class="empty">مفيش محتوى لسه.</div>'; return; }
+    ensureLangCSS();
+    const v = L.vocab;
+    const lvls = [];
+    v.sets.forEach(function (s) { if (lvls.indexOf(s.level) === -1) lvls.push(s.level); });
+    const lvlWord = function (l) {
+      const s = String(l || '');
+      if (/^A/.test(s)) return 'مبتدئ';
+      if (/^B/.test(s)) return 'متوسط';
+      if (/^C/.test(s)) return 'متقدم';
+      return s;
+    };
+    const setsHTML = v.sets.map(function (s) {
+      return '<article class="vhl-card">' +
+        '<h3>' + esc(s.title) + ' ' + lgLvl(s.level) + '</h3>' +
+        (s.note ? '<p class="vhl-sub">' + esc(s.note) + '</p>' : '') +
+        '<ul class="vhl-words">' + s.words.map(function (w) {
+          const pos = w[4] || '';
+          const pron = w[5] || '';
+          return '<li class="vhl-word">' +
+            '<div class="vhl-wtop">' + (pos ? '<span class="vhl-wtype">' + vhlPosIcon(pos) + esc(pos) + '</span>' : '') +
+              '<span class="vhl-wlvl">' + esc(lvlWord(s.level)) + '</span></div>' +
+            '<div class="vhl-word-top"><span class="vhl-en">' + esc(w[0]) + '</span>' +
+              '<span class="vhl-eq">=</span><span class="vhl-ar">' + esc(w[1]) + '</span></div>' +
+            (pron ? '<p class="vhl-pron">النطق: ' + esc(pron) + '</p>' : '') +
+            (w[2] ? '<p class="vhl-ex">' + esc(w[2]) + '</p>' : '') +
+            (w[3] ? '<p class="vhl-exar">' + esc(w[3]) + '</p>' : '') + '</li>';
+        }).join('') + '</ul></article>';
+    }).join('');
+    const phrasesHTML = v.phrases.map(function (p) {
+      return '<article class="vhl-card">' +
+        '<h3>' + esc(p.title) + ' ' + lgLvl(p.level) + '</h3>' +
+        '<ul class="vhl-words">' + p.items.map(function (it) {
+          return '<li class="vhl-word"><div class="vhl-word-top"><span class="vhl-en">' + esc(it[0]) + '</span></div>' +
+            '<p class="vhl-exar">' + esc(it[1]) + (it[2] ? ' · ' + esc(it[2]) : '') + '</p></li>';
+        }).join('') + '</ul></article>';
+    }).join('');
+    root.innerHTML =
+      '<p class="vhl-note">' + esc(v.note) + '</p>' +
+      '<p class="vhl-stage">المرحلة المرتبطة في المسار: <b>«٢٠٠٠ كلمة الأكثر استخدامًا»</b> — التاب ده بيحوّلها لكلمات فعلية بمستويات ومعاني وأمثلة، مش تكرار ليها.</p>' +
+      lgSection('كلمات بالمستوى', v.sets.length + ' مجموعة') +
+      '<div class="vhl-grid">' + setsHTML + '</div>' +
+      lgSection('جمل جاهزة للمواقف', v.phrases.length + ' حزمة') +
+      '<div class="vhl-grid two">' + phrasesHTML + '</div>' +
+      '<div class="vhl-tools">' +
+        '<a class="vhl-tool" href="https://www.oxfordlearnersdictionaries.com/wordlists/oxford3000-5000" target="_blank" rel="noopener noreferrer">Oxford 3000/5000 — قائمة الكلمات الأساسية ←</a>' +
+        '<a class="vhl-tool" href="https://dictionary.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge Dictionary — مستوى كل كلمة ←</a>' +
+        '<a class="vhl-tool" href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer">Anki — كروت المراجعة ←</a>' +
+        '<a class="vhl-tool" href="https://youglish.com/" target="_blank" rel="noopener noreferrer">YouGlish — نطق الكلمة في جمل حقيقية ←</a>' +
+      '</div>';
+  }
+
+  /* ---------- تاب الجرامر ---------- */
+  function renderLangGrammar(root, f) {
+    const L = langOf(f); if (!L || !L.grammar) { root.innerHTML = '<div class="empty">مفيش محتوى لسه.</div>'; return; }
+    ensureLangCSS();
+    const g = L.grammar;
+    const lvls = [];
+    g.topics.forEach(function (t) { if (lvls.indexOf(t.level) === -1) lvls.push(t.level); });
+    const body = lvls.map(function (lv) {
+      const items = g.topics.filter(function (t) { return t.level === lv; });
+      return '<section id="' + lgAnchor(lv) + '">' + lgSection('مستوى ' + lv, items.length + ' موضوع') +
+        '<div class="vhl-grid two">' + items.map(function (t) {
+          return '<article class="vhl-topic">' +
+            '<h3>' + esc(t.title) + ' ' + lgLvl(t.level) + (t.en ? '<span class="vhl-en-t">' + esc(t.en) + '</span>' : '') + '</h3>' +
+            '<p>' + esc(t.ar) + '</p>' +
+            (t.ex && t.ex.length ? '<div class="vhl-exs">' + t.ex.map(function (e) {
+              return '<div><div class="e">' + esc(e[0]) + '</div><div class="a">' + esc(e[1]) + '</div></div>';
+            }).join('') + '</div>' : '') +
+            (t.tip ? '<p class="vhl-tip"><b>غلطة شائعة:</b> ' + esc(t.tip) + '</p>' : '') +
+            (t.url ? '<a class="vhl-link" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.src || 'المصدر') + ' ←</a>' : '') +
+          '</article>';
+        }).join('') + '</div></section>';
+    }).join('');
+    root.innerHTML =
+      '<p class="vhl-note">' + esc(g.note) + '</p>' +
+      '<p class="vhl-stage">المرحلة المرتبطة في المسار: <b>«القواعد الأساسية»</b> — التاب ده فهرس قاعدة-قاعدة مرتب بالمستوى (A1→C2)، مش نسخة تانية من المرحلة.</p>' +
+      lgJump(lvls) + body;
+  }
+  /* نسخ بالنص المفهرس (للنصوص الطويلة: سكريبتات الشادوينج والصيغ) */
+  function lgCopyIdx(i, label) {
+    return '<button class="vhl-btn" type="button" data-lgi="' + i + '">' + esc(label || 'نسخ') + '</button>';
+  }
+  function wireLangCopyIdx(root, bodies) {
+    root.querySelectorAll('[data-lgi]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const txt = bodies[Number(b.getAttribute('data-lgi'))] || '';
+        const done = function () { toast('اتنسخ ✓'); };
+        const fb = function () {
+          const ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) { toast('مش قادر ينسخ'); }
+          ta.remove();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb);
+        else fb();
+      });
+    });
+  }
+
+  /* ---------- تاب الاستماع ---------- */
+  function renderLangListening(root, f) {
+    const L = langOf(f); if (!L || !L.listening) { root.innerHTML = '<div class="empty">مفيش محتوى لسه.</div>'; return; }
+    ensureLangCSS();
+    const li = L.listening;
+    const total = li.levels.reduce(function (s, x) { return s + x.items.length; }, 0);
+    const method = '<article class="vhl-card"><h3>طريقة الاستماع في ٤ خطوات</h3><ul class="vhl-list">' +
+      li.method.map(function (m) {
+        return '<li><span class="vhl-num">' + esc(m[0]) + '</span><div><b>' + esc(m[1]) + '</b><div class="vhl-sub" style="margin-top:2px">' + esc(m[2]) + '</div></div></li>';
+      }).join('') + '</ul></article>';
+    const levels = li.levels.map(function (lv) {
+      return '<section id="' + lgAnchor(lv.level) + '">' + lgSection('مستوى ' + lv.level, lv.items.length + ' مصدر') +
+        '<p class="vhl-sub" style="margin:-4px 0 12px">' + esc(lv.desc) + '</p>' +
+        '<div class="vhl-grid">' + lv.items.map(function (it) {
+          return '<article class="vhl-card">' +
+            '<h3>' + esc(it.name) + ' ' + lgLvl(lv.level) + '</h3>' +
+            '<p class="vhl-sub">' + esc(it.desc) + '</p>' +
+            '<div class="vhl-meta"><span class="vhl-chip">' + esc(it.provider) + '</span><span class="vhl-chip">' + esc(it.len) + '</span><span class="vhl-chip">' + esc(it.accent) + '</span>' + lgPriceChip(it.price) + '</div>' +
+            '<a class="vhl-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">افتح المصدر ←</a>' +
+          '</article>';
+        }).join('') + '</div></section>';
+    }).join('');
+    root.innerHTML =
+      '<p class="vhl-note">' + esc(li.note) + '</p>' +
+      '<p class="vhl-stage">المرحلة المرتبطة في المسار: <b>«استماع بمستواك»</b> و<b>«استماع حقيقي»</b> — التاب ده فهرس مصادر مرتب بالمستوى، مش محتوى جديد مكرر.</p>' +
+      lgJump(li.levels.map(function (x) { return x.level; })) +
+      lgSection('قبل ما تبدأ', li.method.length + ' خطوات') + '<div class="vhl-grid two">' + method + '</div>' +
+      levels;
+  }
+
+  /* ---------- تاب الشادوينج ---------- */
+  function renderLangShadowing(root, f) {
+    const L = langOf(f); if (!L || !L.shadowing) { root.innerHTML = '<div class="empty">مفيش محتوى لسه.</div>'; return; }
+    ensureLangCSS();
+    const sh = L.shadowing;
+    const bodies = sh.scripts.map(function (s) { return s.lines.map(function (l) { return l[0]; }).join('\n'); });
+    const method = '<article class="vhl-card"><h3>الطريقة في ٦ خطوات</h3><ul class="vhl-list">' +
+      sh.method.map(function (m) {
+        return '<li><span class="vhl-num">' + esc(m[0]) + '</span><div><b>' + esc(m[1]) + '</b><div class="vhl-sub" style="margin-top:2px">' + esc(m[2]) + '</div></div></li>';
+      }).join('') + '</ul></article>';
+    const clips = sh.clips.map(function (c) {
+      return '<article class="vhl-card">' +
+        '<h3>' + esc(c.title) + ' ' + lgLvl(c.level) + '</h3>' +
+        '<p class="vhl-sub">' + esc(c.why) + '</p>' +
+        '<div class="vhl-meta"><span class="vhl-chip">' + esc(c.source) + '</span><span class="vhl-chip">تركيز: ' + esc(c.focus) + '</span></div>' +
+        '<a class="vhl-link" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">افتح المقطع ←</a>' +
+      '</article>';
+    }).join('');
+    const scripts = sh.scripts.map(function (s, i) {
+      return '<article class="vhl-card">' +
+        '<h3>' + esc(s.title) + ' ' + lgLvl(s.level) + '</h3>' +
+        '<p class="vhl-sub">تركيز النطق: ' + esc(s.focus) + '</p>' +
+        '<div class="vhl-exs">' + s.lines.map(function (l) {
+          return '<div><div class="e">' + esc(l[0]) + '</div><div class="a">' + esc(l[1]) + '</div></div>';
+        }).join('') + '</div>' +
+        '<div class="vhl-acts">' + lgCopyIdx(i, 'انسخ السكريبت') + '</div>' +
+      '</article>';
+    }).join('');
+    root.innerHTML =
+      '<p class="vhl-note">' + esc(sh.note) + '</p>' +
+      lgSection('الطريقة', '٦ خطوات') + '<div class="vhl-grid two">' + method + '</div>' +
+      lgSection('مقاطع للتدريب', sh.clips.length + ' مقطع') + '<div class="vhl-grid">' + clips + '</div>' +
+      lgSection('سكريبتات جاهزة (من كتابتي)', sh.scripts.length + ' سكريبت') + '<div class="vhl-grid two">' + scripts + '</div>';
+    wireLangCopyIdx(root, bodies);
+  }
+
+  /* ---------- تاب البودكاست ---------- */
+  function renderLangPodcasts(root, f) {
+    const L = langOf(f); if (!L || !L.podcasts) { root.innerHTML = '<div class="empty">مفيش محتوى لسه.</div>'; return; }
+    ensureLangCSS();
+    const p = L.podcasts;
+    root.innerHTML =
+      '<p class="vhl-note">' + esc(p.note) + '</p>' +
+      lgSection('بودكاست مرتب بالمستوى', p.items.length + ' بودكاست') +
+      '<div class="vhl-grid">' + p.items.map(function (it) {
+        return '<article class="vhl-card">' +
+          '<h3>' + esc(it.name) + ' ' + lgLvl(it.level) + '</h3>' +
+          '<p class="vhl-sub">' + esc(it.desc) + '</p>' +
+          '<div class="vhl-meta"><span class="vhl-chip">' + esc(it.provider) + '</span><span class="vhl-chip">' + esc(it.cadence) + '</span>' + lgPriceChip(it.price) + '</div>' +
+          '<a class="vhl-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">اسمع من المصدر ←</a>' +
+        '</article>';
+      }).join('') + '</div>';
+  }
+  /* ---------- تاب المحادثة ---------- */
+  function renderLangSpeaking(root, f) {
+    const L = langOf(f); if (!L || !L.speaking) { root.innerHTML = '<div class="empty">مفيش محتوى لسه.</div>'; return; }
+    ensureLangCSS();
+    const sp = L.speaking;
+    const routine = '<article class="vhl-card"><h3>روتين الكلام اليومي</h3><ul class="vhl-list">' +
+      sp.routine.map(function (m) {
+        return '<li><span class="vhl-num">' + esc(m[0]) + '</span><div><b>' + esc(m[1]) + '</b><div class="vhl-sub" style="margin-top:2px">' + esc(m[2]) + '</div></div></li>';
+      }).join('') + '</ul></article>';
+    const prompts = sp.prompts.map(function (p) {
+      return '<article class="vhl-card"><h3>أسئلة مستوى ' + esc(p.level) + ' ' + lgLvl(p.level) + '</h3><ul class="vhl-words">' +
+        p.items.map(function (q) {
+          return '<li class="vhl-word"><p class="vhl-ex" style="margin:0">' + esc(q) + '</p></li>';
+        }).join('') + '</ul></article>';
+    }).join('');
+    const partners = sp.partners.map(function (p) {
+      return '<article class="vhl-card"><h3>' + esc(p.name) + '</h3><p class="vhl-sub">' + esc(p.desc) + '</p>' +
+        '<div class="vhl-meta">' + lgPriceChip(p.price) + '</div>' +
+        '<a class="vhl-link" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">افتح ←</a></article>';
+    }).join('');
+    const ai = '<article class="vhl-card"><h3>التمرين مع الـAI (من غير فلوس)</h3><ul class="vhl-list">' +
+      sp.ai.map(function (m, i) {
+        return '<li><span class="vhl-num">' + (i + 1) + '</span><div><b>' + esc(m[0]) + '</b><div class="vhl-sub" style="margin-top:2px">' + esc(m[1]) + '</div></div></li>';
+      }).join('') + '</ul>' +
+      '<div class="vhl-tools"><a class="vhl-tool" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini ←</a><a class="vhl-tool" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ←</a></div></article>';
+    const sits = sp.situations.map(function (s) {
+      return '<article class="vhl-card"><h3>' + esc(s.name) + ' ' + lgLvl(s.level) + '</h3>' +
+        '<p class="vhl-sub">' + esc(s.task) + '</p>' +
+        '<div class="vhl-meta"><span class="vhl-chip">معيار النجاح: ' + esc(s.win) + '</span></div></article>';
+    }).join('');
+    const exam = '<article class="vhl-card"><h3>امتحانات الكلام</h3><ul class="vhl-list">' +
+      sp.exam.map(function (m, i) {
+        return '<li><span class="vhl-num">' + (i + 1) + '</span><div><b>' + esc(m[0]) + '</b><div class="vhl-sub" style="margin-top:2px">' + esc(m[1]) + '</div></div></li>';
+      }).join('') + '</ul></article>';
+    root.innerHTML =
+      '<p class="vhl-note">' + esc(sp.note) + '</p>' +
+      '<p class="vhl-stage">المرحلة المرتبطة في المسار: <b>«الكلام اليومي»</b> و<b>«النطق الواضح»</b> — التاب ده بيحوّل «سجّل دقيقة كل يوم» لأسئلة وشركاء ومواقف محددة.</p>' +
+      lgSection('الروتين', '٥ خطوات') + '<div class="vhl-grid two">' + routine + ai + '</div>' +
+      lgSection('أسئلة للكلام', sp.prompts.reduce(function (s, p) { return s + p.items.length; }, 0) + ' سؤال') +
+      '<div class="vhl-grid">' + prompts + '</div>' +
+      lgSection('شركاء محادثة', sp.partners.length + ' خيار') + '<div class="vhl-grid">' + partners + '</div>' +
+      lgSection('مواقف للتمرين', sp.situations.length + ' موقف') + '<div class="vhl-grid">' + sits + '</div>' +
+      lgSection('الامتحانات', '٥ ملاحظات') + '<div class="vhl-grid two">' + exam + '</div>';
+  }
+
+  /* ---------- تاب الكتابة ---------- */
+  function renderLangWriting(root, f) {
+    const L = langOf(f); if (!L || !L.writing) { root.innerHTML = '<div class="empty">مفيش محتوى لسه.</div>'; return; }
+    ensureLangCSS();
+    const w = L.writing;
+    const types = w.types.map(function (t) {
+      return '<article class="vhl-topic">' +
+        '<h3>' + esc(t.name) + ' ' + lgLvl(t.level) + (t.en ? '<span class="vhl-en-t">' + esc(t.en) + '</span>' : '') + '</h3>' +
+        '<ul class="vhl-list">' + t.structure.map(function (s, i) {
+          return '<li><span class="vhl-num">' + (i + 1) + '</span><div>' + esc(s) + '</div></li>';
+        }).join('') + '</ul>' +
+        (t.phrases && t.phrases.length ? '<div class="vhl-exs">' + t.phrases.map(function (p) {
+          return '<div><div class="e">' + esc(p[0]) + '</div><div class="a">' + esc(p[1]) + '</div></div>';
+        }).join('') + '</div>' : '') +
+        (t.tip ? '<p class="vhl-tip"><b>نصيحة:</b> ' + esc(t.tip) + '</p>' : '') +
+        (t.url ? '<a class="vhl-link" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.src || 'المصدر') + ' ←</a>' : '') +
+      '</article>';
+    }).join('');
+    const tools = w.tools.map(function (t) {
+      return '<article class="vhl-card"><h3>' + esc(t.name) + '</h3><p class="vhl-sub">' + esc(t.desc) + '</p>' +
+        '<div class="vhl-meta">' + lgPriceChip(t.price) + '</div>' +
+        '<a class="vhl-link" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">افتح ←</a></article>';
+    }).join('');
+    root.innerHTML =
+      '<p class="vhl-note">' + esc(w.note) + '</p>' +
+      '<p class="vhl-stage">المرحلة المرتبطة في المسار: <b>«الكتابة»</b> و<b>«كتابة أكاديمية ومهنية»</b> — التاب ده بيشرح هيكل كل نوع كتابة، والمرحلة بتقول تكتب إيه وكل قد إيه.</p>' +
+      lgSection('أنواع الكتابة', w.types.length + ' نوع') + '<div class="vhl-grid two">' + types + '</div>' +
+      lgSection('أدوات تصحيح', w.tools.length + ' أداة') + '<div class="vhl-grid">' + tools + '</div>' +
+      lgSection('قايمة المراجعة قبل التسليم', w.checklist.length + ' نقطة') +
+      '<article class="vhl-card"><ul class="vhl-list">' + w.checklist.map(function (c, i) {
+        return '<li><span class="vhl-num">' + (i + 1) + '</span><div>' + esc(c) + '</div></li>';
+      }).join('') + '</ul></article>';
+  }
+
+  /* ---------- تاب الصيغ ---------- */
+  function renderLangFormats(root, f) {
+    const L = langOf(f); if (!L || !L.formats) { root.innerHTML = '<div class="empty">مفيش محتوى لسه.</div>'; return; }
+    ensureLangCSS();
+    const fm = L.formats;
+    const bodies = fm.items.map(function (it) { return it.body; });
+    root.innerHTML =
+      '<p class="vhl-note">' + esc(fm.note) + '</p>' +
+      lgSection('صيغ جاهزة للنسخ', fm.items.length + ' صيغة') +
+      '<div class="vhl-grid two">' + fm.items.map(function (it, i) {
+        return '<article class="vhl-card">' +
+          '<h3>' + esc(it.title) + '</h3>' +
+          '<p class="vhl-sub">' + esc(it.desc) + '</p>' +
+          '<pre class="vhl-pre">' + esc(it.body) + '</pre>' +
+          '<div class="vhl-acts">' + lgCopyIdx(i, 'انسخ') +
+            '<button class="vhl-btn ghost" type="button" data-lgdl="' + i + '">تحميل .txt</button>' +
+          '</div></article>';
+      }).join('') + '</div>';
+    wireLangCopyIdx(root, bodies);
+    root.querySelectorAll('[data-lgdl]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const it = fm.items[Number(b.getAttribute('data-lgdl'))];
+        download(it.filename || 'format.txt', it.body);
+      });
+    });
+  }
+
+  /* ---------- تاب «اختار الغلط» ---------- */
+  /* كل سؤال: جملة متقسمة 3 أجزاء، جزء واحد غلط. الضغط على الجزء الغلط = صح (أخضر)،
+     والضغط على جزء سليم = أحمر وتقدر تجرب تاني. النتيجة على أول محاولة. */
+  function renderLangQuiz(root, f) {
+    const L = langOf(f); if (!L || !L.quiz) { root.innerHTML = '<div class="empty">مفيش محتوى لسه.</div>'; return; }
+    ensureLangCSS();
+    const items = L.quiz.items.slice();
+    const st = { i: 0, score: 0, tries: 0, solved: false, done: false, lv: {} };
+
+    function shell(inner) {
+      root.innerHTML = '<p class="vhl-note">' + esc(L.quiz.note) + '</p>' +
+        '<p class="vhl-stage">تاب تدريب على نفس محتوى «جرامر» و«كلمات وجمل» — كل سؤال جملة تلات أجزاء، واحد بس فيهم غلط.</p>' + inner;
+    }
+
+    function draw() {
+      if (st.done) return drawResult();
+      const it = items[st.i];
+      const parts = it[2].map(function (p, k) {
+        return '<button class="vhl-qpart" type="button" data-k="' + k + '">' + esc(p) + '</button>';
+      }).join('');
+      shell('<div class="vhl-quiz">' +
+        '<div class="vhl-qbar"><span>السؤال ' + (st.i + 1) + ' من ' + items.length + '</span>' +
+          '<span class="vhl-chip">' + esc(it[0]) + '</span><span class="vhl-chip">' + esc(it[1]) + '</span>' +
+          '<span class="vhl-qscore">النتيجة ' + st.score + '</span></div>' +
+        '<div class="vhl-qsent" id="qsent">' + parts + '</div>' +
+        '<div id="qfb"></div><div id="qnext"></div></div>');
+      wire();
+    }
+
+    function wire() {
+      const sent = document.getElementById('qsent');
+      if (!sent) return;
+      sent.querySelectorAll('.vhl-qpart').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (st.solved) return;
+          const it = items[st.i];
+          const k = Number(btn.getAttribute('data-k'));
+          const fb = document.getElementById('qfb');
+          if (k === it[3]) {
+            st.solved = true;
+            btn.classList.add('ok');
+            sent.querySelectorAll('.vhl-qpart').forEach(function (b) { b.disabled = true; });
+            if (st.tries === 0) { st.score++; st.lv[it[0]] = st.lv[it[0]] || [0, 0]; st.lv[it[0]][0]++; }
+            st.lv[it[0]] = st.lv[it[0]] || [0, 0]; st.lv[it[0]][1]++;
+            fb.className = 'vhl-qfb ok';
+            fb.innerHTML = 'صح — الغلط في الجزء ده. الصح: <span class="fx">' + esc(it[4]) + '</span><br>' + esc(it[5]);
+            document.getElementById('qnext').innerHTML = '<button class="vhl-btn vhl-qnext" type="button" id="qgo">' +
+              (st.i + 1 >= items.length ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button>';
+            document.getElementById('qgo').addEventListener('click', function () {
+              st.i++; st.tries = 0; st.solved = false;
+              if (st.i >= items.length) st.done = true;
+              draw();
+            });
+          } else {
+            st.tries++;
+            btn.classList.add('bad');
+            btn.disabled = true;
+            fb.className = 'vhl-qfb bad';
+            fb.textContent = 'لأ، الجزء ده سليم. دوّر على جزء تاني.';
+          }
+        });
+      });
+    }
+
+    function drawResult() {
+      const total = items.length;
+      const pct = Math.round((st.score / total) * 100);
+      const lvRows = ['A1', 'A2', 'B1'].filter(function (l) { return st.lv[l]; }).map(function (l) {
+        const a = st.lv[l];
+        return '<span class="vhl-chip">' + l + ': ' + a[0] + '/' + a[1] + '</span>';
+      }).join('');
+      let hint;
+      if (pct >= 85) hint = 'مستوى A1–B1 قاعد كويس. الخطوة الجاية: ابدأ في تاب «جرامر» من مستوى B2، وجرّب نفس الاختبار تاني بعد أسبوع.';
+      else if (pct >= 65) hint = 'أساس كويس وفيه فجوات. راجع المواضيع اللي غلطت فيها من تاب «جرامر» (المستوى مكتوب على كل موضوع)، وبعدها أعد الاختبار.';
+      else hint = 'البداية محتاجة ترتيب: ارجع لتاب «جرامر» من A1، وركّز على صناديق «غلطة شائعة»، وبعدها أعد الاختبار. متقلقش — الأخطاء هنا هي الخريطة.';
+      shell('<div class="vhl-quiz vhl-qres">' +
+        '<div class="vhl-qbar"><span>النتيجة النهائية</span><span class="vhl-qscore">' + st.score + ' / ' + total + '</span></div>' +
+        '<div class="big">' + pct + '%</div>' +
+        '<div class="vhl-meta" style="margin:10px 0 0">' + lvRows + '</div>' +
+        '<p class="vhl-qfb ok" style="margin-top:14px">' + esc(hint) + '</p>' +
+        '<div class="vhl-acts"><button class="vhl-btn" type="button" id="qagain">أعد الاختبار</button></div></div>');
+      const again = document.getElementById('qagain');
+      if (again) again.addEventListener('click', function () {
+        st.i = 0; st.score = 0; st.tries = 0; st.solved = false; st.done = false; st.lv = {};
+        draw();
+      });
+    }
+
+    draw();
+  }
+
+  /* ---------- تاب الفرص (للمجال اللي عنده فرص في langTabs) ---------- */
+  function renderLangOpportunities(root, f) {
+    const L = langOf(f); if (!L || !L.opportunities) { root.innerHTML = '<div class="empty">مفيش فرص للمجال ده لسه.</div>'; return; }
+    ensureLangCSS();
+    const op = L.opportunities;
+    root.innerHTML =
+      '<p class="vhl-note">' + esc(op.note) + '</p>' +
+      lgSection('فرص ومسابقات', op.items.length + ' فرصة') +
+      '<div class="vhl-grid two">' + op.items.map(function (it) {
+        return '<article class="vhl-card">' +
+          '<h3>' + esc(it.title) + '</h3>' +
+          '<p class="vhl-sub">' + esc(it.desc) + '</p>' +
+          '<div class="vhl-meta"><span class="vhl-chip">' + esc(it.org) + '</span><span class="vhl-chip">' + esc(it.type) + '</span>' + lgPriceChip(it.price) + '</div>' +
+          '<a class="vhl-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">التفاصيل الرسمية ←</a>' +
+        '</article>';
+      }).join('') + '</div>';
+  }
+
   /* ---------- تاب القوالب ---------- */
   function renderTemplates(root, f) {
     const ids = f.templates || [];
@@ -3975,7 +5240,7 @@ body.sx-focus-on{overflow:hidden}
   /* ---------- تاب الملاحظات ---------- */
   function renderNotes(root, f) {
     const val = notes[f.id] || '';
-    const tipList = (f.tips || []);
+    const tipList = (f.tips || []).concat(((D.langTabs || {})[f.id] || {}).tips || []);
     /* النصيحة يا إما نص عادي (زي data.js) يا إما {text, source, url} جاية من
        ملف assets/cyber-notes.json — الشكلين بيتعرضوا بنفس الطريقة */
     const tipHTML = (t) => {
@@ -4646,7 +5911,7 @@ body.sx-focus-on{overflow:hidden}
 
   /* ---------- كتب (+ مكتبة المجال لو موجودة) ---------- */
   function renderBooks(root, f) {
-    const bs = f.books || [];
+    const bs = (f.books || []).concat(((D.langTabs || {})[f.id] || {}).books || []);
     const lib = (D.library || {})[f.id];
     const hasLib = !!(lib && (lib.books || []).length);
     if (!bs.length && !hasLib) {
@@ -5594,7 +6859,7 @@ body.sx-focus-on{overflow:hidden}
     el.innerHTML = `
       <div class="ai-head">
         <div class="ai-title">
-          <span class="ai-av"><img src="assets/mascot-engineer-34.png" width="34" height="34" alt="" decoding="async"></span>
+          <span class="ai-av">${VH_MASCOT.art('mini', 'av')}</span>
           <span class="ai-idtx"><b id="aiTitle">مساعد VoltHub</b><span class="ai-sub"><i class="ai-live" aria-hidden="true"></i>يقرأ من محتوى المنصة<span class="ai-ctx" id="aiCtxLabel"></span></span></span>
         </div>
         <div class="ai-actions">
@@ -5663,9 +6928,33 @@ body.sx-focus-on{overflow:hidden}
   }
 
   /* ---------- ماسكوت المساعد «فولت» (مهندس) ---------- */
-  const AI_AV = 'assets/mascot-engineer-34.png';
-  const AI_AV_MID = 'assets/mascot-engineer-56.png';
-  const AI_MASCOT_BIG = 'assets/mascot-engineer-256.png';
+  /* ===== ماسكوت «فولت» — البرقة الحية (SVG محقون جوه الملف، مفيش ملفات ولا طلبات زيادة) =====
+     full = النسخة الكاملة (فقاعة المساعد + صفحة المساعد) · mini = نسخة 56px المبسطة (الزرار والهيدر) */
+  var VH_MASCOT = (function () {
+    var DEFS = "<linearGradient id=\"__vh__boltBody\" x1=\"400\" y1=\"230\" x2=\"580\" y2=\"600\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#d9ccff\"/> <stop offset=\"0.16\" stop-color=\"#ab8aff\"/> <stop offset=\"0.46\" stop-color=\"#7c4dff\"/> <stop offset=\"0.76\" stop-color=\"#5a5cf0\"/> <stop offset=\"1\" stop-color=\"#2ab6e8\"/> </linearGradient> <linearGradient id=\"__vh__shadeRight\" x1=\"470\" y1=\"300\" x2=\"700\" y2=\"440\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#120a34\" stop-opacity=\"0\"/> <stop offset=\"0.5\" stop-color=\"#120a34\" stop-opacity=\"0.26\"/> <stop offset=\"1\" stop-color=\"#08041f\" stop-opacity=\"0.52\"/> </linearGradient> <linearGradient id=\"__vh__topBevel\" x1=\"500\" y1=\"220\" x2=\"520\" y2=\"300\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.55\"/> <stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0\"/> </linearGradient> <linearGradient id=\"__vh__bottomCyan\" x1=\"500\" y1=\"400\" x2=\"505\" y2=\"580\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#22d3ee\" stop-opacity=\"0\"/> <stop offset=\"0.6\" stop-color=\"#22d3ee\" stop-opacity=\"0.16\"/> <stop offset=\"1\" stop-color=\"#7df3ff\" stop-opacity=\"0.55\"/> </linearGradient> <radialGradient id=\"__vh__faceShade\" cx=\"513\" cy=\"330\" r=\"200\" gradientUnits=\"userSpaceOnUse\"> <stop offset=\"0\" stop-color=\"#0a0722\" stop-opacity=\"0.36\"/> <stop offset=\"0.62\" stop-color=\"#0a0722\" stop-opacity=\"0.13\"/> <stop offset=\"1\" stop-color=\"#0a0722\" stop-opacity=\"0\"/> </radialGradient> <linearGradient id=\"__vh__sideDark\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"> <stop offset=\"0\" stop-color=\"#45309e\"/> <stop offset=\"0.45\" stop-color=\"#31206f\"/> <stop offset=\"1\" stop-color=\"#1c1148\"/> </linearGradient> <radialGradient id=\"__vh__eyeCore\" cx=\"48%\" cy=\"38%\" r=\"66%\"> <stop offset=\"0\" stop-color=\"#ffffff\"/> <stop offset=\"0.4\" stop-color=\"#d6feff\"/> <stop offset=\"1\" stop-color=\"#22d3ee\"/> </radialGradient> <linearGradient id=\"__vh__gloveGrad\" x1=\"0.2\" y1=\"0\" x2=\"0.4\" y2=\"1\"> <stop offset=\"0\" stop-color=\"#ffffff\"/> <stop offset=\"0.5\" stop-color=\"#eef1ff\"/> <stop offset=\"1\" stop-color=\"#a9b3dd\"/> </linearGradient> <linearGradient id=\"__vh__armGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"> <stop offset=\"0\" stop-color=\"#9a8bf8\"/> <stop offset=\"0.55\" stop-color=\"#6a5ad0\"/> <stop offset=\"1\" stop-color=\"#3a2c8c\"/> </linearGradient> <linearGradient id=\"__vh__bootGrad\" x1=\"0.15\" y1=\"0\" x2=\"0.4\" y2=\"1\"> <stop offset=\"0\" stop-color=\"#8a78f2\"/> <stop offset=\"0.35\" stop-color=\"#4a3aa0\"/> <stop offset=\"1\" stop-color=\"#1a1240\"/> </linearGradient> <linearGradient id=\"__vh__flameOuter\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"> <stop offset=\"0\" stop-color=\"#8b5cf6\"/> <stop offset=\"0.3\" stop-color=\"#7c4dff\"/> <stop offset=\"0.72\" stop-color=\"#22d3ee\" stop-opacity=\"0.55\"/> <stop offset=\"1\" stop-color=\"#22d3ee\" stop-opacity=\"0\"/> </linearGradient> <linearGradient id=\"__vh__flameMid\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"> <stop offset=\"0\" stop-color=\"#ded3ff\"/> <stop offset=\"0.28\" stop-color=\"#ab7dff\"/> <stop offset=\"0.7\" stop-color=\"#48dcf3\"/> <stop offset=\"1\" stop-color=\"#67e8f9\" stop-opacity=\"0.12\"/> </linearGradient> <linearGradient id=\"__vh__flameInner\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"> <stop offset=\"0\" stop-color=\"#ffffff\"/> <stop offset=\"0.35\" stop-color=\"#dcfeff\"/> <stop offset=\"0.8\" stop-color=\"#22d3ee\"/> <stop offset=\"1\" stop-color=\"#22d3ee\" stop-opacity=\"0.25\"/> </linearGradient> <filter id=\"__vh__soft6\" x=\"-60%\" y=\"-60%\" width=\"220%\" height=\"220%\"><feGaussianBlur stdDeviation=\"6\"/></filter> <filter id=\"__vh__soft14\" x=\"-60%\" y=\"-60%\" width=\"220%\" height=\"220%\"><feGaussianBlur stdDeviation=\"14\"/></filter> <filter id=\"__vh__soft28\" x=\"-60%\" y=\"-60%\" width=\"220%\" height=\"220%\"><feGaussianBlur stdDeviation=\"28\"/></filter> <filter id=\"__vh__eyeGlow\" x=\"-120%\" y=\"-120%\" width=\"340%\" height=\"340%\"> <feGaussianBlur stdDeviation=\"12\" result=\"b\"/> <feMerge><feMergeNode in=\"b\"/><feMergeNode in=\"SourceGraphic\"/></feMerge> </filter> <!-- ================= mascot parts (1024 space) ================= --> <path id=\"__vh__boltShape\" d=\"M432 238 C 486 218 620 220 656 244 C 663 251 658 266 648 286 C 624 328 598 358 584 382 C 608 382 632 383 650 387 C 658 389 660 399 654 409 C 630 448 604 476 578 498 C 566 508 550 508 544 498 C 540 490 546 480 552 470 C 558 452 562 444 562 432 C 526 432 474 434 440 438 C 420 438 408 430 410 416 C 416 356 424 292 432 238 Z\"/> <clipPath id=\"__vh__bodyClip\"><use href=\"#__vh__boltShape\"/></clipPath> <g id=\"__vh__mBody\"> <use href=\"#__vh__boltShape\" fill=\"url(#__vh__boltBody)\" stroke=\"url(#__vh__boltBody)\" stroke-width=\"30\" stroke-linejoin=\"round\"/> <use href=\"#__vh__boltShape\" fill=\"url(#__vh__shadeRight)\"/> <use href=\"#__vh__boltShape\" fill=\"url(#__vh__bottomCyan)\"/> <use href=\"#__vh__boltShape\" fill=\"url(#__vh__faceShade)\"/> <g clip-path=\"url(#__vh__bodyClip)\"> <ellipse cx=\"486\" cy=\"424\" rx=\"86\" ry=\"46\" fill=\"#ffffff\" opacity=\"0.14\" filter=\"url(#__vh__soft14)\"/> <path d=\"M404 296 C 426 258 476 240 524 238 L 524 266 C 476 270 436 288 420 314 Z\" fill=\"#ffffff\" opacity=\"0.3\" filter=\"url(#__vh__soft6)\"/> </g> <!-- top bevel --> <path d=\"M436 234 C 488 216 618 218 654 240 C 656 246 654 250 650 252 C 616 234 490 232 440 248 C 436 246 434 238 436 234 Z\" fill=\"url(#__vh__topBevel)\"/> <!-- edge lights --> <path d=\"M436 234 C 488 216 618 218 654 240\" stroke=\"#ffffff\" stroke-opacity=\"0.5\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M412 412 C 416 350 424 290 434 242\" stroke=\"#ffffff\" stroke-opacity=\"0.28\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M652 408 C 630 446 604 474 580 496\" stroke=\"#7df3ff\" stroke-opacity=\"0.5\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M650 387 C 632 383 608 382 584 382\" stroke=\"#7df3ff\" stroke-opacity=\"0.35\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M444 262 C 430 312 434 356 452 388 L 474 388 C 456 354 452 310 464 262 Z\" fill=\"#ffffff\" opacity=\"0.45\"/> </g>  <g id=\"__vh__mLimbs\"> <!-- legs --> <path d=\"M452 416 C 448 464 448 500 452 528\" stroke=\"url(#__vh__armGrad)\" stroke-width=\"36\" fill=\"none\" stroke-linecap=\"round\"/> <path d=\"M568 414 C 570 462 568 498 564 526\" stroke=\"url(#__vh__armGrad)\" stroke-width=\"36\" fill=\"none\" stroke-linecap=\"round\"/> <!-- boots --> <rect x=\"408\" y=\"520\" width=\"84\" height=\"68\" rx=\"28\" fill=\"url(#__vh__bootGrad)\"/> <path d=\"M416 530 q32 -14 66 -2\" stroke=\"#8f7ff0\" stroke-width=\"5\" fill=\"none\" opacity=\"0.5\" stroke-linecap=\"round\"/> <rect x=\"414\" y=\"570\" width=\"72\" height=\"13\" rx=\"6.5\" fill=\"#22d3ee\" opacity=\"0.9\"/> <rect x=\"414\" y=\"570\" width=\"72\" height=\"13\" rx=\"6.5\" fill=\"#67e8f9\" opacity=\"0.5\" filter=\"url(#__vh__soft6)\"/> <rect x=\"510\" y=\"518\" width=\"84\" height=\"68\" rx=\"28\" fill=\"url(#__vh__bootGrad)\"/> <path d=\"M518 528 q32 -14 66 -2\" stroke=\"#8f7ff0\" stroke-width=\"5\" fill=\"none\" opacity=\"0.5\" stroke-linecap=\"round\"/> <rect x=\"516\" y=\"568\" width=\"72\" height=\"13\" rx=\"6.5\" fill=\"#22d3ee\" opacity=\"0.85\"/> <rect x=\"516\" y=\"568\" width=\"72\" height=\"13\" rx=\"6.5\" fill=\"#67e8f9\" opacity=\"0.45\" filter=\"url(#__vh__soft6)\"/> <!-- arms --> <path d=\"M420 386 C 392 406 366 436 352 466\" fill=\"none\" stroke=\"url(#__vh__armGrad)\" stroke-width=\"42\" stroke-linecap=\"round\"/> <circle cx=\"342\" cy=\"484\" r=\"43\" fill=\"url(#__vh__gloveGrad)\"/> <circle cx=\"306\" cy=\"458\" r=\"19\" fill=\"url(#__vh__gloveGrad)\"/> <path d=\"M314 464 a39 39 0 0 0 20 54\" fill=\"none\" stroke=\"#98a4d2\" stroke-width=\"4\" opacity=\"0.45\"/> <path d=\"M638 372 C 672 358 698 338 712 314\" fill=\"none\" stroke=\"url(#__vh__armGrad)\" stroke-width=\"42\" stroke-linecap=\"round\"/> <circle cx=\"724\" cy=\"298\" r=\"43\" fill=\"url(#__vh__gloveGrad)\"/> <circle cx=\"756\" cy=\"324\" r=\"18\" fill=\"url(#__vh__gloveGrad)\"/> <path d=\"M694 286 a39 39 0 0 1 28 -10\" fill=\"none\" stroke=\"#98a4d2\" stroke-width=\"4\" opacity=\"0.45\"/> </g>";
+    var FULL = "<use href=\"#__vh__boltShape\" fill=\"#7c4dff\" opacity=\"0.38\" filter=\"url(#__vh__soft28)\"/> <!-- plume behind --> <ellipse cx=\"504\" cy=\"600\" rx=\"58\" ry=\"15\" fill=\"#22d3ee\" opacity=\"0.5\" filter=\"url(#__vh__soft14)\"/> <!-- extruded side: the bolt has thickness --> <use href=\"#__vh__boltShape\" transform=\"translate(16 13)\" fill=\"url(#__vh__sideDark)\" stroke=\"url(#__vh__sideDark)\" stroke-width=\"44\" stroke-linejoin=\"round\"/> <use href=\"#__vh__boltShape\" transform=\"translate(16 13)\" fill=\"#000000\" opacity=\"0.12\"/> <use href=\"#__vh__mLimbs\"/> <use href=\"#__vh__mBody\"/> <g> <g class=\"vh-m-eye\" filter=\"url(#__vh__eyeGlow)\"> <ellipse cx=\"476\" cy=\"330\" rx=\"33\" ry=\"41\" fill=\"url(#__vh__eyeCore)\"/> <ellipse cx=\"560\" cy=\"330\" rx=\"33\" ry=\"41\" fill=\"url(#__vh__eyeCore)\"/> </g> <ellipse cx=\"467\" cy=\"315\" rx=\"10\" ry=\"12\" fill=\"#ffffff\"/> <ellipse cx=\"551\" cy=\"315\" rx=\"10\" ry=\"12\" fill=\"#ffffff\"/> <path d=\"M494 396 q24 20 48 0\" fill=\"none\" stroke=\"#eaf6ff\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\"0.9\"/> <ellipse cx=\"428\" cy=\"382\" rx=\"18\" ry=\"9\" fill=\"#22d3ee\" opacity=\"0.34\" filter=\"url(#__vh__soft6)\"/> <ellipse cx=\"606\" cy=\"382\" rx=\"15\" ry=\"8\" fill=\"#22d3ee\" opacity=\"0.26\" filter=\"url(#__vh__soft6)\"/> </g> <!-- plume --> <path d=\"M504 820 C 488 776 474 742 472 706 C 470 674 466 626 462 592 C 476 582 490 578 504 578 C 518 578 532 582 546 592 C 542 626 538 674 536 706 C 534 742 520 776 504 820 Z\" fill=\"url(#__vh__flameOuter)\"/> <path d=\"M470 644 C 454 682 452 722 466 760 C 478 724 476 682 484 652 Z\" fill=\"url(#__vh__flameMid)\" opacity=\"0.5\"/> <path d=\"M540 644 C 556 682 558 722 544 758 C 532 722 534 682 526 652 Z\" fill=\"url(#__vh__flameMid)\" opacity=\"0.42\"/> <path d=\"M504 792 C 490 762 478 736 476 712 C 474 688 470 636 468 598 C 480 590 492 586 504 586 C 516 586 528 590 540 598 C 538 636 534 688 532 712 C 530 736 518 762 504 792 Z\" fill=\"url(#__vh__flameMid)\" opacity=\"0.96\"/> <path d=\"M504 736 C 496 718 490 704 488 688 C 487 674 484 634 483 600 C 490 596 497 594 504 594 C 511 594 518 596 525 600 C 524 634 521 674 520 688 C 518 704 512 718 504 736 Z\" fill=\"url(#__vh__flameInner)\"/> <ellipse cx=\"504\" cy=\"598\" rx=\"28\" ry=\"8\" fill=\"#ffffff\" opacity=\"0.95\"/> <ellipse cx=\"504\" cy=\"596\" rx=\"15\" ry=\"5\" fill=\"#ffffff\" filter=\"url(#__vh__soft6)\"/> <!-- sparks --> <g fill=\"#67e8f9\"> <circle cx=\"398\" cy=\"640\" r=\"5.5\" opacity=\"0.7\"/> <circle cx=\"616\" cy=\"628\" r=\"5\" opacity=\"0.6\"/> <circle cx=\"446\" cy=\"820\" r=\"4\" opacity=\"0.5\"/> <circle cx=\"566\" cy=\"828\" r=\"4\" opacity=\"0.45\"/> <circle cx=\"636\" cy=\"720\" r=\"3.5\" opacity=\"0.4\"/> </g> <g fill=\"#a5f3fc\" opacity=\"0.5\"> <path d=\"M742 500 l-13 22 h9 l-11 20 22 -26 h-10 z\"/> <path d=\"M292 528 l-11 19 h8 l-9 17 19 -22 h-9 z\"/> </g>";
+    var MINI = "<use href=\"#__vh__boltShape\" fill=\"#7c4dff\" opacity=\"0.38\" filter=\"url(#__vh__soft28)\"/> <!-- plume behind --> <ellipse cx=\"504\" cy=\"600\" rx=\"58\" ry=\"15\" fill=\"#22d3ee\" opacity=\"0.5\" filter=\"url(#__vh__soft14)\"/> <!-- extruded side: the bolt has thickness --> <use href=\"#__vh__boltShape\" transform=\"translate(16 13)\" fill=\"url(#__vh__sideDark)\" stroke=\"url(#__vh__sideDark)\" stroke-width=\"44\" stroke-linejoin=\"round\"/> <use href=\"#__vh__boltShape\" transform=\"translate(16 13)\" fill=\"#000000\" opacity=\"0.12\"/> <use href=\"#__vh__mLimbs\"/> <use href=\"#__vh__mBody\"/> <g> <g class=\"vh-m-eye\" filter=\"url(#__vh__eyeGlow)\"> <ellipse cx=\"476\" cy=\"330\" rx=\"33\" ry=\"41\" fill=\"url(#__vh__eyeCore)\"/> <ellipse cx=\"560\" cy=\"330\" rx=\"33\" ry=\"41\" fill=\"url(#__vh__eyeCore)\"/> </g> <ellipse cx=\"467\" cy=\"315\" rx=\"10\" ry=\"12\" fill=\"#ffffff\"/> <ellipse cx=\"551\" cy=\"315\" rx=\"10\" ry=\"12\" fill=\"#ffffff\"/> <path d=\"M494 396 q24 20 48 0\" fill=\"none\" stroke=\"#eaf6ff\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\"0.9\"/> <ellipse cx=\"428\" cy=\"382\" rx=\"18\" ry=\"9\" fill=\"#22d3ee\" opacity=\"0.34\" filter=\"url(#__vh__soft6)\"/> <ellipse cx=\"606\" cy=\"382\" rx=\"15\" ry=\"8\" fill=\"#22d3ee\" opacity=\"0.26\" filter=\"url(#__vh__soft6)\"/> </g> <!-- plume (\u0646\u0633\u062e\u0629 56px: \u0644\u0647\u0628 \u0623\u0642\u0635\u0631) --> <path d=\"M504 706 C 493 678 485 656 483 634 C 481 612 479 596 477 582 C 489 574 497 571 504 571 C 511 571 519 574 531 582 C 529 596 527 612 525 634 C 523 656 515 678 504 706 Z\" fill=\"url(#__vh__flameOuter)\"/> <path d=\"M481 600 C 470 622 468 646 477 668 C 484 646 483 620 488 606 Z\" fill=\"url(#__vh__flameMid)\" opacity=\"0.5\"/> <path d=\"M527 600 C 538 622 540 646 531 668 C 524 646 525 620 520 606 Z\" fill=\"url(#__vh__flameMid)\" opacity=\"0.42\"/> <path d=\"M504 684 C 495 666 488 650 486 634 C 484 618 482 590 481 584 C 488 579 496 577 504 577 C 512 577 520 579 527 584 C 526 590 524 618 522 634 C 520 650 513 666 504 684 Z\" fill=\"url(#__vh__flameMid)\" opacity=\"0.96\"/> <path d=\"M504 650 C 499 638 496 630 495 620 C 494 610 492 588 492 584 C 497 582 501 581 504 581 C 507 581 511 582 516 584 C 516 588 514 610 513 620 C 512 630 509 638 504 650 Z\" fill=\"url(#__vh__flameInner)\"/> <ellipse cx=\"504\" cy=\"582\" rx=\"22\" ry=\"6\" fill=\"#ffffff\" opacity=\"0.95\"/>";
+    var VBF = "252 196 556 646", VBM = "272 202 518 516";
+    var n = 0;
+    function art(kind, tag) {
+      var key = '__vh__' + (tag || 'm') + (++n) + '_';
+      var body = (kind === 'mini' ? MINI : FULL);
+      var svg = '<defs>' + DEFS + '</defs>' + body;
+      svg = svg.split('__vh__').join(key);
+      return '<svg class="vh-m-art" viewBox="' + (kind === 'mini' ? VBM : VBF) + '" ' +
+        'xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + svg + '</svg>';
+    }
+    return { art: art };
+  })();
+
+  function vhMascotCSS() {
+    if (document.getElementById('vhMascotCss')) return;
+    var st = document.createElement('style');
+    st.id = 'vhMascotCss';
+    st.textContent = "\n.ai-fab .vh-m-art{width:100%;height:100%;display:block;pointer-events:none}\n.ai-av .vh-m-art{width:100%;height:100%;display:block;pointer-events:none}\n.ai-mascot .vh-m-art{position:relative;z-index:1;width:100%;height:100%;display:block;border-radius:50%;\n  background:radial-gradient(circle at 50% 40%,#2a1f63,#0a0718 76%)}\n.vh-m-eye{transform-box:fill-box;transform-origin:center}\n@keyframes vhBlink{0%,89%,100%{transform:scaleY(1)}93%{transform:scaleY(.07)}97%{transform:scaleY(1)}}\n@keyframes vhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}\n@keyframes vhPulse{0%{transform:scale(1)}38%{transform:scale(1.15)}100%{transform:scale(1)}}\n.vh-bub-head{display:flex;align-items:center;gap:9px;margin:0 0 7px}\n.vh-bub-head .ai-bub-t{margin:0;min-width:0}\n.vh-bub-av{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:0 0 auto;display:grid;place-items:center;\n  border:1px solid rgba(0,212,232,.45);box-shadow:0 0 14px -6px rgba(0,212,232,.85);\n  background:radial-gradient(circle at 50% 40%,#2a1f63,#0a0718 76%)}\n.vh-bub-av .vh-m-art{width:100%;height:100%;display:block;pointer-events:none}\n@media (prefers-reduced-motion:no-preference){\n  .ai-fab .vh-m-art{animation:vhFloat 3.9s ease-in-out infinite}\n  .ai-fab:active .vh-m-art{animation:vhPulse .34s ease-out}\n  .vh-m-eye{animation:vhBlink 5.6s ease-in-out infinite}\n  .ai-mascot .vh-m-art{animation:vhFloat 4.6s ease-in-out infinite}\n}\n@media (prefers-reduced-motion:reduce){\n  .ai-fab .vh-m-art,.ai-mascot .vh-m-art,.vh-m-eye{animation:none!important}\n}\n";
+    document.head.appendChild(st);
+  }
+
 
   /* اسم المستخدم من بروفايل Supabase — بيرجع فاضي لو زائر أو مفيش اسم */
   function aiUserName() {
@@ -5735,7 +7024,7 @@ body.sx-focus-on{overflow:hidden}
       </div>`;
     }
     return `<div class="ai-welcome">
-      <div class="ai-mascot"><span class="ai-mascot-glow" aria-hidden="true"></span><img src="${AI_MASCOT_BIG}" alt="فولت — ماسكوت مساعد VoltHub" decoding="async"></div>
+      <div class="ai-mascot"><span class="ai-mascot-glow" aria-hidden="true"></span>${VH_MASCOT.art('full', 'pg')}</div>
       <h3>${aiUserName() ? ('وحشتني يا ' + esc(aiUserName())) : 'أهلاً بيك'}</h3>
       <p class="ai-ask">هنذاكر إيه النهاردة؟</p>
       ${ctx}
@@ -5970,13 +7259,14 @@ body.sx-focus-on{overflow:hidden}
     el.id = 'aiBub';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'مساعد فولت السريع');
-    el.innerHTML = '<p class="ai-bub-t">عايز ايه يا DevVoltX؟</p>' +
+    el.innerHTML = '<div class="vh-bub-head"><span class="vh-bub-av">' + VH_MASCOT.art('full', 'bub') + '</span>' +
+      '<p class="ai-bub-t">عايز ايه يا DevVoltX؟</p></div>' +
       '<p class="ai-bub-s" id="aiBubSub"></p>' +
       '<div class="ai-bub-rows">' +
-        '<button class="ai-bub-b main" type="button" data-bub="resume"><i aria-hidden="true">▸</i><b>كمل</b></button>' +
+        '<button class="ai-bub-b main" type="button" data-bub="resume"><b>كمل</b></button>' +
         '<div class="ai-bub-two">' +
-          '<button class="ai-bub-b" type="button" data-bub="exam"><i aria-hidden="true">✓</i><b>امتحني</b></button>' +
-          '<button class="ai-bub-b" type="button" data-bub="ask"><i aria-hidden="true">✎</i><b>اسألني</b></button>' +
+          '<button class="ai-bub-b" type="button" data-bub="exam"><b>امتحني</b></button>' +
+          '<button class="ai-bub-b" type="button" data-bub="ask"><b>اسألني</b></button>' +
         '</div>' +
       '</div>' +
       '<p class="ai-bub-hint" id="aiBubHint" hidden></p>' +
@@ -6043,8 +7333,15 @@ body.sx-focus-on{overflow:hidden}
     if (top < 8) top = Math.min(window.innerHeight - bh - 12, r.bottom + gap);
     let left = r.left + (r.width / 2) - (bw / 2);
     left = Math.max(10, Math.min(window.innerWidth - bw - 10, left));
-    fabBub.style.top = Math.round(Math.max(8, top)) + 'px';
+    const topPx = Math.round(Math.max(8, top));
+    fabBub.style.top = topPx + 'px';
     fabBub.style.left = Math.round(left) + 'px';
+    /* ذيل الفقاعة بيشاور على الماسكوت */
+    const above = (topPx + bh) <= r.top + 2;
+    fabBub.classList.toggle('vh-tail-b', above);
+    fabBub.classList.toggle('vh-tail-t', !above);
+    const tx = Math.max(22, Math.min(bw - 22, (r.left + r.width / 2) - left));
+    fabBub.style.setProperty('--vh-tx', Math.round(tx) + 'px');
   }
 
   function fabBubShow() {
@@ -6094,15 +7391,25 @@ body.sx-focus-on{overflow:hidden}
     }
   }
 
+  function vhMascotCSS2() {
+    if (document.getElementById('vhMascotCss2')) return;
+    var st = document.createElement('style');
+    st.id = 'vhMascotCss2';
+    st.textContent = "\n/* ===== \u062a\u0639\u062f\u064a\u0644\u0627\u062a 6:22 \u2014 \u0645\u0646 \u063a\u064a\u0631 \u0625\u0637\u0627\u0631 + \u0641\u0642\u0627\u0639\u0629 \u0634\u0627\u062a ===== */\n.ai-fab,.ai-fab:hover,.ai-fab:focus-visible,.ai-fab.is-drag,.ai-fab.is-grab{\n  background:transparent!important;border:0!important;box-shadow:none!important;\n  border-radius:0!important;overflow:visible!important;\n}\n.ai-fab:focus-visible{outline:2px solid #22d3ee;outline-offset:7px;border-radius:50%!important}\n.ai-av{border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}\n.ai-mascot .vh-m-art{background:none!important;border-radius:0!important}\n.ai-mascot-glow{display:none!important}\n.vh-bub-av{border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}\n\n/* \u0630\u064a\u0644 \u0627\u0644\u0641\u0642\u0627\u0639\u0629 */\n.ai-bub::before,.ai-bub::after{content:\"\";position:absolute;width:0;height:0;border-style:solid;pointer-events:none}\n.ai-bub.vh-tail-b::after{border-width:11px 9px 0 9px;border-color:rgba(11,8,26,.99) transparent transparent transparent;\n  bottom:-11px;left:calc(var(--vh-tx,50%) - 9px)}\n.ai-bub.vh-tail-b::before{border-width:12px 10px 0 10px;border-color:rgba(0,212,232,.32) transparent transparent transparent;\n  bottom:-12px;left:calc(var(--vh-tx,50%) - 10px)}\n.ai-bub.vh-tail-t::after{border-width:0 9px 11px 9px;border-color:transparent transparent rgba(24,17,54,.98) transparent;\n  top:-11px;left:calc(var(--vh-tx,50%) - 9px)}\n.ai-bub.vh-tail-t::before{border-width:0 10px 12px 10px;border-color:transparent transparent rgba(0,212,232,.32) transparent;\n  top:-12px;left:calc(var(--vh-tx,50%) - 10px)}\n\n/* \u062f\u062e\u0648\u0644 \u0639\u0627\u0626\u0645 \u0632\u064a \u0631\u0633\u0627\u0644\u0629 \u0634\u0627\u062a + \u0637\u0641\u0648 \u062e\u0641\u064a\u0641 \u0628\u0639\u062f\u0647\u0627 */\n@keyframes vhBubIn{0%{opacity:0;transform:translateY(18px) scale(.94)}55%{opacity:1}100%{opacity:1;transform:none}}\n@keyframes vhBubInD{0%{opacity:0;transform:translateY(-18px) scale(.94)}55%{opacity:1}100%{opacity:1;transform:none}}\n@keyframes vhBubBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}\n.ai-bub.is-on{animation:vhBubIn .34s cubic-bezier(.2,.9,.25,1) both, vhBubBob 4.4s ease-in-out .42s infinite}\n.ai-bub.vh-tail-t.is-on{animation-name:vhBubInD,vhBubBob}\n@media (prefers-reduced-motion:reduce){\n  .ai-bub.is-on{animation:none!important}\n}\n";
+    document.head.appendChild(st);
+  }
+
   function buildAIFab() {
     if (document.querySelector('.ai-fab')) return;
+    vhMascotCSS();
+    vhMascotCSS2();
     const b = document.createElement('button');
     b.className = 'ai-fab';
     b.type = 'button';
     b.title = 'مساعد الموقع — اسحبني من مكاني';
     b.setAttribute('aria-label', 'مساعد الموقع — ضغطة تفتح الفقاعة، وضغطة مطوّلة تفتح المساعد الكامل');
     b.setAttribute('aria-haspopup', 'dialog');
-    b.innerHTML = '<img src="' + AI_AV_MID + '" width="56" height="56" alt="" decoding="async" draggable="false">';
+    b.innerHTML = VH_MASCOT.art('mini', 'fab');
     document.body.appendChild(b);
     fabEl = b;
 
@@ -6328,25 +7635,58 @@ body.sx-focus-on{overflow:hidden}
   function vhFullscreenEl() {
     return document.fullscreenElement || document.webkitFullscreenElement || null;
   }
+  /* ستايل سويتش العرض — بيتحقن مرة واحدة */
+  function ensureRotCSS() {
+    if (document.getElementById('vhRotCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'vhRotCSS';
+    st.textContent = [
+      '.vh-rot-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}',
+      '.vh-switch{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border-radius:999px;',
+      'border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:var(--text);',
+      'font:800 12.5px/1 Cairo,system-ui,Tahoma,sans-serif;cursor:pointer}',
+      '.vh-switch i{width:34px;height:18px;border-radius:999px;background:rgba(255,255,255,.16);position:relative;transition:background .16s}',
+      '.vh-switch i::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .16s}',
+      '.vh-switch.on{background:rgba(139,92,246,.26);border-color:rgba(167,139,250,.6)}',
+      '.vh-switch.on i{background:#8b5cf6}',
+      '.vh-switch.on i::after{transform:translateX(-16px)}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
   function bindRotateControl(scope) {
-    const btn = scope.querySelector('[data-rotate]');
+    const sw = scope.querySelector('[data-rot-toggle]');
+    const fsBtn = scope.querySelector('[data-rot-fs]');
     const st = scope.querySelector('[data-rotstatus]');
-    if (!btn) return;
-    const O = window.VHOrientation;
+    if (!sw) return;
+    ensureRotCSS();
+    const L = window.VHLandscape;
     const sync = () => {
-      const on = O ? (O.isLocked ? O.isLocked() : O.isOn()) : !!vhFullscreenEl();
-      btn.textContent = on ? 'ارجع للوضع العادي' : 'افتح بالعرض (ملء الشاشة)';
+      const on = L ? L.isOn() : false;
+      sw.classList.toggle('on', on);
+      sw.setAttribute('aria-checked', on ? 'true' : 'false');
+      if (fsBtn) fsBtn.textContent = (L ? L.isFullscreen() : !!vhFullscreenEl()) ? 'اخرج من ملء الشاشة' : 'ملء الشاشة';
     };
     sync();
-    btn.addEventListener('click', () => {
-      if (O) { O.toggle(); sync(); return; }
-      if (st) st.textContent = 'متحكّم وضع العرض مش متحمّل في الصفحة دي.';
+    sw.addEventListener('click', () => {
+      if (!L) { if (st) st.textContent = 'إعداد العرض مش متحمّل في الصفحة دي.'; return; }
+      const on = L.toggle();
+      if (st) st.textContent = on
+        ? 'اتحفظ — الصفحة بقت بالعرض، وده هيطبق على كل صفحات الموقع.'
+        : 'اتحفظ — رجعنا للوضع الطولي.';
+      sync();
+    });
+    if (fsBtn) fsBtn.addEventListener('click', () => {
+      if (!L) { if (st) st.textContent = 'ملء الشاشة مش متاح في الصفحة دي.'; return; }
+      if (L.isFullscreen()) { L.exitFullscreen().then(sync, sync); return; }
+      L.fullscreen().then(sync, () => { if (st) st.textContent = 'المتصفح رفض ملء الشاشة — جرّب تاني.'; });
     });
     if (!window.__vhRotBound) {
       window.__vhRotBound = true;
       document.addEventListener('fullscreenchange', sync);
       document.addEventListener('webkitfullscreenchange', sync);
     }
+    if (L && L.onChange) L.onChange(sync);
   }
 
   function openAISettings() {
@@ -6362,8 +7702,11 @@ body.sx-focus-on{overflow:hidden}
         </div>
         <div class="vh-rot">
           <b>وضع العرض</b>
-          <p class="ai-hint" style="margin:6px 0 8px">الموقع شغال بالطول زي ما هو. لو عايز تشوفه بالعرض: الزرار ده بيفتحه ملء الشاشة وبيحاول يلفّه بالعرض على أندرويد كروم. المتصفحات اللي مش بتسمح بقفل الاتجاه، لفّ الموبايل بإيدك.</p>
-          <button class="btn ghost" type="button" data-rotate>افتح بالعرض (ملء الشاشة)</button>
+          <p class="ai-hint" style="margin:6px 0 8px">الموقع شغال بالطول زي ما هو. شغّل «العرض بالعرض» لو عايزه مقلوب — الإعداد بيتحفظ على جهازك وبيتطبّق على كل صفحات الموقع، ومفيش زرار عايم في الصفحات.</p>
+          <div class="vh-rot-row">
+            <button class="vh-switch" type="button" role="switch" aria-checked="false" data-rot-toggle><i aria-hidden="true"></i><span>العرض بالعرض</span></button>
+            <button class="btn ghost" type="button" data-rot-fs style="padding:6px 12px">ملء الشاشة</button>
+          </div>
           <p class="ai-hint" data-rotstatus style="margin:8px 0 0"></p>
         </div>
         <p class="ai-hint"><b>إزاي تجيب المفتاح — ٣ خطوات:</b></p>
@@ -6786,7 +8129,26 @@ body.sx-focus-on{overflow:hidden}
     const o = document.getElementById('accOut');
     if (o) o.addEventListener('click', () => A.signOut());
     const r = document.getElementById('accReset');
-    if (r) r.addEventListener('click', () => { accConfirmReset = true; renderAccount(); });
+    if (r) r.addEventListener('click', () => {
+      /* الكومبوننت الجديد: سحب للتأكيد. لو مش متحمّل، بنرجع للتأكيد القديم. */
+      if (window.VHSliderConfirm) {
+        window.VHSliderConfirm.open({
+          title: 'رستر التطبيق',
+          sub: 'ده بيمسح تقدمك وملاحظاتك ومفضلتك وخطتك، على الجهاز وفي حسابك، ويرجّعك من الأول. الحساب نفسه بيفضل.',
+          action: 'ارستر التطبيق',
+          approved: 'رستر التطبيق — مسح التقدم والملاحظات والمفضلة والخطة',
+          tone: 'danger',
+          details: [
+            { k: 'هيتمسح', v: 'التقدم · الملاحظات · المفضلة · الخطة · التحديات' },
+            { k: 'هيفضل', v: 'حسابك وإيميلك وصورة الحساب' }
+          ],
+          onComplete: () => { accConfirmReset = false; A.resetApp(); }
+        });
+        return;
+      }
+      accConfirmReset = true;
+      renderAccount();
+    });
     const no = document.getElementById('accResetNo');
     if (no) no.addEventListener('click', () => { accConfirmReset = false; renderAccount(); });
     const yes = document.getElementById('accResetYes');
@@ -6890,7 +8252,11 @@ body.sx-focus-on{overflow:hidden}
         app.innerHTML = accFormHTML(st);
         bindAccForm();
       }
-      else { app.innerHTML = accProfileHTML(st); bindAccProfile(); }
+      else {
+        app.innerHTML = accProfileHTML(st);
+        bindAccProfile();
+        mountCertsCard();
+      }
       if (keepFocus) {
         const el = document.getElementById('accNameEdit');
         if (el) {
@@ -6901,6 +8267,18 @@ body.sx-focus-on{overflow:hidden}
     };
     accOff = A.onChange(draw);
     draw();
+  }
+
+  /* شهاداتي ومشاريعي: كارت تحت بروفايل الحساب. البناء كله في
+     js/cert-record.js (نفس الموديول اللي بيشتغل في صفحة /verify)،
+     فالسجل والتقييم بيتقروا من نفس المصدر: /api/record. */
+  function mountCertsCard() {
+    if (!window.VHRecord || !app) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'wrap';
+    wrap.id = 'accCerts';
+    app.appendChild(wrap);
+    try { window.VHRecord.mountMine(wrap); } catch (e) {}
   }
 
   /* ---------- منيو «المزيد» في الشريط ----------
@@ -7357,6 +8735,11 @@ body.sx-focus-on{overflow:hidden}
           </p>
         </section>
 
+        <div class="plan-acts">
+          <button class="btn ghost" type="button" id="planIcs">صدّر .ics للتقويم</button>
+          <button class="btn ghost" type="button" id="planShare">لينك الخطة</button>
+        </div>
+
         <div class="plan-weeks">
           ${weeks.map((w, wi) => `
             <section class="plan-week">
@@ -7438,6 +8821,11 @@ body.sx-focus-on{overflow:hidden}
       save(K_PLAN, null);
       renderPlan();
     });
+
+    const icsBtn = document.getElementById('planIcs');
+    if (icsBtn) icsBtn.addEventListener('click', () => exportPlanIcs(plan));
+    const shareBtn = document.getElementById('planShare');
+    if (shareBtn) shareBtn.addEventListener('click', () => showPlanLink(planShareUrl(plan)));
 
     document.querySelectorAll('[data-plan-step]').forEach(inp => {
       inp.addEventListener('change', () => {
@@ -7658,6 +9046,10 @@ body.sx-focus-on{overflow:hidden}
           ]
         };
       }
+    } else if (parts[0] === 'skill') {
+      title = 'المهارات — ' + SITE_NAME;
+      desc = 'كل مهارة في VoltHub: المجالات اللي بتتعلّم فيها، مكانها في كل مسار، وأقصر طريق ليها.';
+      ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
     } else if (parts[0] === 'c' && parts[1]) {
       const cat = CATEGORIES.filter(c => c.id === parts[1])[0];
       if (cat) {
@@ -7725,8 +9117,8 @@ body.sx-focus-on{overflow:hidden}
       title = 'ميمز المبرمجين — ' + SITE_NAME;
       desc = 'سبع ميمز من عالم البرمجة بتعليق عربي، والصورة الكاملة بضغطة.';
     } else if (parts[0] === 'quickrefs') {
-      title = 'مراجع سريعة: اختصارات ويندوز ومفاتيح BIOS — ' + SITE_NAME;
-      desc = 'جداول مرجعية قابلة للبحث والنسخ: ٥٠ اختصار ويندوز، ومفاتيح Boot Menu و BIOS لكل براند.';
+      title = 'مراجع سريعة: ويندوز وأوفيس وأوامر Run وBIOS واللهجات — ' + SITE_NAME;
+      desc = 'جداول مرجعية قابلة للبحث والنسخ: اختصارات ويندوز وExcel، وأوامر Run، ومفاتيح Boot Menu و BIOS/UEFI لكل براند، وبيانات الموبايل (IMEI وMAC)، وكلمات اللهجات العربية جنب بعضها.';
       ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
     } else if (parts[0] === 'ref') {
       title = 'مرجع الأمراض والأدوية — ' + SITE_NAME;
@@ -8183,8 +9575,9 @@ body.sx-focus-on{overflow:hidden}
         <section class="field-head">
           <a class="back" href="#/">→ كل المجالات</a>
           <h1 class="fh-title">المفضلة</h1>
-          <p class="fh-sub">كل أداة أو مسار حفظته، محفوظ على جهازك.</p>
+          <p class="fh-sub">المجالات اللي بتتابعها فوق، وكل أداة أو مسار حفظته تحت — كله محفوظ على جهازك.</p>
         </section>
+        ${followSectionHTML()}
         <div class="sec-head">
           <h2>${rows.length ? rows.length + ' عنصر محفوظ' : 'لسه مفيش حاجة محفوظة'}</h2>
           <p>${rows.length ? 'تقدر تشيل أي عنصر من هنا في أي وقت.' : 'دوس ☆ احفظ على أي أداة أو مسار وهتلاقيه هنا.'}</p>
@@ -8200,6 +9593,39 @@ body.sx-focus-on{overflow:hidden}
       toast('اتشال من المفضلة');
       renderFavorites();
     }));
+
+    app.querySelectorAll('[data-unfollow]').forEach(b => b.addEventListener('click', () => {
+      const id = b.getAttribute('data-unfollow');
+      unfollowField(id);
+      toast('اتلغت المتابعة');
+      renderFavorites();
+    }));
+
+    const nb = document.getElementById('fvNotifyBtn');
+    if (nb) nb.addEventListener('click', () => {
+      /* إذن الإشعارات بيتطلب بضغطة صريحة بس — مفيش سؤال من نفسه */
+      if (followNotifyOn()) { setFollowNotify(false); renderFavorites(); return; }
+      if (typeof Notification === 'undefined') return;
+      if (Notification.permission === 'granted') { setFollowNotify(true); renderFavorites(); return; }
+      if (Notification.permission === 'denied') { toast('الإشعارات مرفوضة من إعدادات المتصفح'); return; }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') { setFollowNotify(true); toast('الإشعارات اتفعّلت'); }
+        else toast('من غير إذن الإشعارات — «جديد» هيبان هنا بس');
+        renderFavorites();
+      }).catch(() => toast('المتصفح مش قادر يطلب الإذن'));
+    });
+
+    /* «جديد» بيتشال أول ما تسيب الصفحة، مش وهي مفتوحة — عشان تشوف اللي اتغير */
+    if (followPendingCount()) {
+      const clearOnce = () => { clearFollowChanges(); window.removeEventListener('hashchange', clearOnce); };
+      window.addEventListener('hashchange', clearOnce);
+      if (!followToastShown) {
+        followToastShown = true;
+        toast('فيه جديد في ' + arDigits(followPendingCount()) + ' مجال بتتابعه');
+      }
+      maybeNotifyFollows();
+    }
+    updateFollowBadge();
   }
 
   function chalSteps(f) { return allSteps(f).slice(0, 7); }
@@ -8475,139 +9901,422 @@ body.sx-focus-on{overflow:hidden}
 
   /* ---------- الراوتر ---------- */
 
+  /* ---------- المراجع السريعة ---------- */
+  /* مجموعات الصفحة: كل كارت بيدخل مجموعته بالـ id، وأي كارت جديد مش متسجل هنا
+     بينزل في مجموعة «مراجع تانية» عشان ما يختفيش. */
+  const QR_GROUPS = [
+    { id: 'win', title: 'ويندوز', sub: 'اختصارات النظام الأساسية، وتقييم أداء ويندوز',
+      ids: ['windows-shortcuts', 'win-winsat'] },
+    { id: 'office', title: 'أوفيس', sub: 'اختصارات Excel: التحرير والتنقل والتحديد والتنسيق',
+      ids: ['excel-edit', 'excel-move', 'excel-select', 'excel-format'] },
+    { id: 'bios', title: 'أوامر وBIOS', sub: 'أوامر Run، ومفاتيح Boot Menu و BIOS/UEFI، وبيانات الموبايل',
+      ids: ['run-commands', 'boot-bios-keys', 'phone-ids'] },
+    { id: 'shell', title: 'طرفية', sub: 'المهمة الواحدة بأمر CMD وPowerShell ولينكس', ids: ['shell-commands'] },
+    { id: 'dialect', title: 'لهجات', sub: 'الكلمة الواحدة بكل لهجة، جنب بعضها',
+      ids: ['dialects-how-to', 'dialects-now', 'dialects-why', 'dialects-where', 'dialects-how',
+            'dialects-from-where', 'dialects-who'] }
+  ];
+  const QR_WIDE_MIN = 20; /* الكروت اللي عندها ٢٠ صف أو أكتر بتاخد عرض كامل لوحدها */
+  const QR_INTRO = 'جداول مرجعية تفتحها وقت الحاجة: اختصارات ويندوز، واختصارات Excel، وأوامر Run، ومفاتيح Boot Menu و BIOS/UEFI لكل براند، وبيانات الموبايل (IMEI وMAC والشهادات)، وكلمات اللهجات العربية جنب بعضها. نص حقيقي — ابحث فيه، وانسخ منه.';
+
+  function qrGroups(refs) {
+    const byId = {};
+    refs.forEach(r => { byId[r.id] = r; });
+    const used = {};
+    const out = [];
+    QR_GROUPS.forEach(g => {
+      const items = g.ids.map(id => byId[id]).filter(Boolean);
+      items.forEach(r => { used[r.id] = true; });
+      if (items.length) out.push({ id: g.id, title: g.title, sub: g.sub, items });
+    });
+    const rest = refs.filter(r => !used[r.id]);
+    if (rest.length) out.push({ id: 'more', title: 'مراجع تانية', sub: 'مراجع إضافية لسه ما اتقسمتش على المجموعات', items: rest });
+    return out;
+  }
+
   function ensureQuickCSS() {
     if (document.getElementById('quickCSS')) return;
     const st = document.createElement('style');
     st.id = 'quickCSS';
     st.textContent = [
       '.qr-wrap{padding-bottom:40px}',
-      '.qr-hero{position:relative;border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px;margin:10px 0 18px;overflow:hidden;background:radial-gradient(120% 140% at 85% -20%,rgba(0,212,232,.16),rgba(0,212,232,0) 60%),linear-gradient(180deg,rgba(10,17,22,.96),rgba(7,11,14,.96))}',
-      '.qr-hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(120% 100% at 70% 0%,#000,transparent 70%);pointer-events:none}',
+      '.qr-hero{position:relative;border:1px solid var(--line);border-radius:22px;padding:24px 22px 20px;margin:10px 0 4px;overflow:hidden;background:radial-gradient(120% 140% at 85% -20%,rgba(0,212,232,.16),rgba(0,212,232,0) 60%),linear-gradient(180deg,rgba(10,17,22,.94),rgba(7,11,14,.94))}',
+      '.qr-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(120% 100% at 70% 0%,#000,transparent 70%);mask-image:radial-gradient(120% 100% at 70% 0%,#000,transparent 70%)}',
       '.qr-title{position:relative;margin:6px 0 8px;font-size:clamp(1.6rem,4.4vw,2.3rem);font-weight:900;letter-spacing:-.4px}',
       '.qr-title span{color:var(--accent)}',
-      '.qr-lede{position:relative;margin:0 0 14px;color:var(--muted);font-size:.92rem;line-height:1.95;max-width:70ch}',
-      '.qr-stats{position:relative;display:flex;gap:8px;flex-wrap:wrap}',
+      '.qr-lede{position:relative;margin:0 0 14px;color:var(--muted);font-size:.92rem;line-height:1.95;max-width:74ch}',
+      '.qr-stats{position:relative;display:flex;gap:8px;flex-wrap:wrap;align-items:center}',
       '.qr-pill{border:1px solid var(--line-strong);background:rgba(0,212,232,.06);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.8rem;display:inline-flex;gap:7px;align-items:center}',
       '.qr-pill b{color:var(--accent);font-family:var(--font-mono);font-size:.86rem}',
-      '.qr-searchwrap{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;background:rgba(7,11,14,.92);backdrop-filter:blur(10px);padding:10px 13px;margin:0 0 16px}',
+      '.qr-actions{display:inline-flex;gap:6px;margin-inline-start:auto}',
+      '.qr-hint{position:relative;margin:12px 0 0;font-size:.78rem;color:var(--muted-2);line-height:1.8}',
+      '.qr-hint b{color:var(--accent-2)}',
+      '.qr-sticky{position:sticky;top:var(--qr-top,64px);z-index:20;padding:10px 0 6px;margin:0 0 4px;background:linear-gradient(180deg,rgba(6,4,15,.97) 55%,rgba(6,4,15,.62) 100%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}',
+      '.qr-searchwrap{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;background:rgba(11,8,38,.92);padding:9px 12px}',
       '.qr-ico{color:var(--accent);font-size:1.05rem;line-height:1}',
-      '.qr-searchwrap input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:.92rem}',
+      '.qr-searchwrap input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:.95rem}',
       '.qr-searchwrap input::placeholder{color:var(--muted-2)}',
       '.qr-count{font-family:var(--font-mono);font-size:11px;color:var(--muted);white-space:nowrap}',
-      '.qr-card{border:1px solid var(--line);border-radius:18px;background:var(--panel);margin:0 0 18px;overflow:hidden}',
-      '.qr-chead{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:15px 16px 13px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(0,212,232,.07),rgba(0,212,232,0))}',
-      '.qr-badge{width:30px;height:30px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--font-mono);font-size:12.5px;font-weight:700;border:1px solid var(--line-strong)}',
-      '.qr-ctitle{margin:0;font-size:1rem;font-weight:800;line-height:1.5}',
-      '.qr-csub{margin:2px 0 0;font-size:.8rem;color:var(--muted);line-height:1.7}',
-      '.qr-cnum{margin-inline-start:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--accent);border:1px solid var(--line-strong);border-radius:6px;padding:2px 7px}',
+      '.qr-x{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:8px;width:26px;height:26px;line-height:1;cursor:pointer;font:inherit;display:none}',
+      '.qr-x.on{display:block}',
+      '.qr-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}',
+      '.qr-chip{font:inherit;font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}',
+      '.qr-chip:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}',
+      '.qr-chip b{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);margin-inline-start:7px}',
+      '.qr-chip.qr-all{color:var(--accent-2);border-color:rgba(167,139,250,.42);background:rgba(124,58,237,.14);font-weight:700}',
+      '.qr-chip.qr-all:hover{color:#fff;border-color:var(--accent-2)}',
+      '.qr-grp{margin:20px 0 4px;scroll-margin-top:150px}',
+      '.qr-grp.grphide{display:none}',
+      '.qr-ghead{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(124,58,237,.20),rgba(124,58,237,.05))}',
+      '.qr-gnum{width:34px;height:34px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--accent);background:rgba(0,212,232,.10);border:1px solid var(--line-strong)}',
+      '.qr-gtitles{min-width:0}',
+      '.qr-gtitle{margin:0;font-size:1.06rem;font-weight:900;line-height:1.4}',
+      '.qr-gsub{margin:1px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}',
+      '.qr-gcount{margin-inline-start:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--accent);border:1px solid var(--line-strong);border-radius:999px;padding:3px 9px;white-space:nowrap}',
+      '.qr-gcount b{color:var(--accent)}',
+      '.qr-gtoggle{font:inherit;font-size:12px;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:5px 11px;cursor:pointer}',
+      '.qr-gtoggle:hover{color:var(--accent);border-color:var(--accent)}',
+      '.qr-gbody{margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}',
+      '.qr-gbody .qr-card{margin:0}',
+      '.qr-gbody .qr-card.qr-wide{grid-column:1 / -1}',
+      '@media(max-width:820px){.qr-gbody{grid-template-columns:1fr}.qr-gbody .qr-card{margin:0 0 10px}}',
+      '.qr-card{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;margin:0 0 10px;transition:border-color .18s,background .18s}',
+      '.qr-card[open]{border-color:var(--line-strong);background:rgba(255,255,255,.062)}',
+      '.qr-sum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:13px 14px;min-height:56px}',
+      '.qr-sum::-webkit-details-marker{display:none}',
+      '.qr-badge{width:30px;height:30px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line-strong)}',
+      '.qr-titles{min-width:0;display:flex;flex-direction:column;gap:2px}',
+      '.qr-ctitle{font-weight:800;font-size:.97rem;line-height:1.5}',
+      '.qr-csub{font-size:.77rem;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+      '.qr-cnum{margin-inline-start:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--accent);border:1px solid var(--line-strong);border-radius:7px;padding:2px 7px;flex:0 0 auto}',
+      '.qr-chev{width:8px;height:8px;border-inline-start:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .2s;flex:0 0 auto;margin-inline-start:2px}',
+      '.qr-card[open] .qr-chev{transform:rotate(135deg);border-color:var(--accent)}',
+      '.qr-body{padding:0 14px 14px;border-top:1px solid var(--line);container-type:inline-size}',
+      '.qr-cmd{margin:12px 0 2px;padding:9px 12px;border-radius:10px;background:rgba(0,0,0,.38);border:1px solid var(--line);font-family:var(--font-mono);font-size:12.5px;color:#cfe9f2;overflow-x:auto}',
       '.qr-scroll{overflow-x:auto}',
-      '.qr-table{width:100%;border-collapse:collapse;min-width:520px}',
-      '.qr-table thead th{text-align:start;font-size:.74rem;letter-spacing:.04em;color:var(--muted);font-weight:700;padding:10px 14px;background:#0a1116;border-bottom:1px solid var(--line-strong)}',
-      '.qr-table td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.05);font-size:.87rem;color:var(--text);vertical-align:middle}',
-      '.qr-table tr:last-child td{border-bottom:0}',
-      '.qr-table tbody tr:hover td{background:rgba(0,212,232,.045)}',
+      '.qr-table{width:100%;border-collapse:collapse;margin-top:10px}',
+      '.qr-table.qr-two .qr-kc{width:30%}',
+      '.qr-table.qr-three .qr-c1{width:30%}',
+      '.qr-table.qr-three .qr-c2{width:35%}',
+      '.qr-table.qr-four .qr-c1{width:26%}',
+      '.qr-table.qr-four .qr-c2{width:24%}',
+      '.qr-table.qr-four .qr-c3{width:25%}',
+      '.qr-table.qr-four{table-layout:fixed;width:100%}',
+      '.qr-table.qr-four .qr-bl{font-weight:700;color:var(--text)}',
+      '.qr-table.qr-four .qr-k{white-space:normal;word-break:break-word;overflow-wrap:anywhere;max-width:100%;display:inline-block;text-align:start}',
+      '.qr-table thead th{text-align:start;font-size:.74rem;letter-spacing:.03em;color:var(--muted);font-weight:700;padding:9px 10px;background:rgba(0,0,0,.28);border-bottom:1px solid var(--line-strong)}',
+      '.qr-table td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.055);font-size:.86rem;line-height:1.8;vertical-align:top;overflow-wrap:anywhere}',
+      '.qr-table tbody tr:last-child td{border-bottom:0}',
+      '.qr-table tbody tr:hover td{background:rgba(0,212,232,.05)}',
       '.qr-table tr.hide{display:none}',
-      '.qr-k{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;padding:4px 9px;border-radius:8px;border:1px solid var(--line-strong);border-bottom-width:2px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:#dbe7f3;direction:ltr;unicode-bidi:isolate;cursor:pointer;white-space:nowrap}',
+      '.qr-k{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:11.5px;line-height:1.55;padding:3px 8px;border-radius:8px;border:1px solid var(--line-strong);border-bottom-width:2px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#dbe7f3;direction:ltr;unicode-bidi:isolate;cursor:pointer;white-space:nowrap}',
       '.qr-k:hover{border-color:var(--accent);color:var(--accent-2)}',
       '.qr-k.on{color:var(--ok);border-color:rgba(57,229,140,.55)}',
-      '.qr-brand{display:flex;align-items:center;gap:9px;font-weight:800}',
+      '.qr-brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:.9rem}',
       '.qr-brand i{width:24px;height:24px;flex:0 0 auto;border-radius:7px;display:grid;place-items:center;background:rgba(0,212,232,.10);color:var(--accent);font-style:normal;font-family:var(--font-mono);font-size:11px;border:1px solid var(--line)}',
-      '.qr-empty{padding:16px;color:var(--muted);font-size:.86rem;text-align:center}',
-      '.qr-foot{margin:4px 0 0;color:var(--muted);font-size:.8rem;line-height:1.9}',
+      '.qr-nores{margin:12px 0 0;padding:12px;text-align:center;color:var(--muted);font-size:.84rem;border:1px dashed var(--line);border-radius:10px}',
+      '.qr-noresults{margin:22px 0 0;padding:22px 16px;text-align:center;color:var(--muted);font-size:.9rem;border:1px dashed var(--line-strong);border-radius:16px;background:rgba(255,255,255,.03)}',
+      '.qr-noresults b{color:var(--accent)}',
+      '.qr-poster{margin:14px 0 0;padding:0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden;background:rgba(128,128,128,.05)}',
+      '.qr-poster img{display:block;width:100%;height:auto}',
+      '.qr-poster figcaption{padding:8px 12px;font-size:.78rem;color:var(--muted);line-height:1.6}',
+      '.qr-foot{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;line-height:1.9}',
       '.qr-foot a{color:var(--accent-2)}',
-      '@media(max-width:560px){.qr-table td,.qr-table thead th{padding:8px 10px}}'
+      '@container (max-width:540px){',
+      '.qr-k{white-space:normal;word-break:break-word;overflow-wrap:anywhere;display:inline-block;text-align:start;max-width:100%}',
+      '.qr-table.qr-three colgroup{display:none}',
+      '.qr-table.qr-three thead{display:none}',
+      '.qr-table.qr-three,.qr-table.qr-three tbody,.qr-table.qr-three tr,.qr-table.qr-three td{display:block;width:100%}',
+      '.qr-table.qr-three tr{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}',
+      '.qr-table.qr-three tr:last-child{border-bottom:0}',
+      '.qr-table.qr-three td{border:0;padding:2px 0}',
+      '.qr-table.qr-three td[data-label]::before{content:attr(data-label) " · ";color:var(--muted);font-size:10.5px;font-family:var(--font-mono)}',
+      '.qr-table.qr-three td.qr-bl{margin-bottom:3px}',
+      '.qr-table.qr-four colgroup{display:none}',
+      '.qr-table.qr-four thead{display:none}',
+      '.qr-table.qr-four,.qr-table.qr-four tbody,.qr-table.qr-four tr,.qr-table.qr-four td{display:block;width:100%}',
+      '.qr-table.qr-four tr{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}',
+      '.qr-table.qr-four tr:last-child{border-bottom:0}',
+      '.qr-table.qr-four td{border:0;padding:2px 0}',
+      '.qr-table.qr-four td[data-label]::before{content:attr(data-label) " · ";color:var(--muted);font-size:10.5px;font-family:var(--font-mono)}',
+      '.qr-table.qr-four td.qr-bl{margin-bottom:3px}',
+      '}',
+      '@container (max-width:430px){',
+      '.qr-table{table-layout:fixed;width:100%}',
+      '.qr-table.qr-two .qr-kc{width:38%}',
+      '.qr-k{font-size:11px}',
+      '.qr-brand{font-size:.84rem}',
+      '}',
+      '@media(max-width:560px){',
+      '.qr-hero{padding:18px 16px 16px;border-radius:18px}',
+      '.qr-lede{font-size:.87rem;line-height:1.9}',
+      '.qr-pill{font-size:.74rem;padding:5px 11px}',
+      '.qr-actions{margin-inline-start:0}',
+      '.qr-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;-webkit-mask-image:linear-gradient(to left,#000 92%,transparent);mask-image:linear-gradient(to left,#000 92%,transparent)}',
+      '.qr-chips::-webkit-scrollbar{display:none}',
+      '.qr-chip{font-size:11.5px;padding:5px 10px;flex:0 0 auto}',
+      '.qr-ghead{padding:10px 11px;gap:9px}',
+      '.qr-gtitle{font-size:1rem}',
+      '.qr-gcount{font-size:10px}',
+      '.qr-sum{padding:11px 11px;gap:9px}',
+      '.qr-ctitle{font-size:.92rem}',
+      '.qr-body{padding:0 11px 11px}',
+      '.qr-table thead th,.qr-table td{padding:7px 7px}',
+      '.qr-table td{font-size:.82rem}',
+      '}',
+      '@media(prefers-reduced-motion:reduce){.qr-card,.qr-chev{transition:none!important}}'
     ].join('\n');
     document.head.appendChild(st);
   }
 
   function qrKeyChip(txt) {
-    return `<span class="qr-k" data-copy="${esc(txt)}" role="button" tabindex="0" title="دوس للنسخ">${esc(txt)}</span>`;
+    return '<span class="qr-k" data-copy="' + esc(txt) + '" role="button" tabindex="0" title="دوس للنسخ">' + esc(txt) + '</span>';
   }
 
   function renderQuickRefs() {
     ensureQuickCSS();
     const q = D.quickRefs;
-    if (!q) { app.innerHTML = '<div class="wrap"><div class="empty">القسم ده لسه مش موجود.</div></div>'; return; }
-    const total = q.refs.reduce((a, r) => a + r.rows.length, 0);
-    const cards = q.refs.map((r, ri) => {
-      const head = `<div class="qr-chead"><span class="qr-badge">${ri + 1}</span>
-        <div><h2 class="qr-ctitle">${esc(r.title)}</h2><p class="qr-csub">${esc(r.sub || '')}</p></div>
-        <span class="qr-cnum">${r.rows.length}</span></div>
-        ${r.cmd ? `<div class="qr-cmd" dir="ltr" style="margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;overflow:auto"><code style="color:inherit;background:none">${esc(r.cmd)}</code></div>` : ''}`;
-      let rows;
-      if (r.kind === 'brands') {
-        rows = r.rows.map(row => `<tr data-q="${esc((row.join(' ') + ' ' + row[0]).toLowerCase())}">
-          <td><span class="qr-brand"><i>${esc(row[0].slice(0, 1))}</i>${esc(row[0])}</span></td>
-          <td>${qrKeyChip(row[1])}</td>
-          <td>${qrKeyChip(row[2])}</td></tr>`).join('');
-      } else {
-        rows = r.rows.map(row => `<tr data-q="${esc((row[0] + ' ' + row[1]).toLowerCase())}">
-          <td>${qrKeyChip(row[0])}</td><td>${esc(row[1])}</td></tr>`).join('');
-      }
-      return `<section class="qr-card" data-card="${esc(r.id)}">${head}
-        <div class="qr-scroll"><table class="qr-table">
-          <thead><tr>${r.cols.map((c, i) => `<th${i === 0 ? ' style="width:34%"' : ''}>${esc(c)}</th>`).join('')}</tr></thead>
-          <tbody>${rows}</tbody>
-        </table></div>
-        <div class="qr-empty" hidden>مفيش صف مطابق للبحث في الجدول ده.</div>
-        ${r.poster ? `<figure class="qr-poster" style="margin:14px 0 0;padding:0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden;background:rgba(128,128,128,.05)">
-          <img src="${esc(r.poster.src)}" alt="${esc(r.poster.alt || '')}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
-          ${r.poster.caption ? `<figcaption style="padding:8px 12px;font-size:.78rem;opacity:.72;line-height:1.6">${esc(r.poster.caption)}</figcaption>` : ''}
-        </figure>` : ''}
-      </section>`;
+    if (!q || !Array.isArray(q.refs) || !q.refs.length) {
+      app.innerHTML = '<div class="wrap"><div class="empty">القسم ده لسه مش موجود.</div></div>';
+      return;
+    }
+    const refs = q.refs;
+    const groups = qrGroups(refs);
+    const total = refs.reduce((a, r) => a + (r.rows || []).length, 0);
+    let seq = 0;
+
+    const cardHtml = (r, wide) => {
+      seq += 1;
+      const cols = r.cols || [];
+      const rowsArr = r.rows || [];
+      const three = cols.length >= 3;
+      const four = cols.length >= 4;   /* جدول المقارنة: المهمة · CMD · PowerShell · Linux */
+      const colgroup = four
+        ? '<colgroup><col class="qr-c1"><col class="qr-c2"><col class="qr-c3"><col class="qr-c4"></colgroup>'
+        : (three
+          ? '<colgroup><col class="qr-c1"><col class="qr-c2"><col></colgroup>'
+          : '<colgroup><col class="qr-kc"><col></colgroup>');
+      const rows = rowsArr.map((row) => {
+        const qs = esc(row.join(' ').toLowerCase());
+        let cells;
+        if (four) {
+          /* عمود المهمة نص عادي، والأوامر التلاتة بتبقى شرائح قابلة للنسخ */
+          cells = '<td class="qr-bl">' + esc(row[0]) + '</td>' +
+            row.slice(1).map((cell, i) => {
+              const c = String(cell == null ? '' : cell);
+              return '<td data-label="' + esc(cols[i + 1] || '') + '">' + (c === '—' ? '<span class="qr-dash">—</span>' : qrKeyChip(c)) + '</td>';
+            }).join('');
+        } else if (three) {
+          cells = '<td class="qr-bl"><span class="qr-brand"><i>' + esc(String(row[0]).slice(0, 1)) + '</i>' + esc(row[0]) + '</span></td>' +
+            row.slice(1).map((cell, i) => '<td data-label="' + esc(cols[i + 1] || '') + '">' + qrKeyChip(cell) + '</td>').join('');
+        } else {
+          cells = '<td>' + qrKeyChip(row[0]) + '</td><td>' + esc(row[1]) + '</td>';
+        }
+        return '<tr data-q="' + qs + '">' + cells + '</tr>';
+      }).join('');
+      return '<details class="qr-card' + (wide ? ' qr-wide' : '') + '" id="qrc-' + esc(r.id) + '" data-rows="' + rowsArr.length + '">' +
+        '<summary class="qr-sum">' +
+          '<span class="qr-badge">' + String(seq).padStart(2, '0') + '</span>' +
+          '<span class="qr-titles"><span class="qr-ctitle">' + esc(r.title) + '</span>' +
+            '<span class="qr-csub">' + esc(r.sub || '') + '</span></span>' +
+          '<span class="qr-cnum">' + rowsArr.length + '</span>' +
+          '<span class="qr-chev" aria-hidden="true"></span>' +
+        '</summary>' +
+        '<div class="qr-body">' +
+          (r.cmd ? '<div class="qr-cmd" dir="ltr"><code>' + esc(r.cmd) + '</code></div>' : '') +
+          '<div class="qr-scroll"><table class="qr-table ' + (four ? 'qr-four' : (three ? 'qr-three' : 'qr-two')) + '">' + colgroup +
+            '<thead><tr>' + cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead>' +
+            '<tbody>' + rows + '</tbody></table></div>' +
+          '<p class="qr-nores" hidden>مفيش صف مطابق للبحث في الجدول ده.</p>' +
+          (r.poster ? '<figure class="qr-poster"><img src="' + esc(r.poster.src) + '" alt="' + esc(r.poster.alt || '') + '" loading="lazy" decoding="async">' +
+            (r.poster.caption ? '<figcaption>' + esc(r.poster.caption) + '</figcaption>' : '') + '</figure>' : '') +
+        '</div></details>';
+    };
+
+    /* امتحان مجال «اللهجات»: المجال ده كارت مرجعي بيفتح الجداول مباشرة (go: '#/quickrefs')،
+       فمفيش له صفحة مجال — يعني مكان كارت الاختبار هنا، جوه مجموعة اللهجات نفسها. */
+    const qrFieldExam = () => {
+      const ex = window.VOLTHUB_EXAMS;
+      if (!ex || !ex.hasField || !ex.hasField('dialects')) return '';
+      return '<div class="xh-slot" data-xslot="dialects:f" style="grid-column:1/-1;margin-top:14px">' +
+        ex.fieldHTML('dialects') + '</div>';
+    };
+
+    const groupsHtml = groups.map((g, gi) => {
+      const gRows = g.items.reduce((a, r) => a + (r.rows || []).length, 0);
+      const shorts = g.items.filter(r => (r.rows || []).length < QR_WIDE_MIN);
+      /* لو الكروت القصيرة عددها فردي، الأخير بياخد عرض كامل عشان ما يفضلش فراغ في الشبكة */
+      const stretch = shorts.length % 2 === 1 ? shorts[shorts.length - 1].id : null;
+      return '<section class="qr-grp" id="qr-g-' + esc(g.id) + '" data-group="' + esc(g.id) + '">' +
+        '<div class="qr-ghead">' +
+          '<span class="qr-gnum">' + String(gi + 1).padStart(2, '0') + '</span>' +
+          '<span class="qr-gtitles"><h2 class="qr-gtitle">' + esc(g.title) + '</h2>' +
+            '<p class="qr-gsub">' + esc(g.sub) + '</p></span>' +
+          '<span class="qr-gcount"><b>' + g.items.length + '</b> كارت · <b>' + gRows + '</b> صف</span>' +
+          '<button class="qr-gtoggle" type="button" data-group-toggle="' + esc(g.id) + '">افتح المجموعة</button>' +
+        '</div>' +
+        '<div class="qr-gbody">' + g.items.map((r) => {
+          const isWide = (r.rows || []).length >= QR_WIDE_MIN || r.id === stretch;
+          return cardHtml(r, isWide);
+        }).join('') + (g.id === 'dialect' ? qrFieldExam() : '') + '</div>' +
+      '</section>';
     }).join('');
 
-    app.innerHTML = `<div class="wrap qr-wrap">
-      <a class="back" href="#/">→ الرئيسية</a>
-      <section class="qr-hero">
-        <p class="eyebrow">VoltHub · ${esc(q.section)}</p>
-        <h1 class="qr-title">مراجع <span>سريعة</span></h1>
-        <p class="qr-lede">${esc(q.intro)}</p>
-        <div class="qr-stats">
-          <span class="qr-pill"><b dir="ltr">${q.refs.length}</b> مراجع</span>
-          <span class="qr-pill"><b dir="ltr">${total}</b> صف</span>
-          <span class="qr-pill">نص حقيقي · قابل للبحث والنسخ</span>
-        </div>
-      </section>
-      <div class="qr-searchwrap">
-        <span class="qr-ico" aria-hidden="true">⌕</span>
-        <input id="qrSearch" type="search" placeholder="ابحث: Ctrl، F12، Dell، تصوير، شاشة…" autocomplete="off" aria-label="بحث في المراجع السريعة">
-        <span class="qr-count" id="qrCount">${total} صف</span>
-      </div>
-      ${cards}
-      <p class="qr-foot">دوس على أي مفتاح في الجدول ينسخه. الجداول دي مرجع للتعلم والاستخدام الشخصي، ولو جهازك مختلف في المفتاح جرّب التاني قبل ما تفترض إنه مش شغال. · <a href="${esc(q.credit || 'https://www.instagram.com/3amourr_09')}" target="_blank" rel="noopener noreferrer">انستجرام</a></p>
-    </div>`;
+    const chips = groups.map(g =>
+      '<button class="qr-chip" type="button" data-jump="' + esc(g.id) + '">' + esc(g.title) + ' <b>' + g.items.length + '</b></button>'
+    ).join('');
 
-    const inp = document.getElementById('qrSearch');
-    const cnt = document.getElementById('qrCount');
+    app.innerHTML = '<div class="wrap qr-wrap">' +
+      '<a class="back" href="#/">→ الرئيسية</a>' +
+      '<section class="qr-hero">' +
+        '<p class="eyebrow">VoltHub · ' + esc(q.section || 'مراجع سريعة') + '</p>' +
+        '<h1 class="qr-title">مراجع <span>سريعة</span></h1>' +
+        '<p class="qr-lede">' + esc(QR_INTRO) + '</p>' +
+        '<div class="qr-stats">' +
+          '<span class="qr-pill"><b dir="ltr">' + groups.length + '</b> مجموعات</span>' +
+          '<span class="qr-pill"><b dir="ltr">' + refs.length + '</b> مرجع</span>' +
+          '<span class="qr-pill"><b dir="ltr">' + total + '</b> صف</span>' +
+          '<span class="qr-pill">نص حقيقي · قابل للبحث والنسخ</span>' +
+          '<span class="qr-actions">' +
+            '<button class="qr-chip qr-all" type="button" data-all="open">افتح الكل</button>' +
+            '<button class="qr-chip qr-all" type="button" data-all="close">اقفل الكل</button>' +
+          '</span>' +
+        '</div>' +
+        '<p class="qr-hint">طريقة الشغل: كل مجموعة ليها عنوانها، وكل كارت <b>بيتقفل ويتفتح</b> — افتح اللي محتاجه بس. الكروت جوه كل مجموعة في <b>شبكة عمودين</b> على الديسكتوب، والجداول الطويلة (<b>٢٠ صف أو أكتر</b>) بتاخد عرض كامل لوحدها. البحث فوق <b>ثابت</b> وبيفتح الكروت اللي فيها نتيجة.</p>' +
+      '</section>' +
+      '<div class="qr-sticky">' +
+        '<div class="qr-searchwrap">' +
+          '<span class="qr-ico" aria-hidden="true">⌕</span>' +
+          '<input id="qrSearch" type="text" role="searchbox" placeholder="ابحث: Ctrl، F12، Dell، IMEI، دلوقتي، شاشة…" autocomplete="off" aria-label="بحث في المراجع السريعة">' +
+          '<button class="qr-x" id="qrClear" type="button" aria-label="مسح البحث">✕</button>' +
+          '<span class="qr-count" id="qrCount">' + total + ' صف</span>' +
+        '</div>' +
+        '<div class="qr-chips">' + chips + '</div>' +
+      '</div>' +
+      groupsHtml +
+      '<p class="qr-noresults" id="qrNoRes" hidden></p>' +
+      '<p class="qr-foot">دوس على أي مفتاح في الجدول ينسخه. الجداول دي مرجع للتعلم والاستخدام الشخصي، ولو جهازك مختلف في المفتاح جرّب التاني قبل ما تفترض إنه مش شغال. · <a href="' + esc(q.credit || 'https://www.instagram.com/3amourr_09') + '" target="_blank" rel="noopener noreferrer">انستجرام</a></p>' +
+    '</div>';
+
+    /* ---- السلوك ---- */
+    const wrap = app.querySelector('.qr-wrap');
+    if (!wrap) return;
+    const nav = document.getElementById('vhNav');
+    if (nav) wrap.style.setProperty('--qr-top', Math.round(nav.getBoundingClientRect().height) + 'px');
+
+    const cards = Array.prototype.slice.call(wrap.querySelectorAll('.qr-card'));
+    const grps = Array.prototype.slice.call(wrap.querySelectorAll('.qr-grp'));
+    const gtoggles = Array.prototype.slice.call(wrap.querySelectorAll('[data-group-toggle]'));
+    const saved = new Map();
+    cards.forEach(c => saved.set(c, c.open));
+    const inp = wrap.querySelector('#qrSearch');
+    const cnt = wrap.querySelector('#qrCount');
+    const xb = wrap.querySelector('#qrClear');
+    const nores = wrap.querySelector('#qrNoRes');
+
+    const setOpen = (c, v) => { c.open = v; saved.set(c, v); };
+    const groupCards = (id) => Array.prototype.slice.call(wrap.querySelectorAll('#qr-g-' + id + ' .qr-card'));
+
+    const syncToggles = () => {
+      gtoggles.forEach(b => {
+        const cs = groupCards(b.dataset.groupToggle);
+        const allOpen = cs.length > 0 && cs.every(c => c.open);
+        b.textContent = allOpen ? 'اقفل المجموعة' : 'افتح المجموعة';
+      });
+    };
+
     const filter = () => {
       const v = (inp.value || '').trim().toLowerCase();
+      xb.classList.toggle('on', !!v);
       let shown = 0;
-      app.querySelectorAll('.qr-card').forEach(card => {
-        let c = 0;
-        card.querySelectorAll('tbody tr').forEach(tr => {
+      cards.forEach(c => {
+        let hits = 0;
+        c.querySelectorAll('tbody tr').forEach(tr => {
           const hit = !v || (tr.dataset.q || '').indexOf(v) >= 0;
           tr.classList.toggle('hide', !hit);
-          if (hit) c++;
+          if (hit) hits += 1;
         });
-        shown += c;
-        const em = card.querySelector('.qr-empty');
-        if (em) em.hidden = c !== 0;
+        shown += hits;
+        const em = c.querySelector('.qr-nores');
+        if (em) em.hidden = hits !== 0;
+        c.style.display = (v && hits === 0) ? 'none' : '';
+        c.open = v ? hits > 0 : saved.get(c);
       });
-      cnt.textContent = v ? `${shown} نتيجة` : `${total} صف`;
+      grps.forEach(g => {
+        const visible = Array.prototype.slice.call(g.querySelectorAll('.qr-card')).some(c => c.style.display !== 'none');
+        g.classList.toggle('grphide', !visible);
+      });
+      cnt.textContent = v ? (shown + ' نتيجة') : (total + ' صف');
+      if (nores) {
+        if (v && shown === 0) {
+          nores.innerHTML = 'مفيش صف مطابق لـ «<b>' + esc(v) + '</b>». جرّب كلمة تانية زي Ctrl أو F12 أو Dell أو IMEI.';
+          nores.hidden = false;
+        } else {
+          nores.hidden = true;
+        }
+      }
+      syncToggles();
     };
-    if (inp) inp.addEventListener('input', filter);
-    app.addEventListener('click', (e) => {
+
+    inp.addEventListener('input', filter);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Escape') { inp.value = ''; filter(); } });
+    xb.addEventListener('click', () => { inp.value = ''; filter(); inp.focus(); });
+
+    gtoggles.forEach(b => {
+      b.addEventListener('click', () => {
+        const cs = groupCards(b.dataset.groupToggle);
+        const allOpen = cs.length > 0 && cs.every(c => c.open);
+        cs.forEach(c => setOpen(c, !allOpen));
+        syncToggles();
+      });
+    });
+
+    cards.forEach(c => {
+      c.addEventListener('toggle', () => {
+        const searching = inp.value && inp.value.trim();
+        if (!searching) saved.set(c, c.open);
+        syncToggles();
+      });
+    });
+
+    wrap.addEventListener('click', (e) => {
+      const all = e.target.closest('[data-all]');
+      if (all) {
+        const open = all.dataset.all === 'open';
+        cards.forEach(c => setOpen(c, open));
+        syncToggles();
+        return;
+      }
+      const jump = e.target.closest('[data-jump]');
+      if (jump) {
+        const target = wrap.querySelector('#qr-g-' + jump.dataset.jump);
+        if (target) {
+          const off = (nav ? nav.offsetHeight : 0) + (wrap.querySelector('.qr-sticky') ? wrap.querySelector('.qr-sticky').offsetHeight : 0) + 16;
+          window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - off), behavior: 'smooth' });
+        }
+        return;
+      }
       const k = e.target.closest('.qr-k');
       if (!k) return;
       const txt = k.dataset.copy || k.textContent;
-      const done = () => { k.classList.add('on'); const t = k.textContent; k.textContent = 'تم النسخ'; setTimeout(() => { k.classList.remove('on'); k.textContent = t; }, 900); };
+      const done = () => {
+        k.classList.add('on');
+        const t = k.textContent;
+        k.textContent = 'تم النسخ';
+        setTimeout(() => { k.classList.remove('on'); k.textContent = t; }, 900);
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(done);
       else done();
     });
-    app.addEventListener('keydown', (e) => {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('qr-k')) { e.preventDefault(); e.target.click(); }
+
+    wrap.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('qr-k')) {
+        e.preventDefault();
+        e.target.click();
+      }
     });
+
+    syncToggles();
   }
 
   /* ---------- ميمز المبرمجين ---------- */
@@ -8676,14 +10385,713 @@ body.sx-focus-on{overflow:hidden}
     });
   }
 
+  /* ============================================================
+     دفعة ٢١ ديسمبر — المهمة اليومية · كبسولة الزمن · المقابلة الذكية
+     ------------------------------------------------------------
+     • المهمة اليومية: ٣ مهام صغيرة بتتصفّر مع نص الليل المحلي،
+       ولما تخلص التلاتة بيفتح «صندوق» بياخد XP. الحالة في
+       volthub.quest.v1 وXP في volthub.xp.v1 — الاتنين بيتزامنوا
+       مع الحساب زي باقي المفاتيح.
+     • كبسولة الزمن: رسالة من الزائر لنفسه، بتتقفل ٦ شهور وبتفتح
+       بعدها بس، وبتوريه تاريخ الكتابة واللي زاده من ساعتها.
+       محلية بس (volthub.capsule.v1) — مفيش سيرفر ومفيش مزامنة.
+     • المقابلة الذكية: مقابلة تجريبية على مجال خلّصه، بمفتاح
+       Gemini بتاع الزائر نفسه (نفس volthub.ai.settings.v1).
+       من غير مفتاح مفيش أي طلب بيتبعت.
+     ============================================================ */
+  const K_QUEST = 'volthub.quest.v1';
+  const K_XP = 'volthub.xp.v1';
+  const K_CAPSULE = 'volthub.capsule.v1';
+  const QUEST_XP = 50;
+  const CAPSULE_DAYS = 183;   /* ٦ شهور تقريبًا */
+
+  function dayKey(d) {
+    const x = d || new Date();
+    return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+  }
+  function msToMidnight() {
+    const n = new Date();
+    const t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 0, 0);
+    return t.getTime() - n.getTime();
+  }
+  function fmtLeft(ms) {
+    const h = Math.floor(ms / 3600000);
+    const m = Math.max(0, Math.round((ms % 3600000) / 60000));
+    return h > 0 ? (arDigits(h) + ' ساعة و' + arDigits(m) + ' دقيقة') : (arDigits(m) + ' دقيقة');
+  }
+
+  /* ---------- XP ---------- */
+  function xpState() {
+    const x = load(K_XP, { total: 0, days: {} });
+    const out = (x && typeof x === 'object') ? x : { total: 0, days: {} };
+    out.total = Math.max(0, +out.total || 0);
+    if (!out.days || typeof out.days !== 'object') out.days = {};
+    return out;
+  }
+  function xpAdd(n, why) {
+    const x = xpState();
+    x.total += n;
+    const d = dayKey();
+    x.days[d] = Math.max(0, (+x.days[d] || 0) + n);
+    const keys = Object.keys(x.days).sort();
+    while (keys.length > 120) delete x.days[keys.shift()];
+    save(K_XP, x);
+    return x;
+  }
+
+  /* ---------- حالة المهمة اليومية ---------- */
+  let quest = load(K_QUEST, { day: '', quiz: 0, chest: '' });
+  function questState() {
+    if (!quest || typeof quest !== 'object') quest = { day: '', quiz: 0, chest: '' };
+    const d = dayKey();
+    if (quest.day !== d) {
+      quest = { day: d, quiz: 0, chest: '' };
+      save(K_QUEST, quest);
+    }
+    quest.quiz = Math.max(0, +quest.quiz || 0);
+    quest.chest = typeof quest.chest === 'string' ? quest.chest : '';
+    return quest;
+  }
+  /* الخطوات المكتملة النهارده بتتقرا من نفس عدّاد النشاط (volthub.activity.v1)
+     اللي بيسجّل كل خطوة بتتعلم — مفيش عدّاد تاني بيتعمل. */
+  function questStepsToday() {
+    const t = ymd(new Date());
+    return Math.max(0, +(activity && activity[t]) || 0);
+  }
+  function questTasks() {
+    const q = questState();
+    const steps = questStepsToday();
+    let focus = 0;
+    try { focus = (typeof VHPomo !== 'undefined' && VHPomo.state) ? (+VHPomo.state().sessions || 0) : 0; } catch (e) { focus = 0; }
+    return [
+      { id: 'steps', label: 'خلّص خطوتين في أي مسار', got: Math.min(steps, 2), need: 2 },
+      { id: 'quiz', label: 'جاوب ٥ أسئلة في أي اختبار', got: Math.min(q.quiz, 5), need: 5 },
+      { id: 'focus', label: 'جلسة تركيز ٢٥ دقيقة', got: Math.min(focus, 1), need: 1 }
+    ];
+  }
+  function questDoneCount() {
+    return questTasks().filter(function (t) { return t.got >= t.need; }).length;
+  }
+  function questClaim() {
+    const q = questState();
+    if (q.chest === q.day) { toast('صندوق النهارده اتفتح خلاص'); return; }
+    if (questDoneCount() < 3) { toast('كمّل التلات مهام الأول'); return; }
+    q.chest = q.day;
+    save(K_QUEST, q);
+    xpAdd(QUEST_XP, 'quest');
+    toast('فتحت الصندوق: +' + arDigits(QUEST_XP) + ' XP ⚡');
+    questRefresh();
+  }
+  /* كل إجابة في أي اختبار = ضغطة على زرار «التالي» (بيبقى مقفول
+     لحد ما الزائر يختار إجابة)، فبنعدّها من هنا من غير ما نلمس exams.js */
+  document.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('[data-xh-next]') : null;
+    if (!b || b.disabled) return;
+    const q = questState();
+    if (q.quiz >= 5) return;
+    q.quiz += 1;
+    save(K_QUEST, q);
+    questRefresh();
+  });
+
+  function questCardHTML() {
+    const tasks = questTasks();
+    const done = tasks.filter(function (t) { return t.got >= t.need; }).length;
+    const q = questState();
+    const claimed = q.chest === q.day;
+    const rows = tasks.map(function (t) {
+      const ok = t.got >= t.need;
+      return '<li class="dq-task' + (ok ? ' ok' : '') + '">' +
+        '<span class="dq-tick" aria-hidden="true">' + (ok ? '✓' : '') + '</span>' +
+        '<span class="dq-lbl">' + esc(t.label) + '</span>' +
+        '<span class="dq-num" dir="ltr">' + arDigits(t.got) + '/' + arDigits(t.need) + '</span>' +
+        '</li>';
+    }).join('');
+    const chest = claimed
+      ? '<div class="dq-chest is-done"><b>صندوق النهارده اتفتح ✓</b><span>+' + arDigits(QUEST_XP) + ' XP — الصندوق الجديد بكرة</span></div>'
+      : '<button class="dq-chest" type="button" data-quest-claim' + (done === 3 ? '' : ' disabled') + '>' +
+        '<span class="dq-chest-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9.5" width="17" height="11" rx="2"/><path d="M2.5 9.5h19M12 9.5v11"/><path d="M12 9.5C10.6 6.2 8.7 5.1 7.2 5.7 5.6 6.4 6.3 9.5 12 9.5zM12 9.5c1.4-3.3 3.3-4.4 4.8-3.8 1.6.7.9 3.8-4.8 3.8z"/></svg></span>' +
+        '<span>' + (done === 3 ? 'افتح الصندوق (+' + arDigits(QUEST_XP) + ' XP)' : 'الصندوق مقفول — كمّل التلاتة') + '</span>' +
+        '</button>';
+    return '<section class="dq-card">' +
+      '<div class="dq-head"><div><h2 class="dq-title">مهمة النهارده</h2>' +
+      '<p class="dq-sub">' + arDigits(done) + ' من ٣ خلصوا · بتتصفّر فاضل ' + fmtLeft(msToMidnight()) + '</p></div>' +
+      '<span class="dq-xp" dir="ltr">' + arDigits(xpState().total) + ' XP</span></div>' +
+      '<ul class="dq-list">' + rows + '</ul>' + chest +
+      '<div class="dq-links"><a href="#/quest">كل التفاصيل</a><a href="#/capsule">كبسولة الزمن</a><a href="#/interview">مقابلة تجريبية</a></div>' +
+      '</section>';
+  }
+  function bindQuestCard(scope) {
+    const root = scope || document;
+    const btn = root.querySelector('[data-quest-claim]');
+    if (btn) btn.addEventListener('click', questClaim);
+  }
+  function questRefresh() {
+    const host = document.getElementById('questHome');
+    if (host) { host.innerHTML = questCardHTML(); bindQuestCard(host); }
+    if (document.getElementById('questPage')) renderQuest();
+  }
+  function questRefreshIfVisible() {
+    try { questRefresh(); } catch (e) { /* مش مشكلة */ }
+  }
+
+  /* ---------- صفحة المهمة اليومية (#/quest) ---------- */
+  function xpWeekHTML() {
+    const x = xpState();
+    const today = ymd(new Date());
+    const days = [];
+    for (let i = 6; i >= 0; i--) days.push(addDays(today, -i));
+    const max = Math.max(1, Math.max.apply(null, days.map(function (d) { return +x.days[d] || 0; })));
+    return '<div class="dq-chart" role="img" aria-label="XP آخر ٧ أيام">' + days.map(function (d) {
+      const v = +x.days[d] || 0;
+      return '<div class="dq-col"><span class="dq-val">' + (v ? arDigits(v) : '') + '</span>' +
+        '<div class="dq-bar"><i style="height:' + Math.round(v / max * 100) + '%"></i></div>' +
+        '<span class="dq-day">' + DAY_SHORT[parseYmd(d).getDay()] + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function renderQuest() {
+    ensurePageCSS();
+    ensureBatchCSS();
+    const tasks = questTasks();
+    const done = tasks.filter(function (t) { return t.got >= t.need; }).length;
+    const q = questState();
+    const claimed = q.chest === q.day;
+    const x = xpState();
+    const week = xpWeekHTML();
+    const rows = tasks.map(function (t) {
+      const ok = t.got >= t.need;
+      const pct = Math.round(Math.min(1, t.got / t.need) * 100);
+      return '<li class="dq-task dq-wide' + (ok ? ' ok' : '') + '">' +
+        '<span class="dq-tick" aria-hidden="true">' + (ok ? '✓' : '') + '</span>' +
+        '<span class="dq-lbl">' + esc(t.label) + '</span>' +
+        '<span class="dq-num" dir="ltr">' + arDigits(t.got) + '/' + arDigits(t.need) + '</span>' +
+        '<span class="dq-track"><i style="width:' + pct + '%"></i></span>' +
+        '</li>';
+    }).join('');
+
+    app.innerHTML = '<div class="wrap" id="questPage">' +
+      '<section class="field-head">' +
+        '<a class="back" href="#/">→ الرئيسية</a>' +
+        '<h1 class="fh-title">مهمة النهارده</h1>' +
+        '<p class="fh-sub">تلات مهام صغيرة كل يوم: خطوتين، ٥ أسئلة في أي اختبار، وجلسة تركيز. خلّصهم التلاتة وافتح الصندوق.</p>' +
+      '</section>' +
+      '<section class="dq-card dq-wide">' +
+        '<div class="dq-head"><div><h2 class="dq-title">' + arDigits(done) + ' من ٣ خلصوا</h2>' +
+        '<p class="dq-sub">بتتصفّر مع نص الليل المحلي · فاضل ' + fmtLeft(msToMidnight()) + '</p></div>' +
+        '<span class="dq-xp" dir="ltr">' + arDigits(x.total) + ' XP</span></div>' +
+        '<ul class="dq-list">' + rows + '</ul>' +
+        (claimed
+          ? '<div class="dq-chest is-done"><b>صندوق النهارده اتفتح ✓</b><span>+' + arDigits(QUEST_XP) + ' XP — ارجع بكرة لصندوق جديد</span></div>'
+          : '<button class="dq-chest" type="button" data-quest-claim' + (done === 3 ? '' : ' disabled') + '>' +
+            '<span class="dq-chest-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9.5" width="17" height="11" rx="2"/><path d="M2.5 9.5h19M12 9.5v11"/><path d="M12 9.5C10.6 6.2 8.7 5.1 7.2 5.7 5.6 6.4 6.3 9.5 12 9.5zM12 9.5c1.4-3.3 3.3-4.4 4.8-3.8 1.6.7.9 3.8-4.8 3.8z"/></svg></span>' +
+            '<span>' + (done === 3 ? 'افتح الصندوق (+' + arDigits(QUEST_XP) + ' XP)' : 'الصندوق مقفول — كمّل التلاتة') + '</span>' +
+            '</button>') +
+      '</section>' +
+      '<div class="sec-head"><h2>XP آخر ٧ أيام</h2><p>الخبرة بتتجمع من صناديق المهام. بتتحفظ على جهازك وبتتزامن مع حسابك لو سجّلت دخول.</p><div class="rule"></div></div>' +
+      week +
+      '<div class="sec-head"><h2>إزاي بتتحسب</h2><p>الخطوات من عدّاد نشاطك اليومي، الأسئلة من بوابة اختبار أي مرحلة، وجلسة التركيز من مؤقت بومودورو اللي في صفحة البحث.</p><div class="rule"></div></div>' +
+      '<div class="dq-links dq-wide"><a href="#/capsule">كبسولة الزمن</a><a href="#/interview">مقابلة تجريبية</a><a href="#/">ارجع للمسارات</a></div>' +
+      '</div>';
+
+    const btn = app.querySelector('[data-quest-claim]');
+    if (btn) btn.addEventListener('click', questClaim);
+  }
+
+  /* ============================================================
+     كبسولة الزمن — محلية بالكامل
+     ============================================================ */
+  function capsuleList() {
+    const a = load(K_CAPSULE, []);
+    if (!Array.isArray(a)) return [];
+    return a.filter(function (x) { return x && typeof x.text === 'string' && x.id; });
+  }
+  function capsuleSaveAll(a) { save(K_CAPSULE, a.slice(-12)); }
+  function capsuleSnap() {
+    let steps = 0, fields = 0;
+    D.fields.forEach(function (f) {
+      const p = progress[f.id] || {};
+      const n = Object.keys(p).filter(function (k) { return p[k]; }).length;
+      if (n) { fields += 1; steps += n; }
+    });
+    return { steps: steps, fields: fields, xp: xpState().total };
+  }
+  function capDate(ts) {
+    const d = new Date(ts);
+    return arDigits(d.getDate()) + '/' + arDigits(d.getMonth() + 1) + '/' + arDigits(d.getFullYear());
+  }
+  function capsuleWrite() {
+    const ta = document.getElementById('capText');
+    if (!ta) return;
+    const text = String(ta.value || '').trim();
+    if (text.length < 10) { toast('اكتب رسالة أطول شوية (١٠ حروف على الأقل)'); ta.focus(); return; }
+    const now = Date.now();
+    const a = capsuleList();
+    a.push({
+      id: 'c' + now,
+      text: text.slice(0, 1200),
+      writtenAt: now,
+      openAt: now + CAPSULE_DAYS * 86400000,
+      opened: false,
+      snap: capsuleSnap()
+    });
+    capsuleSaveAll(a);
+    toast('اتقفلت — هتفتح في ' + capDate(now + CAPSULE_DAYS * 86400000));
+    renderCapsule();
+  }
+  function capsuleOpen(id) {
+    const a = capsuleList();
+    const it = a.filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    if (Date.now() < it.openAt) { toast('لسه مقفولة — استنى معادها'); return; }
+    it.opened = true;
+    it.openedAt = Date.now();
+    capsuleSaveAll(a);
+    renderCapsule();
+  }
+  function capsuleDelete(id) {
+    if (!confirm('تمسح الكبسولة دي نهائيًا؟ مفيش رجوع بعد المسح.')) return;
+    capsuleSaveAll(capsuleList().filter(function (x) { return x.id !== id; }));
+    toast('اتمسحت');
+    renderCapsule();
+  }
+
+  function renderCapsule() {
+    ensurePageCSS();
+    ensureBatchCSS();
+    const a = capsuleList().sort(function (p, q2) { return (q2.writtenAt || 0) - (p.writtenAt || 0); });
+    const now = Date.now();
+    const cards = a.map(function (it) {
+      const left = Math.ceil((it.openAt - now) / 86400000);
+      const canOpen = now >= it.openAt;
+      const head = '<div class="cap-top"><span class="cap-pill">' + (it.opened ? 'مفتوحة' : (canOpen ? 'جاهزة تفتح' : 'مقفولة')) + '</span>' +
+        '<span class="cap-when">كتبتها <span dir="ltr">' + capDate(it.writtenAt) + '</span></span></div>';
+      if (!it.opened && !canOpen) {
+        return '<article class="cap-card locked">' + head +
+          '<p class="cap-lock"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg> بتتفتح في <span dir="ltr">' + capDate(it.openAt) + '</span> — فاضل ' + arDigits(left) + ' يوم</p>' +
+          '<div class="cap-actions"><button class="btn ghost" type="button" data-cap-del="' + esc(it.id) + '">امسحها</button></div>' +
+          '</article>';
+      }
+      if (!it.opened) {
+        return '<article class="cap-card ready">' + head +
+          '<p class="cap-lock">الوقت جه — الكبسولة بقت جاهزة.</p>' +
+          '<div class="cap-actions"><button class="btn" type="button" data-cap-open="' + esc(it.id) + '">افتح الكبسولة</button>' +
+          '<button class="btn ghost" type="button" data-cap-del="' + esc(it.id) + '">امسحها</button></div>' +
+          '</article>';
+      }
+      const s = it.snap || { steps: 0, fields: 0, xp: 0 };
+      const cur = capsuleSnap();
+      const dSteps = Math.max(0, cur.steps - (+s.steps || 0));
+      const dFields = Math.max(0, cur.fields - (+s.fields || 0));
+      const dXp = Math.max(0, cur.xp - (+s.xp || 0));
+      return '<article class="cap-card open">' + head +
+        '<blockquote class="cap-msg">' + esc(it.text).replace(/\n/g, '<br>') + '</blockquote>' +
+        '<div class="cap-gain"><span>من ساعتها</span>' +
+          '<b dir="ltr">+' + arDigits(dSteps) + '</b><i>خطوة</i>' +
+          '<b dir="ltr">+' + arDigits(dFields) + '</b><i>مجال</i>' +
+          '<b dir="ltr">+' + arDigits(dXp) + '</b><i>XP</i></div>' +
+        '<div class="cap-actions"><button class="btn ghost" type="button" data-cap-del="' + esc(it.id) + '">امسحها</button></div>' +
+        '</article>';
+    }).join('');
+
+    app.innerHTML = '<div class="wrap" id="capsulePage">' +
+      '<section class="field-head">' +
+        '<a class="back" href="#/">→ الرئيسية</a>' +
+        '<h1 class="fh-title">كبسولة الزمن</h1>' +
+        '<p class="fh-sub">اكتب رسالة لنفسك دلوقتي. بتتقفل ٦ شهور ومش هتقدر تفتحها قبل كده — ولما تفتحها هتشوف تاريخ الكتابة وقد إيه كنت بتتقدم.</p>' +
+      '</section>' +
+      '<section class="cap-write">' +
+        '<label class="cap-label" for="capText">رسالتك لنفسك بعد ٦ شهور</label>' +
+        '<textarea id="capText" class="cap-ta" maxlength="1200" rows="5" placeholder="أنا دلوقتي… وهدفي إني بعد ٦ شهور أكون…"></textarea>' +
+        '<div class="cap-row"><span class="cap-count" id="capCount">٠ / ١٢٠٠</span>' +
+        '<button class="btn" type="button" id="capSave">اقفل الكبسولة</button></div>' +
+        '<p class="cap-note">محلية على الجهاز ده بس: مفيش سيرفر ومفيش مزامنة، ولو مسحت بيانات المتصفح بتروح معاها.</p>' +
+      '</section>' +
+      '<div class="sec-head"><h2>' + (a.length ? arDigits(a.length) + ' كبسولة' : 'لسه مفيش كبسولات') + '</h2>' +
+      '<p>' + (a.length ? 'الجاهزة بتفتح بزرار، والمقفولة بتفضل مقفولة لحد معادها.' : 'أول كبسولة بتكتبها هتظهر هنا.') + '</p><div class="rule"></div></div>' +
+      (a.length ? cards : '<div class="empty">اكتب أول كبسولة فوق — ٦ شهور من دلوقتي هتبقى حاجة تستاهل تقراها.</div>') +
+      '</div>';
+
+    const ta = document.getElementById('capText');
+    const cnt = document.getElementById('capCount');
+    if (ta && cnt) {
+      const sync = function () { cnt.textContent = arDigits(String(ta.value.length)) + ' / ١٢٠٠'; };
+      ta.addEventListener('input', sync);
+      sync();
+    }
+    const sv = document.getElementById('capSave');
+    if (sv) sv.addEventListener('click', capsuleWrite);
+    app.querySelectorAll('[data-cap-open]').forEach(function (b) {
+      b.addEventListener('click', function () { capsuleOpen(b.getAttribute('data-cap-open')); });
+    });
+    app.querySelectorAll('[data-cap-del]').forEach(function (b) {
+      b.addEventListener('click', function () { capsuleDelete(b.getAttribute('data-cap-del')); });
+    });
+  }
+
+  /* ============================================================
+     المقابلة الذكية — مقابلة تجريبية على مجال خلّصه الزائر
+     كل الطلبات بمفتاح Gemini اللي الزائر حاطه بنفسه في ⚙.
+     من غير مفتاح: مفيش أي طلب بيتبعت، وبنعرض رسالة + لينك للإعدادات.
+     ============================================================ */
+  let iv = null;
+
+  function ivPickFields() {
+    const out = [];
+    D.fields.forEach(function (f) {
+      const p = fieldProgress(f);
+      if (!p.total || !p.done) return;
+      out.push({ f: f, p: p });
+    });
+    out.sort(function (a, b) { return (b.p.pct - a.p.pct) || (b.p.done - a.p.done); });
+    return out;
+  }
+  function ivErr(e) {
+    if (e && e.vhUser) return e.message;
+    try { console.warn('[VoltHub interview]', e); } catch (x) {}
+    if (e && e.name === 'TypeError') return 'مفيش اتصال بالإنترنت، أو المتصفح منع الطلب.';
+    return 'حصلت مشكلة في الاتصال، جرّب تاني.';
+  }
+  function jsonLoose(txt) {
+    let s = String(txt == null ? '' : txt).trim();
+    s = s.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+    const a = s.indexOf('{'), b = s.lastIndexOf('}');
+    if (a >= 0 && b > a) s = s.slice(a, b + 1);
+    try { return JSON.parse(s); } catch (e) { return null; }
+  }
+  async function ivCall(prompt, maxTokens) {
+    const model = (aiCfg.model || AI_MODEL_DEFAULT).trim();
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/'
+      + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(aiCfg.key);
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: 'أنت مُحاور توظيف عربي محترف. بتردّ بصيغة JSON بس، من غير أي كلام براه.' }] },
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.6, maxOutputTokens: maxTokens || 900, responseMimeType: 'application/json' }
+      })
+    });
+    const data = await res.json().catch(function () { return null; });
+    if (!res.ok) throw aiUserError(aiErrMsg(res.status, data));
+    const cand = data && data.candidates && data.candidates[0];
+    const out = cand && cand.content && cand.content.parts
+      ? cand.content.parts.map(function (p) { return p.text || ''; }).join('').trim() : '';
+    if (!out) throw aiUserError('الرد جه فاضي، جرّب تاني.');
+    return out;
+  }
+  function ivQPrompt(f) {
+    const stages = (f.phases || []).map(function (p) { return p.title; }).slice(0, 8).join(' · ');
+    return 'المجال: «' + f.name + '»' + (f.en ? ' (' + f.en + ')' : '') + '.\n'
+      + 'مراحل المسار: ' + (stages || 'عام') + '.\n'
+      + 'اكتب ٥ أسئلة مقابلة عمل حقيقية للمجال ده، متدرجة من الأسهل للمتقدم، كل سؤال بيقيس مهارة عملية أو فهم مش حفظ.\n'
+      + 'الأسئلة بالعربي، وكل سؤال جملة واحدة واضحة.\n'
+      + 'رجّع JSON بالشكل ده بالظبط: {"questions":["سؤال ١","سؤال ٢","سؤال ٣","سؤال ٤","سؤال ٥"]}';
+  }
+  function ivScorePrompt() {
+    const q = iv.questions[iv.idx] || '';
+    const a = iv.answers[iv.answers.length - 1] || '';
+    return 'المجال: «' + iv.name + '».\nالسؤال: ' + q + '\nإجابة المتقدم: ' + a + '\n'
+      + 'قيّم الإجابة من ٠ لـ ١٠ (الدقة + العمق + الوضوح)، واكتب ملاحظة قصيرة (سطرين بالكتير) بتقول إيه الناقص وإزاي يحسنها.\n'
+      + 'رجّع JSON بالشكل ده بالظبط: {"score":7,"feedback":"ملاحظة قصيرة"}';
+  }
+  function ivResult() {
+    const n = iv.scores.length || 1;
+    const sum = iv.scores.reduce(function (a, b) { return a + b; }, 0);
+    return Math.round(sum / (n * 10) * 100);
+  }
+  function ivVerdict(pct) {
+    if (pct >= 85) return { t: 'جاهز للمقابلة', d: 'إجاباتك قوية ومترابطة. راجع الأسئلة اللي خدت فيها أقل درجة وحضّر مثال عملي لكل واحدة.' };
+    if (pct >= 70) return { t: 'قريب جدًا', d: 'الأساس موجود. اللي ناقص غالبًا أمثلة واقعية وتفاصيل رقمية في الإجابة.' };
+    if (pct >= 50) return { t: 'محتاج مراجعة', d: 'فاهم الأساسيات بس الإجابات سطحية. ارجع للمراحل العملية في المسار وجرّب تاني.' };
+    return { t: 'لسه بدري', d: 'الإجابات مختصرة أو مش على السؤال. كمّل خطوات المجال الأول وبعدين ارجع للمقابلة.' };
+  }
+
+  function ivQuestionHTML() {
+    const q = iv.questions[iv.idx];
+    const n = iv.questions.length;
+    return '<section class="iv-card">' +
+      '<div class="iv-top"><span class="iv-pill">سؤال ' + arDigits(iv.idx + 1) + ' من ' + arDigits(n) + '</span>' +
+      '<span class="iv-pill ghost">' + esc(iv.name) + '</span></div>' +
+      '<div class="iv-bar"><i style="width:' + Math.round(iv.idx / n * 100) + '%"></i></div>' +
+      '<p class="iv-q">' + esc(q) + '</p>' +
+      '<label class="iv-label" for="ivAns">إجابتك — اكتب زي ما هتتكلم في مقابلة حقيقية</label>' +
+      '<textarea id="ivAns" class="iv-ta" rows="6" placeholder="ابدأ بالتعريف بالمشكلة، بعدين اللي عملته، وبعدين النتيجة…"></textarea>' +
+      '<div class="iv-row"><span class="iv-hint">الإجابة بتتبعت لمفتاحك بس، ومفيش حاجة بتتحفظ على سيرفر VoltHub.</span>' +
+      '<button class="btn" type="button" id="ivSend"' + (iv.busy ? ' disabled' : '') + '>' + (iv.busy ? 'بيقيّم…' : 'ابعت الإجابة') + '</button></div>' +
+      '</section>';
+  }
+  function ivResultHTML() {
+    const pct = ivResult();
+    const v = ivVerdict(pct);
+    const rows = iv.questions.map(function (q, i) {
+      const sc = iv.scores[i];
+      const fb = iv.feedbacks[i] || '';
+      return '<li class="iv-res"><div class="iv-res-top"><b>سؤال ' + arDigits(i + 1) + '</b>' +
+        '<span class="iv-score" dir="ltr">' + arDigits(sc == null ? '—' : sc) + '/١٠</span></div>' +
+        '<p class="iv-res-q">' + esc(q) + '</p>' +
+        (fb ? '<p class="iv-res-fb">' + esc(fb) + '</p>' : '') +
+        '</li>';
+    }).join('');
+    return '<section class="iv-card">' +
+      '<div class="iv-top"><span class="iv-pill">النتيجة</span><span class="iv-pill ghost">' + esc(iv.name) + '</span></div>' +
+      '<div class="iv-ready"><b dir="ltr">' + arDigits(pct) + '%</b><span>جاهزية للمقابلة</span></div>' +
+      '<p class="iv-verdict"><b>' + esc(v.t) + '</b> — ' + esc(v.d) + '</p>' +
+      '<ul class="iv-reslist">' + rows + '</ul>' +
+      '<div class="iv-row"><button class="btn ghost" type="button" id="ivAgain">مقابلة تانية</button>' +
+      '<a class="btn" href="#/">ارجع للمسارات</a></div>' +
+      '</section>';
+  }
+  function ivPickerHTML() {
+    const list = ivPickFields();
+    const done = list.filter(function (x) { return x.p.pct === 100; });
+    const near = list.filter(function (x) { return x.p.pct < 100 && x.p.pct >= 40; });
+    const card = function (x) {
+      const f = x.f;
+      return '<button class="iv-field" type="button" data-iv-start="' + esc(f.id) + '">' +
+        '<span class="iv-fi">' + svgIcon(f.icon) + '</span>' +
+        '<span class="iv-fn">' + esc(f.name) + '</span>' +
+        '<span class="iv-fp" dir="ltr">' + arDigits(x.p.done) + '/' + arDigits(x.p.total) + ' · ' + arDigits(x.p.pct) + '%</span>' +
+        '</button>';
+    };
+    let body = '';
+    if (done.length) body += '<div class="sec-head"><h2>مجالات خلّصتها</h2><p>المقابلة على مجال كامل بتقيس اللي اتعلمته فعلًا.</p><div class="rule"></div></div><div class="iv-grid">' + done.map(card).join('') + '</div>';
+    if (near.length) body += '<div class="sec-head"><h2>' + (done.length ? 'قربت تخلص' : 'الأقرب للتخلص') + '</h2><p>تقدر تجرب مقابلة عليها برضه — النتيجة هتكون أصدق لو خلصت المسار.</p><div class="rule"></div></div><div class="iv-grid">' + near.map(card).join('') + '</div>';
+    if (!done.length && !near.length) body = '<div class="empty">لسه مفيش مجال فيه تقدم كفاية. ابدأ أي مسار، وخلّص شوية خطوات، وبعدين ارجع هنا.</div>';
+    return body;
+  }
+  function renderInterview() {
+    ensurePageCSS();
+    ensureBatchCSS();
+    const noKey = !aiCfg.key;
+    let body = '';
+    if (noKey) {
+      body = '<section class="iv-note">' +
+        '<b>محتاج مفتاح Gemini الأول</b>' +
+        '<p>المقابلة بتشتغل بمفتاحك انت (نفس مفتاح المساعد في ⚙) — المفتاح بيتحفظ في المتصفح بس، ومفيش أي طلب بيتبعت قبل ما تحطه.</p>' +
+        '<button class="btn" type="button" id="ivSettings">افتح إعدادات المساعد</button>' +
+        '</section>';
+    } else if (!iv) {
+      body = ivPickerHTML();
+    } else if (iv.busy) {
+      body = '<section class="iv-card"><div class="iv-loading">' + (iv.phase === 'score' ? 'بيقيّم إجابتك…' : 'بيجهّز أسئلة المقابلة…') + '</div></section>';
+    } else if (iv.err) {
+      body = '<section class="iv-note bad"><b>مش عارف أكمل</b><p>' + esc(iv.err) + '</p>' +
+        '<div class="iv-row"><button class="btn" type="button" id="ivRetry">جرّب تاني</button>' +
+        '<button class="btn ghost" type="button" id="ivBack">اختار مجال تاني</button></div></section>';
+    } else if (iv.done) {
+      body = ivResultHTML();
+    } else if (iv.questions.length) {
+      body = ivQuestionHTML();
+    } else {
+      body = ivPickerHTML();
+    }
+    app.innerHTML = '<div class="wrap" id="ivPage">' +
+      '<section class="field-head">' +
+        '<a class="back" href="#/">→ الرئيسية</a>' +
+        '<h1 class="fh-title">مقابلة تجريبية</h1>' +
+        '<p class="fh-sub">اختار مجال، والمساعد بيسألك ٥ أسئلة مقابلة حقيقية، بيقيّم كل إجابة، وفي الآخر بيقولك نسبة جاهزيتك.</p>' +
+      '</section>' + body + '</div>';
+
+    const s = document.getElementById('ivSettings');
+    if (s) s.addEventListener('click', openAISettings);
+    const send = document.getElementById('ivSend');
+    if (send) send.addEventListener('click', ivSubmit);
+    const again = document.getElementById('ivAgain');
+    if (again) again.addEventListener('click', function () { iv = null; renderInterview(); });
+    const back = document.getElementById('ivBack');
+    if (back) back.addEventListener('click', function () { iv = null; renderInterview(); });
+    const retry = document.getElementById('ivRetry');
+    if (retry) retry.addEventListener('click', function () {
+      const f = fieldById(iv.fieldId);
+      iv = null;
+      if (f) ivStart(f); else renderInterview();
+    });
+    app.querySelectorAll('[data-iv-start]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const f = fieldById(b.getAttribute('data-iv-start'));
+        if (f) ivStart(f);
+      });
+    });
+  }
+
+  async function ivStart(f) {
+    iv = { fieldId: f.id, name: f.name, questions: [], idx: 0, answers: [], scores: [], feedbacks: [], busy: true, err: '', done: false, phase: 'questions' };
+    renderInterview();
+    try {
+      const out = await ivCall(ivQPrompt(f), 900);
+      const j = jsonLoose(out);
+      const raw = (j && Array.isArray(j.questions)) ? j.questions : (Array.isArray(j) ? j : []);
+      const qs = raw.map(function (x) { return typeof x === 'string' ? x : (x && (x.q || x.question)) || ''; })
+        .map(function (x) { return String(x).trim(); })
+        .filter(Boolean).slice(0, 5);
+      if (!qs.length) throw aiUserError('مقدرتش أطلع أسئلة للمجال ده، جرّب تاني.');
+      iv.questions = qs;
+      iv.busy = false;
+    } catch (e) {
+      iv.busy = false;
+      iv.err = ivErr(e);
+    }
+    if (document.getElementById('ivPage')) renderInterview();
+  }
+
+  async function ivSubmit() {
+    if (!iv || iv.busy || !iv.questions.length) return;
+    const ta = document.getElementById('ivAns');
+    const ans = String((ta && ta.value) || '').trim();
+    if (ans.length < 15) { toast('اكتب إجابة أطول شوية'); if (ta) ta.focus(); return; }
+    iv.answers.push(ans.slice(0, 3000));
+    iv.busy = true;
+    iv.err = '';
+    iv.phase = 'score';
+    renderInterview();
+    try {
+      const out = await ivCall(ivScorePrompt(), 500);
+      const j = jsonLoose(out) || {};
+      let sc = Number(j.score);
+      if (!isFinite(sc)) sc = 5;
+      sc = Math.max(0, Math.min(10, Math.round(sc)));
+      iv.scores.push(sc);
+      iv.feedbacks.push(String(j.feedback || '').slice(0, 400));
+      iv.idx += 1;
+      iv.busy = false;
+      iv.phase = 'questions';
+      if (iv.idx >= iv.questions.length) iv.done = true;
+    } catch (e) {
+      iv.busy = false;
+      iv.phase = 'questions';
+      iv.err = ivErr(e);
+    }
+    if (document.getElementById('ivPage')) renderInterview();
+  }
+
+  /* ---------- ستايل الدفعة (بيتحقن مرة واحدة) ---------- */
+  function ensureBatchCSS() {
+    if (document.getElementById('vhBatchCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'vhBatchCSS';
+    st.textContent = [
+      /* المهمة اليومية */
+      '.dq-card{margin:16px 0 4px;padding:16px 16px 14px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(124,92,255,.10),rgba(255,255,255,.02));box-shadow:var(--shadow)}',
+      '.dq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}',
+      '.dq-title{margin:0;font-size:1.12rem;color:var(--text)}',
+      '.dq-sub{margin:4px 0 0;font-size:.8rem;color:var(--muted);line-height:1.6}',
+      '.dq-xp{flex:none;font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px;color:#0b0e18;background:linear-gradient(180deg,#fff,#c9d4e6)}',
+      '.dq-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}',
+      '.dq-task{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);flex-wrap:wrap}',
+      '.dq-task.ok{border-color:rgba(57,229,140,.45);background:rgba(57,229,140,.08)}',
+      '.dq-tick{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:800;border:1px solid var(--line);color:#0b0e18}',
+      '.dq-task.ok .dq-tick{background:var(--ok);border-color:var(--ok)}',
+      '.dq-lbl{flex:1;min-width:140px;font-size:.88rem;color:var(--text);line-height:1.5}',
+      '.dq-num{font-size:.8rem;color:var(--muted);font-weight:700}',
+      '.dq-track{flex-basis:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}',
+      '.dq-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#39e58c)}',
+      '.dq-chest{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 16px;border-radius:16px;border:0;font:inherit;font-weight:800;font-size:.95rem;color:#0b0e18;background:linear-gradient(180deg,#ffe9a8,#f5c34a);box-shadow:0 8px 0 #b8862a,0 16px 30px rgba(0,0,0,.35);cursor:pointer;transition:transform .06s ease,box-shadow .06s ease}',
+      '.dq-chest:active{transform:translateY(4px);box-shadow:0 4px 0 #b8862a}',
+      '.dq-chest:disabled{background:rgba(255,255,255,.06);color:var(--muted);box-shadow:none;cursor:default}',
+      '.dq-chest.is-done{margin-top:12px;padding:14px 16px;border-radius:16px;border:1px dashed rgba(57,229,140,.5);background:rgba(57,229,140,.08);display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center}',
+      '.dq-chest.is-done b{font-size:.92rem;color:var(--ok)}',
+      '.dq-chest.is-done span{font-size:.78rem;color:var(--muted)}',
+      '.dq-chest-ic{display:inline-flex;align-items:center}',
+      '.dq-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}',
+      '.dq-links a{font-size:.78rem;font-weight:700;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:999px;border:1px solid var(--line)}',
+      '.dq-links a:hover{color:var(--text);border-color:var(--line-strong)}',
+      '.dq-card.dq-wide{padding:20px}',
+      '.dq-chart{display:flex;gap:10px;align-items:flex-end;justify-content:space-between;padding:14px 8px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.02)}',
+      '.dq-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}',
+      '.dq-bar{width:100%;height:86px;display:flex;align-items:flex-end;border-radius:8px;background:rgba(255,255,255,.03);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}',
+      '.dq-bar i{display:block;width:100%;border-radius:8px;background:linear-gradient(180deg,#a78bfa,#6d4bff)}',
+      '.dq-val{font-size:.72rem;color:var(--muted);min-height:1em}',
+      '.dq-day{font-size:.72rem;color:var(--muted)}',
+      /* كبسولة الزمن */
+      '.cap-write{padding:18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(0,212,232,.08),rgba(255,255,255,.02));margin-top:6px}',
+      '.cap-label{display:block;font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:8px}',
+      '.cap-ta{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--text);font:inherit;font-size:.92rem;line-height:1.8;resize:vertical;min-height:120px}',
+      '.cap-ta:focus{outline:none;border-color:var(--accent)}',
+      '.cap-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap}',
+      '.cap-count{font-size:.78rem;color:var(--muted)}',
+      '.cap-note{margin:10px 0 0;font-size:.76rem;color:var(--muted);line-height:1.7}',
+      '.cap-card{margin:12px 0;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}',
+      '.cap-card.locked{opacity:.92}',
+      '.cap-card.ready{border-color:rgba(0,212,232,.45);background:rgba(0,212,232,.07)}',
+      '.cap-card.open{border-color:rgba(124,92,255,.4)}',
+      '.cap-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}',
+      '.cap-pill{font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.05)}',
+      '.cap-when{font-size:.76rem;color:var(--muted)}',
+      '.cap-lock{margin:6px 0 10px;font-size:.86rem;color:var(--muted)}',
+      '.cap-msg{margin:10px 0 12px;padding:12px 14px;border-right:3px solid var(--accent);background:rgba(0,0,0,.22);border-radius:12px;font-size:.92rem;line-height:1.9;color:var(--text);white-space:normal}',
+      '.cap-gain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);padding:10px 12px;border-radius:12px;background:rgba(57,229,140,.08);border:1px solid rgba(57,229,140,.25)}',
+      '.cap-gain b{color:var(--ok);font-size:.95rem}',
+      '.cap-gain i{font-style:normal;font-size:.76rem;margin-left:2px;margin-right:6px}',
+      '.cap-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}',
+      /* المقابلة */
+      '.iv-note{padding:18px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-top:8px}',
+      '.iv-note.bad{border-color:rgba(239,71,111,.45);background:rgba(239,71,111,.08)}',
+      '.iv-note b{display:block;font-size:1rem;color:var(--text);margin-bottom:6px}',
+      '.iv-note p{margin:0 0 12px;font-size:.86rem;color:var(--muted);line-height:1.8}',
+      '.iv-card{padding:18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(124,92,255,.10),rgba(255,255,255,.02));margin-top:8px}',
+      '.iv-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}',
+      '.iv-pill{font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;color:#0b0e18;background:linear-gradient(180deg,#fff,#c9d4e6)}',
+      '.iv-pill.ghost{color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line)}',
+      '.iv-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:12px}',
+      '.iv-bar i{display:block;height:100%;background:linear-gradient(90deg,#7c5cff,#22d3ee);border-radius:999px}',
+      '.iv-q{font-size:1.02rem;line-height:1.9;color:var(--text);margin:0 0 14px;font-weight:700}',
+      '.iv-label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px}',
+      '.iv-ta{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--text);font:inherit;font-size:.92rem;line-height:1.8;resize:vertical;min-height:130px}',
+      '.iv-ta:focus{outline:none;border-color:var(--accent)}',
+      '.iv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}',
+      '.iv-hint{font-size:.74rem;color:var(--muted);line-height:1.6;max-width:52ch}',
+      '.iv-loading{padding:26px 10px;text-align:center;font-size:.9rem;color:var(--muted)}',
+      '.iv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}',
+      '.iv-field{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font:inherit;text-align:right;cursor:pointer}',
+      '.iv-field:hover{border-color:var(--line-strong);background:rgba(255,255,255,.06)}',
+      '.iv-fi{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:rgba(124,92,255,.18)}',
+      '.iv-fn{flex:1;font-size:.85rem;font-weight:700;line-height:1.4}',
+      '.iv-fp{font-size:.72rem;color:var(--muted);font-weight:700}',
+      '.iv-ready{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px}',
+      '.iv-ready b{font-size:2.2rem;font-weight:900;background:linear-gradient(180deg,#fff,#c9bfff);-webkit-background-clip:text;background-clip:text;color:transparent}',
+      '.iv-ready span{font-size:.82rem;color:var(--muted)}',
+      '.iv-verdict{margin:0 0 12px;font-size:.88rem;line-height:1.8;color:var(--muted)}',
+      '.iv-verdict b{color:var(--text)}',
+      '.iv-reslist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}',
+      '.iv-res{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18)}',
+      '.iv-res-top{display:flex;align-items:center;justify-content:space-between;gap:10px}',
+      '.iv-res-top b{font-size:.8rem;color:var(--text)}',
+      '.iv-score{font-size:.82rem;font-weight:800;color:var(--ok)}',
+      '.iv-res-q{margin:6px 0 4px;font-size:.84rem;line-height:1.7;color:var(--text)}',
+      '.iv-res-fb{margin:0;font-size:.8rem;line-height:1.7;color:var(--muted)}',
+      '@media(max-width:640px){.dq-card{padding:14px 13px 12px}.iv-card,.cap-write{padding:14px}.dq-bar{height:64px}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  /* كارت المهمة اليومية على الرئيسية — بيتملي بعد الرسم */
+  function renderQuestHome() {
+    const host = document.getElementById('questHome');
+    if (!host) return;
+    ensureBatchCSS();
+    host.innerHTML = questCardHTML();
+    bindQuestCard(host);
+  }
+
   function route() {
     ensurePageCSS();
-    const raw = location.hash.replace(/^#\/?/, '');
+    ensureFollowCSS();
+    const rawAll = location.hash.replace(/^#\/?/, '');
+    const _qi = rawAll.indexOf('?');
+    const raw = _qi === -1 ? rawAll : rawAll.slice(0, _qi);
+    const hashQuery = _qi === -1 ? '' : rawAll.slice(_qi + 1);
     const parts = raw.split('/').filter(Boolean);
     if (parts[0] === 'f' && parts[1]) {
       const _gf = D.fields.find(function (x) { return x.id === parts[1]; });
       if (_gf && _gf.go) { location.hash = _gf.go; return; }
-      renderField(parts[1], parts[2], parts[3] ? decodeURIComponent(parts[3]) : null);
+      /* #/f/<id>/stage-N (لينك قديم/قصير) = نفس #/f/<id>/roadmap/stage-N */
+      const _shortStage = /^stage-\d+$/.test(parts[2] || '');
+      renderField(parts[1], _shortStage ? 'roadmap' : parts[2], _shortStage ? parts[2] : (parts[3] ? decodeURIComponent(parts[3]) : null));
+    } else if (parts[0] === 'skill') {
+      /* #/skill/<id>?from=<field> — صفحة المهارة «كوكبة» */
+      const _mFrom = /(?:^|&)from=([^&]+)/.exec(hashQuery);
+      renderSkill(parts[1] ? decodeURIComponent(parts[1]) : '', _mFrom ? decodeURIComponent(_mFrom[1]) : '');
     } else if (parts[0] === 'ref' && window.VOLTHUB_REF) {
       window.VOLTHUB_REF.render(app, parts.slice(1));
     } else if (parts[0] === 'c' && parts[1]) {
@@ -8694,14 +11102,28 @@ body.sx-focus-on{overflow:hidden}
       window.VHL_DL.render(app);
     } else if (parts[0] === 'games' && window.VHL_GAMES) {
       window.VHL_GAMES.render(app);
+    } else if (parts[0] === 'glossary') {
+      /* #/glossary = نفس صفحة المسرد المستقلة (pages/glossary) */
+      location.replace('/pages/glossary'); return;
     } else if (parts[0] === 'about') {
       renderAbout();
     } else if (parts[0] === 'stats') {
       renderStats();
     } else if (parts[0] === 'suggest' && window.VHL_SUGGEST) {
       window.VHL_SUGGEST.render(app);
+    } else if (parts[0] === 'plan' && parts[1] === 'p' && parts[2]) {
+      /* لينك خطة مشترك: #/plan/p/<field>/<hours>/<date> — معاينة بس */
+      renderPlanShare(parts[2], parts[3], parts[4]);
     } else if (parts[0] === 'plan') {
       renderPlan();
+    } else if (parts[0] === 'archive') {
+      renderArchive();
+    } else if (parts[0] === 'quest') {
+      renderQuest();
+    } else if (parts[0] === 'capsule') {
+      renderCapsule();
+    } else if (parts[0] === 'interview') {
+      renderInterview();
     } else if (parts[0] === 'account') {
       renderAccount();
     } else if (parts[0] === 'favorites') {
@@ -9125,7 +11547,728 @@ body.sx-focus-on{overflow:hidden}
     vhNavMark();
   }
 
+  /* ============================================================
+     وقت المذاكرة — عدّاد حقيقي (سجل الشهادة بيقرا منه)
+     ------------------------------------------------------------
+     «ساعات المذاكرة» اللي بتظهر على الشهادة لازم تكون مسجّلة فعلاً، مش رقم
+     بيتكتب. فالعدّاد ده بيجمع الثواني اللي المتعلم قاعدها على صفحة مجال،
+     بشرط إن التاب مفتوح وظاهر وفيه نشاط في آخر ٣ دقايق (عشان متحسبش
+     صفحة سايبة مفتوحة). بيتخزن في volthub.study.v1:
+       { total: ثواني, days: {'YYYY-MM-DD': ثواني}, fields: {fid: ثواني}, updated }
+     محلي على الجهاز عن قصد (زي عدّاد البومودورو): الدمج بين الأجهزة بيخسّر
+     وقت، وأسوأ من إن الرقم يبقى أقل إنه يبقى أكبر من الحقيقي.
+     ============================================================ */
+  const K_STUDY = 'volthub.study.v1';
+  const STUDY_TICK_MS = 15000;
+  const STUDY_IDLE_MS = 3 * 60 * 1000;
+  const STUDY_MAX_DAY_SECONDS = 12 * 3600;
+  const STUDY_DAYS_KEEP = 400;
+  let studyData = load(K_STUDY, null);
+  if (!studyData || typeof studyData !== 'object') studyData = {};
+  if (typeof studyData.total !== 'number' || !isFinite(studyData.total)) studyData.total = 0;
+  if (!studyData.days || typeof studyData.days !== 'object') studyData.days = {};
+  if (!studyData.fields || typeof studyData.fields !== 'object') studyData.fields = {};
+  let studyLastTouch = Date.now();
+  let studyDirty = 0;
+
+  function studyDayKey(d) {
+    const x = d || new Date();
+    return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+  }
+  function studyCurrentField() {
+    const m = String(location.hash || '').match(/^#\/f\/([A-Za-z0-9_-]+)/);
+    return m ? m[1] : '';
+  }
+  function studyCommit() {
+    if (studyDirty <= 0) return;
+    studyData.updated = Date.now();
+    const keys = Object.keys(studyData.days).sort();
+    while (keys.length > STUDY_DAYS_KEEP) { delete studyData.days[keys.shift()]; }
+    save(K_STUDY, studyData);
+    studyDirty = 0;
+  }
+  function studyTick() {
+    try {
+      if (document.visibilityState !== 'visible') return;
+      if (Date.now() - studyLastTouch > STUDY_IDLE_MS) return;
+      const fid = studyCurrentField();
+      if (!fid) return;
+      const dk = studyDayKey();
+      const used = Number(studyData.days[dk]) || 0;
+      if (used >= STUDY_MAX_DAY_SECONDS) return;
+      const add = Math.min(STUDY_TICK_MS / 1000, STUDY_MAX_DAY_SECONDS - used);
+      studyData.total = (Number(studyData.total) || 0) + add;
+      studyData.days[dk] = used + add;
+      studyData.fields[fid] = (Number(studyData.fields[fid]) || 0) + add;
+      studyDirty += add;
+      studyCommit();  /* بنحفظ كل تِك (١٥ ثانية) — الكتابة صغيرة وأرخص من ضياع وقت */
+    } catch (e) {}
+  }
+  function studyTouch() { studyLastTouch = Date.now(); }
+  ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach((ev) => {
+    document.addEventListener(ev, studyTouch, { passive: true });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') studyTouch();
+    else studyCommit();
+  });
+  window.addEventListener('beforeunload', studyCommit);
+  window.addEventListener('pagehide', studyCommit);
+  setInterval(studyTick, STUDY_TICK_MS);
+  studyTick();
+
+  /* ============================================================
+     صفحة المهارة — «كوكبة» (٢١ ديسمبر ٢٠٢٦)
+     ------------------------------------------------------------
+     تصميم B اللي عمرو اختاره: المهارة في المركز، والمجالات اللي بتعلّمها
+     حوالينها في حلقة. كل دايرة بتوري مكان المهارة في مسار المجال
+     (م٤/٥ + شريط)، ودايرة «انت هنا» للمجال اللي الزائر جاي منه.
+
+     • البيانات في assets/skills.json (٢٧٣ مهارة مولّدة من عناوين المراحل
+       والخطوات). مش بتتحمّل مع الرئيسية — بتتجيب أول ما حد يحتاجها، وبتفضل
+       في الذاكرة بعد كده.
+     • الزحمة: الحلقة بتشيل ٨ عقد بالكتير. فوق كده آخر عقدة بتبقى «+N»
+       وبتفتح قايمة بالباقي، بدل ما العقد تركب على بعض (API Design ٩ مجالات).
+     • كل عقدة بتفتح مسار المجال على المرحلة نفسها (stage-N).
+     ============================================================ */
+  const SK_URL = 'assets/skills.json';
+  const SK_RING_MAX = 8;
+  const SK = {
+    status: 'idle', error: '', data: null,
+    byId: Object.create(null), byPhase: Object.create(null), byField: Object.create(null),
+    queue: []
+  };
+
+  function skNum(n) {
+    return String(n == null ? '' : n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  }
+
+  /* صيغة العدد بالعربي: واحد / اتنين / ٣–١٠ / ١١+ */
+  function skPlural(n, one, two, few, many) {
+    const v = Number(n) || 0;
+    if (v === 1) return one;
+    if (v === 2) return two;
+    if (v >= 3 && v <= 10) return skNum(v) + ' ' + few;
+    return skNum(v) + ' ' + many;
+  }
+  const skFieldsWord = function (n) { return skPlural(n, 'مجال واحد', 'مجالين', 'مجالات', 'مجال'); };
+  const skFieldsShort = function (n) { return skPlural(n, 'مجال واحد', 'مجالين', 'مجالات', 'مجال'); };
+  const skPhasesWord = function (n) { return skPlural(n, 'مرحلة واحدة', 'مرحلتين', 'مراحل', 'مرحلة'); };
+
+  /* فهرس واحد بيتعمل مرة واحدة: مهارة بالـid، مهارات كل مرحلة، مهارات كل مجال */
+  function skIndex(data) {
+    const byId = Object.create(null), byPhase = Object.create(null), byField = Object.create(null);
+    (data.skills || []).forEach(function (s) {
+      if (!s || !s.id) return;
+      byId[s.id] = s;
+      const seenField = Object.create(null);
+      (s.taught_in || []).forEach(function (t) {
+        if (!t || !t.field) return;
+        const pk = t.field + '|' + t.phase_index;
+        if (!byPhase[pk]) byPhase[pk] = [];
+        if (byPhase[pk].indexOf(s.id) === -1) byPhase[pk].push(s.id);
+        if (!seenField[t.field]) { seenField[t.field] = 1; (byField[t.field] || (byField[t.field] = [])).push(s.id); }
+      });
+    });
+    SK.byId = byId; SK.byPhase = byPhase; SK.byField = byField;
+  }
+
+  function skFlush() {
+    const q = SK.queue;
+    SK.queue = [];
+    q.forEach(function (fn) { try { fn(SK.status === 'ready' ? null : new Error(SK.error)); } catch (e) {} });
+  }
+
+  function skLoad(cb) {
+    if (SK.status === 'ready') { if (cb) cb(null); return; }
+    if (cb) SK.queue.push(cb);
+    if (SK.status === 'loading') return;
+    SK.status = 'loading';
+    SK.error = '';
+    fetch(SK_URL, { credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { skIndex(j); SK.data = j; SK.status = 'ready'; skFlush(); })
+      .catch(function (e) { SK.status = 'failed'; SK.error = (e && e.message) || 'مش قادر أحمّل بيانات المهارات'; skFlush(); });
+  }
+
+  function vkRetry() {
+    if (SK.status === 'failed') { SK.status = 'idle'; SK.error = ''; }
+  }
+
+  const SK_KINDS = { language: 'لغة برمجة', concept: 'مفهوم', tool: 'أداة', practice: 'تطبيق عملي' };
+  const skKind = function (k) { return SK_KINDS[k] || 'مهارة'; };
+
+  function skFieldName(id, fallback) {
+    const f = fieldById(id);
+    return (f && f.name) || fallback || id;
+  }
+
+  /* مكان المهارة جوه مجال: بنفضّل المرحلة اللي بتتعلّم فيها كأساس (core)،
+     ولو مفيش بناخد أول مرحلة بتذكرها */
+  function skEntryFor(skill, fid) {
+    const list = (skill.taught_in || []).filter(function (t) { return t && t.field === fid; });
+    if (!list.length) return null;
+    for (let i = 0; i < list.length; i++) if (list[i].depth === 'core') return list[i];
+    return list[0];
+  }
+
+  function skFieldProgressPct(fid) {
+    const f = fieldById(fid);
+    if (!f) return 0;
+    const steps = allSteps(f);
+    if (!steps.length) return 0;
+    const done = steps.filter(function (s) { return progress[fid] && progress[fid][s.id]; }).length;
+    return Math.round(done / steps.length * 100);
+  }
+
+  function skFieldHref(fid, phaseIndex) {
+    const pi = Math.max(0, (phaseIndex || 1) - 1);
+    return '#/f/' + fid + '/roadmap/stage-' + pi;
+  }
+
+  /* ---------- عقدة مجال في الحلقة ---------- */
+  function skNodeHTML(skill, fid, entry, fromField) {
+    const name = skFieldName(fid, entry.field_name);
+    const pct = Math.max(2, Math.min(100, Number(entry.position_pct) || 0));
+    const mine = skFieldProgressPct(fid);
+    const here = fromField && fromField === fid;
+    const pos = '<i>م</i><bdi dir="ltr">' + skNum(entry.phase_index) + '/' + skNum(entry.field_total_phases || '?') + '</bdi>';
+    return '<a class="vk-node' + (here ? ' is-here' : '') + '" href="' + skFieldHref(fid, entry.phase_index) + '"'
+      + ' data-f="' + esc(fid) + '" title="' + esc(name + ' — المهارة في المرحلة ' + entry.phase_index + ' من ' + (entry.field_total_phases || '؟') + (entry.phase ? ' (' + entry.phase + ')' : '')) + '">'
+      + (here ? '<span class="vkn-here">انت هنا</span>' : '')
+      + '<span class="vkn-name">' + esc(name) + '</span>'
+      + '<span class="vkn-pos">' + pos + '</span>'
+      + '<span class="vkn-bar"><b style="width:' + pct + '%"></b>' + (mine > 0 ? '<u style="right:' + Math.min(100, mine) + '%" title="تقدمك في المجال ' + mine + '%"></u>' : '') + '</span>'
+      + '</a>';
+  }
+
+  function skRowHTML(skill, fid, entry, fromField) {
+    const name = skFieldName(fid, entry.field_name);
+    const pct = Math.max(2, Math.min(100, Number(entry.position_pct) || 0));
+    const here = fromField && fromField === fid;
+    return '<a class="vk-row' + (here ? ' is-here' : '') + '" href="' + skFieldHref(fid, entry.phase_index) + '">'
+      + '<span class="vkr-name">' + esc(name) + (here ? ' <i>انت هنا</i>' : '') + '</span>'
+      + '<span class="vkr-pos"><i>م</i><bdi dir="ltr">' + skNum(entry.phase_index) + '/' + skNum(entry.field_total_phases || '?') + '</bdi></span>'
+      + '<span class="vkr-bar"><b style="width:' + pct + '%"></b></span>'
+      + '</a>';
+  }
+
+  /* ترتيب العقد: المجال اللي جاي منه الأول (عشان «انت هنا» يبان من غير تدوير)،
+     وبعده الأقرب في المسار الأول */
+  function vkRingNodes(skill, fromField) {
+    const seen = Object.create(null);
+    let list = [];
+    (skill.taught_in || []).forEach(function (t) {
+      const fid = t && t.field;
+      if (!fid || seen[fid]) return;
+      const entry = skEntryFor(skill, fid);
+      if (!entry) return;
+      seen[fid] = 1;
+      list.push({ fid: fid, entry: entry });
+    });
+    list.sort(function (a, b) { return (Number(a.entry.position_pct) || 0) - (Number(b.entry.position_pct) || 0); });
+    if (fromField) {
+      const i = list.map(function (n) { return n.fid; }).indexOf(fromField);
+      if (i > 0) list.unshift(list.splice(i, 1)[0]);
+    }
+    return list;
+  }
+
+  /* ---------- الحلقة: توزيع العقد بالمليمتر على دايرة ----------
+     بنحسب المكان بالـJS مش بالـCSS، عشان الخطوط اللي بين العقد والمركز تطلع
+     مضبوطة، ولأن الحلقة بتتغيّر مع عرض الشاشة. إعادة الحساب على أي resize. */
+  function skLayout(ring) {
+    if (!ring) return;
+    const nodes = Array.prototype.slice.call(ring.querySelectorAll('.vk-node'));
+    const w = ring.clientWidth, h = ring.clientHeight;
+    if (!w || !h || !nodes.length) return;
+    const n = nodes.length;
+    const nodeW = nodes[0].offsetWidth || 88;
+    const nodeH = nodes[0].offsetHeight || 62;
+    const R = Math.max(24, Math.min(w, h) / 2 - Math.max(nodeW, nodeH) / 2 - 2);
+    const cx = w / 2, cy = h / 2;
+    const core = ring.querySelector('.vk-core');
+    const coreR = core ? Math.min(core.offsetWidth, core.offsetHeight) / 2 : 0;
+    const lines = [];
+    nodes.forEach(function (el, i) {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI / n);
+      const x = cx + R * Math.cos(a);
+      const y = cy + R * Math.sin(a);
+      el.style.left = x.toFixed(1) + 'px';
+      el.style.top = y.toFixed(1) + 'px';
+      el.style.setProperty('--vk-delay', (i * 45) + 'ms');
+      const dx = x - cx, dy = y - cy;
+      const len = Math.sqrt(dx * dx + dy * dy) || 1;
+      const x1 = cx + dx / len * (coreR + 4);
+      const y1 = cy + dy / len * (coreR + 4);
+      const x2 = x - dx / len * (nodeH / 2 + 4);
+      const y2 = y - dy / len * (nodeH / 2 + 4);
+      lines.push('<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>');
+      lines.push('<circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="1.6"/>');
+    });
+    const svg = ring.querySelector('.vk-lines');
+    if (svg) {
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svg.innerHTML = lines.join('');
+    }
+    ring.classList.add('is-laid');
+  }
+
+  function skWatchRing(ring) {
+    skLayout(ring);
+    /* الخطوط بتتحسب بعد ما خط Cairo يتحمّل — قبله أبعاد العقد بتتغيّر */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { skLayout(ring); });
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(function () { skLayout(ring); });
+      ro.observe(ring);
+    } else {
+      window.addEventListener('resize', function () { skLayout(ring); });
+    }
+  }
+
+  /* ---------- أقصر طريق: stepper أفقي ---------- */
+  function skPathHTML(skill) {
+    const sp = skill.shortest_path;
+    if (!sp || !sp.route || !sp.route.length) return '';
+    const steps = sp.route.map(function (r, i) {
+      return '<a class="vk-step' + (r.is_target ? ' is-target' : '') + '" href="' + skFieldHref(sp.field, r.phase_index) + '">'
+        + '<span class="vks-n">' + skNum(i + 1) + '</span>'
+        + '<span class="vks-t">' + esc(r.title || '') + '</span>'
+        + (r.is_target ? '<span class="vks-b">هنا المهارة</span>' : '')
+        + '</a>';
+    }).join('<span class="vks-arrow" aria-hidden="true">←</span>');
+    const total = skNum(sp.phases_total || sp.route.length);
+    const before = skNum(sp.phases_before || 0);
+    return '<section class="vk-block">'
+      + '<div class="vk-block-h"><h2>أقصر طريق</h2>'
+      + '<a class="vk-block-a" href="#/f/' + esc(sp.field) + '/roadmap">افتح مسار «' + esc(skFieldName(sp.field, sp.field_name)) + '» ←</a></div>'
+      + '<p class="vk-block-p">أقرب مسار بيوصّلك للمهارة: <b>' + esc(skFieldName(sp.field, sp.field_name)) + '</b> — المهارة في المرحلة ' + skNum(sp.route.length ? sp.route[sp.route.length - 1].phase_index : 1) + ' من ' + total
+      + (Number(sp.phases_before) > 0 ? '، وقبلها ' + before + ' مراحل أساس' : '، ومن غير مراحل زيادة قبلها') + '.</p>'
+      + '<div class="vk-steps">' + steps + '</div></section>';
+  }
+
+  function skChipsHTML(title, ids) {
+    const list = (ids || []).map(function (id) { return SK.byId[id]; }).filter(Boolean);
+    if (!list.length) return '';
+    return '<section class="vk-block">'
+      + '<div class="vk-block-h"><h2>' + title + '</h2></div>'
+      + '<div class="vk-chips">' + list.map(function (s) {
+        return '<a class="vk-chip" href="#/skill/' + esc(s.id) + '">' + esc(s.name)
+          + (s.fields_count > 1 ? '<i>' + skFieldsShort(s.fields_count) + '</i>' : '') + '</a>';
+      }).join('') + '</div></section>';
+  }
+
+  /* ---------- الصفحة نفسها ---------- */
+  function skPageHTML(skill, fromField) {
+    const nodes = vkRingNodes(skill, fromField);
+    let ringNodes = nodes, extraNodes = [];
+    if (nodes.length > SK_RING_MAX) {
+      ringNodes = nodes.slice(0, SK_RING_MAX - 1);
+      extraNodes = nodes.slice(SK_RING_MAX - 1);
+    }
+    const nFields = nodes.length;
+    const fromName = fromField ? skFieldName(fromField) : '';
+    const kind = skKind(skill.kind);
+
+    const nodeHTML = ringNodes.map(function (n) { return skNodeHTML(skill, n.fid, n.entry, fromField); }).join('')
+      + (extraNodes.length
+        ? '<button class="vk-node vk-node-more" type="button" id="vkMore" aria-expanded="false" aria-controls="vkExtra">'
+          + '<span class="vkn-name">+' + skNum(extraNodes.length) + '</span>'
+          + '<span class="vkn-pos">مجالات تانية</span>'
+          + '</button>'
+        : '');
+
+    const extraHTML = extraNodes.length
+      ? '<div class="vk-extra" id="vkExtra" hidden>'
+        + '<div class="vk-extra-h">' + skNum(extraNodes.length) + ' مجالات تانية بتعلّم «' + esc(skill.name) + '»</div>'
+        + extraNodes.map(function (n) { return skRowHTML(skill, n.fid, n.entry, fromField); }).join('')
+        + '</div>'
+      : '';
+
+    const aliases = (skill.aliases || []).filter(function (a) { return a && a !== skill.name; }).slice(0, 4);
+
+    return '<div class="wrap vk-wrap">'
+      + vhSkillHead(skill, fromField)
+
+      + '<header class="vk-head">'
+      + '<span class="vk-kicker">' + kind + (skill.group ? ' · ' + esc(skill.group) : '') + '</span>'
+      + '<h1 class="vk-title">' + esc(skill.name) + '</h1>'
+      + '<p class="vk-sub">' + esc(skill.ar || skill.name_en || skill.name) + ' — '
+      + 'بتتدرّس في ' + skFieldsWord(nFields)
+      + (skill.phases_count ? ' · ' + skPhasesWord(skill.phases_count) + ' بتذكرها' : '') + '</p>'
+      + (aliases.length ? '<div class="vk-alias">' + aliases.map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' : '')
+      + '</header>'
+
+      + '<section class="vk-ring-card">'
+      + '<div class="vk-ring" id="vkRing">'
+      + '<svg class="vk-lines" aria-hidden="true" focusable="false"></svg>'
+      + '<div class="vk-core">'
+      + '<span class="vkc-k">' + kind + '</span>'
+      + '<b class="vkc-name">' + esc(skill.name) + '</b>'
+      + '<span class="vkc-n">' + skFieldsWord(nFields) + '</span>'
+      + '</div>'
+      + nodeHTML
+      + '</div>'
+      + '<p class="vk-ring-hint">كل دايرة مجال بيتعلّم فيه المهارة — والرقم مكانها في مساره. دوس على أي دايرة تروح للمرحلة نفسها.</p>'
+      + extraHTML
+      + '</section>'
+
+      + skPathHTML(skill)
+      + skChipsHTML('المهارات المرتبطة', skill.related)
+      + skChipsHTML('بتتبني على', skill.prereq)
+      + '<p class="vk-note">المهارات مستخرجة من عناوين المراحل والخطوات في المسارات، فـ«مكانها» هو أول مرحلة بتشرحها في كل مجال.</p>'
+      + '<div class="vk-more"><a href="#/skill">كل المهارات في دليل المهارات ←</a></div>'
+      + '</div>';
+  }
+
+  /* ---------- الرسائل: تحميل · مش موجودة · الشبكة وقعت ---------- */
+  function skLoadingHTML() {
+    return '<div class="wrap vk-wrap"><div class="vk-state"><div class="vk-spin" aria-hidden="true"></div>'
+      + '<b>بنجهّز الكوكبة…</b><span>بنحمّل بيانات المهارات</span></div></div>';
+  }
+
+  function skErrorHTML(msg) {
+    return '<div class="wrap vk-wrap"><div class="vk-state is-bad">'
+      + '<b>مش قادر أحمّل بيانات المهارات</b>'
+      + '<span>' + esc(msg || '') + '</span>'
+      + '<p>الملف assets/skills.json لازم يكون موجود جنب الصفحة. جرّب تاني، ولو المشكلة فضلت ارجع للرئيسية.</p>'
+      + '<div class="vk-state-btns"><button class="vk-btn" type="button" id="vkRetry">جرّب تاني</button>'
+      + '<a class="vk-btn ghost" href="#/">الرئيسية</a></div></div></div>';
+  }
+
+  function skNotFoundHTML(id) {
+    const top = (SK.data && SK.data.skills ? SK.data.skills.slice() : [])
+      .sort(function (a, b) { return (b.fields_count || 0) - (a.fields_count || 0); }).slice(0, 8);
+    return '<div class="wrap vk-wrap"><div class="vk-state">'
+      + '<b>المهارة «' + esc(id) + '» مش موجودة</b>'
+      + '<span>يمكن اللينك قديم أو فيه غلطة في الاسم. دي أشهر المهارات:</span>'
+      + '<div class="vk-chips vk-chips-c">' + top.map(function (s) {
+        return '<a class="vk-chip" href="#/skill/' + esc(s.id) + '">' + esc(s.name) + '<i>' + skFieldsShort(s.fields_count || 0) + '</i></a>';
+      }).join('') + '</div>'
+      + '<div class="vk-state-btns"><a class="vk-btn" href="#/skill">كل المهارات</a>'
+      + '<a class="vk-btn ghost" href="#/">الرئيسية</a></div></div></div>';
+  }
+
+  function skBindPage(skill, fromField) {
+    const ring = document.getElementById('vkRing');
+    if (ring) skWatchRing(ring);
+    /* الستيبر أفقى وبيتسحب — بنزوّد على مرحلة الهدف عشان تبان من غير سحب،
+       في RTL اتجاه scrollLeft بيختلف بين المتصفحات فبنجرّب الاتجاهين */
+    const box = document.querySelector('.vk-steps');
+    const target = box ? box.querySelector('.vk-step.is-target') : null;
+    if (box && target && box.scrollWidth - box.clientWidth > 8) {
+      const boxR = box.getBoundingClientRect();
+      const tR = target.getBoundingClientRect();
+      if (tR.left < boxR.left || tR.right > boxR.right) {
+        const d = tR.right > boxR.right ? (tR.right - boxR.right) : (tR.left - boxR.left);
+        const start = box.scrollLeft;
+        box.scrollLeft += d;
+        if (Math.abs(box.scrollLeft - start) < 2) box.scrollLeft -= 2 * d;
+      }
+    }
+    const more = document.getElementById('vkMore');
+    const extra = document.getElementById('vkExtra');
+    if (more && extra) {
+      more.addEventListener('click', function () {
+        const open = extra.hidden;
+        extra.hidden = !open;
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+        more.classList.toggle('is-open', open);
+        if (open) {
+          const first = extra.querySelector('a');
+          if (first && first.focus) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+        }
+      });
+    }
+    /* عنوان الصفحة والوصف بيتظبطوا بعد ما البيانات توصل */
+    try {
+      const n = (vkRingNodes(skill, fromField) || []).length;
+      document.title = skill.name + ' — مهارة في VoltHub';
+      const d = document.querySelector('meta[name="description"]');
+      if (d) d.setAttribute('content', (skill.ar || skill.name) + ' — المهارة دي بتتدرّس في ' + n + ' مجالات على VoltHub، ومعاها أقصر طريق ليها والمهارات المرتبطة.');
+    } catch (e) {}
+  }
+
+  /* ---------- الراوتر بينادي هنا ---------- */
+  /* ---------- الخبز (breadcrumb) — مصدر واحد لصفحة المجال وصفحة المهارة ----------
+     مسار واحد واضح فوق الصفحة (كل المجالات › التصنيف › المجال › الصفحة)، وسطر
+     «رجوع» واحد بس تحته بيرجّع للمستوى اللي فوق مباشرة — بدل تلات لينكات رجوع
+     جنب بعض بيرجعوا لنفس المكان بأسماء مختلفة. */
+  function ensureCrumbCSS() {
+    if (document.getElementById('vhCrumbCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'vhCrumbCSS';
+    st.textContent = [
+      '.vh-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:.78rem;line-height:1.7;color:var(--muted-2)}',
+      '.vh-crumbs a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:1px solid transparent}',
+      '.vh-crumbs a:hover,.vh-crumbs a:focus-visible{color:var(--accent-2);border-bottom-color:rgba(0,212,232,.55);outline:none}',
+      '.vh-crumbs .sep{opacity:.5;font-size:.72rem}',
+      '.vh-crumbs .cur{color:var(--text);font-weight:800;max-width:24ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.vh-crumb-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;font-size:.8rem;font-weight:800;color:var(--accent-2);text-decoration:none;padding:6px 13px;border-radius:999px;border:1px solid rgba(0,212,232,.34);background:rgba(0,212,232,.10)}',
+      '.vh-crumb-back:hover,.vh-crumb-back:focus-visible{background:rgba(0,212,232,.20);color:#fff;outline:none}',
+      '@media(max-width:640px){.vh-crumbs{font-size:.72rem;gap:4px;margin-bottom:8px}.vh-crumb-back{font-size:.76rem;padding:5px 11px;margin-bottom:12px}}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  /* parts: [{label, href}] — آخر واحد بيتعرض نص (الصفحة اللي انت فيها) */
+  function vhCrumbs(parts) {
+    ensureCrumbCSS();
+    const list = parts.filter(function (p) { return p && p.label; });
+    const html = list.map(function (p, i) {
+      const last = i === list.length - 1;
+      if (last || !p.href) return '<span class="cur"' + (last ? ' aria-current="page"' : '') + '>' + esc(p.label) + '</span>';
+      return '<a href="' + esc(p.href) + '">' + esc(p.label) + '</a>';
+    });
+    return '<nav class="vh-crumbs" aria-label="مسار التنقل">' + html.join('<span class="sep" aria-hidden="true">‹</span>') + '</nav>';
+  }
+
+  function vhCrumbBack(href, name) {
+    ensureCrumbCSS();
+    return '<a class="vh-crumb-back" href="' + esc(href) + '">→ رجوع لـ«' + esc(name) + '»</a>';
+  }
+
+  /* رأس صفحة المجال/المرحلة: خبز + سطر رجوع واحد للمستوى اللي فوق */
+  function vhFieldHead(f, stepId) {
+    const cat = catOf(f.id);
+    const parent = parentFieldOf(f.id);
+    const mStage = /^stage-(\d+)$/.exec(stepId || '');
+    const phase = (mStage && f.phases) ? f.phases[Number(mStage[1])] : null;
+    const parts = [{ label: 'كل المجالات', href: '#/' }];
+    if (cat) parts.push({ label: cat.name, href: '#/c/' + cat.id });
+    if (parent) parts.push({ label: parent.name, href: '#/f/' + parent.id + '/roadmap' });
+    parts.push({ label: f.name, href: phase ? '#/f/' + f.id + '/roadmap' : '' });
+    if (phase && phase.title) parts.push({ label: phase.title });
+    if (phase) return vhCrumbs(parts) + vhCrumbBack('#/f/' + f.id + '/roadmap', f.name);
+    if (parent) return vhCrumbs(parts) + vhCrumbBack('#/f/' + parent.id + '/roadmap', parent.name);
+    if (cat) return vhCrumbs(parts) + vhCrumbBack('#/c/' + cat.id, cat.name);
+    return vhCrumbs(parts);
+  }
+
+  /* رأس صفحة المهارة: خبز + سطر رجوع واحد للمجال اللي الزائر جاي منه */
+  function vhSkillHead(skill, fromField) {
+    const f = fromField ? fieldById(fromField) : null;
+    const cat = f ? catOf(f.id) : null;
+    const parts = [{ label: 'كل المجالات', href: '#/' }];
+    if (cat) parts.push({ label: cat.name, href: '#/c/' + cat.id });
+    if (f) parts.push({ label: f.name, href: '#/f/' + f.id + '/roadmap' });
+    parts.push({ label: skill.name });
+    return vhCrumbs(parts) + (f ? vhCrumbBack('#/f/' + f.id + '/roadmap', f.name) : '');
+  }
+
+  function renderSkill(skillId, fromField) {
+    if (!skillId) { renderSkillIndex(); return; }
+    ensureSkillCSS();
+    app.innerHTML = skLoadingHTML();
+    skLoad(function (err) {
+      /* لو الزائر مشي لصفحة تانية وهو مستني، مانرسمش فوقها */
+      if (String(location.hash || '').indexOf('#/skill') !== 0) return;
+      if (err) {
+        app.innerHTML = skErrorHTML(err.message);
+        const b = document.getElementById('vkRetry');
+        if (b) b.addEventListener('click', function () { vkRetry(); renderSkill(skillId, fromField); });
+        return;
+      }
+      const skill = SK.byId[skillId];
+      if (!skill) { app.innerHTML = skNotFoundHTML(skillId); return; }
+      app.innerHTML = skPageHTML(skill, fromField);
+      skBindPage(skill, fromField);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+  }
+
+  /* ---------- #/skill — دليل المهارات ---------- */
+  function renderSkillIndex() {
+    ensureSkillCSS();
+    app.innerHTML = '<div class="wrap vk-wrap">'
+      + vhCrumbs([{ label: 'كل المجالات', href: '#/' }, { label: 'دليل المهارات' }])
+      + '<header class="vk-head"><span class="vk-kicker">دليل المهارات</span>'
+      + '<h1 class="vk-title">كل المهارات</h1>'
+      + '<p class="vk-sub" id="vkCount">بنجهّز القايمة…</p></header>'
+      + '<div class="vk-search"><input id="vkSearch" type="search" placeholder="دوّر على مهارة… (Python، SQL، Docker)" autocomplete="off" aria-label="بحث في المهارات"></div>'
+      + '<div id="vkList" class="vk-list"></div></div>';
+    const listEl = document.getElementById('vkList');
+    const countEl = document.getElementById('vkCount');
+    const input = document.getElementById('vkSearch');
+    skLoad(function (err) {
+      if (String(location.hash || '').indexOf('#/skill') !== 0) return;
+      if (err) { app.innerHTML = skErrorHTML(err.message); const b = document.getElementById('vkRetry'); if (b) b.addEventListener('click', function () { vkRetry(); renderSkillIndex(); }); return; }
+      const all = (SK.data.skills || []).slice().sort(function (a, b) { return (b.fields_count || 0) - (a.fields_count || 0) || a.name.localeCompare(b.name); });
+      const paint = function () {
+        const q = String(input.value || '').trim().toLowerCase();
+        const hit = !q ? all : all.filter(function (s) {
+          const hay = [s.name, s.name_en, s.ar].concat(s.aliases || []).join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+        countEl.textContent = q
+          ? skNum(hit.length) + ' نتيجة من ' + skNum(all.length) + ' مهارة'
+          : skNum(all.length) + ' مهارة في ' + skNum((SK.data.stats && SK.data.stats.fields_with_skills) || 0) + ' مجال';
+        const show = hit.slice(0, 90);
+        listEl.innerHTML = show.length
+          ? show.map(function (s) {
+            return '<a class="vk-row" href="#/skill/' + esc(s.id) + '">'
+              + '<span class="vkr-name">' + esc(s.name) + '<em>' + esc(s.ar || '') + '</em></span>'
+              + '<span class="vkr-pos">' + skFieldsShort(s.fields_count || 1) + '</span>'
+              + '</a>';
+          }).join('') + (hit.length > show.length ? '<p class="vk-note">بتعرض ' + skNum(show.length) + ' من ' + skNum(hit.length) + ' — اكتب في البحث تضيّق.</p>' : '')
+          : '<p class="vk-note">مفيش مهارة بالاسم ده. جرّب كلمة تانية.</p>';
+      };
+      paint();
+      input.addEventListener('input', paint);
+      try { input.focus({ preventScroll: true }); } catch (e) {}
+    });
+  }
+
+  /* ---------- سطر المهارة جوه صفحة المرحلة ----------
+     المرحلة بتحتاج تعرف: المهارة دي بتتعلّم فين كمان. البيانات بتتجيب بعد
+     أول رسم (مش مع تحميل الصفحة)، ولو الملف مش موجود السطر بيفضل مخفي. */
+  function skPhaseLineHTML(fid, pi) {
+    const ids = (SK.byPhase[fid + '|' + pi] || []);
+    if (!ids.length) return '';
+    const list = ids.map(function (id) { return SK.byId[id]; }).filter(Boolean);
+    if (!list.length) return '';
+    if (list.length === 1) {
+      const s = list[0];
+      const others = Math.max(0, (s.fields_count || 1) - 1);
+      const otherTxt = others === 0 ? '' : others === 1 ? 'مجال واحد تاني' : others === 2 ? 'مجالين تانيين' : (others >= 3 && others <= 10 ? skNum(others) + ' مجالات تانية' : skNum(others) + ' مجال تاني');
+      return '<span class="phsl-t">المهارة <b>' + esc(s.name) + '</b> '
+        + (others > 0 ? 'موجودة كمان في <b>' + otherTxt + '</b>' : 'مش موجودة في مجال تاني لحد دلوقتي')
+        + '</span><a class="phsl-a" href="#/skill/' + esc(s.id) + '?from=' + esc(fid) + '">شوف الكوكبة ←</a>';
+    }
+    return '<span class="phsl-t">مهارات المرحلة دي بتتكرر في مجالات تانية:</span>'
+      + list.slice(0, 4).map(function (s) {
+        const others = Math.max(0, (s.fields_count || 1) - 1);
+        return '<a class="phsl-chip" href="#/skill/' + esc(s.id) + '?from=' + esc(fid) + '">' + esc(s.name)
+          + (others > 0 ? '<i>+' + skFieldsShort(others) + '</i>' : '') + '</a>';
+      }).join('');
+  }
+
+  function mountPhaseSkills(root, f) {
+    const slots = root ? root.querySelectorAll('[data-phskills]') : [];
+    if (!slots.length) return;
+    ensureSkillCSS();
+    let filled = false;
+    const fill = function () {
+      if (filled) return;
+      filled = true;
+      if (SK.status !== 'ready') return;
+      Array.prototype.forEach.call(slots, function (slot) {
+        const parts = String(slot.getAttribute('data-phskills') || '').split(':');
+        const html = skPhaseLineHTML(parts[0], parts[1]);
+        if (!html) return;
+        slot.innerHTML = html;
+        slot.hidden = false;
+      });
+    };
+    /* بعد الرسم، وبعد ما الصفحة تبقى ظاهرة — مش بنأخّر تحميل أي حاجة تانية */
+    setTimeout(function () { skLoad(function () { fill(); }); }, 250);
+  }
+
+  /* ---------- ستايل الصفحة ---------- */
+  function ensureSkillCSS() {
+    if (document.getElementById('vkCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'vkCSS';
+    st.textContent = [
+      '.vk-wrap{padding-top:8px;padding-bottom:56px;max-width:100%}',
+      '.vk-top{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 6px}',
+      '.vk-top .back{margin:0}',
+      '.vk-head{text-align:center;margin:6px auto 14px;max-width:720px}',
+      '.vk-kicker{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.4px;padding:4px 11px;border-radius:999px;color:#d8ccff;background:rgba(124,58,237,.22);border:1px solid rgba(167,139,250,.38)}',
+      '.vk-title{margin:10px 0 6px;font-size:clamp(1.55rem,4.6vw,2.5rem);font-weight:900;line-height:1.25;background:linear-gradient(180deg,#ffffff,#c9bfff);-webkit-background-clip:text;background-clip:text;color:transparent}',
+      '.vk-sub{margin:0;font-size:.88rem;line-height:1.8;color:var(--muted)}',
+      '.vk-alias{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}',
+      '.vk-alias span{font-size:.72rem;padding:3px 9px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.04);font-family:var(--font-mono)}',
+      '.vk-ring-card{position:relative;margin:6px auto 0;padding:14px 12px 12px;border-radius:26px;border:1px solid rgba(167,139,250,.26);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),radial-gradient(120% 90% at 50% 42%,rgba(124,58,237,.26),rgba(0,212,232,.06) 55%,rgba(6,4,15,.30));box-shadow:0 24px 60px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.10);max-width:600px;margin-left:auto;margin-right:auto}',
+      '.vk-ring{position:relative;width:min(100%,520px);aspect-ratio:1/1;margin:0 auto;--vk-core:clamp(118px,38%,182px)}',
+      '.vk-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}',
+      '.vk-lines line{stroke:rgba(167,139,250,.34);stroke-width:1;stroke-dasharray:3 5}',
+      '.vk-lines circle{fill:rgba(0,212,232,.55)}',
+      '.vk-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--vk-core);height:var(--vk-core);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px;text-align:center;box-sizing:border-box;background:radial-gradient(circle at 50% 26%,rgba(167,139,250,.42),rgba(0,212,232,.16) 58%,rgba(9,7,26,.94));border:1px solid rgba(167,139,250,.55);box-shadow:0 0 44px rgba(124,58,237,.45),inset 0 1px 0 rgba(255,255,255,.28);z-index:2}',
+      '.vkc-k{font-size:.6rem;font-weight:800;color:#c9bcff;letter-spacing:.3px}',
+      '.vkc-name{font-size:clamp(.86rem,2.9vw,1.05rem);font-weight:900;line-height:1.35;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}',
+      '.vkc-n{font-size:.66rem;color:var(--muted);font-weight:700}',
+      '.vk-node{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:clamp(78px,23%,112px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 6px 6px;border-radius:14px;text-decoration:none;color:var(--text);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);font:inherit;cursor:pointer;z-index:3;animation:vkNodeIn .46s both;animation-delay:var(--vk-delay,0ms);transition:border-color .2s,background .2s,box-shadow .2s}',
+      '.vk-node:hover,.vk-node:focus-visible{border-color:rgba(0,212,232,.7);background:rgba(0,212,232,.12);outline:none;box-shadow:0 10px 26px -12px rgba(0,212,232,.7)}',
+      '.vkn-name{font-size:.72rem;font-weight:800;line-height:1.3;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}',
+      '.vkn-pos{font-size:.64rem;font-weight:700;color:var(--muted);font-family:var(--font-mono);display:inline-flex;flex-direction:row;gap:2px;align-items:baseline;direction:rtl}',
+      '.vkn-pos i,.vkr-pos i{font-style:normal}',
+      '.vkn-pos bdi,.vkr-pos bdi{font-style:normal}',
+      '.vkn-bar{position:relative;display:block;width:100%;height:3px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}',
+      '.vkn-bar b{position:absolute;top:0;bottom:0;right:0;border-radius:99px;background:linear-gradient(to left,#00d4e8,#a78bfa)}',
+      '.vkn-bar u{position:absolute;top:-1px;bottom:-1px;width:2px;background:#4ade80;border-radius:2px}',
+      '.vk-node.is-here{border-color:#a78bfa;background:rgba(124,58,237,.28);box-shadow:0 0 0 2px rgba(167,139,250,.22),0 12px 30px -14px rgba(124,58,237,.9)}',
+      '.vkn-here{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:.52rem;font-weight:900;white-space:nowrap;padding:1px 7px;border-radius:999px;color:#160a33;background:linear-gradient(180deg,#e9e2ff,#a78bfa)}',
+      '.vk-node-more{background:rgba(255,255,255,.03);border-style:dashed;border-color:rgba(167,139,250,.55);color:#d8ccff}',
+      '.vk-node-more .vkn-name{font-size:.95rem;font-weight:900;line-height:1}',
+      '.vk-node-more.is-open{background:rgba(124,58,237,.22)}',
+      '.vk-ring-hint{margin:10px auto 0;max-width:46ch;text-align:center;font-size:.72rem;line-height:1.8;color:var(--muted-2)}',
+      '.vk-extra{margin:12px auto 2px;max-width:520px;padding:10px 12px 6px;border-radius:16px;border:1px solid rgba(167,139,250,.28);background:rgba(124,58,237,.10)}',
+      '.vk-extra[hidden]{display:none!important}',
+      '.vk-extra-h{font-size:.74rem;font-weight:800;color:#d8ccff;margin:0 2px 8px}',
+      '.vk-row{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;padding:9px 11px;border-radius:12px;text-decoration:none;color:var(--text);border:1px solid var(--line);background:rgba(255,255,255,.03);margin-bottom:6px}',
+      '.vk-row:hover{border-color:var(--line-strong);background:rgba(255,255,255,.06)}',
+      '.vkr-name{font-size:.8rem;font-weight:700;line-height:1.4}',
+      '.vkr-name i{font-style:normal;font-size:.62rem;font-weight:800;color:#160a33;background:#a78bfa;padding:1px 6px;border-radius:999px;margin-right:4px}',
+      '.vkr-name em{font-style:normal;font-size:.68rem;color:var(--muted-2);margin-right:6px}',
+      '.vkr-pos{font-size:.68rem;font-weight:700;color:var(--muted);font-family:var(--font-mono);display:inline-flex;gap:2px;direction:rtl}',
+      '.vkr-bar{grid-column:1/-1;height:3px;border-radius:99px;background:rgba(255,255,255,.10);position:relative;overflow:hidden}',
+      '.vkr-bar b{position:absolute;top:0;bottom:0;right:0;background:linear-gradient(to left,#00d4e8,#a78bfa);border-radius:99px}',
+      '.vk-row.is-here{border-color:rgba(167,139,250,.55);background:rgba(124,58,237,.16)}',
+      '.vk-block{max-width:720px;margin:22px auto 0}',
+      '.vk-block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}',
+      '.vk-block-h h2{margin:0;font-size:1rem;font-weight:900;color:var(--text)}',
+      '.vk-block-a{font-size:.74rem;font-weight:700;color:var(--accent-2);text-decoration:none}',
+      '.vk-block-p{margin:0 0 10px;font-size:.8rem;line-height:1.85;color:var(--muted)}',
+      '.vk-block-p b{color:var(--text)}',
+      '.vk-steps{display:flex;align-items:stretch;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}',
+      '.vk-step{flex:0 0 auto;min-width:118px;max-width:176px;display:flex;flex-direction:column;gap:4px;padding:10px 11px;border-radius:14px;text-decoration:none;color:var(--text);border:1px solid var(--line);background:rgba(255,255,255,.035)}',
+      '.vk-step:hover{border-color:var(--line-strong);background:rgba(255,255,255,.07)}',
+      '.vk-step.is-target{border-color:rgba(0,212,232,.55);background:rgba(0,212,232,.10);box-shadow:0 0 0 1px rgba(0,212,232,.18)}',
+      '.vks-n{width:20px;height:20px;display:grid;place-items:center;border-radius:7px;font-size:.64rem;font-weight:900;color:#0b0a18;background:linear-gradient(180deg,#fff,#c9d4e6)}',
+      '.vks-t{font-size:.76rem;font-weight:700;line-height:1.5}',
+      '.vks-b{font-size:.6rem;font-weight:800;color:#7ff0ff}',
+      '.vks-arrow{align-self:center;color:var(--muted-2);font-size:.85rem}',
+      '.vk-chips{display:flex;flex-wrap:wrap;gap:8px}',
+      '.vk-chip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--text);border:1px solid var(--line);background:rgba(255,255,255,.04)}',
+      '.vk-chip:hover{border-color:rgba(0,212,232,.55);background:rgba(0,212,232,.10)}',
+      '.vk-chip i{font-style:normal;font-size:.64rem;color:var(--muted);font-weight:700}',
+      '.vk-chips-c{justify-content:center;margin:12px 0}',
+      '.vk-note{max-width:720px;margin:20px auto 0;font-size:.72rem;line-height:1.8;color:var(--muted-2);text-align:center}',
+      '.vk-more{margin:14px auto 0;max-width:720px;text-align:center}',
+      '.vk-more a{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:800;color:var(--accent-2);text-decoration:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}',
+      '.vk-more a:hover,.vk-more a:focus-visible{border-color:rgba(0,212,232,.55);background:rgba(0,212,232,.10);outline:none}',
+      '.vk-search{max-width:560px;margin:0 auto 14px}',
+      '.vk-search input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);font:inherit;font-size:.9rem}',
+      '.vk-search input:focus{outline:none;border-color:var(--accent)}',
+      '.vk-list{max-width:620px;margin:0 auto}',
+      '.vk-state{max-width:520px;margin:40px auto;padding:26px 20px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}',
+      '.vk-state b{font-size:1rem;color:var(--text)}',
+      '.vk-state span{font-size:.82rem;color:var(--muted);line-height:1.8}',
+      '.vk-state p{margin:6px 0 0;font-size:.78rem;color:var(--muted-2);line-height:1.8}',
+      '.vk-state.is-bad{border-color:rgba(239,71,111,.4);background:rgba(239,71,111,.07)}',
+      '.vk-state-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}',
+      '.vk-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:12px;border:0;font:inherit;font-size:.82rem;font-weight:800;text-decoration:none;color:#0b0a18;background:linear-gradient(180deg,#fff,#c9d4e6);cursor:pointer}',
+      '.vk-btn.ghost{color:var(--text);background:rgba(255,255,255,.07);border:1px solid var(--line)}',
+      '.vk-spin{width:26px;height:26px;border-radius:50%;border:2px solid rgba(167,139,250,.3);border-top-color:#a78bfa;animation:vkSpin .8s linear infinite}',
+      '@keyframes vkSpin{to{transform:rotate(360deg)}}',
+      '@keyframes vkNodeIn{from{opacity:0;transform:translate(-50%,-50%) scale(.82)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}',
+      '.ph-skill-line{margin:8px 2px 12px;padding:9px 12px;border-radius:13px;border:1px dashed rgba(167,139,250,.42);background:rgba(124,58,237,.10);display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;line-height:1.7;color:var(--muted)}',
+      '.ph-skill-line[hidden]{display:none!important}',
+      '.phsl-t b{color:var(--text)}',
+      '.phsl-a{font-size:.76rem;font-weight:800;color:#c4b5fd;text-decoration:none;white-space:nowrap}',
+      '.phsl-a:hover{color:#fff}',
+      '.phsl-chip{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:999px;text-decoration:none;color:var(--text);border:1px solid rgba(167,139,250,.35);background:rgba(124,58,237,.16)}',
+      '.phsl-chip:hover{border-color:rgba(167,139,250,.7)}',
+      '.phsl-chip i{font-style:normal;font-size:.62rem;color:var(--muted);font-weight:700}',
+      '@media(max-width:520px){.vk-ring-card{padding:12px 8px 10px;border-radius:20px}.vk-node{width:clamp(74px,22%,94px);padding:6px 5px 5px;border-radius:12px}.vkn-name{font-size:.66rem}.vkn-pos{font-size:.58rem}.vk-head{margin-bottom:10px}.vk-block{margin-top:18px}.vk-step{min-width:104px}}',
+      '@media(prefers-reduced-motion:reduce){.vk-node{animation:none}.vk-spin{animation:none}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
   window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', function () { setTimeout(updateFollowBadge, 0); });
   loadCyberTools();
   loadCyberAssets();
 
@@ -9154,6 +12297,9 @@ body.sx-focus-on{overflow:hidden}
     vhNavInit();
     buildAIFab();
     route();
+    /* تابع مجال: الشارة بتتحدّث بدري، والمقارنة بعد أول رسم (idle) */
+    updateFollowBadge();
+    scheduleFollowCheck();
     /* وضع التركيز: لو المستخدم قفل الصفحة وهو جواه، بيرجع لنفس الخطوة */
     setTimeout(function () { try { sxFocusRestore(false); } catch (e) {} }, 220);
   });
@@ -9251,4 +12397,670 @@ body.sx-focus-on{overflow:hidden}
   })();
   window.addEventListener('hashchange', function () { setTimeout(paint, 60); });
   window.addEventListener('load', function () { setTimeout(paint, 200); });
+})();
+/* ============================================================
+   مركز الإشعارات — جرس + عدّاد + بانل (٢١ ديسمبر ٢٠٢٦)
+   ------------------------------------------------------------
+   • جرس في الهيدر (.vhx-nav-in) وعليه عدّاد الإشعارات اللي لسه مقروءة.
+   • البانل بيتفتح من الجرس: قايمة إشعارات، كل واحد بعنوان وسطر ووقت،
+     ونقطة «مقروء/غير مقروء»، وزرار «علّم الكل مقروء».
+   • الأنواع: محتوى جديد في مجال متابع · فرص وأخبار · خطة النهاردة ·
+     شهادة اتوافقت · مرحلة واقفة من فترة.
+   • المصدر الأساسي: جدول push_notifications في Supabase (نفس جدول
+     الـpush kit). القراءة بـselect=* عشان الملف مايتعلّقش بأسماء أعمدة
+     معيّنة، وبندوّر على العنوان/النص/الوقت/النوع بأكتر من اسم.
+   • من غير حساب، أو من غير نت، أو لو الجدول لسه مش موجود: البانل
+     بيشتغل بقايمة محلية (كاش آخر قراءة + تنبيهات من تقدمه نفسه:
+     خطة النهاردة ومرحلة واقفة) — مش بيبوظ ومش بيفضّي.
+   • المقروء محفوظ على الجهاز في volthub.notifications.v1 بمفتاح لكل
+     إشعار، فمفيش كتابة على السيرفر ومفيش اعتماد على صلاحيات RLS.
+   • الكود ده ملف واحد مع app.js بقسم لوحده (قاعدة أمرو: app.js ملف
+     واحد منظم بأقسام)، ومش بيلزمه أي ملف CSS جديد: الستايل بيتحقن من
+     هنا في <style id="vh-notif-css"> بنفس هوية VoltHub.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var CFG = window.VOLTHUB_SB || {};
+  var SB_URL = String(CFG.url || '').replace(/\/+$/, '');
+  var SB_KEY = CFG.anonKey || '';
+  var TABLE = 'push_notifications';
+  var SESSION_KEY = 'volthub.auth.v1';
+  var K_NOTIF = 'volthub.notifications.v1';
+  var K_PLAN = 'volthub.plan.v1';
+  var K_DATES = 'volthub.roadmaps.dates.v1';
+  var K_PROGRESS = 'volthub.roadmaps.progress.v1';
+  var LIMIT = 40;
+  var REFRESH_MS = 60000;
+
+  /* ---------- أدوات صغيرة ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function readJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var p = JSON.parse(raw);
+      if (p && typeof p === 'object' && p.__volthub === 2) p = p.data;
+      return p == null ? fallback : p;
+    } catch (e) { return fallback; }
+  }
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { return false; }
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+
+  /* ---------- الحالة ---------- */
+  var store = readJSON(K_NOTIF, null);
+  if (!store || typeof store !== 'object' || Array.isArray(store)) store = {};
+  store.seen = (store.seen && typeof store.seen === 'object' && !Array.isArray(store.seen)) ? store.seen : {};
+  store.cache = Array.isArray(store.cache) ? store.cache : [];
+  store.fetched = +store.fetched || 0;
+  store.mode = store.mode === 'server' ? 'server' : 'local';
+
+  var open = false;
+  var busy = false;
+  var lastError = 0;
+
+  /* ---------- الأنواع ---------- */
+  var TYPES = {
+    admin: { label: 'رسالة من الإدارة', tone: 'violet' },
+    content: { label: 'محتوى جديد', tone: 'cyan' },
+    news: { label: 'فرص وأخبار', tone: 'amber' },
+    plan: { label: 'خطة', tone: 'violet' },
+    cert: { label: 'شهادة', tone: 'green' },
+    stalled: { label: 'تذكير', tone: 'rose' },
+    other: { label: 'إشعار', tone: 'cyan' }
+  };
+  var ALIASES = {
+    admin: ['admin', 'announcement', 'broadcast', 'notice', 'system_message'],
+    content: ['content', 'new_content', 'newcontent', 'field', 'roadmap', 'stage', 'step', 'course', 'update', 'material'],
+    news: ['news', 'opportunity', 'opportunities', 'job', 'jobs', 'event', 'events', 'report', 'cyber', 'grant'],
+    plan: ['plan', 'daily', 'today', 'schedule', 'reminder', 'streak'],
+    cert: ['cert', 'certificate', 'certificate_approved', 'cert_approved', 'approval', 'approved'],
+    stalled: ['stalled', 'idle', 'inactive', 'stuck', 'followup', 'follow_up', 'paused']
+  };
+  function typeOf(raw) {
+    var s = String(raw == null ? '' : raw).toLowerCase().replace(/[\s\-]+/g, '_');
+    if (!s) return 'other';
+    var k;
+    for (k in ALIASES) { if (ALIASES[k].indexOf(s) !== -1) return k; }
+    for (k in ALIASES) { if (s.indexOf(k) !== -1) return k; }
+    return 'other';
+  }
+
+  /* ---------- تطبيع صف السيرفر ---------- */
+  function pick(row, names) {
+    for (var i = 0; i < names.length; i++) {
+      var v = row[names[i]];
+      if (v !== undefined && v !== null && String(v).trim() !== '') return v;
+    }
+    return '';
+  }
+  function normRow(row, uid) {
+    if (!row || typeof row !== 'object') return null;
+    var id = String(pick(row, ['id', 'notification_id', 'uuid', 'key', 'code']) || '');
+    if (!id) return null;
+    /* لو الجدول فيه عمود مستخدم، منعرضش إشعار حد تاني (RLS بتعمل ده، وده احتياط) */
+    var owner = String(pick(row, ['user_id', 'uid', 'recipient', 'recipient_id', 'to_user']) || '');
+    /* إشعار مربوط بمستخدم تاني مايتعرضش؛ الإشعار العام (من غير user_id) بيتعرض للكل */
+    if (owner && owner !== uid) return null;
+    var when = pick(row, ['created_at', 'inserted_at', 'sent_at', 'ts', 'time', 'date', 'published_at']);
+    var ts = when ? Date.parse(when) : NaN;
+    if (!isFinite(ts)) ts = 0;
+    return {
+      id: id,
+      type: typeOf(pick(row, ['type', 'kind', 'category', 'topic', 'channel'])),
+      title: String(pick(row, ['title', 'heading', 'subject', 'name']) || 'إشعار'),
+      body: String(pick(row, ['body', 'message', 'text', 'desc', 'description', 'content', 'detail']) || ''),
+      url: String(pick(row, ['url', 'link', 'href', 'path', 'target']) || ''),
+      ts: ts,
+      local: false
+    };
+  }
+
+  /* ---------- إشعارات محلية من حالة المستخدم ---------- */
+  function fields() { return (window.VOLTHUB_DATA && window.VOLTHUB_DATA.fields) || []; }
+  function fieldById(id) {
+    var list = fields();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function planItem() {
+    var plan = readJSON(K_PLAN, null);
+    if (!plan || !plan.fieldId || !Array.isArray(plan.days)) return null;
+    var today = ymd(new Date());
+    var day = null;
+    for (var i = 0; i < plan.days.length; i++) if (plan.days[i] && plan.days[i].date === today) { day = plan.days[i]; break; }
+    if (!day || !Array.isArray(day.steps) || !day.steps.length) return null;
+    var prog = readJSON(K_PROGRESS, {}) || {};
+    var mine = prog[plan.fieldId] || {};
+    var left = day.steps.filter(function (s) { return s && s.stepId && !mine[s.stepId]; });
+    if (!left.length) return null;
+    var mins = left.reduce(function (n, s) { return n + (+s.minutes || 0); }, 0);
+    var f = fieldById(plan.fieldId);
+    var n = left.length;
+    var stepsTxt = n === 1 ? 'خطوة واحدة' : n === 2 ? 'خطوتين' : (n <= 10 ? n + ' خطوات' : n + ' خطوة');
+    return {
+      id: 'local:plan:' + today + ':' + plan.fieldId,
+      type: 'plan',
+      title: 'خطة النهاردة',
+      body: stepsTxt + ' في مسار ' + (f ? f.name : plan.fieldId) + (mins ? ' · حوالي ' + mins + ' دقيقة' : ''),
+      url: '#/plan',
+      ts: Date.now(),
+      local: true
+    };
+  }
+  function stalledItems() {
+    var dates = readJSON(K_DATES, {}) || {};
+    var prog = readJSON(K_PROGRESS, {}) || {};
+    var phases = dates.phases || {};
+    var out = [];
+    Object.keys(phases).forEach(function (fid) {
+      var f = fieldById(fid);
+      if (!f || !Array.isArray(f.phases)) return;
+      var mine = prog[fid] || {};
+      Object.keys(phases[fid] || {}).forEach(function (idx) {
+        var rec = phases[fid][idx] || {};
+        if (!rec.started_at || rec.finished_at) return;
+        var days = Math.floor((Date.now() - rec.started_at) / 86400000);
+        if (days < 7) return;
+        var ph = f.phases[+idx];
+        if (!ph) return;
+        var steps = ph.steps || [];
+        var done = steps.filter(function (s) { return mine[s.id]; }).length;
+        if (steps.length && done === steps.length) return;
+        out.push({
+          id: 'local:stalled:' + fid + ':' + idx + ':' + new Date(rec.started_at).toISOString().slice(0, 10),
+          type: 'stalled',
+          title: 'مرحلة واقفة من ' + days + ' يوم',
+          body: '«' + (ph.title || 'مرحلة') + '» في مسار ' + f.name + (steps.length ? ' · ' + done + '/' + steps.length + ' خطوة' : ''),
+          url: '#/f/' + fid + '/roadmap',
+          ts: rec.started_at,
+          local: true,
+          days: days
+        });
+      });
+    });
+    out.sort(function (a, b) { return b.days - a.days; });
+    return out.slice(0, 2);
+  }
+  function localItems() {
+    var list = [];
+    try { var p = planItem(); if (p) list.push(p); } catch (e) {}
+    try { list = list.concat(stalledItems()); } catch (e) {}
+    return list;
+  }
+  function allItems() {
+    var list = (store.cache || []).concat(localItems());
+    list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    return list.slice(0, LIMIT);
+  }
+  function unread(list) {
+    return (list || allItems()).filter(function (n) { return n && n.id && !store.seen[n.id]; }).length;
+  }
+
+  /* ---------- السيرفر ---------- */
+  function session() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      return s && s.access_token ? s : null;
+    } catch (e) { return null; }
+  }
+  function uid() {
+    var s = session();
+    return (s && s.user && s.user.id) ? s.user.id : '';
+  }
+  function sbFetch() {
+    if (!SB_URL || !SB_KEY) return Promise.reject(new Error('no-config'));
+    if (!navigator.onLine) return Promise.reject(new Error('offline'));
+    var s = session();
+    var token = (s && s.access_token) ? s.access_token : SB_KEY;
+    var url = SB_URL + '/rest/v1/' + TABLE + '?select=*&order=created_at.desc&limit=' + LIMIT;
+    return fetch(url, {
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + token, Accept: 'application/json' },
+      cache: 'no-store'
+    }).then(function (r) {
+      if (!r.ok) { var e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+      return r.json();
+    }).then(function (data) {
+      if (Array.isArray(data)) return data;
+      if (data && Array.isArray(data.rows)) return data.rows;
+      return [];
+    });
+  }
+  function refresh(force) {
+    if (busy) return Promise.resolve();
+    var now = Date.now();
+    if (!force && now - store.fetched < REFRESH_MS) { paint(); return Promise.resolve(); }
+    busy = true; lastError = 0; paint();
+    return sbFetch().then(function (rows) {
+      var me = uid();
+      var list = [];
+      rows.forEach(function (row) { var n = normRow(row, me); if (n) list.push(n); });
+      list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+      store.cache = list.slice(0, LIMIT);
+      store.fetched = Date.now();
+      store.mode = 'server';
+      writeJSON(K_NOTIF, store);
+      busy = false;
+      paint();
+    }).catch(function (e) {
+      busy = false;
+      lastError = (e && e.status) || 0;
+      store.mode = 'local';
+      writeJSON(K_NOTIF, store);   /* بنفتكر آخر وضع عشان البانل يفضل ثابت بعد الريفريش */
+      paint();
+    });
+  }
+
+  /* ---------- أيقونات (نفس ستايل أيقونات الهيدر: خط 1.7) ---------- */
+  var P = {
+    bell: '<path d="M12 4.2a5.4 5.4 0 0 0-5.4 5.4c0 4.2-1.6 5.6-1.6 5.6h14s-1.6-1.4-1.6-5.6A5.4 5.4 0 0 0 12 4.2z"/><path d="M10 18.4a2.2 2.2 0 0 0 4 0"/>',
+    layers: '<path d="M12 3.8 4.4 8 12 12.2 19.6 8z"/><path d="M4.4 12.4 12 16.6l7.6-4.2M4.4 16.6 12 20.8l7.6-4.2"/>',
+    spark: '<path d="M12 3.8l1.9 5.1 5.1 1.9-5.1 1.9L12 17.8l-1.9-5.1L5 10.8l5.1-1.9z"/><path d="M18.4 16.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+    cal: '<rect x="3.8" y="5.4" width="16.4" height="15" rx="3"/><path d="M8.2 3.4v3.6M15.8 3.4v3.6M3.8 10.2h16.4"/><path d="M8.4 14.4h2M13.6 14.4h2"/>',
+    award: '<circle cx="12" cy="9.4" r="4.6"/><path d="M8.6 13.4 7.2 20.6l4.8-2.2 4.8 2.2-1.4-7.2"/>',
+    pause: '<circle cx="12" cy="12" r="8.2"/><path d="M10.2 9.4v5.2M13.8 9.4v5.2"/>',
+    mail: '<rect x="3.6" y="5.8" width="16.8" height="12.4" rx="3"/><path d="M4.2 7.4 12 13l7.8-5.6"/>',
+    check: '<path d="M5 12.6l4.4 4.2L19 6.6"/>',
+    x: '<path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/>'
+  };
+  function svg(name, cls) {
+    return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || P.bell) + '</svg>';
+  }
+
+  /* ---------- الوقت ---------- */
+  function relTime(ts) {
+    if (!ts) return '';
+    var diff = Date.now() - ts;
+    if (diff < 0) diff = 0;
+    var m = Math.floor(diff / 60000);
+    if (m < 1) return 'الآن';
+    if (m < 60) return 'من ' + m + ' دقيقة';
+    var h = Math.floor(m / 60);
+    if (h < 24) return 'من ' + h + ' ساعة';
+    var d = Math.floor(h / 24);
+    if (d === 1) return 'امبارح';
+    if (d < 7) return 'من ' + d + ' أيام';
+    var dt = new Date(ts);
+    return dt.getDate() + '/' + (dt.getMonth() + 1) + '/' + String(dt.getFullYear()).slice(2);
+  }
+  function fullTime(ts) {
+    if (!ts) return '';
+    var d = new Date(ts);
+    return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() + ' · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  /* ---------- الـDOM ---------- */
+  var bell = null, panel = null, listEl = null, subEl = null, footEl = null, allBtn = null;
+
+  function css() {
+    if (document.getElementById('vh-notif-css')) return;
+    var st = document.createElement('style');
+    st.id = 'vh-notif-css';
+    st.textContent = [
+      '.vhx-bell{position:relative;flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;',
+      'border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);',
+      'color:#e9e4ff;cursor:pointer;padding:0;transition:background .16s,border-color .16s,color .16s}',
+      '.vhx-bell:hover{background:rgba(124,58,237,.28);border-color:rgba(167,139,250,.5);color:#fff}',
+      '.vhx-bell[aria-expanded="true"]{background:rgba(124,58,237,.42);border-color:rgba(167,139,250,.6);color:#fff}',
+      '.vhx-bell svg{width:19px;height:19px}',
+      '.vhx-bell-badge{position:absolute;top:-5px;inset-inline-end:-5px;min-width:18px;height:18px;padding:0 5px;',
+      'border-radius:9px;background:linear-gradient(145deg,#f43f5e,#a21caf);color:#fff;font-size:10.5px;font-weight:800;',
+      'line-height:18px;text-align:center;font-family:var(--font-ar,"Cairo",sans-serif);',
+      'box-shadow:0 8px 18px -8px rgba(244,63,94,.95),inset 0 1px 0 rgba(255,255,255,.35)}',
+      '.vhx-bell-badge[hidden]{display:none}',
+      '.vhx-bell.has-unread::after{content:"";position:absolute;inset:-2px;border-radius:14px;',
+      'border:1px solid rgba(244,63,94,.45);animation:vhnPing 2.6s ease-out infinite;pointer-events:none}',
+      '@keyframes vhnPing{0%{opacity:.85;transform:scale(.92)}70%{opacity:0;transform:scale(1.16)}100%{opacity:0}}',
+      '.vhn-panel{position:fixed;z-index:140;width:min(384px,calc(100vw - 20px));max-height:min(70vh,540px);',
+      'display:flex;flex-direction:column;overflow:hidden;border-radius:20px;border:1px solid rgba(255,255,255,.14);',
+      'background:linear-gradient(180deg,rgba(24,17,56,.97),rgba(11,8,30,.99));color:var(--text,#f2f0ff);',
+      'box-shadow:0 44px 90px -34px rgba(0,0,0,.96),inset 0 1px 0 rgba(255,255,255,.12);',
+      'backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);',
+      'font-family:var(--font-ar,"Cairo",sans-serif);direction:rtl;text-align:start;',
+      'transform-origin:top center;animation:vhnIn .16s ease-out}',
+      '@keyframes vhnIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}',
+      '.vhn-panel[hidden]{display:none}',
+      '.vhn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;',
+      'padding:14px 16px 12px;border-bottom:1px solid rgba(255,255,255,.09)}',
+      '.vhn-head b{font-size:15px;font-weight:800;color:#fff;display:block;line-height:1.3}',
+      '.vhn-sub{display:block;font-size:11px;color:#a49ccb;margin-top:3px;font-weight:600}',
+      '.vhn-all{flex:0 0 auto;height:30px;padding:0 11px;border-radius:999px;cursor:pointer;',
+      'border:1px solid rgba(0,212,232,.35);background:rgba(0,212,232,.12);color:#7ff0ff;',
+      'font-family:inherit;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;gap:5px}',
+      '.vhn-all:hover{background:rgba(0,212,232,.22);color:#fff}',
+      '.vhn-all:disabled{opacity:.42;cursor:default}',
+      '.vhn-all svg{width:13px;height:13px}',
+      '.vhn-head-btns{display:flex;align-items:center;gap:6px;flex:0 0 auto}',
+      '.vhn-x{display:none;width:30px;height:30px;border-radius:999px;place-items:center;cursor:pointer;',
+      'border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#cfcae8;padding:0}',
+      '.vhn-x:hover{background:rgba(255,255,255,.1);color:#fff}',
+      '.vhn-x svg{width:13px;height:13px}',
+      '.vhn-list{overflow-y:auto;overscroll-behavior:contain;padding:6px;display:flex;flex-direction:column;gap:2px;',
+      'scrollbar-width:thin;scrollbar-color:rgba(167,139,250,.45) transparent}',
+      '.vhn-list::-webkit-scrollbar{width:6px}',
+      '.vhn-list::-webkit-scrollbar-thumb{background:rgba(167,139,250,.42);border-radius:99px}',
+      '.vhn-list::-webkit-scrollbar-track{background:transparent}',
+      '.vhn-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;width:100%;',
+      'text-align:start;padding:10px 10px 11px;border-radius:14px;border:1px solid transparent;background:none;',
+      'color:inherit;font-family:inherit;cursor:pointer}',
+      '.vhn-item:hover{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.08)}',
+      '.vhn-item.is-unread{background:rgba(124,58,237,.13);border-color:rgba(167,139,250,.22)}',
+      '.vhn-item.is-unread:hover{background:rgba(124,58,237,.2)}',
+      '.vhn-ico{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;',
+      'border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#dcd6ff}',
+      '.vhn-ico svg{width:16px;height:16px}',
+      '.vhn-t-cyan{color:#7ff0ff;border-color:rgba(0,212,232,.34);background:rgba(0,212,232,.12)}',
+      '.vhn-t-amber{color:#ffd27a;border-color:rgba(251,191,36,.34);background:rgba(251,191,36,.12)}',
+      '.vhn-t-violet{color:#c9b8ff;border-color:rgba(167,139,250,.38);background:rgba(124,58,237,.18)}',
+      '.vhn-t-green{color:#7ff0b0;border-color:rgba(74,222,128,.34);background:rgba(74,222,128,.12)}',
+      '.vhn-t-rose{color:#ff9db1;border-color:rgba(244,63,94,.34);background:rgba(244,63,94,.12)}',
+      '.vhn-tx{min-width:0;display:block}',
+      '.vhn-tx b{display:block;font-size:12.8px;font-weight:800;color:#fff;line-height:1.5;',
+      'white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.vhn-tx i{display:block;font-style:normal;font-size:11.6px;color:#b9b2dc;line-height:1.6;margin-top:2px;',
+      'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+      '.vhn-tx em{display:block;font-style:normal;font-size:10.5px;color:#8b84b8;margin-top:5px;font-weight:700}',
+      '.vhn-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;background:transparent;flex:0 0 auto}',
+      '.vhn-item.is-unread .vhn-dot{background:#00d4e8;box-shadow:0 0 10px rgba(0,212,232,.9)}',
+      '.vhn-empty{padding:34px 22px 30px;text-align:center}',
+      '.vhn-empty-ico{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;margin:0 auto 12px;',
+      'color:#c9b8ff;border:1px solid rgba(167,139,250,.32);background:rgba(124,58,237,.16)}',
+      '.vhn-empty-ico svg{width:24px;height:24px}',
+      '.vhn-empty b{display:block;font-size:13.5px;color:#fff;font-weight:800}',
+      '.vhn-empty p{margin:6px 0 0;font-size:11.8px;line-height:1.8;color:#a49ccb}',
+      '.vhn-foot{display:flex;align-items:center;gap:6px;padding:9px 14px;border-top:1px solid rgba(255,255,255,.08);',
+      'font-size:10.5px;color:#8b84b8;font-weight:700;background:rgba(255,255,255,.02)}',
+      '.vhn-foot .vhn-live{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.9)}',
+      '.vhn-foot .vhn-off{width:6px;height:6px;border-radius:50%;background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,.8)}',
+      '.vhn-skel{height:56px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));',
+      'background-size:200% 100%;animation:vhnShine 1.1s linear infinite;margin:4px}',
+      '@keyframes vhnShine{from{background-position:200% 0}to{background-position:-200% 0}}',
+      '@media (max-width:640px){.vhx-bell{width:34px;height:34px;border-radius:11px}.vhx-bell svg{width:17px;height:17px}',
+      '.vhn-panel{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-height:74vh;',
+      'border-radius:22px;transform-origin:bottom center}.vhn-x{display:inline-flex}}',
+      '.vhn-push{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px 12px;border-top:1px solid rgba(255,255,255,.07);background:rgba(124,58,237,.1)}',
+      '.vhn-push[hidden]{display:none}',
+      '.vhn-push-tx{font-size:11.2px;line-height:1.6;color:#cfc9ec;font-weight:600}',
+      '.vhn-pushbtn{flex:0 0 auto;height:30px;padding:0 12px;border-radius:999px;cursor:pointer;border:1px solid rgba(0,212,232,.45);background:rgba(0,212,232,.16);color:#9ff2ff;font:800 11.5px var(--font-ar,"Cairo",sans-serif)}',
+      '.vhn-pushbtn:hover{background:rgba(0,212,232,.26);color:#fff}',
+      '.vhn-pushbtn.off{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#cfc9ec}',
+      '.vhn-pushbtn:disabled{opacity:.5;cursor:progress}',
+      '@media (prefers-reduced-motion:reduce){.vhx-bell.has-unread::after{animation:none}.vhn-panel{animation:none}.vhn-skel{animation:none}}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  /* ---------- الرسم ---------- */
+  function paintBadge(n) {
+    if (!bell) return;
+    var badge = bell.querySelector('.vhx-bell-badge');
+    if (!badge) return;
+    if (n > 0) {
+      badge.textContent = n > 99 ? '99+' : String(n);
+      badge.hidden = false;
+      bell.classList.add('has-unread');
+    } else {
+      badge.hidden = true;
+      bell.classList.remove('has-unread');
+    }
+    bell.setAttribute('aria-label', n > 0 ? ('الإشعارات — ' + n + ' غير مقروءة') : 'الإشعارات');
+    bell.setAttribute('title', n > 0 ? ('الإشعارات (' + n + ')') : 'الإشعارات');
+  }
+
+  function itemHTML(n) {
+    var t = TYPES[n.type] || TYPES.other;
+    var seen = !!store.seen[n.id];
+    return '<button class="vhn-item' + (seen ? '' : ' is-unread') + '" type="button" data-id="' + esc(n.id) + '"' +
+      (n.url ? ' data-url="' + esc(n.url) + '"' : '') + ' title="' + esc(fullTime(n.ts)) + '">' +
+      '<span class="vhn-ico vhn-t-' + t.tone + '">' + svg(n.type === 'admin' ? 'mail' : n.type === 'cert' ? 'award' : n.type === 'plan' ? 'cal' : n.type === 'news' ? 'spark' : n.type === 'stalled' ? 'pause' : 'layers') + '</span>' +
+      '<span class="vhn-tx"><b>' + esc(n.title) + '</b>' +
+      (n.body ? '<i>' + esc(n.body) + '</i>' : '') +
+      '<em>' + esc(t.label) + (n.ts ? ' · ' + esc(relTime(n.ts)) : '') + '</em></span>' +
+      '<span class="vhn-dot" aria-hidden="true"></span>' +
+      '</button>';
+  }
+
+  function emptyHTML() {
+    return '<div class="vhn-empty"><span class="vhn-empty-ico">' + svg('bell') + '</span>' +
+      '<b>مفيش إشعارات لسه</b>' +
+      '<p>لما يبقى فيه جديد في مجال متابعك، أو خطة النهاردة، أو شهادة اتوافقت — هتلاقيه هنا.</p></div>';
+  }
+
+  function paintPanel(list) {
+    if (!panel) return;
+    var n = unread(list);
+    if (subEl) subEl.textContent = n > 0 ? (n + ' غير مقروءة من ' + list.length) : (list.length ? 'كله مقروء' : '');
+    if (allBtn) {
+      allBtn.disabled = n === 0;
+      allBtn.style.display = list.length ? '' : 'none';
+    }
+    if (listEl) {
+      if (busy && !list.length) listEl.innerHTML = '<div class="vhn-skel"></div><div class="vhn-skel"></div><div class="vhn-skel"></div>';
+      else listEl.innerHTML = list.length ? list.map(itemHTML).join('') : emptyHTML();
+    }
+    if (footEl) {
+      var txt, cls;
+      if (busy) { txt = 'بيحدّث…'; cls = 'vhn-off'; }
+      else if (store.mode === 'server') { txt = 'متزامن مع حسابك' + (store.fetched ? ' · آخر تحديث ' + relTime(store.fetched) : ''); cls = 'vhn-live'; }
+      else if (!session()) { txt = 'قايمة محلية · سجّل دخول عشان إشعاراتك تتزامن'; cls = 'vhn-off'; }
+      else if (!navigator.onLine) { txt = 'مفيش نت · بتشوف آخر إشعارات محفوظة على جهازك'; cls = 'vhn-off'; }
+      else if (lastError === 404) { txt = 'قايمة محلية · جدول الإشعارات لسه مش متظبط'; cls = 'vhn-off'; }
+      else { txt = 'قايمة محلية · مش قادر أوصل للسيرفر دلوقتي'; cls = 'vhn-off'; }
+      footEl.innerHTML = '<span class="' + cls + '"></span><span>' + esc(txt) + '</span>';
+    }
+  }
+
+  /* ---------- إشعارات المتصفح (Web Push) ---------- */
+  var pushEl = null;
+
+  /* المجالات اللي المستخدم بيتابعها — بتتبعت مع الاشتراك عشان
+     الإشعار يوصله حسب اهتمامه، مش لكل حاجة. */
+  function followedFields() {
+    var f = readJSON('volthub.roadmaps.follows.v1', {}) || {};
+    try { return Object.keys(f).slice(0, 40); } catch (e) { return []; }
+  }
+
+  function paintPush() {
+    if (!pushEl) return;
+    var VP = window.VHPush;
+    if (!VP || !VP.supported || !VP.supported()) { pushEl.hidden = true; return; }
+    if (VP.needsInstall && VP.needsInstall()) {
+      pushEl.hidden = false;
+      pushEl.innerHTML = '<span class="vhn-push-tx">عشان الإشعارات تشتغل على الآيفون، ضيف الموقع على الشاشة الأول.</span>';
+      return;
+    }
+    VP.status().then(function (st) {
+      if (!st || !st.supported) { pushEl.hidden = true; return; }
+      pushEl.hidden = false;
+      if (st.subscribed) {
+        pushEl.innerHTML = '<span class="vhn-push-tx">إشعارات المتصفح شغالة على الجهاز ده</span>' +
+          '<button class="vhn-pushbtn off" type="button" data-push="off">اقفلها</button>';
+        return;
+      }
+      if (st.permission === 'denied') {
+        pushEl.innerHTML = '<span class="vhn-push-tx">المتصفح رافض الإشعارات — فعّلها من إعدادات الموقع في المتصفح.</span>';
+        return;
+      }
+      pushEl.innerHTML = '<span class="vhn-push-tx">عايز إشعار على جهازك لما ينزل جديد؟</span>' +
+        '<button class="vhn-pushbtn" type="button" data-push="on">شغّل الإشعارات</button>';
+    }).catch(function () { pushEl.hidden = true; });
+  }
+
+  function pushClick(e) {
+    var b = e.target.closest ? e.target.closest('[data-push]') : null;
+    if (!b || !window.VHPush) return;
+    e.stopPropagation();
+    var on = b.getAttribute('data-push') === 'on';
+    b.disabled = true;
+    var p = on ? window.VHPush.enable(followedFields()) : window.VHPush.disable();
+    p.then(function () { paintPush(); }).catch(function (err) {
+      var c = err && err.message;
+      pushEl.hidden = false;
+      if (c === 'ios_install_first') pushEl.innerHTML = '<span class="vhn-push-tx">ضيف الموقع على الشاشة الأول، وبعدها شغّل الإشعارات.</span>';
+      else if (c === 'denied') pushEl.innerHTML = '<span class="vhn-push-tx">المتصفح رفض الإشعارات.</span>';
+      else pushEl.innerHTML = '<span class="vhn-push-tx">ماحصلش — جرّب تاني.</span>';
+    });
+  }
+
+  function paint() {
+    var list = allItems();
+    paintBadge(unread(list));
+    if (open) paintPanel(list);
+  }
+
+  /* ---------- الفتح والقفل ---------- */
+  function place() {
+    if (!panel || !bell) return;
+    var r = bell.getBoundingClientRect();
+    var vw = window.innerWidth;
+    if (vw <= 640) { panel.style.top = 'auto'; panel.style.left = '8px'; panel.style.right = '8px'; return; }
+    var w = panel.offsetWidth || 384;
+    /* البانل بيطلع من ناحية الجرس (طرفه الأيمن عند طرف الجرس الأيمن)،
+       ولو مفيش مساحة على اليمين بيمتد لبرّه من ناحية الشمال. */
+    var left = Math.round(r.right - w);
+    if (left < 12) left = Math.round(r.left - 8);
+    left = Math.max(12, Math.min(left, vw - w - 12));
+    panel.style.left = left + 'px';
+    panel.style.right = 'auto';
+    panel.style.top = Math.round(r.bottom + 10) + 'px';
+  }
+
+  function openPanel() {
+    if (!panel || open) return;
+    open = true;
+    panel.hidden = false;
+    bell.setAttribute('aria-expanded', 'true');
+    paintPanel(allItems());
+    place();
+    try { panel.focus({ preventScroll: true }); } catch (e) {}
+    paintPush();
+    refresh(false);
+  }
+  function closePanel() {
+    if (!panel || !open) return;
+    open = false;
+    panel.hidden = true;
+    bell.setAttribute('aria-expanded', 'false');
+    try { bell.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function togglePanel() { open ? closePanel() : openPanel(); }
+
+  function markSeen(id) {
+    if (!id) return;
+    store.seen[id] = Date.now();
+    writeJSON(K_NOTIF, store);
+    paint();
+  }
+  function markAll() {
+    var list = allItems();
+    var t = Date.now();
+    list.forEach(function (n) { if (n && n.id) store.seen[n.id] = t; });
+    writeJSON(K_NOTIF, store);
+    paint();
+  }
+  function follow(url) {
+    if (!url) return;
+    if (/^https?:\/\//i.test(url)) { window.open(url, '_blank', 'noopener'); return; }
+    if (url.charAt(0) === '#') { location.hash = url; return; }
+    location.href = url;
+  }
+
+  /* ---------- التركيب ---------- */
+  function buildPanel() {
+    panel = document.createElement('div');
+    panel.className = 'vhn-panel';
+    panel.id = 'vhnPanel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'الإشعارات');
+    panel.setAttribute('tabindex', '-1');
+    panel.hidden = true;
+    panel.innerHTML =
+      '<div class="vhn-head"><div class="vhn-head-t"><b>الإشعارات</b><span class="vhn-sub"></span></div>' +
+      '<div class="vhn-head-btns"><button class="vhn-all" type="button">' + svg('check') + '<span>علّم الكل مقروء</span></button>' +
+      '<button class="vhn-x" type="button" aria-label="إغلاق الإشعارات">' + svg('x') + '</button></div></div>' +
+      '<div class="vhn-list"></div><div class="vhn-push" hidden></div><div class="vhn-foot"></div>';
+    document.body.appendChild(panel);
+    listEl = panel.querySelector('.vhn-list');
+    subEl = panel.querySelector('.vhn-sub');
+    footEl = panel.querySelector('.vhn-foot');
+    allBtn = panel.querySelector('.vhn-all');
+    pushEl = panel.querySelector('.vhn-push');
+    if (pushEl) pushEl.addEventListener('click', pushClick);
+
+    allBtn.addEventListener('click', function (e) { e.stopPropagation(); markAll(); });
+    var xBtn = panel.querySelector('.vhn-x');
+    if (xBtn) xBtn.addEventListener('click', function (e) { e.stopPropagation(); closePanel(); });
+    listEl.addEventListener('click', function (e) {
+      var it = e.target.closest ? e.target.closest('.vhn-item') : null;
+      if (!it) return;
+      var id = it.getAttribute('data-id');
+      var url = it.getAttribute('data-url');
+      markSeen(id);
+      closePanel();
+      follow(url);
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (!open) return;
+      if (panel.contains(e.target) || bell.contains(e.target)) return;
+      closePanel();
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (open && (e.key === 'Escape' || e.key === 'Esc')) { e.stopPropagation(); closePanel(); }
+    });
+    window.addEventListener('resize', function () { if (open) place(); });
+    window.addEventListener('scroll', function () { if (open) place(); }, { passive: true });
+    window.addEventListener('online', function () { refresh(true); });
+  }
+
+  function buildBell(nav) {
+    bell = document.createElement('button');
+    bell.className = 'vhx-bell';
+    bell.type = 'button';
+    bell.setAttribute('aria-haspopup', 'dialog');
+    bell.setAttribute('aria-expanded', 'false');
+    bell.setAttribute('aria-controls', 'vhnPanel');
+    bell.setAttribute('aria-label', 'الإشعارات');
+    bell.setAttribute('title', 'الإشعارات');
+    bell.innerHTML = svg('bell') + '<span class="vhx-bell-badge" hidden>0</span>';
+    var anchor = nav.querySelector('.vhx-menu-btn');
+    if (anchor) nav.insertBefore(bell, anchor); else nav.appendChild(bell);
+    bell.addEventListener('click', function (e) { e.stopPropagation(); togglePanel(); });
+  }
+
+  function mount() {
+    var nav = document.querySelector('.vhx-nav-in');
+    if (!nav) return;
+    if (document.querySelector('.vhx-bell')) { paint(); return; }   /* مركّب خلاص */
+    css();
+    buildBell(nav);
+    buildPanel();
+    paint();
+    paintPush();
+    refresh(false);
+    var A = window.VHAuth;
+    if (A && A.onChange) {
+      try { A.onChange(function () { refresh(true); }); } catch (e) {}
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+
+  /* للاختبار والاستخدام من الكونسول */
+  window.VHNotify = {
+    open: openPanel,
+    close: closePanel,
+    refresh: function () { return refresh(true); },
+    count: function () { return unread(allItems()); },
+    items: allItems
+  };
 })();

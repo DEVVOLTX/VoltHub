@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-20.7';
+const VERSION = '2026-12-21.7';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -16,6 +16,7 @@ const SHELL = [
   './libs/fuse.min.js',
   './js/icons.js',
   './js/orientation.js',
+  './js/landscape.js',
   './css/neo.css',
   './css/style.css',
   './css/neo-standalone.css',
@@ -30,6 +31,7 @@ const SHELL = [
   './fonts/f5.woff2',
   './data/data.js',
   './data/fields-pack-2026-12-16.js',
+  './data/fields-pack-2026-12-21.js',
   './data/channels.js',
   './data/skills.js',
   './data/exams.js',
@@ -38,12 +40,17 @@ const SHELL = [
   './js/tools-lab.js',
   './js/pixelfx.js',
   './js/ui-prompts.js',
+  './js/slider-confirm.js',
+  './js/cert-record.js',
   './js/general-prompts.js',
   './js/suggest.js',
+  './js/push.js',
   './js/tools-meta.js',
   './js/tools-files.js',
   './js/tools-extra.js',
   './pages/tools-frame.html',
+  './pages/glossary.html',
+  './assets/glossary.json',
   './css/tools-lab.css',
   './css/uv-card.css',
   './css/pixelfx.css',
@@ -405,6 +412,56 @@ self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
+/* ============================================================
+   إشعارات الـWeb Push (js/push.js بيستخدم الاشتراك ده).
+   البلوك ده لازم يفضل قبل الـfetch listener.
+   النص هنا بيتبعت لـshowNotification كنص عادي (مش HTML)،
+   فمفيش أي احتمال يتنفّذ كود من محتوى الإشعار.
+   ============================================================ */
+
+self.addEventListener('push', (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; }
+  catch (e) { data = { body: event.data ? event.data.text() : '' }; }
+
+  const title = String((data && data.title) || 'VoltHub').slice(0, 120);
+  const options = {
+    body: String((data && data.body) || '').slice(0, 300),
+    icon: '/icons/icon-192.png',
+    badge: '/icons/favicon-48.png',
+    dir: 'rtl',
+    lang: 'ar',
+    tag: String((data && data.tag) || 'volthub').slice(0, 40),
+    renotify: !!(data && data.tag),
+    data: { url: String((data && data.url) || '/').slice(0, 200), kind: String((data && data.kind) || '').slice(0, 20) },
+    vibrate: [90, 40, 90]
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = (event.notification.data && event.notification.data.url) || '/';
+  let url;
+  try { url = new URL(target, self.location.origin).href; } catch (e) { url = self.location.origin + '/'; }
+  /* لينكات برّه الموقع بتترمي — الإشعار مش هيودي حد على موقع تاني */
+  if (url.indexOf(self.location.origin) !== 0) url = self.location.origin + '/';
+
+  event.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of wins) {
+      if (c.url.indexOf(self.location.origin) !== 0) continue;
+      try {
+        await c.focus();
+        if ('navigate' in c) await c.navigate(url);
+        else c.postMessage({ type: 'VH_OPEN', url: url });
+        return;
+      } catch (e) { /* جرّب النافذة اللي بعدها */ }
+    }
+    await self.clients.openWindow(url);
+  })());
+});
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -465,8 +522,12 @@ async function networkFirst(req) {
     if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
     return res;
   } catch (err) {
+    /* cleanUrls: /pages/glossary بيتخزن في الكاش باسم pages/glossary.html،
+       فلو الطلب أوفلاين ومساره من غير .html بنجيب النسخة اللي بالـ.html */
+    const _u = new URL(req.url);
+    const _cleanAlt = _u.pathname.replace(/\/+$/, '') + '.html';
     const hit = (await cache.match(req)) ||
-      (req.mode === 'navigate' ? ((await cache.match('./index.html')) || (await cache.match('./'))) : null);
+      (req.mode === 'navigate' ? ((await cache.match(_cleanAlt)) || (await cache.match('./index.html')) || (await cache.match('./'))) : null);
     if (hit) return hit;
     if (req.mode !== 'navigate') return Response.error();
     return new Response(

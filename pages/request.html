@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
+<script src="../js/landscape.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>اطلب شهادتك — VoltHub</title>
@@ -411,6 +412,82 @@
         }
 
         // الوحدات المكتملة: مسار كامل (كل خطوات المجال) أو مرحلة كاملة
+        /* ---------- سجل الشهادة: وقت المذاكرة + نتايج كل المراحل ----------
+           العدّاد volthub.study.v1 بيتجمع في app.js وانت فاتح صفحات المجالات،
+           ونتايج الامتحانات في volthub.roadmaps.exams.v1 (exams.js).
+           الاتنين بيتقروا هنا وقت الطلب، والسيرفر بيبعتها مع الشهادة. */
+        function readStudy() {
+          try {
+            var raw = localStorage.getItem("volthub.study.v1");
+            if (!raw) return { total: 0 };
+            var p = JSON.parse(raw);
+            var d = p && p.__volthub === 2 ? p.data : p;
+            return d && typeof d.total === "number" ? d : { total: 0 };
+          } catch (e) {
+            return { total: 0 };
+          }
+        }
+
+        function recordFor(c) {
+          var fid = c.track && c.track.id ? c.track.id : "";
+          var f = fid
+            ? (D.fields || []).filter(function (x) {
+                return x.id === fid;
+              })[0]
+            : null;
+          var study = readStudy();
+          var X = window.VOLTHUB_EXAMS;
+          var exams = [];
+          if (f && X && X.stageResult) {
+            (f.phases || []).forEach(function (ph, i) {
+              var r = X.stageResult(fid, i);
+              if (!r || !r.best) return;
+              var total = X.STAGE_N || 5;
+              exams.push({
+                stage_index: i + 1,
+                stage_title: ph.title,
+                score: r.best,
+                total: total,
+                passed: r.best >= (X.STAGE_PASS || 4),
+                at: r.at || null,
+              });
+            });
+          }
+          var fp = (progress && progress[fid]) || {};
+          var done = Object.keys(fp).filter(function (k) {
+            return fp[k];
+          }).length;
+          return {
+            study_seconds: study.total || 0,
+            exams: exams,
+            steps_done: done,
+            stages_done: exams.filter(function (e) {
+              return e.passed;
+            }).length,
+            stages_total: f ? (f.phases || []).length : 0,
+            field_id: fid || null,
+          };
+        }
+
+        /* كود الشهادة بيتحفظ على الجهاز لما تظهر «اتوافق عليها»،
+           عشان صفحة الحساب تعرض «شهاداتي» من غير ما يدوّر عليه. */
+        function saveMine(code, unit) {
+          try {
+            var raw = localStorage.getItem("volthub.certs.mine.v1");
+            var p = raw ? JSON.parse(raw) : null;
+            var list = p && p.__volthub === 2 ? p.data : p;
+            if (!Array.isArray(list)) list = [];
+            list = list.filter(function (x) {
+              return x && x.code !== code;
+            });
+            list.unshift({ code: code, unit: unit || "", at: new Date().toISOString() });
+            localStorage.setItem(
+              "volthub.certs.mine.v1",
+              JSON.stringify({ __volthub: 2, t: Date.now(), data: list.slice(0, 30) })
+            );
+          } catch (e) {}
+        }
+
         function candidates() {
           var out = [];
           (D.fields || []).forEach(function (f) {
@@ -661,6 +738,7 @@
                     ? "اتوافق عليها"
                     : "مرفوضة";
               if (s === "approved" && res.json.code) {
+                saveMine(res.json.code, res.json.unit_name || "");
                 st.innerHTML =
                   '<a class="link" href="/verify/' +
                   esc(res.json.code) +
@@ -712,6 +790,7 @@
             evidence: evidenceFor(c),
           };
           if (examRep) payload.exam = examRep;
+          payload.record = recordFor(c);
           if (
             payload.email &&
             !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)
@@ -790,12 +869,40 @@
           if (!b) return;
           var c = list[parseInt(b.getAttribute("data-i"), 10)];
           if (!c) return;
-          b.disabled = true;
-          b.textContent = "بنبعت…";
-          submit(c).then(function () {
-            b.disabled = false;
-            b.textContent = "اطلب شهادة";
-          });
+          var send = function () {
+            b.disabled = true;
+            b.textContent = "بنبعت…";
+            var job = submit(c);
+            /* submit بيرجع undefined لو فيه بيانات ناقصة (الاسم مثلاً) — من غير
+               الحاجز ده كان بيطلع خطأ في الكونسول بعد كل ضغطة. */
+            if (job && job.then) {
+              job.then(function () {
+                b.disabled = false;
+                b.textContent = "اطلب شهادة";
+              });
+            } else {
+              b.disabled = false;
+              b.textContent = "اطلب شهادة";
+            }
+          };
+          /* «اسحب للتأكيد» قبل ما الطلب يتبعت. لو الكومبوننت مش متحمّل،
+             بنبعت زي الأول من غير أي تأكيد إضافي. */
+          if (window.VHSliderConfirm) {
+            window.VHSliderConfirm.open({
+              title: "تأكيد طلب الشهادة",
+              sub: "الطلب بيتبعت للمراجعة، وبعد الموافقة بتوصلك الشهادة على الإيميل اللي فوق. السحب لآخر الشريط معناه إنك متأكد من الوحدة.",
+              action: "ارسل الطلب",
+              approved: "طلب شهادة: " + c.unit_name,
+              tone: "brand",
+              details: [
+                { k: "الوحدة", v: c.unit_name },
+                { k: "الخطوات", v: c.steps.done + " من " + c.steps.total }
+              ],
+              onComplete: send
+            });
+            return;
+          }
+          send();
         });
 
         var sn = savedName();
@@ -819,6 +926,7 @@
         renderMine();
       })();
     </script>
+  <script src="../js/slider-confirm.js"></script>
   <script src="../js/orientation.js"></script>
 </body>
 </html>

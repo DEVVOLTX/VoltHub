@@ -1,0 +1,6950 @@
+[
+ {
+  "en": "VPN",
+  "ar": "شبكة خاصة افتراضية",
+  "def": "نفق مشفّر بين جهازك وسيرفر وسيط، يجعل اتصالك يظهر من عنوان IP آخر.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-5"
+ },
+ {
+  "en": "VPS",
+  "ar": "سيرفر افتراضي خاص",
+  "def": "جزء معزول من سيرفر فيزيائي بموارده الخاصة، يعمل كأنه جهاز مستقل.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "WPS",
+  "ar": "الإعداد السريع للواي فاي",
+  "def": "زر أو رقم PIN يربط جهازًا بالشبكة اللاسلكية، وأُغلق لأنه قابل للتخمين.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "DNS",
+  "ar": "نظام أسماء النطاقات",
+  "def": "دفتر عناوين الإنترنت: يحوّل اسم الموقع إلى عنوان IP يفهمه الجهاز.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "DHCP",
+  "ar": "بروتوكول الإعداد التلقائي",
+  "def": "سيرفر يوزّع على الأجهزة عناوين IP وإعدادات الشبكة تلقائيًا عند اتصالها.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-4"
+ },
+ {
+  "en": "IP",
+  "ar": "عنوان الإنترنت",
+  "def": "رقم يعرّف جهازًا داخل الشبكة ويُستخدم لتوجيه البيانات إليه.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "IPv4",
+  "ar": "الإصدار الرابع من IP",
+  "def": "عنوان من ٣٢ بت في أربع خانات، مثل 192.168.1.1.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-3"
+ },
+ {
+  "en": "IPv6",
+  "ar": "الإصدار السادس من IP",
+  "def": "عنوان من ١٢٨ بت بصيغة سداسية عشرية، وُضع ليعوّض نقص عناوين IPv4.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-3"
+ },
+ {
+  "en": "TCP",
+  "ar": "بروتوكول التحكم بالإرسال",
+  "def": "بروتوكول يتأكد من وصول كل حزمة وبترتيبها، ويُستخدم حيث لا يُقبل فقد البيانات.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "UDP",
+  "ar": "بروتوكول بيانات المستخدم",
+  "def": "بروتوكول سريع بلا تأكيد وصول، مناسب للبث والألعاب والمكالمات.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "HTTP",
+  "ar": "بروتوكول نقل النصوص",
+  "def": "لغة تفاهم المتصفح والسيرفر: طلب وردّ يحملان الصفحة أو البيانات.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-12"
+ },
+ {
+  "en": "HTTPS",
+  "ar": "HTTP الآمن",
+  "def": "نفس HTTP لكن مشفّر بـ TLS، ويُستخدم في كل موقع يطلب بيانات.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-12"
+ },
+ {
+  "en": "FTP",
+  "ar": "بروتوكول نقل الملفات",
+  "def": "بروتوكول قديم لنقل الملفات بين جهازين، يعمل عادة على المنفذ 21.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "SFTP",
+  "ar": "نقل الملفات الآمن",
+  "def": "نقل ملفات فوق SSH، وكل شيء فيه مشفّر بما فيه كلمة المرور.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "SSH",
+  "ar": "الصدفة الآمنة",
+  "def": "اتصال مشفّر بسطر أوامر جهاز آخر، الطريقة المعتادة لإدارة السيرفرات.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "LAN",
+  "ar": "الشبكة المحلية",
+  "def": "شبكة داخل مكان واحد كالبيت أو المكتب، ومداها محدود.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "WAN",
+  "ar": "الشبكة الواسعة",
+  "def": "شبكة تربط مدنًا ودولًا، والإنترنت نفسه أكبر WAN.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "WLAN",
+  "ar": "الشبكة المحلية اللاسلكية",
+  "def": "شبكة محلية تعمل بالواي فاي بدل الكابلات.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-5"
+ },
+ {
+  "en": "MAC Address",
+  "ar": "عنوان التحكم بالوصول",
+  "def": "رقم ثابت لكل كرت شبكة، تُستخدم به الشبكة المحلية للتعرف على الجهاز.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-7"
+ },
+ {
+  "en": "NAT",
+  "ar": "ترجمة عناوين الشبكة",
+  "def": "جعل أجهزة كثيرة بعناوين خاصة تخرج للإنترنت بعنوان عام واحد.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-3"
+ },
+ {
+  "en": "Proxy",
+  "ar": "الوسيط",
+  "def": "سيرفر يقف بين جهازك والموقع ويمرّر الطلبات نيابة عنك.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-10"
+ },
+ {
+  "en": "Firewall",
+  "ar": "جدار الحماية",
+  "def": "فلتر يفحص حركة الشبكة ويسمح أو يمنع حسب قواعد محددة.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "VDS",
+  "ar": "سيرفر افتراضي مخصص",
+  "def": "تقسيم لسيرفر فيزيائي بموارد مضمونة بالكامل، أداؤه أثبت من VPS العادي.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "Dedicated Server",
+  "ar": "سيرفر مخصص",
+  "def": "جهاز فيزيائي كامل لك وحدك، بكل موارده وبلا مشاركة.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "Shared Hosting",
+  "ar": "الاستضافة المشتركة",
+  "def": "مواقع كثيرة على نفس السيرفر ونفس النظام، الأرخص والأقل تحكمًا.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "Cloud Hosting",
+  "ar": "الاستضافة السحابية",
+  "def": "موارد موزّعة على عدة سيرفرات تزيد وتنقص عند الطلب.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "CDN",
+  "ar": "شبكة توصيل المحتوى",
+  "def": "نسخ من ملفات موقعك على سيرفرات قريبة من الزائر لتسريع التحميل.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-2"
+ },
+ {
+  "en": "Load Balancer",
+  "ar": "موزّع الحمل",
+  "def": "يوزّع الطلبات على أكثر من سيرفر حتى لا ينهار واحد بالحمل.",
+  "level": "advanced",
+  "group": "سيرفرات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-11"
+ },
+ {
+  "en": "cPanel",
+  "ar": "لوحة تحكم الاستضافة",
+  "def": "واجهة لإدارة الملفات والبريد وقواعد البيانات والشهادات على السيرفر.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "Plesk",
+  "ar": "لوحة تحكم استضافة",
+  "def": "بديل cPanel، يدير المواقع والنطاقات على لينكس وويندوز.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "Apache",
+  "ar": "سيرفر ويب",
+  "def": "برنامج يقدّم صفحات الموقع وملفاته للمتصفحات، من أقدم السيرفرات وأشهرها.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-3"
+ },
+ {
+  "en": "Nginx",
+  "ar": "سيرفر ويب",
+  "def": "سيرفر سريع في تقديم الملفات الثابتة، ويُستخدم أيضًا كوسيط عكسي.",
+  "level": "advanced",
+  "group": "سيرفرات",
+  "field": "devops",
+  "ref": "#/f/devops/roadmap/stage-4"
+ },
+ {
+  "en": "Linux",
+  "ar": "لينكس",
+  "def": "نظام تشغيل مفتوح المصدر، الأساس لمعظم سيرفرات العالم.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-0"
+ },
+ {
+  "en": "Ubuntu",
+  "ar": "أوبونتو",
+  "def": "توزيعة لينكس مبنية على دبيان، سهلة للمبتدئ وأكثر التوزيعات انتشارًا.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "os",
+  "ref": "#/f/os/roadmap/stage-5"
+ },
+ {
+  "en": "CentOS",
+  "ar": "سنت أو إس",
+  "def": "توزيعة مبنية على Red Hat، كانت شائعة في سيرفرات الشركات.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "os",
+  "ref": "#/f/os/roadmap/stage-5"
+ },
+ {
+  "en": "Docker",
+  "ar": "دوكر",
+  "def": "تشغيل التطبيق في حاوية معزولة تحمل كل ما يحتاجه، فيعمل بنفس الشكل في أي مكان.",
+  "level": "advanced",
+  "group": "سيرفرات",
+  "field": "devops",
+  "ref": "#/f/devops/roadmap/stage-3"
+ },
+ {
+  "en": "Kubernetes",
+  "ar": "كوبيرنيتس",
+  "def": "منسّق للحاويات يدير تشغيلها وتوزيعها وإعادة تشغيلها عند الفشل.",
+  "level": "advanced",
+  "group": "سيرفرات",
+  "field": "devops",
+  "ref": "#/f/devops/roadmap/stage-3"
+ },
+ {
+  "en": "KVM",
+  "ar": "الافتراضية داخل لينكس",
+  "def": "تقنية تجعل لينكس نفسه يشغّل أجهزة افتراضية كاملة.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "VMware",
+  "ar": "في إم وير",
+  "def": "منصة افتراضية تجارية لتشغيل أنظمة متعددة على جهاز أو سيرفر واحد.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "SSL",
+  "ar": "طبقة التوصيل الآمنة",
+  "def": "الاسم القديم لتشفير الاتصال، حلّ محله TLS وبقي الاسم على الشهادات.",
+  "level": "reference",
+  "group": "أمن",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "TLS",
+  "ar": "أمن طبقة النقل",
+  "def": "التشفير الذي يحمي الاتصال بين المتصفح والسيرفر، وأساس HTTPS.",
+  "level": "basic",
+  "group": "أمن",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-5"
+ },
+ {
+  "en": "JWT",
+  "ar": "توكن JSON",
+  "def": "نص موقّع يحمل بيانات المستخدم، يُستخدم للتحقق من الدخول بلا جلسة على السيرفر.",
+  "level": "reference",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-14"
+ },
+ {
+  "en": "OAuth",
+  "ar": "التفويض المفتوح",
+  "def": "طريقة تسمح لتطبيق بالوصول لحسابك في خدمة أخرى دون معرفة كلمة مرورك.",
+  "level": "reference",
+  "group": "أمن",
+  "field": "backend",
+  "ref": "#/f/backend/roadmap/stage-3"
+ },
+ {
+  "en": "OAuth2",
+  "ar": "الإصدار الثاني من OAuth",
+  "def": "النسخة الحالية من OAuth، تعمل بالتوكنات ومسارات تفويض محددة.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "2FA",
+  "ar": "التحقق بخطوتين",
+  "def": "تسجيل دخول يحتاج كلمة المرور مع رمز آخر من تطبيق أو رسالة.",
+  "level": "basic",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-15"
+ },
+ {
+  "en": "MFA",
+  "ar": "التحقق متعدد العوامل",
+  "def": "أكثر من عامل تحقق معًا: شيء تعرفه، وشيء تملكه، وشيء أنت عليه.",
+  "level": "reference",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-6"
+ },
+ {
+  "en": "XSS",
+  "ar": "حقن سكربت في الصفحة",
+  "def": "إدخال كود JavaScript في صفحة يراها آخرون لينفّذ في متصفحهم.",
+  "level": "basic",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-2"
+ },
+ {
+  "en": "CSRF",
+  "ar": "تزوير الطلب",
+  "def": "خداع متصفح مسجّل الدخول ليرسل طلبًا لا يقصده إلى موقع آخر.",
+  "level": "basic",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-14"
+ },
+ {
+  "en": "SQL Injection",
+  "ar": "حقن SQL",
+  "def": "إدخال أوامر SQL في حقل نموذج فينفّذها السيرفر ويقرأ قاعدة البيانات.",
+  "level": "basic",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-2"
+ },
+ {
+  "en": "DDoS",
+  "ar": "الحرمان الموزّع من الخدمة",
+  "def": "إغراق الموقع بطلبات من أجهزة كثيرة حتى يتوقف عن الخدمة.",
+  "level": "basic",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-6"
+ },
+ {
+  "en": "OWASP",
+  "ar": "مؤسسة أمن التطبيقات",
+  "def": "منظمة تنشر مراجع أمن الويب، وأشهرها قائمة OWASP Top 10.",
+  "level": "basic",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-1"
+ },
+ {
+  "en": "Hashing",
+  "ar": "التجزئة",
+  "def": "تحويل البيانات إلى بصمة ثابتة الطول لا يمكن الرجوع منها إلى الأصل.",
+  "level": "basic",
+  "group": "أمن",
+  "field": "algs",
+  "ref": "#/f/algs/roadmap/stage-1"
+ },
+ {
+  "en": "Encryption",
+  "ar": "التشفير",
+  "def": "تحويل البيانات إلى شكل لا يُقرأ إلا بمفتاح.",
+  "level": "basic",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-1"
+ },
+ {
+  "en": "Brute Force",
+  "ar": "القوة الغاشمة",
+  "def": "تجربة كل الاحتمالات أو قوائم كلمات مرور حتى يُفتح الحساب.",
+  "level": "basic",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-14"
+ },
+ {
+  "en": "API",
+  "ar": "واجهة برمجة التطبيقات",
+  "def": "طريقة يتكلم بها برنامج مع آخر ويطلب منه بيانات أو خدمة.",
+  "level": "basic",
+  "group": "برمجة",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-10"
+ },
+ {
+  "en": "REST",
+  "ar": "نمط واجهات REST",
+  "def": "أسلوب بناء API على روابط وموارد، مع أفعال GET وPOST وPUT وDELETE.",
+  "level": "basic",
+  "group": "برمجة",
+  "field": "backend",
+  "ref": "#/f/backend/roadmap/stage-3"
+ },
+ {
+  "en": "GraphQL",
+  "ar": "جراف كيو إل",
+  "def": "لغة استعلام للـAPI يطلب فيها العميل الحقول التي يحتاجها فقط.",
+  "level": "basic",
+  "group": "برمجة",
+  "field": "apidesign",
+  "ref": "#/f/apidesign/roadmap/stage-1"
+ },
+ {
+  "en": "SDK",
+  "ar": "حزمة تطوير",
+  "def": "مكتبات وأدوات جاهزة تختصر استخدام خدمة أو منصة داخل مشروعك.",
+  "level": "basic",
+  "group": "برمجة",
+  "field": "games",
+  "ref": "#/f/games/roadmap"
+ },
+ {
+  "en": "IDE",
+  "ar": "بيئة تطوير متكاملة",
+  "def": "برنامج يحرّر الكود ويشغّله وينقّحه من مكان واحد.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-13"
+ },
+ {
+  "en": "HTML",
+  "ar": "لغة بنية الصفحة",
+  "def": "لغة توصيف تحدد عناصر الصفحة: عنوان، فقرة، صورة، زر.",
+  "level": "basic",
+  "group": "برمجة",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-2"
+ },
+ {
+  "en": "CSS",
+  "ar": "لغة التنسيق",
+  "def": "لغة تحدد شكل الصفحة: ألوان وخطوط ومسافات وتوزيع.",
+  "level": "basic",
+  "group": "برمجة",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-2"
+ },
+ {
+  "en": "JS",
+  "ar": "جافاسكربت",
+  "def": "لغة البرمجة التي تعمل داخل المتصفح وتضيف التفاعل للصفحة.",
+  "level": "basic",
+  "group": "برمجة",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-1"
+ },
+ {
+  "en": "JSON",
+  "ar": "جيسون",
+  "def": "صيغة نصية للبيانات على شكل مفتاح وقيمة، الأكثر استخدامًا بين التطبيقات.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "automation",
+  "ref": "#/f/automation/roadmap/stage-4"
+ },
+ {
+  "en": "XML",
+  "ar": "إكس إم إل",
+  "def": "صيغة بيانات بوسوم متداخلة، أقدم من JSON وأكثر تفصيلًا.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "office",
+  "ref": "#/f/office/roadmap/stage-3"
+ },
+ {
+  "en": "SQL",
+  "ar": "لغة قواعد البيانات",
+  "def": "لغة قراءة وإضافة وتعديل البيانات في القواعد العلائقية.",
+  "level": "basic",
+  "group": "برمجة",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-5"
+ },
+ {
+  "en": "NoSQL",
+  "ar": "قواعد غير علائقية",
+  "def": "قواعد لا تعتمد الجداول، مثل المستندية والمفتاح-قيمة والرسمية.",
+  "level": "basic",
+  "group": "برمجة",
+  "field": "databases",
+  "ref": "#/f/databases/roadmap/stage-1"
+ },
+ {
+  "en": "ORM",
+  "ar": "ربط الكائنات بالجداول",
+  "def": "طبقة تتعامل مع جداول قاعدة البيانات ككائنات في الكود بدل كتابة SQL يدويًا.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-18"
+ },
+ {
+  "en": "MVC",
+  "ar": "نموذج وعرض وتحكم",
+  "def": "تقسيم التطبيق إلى بيانات وعرض ومنطق تحكم، كل جزء مسؤول عن دوره.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Git",
+  "ar": "جيت",
+  "def": "نظام إدارة إصدارات يسجّل تغييرات الكود ويسمح بالرجوع والتفريع.",
+  "level": "basic",
+  "group": "برمجة",
+  "field": "devops",
+  "ref": "#/f/devops/roadmap/stage-2"
+ },
+ {
+  "en": "GitHub",
+  "ar": "جيت هاب",
+  "def": "منصة تستضيف مستودعات Git وتسهّل تعاون الفرق عليها.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-13"
+ },
+ {
+  "en": "CI",
+  "ar": "التكامل المستمر",
+  "def": "دمج تغييرات الكود وفحصها واختبارها تلقائيًا مع كل دفعة.",
+  "level": "basic",
+  "group": "برمجة",
+  "field": "devops",
+  "ref": "#/f/devops/roadmap/stage-2"
+ },
+ {
+  "en": "CD",
+  "ar": "النشر المستمر",
+  "def": "أتمتة نقل النسخة المفحوصة إلى السيرفر بعد نجاح CI.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "backend",
+  "ref": "#/f/backend/roadmap/stage-5"
+ },
+ {
+  "en": "PWA",
+  "ar": "تطبيق ويب تقدمي",
+  "def": "موقع يعمل كتطبيق: يتثبّت على الشاشة ويعمل بدون إنترنت جزئيًا.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "SPA",
+  "ar": "تطبيق صفحة واحدة",
+  "def": "موقع يحمّل صفحة واحدة ويبدّل محتواها بالجافاسكربت دون إعادة تحميل.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-13"
+ },
+ {
+  "en": "SSR",
+  "ar": "العرض من السيرفر",
+  "def": "السيرفر يبني صفحة HTML كاملة ويرسلها جاهزة للمتصفح.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "DBMS",
+  "ar": "نظام إدارة قواعد البيانات",
+  "def": "برنامج يدير إنشاء القواعد والاستعلام عنها وصلاحياتها ونسخها.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "MySQL",
+  "ar": "ماي إس كيو إل",
+  "def": "قاعدة بيانات علائقية مفتوحة المصدر، شائعة في الويب مع PHP.",
+  "level": "basic",
+  "group": "داتا",
+  "field": "databases",
+  "ref": "#/f/databases/roadmap/stage-2"
+ },
+ {
+  "en": "PostgreSQL",
+  "ar": "بوستجريس",
+  "def": "قاعدة علائقية قوية بمزايا متقدمة في الأنواع والاستعلامات والتوسّع.",
+  "level": "basic",
+  "group": "داتا",
+  "field": "databases",
+  "ref": "#/f/databases/roadmap/stage-2"
+ },
+ {
+  "en": "MongoDB",
+  "ar": "مونجو دي بي",
+  "def": "قاعدة مستندية تخزّن البيانات في مستندات JSON مرنة.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "databases",
+  "ref": "#/f/databases/roadmap/stage-3"
+ },
+ {
+  "en": "Redis",
+  "ar": "ريديس",
+  "def": "مخزن مفتاح-قيمة في الذاكرة، سريع جدًا للتخزين المؤقت والطوابير.",
+  "level": "basic",
+  "group": "داتا",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-3"
+ },
+ {
+  "en": "Backup",
+  "ar": "النسخ الاحتياطي",
+  "def": "نسخة من البيانات في مكان آخر لاستعادتها عند الفقد أو التلف.",
+  "level": "basic",
+  "group": "داتا",
+  "field": "computerbasics",
+  "ref": "#/f/computerbasics/roadmap/stage-2"
+ },
+ {
+  "en": "Restore",
+  "ar": "الاستعادة",
+  "def": "إرجاع البيانات من النسخة الاحتياطية إلى قاعدة البيانات.",
+  "level": "basic",
+  "group": "داتا",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-15"
+ },
+ {
+  "en": "Cache",
+  "ar": "التخزين المؤقت",
+  "def": "نسخة سريعة من البيانات تُقرأ بدل مصدرها البطيء لتقليل الوقت.",
+  "level": "basic",
+  "group": "داتا",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-3"
+ },
+ {
+  "en": "AI",
+  "ar": "الذكاء الاصطناعي",
+  "def": "مجال بناء أنظمة تؤدي مهامًا تحتاج ذكاءً بشريًا.",
+  "level": "basic",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-0"
+ },
+ {
+  "en": "ML",
+  "ar": "تعلّم الآلة",
+  "def": "فرع من AI يتعلم فيه البرنامج من البيانات بدل قواعد مكتوبة يدويًا.",
+  "level": "basic",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-1"
+ },
+ {
+  "en": "DL",
+  "ar": "التعلم العميق",
+  "def": "تعلّم آلة بشبكات عصبية متعددة الطبقات.",
+  "level": "reference",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-2"
+ },
+ {
+  "en": "LLM",
+  "ar": "نموذج لغوي كبير",
+  "def": "نموذج مدرّب على نصوص ضخمة يتوقع الكلمة التالية ويولّد نصًا.",
+  "level": "basic",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-3"
+ },
+ {
+  "en": "NLP",
+  "ar": "معالجة اللغة الطبيعية",
+  "def": "جعل الحاسوب يفهم النصوص والكلام البشري ويحللهما.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Computer Vision",
+  "ar": "الرؤية الحاسوبية",
+  "def": "جعل الحاسوب يفهم الصور والفيديو ويتعرف على ما فيها.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "raspberry",
+  "ref": "#/f/raspberry/roadmap/stage-3"
+ },
+ {
+  "en": "GAN",
+  "ar": "شبكة خصومية توليدية",
+  "def": "شبكتان تتنافسان: مولّد يصنع ومميّز يكتشف، فتتحسن جودة الناتج.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-17"
+ },
+ {
+  "en": "RAG",
+  "ar": "التوليد بالاسترجاع",
+  "def": "البحث في مستنداتك أولًا ثم تمرير المقاطع للنموذج ليجيب منها.",
+  "level": "basic",
+  "group": "AI",
+  "field": "prompt",
+  "ref": "#/f/prompt/roadmap/stage-3"
+ },
+ {
+  "en": "Prompt",
+  "ar": "البرومبت",
+  "def": "النص أو التعليمات التي تُرسل للنموذج لتحصل على الناتج المطلوب.",
+  "level": "basic",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-3"
+ },
+ {
+  "en": "Token",
+  "ar": "التوكن",
+  "def": "أصغر وحدة نصية يفهمها النموذج، جزء من كلمة أو كلمة، وهي أساس الحساب والسعر.",
+  "level": "basic",
+  "group": "AI",
+  "field": "prompt",
+  "ref": "#/f/prompt/roadmap/stage-0"
+ },
+ {
+  "en": "Embedding",
+  "ar": "التضمين المتجهي",
+  "def": "تمثيل النص كأرقام تصف معناه، فيتقارب المتشابه في المعنى.",
+  "level": "basic",
+  "group": "AI",
+  "field": "aidev",
+  "ref": "#/f/aidev/roadmap/stage-2"
+ },
+ {
+  "en": "Neural Network",
+  "ar": "الشبكة العصبية",
+  "def": "طبقات من العمليات الحسابية تتعلم الأنماط من البيانات.",
+  "level": "basic",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-5"
+ },
+ {
+  "en": "CNN",
+  "ar": "الشبكة الالتفافية",
+  "def": "شبكة عصبية مخصصة للصور، تكتشف الحواف والأشكال والأنماط.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-17"
+ },
+ {
+  "en": "RNN",
+  "ar": "الشبكة التكرارية",
+  "def": "شبكة تعالج البيانات المتسلسلة كالنص مع تذكّر ما سبق.",
+  "level": "reference",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-17"
+ },
+ {
+  "en": "Transformer",
+  "ar": "المحوّل",
+  "def": "معمارية تعتمد الانتباه، وهي أساس النماذج اللغوية الحديثة.",
+  "level": "basic",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-3"
+ },
+ {
+  "en": "APK",
+  "ar": "ملف تطبيق أندرويد",
+  "def": "الحزمة التي تُثبَّت على أندرويد وتضم الكود والموارد.",
+  "level": "basic",
+  "group": "موبايل",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-12"
+ },
+ {
+  "en": "IPA",
+  "ar": "ملف تطبيق آيفون",
+  "def": "حزمة تطبيق iOS التي تُثبَّت على الأجهزة أو تُرفع للمتجر.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "iOS",
+  "ar": "نظام آيفون",
+  "def": "نظام تشغيل أجهزة آبل المحمولة، تُبنى تطبيقاته بـSwift.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-3"
+ },
+ {
+  "en": "Android",
+  "ar": "أندرويد",
+  "def": "نظام جوجل المفتوح للهواتف، تُبنى تطبيقاته بـKotlin أو Java.",
+  "level": "basic",
+  "group": "موبايل",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-11"
+ },
+ {
+  "en": "Flutter",
+  "ar": "فلاتر",
+  "def": "إطار جوجل لبناء تطبيقات أندرويد وiOS بواجهة واحدة بلغة Dart.",
+  "level": "basic",
+  "group": "موبايل",
+  "field": "mobile",
+  "ref": "#/f/mobile/roadmap/stage-1"
+ },
+ {
+  "en": "React Native",
+  "ar": "رياكت نيتف",
+  "def": "إطار يبني تطبيقات الجوال بجافاسكربت ومكوّنات React أصلية.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": "skills",
+  "ref": "#/f/skills/roadmap/stage-4"
+ },
+ {
+  "en": "Kotlin",
+  "ar": "كوتلن",
+  "def": "لغة جوجل الرسمية لأندرويد، تعمل على JVM وأقل إزعاجًا من Java.",
+  "level": "basic",
+  "group": "موبايل",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-3"
+ },
+ {
+  "en": "Swift",
+  "ar": "سويفت",
+  "def": "لغة آبل لتطبيقات iOS وmacOS.",
+  "level": "basic",
+  "group": "موبايل",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-3"
+ },
+ {
+  "en": "API Level",
+  "ar": "مستوى واجهة أندرويد",
+  "def": "رقم يحدد إصدار واجهات أندرويد التي يستهدفها التطبيق.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Push Notification",
+  "ar": "الإشعار الفوري",
+  "def": "رسالة تصل من السيرفر لجهاز المستخدم دون أن يفتح التطبيق.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-15"
+ },
+ {
+  "en": "OTA",
+  "ar": "التحديث عن بعد",
+  "def": "تحديث النظام أو التطبيق لاسلكيًا دون وصلة كابل.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "CPU",
+  "ar": "المعالج",
+  "def": "الوحدة التي تنفّذ التعليمات وتدير أغلب العمليات الحسابية.",
+  "level": "basic",
+  "group": "هاردوير",
+  "field": "eng-env",
+  "ref": "#/f/eng-env/roadmap/stage-0"
+ },
+ {
+  "en": "GPU",
+  "ar": "معالج الرسوميات",
+  "def": "معالج متوازٍ مخصص للصور والألعاب، ويُستخدم أيضًا في الذكاء الاصطناعي.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-13"
+ },
+ {
+  "en": "RAM",
+  "ar": "الذاكرة العشوائية",
+  "def": "ذاكرة سريعة مؤقتة تعمل عليها البرامج، وتُفقد عند إطفاء الجهاز.",
+  "level": "advanced",
+  "group": "هاردوير",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-7"
+ },
+ {
+  "en": "ROM",
+  "ar": "الذاكرة الثابتة",
+  "def": "ذاكرة لا تُفقد بانقطاع الكهرباء، تحمل التثبيت أو الإعدادات الأساسية.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": "databases",
+  "ref": "#/f/databases/roadmap/stage-3"
+ },
+ {
+  "en": "SSD",
+  "ar": "قرص الحالة الصلبة",
+  "def": "قرص تخزين بلا أجزاء متحركة، أسرع بكثير من HDD.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": "computerbasics",
+  "ref": "#/f/computerbasics/roadmap/stage-0"
+ },
+ {
+  "en": "HDD",
+  "ar": "القرص الصلب",
+  "def": "قرص تخزين مغناطيسي بأقراص دوارة، سعره أرخص وسرعته أقل.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "BIOS",
+  "ar": "نظام الإدخال والإخراج الأساسي",
+  "def": "أول برنامج يعمل عند التشغيل ويجهّز العتاد للنظام.",
+  "level": "basic",
+  "group": "هاردوير",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-6"
+ },
+ {
+  "en": "UEFI",
+  "ar": "واجهة الإقلاع الحديثة",
+  "def": "بديل BIOS، أسرع ويدعم أقراصًا أكبر ومزايا أمان.",
+  "level": "basic",
+  "group": "هاردوير",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-6"
+ },
+ {
+  "en": "USB",
+  "ar": "الناقل التسلسلي العام",
+  "def": "منفذ قياسي لتوصيل الأجهزة ونقل البيانات والطاقة.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-22"
+ },
+ {
+  "en": "HDMI",
+  "ar": "منفذ الصورة والصوت",
+  "def": "كابل رقمي ينقل الصورة والصوت للشاشة بجودة عالية.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "SATA",
+  "ar": "منفذ تخزين",
+  "def": "وصلة توصيل الأقراص باللوحة الأم.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "PCIe",
+  "ar": "منفذ التوسعة",
+  "def": "مقبس سريع لكرت الشاشة والوحدات المضافة.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": "raspberry",
+  "ref": "#/f/raspberry/roadmap/stage-0"
+ },
+ {
+  "en": "OS",
+  "ar": "نظام التشغيل",
+  "def": "البرنامج الذي يدير العتاد ويشغّل التطبيقات ويوزّع الموارد.",
+  "level": "advanced",
+  "group": "هاردوير",
+  "field": "os",
+  "ref": "#/f/os/roadmap/stage-5"
+ },
+ {
+  "en": "Kernel",
+  "ar": "النواة",
+  "def": "قلب نظام التشغيل، يتعامل مباشرة مع المعالج والذاكرة والأجهزة.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-9"
+ },
+ {
+  "en": "Driver",
+  "ar": "التعريف",
+  "def": "برنامج يشرح للنظام كيف يستخدم جهازًا معينًا.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "DOM",
+  "ar": "شجرة الصفحة",
+  "def": "تمثيل الصفحة في الذاكرة كعناصر متداخلة يمكن للجافاسكربت تعديلها.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-3"
+ },
+ {
+  "en": "CORS",
+  "ar": "مشاركة الموارد بين الأصول",
+  "def": "قاعدة تمنع موقعًا من قراءة ردود موقع آخر إلا بإذن صريح من السيرفر.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "marketing",
+  "ref": "#/f/marketing/roadmap/stage-3"
+ },
+ {
+  "en": "WebSocket",
+  "ar": "اتصال مفتوح",
+  "def": "قناة دائمة بين المتصفح والسيرفر تسمح بتبادل فوري في الاتجاهين.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-10"
+ },
+ {
+  "en": "Webhook",
+  "ar": "النداء العكسي",
+  "def": "السيرفر ينادي رابطًا عندك يخبرك بحدث وقع، بدل أن تسأله باستمرار.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "automation",
+  "ref": "#/f/automation/roadmap/stage-4"
+ },
+ {
+  "en": "Cookie",
+  "ar": "الكوكيز",
+  "def": "بيانات صغيرة يحفظها المتصفح ويبعتها للسيرفر مع كل طلب.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "apidesign",
+  "ref": "#/f/apidesign/roadmap/stage-0"
+ },
+ {
+  "en": "Session",
+  "ar": "الجلسة",
+  "def": "حالة دخول المستخدم محفوظة على السيرفر ومرتبطة بمعرّف في الكوكيز.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-10"
+ },
+ {
+  "en": "LocalStorage",
+  "ar": "التخزين المحلي",
+  "def": "مساحة دائمة في المتصفح تحفظ بيانات الموقع على جهاز الزائر.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "mobile",
+  "ref": "#/f/mobile/roadmap/stage-4"
+ },
+ {
+  "en": "SEO",
+  "ar": "تحسين الظهور في البحث",
+  "def": "تهيئة الموقع ليظهر أعلى في نتائج محركات البحث.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "seo",
+  "ref": "#/f/seo/roadmap/stage-3"
+ },
+ {
+  "en": "UX",
+  "ar": "تجربة المستخدم",
+  "def": "سهولة ووضوح رحلة المستخدم داخل المنتج.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "visual",
+  "ref": "#/f/visual/roadmap/stage-0"
+ },
+ {
+  "en": "UI",
+  "ar": "واجهة المستخدم",
+  "def": "الشكل الذي يراه المستخدم: عناصر وألوان وتوزيع.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "visual",
+  "ref": "#/f/visual/roadmap/stage-0"
+ },
+ {
+  "en": "CMS",
+  "ar": "نظام إدارة المحتوى",
+  "def": "لوحة تضيف وتحرّر محتوى الموقع بدون كود.",
+  "level": "reference",
+  "group": "ويب",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "WordPress",
+  "ar": "ووردبريس",
+  "def": "نظام إدارة محتوى مفتوح المصدر يشغّل نسبة كبيرة من مواقع الويب.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-8"
+ },
+ {
+  "en": "E-commerce",
+  "ar": "التجارة الإلكترونية",
+  "def": "بيع المنتجات والخدمات عبر الإنترنت.",
+  "level": "advanced",
+  "group": "ويب",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-8"
+ },
+ {
+  "en": "Pipeline",
+  "ar": "خط الأتمتة",
+  "def": "سلسلة خطوات آلية تبني الكود وتختبره وتنشره بالترتيب.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-12"
+ },
+ {
+  "en": "Jenkins",
+  "ar": "جينكينز",
+  "def": "أداة مفتوحة المصدر لأتمتة البناء والاختبار والنشر.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-10"
+ },
+ {
+  "en": "GitLab CI",
+  "ar": "أتمتة جيت لاب",
+  "def": "تشغيل خطوط CI/CD من داخل مستودع GitLab بملف إعداد.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "AWS",
+  "ar": "أمازون كلاود",
+  "def": "أكبر منصة سحابية، تقدم سيرفرات وتخزينًا وقواعد بيانات وخدمات كثيرة.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-10"
+ },
+ {
+  "en": "Azure",
+  "ar": "مايكروسوفت كلاود",
+  "def": "منصة مايكروسوفت السحابية ومنتجاتها للشركات.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-8"
+ },
+ {
+  "en": "GCP",
+  "ar": "جوجل كلاود",
+  "def": "منصة جوجل السحابية بخدماتها في البيانات والذكاء الاصطناعي.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "EC2",
+  "ar": "سيرفرات أمازون الافتراضية",
+  "def": "خدمة إنشاء أجهزة افتراضية في AWS بالحجم الذي تختاره.",
+  "level": "basic",
+  "group": "DevOps",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-2"
+ },
+ {
+  "en": "S3",
+  "ar": "تخزين أمازون للكائنات",
+  "def": "خدمة تخزين ملفات شبه غير محدودة، تُستخدم للملفات الثابتة والنسخ.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-3"
+ },
+ {
+  "en": "Lambda",
+  "ar": "لامبدا",
+  "def": "تشغيل دالة كود عند حدث دون إدارة سيرفر، والدفع عن وقت التنفيذ.",
+  "level": "basic",
+  "group": "DevOps",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-2"
+ },
+ {
+  "en": "Terraform",
+  "ar": "تيرافورم",
+  "def": "أداة تصف البنية التحتية في ملفات كود وتنشئها على أي سحابة.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "devops",
+  "ref": "#/f/devops/roadmap/stage-4"
+ },
+ {
+  "en": "Ansible",
+  "ar": "أنسيبل",
+  "def": "أداة إعداد سيرفرات بدون وكيل، تعمل عبر SSH من ملفات وصف.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Monitoring",
+  "ar": "المراقبة",
+  "def": "قياس حالة النظام وأدائه باستمرار لاكتشاف المشكلة قبل المستخدم.",
+  "level": "basic",
+  "group": "DevOps",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-9"
+ },
+ {
+  "en": "Logging",
+  "ar": "تسجيل الأحداث",
+  "def": "حفظ ما يحدث في النظام في سجلات للبحث والتشخيص.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-18"
+ },
+ {
+  "en": "Blockchain",
+  "ar": "سلسلة الكتل",
+  "def": "سجل مشترك من كتل متسلسلة، لا يمكن تعديله دون تغيير كل ما بعده.",
+  "level": "reference",
+  "group": "بلوكشين",
+  "field": "blockchain",
+  "ref": "#/f/blockchain/roadmap/stage-1"
+ },
+ {
+  "en": "Crypto",
+  "ar": "العملات المشفّرة",
+  "def": "أصول رقمية تُنقل على شبكات موزّعة بالتشفير.",
+  "level": "reference",
+  "group": "بلوكشين",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-9"
+ },
+ {
+  "en": "BTC",
+  "ar": "بيتكوين",
+  "def": "أول عملة مشفّرة، تعمل على شبكتها الخاصة كوسيلة تخزين ونقل قيمة.",
+  "level": "reference",
+  "group": "بلوكشين",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "ETH",
+  "ar": "إيثيريوم",
+  "def": "شبكة بلوكشين تدعم العقود الذكية والتطبيقات اللامركزية.",
+  "level": "reference",
+  "group": "بلوكشين",
+  "field": "blockchain",
+  "ref": "#/f/blockchain/roadmap/stage-0"
+ },
+ {
+  "en": "Smart Contract",
+  "ar": "العقد الذكي",
+  "def": "كود يعمل على البلوكشين ينفّذ شروطًا تلقائيًا عند تحققها.",
+  "level": "reference",
+  "group": "بلوكشين",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-9"
+ },
+ {
+  "en": "Wallet",
+  "ar": "المحفظة",
+  "def": "برنامج أو جهاز يحفظ مفاتيحك ويتيح إرسال الأصول واستلامها.",
+  "level": "basic",
+  "group": "بلوكشين",
+  "field": "blockchain",
+  "ref": "#/f/blockchain/roadmap/stage-0"
+ },
+ {
+  "en": "NFT",
+  "ar": "الرمز غير القابل للاستبدال",
+  "def": "أصل رقمي فريد مسجّل على البلوكشين يثبت ملكيته.",
+  "level": "reference",
+  "group": "بلوكشين",
+  "field": "blockchain",
+  "ref": "#/f/blockchain/roadmap/stage-2"
+ },
+ {
+  "en": "DeFi",
+  "ar": "التمويل اللامركزي",
+  "def": "خدمات مالية كالإقراض والتداول تعمل بعقود ذكية بلا وسيط.",
+  "level": "reference",
+  "group": "بلوكشين",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "BGP",
+  "ar": "بروتوكول التوجيه بين الشبكات",
+  "def": "البروتوكول الذي يتبادل مسارات الإنترنت بين مزوّدي الخدمة.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "OSPF",
+  "ar": "توجيه داخلي",
+  "def": "بروتوكول توجيه يحسب أقصر مسار داخل شبكة مؤسسة واحدة.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-4"
+ },
+ {
+  "en": "VLAN",
+  "ar": "الشبكة المحلية الافتراضية",
+  "def": "تقسيم سويتش واحد إلى شبكات معزولة منطقيًا.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-4"
+ },
+ {
+  "en": "VoIP",
+  "ar": "الصوت عبر الإنترنت",
+  "def": "إجراء المكالمات عبر حزم البيانات بدل شبكة الهاتف التقليدية.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "QoS",
+  "ar": "جودة الخدمة",
+  "def": "ترتيب أولوية أنواع الحركة لضمان جودة الصوت والفيديو.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-7"
+ },
+ {
+  "en": "ARP",
+  "ar": "بروتوكول تحليل العناوين",
+  "def": "يحوّل عنوان IP إلى عنوان MAC داخل الشبكة المحلية.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "ICMP",
+  "ar": "بروتوكول الرسائل",
+  "def": "رسائل التشخيص والأخطاء في الشبكة، ومنها ping.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "SNMP",
+  "ar": "إدارة الأجهزة",
+  "def": "بروتوكول لمراقبة الراوترات والسويتشات وقراءة حالتها.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-3"
+ },
+ {
+  "en": "Port Forwarding",
+  "ar": "تحويل المنافذ",
+  "def": "توجيه طلب خارجي على منفذ معين إلى جهاز داخل الشبكة.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-11"
+ },
+ {
+  "en": "Subnet",
+  "ar": "الشبكة الفرعية",
+  "def": "تقسيم شبكة كبيرة إلى شبكات أصغر بعناوين وأقنعة محددة.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-4"
+ },
+ {
+  "en": "Gateway",
+  "ar": "البوابة",
+  "def": "الجهاز الذي يخرج منه جهازك إلى شبكة أخرى، وغالبًا الراوتر.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-1"
+ },
+ {
+  "en": "Bandwidth",
+  "ar": "عرض النطاق",
+  "def": "أقصى كمية بيانات يمكن نقلها في الثانية على وصلة معينة.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Latency",
+  "ar": "زمن التأخير",
+  "def": "الوقت الذي تستغرقه البيانات حتى تصل للطرف الآخر.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-0"
+ },
+ {
+  "en": "Ping",
+  "ar": "اختبار الوصول",
+  "def": "قياس زمن الذهاب والعودة لحزمة صغيرة إلى عنوان معين.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-4"
+ },
+ {
+  "en": "Root",
+  "ar": "المستخدم الجذر",
+  "def": "الحساب الأعلى صلاحية في لينكس، يفعل كل شيء بلا قيود.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "Sudo",
+  "ar": "التنفيذ بصلاحيات الجذر",
+  "def": "أمر يمنح مستخدمًا عاديًا تنفيذ أمر واحد كمدير.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "os",
+  "ref": "#/f/os/roadmap/stage-4"
+ },
+ {
+  "en": "Terminal",
+  "ar": "الطرفية",
+  "def": "نافذة تكتب فيها الأوامر بدل النقر على الواجهة.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "devops",
+  "ref": "#/f/devops/roadmap/stage-0"
+ },
+ {
+  "en": "Shell",
+  "ar": "الصدفة",
+  "def": "البرنامج الذي يقرأ أوامرك ويسلّمها للنظام.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-10"
+ },
+ {
+  "en": "Bash",
+  "ar": "باش",
+  "def": "الصدفة الافتراضية في معظم توزيعات لينكس.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-7"
+ },
+ {
+  "en": "Cron Job",
+  "ar": "المهمة المجدولة",
+  "def": "أمر يعمل تلقائيًا في وقت أو تكرار تحدده.",
+  "level": "advanced",
+  "group": "سيرفرات",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-13"
+ },
+ {
+  "en": "SSH Key",
+  "ar": "مفتاح SSH",
+  "def": "زوج مفاتيح يتحقق من هويتك للسيرفر بدل كلمة المرور.",
+  "level": "advanced",
+  "group": "سيرفرات",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-11"
+ },
+ {
+  "en": "Static",
+  "ar": "الثابت",
+  "def": "إعداد يُضبط يدويًا ولا يتغير تلقائيًا، كعنوان IP ثابت أو مسار توجيه ثابت.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-4"
+ },
+ {
+  "en": "Dynamic IP",
+  "ar": "العنوان المتغير",
+  "def": "عنوان IP يوزّعه السيرفر وقد يتغير كل مرة.",
+  "level": "basic",
+  "group": "سيرفرات",
+  "field": "eng-mech",
+  "ref": "#/f/eng-mech/roadmap/stage-0"
+ },
+ {
+  "en": "Uptime",
+  "ar": "مدة التشغيل",
+  "def": "نسبة الوقت الذي بقي فيه الخادم يعمل دون توقف.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-35"
+ },
+ {
+  "en": "Downtime",
+  "ar": "مدة التوقف",
+  "def": "الوقت الذي يكون فيه الخادم أو الخدمة متوقفًا.",
+  "level": "advanced",
+  "group": "سيرفرات",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-11"
+ },
+ {
+  "en": "Logs",
+  "ar": "السجلات",
+  "def": "ملفات تحفظ الأحداث والأخطاء والطلبات لمراجعتها.",
+  "level": "advanced",
+  "group": "سيرفرات",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-24"
+ },
+ {
+  "en": "404",
+  "ar": "غير موجود",
+  "def": "رمز يعني أن الصفحة أو الملف المطلوب غير موجود.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "apidesign",
+  "ref": "#/f/apidesign/roadmap/stage-0"
+ },
+ {
+  "en": "500",
+  "ar": "خطأ في السيرفر",
+  "def": "رمز يعني أن السيرفر نفسه فشل في تنفيذ الطلب.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "apidesign",
+  "ref": "#/f/apidesign/roadmap/stage-0"
+ },
+ {
+  "en": "403",
+  "ar": "ممنوع",
+  "def": "رمز يعني أن الطلب مفهوم لكن الوصول ممنوع عليك.",
+  "level": "reference",
+  "group": "سيرفرات",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap"
+ },
+ {
+  "en": "Penetration Testing",
+  "ar": "اختبار الاختراق",
+  "def": "محاولة اختراق مصرّح بها لكشف الثغرات قبل المهاجم.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-28"
+ },
+ {
+  "en": "Phishing",
+  "ar": "التصيّد",
+  "def": "رسالة أو صفحة مزيّفة تدفعك لتسليم بياناتك أو تشغيل ملف.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-6"
+ },
+ {
+  "en": "Malware",
+  "ar": "البرمجيات الخبيثة",
+  "def": "أي كود يضر الجهاز أو يسرق بياناته دون علم صاحبه.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-6"
+ },
+ {
+  "en": "Ransomware",
+  "ar": "برمجية الفدية",
+  "def": "تشفّر ملفاتك وتطلب مالًا مقابل فكها.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-6"
+ },
+ {
+  "en": "Zero Trust",
+  "ar": "لا ثقة مطلقة",
+  "def": "مبدأ لا يثق بأحد تلقائيًا، ويتحقق من كل طلب كل مرة.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-3"
+ },
+ {
+  "en": "VPN Tunnel",
+  "ar": "نفق VPN",
+  "def": "المسار المشفّر الذي تمر فيه بياناتك بين جهازك والسيرفر.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-3"
+ },
+ {
+  "en": "IDS",
+  "ar": "نظام كشف التسلل",
+  "def": "يراقب الشبكة وينبّه عند سلوك مشبوه دون أن يمنعه.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-11"
+ },
+ {
+  "en": "IPS",
+  "ar": "نظام منع التسلل",
+  "def": "يراقب الشبكة ويوقف الهجوم فور اكتشافه.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-11"
+ },
+ {
+  "en": "WAF",
+  "ar": "جدار حماية التطبيقات",
+  "def": "فلتر أمام الموقع يمنع طلبات الهجوم المعروفة كحقن SQL وXSS.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-16"
+ },
+ {
+  "en": "SIEM",
+  "ar": "إدارة معلومات الأمن",
+  "def": "يجمع سجلات النظام والشبكة ويحللها وينبّه عند حادث.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-5"
+ },
+ {
+  "en": "CVE",
+  "ar": "معرّف الثغرة",
+  "def": "رقم دولي موحّد لكل ثغرة معلنة، مثل CVE-2024-1234.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-6"
+ },
+ {
+  "en": "Patch",
+  "ar": "التحديث الأمني",
+  "def": "إصلاح ينشره المطوّر لسد ثغرة أو خطأ.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-1"
+ },
+ {
+  "en": "OOP",
+  "ar": "البرمجة الكائنية",
+  "def": "بناء البرنامج كائنات تحمل بياناتها وسلوكها.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "mobile",
+  "ref": "#/f/mobile/roadmap/stage-0"
+ },
+ {
+  "en": "Functional Programming",
+  "ar": "البرمجة الوظيفية",
+  "def": "بناء البرنامج دوالًا بلا حالة متغيرة وآثار جانبية.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Algorithm",
+  "ar": "الخوارزمية",
+  "def": "خطوات محددة لحل مشكلة في زمن معقول.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-2"
+ },
+ {
+  "en": "Data Structure",
+  "ar": "هيكل البيانات",
+  "def": "طريقة تنظيم البيانات لتسهيل الوصول والتعديل.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "algs",
+  "ref": "#/f/algs/roadmap/stage-4"
+ },
+ {
+  "en": "Stack",
+  "ar": "المكدس",
+  "def": "بنية آخر ما يدخل أول ما يخرج، كرصّ الأطباق.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "algs",
+  "ref": "#/f/algs/roadmap/stage-0"
+ },
+ {
+  "en": "Queue",
+  "ar": "الطابور",
+  "def": "بنية أول ما يدخل أول ما يخرج، كصف الانتظار.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-5"
+ },
+ {
+  "en": "Linked List",
+  "ar": "القائمة المترابطة",
+  "def": "عناصر متصلة بمؤشرات، الإضافة والحذف فيها سهلان.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "algs",
+  "ref": "#/f/algs/roadmap/stage-0"
+ },
+ {
+  "en": "Tree",
+  "ar": "الشجرة",
+  "def": "بنية هرمية بعقدة جذر وفروع، أساس كثير من الفهارس.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "algs",
+  "ref": "#/f/algs/roadmap/stage-1"
+ },
+ {
+  "en": "Graph",
+  "ar": "الرسم البياني",
+  "def": "عقد متصلة بحواف، يصف الشبكات والعلاقات والمسارات.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "algs",
+  "ref": "#/f/algs/roadmap/stage-2"
+ },
+ {
+  "en": "Recursion",
+  "ar": "الاستدعاء الذاتي",
+  "def": "دالة تنادي نفسها على حالة أصغر حتى تصل للحالة الأساسية.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Debugging",
+  "ar": "تنقيح الأخطاء",
+  "def": "تتبع سبب الخطأ في الكود وإصلاحه.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-14"
+ },
+ {
+  "en": "Testing",
+  "ar": "الاختبار",
+  "def": "التحقق من أن الكود يعمل كما هو متوقع.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-22"
+ },
+ {
+  "en": "Unit",
+  "ar": "اختبار الوحدة",
+  "def": "اختبار أصغر جزء مستقل من الكود منفردًا.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-2"
+ },
+ {
+  "en": "Integration Test",
+  "ar": "اختبار التكامل",
+  "def": "اختبار أجزاء النظام معًا للتأكد من توافقها.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Regex",
+  "ar": "التعبير النمطي",
+  "def": "نمط نصي يصف شكل النص للبحث فيه أو التحقق منه.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-16"
+ },
+ {
+  "en": "Framework",
+  "ar": "الإطار",
+  "def": "هيكل جاهز يفرض طريقة بناء ويوفر أدوات مشتركة.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-3"
+ },
+ {
+  "en": "Library",
+  "ar": "المكتبة",
+  "def": "كود جاهز تستدعيه عند الحاجة دون فرض هيكل.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-4"
+ },
+ {
+  "en": "Compiler",
+  "ar": "المترجم",
+  "def": "يحوّل الكود كله إلى لغة الجهاز قبل التشغيل.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "prompt",
+  "ref": "#/f/prompt/roadmap/stage-2"
+ },
+ {
+  "en": "Interpreter",
+  "ar": "المفسّر",
+  "def": "ينفّذ الكود سطرًا سطرًا دون ترجمة مسبقة.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "islam",
+  "ref": "#/f/islam/roadmap/stage-2"
+ },
+ {
+  "en": "Big Data",
+  "ar": "البيانات الضخمة",
+  "def": "بيانات أكبر من أن تعالجها الأدوات التقليدية بحجمها أو سرعتها أو تنوعها.",
+  "level": "reference",
+  "group": "داتا",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-5"
+ },
+ {
+  "en": "Data Science",
+  "ar": "علم البيانات",
+  "def": "استخراج معرفة وقرارات من البيانات بالتحليل والنماذج.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "skills",
+  "ref": "#/f/skills/roadmap/stage-4"
+ },
+ {
+  "en": "ETL",
+  "ar": "استخراج وتحويل وتحميل",
+  "def": "سحب البيانات من مصادرها وتنظيفها ثم تحميلها لمستودع.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Data Warehouse",
+  "ar": "مستودع البيانات",
+  "def": "قاعدة منظمة مخصصة للتحليل والتقارير من مصادر متعددة.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Power BI",
+  "ar": "باور بي آي",
+  "def": "أداة مايكروسوفت لبناء لوحات وتقارير تفاعلية.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "data",
+  "ref": "#/f/data/roadmap/stage-3"
+ },
+ {
+  "en": "Tableau",
+  "ar": "تابلو",
+  "def": "أداة تحليل بصري تبني لوحات من البيانات بلا كود.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "data",
+  "ref": "#/f/data/roadmap/stage-3"
+ },
+ {
+  "en": "Python",
+  "ar": "بايثون",
+  "def": "لغة برمجة بسيطة القراءة، الأكثر استخدامًا في البيانات والذكاء الاصطناعي.",
+  "level": "basic",
+  "group": "داتا",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-1"
+ },
+ {
+  "en": "Pandas",
+  "ar": "بانداس",
+  "def": "مكتبة بايثون للتعامل مع الجداول كأعمدة وصفوف.",
+  "level": "basic",
+  "group": "داتا",
+  "field": "data",
+  "ref": "#/f/data/roadmap/stage-2"
+ },
+ {
+  "en": "NumPy",
+  "ar": "نامباي",
+  "def": "مكتبة بايثون للحسابات الرقمية على المصفوفات بسرعة.",
+  "level": "basic",
+  "group": "داتا",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-0"
+ },
+ {
+  "en": "Excel",
+  "ar": "إكسل",
+  "def": "برنامج جداول حسابية للتحليل البسيط والتقارير.",
+  "level": "basic",
+  "group": "داتا",
+  "field": "accounting",
+  "ref": "#/f/accounting/roadmap/stage-2"
+ },
+ {
+  "en": "Engine",
+  "ar": "محرك الألعاب",
+  "def": "برنامج يوفّر الرسم والفيزياء والصوت لبناء لعبة.",
+  "level": "basic",
+  "group": "ألعاب",
+  "field": "games",
+  "ref": "#/f/games/roadmap/stage-5"
+ },
+ {
+  "en": "Unity",
+  "ar": "يونتي",
+  "def": "محرك ألعاب شائع بلغة C#، يدعم ثنائي وثلاثي الأبعاد ومنصات كثيرة.",
+  "level": "basic",
+  "group": "ألعاب",
+  "field": "games",
+  "ref": "#/f/games/roadmap/stage-1"
+ },
+ {
+  "en": "Unreal",
+  "ar": "أنريل",
+  "def": "محرك ألعاب قوي للرسوميات العالية، برمجته بـC++ وBlueprint.",
+  "level": "basic",
+  "group": "ألعاب",
+  "field": "games",
+  "ref": "#/f/games/roadmap/stage-3"
+ },
+ {
+  "en": "FPS",
+  "ar": "إطار في الثانية",
+  "def": "عدد الصور التي يعرضها الجهاز في الثانية، ومقياس سلاسة اللعب.",
+  "level": "reference",
+  "group": "ألعاب",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-7"
+ },
+ {
+  "en": "Render",
+  "ar": "الإخراج البصري",
+  "def": "تحويل المشهد أو الملف إلى صورة أو فيديو نهائي.",
+  "level": "reference",
+  "group": "ألعاب",
+  "field": "backend",
+  "ref": "#/f/backend/roadmap/stage-6"
+ },
+ {
+  "en": "Ray Tracing",
+  "ar": "تتبع الأشعة",
+  "def": "حساب مسار الضوء الحقيقي لانعكاسات وظلال أدق.",
+  "level": "reference",
+  "group": "ألعاب",
+  "field": "skills",
+  "ref": "#/f/skills/roadmap"
+ },
+ {
+  "en": "3D",
+  "ar": "ثلاثي الأبعاد",
+  "def": "عناصر لها طول وعرض وارتفاع داخل مشهد.",
+  "level": "basic",
+  "group": "ألعاب",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-8"
+ },
+ {
+  "en": "2D",
+  "ar": "ثنائي الأبعاد",
+  "def": "عناصر مسطحة لها طول وعرض فقط.",
+  "level": "basic",
+  "group": "ألعاب",
+  "field": "games",
+  "ref": "#/f/games/roadmap/stage-2"
+ },
+ {
+  "en": "VR",
+  "ar": "الواقع الافتراضي",
+  "def": "بيئة رقمية كاملة تغمر المستخدم بنظارة.",
+  "level": "reference",
+  "group": "ألعاب",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "AR",
+  "ar": "الواقع المعزز",
+  "def": "إضافة عناصر رقمية فوق صورة العالم الحقيقي.",
+  "level": "reference",
+  "group": "ألعاب",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "MR",
+  "ar": "الواقع المختلط",
+  "def": "دمج عناصر رقمية تتفاعل مع المكان الحقيقي.",
+  "level": "reference",
+  "group": "ألعاب",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "IoT",
+  "ar": "إنترنت الأشياء",
+  "def": "أجهزة يومية متصلة بالشبكة ترسل بيانات وتستقبل أوامر.",
+  "level": "basic",
+  "group": "IoT",
+  "field": "agritech",
+  "ref": "#/f/agritech/roadmap/stage-0"
+ },
+ {
+  "en": "Embedded System",
+  "ar": "النظام المدمج",
+  "def": "حاسوب صغير مخصص لمهمة واحدة داخل جهاز أكبر.",
+  "level": "reference",
+  "group": "IoT",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-1"
+ },
+ {
+  "en": "Arduino",
+  "ar": "أردوينو",
+  "def": "لوحة تحكم مفتوحة للمشاريع الإلكترونية والتعلم.",
+  "level": "basic",
+  "group": "IoT",
+  "field": "agritech",
+  "ref": "#/f/agritech/roadmap/stage-1"
+ },
+ {
+  "en": "Raspberry Pi",
+  "ar": "راسبيري باي",
+  "def": "حاسوب صغير كامل يعمل بلينكس ويُستخدم للمشاريع والتحكم.",
+  "level": "basic",
+  "group": "IoT",
+  "field": "raspberry",
+  "ref": "#/f/raspberry/roadmap/stage-1"
+ },
+ {
+  "en": "Sensor",
+  "ar": "الحسّاس",
+  "def": "جزء يقيس شيئًا من البيئة كالحرارة أو الحركة ويحوّله لإشارة.",
+  "level": "basic",
+  "group": "IoT",
+  "field": "agritech",
+  "ref": "#/f/agritech/roadmap/stage-1"
+ },
+ {
+  "en": "Actuator",
+  "ar": "المشغّل",
+  "def": "جزء ينفّذ حركة أو فعلًا بناءً على أمر، كمحرك أو صمام.",
+  "level": "basic",
+  "group": "IoT",
+  "field": "eng-mecha",
+  "ref": "#/f/eng-mecha/roadmap/stage-1"
+ },
+ {
+  "en": "Bluetooth",
+  "ar": "بلوتوث",
+  "def": "اتصال لاسلكي قصير المدى بين الأجهزة القريبة.",
+  "level": "reference",
+  "group": "IoT",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-26"
+ },
+ {
+  "en": "NFC",
+  "ar": "الاتصال قريب المدى",
+  "def": "تبادل بيانات بلمس الأجهزة تقريبًا، يُستخدم في الدفع.",
+  "level": "basic",
+  "group": "IoT",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-21"
+ },
+ {
+  "en": "RFID",
+  "ar": "التعرف بالراديو",
+  "def": "بطاقة أو ملصق يُقرأ لاسلكيًا لتحديد هوية شيء.",
+  "level": "basic",
+  "group": "IoT",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-21"
+ },
+ {
+  "en": "Zigbee",
+  "ar": "زجبي",
+  "def": "بروتوكول لاسلكي منخفض الطاقة لأجهزة المنزل الذكي.",
+  "level": "reference",
+  "group": "IoT",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Firmware",
+  "ar": "البرنامج الثابت",
+  "def": "برنامج مدمج في الجهاز يشغّل عتاده ولا يتغير كثيرًا.",
+  "level": "basic",
+  "group": "IoT",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-6"
+ },
+ {
+  "en": "SaaS",
+  "ar": "برنامج كخدمة",
+  "def": "تطبيق جاهز تستخدمه من المتصفح باشتراك، بلا تثبيت.",
+  "level": "basic",
+  "group": "كلاود",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-0"
+ },
+ {
+  "en": "PaaS",
+  "ar": "منصة كخدمة",
+  "def": "بيئة جاهزة لرفع كودك وتشغيله، والسحابة تدير السيرفرات.",
+  "level": "basic",
+  "group": "كلاود",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-0"
+ },
+ {
+  "en": "IaaS",
+  "ar": "بنية تحتية كخدمة",
+  "def": "سيرفرات وشبكات وتخزين تستأجرها وتديرها بنفسك.",
+  "level": "basic",
+  "group": "كلاود",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-0"
+ },
+ {
+  "en": "Serverless",
+  "ar": "بلا سيرفر",
+  "def": "تشغيل كود عند الطلب دون إدارة سيرفر، والدفع عن الاستخدام.",
+  "level": "reference",
+  "group": "كلاود",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Microservices",
+  "ar": "الخدمات المصغّرة",
+  "def": "تقسيم النظام إلى خدمات صغيرة مستقلة تتخاطب عبر الشبكة.",
+  "level": "advanced",
+  "group": "كلاود",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-15"
+ },
+ {
+  "en": "Monolith",
+  "ar": "النظام الموحّد",
+  "def": "تطبيق واحد كبير يُبنى ويُنشر ككتلة واحدة.",
+  "level": "reference",
+  "group": "كلاود",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-0"
+ },
+ {
+  "en": "Container",
+  "ar": "الحاوية",
+  "def": "حزمة معزولة تحمل التطبيق واعتمادياته وتعمل على أي نظام.",
+  "level": "advanced",
+  "group": "كلاود",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-9"
+ },
+ {
+  "en": "Image",
+  "ar": "صورة الحاوية",
+  "def": "قالب ثابت تُبنى منه الحاويات، ويُخزن في سجل.",
+  "level": "basic",
+  "group": "كلاود",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-6"
+ },
+ {
+  "en": "Registry",
+  "ar": "سجل الصور",
+  "def": "مكان تخزين صور الحاويات ونسخها ومشاركتها.",
+  "level": "reference",
+  "group": "كلاود",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-10"
+ },
+ {
+  "en": "Scalability",
+  "ar": "القابلية للتوسّع",
+  "def": "قدرة النظام على استيعاب حمل أكبر بإضافة موارد.",
+  "level": "basic",
+  "group": "كلاود",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-9"
+ },
+ {
+  "en": "Availability",
+  "ar": "التوافرية",
+  "def": "نسبة الوقت الذي تبقى فيه الخدمة متاحة للمستخدمين.",
+  "level": "reference",
+  "group": "كلاود",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-9"
+ },
+ {
+  "en": "Web3",
+  "ar": "الويب اللامركزي",
+  "def": "نسخة من الإنترنت تعتمد البلوكشين والمحافظ بدل السيرفر المركزي.",
+  "level": "reference",
+  "group": "ويب",
+  "field": "blockchain",
+  "ref": "#/f/blockchain/roadmap/stage-4"
+ },
+ {
+  "en": "Metaverse",
+  "ar": "الميتافيرس",
+  "def": "عوالم افتراضية ثلاثية الأبعاد يتفاعل فيها الناس كأنهم حاضرون.",
+  "level": "reference",
+  "group": "ويب",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "DAO",
+  "ar": "منظمة لامركزية",
+  "def": "منظمة تُدار بقواعد على البلوكشين ويصوّت أعضاؤها بلا مركز.",
+  "level": "reference",
+  "group": "ويب",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Coin",
+  "ar": "العملة الرقمية",
+  "def": "أصل رقمي على بلوكشين يُستخدم كوحدة قيمة.",
+  "level": "reference",
+  "group": "ويب",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Mining",
+  "ar": "التعدين",
+  "def": "التحقق من المعاملات بحل حسابات صعبة مقابل مكافأة.",
+  "level": "reference",
+  "group": "ويب",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Staking",
+  "ar": "التخزين المربوط",
+  "def": "حجز عملات لدعم أمن الشبكة مقابل عائد.",
+  "level": "basic",
+  "group": "ويب",
+  "field": "farmer",
+  "ref": "#/f/farmer/roadmap/stage-2"
+ },
+ {
+  "en": "Windows",
+  "ar": "ويندوز",
+  "def": "نظام مايكروسوفت المكتبي الأكثر انتشارًا على الحواسيب.",
+  "level": "advanced",
+  "group": "أنظمة تشغيل",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-32"
+ },
+ {
+  "en": "macOS",
+  "ar": "ماك أو إس",
+  "def": "نظام آبل لأجهزة الماك، مبني على أساس يونكس.",
+  "level": "advanced",
+  "group": "أنظمة تشغيل",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-32"
+ },
+ {
+  "en": "Kernel Panic",
+  "ar": "انهيار النواة",
+  "def": "توقف كامل للنظام عندما تصطدم النواة بخطأ قاتل.",
+  "level": "reference",
+  "group": "أنظمة تشغيل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Blue Screen",
+  "ar": "الشاشة الزرقاء",
+  "def": "شاشة خطأ ويندوز عند فشل حرج في النظام أو التعريف.",
+  "level": "reference",
+  "group": "أنظمة تشغيل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Task Manager",
+  "ar": "مدير المهام",
+  "def": "أداة تعرض البرامج والعمليات واستهلاك الموارد وتتيح إيقافها.",
+  "level": "reference",
+  "group": "أنظمة تشغيل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Partition",
+  "ar": "التقسيم",
+  "def": "تجزئة القرص إلى أقسام مستقلة لكل منها نظام ملفات.",
+  "level": "advanced",
+  "group": "أنظمة تشغيل",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-33"
+ },
+ {
+  "en": "Format",
+  "ar": "التهيئة",
+  "def": "إعداد القرص أو القسم لنظام ملفات، وقد يمسح ما فيه.",
+  "level": "reference",
+  "group": "أنظمة تشغيل",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-6"
+ },
+ {
+  "en": "Codec",
+  "ar": "المرمّز",
+  "def": "خوارزمية تضغط الصوت أو الفيديو وتفك ضغطه.",
+  "level": "advanced",
+  "group": "صوتيات وفيديو",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-11"
+ },
+ {
+  "en": "MP3",
+  "ar": "إم بي ثري",
+  "def": "صيغة صوت مضغوطة شائعة بجودة مقبولة وحجم صغير.",
+  "level": "advanced",
+  "group": "صوتيات وفيديو",
+  "field": "office",
+  "ref": "#/f/office/roadmap/stage-3"
+ },
+ {
+  "en": "MP4",
+  "ar": "إم بي فور",
+  "def": "صيغة حاوية للفيديو والصوت معًا، الأكثر استخدامًا.",
+  "level": "advanced",
+  "group": "صوتيات وفيديو",
+  "field": "office",
+  "ref": "#/f/office/roadmap/stage-3"
+ },
+ {
+  "en": "WAV",
+  "ar": "ويف",
+  "def": "صيغة صوت غير مضغوطة، جودة كاملة وحجم كبير.",
+  "level": "advanced",
+  "group": "صوتيات وفيديو",
+  "field": "office",
+  "ref": "#/f/office/roadmap/stage-3"
+ },
+ {
+  "en": "Streaming",
+  "ar": "البث",
+  "def": "تشغيل المحتوى أثناء تحميله بدل انتظار الملف كاملًا.",
+  "level": "reference",
+  "group": "صوتيات وفيديو",
+  "field": "med-allied",
+  "ref": "#/f/med-allied/roadmap/stage-2"
+ },
+ {
+  "en": "RTMP",
+  "ar": "بروتوكول البث",
+  "def": "بروتوكول يرسل البث الحي من برنامج المونتاج إلى منصة البث.",
+  "level": "reference",
+  "group": "صوتيات وفيديو",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Bitrate",
+  "ar": "معدل البت",
+  "def": "كمية البيانات في الثانية، تحدد الجودة والحجم.",
+  "level": "reference",
+  "group": "صوتيات وفيديو",
+  "field": "motion",
+  "ref": "#/f/motion/roadmap/stage-3"
+ },
+ {
+  "en": "Resolution",
+  "ar": "الدقة",
+  "def": "عدد البكسلات أفقيًا ورأسيًا في الصورة.",
+  "level": "reference",
+  "group": "صوتيات وفيديو",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "OBS",
+  "ar": "أو بي إس",
+  "def": "برنامج مفتوح المصدر للبث والتسجيل وتركيب المشاهد.",
+  "level": "reference",
+  "group": "صوتيات وفيديو",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Freelancing",
+  "ar": "العمل الحر",
+  "def": "تنفيذ أعمال لعملاء مستقلين بمشاريع محددة بدل راتب ثابت.",
+  "level": "reference",
+  "group": "شغل",
+  "field": "freelance",
+  "ref": "#/f/freelance/roadmap/stage-3"
+ },
+ {
+  "en": "Portfolio",
+  "ar": "ملف الأعمال",
+  "def": "نماذج من شغلك تعرض مهارتك على العميل.",
+  "level": "advanced",
+  "group": "شغل",
+  "field": "interior",
+  "ref": "#/f/interior/roadmap/stage-4"
+ },
+ {
+  "en": "Upwork",
+  "ar": "أب وورك",
+  "def": "منصة عالمية للعمل الحر تربط المستقلين بالعملاء بعقود.",
+  "level": "basic",
+  "group": "شغل",
+  "field": "freelance",
+  "ref": "#/f/freelance/roadmap/stage-1"
+ },
+ {
+  "en": "Fiverr",
+  "ar": "فايفر",
+  "def": "منصة تبيع خدمات محددة بأسعار ومدد معلنة.",
+  "level": "basic",
+  "group": "شغل",
+  "field": "freelance",
+  "ref": "#/f/freelance/roadmap/stage-1"
+ },
+ {
+  "en": "Remote Work",
+  "ar": "العمل عن بعد",
+  "def": "تنفيذ العمل من مكان آخر عبر الإنترنت.",
+  "level": "reference",
+  "group": "شغل",
+  "field": "employee",
+  "ref": "#/f/employee/roadmap/stage-3"
+ },
+ {
+  "en": "NDA",
+  "ar": "اتفاق عدم الإفصاح",
+  "def": "تعهد قانوني بعدم نشر معلومات المشروع.",
+  "level": "reference",
+  "group": "شغل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Motherboard",
+  "ar": "اللوحة الأم",
+  "def": "اللوحة التي تجمع المعالج والذاكرة والأقراص والمنافذ.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Chipset",
+  "ar": "شريحة التحكم",
+  "def": "شريحة تدير الاتصال بين المعالج والأجزاء الأخرى.",
+  "level": "advanced",
+  "group": "هاردوير",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-7"
+ },
+ {
+  "en": "PSU",
+  "ar": "مزوّد الطاقة",
+  "def": "يحوّل كهرباء الحائط إلى جهد مناسب لمكونات الجهاز.",
+  "level": "advanced",
+  "group": "هاردوير",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-7"
+ },
+ {
+  "en": "Overclocking",
+  "ar": "كسر السرعة",
+  "def": "رفع ترددات المعالج أو الذاكرة فوق الرسمي مقابل حرارة أكبر.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Thermal Paste",
+  "ar": "المعجون الحراري",
+  "def": "طبقة ناقلة للحرارة بين المعالج والمشتت.",
+  "level": "advanced",
+  "group": "هاردوير",
+  "field": "computerbasics",
+  "ref": "#/f/computerbasics/roadmap/stage-6"
+ },
+ {
+  "en": "Fan",
+  "ar": "المروحة",
+  "def": "تدفع الهواء لتبريد المكونات.",
+  "level": "advanced",
+  "group": "هاردوير",
+  "field": "drones",
+  "ref": "#/f/drones/roadmap/stage-0"
+ },
+ {
+  "en": "Liquid Cooling",
+  "ar": "التبريد المائي",
+  "def": "سائل ينقل الحرارة من المعالج إلى مشتّع بعيد.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "4G",
+  "ar": "الجيل الرابع",
+  "def": "شبكة جوال سريعة للبيانات، كافية للفيديو والتصفح.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "5G",
+  "ar": "الجيل الخامس",
+  "def": "أسرع وأقل تأخيرًا من 4G، ويدعم أجهزة أكثر في نفس المكان.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "WiFi 6",
+  "ar": "واي فاي ٦",
+  "def": "معيار واي فاي أسرع وأفضل في الزحام من الأجيال السابقة.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "WiFi 7",
+  "ar": "واي فاي ٧",
+  "def": "أحدث معيار واي فاي بسرعات وتزامن أعلى.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Hotspot",
+  "ar": "نقطة الاتصال",
+  "def": "جعل الهاتف يوزّع الإنترنت على أجهزة أخرى.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Router",
+  "ar": "الراوتر",
+  "def": "يوجّه البيانات بين شبكتك والإنترنت ويوزّع العناوين.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "Modem",
+  "ar": "المودم",
+  "def": "يحوّل إشارة خط المزوّد إلى إشارة شبكة يفهمها الراوتر.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "Switch",
+  "ar": "السويتش",
+  "def": "يوصّل أجهزة الشبكة المحلية ويوجّه الحزم بينها بعناوين MAC.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "Access Point",
+  "ar": "نقطة الوصول",
+  "def": "جهاز يبث الشبكة اللاسلكية ويصل الأجهزة بها.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "Throughput",
+  "ar": "معدل النقل الفعلي",
+  "def": "البيانات المنقولة فعليًا في الثانية بعد كل الأعباء.",
+  "level": "basic",
+  "group": "شبكات",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-0"
+ },
+ {
+  "en": "React",
+  "ar": "رياكت",
+  "def": "مكتبة واجهات من فيسبوك تبني الصفحة كمكوّنات تتحدث مع تغيّر الحالة.",
+  "level": "basic",
+  "group": "فرونت",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-4"
+ },
+ {
+  "en": "Vue",
+  "ar": "فيو",
+  "def": "إطار واجهات خفيف وسهل التعلّم، يعتمد المكوّنات والتفاعل المباشر.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-3"
+ },
+ {
+  "en": "Angular",
+  "ar": "أنجولار",
+  "def": "إطار جوجل كامل للواجهات بلغة TypeScript، مناسب للمشاريع الكبيرة.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Svelte",
+  "ar": "سفيلت",
+  "def": "إطار يحوّل المكوّنات إلى جافاسكربت نقي وقت البناء، بلا دوم افتراضي.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Next.js",
+  "ar": "نكست جي إس",
+  "def": "إطار React بعرض من السيرفر وتوجيه وتوليد صفحات جاهزة.",
+  "level": "basic",
+  "group": "فرونت",
+  "field": "nextjs",
+  "ref": "#/f/nextjs/roadmap/stage-0"
+ },
+ {
+  "en": "Nuxt.js",
+  "ar": "نوكست",
+  "def": "إطار Vue بنفس فكرة Next في العرض من السيرفر والتوليد.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Tailwind",
+  "ar": "تايلويند",
+  "def": "إطار CSS يعتمد كلاسات جاهزة داخل HTML بدل ملفات أنماط طويلة.",
+  "level": "basic",
+  "group": "فرونت",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-4"
+ },
+ {
+  "en": "Bootstrap",
+  "ar": "بوتستراب",
+  "def": "مكتبة مكوّنات وشبكة تخطيط جاهزة لتسريع بناء الواجهة.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "TypeScript",
+  "ar": "تايب سكربت",
+  "def": "جافاسكربت بأنواع صريحة تكشف الأخطاء قبل التشغيل.",
+  "level": "basic",
+  "group": "فرونت",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-2"
+ },
+ {
+  "en": "JavaScript",
+  "ar": "جافاسكربت",
+  "def": "لغة الويب الأساسية، تعمل في المتصفح وعلى السيرفر عبر Node.",
+  "level": "basic",
+  "group": "فرونت",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-1"
+ },
+ {
+  "en": "NPM",
+  "ar": "مدير حزم نود",
+  "def": "يجلب مكتبات المشروع ويدير إصداراتها وسكربتاتها.",
+  "level": "advanced",
+  "group": "فرونت",
+  "field": "os",
+  "ref": "#/f/os/roadmap/stage-5"
+ },
+ {
+  "en": "Yarn",
+  "ar": "يارن",
+  "def": "مدير حزم بديل لـnpm، أسرع في بعض الحالات وأكثر حسمًا.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "PNPM",
+  "ar": "بي إن بي إم",
+  "def": "مدير حزم يشارك الملفات بين المشاريع لتوفير المساحة والوقت.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Vite",
+  "ar": "فيت",
+  "def": "أداة بناء وتطوير سريعة تعمل بالتجميع عند الحاجة فقط.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Webpack",
+  "ar": "ويب باك",
+  "def": "أداة تجمع ملفات المشروع وموارده في حزم جاهزة للنشر.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Node.js",
+  "ar": "نود جي إس",
+  "def": "بيئة تشغّل جافاسكربت خارج المتصفح، فتُستخدم في السيرفر.",
+  "level": "basic",
+  "group": "باك إند",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-4"
+ },
+ {
+  "en": "Express",
+  "ar": "إكسبرس",
+  "def": "إطار Node بسيط لبناء سيرفرات وواجهات API بسرعة.",
+  "level": "basic",
+  "group": "باك إند",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-4"
+ },
+ {
+  "en": "Django",
+  "ar": "جانجو",
+  "def": "إطار بايثون كامل يأتي بلوحة إدارة وقاعدة بيانات وأمان جاهز.",
+  "level": "reference",
+  "group": "باك إند",
+  "field": "skills",
+  "ref": "#/f/skills/roadmap/stage-4"
+ },
+ {
+  "en": "Flask",
+  "ar": "فلاسك",
+  "def": "إطار بايثون صغير ومرن لبناء تطبيقات وواجهات بسيطة.",
+  "level": "reference",
+  "group": "باك إند",
+  "field": "skills",
+  "ref": "#/f/skills/roadmap/stage-4"
+ },
+ {
+  "en": "Laravel",
+  "ar": "لارافيل",
+  "def": "إطار PHP حديث بأدوات جاهزة للمصادقة وقواعد البيانات والطوابير.",
+  "level": "reference",
+  "group": "باك إند",
+  "field": "laravel",
+  "ref": "#/f/laravel/roadmap/stage-0"
+ },
+ {
+  "en": "PHP",
+  "ar": "بي إتش بي",
+  "def": "لغة سيرفر انتشرت مع الويب، تشغّل معظم مواقع الإنترنت.",
+  "level": "basic",
+  "group": "باك إند",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-2"
+ },
+ {
+  "en": "Spring Boot",
+  "ar": "سبرينج بوت",
+  "def": "إطار Java لإعداد تطبيقات جاهزة للتشغيل بأقل إعداد يدوي.",
+  "level": "reference",
+  "group": "باك إند",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Java",
+  "ar": "جافا",
+  "def": "لغة تعمل على أي جهاز عبر JVM، شائعة في أنظمة الشركات وأندرويد.",
+  "level": "basic",
+  "group": "باك إند",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-1"
+ },
+ {
+  "en": ".NET",
+  "ar": "دوت نت",
+  "def": "منصة مايكروسوفت لبناء التطبيقات بعدة لغات أهمها C#.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-14"
+ },
+ {
+  "en": "C#",
+  "ar": "سي شارب",
+  "def": "لغة مايكروسوفت الحديثة لتطبيقات الويندوز والويب والألعاب.",
+  "level": "basic",
+  "group": "باك إند",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-1"
+ },
+ {
+  "en": "Ruby on Rails",
+  "ar": "روبِي أون ريلز",
+  "def": "إطار Ruby يركّز على سرعة التطوير باتفاقيات جاهزة.",
+  "level": "reference",
+  "group": "باك إند",
+  "field": "motion",
+  "ref": "#/f/motion/roadmap/stage-2"
+ },
+ {
+  "en": "FastAPI",
+  "ar": "فاست إيه بي آي",
+  "def": "إطار بايثون حديث لبناء واجهات سريعة بتوثيق تلقائي.",
+  "level": "reference",
+  "group": "باك إند",
+  "field": "ml",
+  "ref": "#/f/ml/roadmap/stage-4"
+ },
+ {
+  "en": "Index",
+  "ar": "الفهرس",
+  "def": "بنية إضافية تسرّع البحث في عمود بدل مسح الجدول كله.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-1"
+ },
+ {
+  "en": "Query",
+  "ar": "الاستعلام",
+  "def": "طلب بيانات أو تعديلها في قاعدة البيانات بلغة SQL.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-15"
+ },
+ {
+  "en": "Migration",
+  "ar": "الترحيل",
+  "def": "ملف يصف تغييرًا في بنية القاعدة لتنفيذه على كل بيئة بالترتيب.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "laravel",
+  "ref": "#/f/laravel/roadmap/stage-2"
+ },
+ {
+  "en": "Schema",
+  "ar": "المخطط",
+  "def": "وصف جداول القاعدة وأعمدتها وعلاقاتها وقيودها.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "plumber",
+  "ref": "#/f/plumber/roadmap/stage-0"
+ },
+ {
+  "en": "ACID",
+  "ar": "خصائص المعاملة",
+  "def": "أربع ضمانات للمعاملة: الذرية والاتساق والعزل والدوام.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "databases",
+  "ref": "#/f/databases/roadmap/stage-0"
+ },
+ {
+  "en": "Sharding",
+  "ar": "التقسيم الأفقي",
+  "def": "توزيع صفوف الجدول على قواعد أو سيرفرات متعددة.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-4"
+ },
+ {
+  "en": "Replication",
+  "ar": "النسخ المتماثل",
+  "def": "نسخ البيانات على أكثر من سيرفر للقراءة والأمان والاستمرار.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "fitness",
+  "ref": "#/f/fitness/roadmap/stage-1"
+ },
+ {
+  "en": "Fine-Tuning",
+  "ar": "الضبط الدقيق",
+  "def": "تدريب إضافي لنموذج جاهز على بياناتك ليتخصص في مجالك.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "crm",
+  "ref": "#/f/crm/roadmap/stage-5"
+ },
+ {
+  "en": "Inference",
+  "ar": "الاستنتاج",
+  "def": "تشغيل النموذج المدرّب لتوليد ناتج من مدخل جديد.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-7"
+ },
+ {
+  "en": "Chatbot",
+  "ar": "روبوت المحادثة",
+  "def": "برنامج يرد على المستخدم بلغة طبيعية عبر واجهة محادثة.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-8"
+ },
+ {
+  "en": "Agent",
+  "ar": "الوكيل الذكي",
+  "def": "نموذج يخطّط ويستدعي أدوات وينفّذ خطوات للوصول لهدف.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-3"
+ },
+ {
+  "en": "Vector DB",
+  "ar": "قاعدة المتجهات",
+  "def": "قاعدة تخزن التضمينات وتسترجع أقربها معنويًا للبحث الدلالي.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "aidev",
+  "ref": "#/f/aidev/roadmap/stage-2"
+ },
+ {
+  "en": "Prompt Engineering",
+  "ar": "هندسة البرومبت",
+  "def": "صياغة التعليمات والسياق بطريقة ترفع دقة ناتج النموذج.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-3"
+ },
+ {
+  "en": "Cloudflare",
+  "ar": "كلاودفلير",
+  "def": "شبكة حماية وتسريع تمرّ عبرها طلبات موقعك وتصدّ الهجمات.",
+  "level": "reference",
+  "group": "أمن",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "WAF Rules",
+  "ar": "قواعد جدار الحماية",
+  "def": "شروط تكتبها لمنع أو طلب تحقق لطلبات بعينها.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Rate Limiting",
+  "ar": "تحديد المعدل",
+  "def": "وضع حد لعدد الطلبات من مصدر واحد في مدة معينة.",
+  "level": "basic",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-10"
+ },
+ {
+  "en": "Bot Protection",
+  "ar": "حماية من البوتات",
+  "def": "كشف الطلبات الآلية وحجبها دون تعطيل الزوار الحقيقيين.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "CAPTCHA",
+  "ar": "التحقق البشري",
+  "def": "اختبار بسيط يفصل الإنسان عن البرنامج قبل إتمام الطلب.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "App Store",
+  "ar": "متجر آبل",
+  "def": "المتجر الرسمي لتوزيع تطبيقات آيفون وآيباد.",
+  "level": "advanced",
+  "group": "موبايل",
+  "field": "mobile",
+  "ref": "#/f/mobile/roadmap/stage-6"
+ },
+ {
+  "en": "Google Play",
+  "ar": "جوجل بلاي",
+  "def": "المتجر الرسمي لتوزيع تطبيقات أندرويد.",
+  "level": "advanced",
+  "group": "موبايل",
+  "field": "mobile",
+  "ref": "#/f/mobile/roadmap/stage-6"
+ },
+ {
+  "en": "Play Console",
+  "ar": "لوحة مطوّر جوجل",
+  "def": "لوحة رفع التطبيق وإدارة إصداراته وسياساته وتقاريره.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "App Store Connect",
+  "ar": "لوحة مطوّر آبل",
+  "def": "لوحة رفع التطبيقات وإدارة الشهادات والمراجعات.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "In-App Purchase",
+  "ar": "الشراء داخل التطبيق",
+  "def": "بيع ميزة أو اشتراك من داخل التطبيق عبر نظام المتجر.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "AdMob",
+  "ar": "أدموب",
+  "def": "شبكة إعلانات جوجل لعرض الإعلانات داخل التطبيقات.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "ASO",
+  "ar": "تحسين الظهور في المتجر",
+  "def": "تحسين الاسم والوصف والصور ليرتفع ترتيب التطبيق في البحث.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Figma",
+  "ar": "فيجما",
+  "def": "أداة تصميم واجهات تعمل في المتصفح وتسمح بالتعاون المباشر.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "uiux",
+  "ref": "#/f/uiux/roadmap/stage-1"
+ },
+ {
+  "en": "Adobe XD",
+  "ar": "أدوبي إكس دي",
+  "def": "أداة أدوبي لتصميم الواجهات والنماذج التفاعلية.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-8"
+ },
+ {
+  "en": "Photoshop",
+  "ar": "فوتوشوب",
+  "def": "برنامج أدوبي لتعديل الصور والتصميم النقطي.",
+  "level": "advanced",
+  "group": "تصميم",
+  "field": "graphic",
+  "ref": "#/f/graphic/roadmap/stage-3"
+ },
+ {
+  "en": "Illustrator",
+  "ar": "إليستريتور",
+  "def": "برنامج أدوبي لتصميم الرسوم المتجهية والشعارات.",
+  "level": "advanced",
+  "group": "تصميم",
+  "field": "graphic",
+  "ref": "#/f/graphic/roadmap/stage-3"
+ },
+ {
+  "en": "Wireframe",
+  "ar": "المخطط الأولي",
+  "def": "رسم بسيط بلا ألوان يوضّح مكان العناصر وترتيبها.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-16"
+ },
+ {
+  "en": "Prototype",
+  "ar": "النموذج التفاعلي",
+  "def": "نسخة قابلة للنقر تحاكي تجربة المستخدم قبل البرمجة.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "uiux",
+  "ref": "#/f/uiux/roadmap/stage-2"
+ },
+ {
+  "en": "Mockup",
+  "ar": "الشكل النهائي",
+  "def": "تصميم بالشكل البصري الكامل للمنتج للعرض والمراجعة.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": "visual",
+  "ref": "#/f/visual/roadmap/stage-3"
+ },
+ {
+  "en": "Design System",
+  "ar": "نظام التصميم",
+  "def": "مكتبة موحّدة من الألوان والخطوط والمكوّنات وقواعد الاستخدام.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "uiux",
+  "ref": "#/f/uiux/roadmap/stage-2"
+ },
+ {
+  "en": "Responsive Design",
+  "ar": "التصميم المتجاوب",
+  "def": "تصميم يتكيّف مع مقاسات الشاشات المختلفة.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "uiux",
+  "ref": "#/f/uiux/roadmap/stage-1"
+ },
+ {
+  "en": "Dark Mode",
+  "ar": "الوضع الداكن",
+  "def": "واجهة بألوان داكنة تخفف الضوء وتريح العين.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Premiere",
+  "ar": "بريمير",
+  "def": "برنامج أدوبي لمونتاج الفيديو وتجميع المشاهد.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "editing",
+  "ref": "#/f/editing/roadmap/stage-1"
+ },
+ {
+  "en": "After Effects",
+  "ar": "أفتر إفكتس",
+  "def": "برنامج أدوبي للمؤثرات والموشن جرافيك والتحريك.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": "motion",
+  "ref": "#/f/motion/roadmap/stage-0"
+ },
+ {
+  "en": "DaVinci",
+  "ar": "دافنشي",
+  "def": "برنامج مونتاج وتصحيح ألوان احترافي، وله نسخة مجانية.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "editing",
+  "ref": "#/f/editing/roadmap/stage-1"
+ },
+ {
+  "en": "Timeline",
+  "ar": "الخط الزمني",
+  "def": "المسار الذي ترتّب عليه المقاطع والصوت والمؤثرات عبر الزمن.",
+  "level": "advanced",
+  "group": "تصميم",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-10"
+ },
+ {
+  "en": "Keyframe",
+  "ar": "الإطار المفتاحي",
+  "def": "نقطة تحدد قيمة معينة، والبرنامج يتحرك بينها وبين التالية.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": "motion",
+  "ref": "#/f/motion/roadmap/stage-1"
+ },
+ {
+  "en": "Transition",
+  "ar": "الانتقال",
+  "def": "مؤثر يربط بين مشهدين كالتلاشي أو الانزلاق.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "eng-chem",
+  "ref": "#/f/eng-chem/roadmap/stage-1"
+ },
+ {
+  "en": "Green Screen",
+  "ar": "الشاشة الخضراء",
+  "def": "خلفية خضراء تُزال لاحقًا ليظهر مكان آخر وراء الممثل.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Chroma Key",
+  "ar": "عزل اللون",
+  "def": "حذف لون معين من الصورة لإظهار ما وراءه.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "4K",
+  "ar": "دقة 4K",
+  "def": "دقة عرض نحو 3840 بكسل، أعلى من Full HD بأربعة أضعاف.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-6"
+ },
+ {
+  "en": "8K",
+  "ar": "دقة 8K",
+  "def": "دقة عرض نحو 7680 بكسل، أعلى تفصيلًا وأثقل في المعالجة.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "HDR",
+  "ar": "المدى العالي",
+  "def": "نطاق أوسع من الإضاءة والألوان يظهر تفاصيل الظل والنور معًا.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Zapier",
+  "ar": "زابير",
+  "def": "منصة تربط تطبيقات وتشغّل خطوات تلقائية عند حدث.",
+  "level": "basic",
+  "group": "أتمتة",
+  "field": "automation",
+  "ref": "#/f/automation/roadmap/stage-3"
+ },
+ {
+  "en": "Make",
+  "ar": "ميك",
+  "def": "منصة أتمتة بصرية تسحب خطواتك كسلسلة مربوطة.",
+  "level": "basic",
+  "group": "أتمتة",
+  "field": "dubbing",
+  "ref": "#/f/dubbing/roadmap/stage-1"
+ },
+ {
+  "en": "n8n",
+  "ar": "إن إيت إن",
+  "def": "أداة أتمتة مفتوحة المصدر تستضيفها بنفسك وتوصل خدمات كثيرة.",
+  "level": "basic",
+  "group": "أتمتة",
+  "field": "automation",
+  "ref": "#/f/automation/roadmap/stage-1"
+ },
+ {
+  "en": "Web Scraping",
+  "ar": "كشط الويب",
+  "def": "سحب بيانات من صفحات الويب آليًا لاستخدامها أو تحليلها.",
+  "level": "reference",
+  "group": "أتمتة",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-8"
+ },
+ {
+  "en": "Bot",
+  "ar": "البوت",
+  "def": "برنامج ينفّذ مهامًا متكررة تلقائيًا بدل الإنسان.",
+  "level": "advanced",
+  "group": "أتمتة",
+  "field": "eng-mecha",
+  "ref": "#/f/eng-mecha/roadmap/stage-2"
+ },
+ {
+  "en": "Script",
+  "ar": "السكربت",
+  "def": "ملف أوامر يُنفّذ بالترتيب لأداء مهمة محددة.",
+  "level": "advanced",
+  "group": "أتمتة",
+  "field": "anime",
+  "ref": "#/f/anime/roadmap/stage-3"
+ },
+ {
+  "en": "Cron",
+  "ar": "كرون",
+  "def": "مجدول مهام في لينكس يشغّل أوامر في أوقات متكررة.",
+  "level": "advanced",
+  "group": "أتمتة",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-13"
+ },
+ {
+  "en": "Scheduler",
+  "ar": "المجدول",
+  "def": "أداة تنفّذ مهامًا في أوقات أو فواصل تحددها.",
+  "level": "basic",
+  "group": "أتمتة",
+  "field": "os",
+  "ref": "#/f/os/roadmap/stage-3"
+ },
+ {
+  "en": "RPA",
+  "ar": "أتمتة العمليات",
+  "def": "برامج تحاكي نقرات المستخدم لتأدية مهام متكررة في الأنظمة.",
+  "level": "reference",
+  "group": "أتمتة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Robotics",
+  "ar": "الروبوتات",
+  "def": "مجال تصميم وبناء وبرمجة الآلات التي تتحرك وتؤدي مهام.",
+  "level": "reference",
+  "group": "روبوتات",
+  "field": "agritech",
+  "ref": "#/f/agritech/roadmap/stage-6"
+ },
+ {
+  "en": "ROS",
+  "ar": "نظام تشغيل الروبوت",
+  "def": "إطار مفتوح المصدر يوحّد برمجة أجزاء الروبوت وتواصلها.",
+  "level": "reference",
+  "group": "روبوتات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Servo",
+  "ar": "محرك سيرفو",
+  "def": "محرك يدور لزاوية محددة بدقة حسب إشارة التحكم.",
+  "level": "reference",
+  "group": "روبوتات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Motor",
+  "ar": "المحرك",
+  "def": "جهاز يحوّل الكهرباء إلى حركة دورانية.",
+  "level": "basic",
+  "group": "روبوتات",
+  "field": "games",
+  "ref": "#/f/games/roadmap/stage-5"
+ },
+ {
+  "en": "Lidar",
+  "ar": "الليدار",
+  "def": "استشعار بالليزر يقيس المسافات ويرسم خريطة محيط ثلاثية الأبعاد.",
+  "level": "advanced",
+  "group": "روبوتات",
+  "field": "med-derm",
+  "ref": "#/f/med-derm/roadmap/stage-4"
+ },
+ {
+  "en": "Drone",
+  "ar": "الدرون",
+  "def": "طائرة صغيرة بلا طيار تُقاد عن بعد أو تلقائيًا.",
+  "level": "basic",
+  "group": "روبوتات",
+  "field": "drones",
+  "ref": "#/f/drones/roadmap/stage-0"
+ },
+ {
+  "en": "UAV",
+  "ar": "طائرة بلا طيار",
+  "def": "الاسم الرسمي للمركبة الجوية التي تعمل دون طيار على متنها.",
+  "level": "reference",
+  "group": "روبوتات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Circuit",
+  "ar": "الدائرة",
+  "def": "مسار مغلق يمر فيه التيار عبر مكونات مترابطة.",
+  "level": "advanced",
+  "group": "إلكترونيات",
+  "field": "eng-elec",
+  "ref": "#/f/eng-elec/roadmap/stage-3"
+ },
+ {
+  "en": "Voltage",
+  "ar": "الجهد",
+  "def": "فرق الجهد الذي يدفع التيار في الدائرة، ويُقاس بالفولت.",
+  "level": "basic",
+  "group": "إلكترونيات",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-5"
+ },
+ {
+  "en": "Current",
+  "ar": "التيار",
+  "def": "مقدار الشحنة المارّة في الثانية، ويُقاس بالأمبير.",
+  "level": "basic",
+  "group": "إلكترونيات",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-5"
+ },
+ {
+  "en": "Resistance",
+  "ar": "المقاومة",
+  "def": "معارضة المادة لمرور التيار، وتُقاس بالأوم.",
+  "level": "basic",
+  "group": "إلكترونيات",
+  "field": "electrician",
+  "ref": "#/f/electrician/roadmap/stage-0"
+ },
+ {
+  "en": "Resistor",
+  "ar": "المقاومة",
+  "def": "قطعة تحدّ من التيار وتوزّع الجهد في الدائرة.",
+  "level": "basic",
+  "group": "إلكترونيات",
+  "field": "electrician",
+  "ref": "#/f/electrician/roadmap/stage-0"
+ },
+ {
+  "en": "Capacitor",
+  "ar": "المكثّف",
+  "def": "قطعة تخزن شحنة وتفرّغها، تُستخدم للتنعيم والتوقيت.",
+  "level": "basic",
+  "group": "إلكترونيات",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-5"
+ },
+ {
+  "en": "Transistor",
+  "ar": "الترانزستور",
+  "def": "مفتاح إلكتروني صغير يتحكم في التيار، أساس كل معالج.",
+  "level": "reference",
+  "group": "إلكترونيات",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-3"
+ },
+ {
+  "en": "PCB",
+  "ar": "اللوحة المطبوعة",
+  "def": "لوحة تحمل المكونات وتوصلها بمسارات نحاسية.",
+  "level": "reference",
+  "group": "إلكترونيات",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-1"
+ },
+ {
+  "en": "Multimeter",
+  "ar": "الأفوميتر",
+  "def": "جهاز يقيس الجهد والتيار والمقاومة ويختبر الاستمرارية.",
+  "level": "basic",
+  "group": "إلكترونيات",
+  "field": "electrician",
+  "ref": "#/f/electrician/roadmap/stage-0"
+ },
+ {
+  "en": "Soldering",
+  "ar": "اللحام",
+  "def": "تثبيت المكونات على اللوحة بمعدن منصهر يوصل الكهرباء.",
+  "level": "advanced",
+  "group": "إلكترونيات",
+  "field": "eng-mat",
+  "ref": "#/f/eng-mat/roadmap/stage-2"
+ },
+ {
+  "en": "GPS",
+  "ar": "نظام تحديد المواقع",
+  "def": "شبكة أقمار ترسل إشارات يحسب منها الجهاز موقعه.",
+  "level": "reference",
+  "group": "فضاء",
+  "field": "aviation",
+  "ref": "#/f/aviation/roadmap/stage-0"
+ },
+ {
+  "en": "GLONASS",
+  "ar": "جلوناس",
+  "def": "نظام تحديد المواقع الروسي، يعمل بجانب GPS لدقة أعلى.",
+  "level": "reference",
+  "group": "فضاء",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Satellite",
+  "ar": "القمر الصناعي",
+  "def": "جسم يدور حول الأرض لأغراض الاتصال أو التصوير أو الملاحة.",
+  "level": "reference",
+  "group": "فضاء",
+  "field": "eng-aero",
+  "ref": "#/f/eng-aero/roadmap/stage-4"
+ },
+ {
+  "en": "Orbit",
+  "ar": "المدار",
+  "def": "المسار الذي يدور فيه جسم حول كوكب أو نجم.",
+  "level": "reference",
+  "group": "فضاء",
+  "field": "eng-aero",
+  "ref": "#/f/eng-aero/roadmap/stage-2"
+ },
+ {
+  "en": "NASA",
+  "ar": "ناسا",
+  "def": "وكالة الفضاء الأمريكية للأبحاث والبعثات الفضائية.",
+  "level": "reference",
+  "group": "فضاء",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-9"
+ },
+ {
+  "en": "SpaceX",
+  "ar": "سبيس إكس",
+  "def": "شركة خاصة تطلق صواريخ ومركبات وتعيد استخدامها.",
+  "level": "reference",
+  "group": "فضاء",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "3D Printer",
+  "ar": "طابعة ثلاثية الأبعاد",
+  "def": "تبني جسمًا طبقة فوق طبقة من ملف رقمي.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "PLA",
+  "ar": "بلا",
+  "def": "بلاستيك حيوي سهل الطباعة، الأكثر استخدامًا للمبتدئين.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "print3d",
+  "ref": "#/f/print3d/roadmap/stage-2"
+ },
+ {
+  "en": "ABS",
+  "ar": "إيه بي إس",
+  "def": "بلاستيك أقوى وأصلب من PLA لكن يحتاج حرارة وتهوية أفضل.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": "print3d",
+  "ref": "#/f/print3d/roadmap/stage-0"
+ },
+ {
+  "en": "CAD",
+  "ar": "التصميم بالحاسوب",
+  "def": "برامج لرسم الأجزاء والمجسمات بدقة هندسية.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": "engineer",
+  "ref": "#/f/engineer/roadmap/stage-0"
+ },
+ {
+  "en": "Blender",
+  "ar": "بلندر",
+  "def": "برنامج مفتوح المصدر للنمذجة والتحريك والإخراج ثلاثي الأبعاد.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "art3d",
+  "ref": "#/f/art3d/roadmap/stage-0"
+ },
+ {
+  "en": "Maya",
+  "ar": "مايا",
+  "def": "برنامج أدوبي احترافي للنمذجة والتحريك في الألعاب والأفلام.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "STL",
+  "ar": "ملف ستيريو ليثوغرافي",
+  "def": "صيغة تصف سطح المجسم فقط، وهي الأشهر في الطباعة ثلاثية الأبعاد.",
+  "level": "advanced",
+  "group": "تصميم",
+  "field": "office",
+  "ref": "#/f/office/roadmap/stage-3"
+ },
+ {
+  "en": "OBJ",
+  "ar": "ملف أوبجكت",
+  "def": "صيغة مجسمات تحمل مع الشكل إحداثيات المواد والنسيج.",
+  "level": "advanced",
+  "group": "تصميم",
+  "field": "office",
+  "ref": "#/f/office/roadmap/stage-3"
+ },
+ {
+  "en": "Modeling",
+  "ar": "النمذجة",
+  "def": "بناء شكل ثلاثي الأبعاد من نقاط وخطوط وأوجه.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "art3d",
+  "ref": "#/f/art3d/roadmap/stage-0"
+ },
+ {
+  "en": "Sculpting",
+  "ar": "النحت الرقمي",
+  "def": "تشكيل المجسم كأنك تنحت طينًا رقميًا.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "art3d",
+  "ref": "#/f/art3d/roadmap/stage-1"
+ },
+ {
+  "en": "LMS",
+  "ar": "نظام إدارة التعلّم",
+  "def": "منصة تنشر فيها الدروس والاختبارات وتتابع تقدم الطلاب.",
+  "level": "reference",
+  "group": "تعليم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "E-Learning",
+  "ar": "التعليم الإلكتروني",
+  "def": "تعلّم عن بعد عبر محتوى ووسائط على الإنترنت.",
+  "level": "reference",
+  "group": "تعليم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "MOOC",
+  "ar": "المقرر المفتوح الضخم",
+  "def": "مقرر أونلاين مفتوح لأعداد كبيرة ويشمل فيديو وواجبات واختبارات.",
+  "level": "reference",
+  "group": "تعليم",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-1"
+ },
+ {
+  "en": "Gamification",
+  "ar": "التلعيب",
+  "def": "إضافة نقاط وشارات ومستويات لتحفيز المستخدم على الاستمرار.",
+  "level": "basic",
+  "group": "تعليم",
+  "field": "games",
+  "ref": "#/f/games/roadmap/stage-0"
+ },
+ {
+  "en": "Certificate",
+  "ar": "الشهادة",
+  "def": "مستند يثبت إتمام مقرر أو اجتياز اختبار.",
+  "level": "basic",
+  "group": "تعليم",
+  "field": "fitpro",
+  "ref": "#/f/fitpro/roadmap/stage-2"
+ },
+ {
+  "en": "Shopify",
+  "ar": "شوبيفاي",
+  "def": "منصة متجر جاهزة باشتراك تدير المنتجات والدفع والشحن.",
+  "level": "reference",
+  "group": "أعمال",
+  "field": "ecommerce",
+  "ref": "#/f/ecommerce/roadmap/stage-0"
+ },
+ {
+  "en": "WooCommerce",
+  "ar": "ووكومرس",
+  "def": "إضافة تحوّل موقع ووردبريس إلى متجر إلكتروني.",
+  "level": "reference",
+  "group": "أعمال",
+  "field": "ecommerce",
+  "ref": "#/f/ecommerce/roadmap/stage-0"
+ },
+ {
+  "en": "Payment Gateway",
+  "ar": "بوابة الدفع",
+  "def": "خدمة تنفّذ عملية الدفع وتتحقق من البطاقة وتحوّل المبلغ.",
+  "level": "reference",
+  "group": "أعمال",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-9"
+ },
+ {
+  "en": "Stripe",
+  "ar": "سترايب",
+  "def": "بوابة دفع للمطورين بواجهات API ووثائق قوية.",
+  "level": "reference",
+  "group": "أعمال",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-7"
+ },
+ {
+  "en": "PayPal",
+  "ar": "باي بال",
+  "def": "خدمة دفع إلكتروني ومحفظة رقمية شائعة عالميًا.",
+  "level": "advanced",
+  "group": "أعمال",
+  "field": "freelance",
+  "ref": "#/f/freelance/roadmap/stage-4"
+ },
+ {
+  "en": "Dropshipping",
+  "ar": "البيع بلا مخزون",
+  "def": "تبيع منتجًا والمورد يشحنه للعميل مباشرة.",
+  "level": "reference",
+  "group": "أعمال",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Inventory",
+  "ar": "المخزون",
+  "def": "كمية المنتجات المتاحة وحركتها في المستودع.",
+  "level": "basic",
+  "group": "أعمال",
+  "field": "merchant",
+  "ref": "#/f/merchant/roadmap/stage-0"
+ },
+ {
+  "en": "SEM",
+  "ar": "التسويق في محركات البحث",
+  "def": "الإعلانات المدفوعة التي تظهر في نتائج البحث.",
+  "level": "reference",
+  "group": "تسويق",
+  "field": "marketing",
+  "ref": "#/f/marketing/roadmap/stage-4"
+ },
+ {
+  "en": "Google Ads",
+  "ar": "إعلانات جوجل",
+  "def": "منصة إعلانات جوجل في البحث والمواقع والفيديو.",
+  "level": "advanced",
+  "group": "تسويق",
+  "field": "marketing",
+  "ref": "#/f/marketing/roadmap/stage-4"
+ },
+ {
+  "en": "Meta Ads",
+  "ar": "إعلانات ميتا",
+  "def": "منصة إعلانات فيسبوك وإنستجرام.",
+  "level": "advanced",
+  "group": "تسويق",
+  "field": "marketing",
+  "ref": "#/f/marketing/roadmap/stage-4"
+ },
+ {
+  "en": "Analytics",
+  "ar": "التحليلات",
+  "def": "قياس سلوك الزوار وأداء الصفحات والحملات.",
+  "level": "basic",
+  "group": "تسويق",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-1"
+ },
+ {
+  "en": "Google Analytics",
+  "ar": "تحليلات جوجل",
+  "def": "أداة مجانية تقيس زيارات الموقع ومصادرها وسلوك المستخدم.",
+  "level": "reference",
+  "group": "تسويق",
+  "field": "marketing",
+  "ref": "#/f/marketing/roadmap/stage-2"
+ },
+ {
+  "en": "Funnel",
+  "ar": "المسار الشرائي",
+  "def": "المراحل من أول مشاهدة حتى الشراء، وقياس التسرب في كل مرحلة.",
+  "level": "basic",
+  "group": "تسويق",
+  "field": "marketing",
+  "ref": "#/f/marketing/roadmap/stage-0"
+ },
+ {
+  "en": "Conversion Rate",
+  "ar": "معدل التحويل",
+  "def": "نسبة من أكمل الهدف المطلوب من إجمالي الزوار.",
+  "level": "advanced",
+  "group": "تسويق",
+  "field": "crm",
+  "ref": "#/f/crm/roadmap/stage-3"
+ },
+ {
+  "en": "Email Marketing",
+  "ar": "التسويق بالبريد",
+  "def": "إرسال رسائل تسويقية لقائمة مشتركين لبناء علاقة وبيع.",
+  "level": "reference",
+  "group": "تسويق",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "A/B Testing",
+  "ar": "اختبار النسختين",
+  "def": "تجربة نسختين وتقسيم الزوار لمعرفة الأفضل أداءً.",
+  "level": "basic",
+  "group": "تسويق",
+  "field": "marketing",
+  "ref": "#/f/marketing/roadmap/stage-2"
+ },
+ {
+  "en": "Layer 1",
+  "ar": "الطبقة الأولى",
+  "def": "شبكة البلوكشين الأساسية التي تحتفظ بالحالة وتنفّذ المعاملات.",
+  "level": "advanced",
+  "group": "بلوكشين",
+  "field": "print3d",
+  "ref": "#/f/print3d/roadmap/stage-1"
+ },
+ {
+  "en": "Layer 2",
+  "ar": "الطبقة الثانية",
+  "def": "شبكة تعمل فوق الأولى لتخفيف الزحام وتقليل الرسوم.",
+  "level": "reference",
+  "group": "بلوكشين",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Gas Fee",
+  "ar": "رسوم الشبكة",
+  "def": "مبلغ يُدفع مقابل تنفيذ معاملة أو عقد على البلوكشين.",
+  "level": "reference",
+  "group": "بلوكشين",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Private Key",
+  "ar": "المفتاح الخاص",
+  "def": "سر يثبت ملكيتك للمحفظة ويوقّع معاملاتك، ولا يُشارك أبدًا.",
+  "level": "advanced",
+  "group": "بلوكشين",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-3"
+ },
+ {
+  "en": "Public Key",
+  "ar": "المفتاح العام",
+  "def": "عنوان تستقبل به الأصول ويُشتق من المفتاح الخاص.",
+  "level": "advanced",
+  "group": "بلوكشين",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-3"
+ },
+ {
+  "en": "Ledger",
+  "ar": "السجل",
+  "def": "دفتر المعاملات الذي تحتفظ به الشبكة بشكل مشترك.",
+  "level": "advanced",
+  "group": "بلوكشين",
+  "field": "merchant",
+  "ref": "#/f/merchant/roadmap/stage-1"
+ },
+ {
+  "en": "Fork",
+  "ar": "التفريع",
+  "def": "انقسام الشبكة إلى نسختين بسبب اختلاف القواعد أو الإصدار.",
+  "level": "advanced",
+  "group": "بلوكشين",
+  "field": "opensource",
+  "ref": "#/f/opensource/roadmap/stage-2"
+ },
+ {
+  "en": "Virtual Machine",
+  "ar": "الجهاز الافتراضي",
+  "def": "نظام تشغيل كامل يعمل داخل برنامج على جهاز حقيقي.",
+  "level": "advanced",
+  "group": "أنظمة تشغيل",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-8"
+ },
+ {
+  "en": "VM",
+  "ar": "جهاز افتراضي",
+  "def": "اختصار Virtual Machine، بيئة معزولة بمواردها الخاصة.",
+  "level": "advanced",
+  "group": "أنظمة تشغيل",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-9"
+ },
+ {
+  "en": "Dual Boot",
+  "ar": "الإقلاع المزدوج",
+  "def": "تثبيت نظامين على نفس الجهاز واختيار أحدهما عند التشغيل.",
+  "level": "advanced",
+  "group": "أنظمة تشغيل",
+  "field": "os",
+  "ref": "#/f/os/roadmap/stage-5"
+ },
+ {
+  "en": "Command Line",
+  "ar": "سطر الأوامر",
+  "def": "واجهة نصية تكتب فيها الأوامر بدل النقر.",
+  "level": "advanced",
+  "group": "أنظمة تشغيل",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-0"
+ },
+ {
+  "en": "CLI",
+  "ar": "واجهة سطر الأوامر",
+  "def": "برنامج يُدار بكتابة أوامر نصية.",
+  "level": "advanced",
+  "group": "أنظمة تشغيل",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-0"
+ },
+ {
+  "en": "GUI",
+  "ar": "الواجهة الرسومية",
+  "def": "واجهة تعتمد النوافذ والأيقونات والفأرة.",
+  "level": "advanced",
+  "group": "أنظمة تشغيل",
+  "field": "os",
+  "ref": "#/f/os/roadmap/stage-5"
+ },
+ {
+  "en": "File System",
+  "ar": "نظام الملفات",
+  "def": "طريقة تنظيم الملفات والمجلدات على القرص وقراءتها.",
+  "level": "reference",
+  "group": "أنظمة تشغيل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "NTFS",
+  "ar": "إن تي إف إس",
+  "def": "نظام ملفات ويندوز الأساسي بصلاحيات وسجلات وأحجام كبيرة.",
+  "level": "reference",
+  "group": "أنظمة تشغيل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "EXT4",
+  "ar": "إكست فور",
+  "def": "نظام الملفات الافتراضي في معظم توزيعات لينكس.",
+  "level": "reference",
+  "group": "أنظمة تشغيل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Permissions",
+  "ar": "الصلاحيات",
+  "def": "قواعد تحدد من يقرأ الملف أو يكتبه أو ينفّذه.",
+  "level": "advanced",
+  "group": "أنظمة تشغيل",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-11"
+ },
+ {
+  "en": "chmod",
+  "ar": "تغيير الصلاحيات",
+  "def": "أمر في لينكس يعدّل صلاحيات ملف أو مجلد.",
+  "level": "advanced",
+  "group": "أنظمة تشغيل",
+  "field": "os",
+  "ref": "#/f/os/roadmap/stage-2"
+ },
+ {
+  "en": "Multiplayer",
+  "ar": "اللعب الجماعي",
+  "def": "لعب عدة أشخاص في نفس اللعبة عبر الشبكة.",
+  "level": "reference",
+  "group": "ألعاب",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Server",
+  "ar": "سيرفر اللعبة",
+  "def": "الجهاز الذي يستضيف الجلسة ويزامن حالة اللاعبين.",
+  "level": "advanced",
+  "group": "ألعاب",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-10"
+ },
+ {
+  "en": "Lobby",
+  "ar": "غرفة الانتظار",
+  "def": "شاشة تجمع اللاعبين قبل بدء المباراة.",
+  "level": "advanced",
+  "group": "ألعاب",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-9"
+ },
+ {
+  "en": "Mod",
+  "ar": "المود",
+  "def": "تعديل يصنعه اللاعبون يضيف محتوى أو يغيّر قواعد اللعبة.",
+  "level": "advanced",
+  "group": "ألعاب",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-5"
+ },
+ {
+  "en": "Skin",
+  "ar": "السكن",
+  "def": "شكل بصري بديل لشخصية أو سلاح دون تغيير اللعب.",
+  "level": "advanced",
+  "group": "ألعاب",
+  "field": "med-derm",
+  "ref": "#/f/med-derm/roadmap/stage-0"
+ },
+ {
+  "en": "Esports",
+  "ar": "الرياضات الإلكترونية",
+  "def": "منافسات ألعاب رسمية بفرق وجوائز وبطولات.",
+  "level": "advanced",
+  "group": "ألعاب",
+  "field": "esports",
+  "ref": "#/f/esports/roadmap/stage-0"
+ },
+ {
+  "en": "AR Glasses",
+  "ar": "نظارة الواقع المعزز",
+  "def": "نظارة تعرض معلومات رقمية فوق ما تراه من العالم الحقيقي.",
+  "level": "reference",
+  "group": "واقع ممتد",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "VR Headset",
+  "ar": "نظارة الواقع الافتراضي",
+  "def": "شاشة على الرأس تعزل النظر وتغمرك في مشهد رقمي.",
+  "level": "reference",
+  "group": "واقع ممتد",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Oculus",
+  "ar": "أوكلوس",
+  "def": "اسم العلامة القديم لنظارات ميتا للواقع الافتراضي.",
+  "level": "reference",
+  "group": "واقع ممتد",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Quest",
+  "ar": "كوست",
+  "def": "خط نظارات ميتا المستقلة التي تعمل بلا حاسوب.",
+  "level": "reference",
+  "group": "واقع ممتد",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Hologram",
+  "ar": "الهولوجرام",
+  "def": "صورة مجسمة تبدو ثلاثية الأبعاد بلا شاشة.",
+  "level": "reference",
+  "group": "واقع ممتد",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "HealthTech",
+  "ar": "التقنية الصحية",
+  "def": "تطبيقات وأجهزة تستخدم البرمجة في التشخيص والمتابعة والعلاج.",
+  "level": "reference",
+  "group": "صحة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Wearable",
+  "ar": "الجهاز القابل للارتداء",
+  "def": "جهاز صغير يُلبس ويقيس مؤشرات كالنبض والخطوات والنوم.",
+  "level": "reference",
+  "group": "صحة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Smartwatch",
+  "ar": "الساعة الذكية",
+  "def": "ساعة تعمل بنظام وتتصل بالهاتف وتقيس الصحة وتعرض الإشعارات.",
+  "level": "reference",
+  "group": "صحة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Telemedicine",
+  "ar": "الطب عن بعد",
+  "def": "استشارة طبية عبر مكالمة فيديو بدل الحضور للعيادة.",
+  "level": "reference",
+  "group": "صحة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "EHR",
+  "ar": "السجل الصحي الإلكتروني",
+  "def": "ملف رقمي يجمع تاريخ المريض ونتائج فحوصه وأدويتة.",
+  "level": "reference",
+  "group": "صحة",
+  "field": "med-family",
+  "ref": "#/f/med-family/roadmap/stage-4"
+ },
+ {
+  "en": "FinTech",
+  "ar": "التقنية المالية",
+  "def": "شركات وخدمات تقدّم البنوك والدفع والاستثمار عبر برمجيات.",
+  "level": "reference",
+  "group": "مال",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-37"
+ },
+ {
+  "en": "Mobile Banking",
+  "ar": "البنك على الموبايل",
+  "def": "إدارة الحساب والتحويل والدفع من تطبيق البنك.",
+  "level": "reference",
+  "group": "مال",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Payment App",
+  "ar": "تطبيق الدفع",
+  "def": "تطبيق يحوّل المال بين الأفراد أو يدفع للمتاجر.",
+  "level": "reference",
+  "group": "مال",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "POS",
+  "ar": "نقاط البيع",
+  "def": "جهاز أو برنامج يسجّل عملية البيع ويحصّل المبلغ.",
+  "level": "reference",
+  "group": "مال",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "QR Code",
+  "ar": "رمز الاستجابة السريعة",
+  "def": "مربع بكسلي يُقرأ بالكاميرا ويفتح رابطًا أو بيانات.",
+  "level": "reference",
+  "group": "مال",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-39"
+ },
+ {
+  "en": "Barcode",
+  "ar": "الباركود",
+  "def": "خطوط سوداء متوازية تحمل رقمًا يقرأه الماسح.",
+  "level": "reference",
+  "group": "مال",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "NFC Payment",
+  "ar": "الدفع بالتقريب",
+  "def": "الدفع بتقريب البطاقة أو الهاتف من الجهاز بلا لمس.",
+  "level": "reference",
+  "group": "مال",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "AgriTech",
+  "ar": "التقنية الزراعية",
+  "def": "استخدام الحساسات والبيانات والطائرات لتحسين الزراعة.",
+  "level": "reference",
+  "group": "زراعة",
+  "field": "agritech",
+  "ref": "#/f/agritech/roadmap"
+ },
+ {
+  "en": "Smart Farming",
+  "ar": "الزراعة الذكية",
+  "def": "ريّ وتسميد ومراقبة آلية حسب بيانات التربة والطقس.",
+  "level": "reference",
+  "group": "زراعة",
+  "field": "agritech",
+  "ref": "#/f/agritech/roadmap"
+ },
+ {
+  "en": "Drone Mapping",
+  "ar": "المسح بالدرون",
+  "def": "تصوير الحقل جوًا وبناء خرائط دقيقة لحالته.",
+  "level": "reference",
+  "group": "زراعة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Scratch",
+  "ar": "سكراتش",
+  "def": "بيئة برمجة بصرية بالسحب والإفلات من ميتا، للأطفال.",
+  "level": "advanced",
+  "group": "تعليم",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-11"
+ },
+ {
+  "en": "Blockly",
+  "ar": "بلوكلي",
+  "def": "مكتبة جوجل لبناء كود بصري بكتل مركّبة.",
+  "level": "reference",
+  "group": "تعليم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Micro:bit",
+  "ar": "مايكرو بت",
+  "def": "لوحة صغيرة قابلة للبرمجة بحساسات وشاشة، للتعليم.",
+  "level": "reference",
+  "group": "تعليم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "LEGO Robotics",
+  "ar": "روبوتات ليجو",
+  "def": "أطقم ليجو بمحركات وحساسات تُبرمج لبناء روبوتات.",
+  "level": "reference",
+  "group": "تعليم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "VS Code",
+  "ar": "في إس كود",
+  "def": "محرر كود مجاني من مايكروسوفت بإضافات ضخمة.",
+  "level": "reference",
+  "group": "أدوات",
+  "field": "mobile",
+  "ref": "#/f/mobile/roadmap/stage-1"
+ },
+ {
+  "en": "Postman",
+  "ar": "بوستمان",
+  "def": "أداة لاختبار واجهات API وإرسال الطلبات وحفظها.",
+  "level": "basic",
+  "group": "أدوات",
+  "field": "qa",
+  "ref": "#/f/qa/roadmap/stage-1"
+ },
+ {
+  "en": "Insomnia",
+  "ar": "إنسومينا",
+  "def": "أداة بديلة لاختبار الـAPI بواجهة أخف.",
+  "level": "reference",
+  "group": "أدوات",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-8"
+ },
+ {
+  "en": "Figma Dev Mode",
+  "ar": "وضع المطوّر في فيجما",
+  "def": "عرض التصميم بمقاسات وخصائص جاهزة للكود.",
+  "level": "reference",
+  "group": "أدوات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "ChatGPT",
+  "ar": "شات جي بي تي",
+  "def": "مساعد محادثة من OpenAI يكتب ويشرح ويبرمج.",
+  "level": "basic",
+  "group": "أدوات",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-9"
+ },
+ {
+  "en": "Copilot",
+  "ar": "كوبايلوت",
+  "def": "مساعد كود يقترح أسطرًا كاملة داخل المحرر.",
+  "level": "basic",
+  "group": "أدوات",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-9"
+ },
+ {
+  "en": "Cursor",
+  "ar": "كيرسر",
+  "def": "محرر كود مبني على VS Code بذكاء اصطناعي مدمج.",
+  "level": "advanced",
+  "group": "أدوات",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-13"
+ },
+ {
+  "en": "SMTP",
+  "ar": "بروتوكول إرسال البريد",
+  "def": "البروتوكول الذي يرسل الرسائل من عميلك إلى سيرفر البريد.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-0"
+ },
+ {
+  "en": "POP3",
+  "ar": "بروتوكول استقبال البريد",
+  "def": "ينزّل الرسائل من السيرفر إلى جهازك ويحذفها منه عادة.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "IMAP",
+  "ar": "بروتوكول الوصول للبريد",
+  "def": "يبقي الرسائل على السيرفر ويتيح قراءتها من أكثر من جهاز.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "DNSSEC",
+  "ar": "تأمين النطاقات",
+  "def": "توقيع رقمي لسجلات DNS يمنع تزوير الردود.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "TLS Handshake",
+  "ar": "مصافحة TLS",
+  "def": "خطوات الاتفاق على التشفير والتحقق من الشهادة قبل تبادل البيانات.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-3"
+ },
+ {
+  "en": "WebRTC",
+  "ar": "اتصال المتصفح المباشر",
+  "def": "تقنية تتيح مكالمات ونقل بيانات بين المتصفحات مباشرة.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "NAS",
+  "ar": "التخزين الملحق بالشبكة",
+  "def": "جهاز تخزين متصل بالشبكة تشاركه بين الأجهزة.",
+  "level": "reference",
+  "group": "تخزين",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-32"
+ },
+ {
+  "en": "SAN",
+  "ar": "شبكة التخزين",
+  "def": "شبكة مخصصة عالية السرعة تربط السيرفرات بوحدات التخزين.",
+  "level": "reference",
+  "group": "تخزين",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "RAID",
+  "ar": "مصفوفة الأقراص",
+  "def": "دمج عدة أقراص للسرعة أو للأمان أو لهما معًا.",
+  "level": "basic",
+  "group": "تخزين",
+  "field": "algs",
+  "ref": "#/f/algs/roadmap/stage-0"
+ },
+ {
+  "en": "Cloud Backup",
+  "ar": "النسخ السحابي",
+  "def": "حفظ نسخة من ملفاتك على سيرفر بعيد لاستعادتها عند الحاجة.",
+  "level": "reference",
+  "group": "تخزين",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Google Drive",
+  "ar": "جوجل درايف",
+  "def": "خدمة تخزين سحابي من جوجل مع مشاركة وتعاون على الملفات.",
+  "level": "reference",
+  "group": "تخزين",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Dropbox",
+  "ar": "دروب بوكس",
+  "def": "خدمة تخزين سحابي شائعة لمزامنة الملفات بين الأجهزة.",
+  "level": "reference",
+  "group": "تخزين",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "OneDrive",
+  "ar": "ون درايف",
+  "def": "خدمة تخزين مايكروسوفت المدمجة مع ويندوز وأوفيس.",
+  "level": "reference",
+  "group": "تخزين",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "iCloud",
+  "ar": "آي كلاود",
+  "def": "خدمة آبل لمزامنة الملفات والصور والنسخ على أجهزتها.",
+  "level": "reference",
+  "group": "تخزين",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Algorithm Feed",
+  "ar": "الخلاصة الخوارزمية",
+  "def": "ترتيب المنشورات بخوارزمية حسب اهتمامك بدل الترتيب الزمني.",
+  "level": "advanced",
+  "group": "سوشيال",
+  "field": "editing",
+  "ref": "#/f/editing/roadmap/stage-5"
+ },
+ {
+  "en": "Hashtag",
+  "ar": "الهاشتاج",
+  "def": "كلمة مسبوقة بعلامة # تجمع المنشورات في موضوع واحد.",
+  "level": "reference",
+  "group": "سوشيال",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Mention",
+  "ar": "الإشارة",
+  "def": "ذكر حساب باسمه بإشارة @ لتنبيهه أو ربطه بالمنشور.",
+  "level": "basic",
+  "group": "سوشيال",
+  "field": "eng-bio",
+  "ref": "#/f/eng-bio/roadmap/stage-1"
+ },
+ {
+  "en": "Trend",
+  "ar": "الترند",
+  "def": "موضوع يتزايد تداوله بسرعة بين المستخدمين.",
+  "level": "reference",
+  "group": "سوشيال",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-4"
+ },
+ {
+  "en": "API Limit",
+  "ar": "حد الطلبات",
+  "def": "أقصى عدد طلبات تسمح به المنصة لتطبيقك في مدة معينة.",
+  "level": "reference",
+  "group": "سوشيال",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Rate Limit",
+  "ar": "تحديد المعدل",
+  "def": "قيد على تكرار الطلبات من مصدر واحد لحماية الخدمة.",
+  "level": "basic",
+  "group": "سوشيال",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-16"
+ },
+ {
+  "en": "Verification Badge",
+  "ar": "علامة التوثيق",
+  "def": "علامة تثبت أن الحساب يمثل شخصًا أو جهة معروفة.",
+  "level": "advanced",
+  "group": "سوشيال",
+  "field": "raspberry",
+  "ref": "#/f/raspberry/roadmap/stage-4"
+ },
+ {
+  "en": "Podcast",
+  "ar": "البودكاست",
+  "def": "برنامج صوتي تُنشر حلقاته ليُسمع في أي وقت.",
+  "level": "basic",
+  "group": "محتوى",
+  "field": "dubbing",
+  "ref": "#/f/dubbing/roadmap/stage-2"
+ },
+ {
+  "en": "Vlog",
+  "ar": "الفلوج",
+  "def": "فيديو يوميات أو تجربة شخصية يُروى بالتصوير.",
+  "level": "reference",
+  "group": "محتوى",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Livestream",
+  "ar": "البث المباشر",
+  "def": "نشر الفيديو لحظة تصويره مع تفاعل المشاهدين.",
+  "level": "reference",
+  "group": "محتوى",
+  "field": "med-allied",
+  "ref": "#/f/med-allied/roadmap/stage-2"
+ },
+ {
+  "en": "Thumbnail",
+  "ar": "الصورة المصغّرة",
+  "def": "صورة صغيرة تمثل الفيديو وتجذب النقر عليه.",
+  "level": "reference",
+  "group": "محتوى",
+  "field": "anime",
+  "ref": "#/f/anime/roadmap/stage-3"
+ },
+ {
+  "en": "Monetization",
+  "ar": "تحقيق الدخل",
+  "def": "تحويل المحتوى أو الجمهور إلى مصدر ربح.",
+  "level": "reference",
+  "group": "محتوى",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "AdSense",
+  "ar": "أدسنس",
+  "def": "شبكة جوجل لعرض الإعلانات على المواقع ومشاركة أرباحها.",
+  "level": "reference",
+  "group": "محتوى",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "SIM",
+  "ar": "شريحة الاتصال",
+  "def": "بطاقة صغيرة تحمل هوية الخط عند المزوّد.",
+  "level": "advanced",
+  "group": "هاردوير",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-7"
+ },
+ {
+  "en": "eSIM",
+  "ar": "الشريحة المدمجة",
+  "def": "شريحة داخل الجهاز تُفعّل برمجيًا بلا بطاقة فيزيائية.",
+  "level": "advanced",
+  "group": "هاردوير",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-8"
+ },
+ {
+  "en": "IMEI",
+  "ar": "معرّف الجهاز",
+  "def": "رقم فريد لكل هاتف يُستخدم في التتبع والحجب.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "OTG",
+  "ar": "التوصيل المباشر",
+  "def": "وصلة تتيح للهاتف تشغيل أجهزة USB كالفلاشة والماوس.",
+  "level": "basic",
+  "group": "هاردوير",
+  "field": "carpenter",
+  "ref": "#/f/carpenter/roadmap/stage-1"
+ },
+ {
+  "en": "Fast Charging",
+  "ar": "الشحن السريع",
+  "def": "تقنية ترفع قدرة الشحن لتقليل وقت الامتلاء.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "AMOLED",
+  "ar": "شاشة أموليد",
+  "def": "شاشة تُضيء كل بكسل وحده فتعطي أسودًا عميقًا وألوانًا قوية.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "LCD",
+  "ar": "شاشة إل سي دي",
+  "def": "شاشة بإضاءة خلفية عامة، أرخص وأقل عمقًا في الأسود.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "OLED",
+  "ar": "شاشة أوليد",
+  "def": "شاشة عضوية مضيئة ذاتيًا بتباين عالٍ ومرونة في التصميم.",
+  "level": "reference",
+  "group": "هاردوير",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Smart Home",
+  "ar": "المنزل الذكي",
+  "def": "أجهزة منزلية متصلة تُدار من تطبيق أو صوت أو أتمتة.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Alexa",
+  "ar": "أليكسا",
+  "def": "مساعد أمازون الصوتي الذي يشغّل الأجهزة ويجيب الأسئلة.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Google Home",
+  "ar": "جوجل هوم",
+  "def": "مساعد جوجل الصوتي وأجهزته للتحكم في المنزل.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Automation",
+  "ar": "الأتمتة",
+  "def": "تشغيل خطوات تلقائيًا عند شرط أو وقت محدد.",
+  "level": "basic",
+  "group": "AI",
+  "field": "automation",
+  "ref": "#/f/automation/roadmap/stage-2"
+ },
+ {
+  "en": "Scene",
+  "ar": "المشهد",
+  "def": "إعداد يجمع عدة أجهزة في حالة واحدة بضغطة.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "prompt",
+  "ref": "#/f/prompt/roadmap/stage-5"
+ },
+ {
+  "en": "Security Camera",
+  "ar": "كاميرا المراقبة",
+  "def": "كاميرا تراقب المكان وترسل صورة أو تنبيهًا.",
+  "level": "reference",
+  "group": "AI",
+  "field": "raspberry",
+  "ref": "#/f/raspberry/roadmap/stage-0"
+ },
+ {
+  "en": "CCTV",
+  "ar": "الدوائر المغلقة",
+  "def": "نظام كاميرات مراقبة متصل بشاشة أو مسجل.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Doorbell Cam",
+  "ar": "كاميرا الجرس",
+  "def": "جرس بباب به كاميرا تريك من يقف ويمكنك الرد عليه.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "EV",
+  "ar": "السيارة الكهربائية",
+  "def": "سيارة تعمل بمحرك كهربائي وبطارية بدل الوقود.",
+  "level": "reference",
+  "group": "سيارات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Tesla",
+  "ar": "تسلا",
+  "def": "شركة سيارات كهربائية تشتهر بالقيادة المساعدة والتحديثات عن بعد.",
+  "level": "reference",
+  "group": "سيارات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Autopilot",
+  "ar": "القيادة المساعدة",
+  "def": "نظام يساعد في التوجيه والسرعة مع بقاء السائق مسؤولًا.",
+  "level": "reference",
+  "group": "سيارات",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-3"
+ },
+ {
+  "en": "Battery",
+  "ar": "البطارية",
+  "def": "مصدر الطاقة الكهربائية وسعتها تحدد مدى السيارة.",
+  "level": "basic",
+  "group": "سيارات",
+  "field": "phonerepair",
+  "ref": "#/f/phonerepair/roadmap/stage-1"
+ },
+ {
+  "en": "Charging Station",
+  "ar": "محطة الشحن",
+  "def": "نقطة تزويد السيارة الكهربائية بالطاقة.",
+  "level": "reference",
+  "group": "سيارات",
+  "field": "eng-elec",
+  "ref": "#/f/eng-elec/roadmap/stage-1"
+ },
+ {
+  "en": "OBD",
+  "ar": "منفذ تشخيص السيارة",
+  "def": "منفذ يقرأ أعطال السيارة وبياناتها بأداة فحص.",
+  "level": "reference",
+  "group": "سيارات",
+  "field": "automech",
+  "ref": "#/f/automech/roadmap/stage-2"
+ },
+ {
+  "en": "ML Model",
+  "ar": "نموذج تعلّم الآلة",
+  "def": "ملف ناتج عن التدريب يستقبل مدخلات ويعطي توقعات.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-4"
+ },
+ {
+  "en": "Training",
+  "ar": "التدريب",
+  "def": "تعديل أوزان النموذج على بيانات حتى يقل خطؤه.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-2"
+ },
+ {
+  "en": "Dataset",
+  "ar": "مجموعة البيانات",
+  "def": "البيانات التي يتعلم منها النموذج أو يُقيَّم عليها.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Overfitting",
+  "ar": "فرط التخصيص",
+  "def": "حفظ النموذج لتفاصيل بيانات التدريب فيضعف على الجديد.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "ml",
+  "ref": "#/f/ml/roadmap/stage-2"
+ },
+ {
+  "en": "Accuracy",
+  "ar": "الدقة الإجمالية",
+  "def": "نسبة التوقعات الصحيحة من إجمالي الحالات.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "ml",
+  "ref": "#/f/ml/roadmap/stage-4"
+ },
+ {
+  "en": "Precision",
+  "ar": "الإحكام",
+  "def": "نسبة الحالات الصحيحة بين ما توقّعه النموذج إيجابيًا.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "islam",
+  "ref": "#/f/islam/roadmap/stage-1"
+ },
+ {
+  "en": "Recall",
+  "ar": "الاستدعاء",
+  "def": "نسبة الحالات الإيجابية الحقيقية التي التقطها النموذج.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "doctor",
+  "ref": "#/f/doctor/roadmap/stage-7"
+ },
+ {
+  "en": "UI Kit",
+  "ar": "حزمة الواجهة",
+  "def": "ملف مكوّنات وعناصر جاهزة لإعادة استخدامها في التصميم.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Icon",
+  "ar": "الأيقونة",
+  "def": "رمز بصري صغير يدل على وظيفة أو قسم.",
+  "level": "advanced",
+  "group": "تصميم",
+  "field": "visual",
+  "ref": "#/f/visual/roadmap/stage-3"
+ },
+ {
+  "en": "Font",
+  "ar": "الخط",
+  "def": "ملف يحمل شكل الحروف وأوزانها.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-11"
+ },
+ {
+  "en": "Typography",
+  "ar": "التنسيق الطباعي",
+  "def": "اختيار الخطوط وأحجامها ومسافاتها لقراءة مريحة.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "anime",
+  "ref": "#/f/anime/roadmap/stage-0"
+ },
+ {
+  "en": "Color Palette",
+  "ar": "لوحة الألوان",
+  "def": "مجموعة ألوان متناسقة يستخدمها المنتج.",
+  "level": "reference",
+  "group": "تصميم",
+  "field": "graphic",
+  "ref": "#/f/graphic/roadmap/stage-1"
+ },
+ {
+  "en": "Grid System",
+  "ar": "شبكة التخطيط",
+  "def": "أعمدة ومسافات تحكم اصطفاف العناصر وتوازنها.",
+  "level": "basic",
+  "group": "تصميم",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-0"
+ },
+ {
+  "en": "K8s",
+  "ar": "اختصار كوبيرنيتس",
+  "def": "اختصار اسم Kubernetes، من الحروف الوسطى للكلمة.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Pod",
+  "ar": "البود",
+  "def": "أصغر وحدة تشغيل في كوبيرنيتس وتضم حاوية أو أكثر.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-13"
+ },
+ {
+  "en": "Node",
+  "ar": "العقدة",
+  "def": "السيرفر الذي يشغّل عليه كوبيرنيتس البودات.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "automation",
+  "ref": "#/f/automation/roadmap/stage-1"
+ },
+ {
+  "en": "Cluster",
+  "ar": "العنقود",
+  "def": "مجموعة سيرفرات تعمل كوحدة واحدة يديرها المنسّق.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap"
+ },
+ {
+  "en": "Helm",
+  "ar": "هيلم",
+  "def": "مدير حزم لكوبيرنيتس ينشر التطبيق من قوالب قابلة للتخصيص.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "ArgoCD",
+  "ar": "أرجو سي دي",
+  "def": "أداة تنشر حالة المستودع على العنقود تلقائيًا.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Istio",
+  "ar": "إستيو",
+  "def": "طبقة تحكم في حركة الخدمات والأمان والمراقبة.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Service Mesh",
+  "ar": "شبكة الخدمات",
+  "def": "طبقة تحتية تدير الاتصال بين الخدمات وتشفيره ومراقبته.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "eBPF",
+  "ar": "إي بي إف",
+  "def": "تقنية تشغّل برامج صغيرة داخل نواة لينكس للمراقبة والشبكات.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Prometheus",
+  "ar": "بروميثيوس",
+  "def": "نظام جمع مقاييس وتنبيهات، معيار المراقبة في كوبيرنيتس.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "devops",
+  "ref": "#/f/devops/roadmap/stage-4"
+ },
+ {
+  "en": "Grafana",
+  "ar": "جرافانا",
+  "def": "أداة تبني لوحات ورسومًا من بيانات المراقبة.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "devops",
+  "ref": "#/f/devops/roadmap/stage-4"
+ },
+ {
+  "en": "Loki",
+  "ar": "لوكي",
+  "def": "نظام جمع سجلات خفيف من نفس عائلة بروميثيوس.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Terragrunt",
+  "ar": "تيراجرنت",
+  "def": "غلاف حول Terraform يقلل التكرار ويدير عدة بيئات.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Docker Swarm",
+  "ar": "سوارم",
+  "def": "منسّق حاويات مدمج في دوكر، أبسط من كوبيرنيتس.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Compose",
+  "ar": "كومبوز",
+  "def": "ملف يشغّل عدة حاويات مترابطة بأمر واحد.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "devops",
+  "ref": "#/f/devops/roadmap/stage-3"
+ },
+ {
+  "en": "GitOps",
+  "ar": "جيت أوبس",
+  "def": "إدارة النشر بحيث يكون المستودع هو مصدر الحقيقة للحالة.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Blue-Green",
+  "ar": "الأزرق والأخضر",
+  "def": "بيئتان متطابقتان تحوّل الحركة بينهما للنشر بلا توقف.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-11"
+ },
+ {
+  "en": "Canary Deployment",
+  "ar": "النشر التدريجي",
+  "def": "إطلاق النسخة الجديدة لجزء صغير من المستخدمين أولًا.",
+  "level": "advanced",
+  "group": "DevOps",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-11"
+ },
+ {
+  "en": "Chaos Engineering",
+  "ar": "هندسة الفوضى",
+  "def": "تعطيل أجزاء عمدًا لاختبار صمود النظام.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Zero-Day",
+  "ar": "ثغرة يوم الصفر",
+  "def": "ثغرة غير معروفة للمطوّر ولا يوجد لها إصلاح بعد.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "CVSS",
+  "ar": "مقياس خطورة الثغرة",
+  "def": "نظام نقاط من ١٠ يقيس شدة الثغرة وسهولة استغلالها.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-28"
+ },
+ {
+  "en": "Privilege Escalation",
+  "ar": "رفع الصلاحيات",
+  "def": "انتقال المهاجم من حساب محدود إلى صلاحيات أعلى.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "os",
+  "ref": "#/f/os/roadmap/stage-4"
+ },
+ {
+  "en": "Lateral Movement",
+  "ar": "التحرك الجانبي",
+  "def": "تنقل المهاجم بين أجهزة الشبكة بعد دخول أول جهاز.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "MITM",
+  "ar": "رجل في المنتصف",
+  "def": "اعتراض المهاجم للاتصال بين طرفين وقراءته أو تعديله.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "ARP Spoofing",
+  "ar": "انتحال ARP",
+  "def": "إرسال ردود ARP مزيفة لتوجيه حركة الشبكة إلى المهاجم.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Reverse Engineering",
+  "ar": "الهندسة العكسية",
+  "def": "تحليل برنامج جاهز لفهم طريقة عمله أو كشف سلوكه.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-5"
+ },
+ {
+  "en": "Malware Analysis",
+  "ar": "تحليل البرمجيات الخبيثة",
+  "def": "فحص ملف مشبوه بأمان لمعرفة ما يفعله.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-5"
+ },
+ {
+  "en": "Sandbox",
+  "ar": "البيئة المعزولة",
+  "def": "مساحة منفصلة يُشغَّل فيها كود مشبوه دون خطر على النظام.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "SOC",
+  "ar": "مركز العمليات الأمنية",
+  "def": "فريق ونظام يراقبان الأحداث الأمنية ويتعاملان معها على مدار الساعة.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-5"
+ },
+ {
+  "en": "SOAR",
+  "ar": "أتمتة الاستجابة الأمنية",
+  "def": "تشغيل خطوات الاستجابة للحوادث تلقائيًا لتقليل وقت الرد.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Threat Intelligence",
+  "ar": "استخبارات التهديدات",
+  "def": "معلومات عن مهاجمين وأدوات وثغرات تُجمع لتحسين الدفاع.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Forensics",
+  "ar": "التحليل الجنائي الرقمي",
+  "def": "جمع الأدلة الرقمية وتحليلها بعد حادث لمعرفة ما جرى.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-11"
+ },
+ {
+  "en": "Memory Dump",
+  "ar": "تفريغ الذاكرة",
+  "def": "نسخة من محتوى الذاكرة لحظة معينة لتحليل ما كان يعمل.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Buffer Overflow",
+  "ar": "تجاوز المخزن",
+  "def": "كتابة بيانات أكبر من مساحة المخزن فتتلف الذاكرة المجاورة.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "RCE",
+  "ar": "تنفيذ كود عن بعد",
+  "def": "ثغرة تتيح للمهاجم تشغيل أوامره على الجهاز من بعيد.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-30"
+ },
+ {
+  "en": "Red Team",
+  "ar": "الفريق الأحمر",
+  "def": "فريق يهاجم بأنشطة مصرّح بها لاختبار دفاعات المؤسسة.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "aidev",
+  "ref": "#/f/aidev/roadmap/stage-6"
+ },
+ {
+  "en": "Blue Team",
+  "ar": "الفريق الأزرق",
+  "def": "فريق الدفاع الذي يراقب ويكتشف ويصد الهجمات.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-5"
+ },
+ {
+  "en": "Purple Team",
+  "ar": "الفريق البنفسجي",
+  "def": "عمل مشترك بين الأحمر والأزرق لتحسين الدفاع من نتائج الهجوم.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "SD-WAN",
+  "ar": "الشبكة الواسعة المعرّفة برمجيًا",
+  "def": "إدارة مسارات الفروع برمجيًا عبر إنترنت عادي بدل خطوط مخصصة.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "SDN",
+  "ar": "الشبكات المعرّفة برمجيًا",
+  "def": "فصل تحكم الشبكة عن أجهزتها وإدارته من لوحة مركزية.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "MPLS",
+  "ar": "تبديل التسميات",
+  "def": "تقنية توجيه سريعة تعتمد مسارات محددة مسبقًا بين الفروع.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "WireGuard",
+  "ar": "واير جارد",
+  "def": "بروتوكول VPN حديث، بسيط وسريع وقليل الكود.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-32"
+ },
+ {
+  "en": "OpenVPN",
+  "ar": "أوبن في بي إن",
+  "def": "بروتوكول VPN مفتوح المصدر يعمل على منافذ شائعة ويثبت عبر جدران الحماية.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "programming",
+  "ref": "#/f/programming/roadmap/stage-8"
+ },
+ {
+  "en": "IPSec",
+  "ar": "أمن بروتوكول الإنترنت",
+  "def": "مجموعة بروتوكولات لتشفير الاتصال على مستوى الشبكة.",
+  "level": "advanced",
+  "group": "شبكات",
+  "field": "networks",
+  "ref": "#/f/networks/roadmap/stage-10"
+ },
+ {
+  "en": "Anycast",
+  "ar": "العنوان المشترك",
+  "def": "عنوان واحد على عدة سيرفرات يذهب الطلب لأقربها.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "GeoDNS",
+  "ar": "التوجيه الجغرافي",
+  "def": "رد DNS يختلف حسب موقع المستخدم ليوجّهه لأقرب سيرفر.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "BGP Hijacking",
+  "ar": "اختطاف المسارات",
+  "def": "إعلان مسارات شبكة ليست لك فتحوّل حركة الإنترنت إليك.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Deep Packet Inspection",
+  "ar": "فحص الحزم العميق",
+  "def": "تحليل محتوى الحزم لا عناوينها فقط لكشف التهديدات أو التطبيقات.",
+  "level": "reference",
+  "group": "شبكات",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Monorepo",
+  "ar": "المستودع الواحد",
+  "def": "مشاريع أو خدمات متعددة في مستودع كود واحد.",
+  "level": "reference",
+  "group": "باك إند",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Event-Driven",
+  "ar": "البنية الحدثية",
+  "def": "الخدمات تتفاعل مع أحداث تُنشر بدل نداءات مباشرة.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-15"
+ },
+ {
+  "en": "Message Queue",
+  "ar": "طابور الرسائل",
+  "def": "وسيط يخزّن الرسائل بين الخدمات حتى تجهز معالجتها.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-5"
+ },
+ {
+  "en": "Kafka",
+  "ar": "كافكا",
+  "def": "منصة بث أحداث موزّعة عالية التحمل لمعالجة تدفقات ضخمة.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-5"
+ },
+ {
+  "en": "RabbitMQ",
+  "ar": "رابيت إم كيو",
+  "def": "وسيط رسائل شائع بمسارات وطوابير مرنة.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-5"
+ },
+ {
+  "en": "gRPC",
+  "ar": "جي آر بي سي",
+  "def": "بروتوكول استدعاء دوال عن بعد سريع يعتمد Protobuf.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "apidesign",
+  "ref": "#/f/apidesign/roadmap/stage-1"
+ },
+ {
+  "en": "Protobuf",
+  "ar": "بروتوكول بافر",
+  "def": "صيغة تسلسل بيانات ثنائية أصغر وأسرع من JSON.",
+  "level": "reference",
+  "group": "باك إند",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Redis Cluster",
+  "ar": "عنقود ريديس",
+  "def": "توزيع ريديس على عدة عقد للتوسّع والاستمرار.",
+  "level": "reference",
+  "group": "باك إند",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Pub-Sub",
+  "ar": "النشر والاشتراك",
+  "def": "من ينشر رسالة لا يعرف من يستقبلها، والمشتركون يستقبلون حسب الموضوع.",
+  "level": "reference",
+  "group": "باك إند",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "CQRS",
+  "ar": "فصل القراءة عن الكتابة",
+  "def": "نماذج منفصلة للكتابة والقراءة لتحسين الأداء والتعقيد.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-15"
+ },
+ {
+  "en": "Event Sourcing",
+  "ar": "حفظ الأحداث",
+  "def": "تخزين كل تغيير كحدث متسلسل واستنتاج الحالة الحالية منه.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-15"
+ },
+ {
+  "en": "GraphQL Federation",
+  "ar": "اتحاد GraphQL",
+  "def": "دمج عدة خدمات GraphQL تحت مخطط واحد موحّد.",
+  "level": "reference",
+  "group": "باك إند",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Load Balancing",
+  "ar": "توزيع الحمل",
+  "def": "توزيع الطلبات على عدة سيرفرات لتحسين الأداء والتوافر.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-2"
+ },
+ {
+  "en": "Consistent Hashing",
+  "ar": "التجزئة المتسقة",
+  "def": "توزيع المفاتيح على العقد بحيث يتحرك أقل عدد عند إضافة عقدة.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-11"
+ },
+ {
+  "en": "Partitioning",
+  "ar": "التقسيم",
+  "def": "تجزئة البيانات الكبيرة إلى أجزاء تُدار وتُقرأ أسرع.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-4"
+ },
+ {
+  "en": "Distributed Lock",
+  "ar": "القفل الموزّع",
+  "def": "قفل يمنع عمليتين على أجهزة مختلفة من تعديل نفس المورد معًا.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-6"
+ },
+ {
+  "en": "Idempotency Key",
+  "ar": "مفتاح عدم التكرار",
+  "def": "معرّف يجعل تكرار الطلب لا ينفّذ العملية مرتين.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-7"
+ },
+ {
+  "en": "Circuit Breaker",
+  "ar": "قاطع الدائرة",
+  "def": "يوقف الطلبات إلى خدمة معطلة مؤقتًا حتى لا تتكدس الأعطال.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-13"
+ },
+ {
+  "en": "Retry",
+  "ar": "إعادة المحاولة",
+  "def": "تكرار الطلب بعد فشل مؤقت للوصول إلى نجاح.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-7"
+ },
+ {
+  "en": "Backoff",
+  "ar": "الانتظار المتزايد",
+  "def": "زيادة المدة بين المحاولات تدريجيًا لتخفيف الضغط.",
+  "level": "advanced",
+  "group": "باك إند",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-7"
+ },
+ {
+  "en": "Vector Store",
+  "ar": "مخزن المتجهات",
+  "def": "قاعدة تحفظ التضمينات وتسترجع أقربها للبحث الدلالي.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "aidev",
+  "ref": "#/f/aidev/roadmap/stage-2"
+ },
+ {
+  "en": "Pinecone",
+  "ar": "باين كون",
+  "def": "خدمة سحابية مُدارة لتخزين المتجهات والبحث فيها.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "aidev",
+  "ref": "#/f/aidev/roadmap/stage-2"
+ },
+ {
+  "en": "FAISS",
+  "ar": "فايس",
+  "def": "مكتبة من ميتا للبحث السريع في ملايين المتجهات محليًا.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "LoRA",
+  "ar": "لورا",
+  "def": "تدريب طبقات صغيرة إضافية بدل النموذج كله، أرخص وأسرع.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "QLoRA",
+  "ar": "كيو لورا",
+  "def": "LoRA مع تكميم النموذج لتقليل الذاكرة المطلوبة للتدريب.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Diffusion Model",
+  "ar": "نموذج الانتشار",
+  "def": "يولّد صورًا بإزالة تشويش تدريجي من ضوضاء.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-17"
+ },
+ {
+  "en": "Stable Diffusion",
+  "ar": "ستيبل ديفيوجن",
+  "def": "نموذج انتشار مفتوح لتوليد الصور من وصف نصي.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-10"
+ },
+ {
+  "en": "RLHF",
+  "ar": "التعلم من التغذية البشرية",
+  "def": "تحسين النموذج بتقييمات بشرية لترتيب إجاباته.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "aidev",
+  "ref": "#/f/aidev/roadmap/stage-6"
+ },
+ {
+  "en": "Multi-Agent",
+  "ar": "تعدد الوكلاء",
+  "def": "عدة وكلاء يتعاونون أو يتنافسون لإنجاز مهمة.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "LangChain",
+  "ar": "لانج تشين",
+  "def": "إطار لبناء تطبيقات تعتمد النماذج والأدوات والاسترجاع.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "ai",
+  "ref": "#/f/ai/roadmap/stage-4"
+ },
+ {
+  "en": "LangGraph",
+  "ar": "لانج جراف",
+  "def": "إطار يمثّل خطوات الوكيل كرسم بياني بحالات وانتقالات.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Function Calling",
+  "ar": "استدعاء الدوال",
+  "def": "قدرة النموذج على طلب تنفيذ دالة محددة بمعاملاتها.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Tool Use",
+  "ar": "استخدام الأدوات",
+  "def": "تشغيل النموذج أدوات خارجية كالبحث والحساب والملفات.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Hallucination",
+  "ar": "الهلوسة",
+  "def": "إجابة تبدو واثقة لكنها غير صحيحة أو غير موجودة في المصدر.",
+  "level": "advanced",
+  "group": "AI",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-3"
+ },
+ {
+  "en": "Context Window",
+  "ar": "نافذة السياق",
+  "def": "أقصى حجم نص يستطيع النموذج أخذه في الطلب الواحد.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Tokenizer",
+  "ar": "المقطّع",
+  "def": "الجزء الذي يحوّل النص إلى توكنات والعكس.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "BPE",
+  "ar": "ترميز الأزواج",
+  "def": "طريقة تقسيم شائعة تبني المفردات من أكثر الأزواج تكرارًا.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "VPC",
+  "ar": "السحابة الخاصة الافتراضية",
+  "def": "شبكة معزولة داخل السحابة تحدد عناوينها ومساراتها.",
+  "level": "advanced",
+  "group": "كلاود",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-3"
+ },
+ {
+  "en": "Security Group",
+  "ar": "مجموعة الأمان",
+  "def": "جدار حماية على مستوى المورد يسمح أو يمنع المنافذ.",
+  "level": "advanced",
+  "group": "كلاود",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-2"
+ },
+ {
+  "en": "IAM",
+  "ar": "إدارة الهوية والوصول",
+  "def": "نظام يحدد من يستطيع فعل ماذا على أي مورد.",
+  "level": "advanced",
+  "group": "كلاود",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-1"
+ },
+ {
+  "en": "Role",
+  "ar": "الدور",
+  "def": "مجموعة صلاحيات تُمنح لكيان مؤقتًا بدل مفاتيح دائمة.",
+  "level": "advanced",
+  "group": "كلاود",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-10"
+ },
+ {
+  "en": "Policy",
+  "ar": "السياسة",
+  "def": "مستند يصف الصلاحيات المسموحة والممنوعة.",
+  "level": "advanced",
+  "group": "كلاود",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-14"
+ },
+ {
+  "en": "EBS",
+  "ar": "أقراص أمازون",
+  "def": "وحدات تخزين تُربط بالسيرفر الافتراضي وتبقى بعد إيقافه.",
+  "level": "advanced",
+  "group": "كلاود",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-3"
+ },
+ {
+  "en": "EFS",
+  "ar": "نظام ملفات مشترك",
+  "def": "تخزين ملفات تشاركه عدة سيرفرات في نفس الوقت.",
+  "level": "advanced",
+  "group": "كلاود",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-3"
+ },
+ {
+  "en": "Fargate",
+  "ar": "فارجيت",
+  "def": "تشغيل الحاويات في AWS دون إدارة السيرفرات تحتها.",
+  "level": "reference",
+  "group": "كلاود",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "ECS",
+  "ar": "خدمة الحاويات",
+  "def": "منسّق حاويات أمازون الأبسط من كوبيرنيتس.",
+  "level": "reference",
+  "group": "كلاود",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "EKS",
+  "ar": "كوبيرنيتس المُدار",
+  "def": "خدمة كوبيرنيتس جاهزة تديرها أمازون نيابة عنك.",
+  "level": "reference",
+  "group": "كلاود",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "CloudFront",
+  "ar": "شبكة توصيل أمازون",
+  "def": "شبكة CDN من AWS لتقديم المحتوى من أقرب موقع.",
+  "level": "advanced",
+  "group": "كلاود",
+  "field": "cloud",
+  "ref": "#/f/cloud/roadmap/stage-4"
+ },
+ {
+  "en": "Route53",
+  "ar": "خدمة النطاقات",
+  "def": "خدمة DNS من أمازون بتوجيه وفحص صحة.",
+  "level": "reference",
+  "group": "كلاود",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Auto Scaling",
+  "ar": "التوسّع التلقائي",
+  "def": "زيادة أو تقليل الموارد تلقائيًا حسب الحمل.",
+  "level": "advanced",
+  "group": "كلاود",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-1"
+ },
+ {
+  "en": "Spot Instance",
+  "ar": "السيرفر المؤقت",
+  "def": "سيرفر أرخص بكثير يمكن سحبه في أي وقت.",
+  "level": "reference",
+  "group": "كلاود",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "SSG",
+  "ar": "التوليد الساكن",
+  "def": "بناء صفحات HTML جاهزة وقت البناء لا عند الطلب.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "ISR",
+  "ar": "التوليد التدريجي",
+  "def": "تحديث الصفحات الساكنة في الخلفية بعد نشرها.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "CSR",
+  "ar": "العرض في المتصفح",
+  "def": "المتصفح يبني الصفحة بالجافاسكربت بعد تحميل الهيكل.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Hydration",
+  "ar": "التفعيل",
+  "def": "ربط HTML الجاهز بالجافاسكربت ليصبح تفاعليًا.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Virtual DOM",
+  "ar": "الدوم الافتراضي",
+  "def": "نسخة في الذاكرة من الصفحة تُقارن قبل تعديل الحقيقي.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Reconciliation",
+  "ar": "المطابقة",
+  "def": "خوارزمية تحدد أقل تغييرات مطلوبة لتحديث الواجهة.",
+  "level": "advanced",
+  "group": "فرونت",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-10"
+ },
+ {
+  "en": "Tree Shaking",
+  "ar": "تقليم الشجرة",
+  "def": "حذف الكود غير المستخدم من الحزمة النهائية.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Code Splitting",
+  "ar": "تقسيم الكود",
+  "def": "تجزئة الحزمة إلى أجزاء تُحمّل عند الحاجة.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Lazy Loading",
+  "ar": "التحميل المتأخر",
+  "def": "تحميل الصور أو المكوّنات عند ظهورها لا مع فتح الصفحة.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Prefetching",
+  "ar": "التحميل المسبق",
+  "def": "جلب ما يُتوقع احتياجه قبل طلبه لتقليل الانتظار.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "State Management",
+  "ar": "إدارة الحالة",
+  "def": "طريقة تخزين حالة التطبيق ومشاركتها بين المكوّنات.",
+  "level": "advanced",
+  "group": "فرونت",
+  "field": "mobile",
+  "ref": "#/f/mobile/roadmap/stage-3"
+ },
+ {
+  "en": "Zustand",
+  "ar": "زوستاند",
+  "def": "مكتبة حالة صغيرة وسريعة لـReact.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Redux",
+  "ar": "ريدكس",
+  "def": "مكتبة حالة مركزية معروفة ببياناتها المتوقعة وأدوات تصحيحها.",
+  "level": "advanced",
+  "group": "فرونت",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-17"
+ },
+ {
+  "en": "Recoil",
+  "ar": "ريكويل",
+  "def": "مكتبة حالة من ميتا تعتمد وحدات ذرية للحالة.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Web Worker",
+  "ar": "عامل الويب",
+  "def": "تشغيل جافاسكربت في خيط منفصل حتى لا تتجمد الواجهة.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Service Worker",
+  "ar": "عامل الخدمة",
+  "def": "سكربت في الخلفية يعترض الشبكة ويخدم الكاش والعمل دون إنترنت.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "WebAssembly",
+  "ar": "ويب أسيمبلي",
+  "def": "صيغة ثنائية تشغّل كودًا بلغات أخرى في المتصفح بسرعة قريبة للأصلية.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "WASM",
+  "ar": "اختصار ويب أسيمبلي",
+  "def": "الاسم المختصر لـWebAssembly.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Edge Rendering",
+  "ar": "العرض على الحافة",
+  "def": "بناء الصفحة في سيرفر قريب من المستخدم لتقليل الزمن.",
+  "level": "reference",
+  "group": "فرونت",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Edge Function",
+  "ar": "دالة الحافة",
+  "def": "كود صغير يعمل على شبكة الحافة قرب المستخدم.",
+  "level": "advanced",
+  "group": "فرونت",
+  "field": "databases",
+  "ref": "#/f/databases/roadmap/stage-4"
+ },
+ {
+  "en": "Native Module",
+  "ar": "الوحدة الأصلية",
+  "def": "كود أصلي يُربط بإطار متعدد المنصات للوصول لميزة غير متاحة فيه.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Bridge",
+  "ar": "الجسر",
+  "def": "طبقة تنقل النداءات بين جافاسكربت والكود الأصلي.",
+  "level": "advanced",
+  "group": "موبايل",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-11"
+ },
+ {
+  "en": "Kotlin Multiplatform",
+  "ar": "كوتلن متعدد المنصات",
+  "def": "مشاركة منطق الكود بلغة كوتلن بين أندرويد وiOS وغيرهما.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "KMP",
+  "ar": "اختصار كوتلن متعدد المنصات",
+  "def": "الاسم المختصر لـKotlin Multiplatform.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Jetpack Compose",
+  "ar": "جيتباك كومبوز",
+  "def": "أداة جوجل لبناء واجهات أندرويد بالكود بدل ملفات XML.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "SwiftUI",
+  "ar": "سويفت يو آي",
+  "def": "أداة آبل لبناء واجهات iOS وصفية بالكود.",
+  "level": "advanced",
+  "group": "موبايل",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-3"
+ },
+ {
+  "en": "Deep Link",
+  "ar": "الرابط العميق",
+  "def": "رابط يفتح شاشة محددة داخل التطبيق مباشرة.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Universal Link",
+  "ar": "الرابط الشامل",
+  "def": "رابط ويب يفتح التطبيق إن وُجد وإلا الموقع.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "App Clips",
+  "ar": "مقاطع التطبيق",
+  "def": "جزء صغير من تطبيق iOS يعمل بلا تثبيت كامل.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Instant App",
+  "ar": "التطبيق الفوري",
+  "def": "تجربة أندرويد تُجرَّب بلا تثبيت التطبيق.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "CI for Mobile",
+  "ar": "التكامل المستمر للموبايل",
+  "def": "بناء التطبيق واختباره وتوزيعه تلقائيًا مع كل تغيير.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Fastlane",
+  "ar": "فاست لين",
+  "def": "أداة تؤتمت بناء التطبيق ورفعه للمتاجر وتوقيعه.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Codemagic",
+  "ar": "كود ماجيك",
+  "def": "خدمة سحابية لبناء تطبيقات الموبايل ونشرها تلقائيًا.",
+  "level": "reference",
+  "group": "موبايل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "OLTP",
+  "ar": "معالجة المعاملات",
+  "def": "قواعد تشغيلية تنفّذ معاملات صغيرة كثيرة وسريعة.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "OLAP",
+  "ar": "المعالجة التحليلية",
+  "def": "قواعد للاستعلامات التحليلية الكبيرة والتجميعات.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Data Lake",
+  "ar": "بحيرة البيانات",
+  "def": "مخزن يجمع بيانات خام بكل أشكالها قبل تنظيمها.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Lakehouse",
+  "ar": "البحيرة والمستودع",
+  "def": "جمع مرونة البحيرة مع تنظيم المستودع في طبقة واحدة.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Apache Spark",
+  "ar": "أباتشي سبارك",
+  "def": "محرك معالجة موزّع للبيانات الضخمة بالدفعات والبث.",
+  "level": "advanced",
+  "group": "داتا",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-5"
+ },
+ {
+  "en": "Airflow",
+  "ar": "إير فلو",
+  "def": "منصة لجدولة وتنسيق خطوط البيانات كرسوم اعتماديات.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "dbt",
+  "ar": "دي بي تي",
+  "def": "أداة تحوّل البيانات داخل المستودع بجمل SQL منظمة ومختبرة.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "CDC",
+  "ar": "التقاط التغييرات",
+  "def": "قراءة تغييرات قاعدة البيانات لحظة حدوثها ونقلها.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Debezium",
+  "ar": "ديبيزيوم",
+  "def": "أداة مفتوحة المصدر تنفّذ CDC من قواعد البيانات إلى كافكا.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Data Pipeline",
+  "ar": "خط البيانات",
+  "def": "سلسلة نقل وتحويل البيانات من المصدر إلى الوجهة.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "ELT",
+  "ar": "استخراج وتحميل وتحويل",
+  "def": "تحميل البيانات الخام أولًا ثم تحويلها داخل المستودع.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "ClickHouse",
+  "ar": "كليك هاوس",
+  "def": "قاعدة تحليلية عمودية سريعة جدًا على استعلامات ضخمة.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Snowflake",
+  "ar": "سنوفليك",
+  "def": "منصة بيانات سحابية تفصل التخزين عن الحساب.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "BigQuery",
+  "ar": "بيج كويري",
+  "def": "مستودع بيانات جوجل بلا سيرفر للاستعلامات الضخمة.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Vector Index",
+  "ar": "فهرس المتجهات",
+  "def": "بنية تسرّع البحث عن أقرب المتجهات تشابهًا.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "HNSW",
+  "ar": "فهرس HNSW",
+  "def": "خوارزمية فهرسة متجهات سريعة ودقيقة نسبيًا.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "CAP Theorem",
+  "ar": "نظرية CAP",
+  "def": "عند انقطاع الشبكة تختار بين الاتساق والتوافر، ولا يجتمعان.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "BASE",
+  "ar": "الاتساق النهائي",
+  "def": "بديل عن ACID يقبل تأخر الاتساق مقابل التوافر والتوسّع.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "OWASP Top 10",
+  "ar": "قائمة أشهر عشر ثغرات",
+  "def": "مرجع دوري لأخطر ثغرات تطبيقات الويب.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-1"
+ },
+ {
+  "en": "ASVS",
+  "ar": "معيار التحقق الأمني",
+  "def": "قائمة متطلبات أمنية مرتبة حسب المستوى لفحص التطبيق.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-18"
+ },
+ {
+  "en": "SAST",
+  "ar": "الفحص الساكن",
+  "def": "تحليل كود المصدر بلا تشغيله لكشف الأنماط الخطرة.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-13"
+ },
+ {
+  "en": "DAST",
+  "ar": "الفحص الديناميكي",
+  "def": "اختبار التطبيق وهو يعمل بإرسال طلبات هجومية.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "SCA",
+  "ar": "تحليل المكونات",
+  "def": "فحص المكتبات المستخدمة مقابل ثغرات معروفة.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Dependency Scanning",
+  "ar": "فحص التبعيات",
+  "def": "كشف ثغرات وإصدارات قديمة في الحزم التي يعتمد عليها مشروعك.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "SBOM",
+  "ar": "قائمة مكونات البرنامج",
+  "def": "مستند يسرد كل المكتبات والإصدارات داخل المنتج.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-13"
+ },
+ {
+  "en": "Secrets Management",
+  "ar": "إدارة الأسرار",
+  "def": "تخزين المفاتيح وكلمات المرور في خزنة آمنة لا في الكود.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-15"
+ },
+ {
+  "en": "Vault",
+  "ar": "خزنة الأسرار",
+  "def": "خدمة تخزّن الأسرار وتصدرها مؤقتًا وتدير صلاحياتها.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-15"
+ },
+ {
+  "en": "KMS",
+  "ar": "إدارة المفاتيح",
+  "def": "خدمة تنشئ مفاتيح التشفير وتخزّنها وتتحكم في استخدامها.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Refresh Token",
+  "ar": "توكن التجديد",
+  "def": "توكن طويل العمر يجلب توكن وصول جديدًا دون إعادة تسجيل الدخول.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Session Hijacking",
+  "ar": "اختطاف الجلسة",
+  "def": "استيلاء المهاجم على جلسة مستخدم مسجّل الدخول واستخدامها.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-30"
+ },
+ {
+  "en": "CORS Misconfig",
+  "ar": "خطأ إعداد CORS",
+  "def": "إعداد متساهل يسمح لمواقع أخرى بقراءة بيانات مستخدميك.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "CSP",
+  "ar": "سياسة أمان المحتوى",
+  "def": "هيدر يحدد مصادر السكربتات والأنماط المسموحة في صفحتك.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-14"
+ },
+ {
+  "en": "HSTS",
+  "ar": "فرض HTTPS",
+  "def": "هيدر يجعل المتصفح يستخدم HTTPS دائمًا مع موقعك.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "cyber",
+  "ref": "#/f/cyber/roadmap/stage-10"
+ },
+ {
+  "en": "Token Bucket",
+  "ar": "دلو التوكنات",
+  "def": "خوارزمية تحديد معدل تسمح بدفعات صغيرة مع حد أقصى.",
+  "level": "advanced",
+  "group": "أمن",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-7"
+ },
+ {
+  "en": "Consensus",
+  "ar": "الإجماع",
+  "def": "اتفاق عدة عقد على قيمة واحدة رغم الأعطال والتأخير.",
+  "level": "basic",
+  "group": "أنظمة موزعة",
+  "field": "student",
+  "ref": "#/f/student/roadmap/stage-5"
+ },
+ {
+  "en": "Raft",
+  "ar": "رافت",
+  "def": "خوارزمية إجماع مفهومة تُنتخب فيها قائدة وتُنسخ السجلات.",
+  "level": "reference",
+  "group": "أنظمة موزعة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Paxos",
+  "ar": "باكسوس",
+  "def": "خوارزمية إجماع قديمة وأساس كثير من الأنظمة الموزّعة.",
+  "level": "reference",
+  "group": "أنظمة موزعة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Distributed Cache",
+  "ar": "الكاش الموزّع",
+  "def": "ذاكرة مؤقتة مشتركة بين عدة سيرفرات لتقليل الحمل.",
+  "level": "reference",
+  "group": "أنظمة موزعة",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-11"
+ },
+ {
+  "en": "Cache Invalidation",
+  "ar": "إبطال الكاش",
+  "def": "إزالة النسخة القديمة من الكاش عند تغيّر البيانات.",
+  "level": "reference",
+  "group": "أنظمة موزعة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Leader Election",
+  "ar": "انتخاب القائد",
+  "def": "اختيار عقدة واحدة تنسّق العمل بين بقية العقد.",
+  "level": "reference",
+  "group": "أنظمة موزعة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Gossip Protocol",
+  "ar": "بروتوكول النميمة",
+  "def": "تبادل الحالة بين العقد عبر جيرانها حتى تنتشر سريعًا.",
+  "level": "reference",
+  "group": "أنظمة موزعة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Two-Phase Commit",
+  "ar": "الالتزام على مرحلتين",
+  "def": "تنسيق يضمن أن كل العقد تنفّذ المعاملة أو تلغيها معًا.",
+  "level": "reference",
+  "group": "أنظمة موزعة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Saga Pattern",
+  "ar": "نمط الملحمة",
+  "def": "تقسيم المعاملة الطويلة إلى خطوات لكل منها تعويض عند الفشل.",
+  "level": "advanced",
+  "group": "أنظمة موزعة",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-15"
+ },
+ {
+  "en": "Idempotency",
+  "ar": "عدم التكرار",
+  "def": "خاصية تجعل تكرار الطلب لا يغيّر النتيجة بعد المرة الأولى.",
+  "level": "basic",
+  "group": "أنظمة موزعة",
+  "field": "sysdesign",
+  "ref": "#/f/sysdesign/roadmap/stage-7"
+ },
+ {
+  "en": "Exactly Once",
+  "ar": "مرة واحدة بالضبط",
+  "def": "ضمان معالجة الرسالة مرة واحدة دون تكرار أو فقد.",
+  "level": "reference",
+  "group": "أنظمة موزعة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Design Patterns",
+  "ar": "أنماط التصميم",
+  "def": "حلول معروفة ومجرّبة لمشكلات متكررة في تصميم الكود.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Singleton",
+  "ar": "النسخة الواحدة",
+  "def": "نمط يضمن وجود كائن واحد فقط من الصنف في التطبيق.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Factory",
+  "ar": "المصنع",
+  "def": "نمط ينشئ الكائنات عبر دالة بدل استدعاء الباني مباشرة.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Observer",
+  "ar": "المراقب",
+  "def": "نمط يُبلِغ المشتركين تلقائيًا عند تغيّر حالة الكائن.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "SOLID",
+  "ar": "مبادئ SOLID",
+  "def": "خمسة مبادئ لتصميم كود مرن وسهل التعديل.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "eng-civil",
+  "ref": "#/f/eng-civil/roadmap/stage-0"
+ },
+ {
+  "en": "DRY",
+  "ar": "لا تكرر نفسك",
+  "def": "قاعدة تجميع المنطق المتكرر في مكان واحد.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "KISS",
+  "ar": "اجعله بسيطًا",
+  "def": "قاعدة تفضيل أبسط حل يعمل على الحل المعقّد.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "TDD",
+  "ar": "التطوير بالاختبار",
+  "def": "كتابة الاختبار أولًا ثم الكود الذي ينجحه.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "BDD",
+  "ar": "التطوير بالسلوك",
+  "def": "كتابة الاختبارات بلغة تصف سلوك المنتج من منظور المستخدم.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Refactoring",
+  "ar": "إعادة الهيكلة",
+  "def": "تحسين تنظيم الكود دون تغيير سلوكه الظاهر.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "visual",
+  "ref": "#/f/visual/roadmap/stage-0"
+ },
+ {
+  "en": "Legacy Code",
+  "ar": "الكود القديم",
+  "def": "كود قديم صعب التعديل وقليل الاختبارات ويُخاف لمسه.",
+  "level": "advanced",
+  "group": "برمجة",
+  "field": "langs",
+  "ref": "#/f/langs/roadmap/stage-3"
+ },
+ {
+  "en": "Turborepo",
+  "ar": "توربو ريبو",
+  "def": "أداة بناء سريعة لمستودعات متعددة المشاريع.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Nx",
+  "ar": "إن إكس",
+  "def": "أداة لإدارة مشاريع كبيرة بأدوات بناء وتحليل اعتماديات.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Tor",
+  "ar": "تور",
+  "def": "شبكة إخفاء هوية تمرّر اتصالك عبر ثلاث عُقد مشفّرة فلا يُعرف مصدره.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "MCP",
+  "ar": "بروتوكول سياق النموذج",
+  "def": "معيار يوصّل نماذج الذكاء الاصطناعي بالأدوات والبيانات بطريقة موحّدة.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Minecraft",
+  "ar": "ماينكرافت",
+  "def": "لعبة بناء عالم مفتوح من مكعبات، ودخلت التعليم كبوابة للبرمجة والإبداع.",
+  "level": "reference",
+  "group": "ألعاب",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Vibe Coding",
+  "ar": "الفايب كودينج",
+  "def": "كتابة البرامج بوصف المطلوب للذكاء الاصطناعي بدل كتابة الكود سطرًا بسطر.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Claude",
+  "ar": "كلود",
+  "def": "مساعد ذكاء اصطناعي من Anthropic، معروف بالنصوص الطويلة والتحليل الدقيق.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "GPT",
+  "ar": "جي بي تي",
+  "def": "عائلة نماذج لغوية من OpenAI، وأساس شات جي بي تي.",
+  "level": "reference",
+  "group": "AI",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Supabase",
+  "ar": "سوبابيز",
+  "def": "بديل مفتوح المصدر لـFirebase: قاعدة Postgres ومصادقة وتخزين وواجهات جاهزة.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Vercel",
+  "ar": "فيرسل",
+  "def": "منصة نشر للمواقع والواجهات، تنشر المشروع تلقائيًا مع كل دفعة كود.",
+  "level": "reference",
+  "group": "كلاود",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "GitHub Actions",
+  "ar": "أتمتة جيت هاب",
+  "def": "خدمة تشغّل خطوات آلية عند أحداث المستودع كالدفع وطلب الدمج.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Docker Compose",
+  "ar": "دوكر كومبوز",
+  "def": "ملف واحد يوصف عدة حاويات ويشغّلها معًا بأمر واحد.",
+  "level": "reference",
+  "group": "DevOps",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "pip",
+  "ar": "مدير حزم بايثون",
+  "def": "أداة تنزيل مكتبات بايثون وتثبيتها وإدارة إصداراتها.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "WSL",
+  "ar": "لينكس داخل ويندوز",
+  "def": "تشغيل توزيعة لينكس كاملة داخل ويندوز بلا جهاز افتراضي منفصل.",
+  "level": "reference",
+  "group": "أنظمة تشغيل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Termux",
+  "ar": "تريمكس",
+  "def": "محاكي طرفية لينكس على أندرويد، يشغّل أدوات برمجة وشبكات من الموبايل.",
+  "level": "reference",
+  "group": "أنظمة تشغيل",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "API Key",
+  "ar": "مفتاح الواجهة",
+  "def": "سلسلة سرية تعرّف تطبيقك عند استدعاء خدمة، وتُحفظ خارج الكود.",
+  "level": "reference",
+  "group": "أمن",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "C",
+  "ar": "لغة سي",
+  "def": "لغة قريبة من العتاد، أساس لينكس وأنظمة التشغيل والمترجمات.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "C++",
+  "ar": "سي بلس بلس",
+  "def": "امتداد للغة C بالكائنات والقوالب، شائع في الألعاب والبرامج عالية الأداء.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Go",
+  "ar": "جو",
+  "def": "لغة جوجل بسيطة وسريعة، مشهورة في خدمات الشبكة وأدوات السيرفر.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Rust",
+  "ar": "راست",
+  "def": "لغة حديثة بأمان ذاكرة بلا جامع قمامة، تُستخدم حيث الأداء والثبات مطلوبان.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Dart",
+  "ar": "دارت",
+  "def": "لغة جوجل التي يعتمد عليها إطار Flutter.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Database",
+  "ar": "قاعدة البيانات",
+  "def": "مكان منظم لتخزين البيانات واسترجاعها وتعديلها.",
+  "level": "reference",
+  "group": "داتا",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Bug",
+  "ar": "خطأ برمجي",
+  "def": "خلل في الكود يجعل البرنامج يعمل خلاف المتوقع.",
+  "level": "reference",
+  "group": "برمجة",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "Cloud Computing",
+  "ar": "الحوسبة السحابية",
+  "def": "تأجير سيرفرات وتخزين وخدمات عبر الإنترنت بدل شراء أجهزة.",
+  "level": "reference",
+  "group": "كلاود",
+  "field": null,
+  "ref": null
+ },
+ {
+  "en": "IT",
+  "ar": "تقنية المعلومات",
+  "def": "مجال إدارة الأنظمة والشبكات والأجهزة والبيانات داخل مؤسسة.",
+  "level": "reference",
+  "group": "أدوات",
+  "field": null,
+  "ref": null
+ }
+]

@@ -1,0 +1,2 @@
+**`js/app.js`:** في دالة `route()` (سلسلة الـ`if/else if` على `parts[0]`) زوّد فرع `else if (parts[0] === 'glossary') { location.replace('/pages/glossary'); return; }` — ولو عايزها في المنيو، بند `<a href="#/glossary">مسرد المصطلحات</a>` جوه «المزيد».
+**`vercel.json`:** في `redirects` ضيف `{ "source": "/glossary", "destination": "/pages/glossary", "permanent": true }` جنب الباقي (`cleanUrls` بتخلّي `/pages/glossary` شغالة أصلًا)، وارفع `assets/glossary.json` و`pages/glossary.html` زي ما هما.

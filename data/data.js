@@ -109,7 +109,7 @@ const TOOLS_BASIC = ['calculator', 'converter', 'percentage', 'datetime', 'digit
             L('Eloquent JavaScript', 'https://eloquentjavascript.net/')),
           S('اعمل ٥ أدوات صغيرة', 'تودو، حاسبة، مؤقت، آلة بحث، ومدير مصاريف. كلهم بـ localStorage.',
             'أسبوعين',
-            L('freeCodeCamp JS', 'https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/')),
+            L('freeCodeCamp JS', 'https://www.freecodecamp.org/learn/javascript-v9/')),
           S('حل مسائل كل يوم', 'المسائل بتعلّمك تفكير مش حفظ. ابدأ بسيط وزوّد.',
             'مستمر',
             L('Exercism', 'https://exercism.org/tracks/javascript'),
@@ -6439,6 +6439,9 @@ https://api.example.com/v1
     programming: [
       C('CS50x — مقدمة علوم الحاسب', 'Harvard', 'https://cs50.harvard.edu/x/', 'مجاني', true, 'منهج كامل من أول سطر لمشروع نهائي. الشهادة المجانية من CS50 نفسها.'),
       C('شهادات freeCodeCamp', 'freeCodeCamp', 'https://www.freecodecamp.org/learn', 'مجاني', true, 'مسارات كاملة بمشاريع، وكل مسار فيه شهادة مجانية.'),
+      C('Responsive Web Design — شهادة مجانية', 'freeCodeCamp', 'https://www.freecodecamp.org/learn/responsive-web-design-v9/', 'مجاني', true, 'مسار الويب الأساسي: HTML و CSS من أول صفحة لحد مشاريع الشهادة، وفي الآخر امتحان شهادة مجاني من المنصة نفسها.'),
+      C('Front End Development Libraries — شهادة مجانية', 'freeCodeCamp', 'https://www.freecodecamp.org/learn/front-end-development-libraries-v9/', 'مجاني', true, 'Bootstrap و Sass و jQuery و React و Redux في مسار واحد، وبينتهي بامتحان شهادة مجاني.'),
+      C('Quality Assurance — شهادة مجانية', 'freeCodeCamp', 'https://www.freecodecamp.org/learn/quality-assurance/', 'مجاني', true, 'اختبار البرامج بالكود: Chai و Mocha، واختبار الواجهات والـ APIs، ومشاريع شهادة مجانية.'),
       C('The Odin Project', 'The Odin Project', 'https://www.theodinproject.com/paths', 'مجاني', false, 'مسار بمشاريع حقيقية، من غير شهادة.'),
       C('javascript.info', 'Ilya Kantor', 'https://javascript.info/', 'مجاني', false, 'أدق مرجع لجافاسكريبت، وبيتبني عليه أساس قوي.'),
       C('Meta Front-End Developer', 'Coursera', 'https://www.coursera.org/professional-certificates/meta-front-end-developer', 'مدفوع', true, 'شهادة مهنية معترف بيها، بفلوس أو بمساعد مالي.'),
@@ -6458,6 +6461,7 @@ https://api.example.com/v1
     ],
     cyber: [
       C('Introduction to Cybersecurity', 'Cisco Networking Academy', 'https://www.netacad.com/courses/introduction-to-cybersecurity', 'مجاني', true, 'أول كورس رسمي من سيسكو، وبياخد بادج.'),
+      C('Information Security — شهادة مجانية', 'freeCodeCamp', 'https://www.freecodecamp.org/learn/information-security/', 'مجاني', true, 'أمن التطبيقات بالشغل العملي: تأمين الهيدرات بـ HelmetJS، وأدوات فحص الثغرات، ومشاريع شهادة مجانية.'),
       C('Networking Basics', 'Cisco Networking Academy', 'https://www.netacad.com/courses/networking-basics', 'مجاني', true, 'كورس مجاني بشهادة من سيسكو — أساس الشبكات وأي مسار أمن سيبراني.'),
       C('Cybersecurity Fundamentals', 'IBM SkillsBuild', 'https://skills.yourlearning.ibm.com/activity/PLAN-4FB8400F05FC', 'مجاني', true, 'أساسيات الأمن السيبراني من IBM SkillsBuild، وعليه Digital Credential من IBM. الدخول بحساب IBMid مجاني والكورس مجاني.'),
       C('Certified Cybersecurity Foundations (CORE)', 'Hackviser', 'https://hackviser.com/core', 'حسب الصفحة', true, 'معامل تدريب عملية في الأمن السيبراني من الصفر — خطة مجانية وخطة شهرية، والأسعار على الموقع.'),
@@ -6469,6 +6473,8 @@ https://api.example.com/v1
     ],
     ai: [
       C('Machine Learning Crash Course', 'Google', 'https://developers.google.com/machine-learning/crash-course', 'مجاني', false, 'أسرع طريق لفهم الأساسيات بمثال عملي.'),
+      C('Scientific Computing with Python — شهادة مجانية', 'freeCodeCamp', 'https://www.freecodecamp.org/learn/scientific-computing-with-python/', 'مجاني', true, 'بايثون للحسابات العلمية: numpy والمصفوفات والاحتمالات، ومشاريع شهادة مجانية.'),
+      C('College Algebra with Python — كورس جبر بالبايثون', 'freeCodeCamp', 'https://www.freecodecamp.org/learn/college-algebra-with-python/', 'مجاني', false, 'كورس جبر بمستوى فصل جامعي: نِسَب ومعادلات ودوال ولوغاريتمات، وكل جزء بيتطبق في نوتبوك Colab. المحتوى تعليمي ومفيش شهادة في آخره.'),
       C('Short Courses', 'DeepLearning.AI', 'https://www.deeplearning.ai/short-courses/', 'مجاني', false, 'كورسات قصيرة (ساعة لساعتين) عن LLMs والوكلاء والبرومبتنج.'),
       C('Practical Deep Learning for Coders', 'fast.ai', 'https://course.fast.ai/', 'مجاني', false, 'ديب ليرنينج بالكود من أول درس.'),
       C('AI Fundamentals', 'IBM SkillsBuild', 'https://skillsbuild.org/learning-catalog', 'مجاني', true, 'أساسيات AI بشهادات مجانية من IBM.'),
@@ -6504,6 +6510,7 @@ https://api.example.com/v1
     ml: [
       C('Machine Learning Crash Course', 'Google', 'https://developers.google.com/machine-learning/crash-course', 'مجاني', false, 'الأساس النظري بمثال عملي وتمارين.'),
       C('Learn (Pandas, ML, Feature Engineering)', 'Kaggle', 'https://www.kaggle.com/learn', 'مجاني', true, 'كورسات قصيرة بشهادات مجانية، وبيداتا حقيقية.'),
+      C('Machine Learning with Python — شهادة مجانية', 'freeCodeCamp', 'https://www.freecodecamp.org/learn/machine-learning-with-python/', 'مجاني', true, 'TensorFlow من أول شبكة عصبية لمعالجة اللغة والتعلم المعزز، ومشاريع شهادة مجانية.'),
       C('CS229: Machine Learning', 'Stanford', 'https://cs229.stanford.edu/', 'مجاني', false, 'الرياضة والموديلات بشكل جامعي كامل.'),
       C('Practical Deep Learning for Coders', 'fast.ai', 'https://course.fast.ai/', 'مجاني', false, 'بعد الأساس: ديب ليرنينج بالتطبيق.'),
       C('Short Courses', 'DeepLearning.AI', 'https://www.deeplearning.ai/short-courses/', 'مجاني', false, 'كورسات مركزة في مواضيع محددة.')
@@ -6519,6 +6526,8 @@ https://api.example.com/v1
     backend: [
       C('CS50x', 'Harvard', 'https://cs50.harvard.edu/x/', 'مجاني', true, 'أساس قوي في البرمجة وقواعد البيانات والويب.'),
       C('شهادات freeCodeCamp', 'freeCodeCamp', 'https://www.freecodecamp.org/learn', 'مجاني', true, 'فيها مسار كامل للباك إند والـ APIs.'),
+      C('Relational Databases — شهادة مجانية', 'freeCodeCamp', 'https://www.freecodecamp.org/learn/relational-databases-v9/', 'مجاني', true, 'SQL و Bash و Git بالشغل العملي: بتبني ٥ قواعد بيانات حقيقية في الطرفية، وبعدها امتحان شهادة مجاني.'),
+      C('Back End Development and APIs — شهادة مجانية', 'freeCodeCamp', 'https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/', 'مجاني', true, 'Node.js و npm و Express و MongoDB، وبتبني خدمات وميكروسيرفس، وبعدها امتحان شهادة مجاني.'),
       C('Full Stack JavaScript', 'The Odin Project', 'https://www.theodinproject.com/paths', 'مجاني', false, 'مسار كامل بمشاريع: Node، Express، قواعد بيانات.'),
       C('MongoDB University', 'MongoDB', 'https://learn.mongodb.com/catalog', 'مجاني', true, 'كورسات مجانية بشهادات في قواعد البيانات.'),
       C('Learn Node.js', 'Node.js', 'https://nodejs.org/en/learn', 'مجاني', false, 'الدليل الرسمي من الصفر.'),
@@ -6599,6 +6608,7 @@ https://api.example.com/v1
     ],
     ai: [
       B('Dive into Deep Learning', 'Zhang et al.', 'https://d2l.ai/', 'كتاب ديب ليرنينج تفاعلي بالكود، مجاني.'),
+      B('Machine Learning Systems', 'Vijay Janapa Reddi', 'https://harvard-edge.github.io/cs249r_book_dev/', 'كتاب مجاني أونلاين بالإنجليزية عن أنظمة تعلم الآلة. المجلد الأول (Introduction، 2026)، والثاني (Scaling، 2027).', true),
       B('Mathematics for Machine Learning', 'Deisenroth et al.', 'https://mml-book.github.io/', 'الرياضة اللي محتاجها فعلًا، مجاني.')
     ],
     networks: [
@@ -13031,7 +13041,7 @@ https://api.example.com/v1
             "اللغة الوحيدة اللي شغالة جوه كل متصفح من غير أي تنزيل، وعشان كده هي لغة الويب. نفس اللغة بتشتغل على السيرفر بـ Node.js، وبقت كمان في الموبايل والبرامج المكتبية. لو هتعمل مواقع، دي مش اختيار — دي الأساس.",
             "من ٥ لـ ٨ أسابيع",
             { name: "javascript.info (مرجع وكورس)", url: "https://javascript.info/" },
-            { name: "شهادة freeCodeCamp لـ JavaScript (مجانية)", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/" },
+            { name: "شهادة freeCodeCamp لـ JavaScript (مجانية)", url: "https://www.freecodecamp.org/learn/javascript-v9/" },
             { logo: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z\"/></svg>", mono: null, color: "#F7DF1E" },
             ["beginner", "web"],
             { v: { id: "Ihy0QziLDf0", title: "JavaScript tutorial for beginners 🌐", channel: "Bro Code" }, c: [{ n: "Yehia Tech يحيى تك", u: "https://www.youtube.com/@yehiatech", ar: true }, { n: "Bro Code", u: "https://www.youtube.com/@BroCodez", ar: false }], k: [{ k: "ide", n: "VS Code", u: "https://code.visualstudio.com/" }, { k: "rt", n: "Node.js", u: "https://nodejs.org/" }, { k: "pkg", n: "npm", u: "https://www.npmjs.com/" }, { k: "play", n: "JSFiddle", u: "https://jsfiddle.net/" }] },
@@ -14222,6 +14232,7 @@ https://api.example.com/v1
     C("CS50x — مقدمة علوم الحاسب", "Harvard", "https://cs50.harvard.edu/x/", "مجاني", true, "منهج كامل بيعدّي على C و Python و SQL و JavaScript، وبينتهي بمشروع. أقوى بداية عامة."),
     C("CS50P — مقدمة البرمجة بـ Python", "Harvard", "https://cs50.harvard.edu/python/", "مجاني", true, "نسخة مركزة على Python لوحدها، بنفس أسلوب CS50."),
     C("شهادات freeCodeCamp", "freeCodeCamp", "https://www.freecodecamp.org/learn", "مجاني", true, "مسارات JavaScript و Python و SQL ومشاريع، وكل مسار فيه شهادة مجانية."),
+    C("Foundational C# with Microsoft — شهادة مجانية", "freeCodeCamp + Microsoft", "https://www.freecodecamp.org/learn/foundational-c-sharp-with-microsoft/", "مجاني", true, "أساسيات C# بمسارات مايكروسوفت: تجيب تروفيات Microsoft Learn، تتحقق منها على المنصة، وبعدها امتحان الشهادة — كله مجاني."),
     C("Exercism — تمارين في ٧٠ لغة", "Exercism", "https://exercism.org/", "مجاني", false, "تمارين بمراجعة بشرية لكل لغة، وممتازة عشان تنقل مهارتك من لغة للتانية."),
     C("The Odin Project", "The Odin Project", "https://www.theodinproject.com/", "مجاني", false, "مسار ويب بمشاريع حقيقية من أول يوم، بيعتمد على JavaScript."),
     C("MDN — تعلّم الويب", "Mozilla", "https://developer.mozilla.org/en-US/docs/Learn", "مجاني", false, "المرجع الرسمي لـ HTML و CSS و JavaScript، ومحدّث باستمرار."),
@@ -14543,6 +14554,8 @@ https://api.example.com/v1
     courses: [
       { name: 'Google Data Analytics Professional Certificate', provider: 'Coursera', url: 'https://www.coursera.org/professional-certificates/google-data-analytics', price: 'مدفوع · شهادة', cert: true, note: 'المسار الرسمي: ٨ كورسات من Excel و SQL لـ Tableau و R، بمشروع حالة في الآخر. الاشتراك الشهري على صفحة Coursera وقت الفحص (ديسمبر ٢٠٢٦)، وفيه مساعدة مالية.', group: 'مدفوع · شهادة معتمدة' },
       { name: 'Kaggle Learn', provider: 'Kaggle', url: 'https://www.kaggle.com/learn', price: 'مجاني', cert: false, note: 'كورسات قصيرة عملية في Pandas و SQL والتصور — كل درس بتمرين في المتصفح، وبيانات جاهزة.', group: 'مجاني' },
+      { name: 'Data Analysis with Python — شهادة مجانية', provider: 'freeCodeCamp', url: 'https://www.freecodecamp.org/learn/data-analysis-with-python/', price: 'مجاني', cert: true, note: 'تحليل بيانات ببايثون: numpy و pandas و matplotlib و seaborn، وقراءة من CSV و SQL، ومشاريع شهادة مجانية.', group: 'مجاني' },
+      { name: 'Data Visualization — شهادة مجانية', provider: 'freeCodeCamp', url: 'https://www.freecodecamp.org/learn/data-visualization/', price: 'مجاني', cert: true, note: 'رسم البيانات بـ D3.js في المتصفح: مخططات ورسوم بيانية وخرائط، ومشاريع شهادة مجانية.', group: 'مجاني' },
       { name: 'SQLBolt', provider: 'SQLBolt', url: 'https://sqlbolt.com/', price: 'مجاني', cert: false, note: 'شرح SQL تفاعلي من الصفر: كل درس بتكتب الاستعلام وتشوف النتيجة.', group: 'مجاني' },
       { name: 'Mode — شرح SQL تفاعلي', provider: 'Mode (ThoughtSpot)', url: 'https://mode.com/sql-tutorial/', price: 'مجاني', cert: false, note: 'شرح SQL متقدم بأمثلة بيانات حقيقية، مفيد للـ JOIN والـ window functions.', group: 'مجاني' },
       { name: 'Microsoft Learn — تدريب Power BI', provider: 'Microsoft', url: 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi', price: 'مجاني', cert: false, note: 'مسارات رسمية مجانية لـ Power BI من مايكروسوفت.', group: 'مجاني' },
@@ -15757,7 +15770,7 @@ https://api.example.com/v1
       { title: 'حل المسائل كل يوم', note: 'الفهم بيتبني من المسائل مش من الفيديوهات. ٢٠ دقيقة كل يوم أحسن من ٦ ساعات يوم الجمعة.', steps: [
         { title: 'خطة ٧٥ مسألة', desc: '٢٠-٣٠ دقيقة كل يوم. ابدأ بالمصفوفات والتجزئة، وبعدها الشجر والجراف، وبعدها البرمجة الديناميكية. مسألة واحدة تفهمها أحسن من ٥ تقرا حلهم.', time: 'مستمر', links: [{ name: 'NeetCode — ٣٠٠ مسألة مرتبة', url: 'https://neetcode.io/' }, { name: 'LeetCode', url: 'https://leetcode.com/' }] },
         { title: 'أنماط المسائل (Patterns)', desc: 'المسائل بتتكرر في أشكال: مؤشرين، نافذة منزلقة، BFS، DFS، بحث ثنائي على الجواب، وبرمجة ديناميكية. اتعلم النمط بدل ما تحفظ الحل.', time: 'شهرين', links: [{ name: 'NeetCode — الأنماط', url: 'https://neetcode.io/' }, { name: 'CSES Problem Set', url: 'https://cses.fi/problemset/' }] },
-        { title: 'مشروع: مكتبة هياكل بيانات بإيدك', desc: 'نفّذ ٥ هياكل من الصفر بلغتك (stack، queue، hash، BST، graph) مع اختبارات، وحطهم على GitHub. ده اللي بيثبت إنك فاهم مش حافظ.', time: 'أسبوعين', links: [{ name: 'Open Data Structures — كمرجع', url: 'https://opendatastructures.org/' }, { name: 'freeCodeCamp — تمارين JS', url: 'https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/' }] }
+        { title: 'مشروع: مكتبة هياكل بيانات بإيدك', desc: 'نفّذ ٥ هياكل من الصفر بلغتك (stack، queue، hash، BST، graph) مع اختبارات، وحطهم على GitHub. ده اللي بيثبت إنك فاهم مش حافظ.', time: 'أسبوعين', links: [{ name: 'Open Data Structures — كمرجع', url: 'https://opendatastructures.org/' }, { name: 'freeCodeCamp — تمارين JS', url: 'https://www.freecodecamp.org/learn/javascript-v9/' }] }
       ] }
     ],
     courses: [
@@ -16523,6 +16536,8 @@ https://api.example.com/v1
     ],
     courses: [
       { name: 'BBC Learning English', provider: 'BBC', url: 'https://www.bbc.co.uk/learningenglish', price: 'مجاني', cert: false, note: 'أشهر مصدر مجاني منظم: دروس قصيرة لكل المستويات + فيديوهات وأخبار.', group: 'مجاني' },
+      { name: 'A2 English for Developers — شهادة مجانية', provider: 'freeCodeCamp', url: 'https://www.freecodecamp.org/learn/a2-english-for-developers/', price: 'مجاني', cert: true, note: 'إنجليزي بمستوى A2 مخصوص للمبرمجين: مفردات الشغل التقني وقواعد أساسية، وفي آخره امتحان شهادة مجاني.', group: 'مجاني' },
+      { name: 'B1 English for Developers — شهادة مجانية', provider: 'freeCodeCamp', url: 'https://www.freecodecamp.org/learn/b1-english-for-developers/', price: 'مجاني', cert: true, note: 'الخطوة اللي بعد A2: محادثة وشغل فريق بالإنجليزي ومصطلحات تقنية، وامتحان شهادة مجاني في الآخر.', group: 'مجاني' },
       { name: 'Perfect English Grammar', provider: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/', price: 'مجاني', cert: false, note: 'شرح قواعد مرتب بالمستويات + تمارين تفاعلية لكل قاعدة.', group: 'مجاني' },
       { name: 'Cambridge Dictionary', provider: 'Cambridge University Press', url: 'https://dictionary.cambridge.org/', price: 'مجاني', cert: false, note: 'قاموس بمستويات CEFR وأمثلة ونطق بريطاني وأمريكي — أفضل مرجع للمفردات.', group: 'مجاني' },
       { name: 'YouGlish', provider: 'YouGlish', url: 'https://youglish.com/', price: 'مجاني', cert: false, note: 'بتسمع الكلمة في مئات الفيديوهات الحقيقية — أسرع طريقة تظبط النطق في سياق.', group: 'مجاني' },
@@ -20533,6 +20548,79 @@ window.VOLTHUB_DATA.quickRefs = {
   });
 })();
 
+/* ===== مرحلة: كروت إنتل — تير ليست ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'skills'; })[0];
+  if (!f || f.__intelGpuTier) return;
+  f.__intelGpuTier = true;
+  var T = 'كروت إنتل: تير ليست';
+  var pi = f.phases.length;
+  var SRC = 'https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html';
+  var SRC_OLD = 'https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html';
+  var READ = 'نفس الخمس مستويات اللي في مرحلة «كروت الشاشة: تير ليست» عشان الشكل يبقى موحّد، بس التصنيف هنا محسوب من أرقام المصدر مش من رأينا: بناخد نسبة الكارت في عمود 1080p Ultra من جدول Tom\'s Hardware وبنحطه في المستوى اللي بيقع فيه — Top: 75% أو أكتر من أسرع كارت في السوق (RTX 5090)، Good: من 55% لـ75%، Normal: من 40% لـ55%، Bad: من 30% لـ40%، Not buy: أقل من 30%. النسب دي أداء خام مش سعر، و«Not buy» هنا معناها أداء أقل من 30% مش حكم على الكارت نفسه.';
+  var items = [
+    ['إزاي تقرا التير ليست',
+      READ + ' كروت إنتل كلها في الجدول الحالي واقفة في مستوى واحد، فالتير ليست بتاعها قصير بطبيعته.'],
+    ['Arc B-series (Battlemage)',
+      'Bad: B580 (35.1%) و B570 (31.1%). الجيل ده كله في الفئة الاقتصادية: المصدر بيقول إن Battlemage بيخدم أسفل السوق بس، فمفيش كارت من إنتل طالع فوق Bad في الجدول الحالي.'],
+    ['ليه مفيش Arc A-series هنا',
+      'الجدول الحالي للمصدر (اختبار 2026) بيغطي Arc B-series بس من ناحية إنتل. كروت A770 وA750 وA580 وA380 موجودة في جدول «2022–2024» في نفس المقال، بس أرقامها على اختبار أقدم ومقياس مختلف (معياره RTX 4090)، ومقارنتها بكروت 2026 مش عادلة ومفيش تحويل أمين بينهم. فسيبناهم برّه بدل ما نخمّن مستواهم.',
+      [['جدول 2022–2024 (كروت Arc A)', SRC_OLD]]],
+    ['المصدر',
+      'Tom\'s Hardware — «The GPU benchmarks hierarchy 2026: Ten years of graphics card hardware tested and ranked». آخر تحديث: 24 يونيو 2026. الجدول المستخدم: Rasterization — 1080p Ultra، من غير DLSS/FSR/XeSS، ومعياره أسرع كارت في الجدول = 100%.',
+      [['Tom\'s Hardware — GPU Benchmarks Hierarchy', SRC]]],
+    ['ملاحظات المصدر على كروت إنتل',
+      'B580 أحسن كارت من إنتل دلوقتي، بس المصدر بيقول إنه لسه كارت اقتصادي وبيلعب في نفس مستوى RTX 3060 Ti و4060، وإن الـ12GB بتاعته مش مستاهلة فرق الأداء عن كروت 8GB الحالية — ونصح بإن الواحد يزوّد شوية ويجيب RTX 5060 أو RX 9060 8GB بداله. B570 قيمة كويسة كأرخص كارت حديث معقول تحت 300$، بس المصدر بيعتبره مجازفة أكتر من كونه توصية، بسبب مشاكل سوفتوير قعدت شهور لحد ما اتصلحت. Arc Pro B70 مش في القايمة: مخصص للذكاء الاصطناعي والعرض الاحترافي وسعره على كده.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع',
+      links: (it[2] || []).map(function (p) { return { name: p[0], url: p[1] }; }),
+      id: 'skills:' + pi + ':' + si, fieldId: 'skills', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'المرحلة دي نصية بس: مفيش إنفوجرافيك أصلي لكروت إنتل، فمفيش بوستر هنا. المصدر: Tom\'s Hardware GPU Benchmarks Hierarchy — آخر تحديث 24 يونيو 2026.',
+    steps: steps
+  });
+})();
+
+/* ===== مرحلة: كروت AMD — تير ليست ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'skills'; })[0];
+  if (!f || f.__amdGpuTier) return;
+  f.__amdGpuTier = true;
+  var T = 'كروت AMD: تير ليست';
+  var pi = f.phases.length;
+  var SRC = 'https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html';
+  var READ = 'نفس الخمس مستويات اللي في مرحلة «كروت الشاشة: تير ليست» عشان الشكل يبقى موحّد، بس التصنيف هنا محسوب من أرقام المصدر مش من رأينا: بناخد نسبة الكارت في عمود 1080p Ultra من جدول Tom\'s Hardware وبنحطه في المستوى اللي بيقع فيه — Top: 75% أو أكتر من أسرع كارت في السوق (RTX 5090)، Good: من 55% لـ75%، Normal: من 40% لـ55%، Bad: من 30% لـ40%، Not buy: أقل من 30%. النسب دي أداء خام مش سعر، و«Not buy» هنا معناها أداء أقل من 30% مش حكم على الكارت نفسه.';
+  var items = [
+    ['إزاي تقرا التير ليست', READ],
+    ['RX 9000 (RDNA 4)',
+      'Top: RX 9070 XT (76.9%). Good: RX 9070 (69.1%) و RX 9070 GRE (59.2%). Normal: RX 9060 XT 16GB (48.2%) و RX 9060 XT 8GB (45.7%).'],
+    ['RX 7000 (RDNA 3)',
+      'Top: RX 7900 XTX (79.3%). Good: RX 7900 XT (71.3%) و RX 7800 XT (58.1%). Normal: RX 7700 XT (50.5%). Bad: RX 7600 (34.3%) و RX 7600 XT.'],
+    ['RX 6000 (RDNA 2)',
+      'Good: RX 6950 XT (60.5%) و RX 6900 XT (57.4%). Normal: RX 6800 XT (54.9%) و RX 6750 XT (40.8%). Bad: RX 6700 XT (38.9%) و RX 6650 XT (31.5%) و RX 6600 XT (30.8%). Not buy: RX 6600 (25.5%).'],
+    ['المصدر',
+      'Tom\'s Hardware — «The GPU benchmarks hierarchy 2026: Ten years of graphics card hardware tested and ranked». آخر تحديث: 24 يونيو 2026. الجدول المستخدم: Rasterization — 1080p Ultra، من غير DLSS/FSR/XeSS، ومعياره أسرع كارت في الجدول = 100%. الكروت اللي مش في جدول 2026 (زي RX 5000 وRX 7900 GRE وVega) سايبينها برّه. ملاحظة: رقم RX 7600 XT في عمود 1080p في الجدول مش متسق (102.1 fps، أعلى من RX 7700 XT اللي أقوى منه)، فحطيناها في Bad مع الـ7600 على أساس عمود 1440p: 30.0% مقابل 27.2%.',
+      [['Tom\'s Hardware — GPU Benchmarks Hierarchy', SRC]]],
+    ['ملاحظات المصدر على كروت AMD',
+      'المصدر بيقول: RX 9070 أحسن قيمة في 1440p، وRX 9070 GRE سعرها 549$ غالي على أدائها، وRX 9070 XT أرخص طريق لـ4K 60 fps من غير upscaling وأسرع كارت RT من AMD، وRX 9060 XT 16GB شايل فئة الـ16GB المتوسطة لوحده، وRX 9060 XT 8GB وRTX 5060 بيتنافسوا على أحسن أداء مقابل السعر عند 1080p. ودي كلها أرقام raster — ترتيب الـRay Tracing جدول تاني في نفس الصفحة، وفيه 9070 XT بتتعادل مع RTX 4070 Ti.']
+  ];
+  var steps = items.map(function (it, si) {
+    return { title: it[0], desc: it[1], time: 'مرجع',
+      links: (it[2] || []).map(function (p) { return { name: p[0], url: p[1] }; }),
+      id: 'skills:' + pi + ':' + si, fieldId: 'skills', phaseTitle: T, phaseIndex: pi, order: si };
+  });
+  f.phases.push({
+    title: T,
+    note: 'المرحلة دي نصية بس: مفيش إنفوجرافيك أصلي لكروت AMD، فمفيش بوستر هنا. المصدر: Tom\'s Hardware GPU Benchmarks Hierarchy — آخر تحديث 24 يونيو 2026.',
+    steps: steps
+  });
+})();
+
 /* ===== مراجع سريعة: اختصارات Excel ===== */
 (function () {
   var D = window.VOLTHUB_DATA;
@@ -21830,7 +21918,7 @@ window.VOLTHUB_DATA.quickRefs = {
     }
     add('ai', { name: 'Kaggle — 5-Day AI Evaluation Intensive مع Google', provider: 'Kaggle · Google', url: 'https://www.kaggle.com/competitions/5-day-ai-evaluation-intensive-course-with-google/overview', price: 'مجاني', cert: false, note: 'كورس خمس أيام من ٢٥ لـ ٢٩ يناير ٢٠٢٧: إزاي تبني تقييم (eval) حقيقي لوكيل ذكاء اصطناعي، بورقة بحثية وكودلاب ولايف كل يوم. التسجيل مفتوح والمشاركة من غير رسوم.', group: 'مجاني' });
     add('ai', { name: 'Hugging Face — LLM Course', provider: 'Hugging Face', url: 'https://huggingface.co/learn/llm-course', price: 'مجاني', cert: false, note: 'كورس مفتوح في الموديلات اللغوية: من التوكنيزر لحد التدريب والتقييم، بشرح وكود على مكتبة transformers.', group: 'مجاني' });
-    add('ai', { name: 'Elements of AI — مقدمة في الذكاء الاصطناعي', provider: 'MinnaLearn · University of Helsinki', url: 'https://www.elementsofai.com/', price: 'مجاني', cert: false, note: 'سلسلة كورسات مجانية من جامعة هلسنكي بتشرح يعني إيه AI وإيه اللي ينفع ومينفعش، من غير رياضة أو برمجة — مناسبة كبداية نظرية.', group: 'مجاني' });
+    add('ai', { name: 'Elements of AI — Introduction to AI', provider: 'University of Helsinki × MinnaLearn', url: 'https://www.elementsofai.com/', price: 'مجاني', cert: true, note: 'دراسة ذاتية بالإنجليزية للمبتدئين، حوالي ٣٠ ساعة، مفتوحة بلا موعد نهائي. شهادة إتمام رقمية مجانية بعد استيفاء متطلبات الدورة.', group: 'مجاني' });
     add('cyber', { name: 'Cisco — Junior Cybersecurity Analyst Career Path', provider: 'Cisco Networking Academy', url: 'https://www.netacad.com/career-paths/cybersecurity', price: 'مجاني', cert: 'وسام', note: 'مسار كامل مجاني بيمشي من الأساسيات لحد تحليل التهديدات وأمن الشبكات، وبادج رقمي بعد إتمام المسار. امتحان CCST نفسه بفلوس واختياري.', group: 'مجاني' });
     add('cyber', { name: 'Fortinet Training Institute — تدريب أمن سيبراني مجاني', provider: 'Fortinet', url: 'https://www.fortinet.com/training/cybersecurity-professionals', price: 'مجاني', cert: false, note: 'تدريب مجاني من Fortinet في أمن الشبكات والسحابة ومراكز العمليات، بمسارات من NSE 1 لحد المتقدم — الكورسات المجانية على حسابك، واللابز والامتحانات المتقدمة بفلوس.', group: 'مجاني' });
     add('business', { name: 'Salesforce Trailhead — تدريب مجاني ببادجات', provider: 'Salesforce', url: 'https://trailhead.salesforce.com/', price: 'مجاني', cert: 'وسام', note: 'تدريب عملي مجاني على أدوات Salesforce: وحدات قصيرة وتمارين، وبادجات على البروفايل بعد كل مسار. شهادات Salesforce الرسمية بفلوس واختيارية.', group: 'مجاني' });
@@ -52279,6 +52367,300 @@ window.VOLTHUB_DATA.library = {
             ] }
           }
         ]
+      },
+      {
+        title: 'المواقع الإباحية كسطح هجوم',
+        note: 'المشكلة مش «الموقع» في حد ذاته. المشكلة إنك بتدخل بيئة فيها إعلانات مدفوعة، وسكربتات طرف ثالث، وتطبيقات بتطلب صلاحيات خطيرة، وناس مستعدة تستغل خوفك. المرحلة دي دفاعية: المخاطر والحماية بس، من غير أي اسم موقع أو لينك ليه.',
+        steps: [
+          {
+            title: 'الإعلانات الخبيثة (Malvertising)',
+            desc: 'الإعلان هنا قناة توصيل مش زينة: سلسلة تحويلات بتوصل لصفحة تحميل. أخفها محتاج ضغطة، وأخطرها إعادة توجيه إجباري أو استغلال ثغرة بتحمّل الملف من غير موافقتك.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Microsoft Security Blog — malvertising → infostealers (٢٠٢٥)', url: 'https://www.microsoft.com/en-us/security/blog/2025/03/06/malvertising-campaign-leads-to-info-stealers-hosted-on-github/' },
+              { name: 'Confiant — MAQ Index نصف ٢٠٢٥', url: 'https://www.confiant.com/hubfs/maq-mY-2025.pdf' },
+              { name: 'Mandiant — exploit kits في الإعلانات', url: 'https://cloud.google.com/blog/topics/threat-intelligence/still_getting_served/' }
+            ],
+            explain: { lines: [
+              'في مارس ٢٠٢٥ مايكروسوفت نشرت تحليل لحملة بدأت في ديسمبر ٢٠٢٤ وأثّرت على ما يقارب مليون جهاز، والصفحة الوسيطة كانت بتحوّل المستخدم لمنصات استضافة محترمة عشان ينزّل برامج سرقة معلومات.',
+              'تقرير Confiant لنصف ٢٠٢٥ حلّل ٥٥٠ مليار ظهور إعلاني ولقى معدل مخالفات أمنية ٠٫٣٢٪ — يعني أكثر من ٧ مليار حادثة في ست شهور.',
+              'مانع الإعلانات هنا خط دفاع أساسي مش رفاهية، ومعاه تحديث المتصفح والنظام وشيل أي ملحق مش محتاجه.',
+              'أي إعلان بيقولك «حدّث المشغّل» أو «اضغط للتشغيل» اعتبره خطر، ومتحمّلش أي «مشغّل فيديو» أو «برنامج تسريع» من موقع مش معروف.'
+            ] }
+          },
+          {
+            title: 'الابتزاز الجنسي: نصب جماعي ولا جريمة حقيقية',
+            desc: 'فرّق بين حملة إيميلات جماعية مفيش وراها أي دليل، وابتزاز حقيقي بدأ بمحادثة وتبادل صور. أشهر «دليل» في النصب هو كلمة سر قديمة جاية من تسريب، مش من اختراق جهازك.',
+            time: 'أسبوع',
+            links: [
+              { name: 'IC3 — زيادة شكاوى الابتزاز الجنسي (٢٠٢١)', url: 'https://www.ic3.gov/PSA/2021/PSA210902' },
+              { name: 'FBI — تحذير دولي مشترك (٢٠٢٣)', url: 'https://www.fbi.gov/news/press-releases/international-law-enforcement-agencies-issue-joint-warning-about-global-financial-sextortion-crisis' },
+              { name: 'IC3 — الصور المزيفة في الابتزاز (٢٠٢٣)', url: 'https://www.ic3.gov/PSA/2023/PSA230605' }
+            ],
+            explain: { lines: [
+              'في فبراير ٢٠٢٣ مكتب التحقيقات الفيدرالي وشركاء دوليون نشروا تحذير من «أزمة ابتزاز جنسي عالمية»: آلاف البلاغات في ٢٠٢٢، وأكثر من عشر حالات انتحار مرتبطة بالحوادث دي.',
+              'IC3 استقبل في ٢٠٢١ أكثر من ١٦ ألف شكوى في سبعة شهور بخسائر تجاوزت ٨ مليون دولار، ونص الضحايا تقريبًا في الفئة العمرية ٢٠–٣٩. وفي ٢٠٢٥ الرقم وصل لأكثر من ٧٥ ألف إرسالية.',
+              'علامات النصب: نص واحد بيتبعت لآلاف، مفيش دليل فعلي، مهلة ٢٤ ساعة، ودفع بعملة رقمية لعنوان محفظة.',
+              'لو اتعرضت: متدفعش، اقفل المحادثة، صوّر الرسائل والأدلة، وبلّغ. الضحية في الجريمة دي مش المتهم.'
+            ] }
+          },
+          {
+            title: 'التطبيقات المزيفة والصلاحيات الخطيرة',
+            desc: 'النمط الأشهر اسمه Dropper: تطبيق يبان سليم وينزّل الكود الخبيث بعد التثبيت على شكل «تحديث»، فبيعدّي من مراجعة المتجر.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Zscaler ThreatLabz — حملات Anatsa', url: 'https://www.zscaler.com/blogs/security-research/technical-analysis-anatsa-campaigns-android-banking-malware-active-google' },
+              { name: 'ThreatFabric — تطبيقات Dropper على المتجر', url: 'https://www.threatfabric.com/blogs/google-play-droppers' },
+              { name: 'ESET — تطبيقات إعلانات احتيالية', url: 'https://www.eset.com/blog/en/research/porn-clicker-trojans-google-play-analysis/' }
+            ],
+            explain: { lines: [
+              'أخطر الصلاحيات: إمكانية الوصول (Accessibility) اللي بتقرأ الشاشة وتتحكم فيها، وقراءة الرسائل (SMS) عشان أكواد التحقق، والظهور فوق التطبيقات (Overlay) عشان شاشة بنك مزيفة.',
+              'Zscaler رصدت في ٢٠٢٤ أكثر من ٩٠ تطبيق خبيث على Google Play بإجمالي ٥٫٥ مليون تنزيل، منها تطبيقات بتتنكر في شكل قارئ PDF أو قارئ QR.',
+              'ThreatFabric وثّقت سنة ٢٠٢١ أكثر من ٣٠٠ ألف إصابة من تطبيقات dropper، وكاسبرسكي لقت عدد مستخدمي الموبايل اللي اتعرضوا لبرمجيات خبيثة مرتبطة بالمحتوى ده اتضاعف من ١٩٬٦٩٩ في ٢٠١٨ لـ٤٢٬٩٧٣ في ٢٠١٩.',
+              'افتح إعدادات الجهاز وشوف قائمة التطبيقات اللي عندها Accessibility وOverlay وشيل أي حاجة مش عارفها، وفعّل Play Protect.'
+            ] }
+          },
+          {
+            title: 'سرقة البطاقات والاشتراكات المتجددة',
+            desc: 'السكيمنج الرقمي بيحقن كود في صفحة الدفع وقت ما بتكتب، والدفع بيكتمل عادي ومفيش أي علامة على الشاشة. والنمط التاني: كارت بيتسجل مرة، وبعدها خصم شهري ممكن يفضل سنين.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Europol — دليل Digital Skimming', url: 'https://www.europol.europa.eu/operations-services-and-innovation/public-awareness-and-prevention-guides/digital-skimming' },
+              { name: 'Europol/ENISA — ٤٤٣ متجرًا مخترقًا (٢٠٢٣)', url: 'https://www.europol.europa.eu/media-press/newsroom/news/action-against-digital-skimming-reveals-443-compromised-online-merchants' },
+              { name: 'IC3 — تقرير ٢٠٢٥ السنوي', url: 'https://www.ic3.gov/AnnualReport/Reports/2025_ic3report.pdf' }
+            ],
+            explain: { lines: [
+              'في ديسمبر ٢٠٢٣ يوروبول مع إنيسا وسلطات ١٧ دولة كشفوا ٤٤٣ متجرًا إلكترونيًا مخترقًا بكودات سكيمنج على صفحات الدفع، والهجوم بيمشي تلات مراحل: اختراق، حقن، تسريب.',
+              'في ٢٠٢٥ خسائر «الابتزاز» المبلَّغ عنها لـIC3 تجاوزت ١٢٢ مليون دولار، وأكبر وسيلتين للدفع كانت بطاقات مدفوعة مسبقًا أو بطاقات هدايا وعملات رقمية (٢٨٪ لكل واحدة).',
+              'بطاقة افتراضية أو محفظة رقمية للاشتراكات المشكوك فيها بحد أقصى منخفض، وإشعارات فورية على كل عملية، ومتخزّنش بيانات الكارت في المتصفح.',
+              'أي صفحة دفع بتطلب بيانات زيادة (الرقم السري، صورة الكارت، كود من رسالة)، اطلع منها فورًا.'
+            ] }
+          },
+          {
+            title: 'سرقة الحسابات وإعادة استخدام كلمة السر',
+            desc: 'أغلى حاجة في الحساب مش الصور، هي إعادة استخدام كلمة السر. لو كلمة سر واحدة اتسربت من أي تسريب قديم، المهاجم بيجرّبها على كل المواقع بمئات الآلاف من المحاولات في الدقيقة.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Verizon DBIR ٢٠٢٥ — Credential Stuffing', url: 'https://www.verizon.com/business/resources/articles/credential-stuffing-attacks-2025-dbir-research/' },
+              { name: 'Kaspersky Securelist (٢٠١٩)', url: 'https://securelist.com/explicit-content-and-cyberthreats-2019-report/97310/' }
+            ],
+            explain: { lines: [
+              'تقرير Verizon لتحليل الاختراقات ٢٠٢٥: ٢٢٪ من الاختراقات بدأت باستخدام بيانات دخول مسروقة.',
+              '٤٩٪ بس من كلمات سر المستخدم كانت مختلفة بين الخدمات، ومحاولات Credential stuffing كانت ١٩٪ من محاولات الدخول يوميًا في المتوسط ووصلت ٤٤٪ في يوم واحد عند بعض المؤسسات.',
+              'كاسبرسكي وثّقت إن الهجمات اللي بتصطاد حسابات مدفوعة وصلت ١٬١٦٩٬١٥٣ هجمة في ٢٠١٩ بزيادة ٣٧٪ — الحسابات نفسها بقت سلعة.',
+              'كلمة سر مختلفة لكل موقع مع مدير كلمات سر، وتحقق بخطوتين على الإيميل أولًا لأنه مفتاح استرجاع كل حاجة.'
+            ] }
+          },
+          {
+            title: 'التصيّد والبرمجيات الخبيثة اللي بتتوزع عن طريق الترافيك ده',
+            desc: 'المحتوى ده بيُستخدم كـ«طعم» لأن الفضول والخصوصية بيخلّوا الناس تسيب حذرها: «نزّل المشغّل»، «سجّل دخول عشان تشوف»، «تحديث أمني مطلوب».',
+            time: 'أسبوع',
+            links: [
+              { name: 'Microsoft Security Blog (٢٠٢٥)', url: 'https://www.microsoft.com/en-us/security/blog/2025/03/06/malvertising-campaign-leads-to-info-stealers-hosted-on-github/' },
+              { name: 'Kaspersky Securelist (٢٠١٩)', url: 'https://securelist.com/explicit-content-and-cyberthreats-2019-report/97310/' },
+              { name: 'Cloudflare — سكربتات خبيثة في الصفحات (٢٠٢٦)', url: 'https://blog.cloudflare.com/client-side-security-finds-4-malicious-campaigns/' }
+            ],
+            explain: { lines: [
+              'النتيجة عادة برنامج بيسرق كوكيز المتصفح (فيتخطى كلمة السر والتحقق بخطوتين)، أو Adware، أو باب خلفي.',
+              'كاسبرسكي: ٣٩٫٦٪ من مستخدمي الكمبيوتر اللي اتصابوا بملفات متنكرة في شكل محتوى إباحي كانوا مصابين بـTrojan-Downloader مهمته ينزّل برامج تانية.',
+              'Cloudflare في سبتمبر ٢٠٢٦ حلّلت أربع عمليات JavaScript خبيثة جوه صفحات، وسبعة من تمانية ملفات خبيثة كانت غير مصنفة في أدوات الفحص العامة — الفحص التقليدي مش بيكفي.',
+              'بروفايل متصفح منفصل للتصفح الحساس وامسح بياناته بعد كده، وشوف الدومين قبل ما تكتب أي بيانات.'
+            ] }
+          },
+          {
+            title: 'الخصوصية: الكاميرا والميكروفون وبصمة المتصفح',
+            desc: 'تلات طبقات: كوكيز وسكربتات طرف ثالث بتربط زياراتك، بصمة متصفح شبه فريدة بتشتغل حتى في التصفح الخاص، وصلاحيات كاميرا وميكروفون بتطلبها مكتبات مش محتاجاها.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Maris, Libert & Henrichsen — Tracking sex (arXiv)', url: 'https://arxiv.org/abs/1907.06520' },
+              { name: 'Panoptispy — تسريب الصوت والفيديو (PoPETs ٢٠١٨)', url: 'https://petsymposium.org/popets/2018/popets-2018-0030.pdf' },
+              { name: 'Princeton Web Census', url: 'https://webtransparency.cs.princeton.edu/webcensus/' },
+              { name: 'EFF — Cover Your Tracks', url: 'https://coveryourtracks.eff.org/' }
+            ],
+            explain: { lines: [
+              'دراسة Maris وLibert وHenrichsen حلّلت ٢٢٬٤٨٤ موقع ولقت إن ٩٣٪ منها بتسرّب بيانات المستخدم لطرف ثالث، و٤٤٫٩٧٪ بتكشف أو بتلمّح لهوية أو اهتمام جنسي محتمل. و١٧٪ بس كان ليها سياسة خصوصية.',
+              'بحث Panoptispy حلّل ١٧٬٢٦٠ تطبيق أندرويد ولقى مكتبات طرف ثالث بتسجّل صور وفيديو للشاشة من غير أي صلاحية ومن غير علم المستخدم.',
+              'اقفل صلاحيات الكاميرا والميكروفون للمتصفح من إعدادات النظام، وافتحها عند الحاجة بس.',
+              'VPN بيخفي عنوان IP بس — مش بيوقف السكربتات ولا البصمة ولا تسريب البيانات لطرف ثالث.'
+            ] }
+          },
+          {
+            title: 'القانون المصري: انت المجني عليه مش المتهم',
+            desc: 'قانون مكافحة جرائم تقنية المعلومات ١٧٥ لسنة ٢٠١٨ وقانون العقوبات بيتعاملوا مع الحالات دي كجرائم، واللي بيتعرض للابتزاز هو المجني عليه.',
+            time: 'مستمر',
+            links: [
+              { name: 'قانون ١٧٥ لسنة ٢٠١٨ (PDF رسمي)', url: 'https://www.fra.gov.eg/wp-content/uploads/2025/01/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%B1%D9%82%D9%85-175-%D9%84%D8%B3%D9%86%D8%A9-2018-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-2018-08-14.pdf' },
+              { name: 'نص قانون العقوبات المصري', url: 'https://alhasswalawfirm.com/law-library/law-58-1937' },
+              { name: 'Ahram Online — حكم ٧ سنوات في قضية ابتزاز (٢٠٢٣)', url: 'https://english.ahram.org.eg/News/492004.aspx' }
+            ],
+            explain: { lines: [
+              'قانون ١٧٥ لسنة ٢٠١٨: المادة ٢٣ في الوصول لبيانات البطاقات، و٢٥ في انتهاك حرمة الحياة الخاصة ونشر صور دون رضا، و٢٦ في ربط معطيات شخصية بمحتوى منافٍ للآداب، و٢٧ في إنشاء موقع أو حساب لارتكاب جريمة.',
+              'قانون العقوبات ٥٨ لسنة ١٩٣٧: المادة ٣٢٦ بتعاقب الحصول بالتهديد على مبلغ أو أي شيء آخر، والمادة ٣٢٧ بتعاقب التهديد بإفشاء أمور خادشة للشرف مع طلب أو تكليف.',
+              'مارس ٢٠٢٣: محكمة جنايات في أسيوط حكمت بـ٧ سنوات على شاب أدين بابتزاز ١٢ فتاة بصور مفبركة. ويونيو ٢٠٢٥: ٧ سنوات في قضية ابتزاز بصور مع المادة ٣٠٩ مكررًا.',
+              'احتفظ بالأدلة (لقطات، روابط المحادثة، أرقام المحافظ، التوقيت)، متدفعش، وبلّغ مباحث الإنترنت أو النيابة العامة. الشرح ده للتعريف العام ومش استشارة قانونية.'
+            ] }
+          },
+          {
+            title: 'خطة الحماية العملية في ١٢ خطوة',
+            desc: 'اللي بتعمله فعلًا: فصل الهوية، حجب الإعلانات والتتبع، كلمات سر فريدة، قفل الكاميرا، ومراجعة صلاحيات الموبايل — ومعاها خطة لو حصلت مشكلة.',
+            time: 'مستمر',
+            links: [
+              { name: 'EFF — Cover Your Tracks', url: 'https://coveryourtracks.eff.org/' },
+              { name: 'IC3 — تقرير ٢٠٢٥ السنوي', url: 'https://www.ic3.gov/AnnualReport/Reports/2025_ic3report.pdf' }
+            ],
+            explain: { lines: [
+              'فصل الهوية: إيميل منفصل، بروفايل متصفح منفصل، ومفيش تسجيل دخول بحساباتك الأساسية ولا ربط المتصفح بحساب جوجل.',
+              'مانع إعلانات + حجب تتبع في كل المتصفحات، وتحديث المتصفح والنظام أول ما يطلع، وشيل الملحقات القديمة.',
+              'قفل الكاميرا والميكروفون من إعدادات النظام وتغطية الكاميرا فعليًا، ومراجعة صلاحيات Accessibility وOverlay وSMS على الموبايل.',
+              'بطاقة افتراضية للاشتراكات بحد أقصى منخفض مع إشعارات فورية، ومراجعة كشف الحساب شهريًا وإلغاء أي خصم متكرر مش معروف.',
+              'لو الجهاز اتصاب: افصل النت، غيّر كلمات السر من جهاز تاني، واعمل فحص كامل، واطرد كل الأجهزة المسجلة من الحساب الأساسي.'
+            ] }
+          }
+        ]
+      },
+      {
+        title: 'الويب العميق والمظلم',
+        note: 'مرحلة تعليمية عن الويب العميق والويب المظلم (الدارك ويب): الطبقات التلاتة، وإزاي Tor بيشتغل، وإيه المخاطر — من غير أسماء أسواق ولا لينكات .onion ولا أي خطوة دخول. الهدف إنك تفهم المخاطر والقانون وتحمي بياناتك، مش إنك تستخدم الشبكة.',
+        steps: [
+          {
+            title: 'الطبقات التلاتة: السطحي والعميق والمظلم',
+            desc: 'السطحي هو أي حاجة محركات البحث بتلاقيها. العميق هو كل حاجة ورا تسجيل دخول أو دفع أو رابط خاص. المظلم هو خدمات .onion اللي بتشتغل جوه شبكة Tor بس. التلاتة مش درجات جريمة — دول درجات وصول.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Tor Project — دليل المصطلحات', url: 'https://support.torproject.org/glossary/' },
+              { name: 'EFF — ٧ حاجات لازم تعرفها عن Tor', url: 'https://www.eff.org/deeplinks/2014/07/7-things-you-should-know-about-tor' },
+              { name: 'Tor Project — الموقع الرسمي', url: 'https://www.torproject.org/' }
+            ],
+            explain: { lines: [
+              '«العميق» هو الأغلب في الإنترنت: بريدك، بنكك، درايفك، ولوحة تحكم أي موقع — كله عميق، ومش سري ولا ممنوع.',
+              '«المظلم» مش مكان واحد، هو مجموعة خدمات بتشتغل جوه شبكة Tor بس وليها أدريسات .onion.',
+              'الخلط بين الاتنين بيخلي ناس تفتكر إن أي حاجة ورا تسجيل دخول بقت «دارك ويب» — وده غلط شائع.',
+              'الطبقة مش دليل على المحتوى: فيه صحافة وحقوق إنسان على Tor، وفيه جريمة على الويب السطحي كمان.'
+            ] }
+          },
+          {
+            title: 'إزاي Tor بيشتغل: Guard وMiddle وExit',
+            desc: 'المسار بيتكوّن من ٣ ريلايز، وكل ريلاي بيشيل طبقة تشفير. الـGuard يعرف إنك متصل، والـExit هو اللي بيوصّل للإنترنت المفتوح وبيشوف الترافيك لو مش مشفّر.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Tor Project — أنواع الريلايز', url: 'https://community.torproject.org/relay/types-of-relays/' },
+              { name: 'EFF — Tor وHTTPS بيحميوك من إيه', url: 'https://www.eff.org/pages/tor-and-https' },
+              { name: 'Tor: The Second-Generation Onion Router (USENIX ٢٠٠٤)', url: 'https://www.usenix.org/legacy/events/sec04/tech/full_papers/dingledine/dingledine.pdf' }
+            ],
+            explain: { lines: [
+              'الـGuard (الدخول) بيعرف إنك بتستخدم Tor، بس مش عارف إيه اللي بتبعته ولا فين رايح.',
+              'الـMiddle بيعدّي الترافيك من غير ما يعرف مين المرسل ولا مين المستقبل.',
+              'الـExit بيخرج الترافيك للإنترنت العادي — يعني هو اللي بيشوف الوجهة، ولو الموقع HTTP مش HTTPS بيشوف المحتوى كمان.',
+              'طبقات التشفير بتتشال واحدة واحدة عند كل ريلاي، فمفيش ريلاي واحد بيعرف الطرفين مع بعض.',
+              'السرعة أقل من غير Tor، وبعض المواقع بتحجب عناوين الـExit — سلوك متوقع مش عطل.'
+            ] }
+          },
+          {
+            title: 'أدريسات .onion: مش DNS عادي',
+            desc: 'الـ.onion مش دومين بيتسجل عند جهة، هو عنوان بيشتغل جوه شبكة Tor بس وبيتقري من مفتاح الخدمة نفسها.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Tor Project — نظرة عامة على Onion Services', url: 'https://community.torproject.org/onion-services/overview/' },
+              { name: 'Tor Project — الـVanity Addresses', url: 'https://community.torproject.org/onion-services/advanced/vanity-addresses/' },
+              { name: 'Tor Project — دعم الـOnion Services', url: 'https://support.torproject.org/onion-services/' }
+            ],
+            explain: { lines: [
+              'مفيش DNS بيترجم .onion — العميل بيفك العنوان من مفتاح الخدمة نفسها، وعشان كده العنوان طويل.',
+              'العنوان نفسه مش «كلمة سر» ولا كلمة مرور للخدمة، هو بصمة المفتاح العام بتاعها.',
+              'الـvanity address (عنوان بيبدأ بحروف معينة) بيتولّد بحسابات كتير، ومش دليل على إن الخدمة موثوقة أو رسمية.',
+              'لينك .onion غلط أو منتهي بيوقعك على خدمة تانية — مفيش «تصحيح تلقائي» زي الدومين العادي.'
+            ] }
+          },
+          {
+            title: 'Tails وWhonix: صفر أثر على الجهاز',
+            desc: 'أنظمة بتقلّل الأثر لأقل حد: Tails بيقوم من فلاشة وكل حاجة في الرام، وWhonix بيفصل «الجهاز اللي بتستخدمه» عن «الجهاز اللي بيطلّع الترافيك».',
+            time: 'أسبوع',
+            links: [
+              { name: 'Tails — الموقع الرسمي', url: 'https://tails.net/' },
+              { name: 'Tails — عن النظام وتحذيراته', url: 'https://tails.net/doc/about/' },
+              { name: 'Whonix — الموقع الرسمي', url: 'https://www.whonix.org/' },
+              { name: 'Whonix — التوثيق', url: 'https://www.whonix.org/wiki/Documentation' }
+            ],
+            explain: { lines: [
+              'Tails: نظام كامل من فلاشة بيشتغل من الرام، وبيتمسح لما تقفل — الأثر على الجهاز اللي شغّال عليه شبه صفر.',
+              'Tails بيوجّه كل الترافيك على Tor افتراضيًا، وفيه أدوات تشفير جاهزة.',
+              'Whonix: الـGateway بيمسك Tor، والـWorkstation منفصل عنه، فحتى لو حاجة اتسرقت في الـWorkstation مش بتشوف الـIP الحقيقي.',
+              'الاتنين مش عصا سحرية: اللي بيدخل بحساب حقيقي أو بيدفع بكارت باسمه بيسيب أثر بره النظام.',
+              'الأجهزة الافتراضية والتوقيت وبصمة المتصفح وعادات الكتابة كلها قنوات تعريف — النظام بيقلّلها مش بيلغيها.'
+            ] }
+          },
+          {
+            title: 'إيه اللي بيتباع هناك فعلًا (وصف عام)',
+            desc: 'صورة عامة من تقارير الجهات الرسمية، من غير أسماء ولا تفاصيل دخول: بيانات مسروقة، حسابات، بطاقات، مخدرات، وبرمجيات خبيثة كخدمة.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Europol — الجريمة السيبرانية', url: 'https://www.europol.europa.eu/crime-areas/cybercrime' },
+              { name: 'Europol — تقرير IOCTA', url: 'https://www.europol.europa.eu/publications-events/main-reports/iocta-report' },
+              { name: 'Interpol — الجريمة السيبرانية', url: 'https://www.interpol.int/en/Crimes/Cybercrime' },
+              { name: 'UNODC — الجريمة السيبرانية', url: 'https://www.unodc.org/unodc/en/cybercrime/' },
+              { name: 'ENISA — التهديدات', url: 'https://www.enisa.europa.eu/topics/cyber-threats' }
+            ],
+            explain: { lines: [
+              'بيانات دخول وحسابات مسروقة بتتباع في حزم، وسعرها بيعتمد على عمر البيانات ونوع الحساب.',
+              'بيانات بطاقات بتتباع مجمّعة، وسوقها بيتحرك مع كل تسريب كبير.',
+              'برمجيات خبيثة كخدمة: المهاجم بيشتري وصول جاهز أو أداة، من غير ما يعرف يبنيها بنفسه.',
+              'مخدرات ومستندات مزيفة وأسلحة — وده اللي بيخلي الجهات بتركز على الطبقة دي تحديدًا.',
+              'نسبة كبيرة من «المعروض» نصب أو بيانات قديمة معاد بيعها — السوق نفسه غير موثوق، ومفيش فيه حماية مستهلك.'
+            ] }
+          },
+          {
+            title: 'النصب اللي هناك: نفس الحكاية بثقة أكبر',
+            desc: 'نفس قواعد النصب اللي على الويب السطحي، بس من غير أي حماية: خروج احتيالي بياخد الفلوس، محافظ وهمية، ودعم فني مزيف.',
+            time: 'أسبوع',
+            links: [
+              { name: 'NCSC — إرشادات الأمان', url: 'https://www.ncsc.gov.uk/section/advice-guidance/all-topics' },
+              { name: 'Europol — الجريمة السيبرانية', url: 'https://www.europol.europa.eu/crime-areas/cybercrime' },
+              { name: 'IC3 — تقرير ٢٠٢٥ السنوي', url: 'https://www.ic3.gov/AnnualReport/Reports/2025_ic3report.pdf' }
+            ],
+            explain: { lines: [
+              'الخروج الاحتيالي (Exit scam): الخدمة تقفل فجأة وتاخد أرصدة كل اللي بيتعاملوا معاها.',
+              'محافظ وعنوانين وهمية: تحويل لعنوان مش بتاع البائع، ومفيش جهة ترجّع الفلوس.',
+              'دعم فني مزيف بيطلب منك «تحقق» أو تثبيت برنامج، والنتيجة سرقة الحساب أو الجهاز.',
+              'مفيش استرجاع ولا شكوى ولا وسيط محايد، والدفع بالعملة الرقمية بيخلي الرجوع مستحيل تقريبًا.'
+            ] }
+          },
+          {
+            title: 'القانون المصري والمخاطر القانونية والتقنية',
+            desc: 'الوصول لبيانات غيرك أو التعامل في محتوى محظور جرائم في القانون المصري، وفيه مخاطر تقنية حقيقية كمان: تصيّد وبرمجيات خبيثة واستغلال ثغرات.',
+            time: 'مستمر',
+            links: [
+              { name: 'قانون ١٧٥ لسنة ٢٠١٨ (PDF رسمي)', url: 'https://www.fra.gov.eg/wp-content/uploads/2025/01/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%B1%D9%82%D9%85-175-%D9%84%D8%B3%D9%86%D8%A9-2018-%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-2018-08-14.pdf' },
+              { name: 'نص قانون العقوبات المصري', url: 'https://alhasswalawfirm.com/law-library/law-58-1937' },
+              { name: 'UNODC — الجريمة السيبرانية', url: 'https://www.unodc.org/unodc/en/cybercrime/' }
+            ],
+            explain: { lines: [
+              'قانون مكافحة جرائم تقنية المعلومات ١٧٥ لسنة ٢٠١٨ بيعاقب على الوصول بدون وجه حق لبيانات الغير وأنظمتهم (م٢٣)، وعلى إنشاء أو إدارة موقع أو حساب لارتكاب جريمة (م٢٧).',
+              'المواد ٢٥ و٢٦ بتغطي انتهاك حرمة الحياة الخاصة ونشر الصور دون رضا، وربط معطيات شخصية بمحتوى منافٍ للآداب.',
+              'قانون العقوبات ٥٨ لسنة ١٩٣٧: المادة ٣٢٦ في الحصول على مال بالتهديد، و٣٢٧ في التهديد بإفشاء أمور خادشة للشرف.',
+              'المخاطر التقنية: أي صفحة هناك ممكن تكون تصيّد أو استغلال ثغرة، وأي ملف بيتحمّل مش مضمون.',
+              'مجرد الاستخدام مش جريمة في حد ذاته، لكن اللي بتعمله جوه الشبكة هو اللي بيحدد المسؤولية — الشرح ده للتعريف العام ومش استشارة قانونية.'
+            ] }
+          },
+          {
+            title: 'إزاي تحمي نفسك: بياناتك وحساباتك',
+            desc: 'أهم خطوة إنك تعرف بياناتك مسرّبة ولا لأ، وتقفل اللي اتكشف، وتراقب أي حاجة بتحصل باسمك.',
+            time: 'مستمر',
+            links: [
+              { name: 'Have I Been Pwned — فحص التسريبات', url: 'https://haveibeenpwned.com/' },
+              { name: 'EFF — Cover Your Tracks', url: 'https://coveryourtracks.eff.org/' },
+              { name: 'EFF — الخصوصية', url: 'https://www.eff.org/issues/privacy' },
+              { name: 'Tor Project — دليل المستخدم', url: 'https://tb-manual.torproject.org/' }
+            ],
+            explain: { lines: [
+              'افحص إيميلك في Have I Been Pwned، وشوف أي تسريب فيه كلمة سرك، وغيّرها في كل مكان استخدمتها فيه.',
+              'فعّل التحقق بخطوتين على الإيميل الأساسي والبنك الأول، لأنهما مفتاح استرجاع كل حاجة.',
+              'كلمة سر فريدة لكل موقع مع مدير كلمات سر، ومتستخدمش إيميلك الأساسي في التسجيلات الجديدة.',
+              'راقب كشف الحساب وإشعارات البنك، وأي خصم مش فاكره بيبدأ من هنا.',
+              'لو لقيت بياناتك معروضة: غيّر كلمة السر فورًا، اطرد الأجهزة المسجلة، بلّغ المنصة والبنك، وبلّغ مباحث الإنترنت لو فيه تهديد أو صور.',
+              'ولو لقيت بيانات حد تاني: متتعاملش بيها — ده جريمة في حد ذاته، والتصرف الصح إنك تبلّغ.'
+            ] }
+          }
+        ]
       }
     ],
     games: [
@@ -52954,7 +53336,733 @@ window.VOLTHUB_DATA.library = {
     }
   })();
 
+  /* ============================================================
+     الدفعة الثامنة — ٢١ ديسمبر ٢٠٢٦
+     • games          → «اعمل مود للعبة»
+     • computerbasics → «إزاي الكمبيوتر بيفهم الحروف»
+     الإضافة في آخر المجال بالكامل، فمفيش أي إزاحة لمرحلة موجودة.
+     ============================================================ */
+  (function () {
+    var gamesMod = [
+      {
+        title: 'اعمل مود للعبة',
+        note: 'من فكرة المود لحد نشره بأمان: الفرق بين مود وماب وسكين، حدود الترخيص، Fabric وForge لماينكرافت، BepInEx وMelonLoader ليونيتي، والأهم إزاي متجيبش مود يسرق حسابك.',
+        steps: [
+          {
+            title: 'مود ولا ماب ولا سكين؟',
+            desc: 'المود تعديل على لعبة موجودة — مش لعبة جديدة. الماب خريطة، والسكين شكل شخصية، والريسورس باك بيغيّر الشكل والصوت من غير كود.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Minecraft — إرشادات الاستخدام', url: 'https://www.minecraft.net/en-us/usage-guidelines' },
+              { name: 'Minecraft — صنّاع المحتوى', url: 'https://www.minecraft.net/en-us/creator' },
+              { name: 'Modrinth — التوثيق', url: 'https://docs.modrinth.com/' }
+            ],
+            explain: { lines: [
+              'المود بيغيّر سلوك: يضيف أداة، كائن، واجهة، أو قاعدة لعب. ده اللي بيحتاج كود فعلاً.',
+              'الماب والريسورس باك محتوى بيانات: ملفات وموارد، وغالبًا مش محتاجين برمجة.',
+              'السكين والكاب شكل بس — مش تعديل على اللعبة نفسها.',
+              'المود مش لعبة مستقلة: لو شلت اللعبة الأصلية المود مش بيشتغل، ومينفعش توزّعه كأنه لعبتك.'
+            ] }
+          },
+          {
+            title: 'إمتى يحق لك تعدّل؟',
+            desc: 'التعديل مش حق مطلق. كل لعبة ليها اتفاقية استخدام وشروط لصنّاع المحتوى، وفيه خط أحمر واحد: الألعاب الأونلاين التنافسية — أي مود فيها بيعتبر غش وبياخد بان.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Minecraft — EULA', url: 'https://www.minecraft.net/en-us/eula' },
+              { name: 'Minecraft — إرشادات الاستخدام', url: 'https://www.minecraft.net/en-us/usage-guidelines' },
+              { name: 'Modrinth — قواعد النشر', url: 'https://modrinth.com/legal/rules' }
+            ],
+            explain: { lines: [
+              'اقرا الـEULA وشروط صنّاع المحتوى قبل أي سطر كود: فيه ألعاب بتسمح بالمودات صريح، وفيه ألعاب بتمنعها.',
+              'الألعاب الأونلاين التنافسية ممنوعة تمامًا: أي تعديل = غش، والعقوبة بان دائم على الحساب.',
+              'متبيعش مود بيستخدم أصول اللعبة الأصلية، ومتوزّعش ملفات اللعبة نفسها.',
+              'لو اللعبة ليها سيرفرات رسمية، المود اللي بيديك ميزة على غيرك مش «تعديل» — ده غش.'
+            ] }
+          },
+          {
+            title: 'ماينكرافت جافا: Fabric وForge',
+            desc: 'فيه لودرين أساسيين: Fabric (خفيف وسريع التحديث) وForge (أقدم ومكتباته أوسع). المود بيتبني على واحد منهم، وبيتحط في مجلد mods كملف .jar.',
+            time: 'شهر',
+            links: [
+              { name: 'Fabric — الموقع الرسمي', url: 'https://fabricmc.net/' },
+              { name: 'Fabric — بنية المشروع', url: 'https://docs.fabricmc.net/develop/getting-started/project-structure' },
+              { name: 'Fabric — التثبيت', url: 'https://docs.fabricmc.net/players/installing-fabric' },
+              { name: 'MinecraftForge — التحميل', url: 'https://files.minecraftforge.net/' },
+              { name: 'Forge — Getting Started', url: 'https://docs.minecraftforge.net/en/latest/gettingstarted/' }
+            ],
+            explain: { lines: [
+              'Fabric: إعداد أسرع ودعم أسرع لنسخ اللعبة الجديدة، ومناسب لأول مود.',
+              'Forge: مكتبات أقدم وأكبر، وكتير من المودات القديمة مبنية عليه.',
+              'بنية مود Fabric: ملف وصف (fabric.mod.json) فيه الاسم والإصدار ونسخة اللعبة، وكلاس رئيسي بيسجّل الأداة، ومجلد موارد.',
+              'أول مود: أداة واحدة بتتنفّذ عند الضغط — من غير واجهة ولا كيانات. بعد ما تشتغل، وسّع.',
+              'المود بيتحمّل وقت تشغيل اللعبة، ومكانه مجلد mods جوه مجلد اللعبة.'
+            ] }
+          },
+          {
+            title: 'ألعاب يونيتي: BepInEx وMelonLoader',
+            desc: 'أغلب ألعاب يونيتي مالهاش SDK، فالتعديل بيتم بحقن كود وقت التشغيل. BepInEx وMelonLoader هما اللودرين الأشهر، وبيشتغلوا على ملفات اللعبة المُجمّعة.',
+            time: 'شهرين',
+            links: [
+              { name: 'BepInEx — التوثيق', url: 'https://docs.bepinex.dev/' },
+              { name: 'BepInEx — المستودع الرسمي', url: 'https://github.com/BepInEx/BepInEx' },
+              { name: 'MelonLoader — الويكي', url: 'https://melonwiki.xyz/' },
+              { name: 'MelonLoader — المستودع الرسمي', url: 'https://github.com/LavaGang/MelonLoader' },
+              { name: 'Unity — دليل المحرك', url: 'https://docs.unity3d.com/Manual/index.html' }
+            ],
+            explain: { lines: [
+              'BepInEx: لودر عام ليونيتي و.NET، بيحمّل إضافات (plugins) قبل ما اللعبة تبدأ.',
+              'MelonLoader: بيشتغل على نفس الفكرة، وشائع في ألعاب يونيتي الحديثة.',
+              'التعديل بيتم على دوال اللعبة (patches): بتغيّر سلوك دالة موجودة بدل ما تعيد كتابة اللعبة.',
+              'التعديل ده هش: أي تحديث للعبة ممكن يكسر المود — وده طبيعي مش خطأ في مودك.',
+              'قاعدة: متلمسش ملفات اللعبة الأصلية. خليك في مجلد الإضافات عشان تقدر ترجع بسهولة.'
+            ] }
+          },
+          {
+            title: 'الطريق الآمن: SDK رسمي',
+            desc: 'فيه ألعاب بتوفّر أدوات تعديل رسمية — زي Creation Kit لسكايريم وفولاوت. دي أسهل وأأمن طريق لأنك بتشتغل بأدوات صاحب اللعبة نفسه.',
+            time: 'شهر',
+            links: [
+              { name: 'Creation Kit — الموقع الرسمي', url: 'https://creationkit.com/' },
+              { name: 'Creation Kit — الويكي', url: 'https://ck.uesp.net/wiki/Main_Page' },
+              { name: 'Minecraft — صنّاع المحتوى', url: 'https://www.minecraft.net/en-us/creator' }
+            ],
+            explain: { lines: [
+              'Creation Kit بيطلع ملفات مود بصيغة اللعبة نفسها، من غير حقن كود ولا لودر خارجي.',
+              'المودات اللي بتطلع من SDK رسمي أقل عرضة للكسر مع التحديثات، وأسهل في النشر.',
+              'الـSDK بيوثّق الصلاحيات والقيود، فبتعرف إمتى إنت داخل حدود الترخيص.',
+              'لو اللعبة ليها أدوات رسمية، ابدأ بيها قبل ما تفكر في لودر خارجي.'
+            ] }
+          },
+          {
+            title: 'إزاي تنشر مود',
+            desc: 'النشر مش رفع ملف. لازم صفحة توضّح المود، ونسخ اللعبة المدعومة، وترخيص، وكريد لأي حد ساعدك أو استخدمت كوده.',
+            time: 'أسبوعين',
+            links: [
+              { name: 'Modrinth', url: 'https://modrinth.com/' },
+              { name: 'Modrinth — التوثيق', url: 'https://docs.modrinth.com/' },
+              { name: 'CurseForge', url: 'https://www.curseforge.com/' },
+              { name: 'CurseForge — الدعم', url: 'https://support.curseforge.com/' },
+              { name: 'SPDX — قايمة التراخيص', url: 'https://spdx.org/licenses/' },
+              { name: 'MIT License', url: 'https://opensource.org/licenses/MIT' }
+            ],
+            explain: { lines: [
+              'Modrinth وCurseForge هما الوجهتين الأساسيتين: صفحة مشروع، وصف، إصدارات، وملف لكل نسخة لعبة.',
+              'اكتب نسخ اللعبة واللودر المدعومة بوضوح — ده أول سؤال بيتسأل في التعليقات.',
+              'اختار ترخيص صريح (MIT أو Apache أو CC) — من غير ترخيص مفيش حد يعرف يقدر يستخدم كودك ولا لأ.',
+              'الكريد: أي مكتبة أو مود تاني استخدمته، اذكر صاحبه. سرقة كود مود تاني بتقفل حسابك.',
+              'اقرا قواعد المنصة قبل النشر — فيه قواعد للوصف والصور والإصدارات.'
+            ] }
+          },
+          {
+            title: 'أمان: أشهر باب لسرقة الحسابات',
+            desc: 'أهم خطوة في المرحلة. ملف .jar أو .dll مشبوه هو أشهر طريقة لسرقة حسابات وجلسات Discord ومحافظ. المود الحقيقي بيفتح ملف واحد — المود المسروق بيفتح باب.',
+            time: 'مستمر',
+            links: [
+              { name: 'VirusTotal — فحص الملفات', url: 'https://www.virustotal.com/' },
+              { name: 'دعم Minecraft — الحساب والأمان', url: 'https://help.minecraft.net/hc/en-us' },
+              { name: 'NCSC — إرشادات الأمان', url: 'https://www.ncsc.gov.uk/section/advice-guidance/all-topics' },
+              { name: 'MelonLoader — المستودع الرسمي', url: 'https://github.com/LavaGang/MelonLoader' }
+            ],
+            explain: { lines: [
+              'نزّل المودات من المصدر الرسمي بس (صفحة المشروع أو مستودع صاحبه على GitHub)، مش من لينك في فيديو أو تعليق.',
+              'افحص أي .jar أو .dll مش معروف في VirusTotal قبل ما تشغّله، ولو فيه أي تحذير سيبه.',
+              'أشهر نمط: مود بيطلب «تشغيل كـAdministrator» أو بيفك ضغط لملف exe — ده مش مود.',
+              'أي مود بياخد توكن الجلسة بيسرق الحساب من غير كلمة سر، حتى لو مشغّل تحقق بخطوتين.',
+              'فعّل التحقق بخطوتين على حساب اللعبة وعلى Discord، وامسح أي مود مش فاكر منين جبته.',
+              'قبل تحديث اللعبة: خد نسخة من مجلد المودات، وبعد التحديث راجع اللي باظ.'
+            ] }
+          }
+        ]
+      }
+    ];
+    var gm = D.fields.filter(function (x) { return x.id === 'games'; })[0];
+    if (gm && !gm.phases.some(function (p) { return p.title === 'اعمل مود للعبة'; })) {
+      stamp('games', gamesMod, gm.phases.length, 'q');
+      gm.phases = gm.phases.concat(gamesMod);
+    }
+  })();
 
+  (function () {
+    var cbEnc = [
+      {
+        title: 'إزاي الكمبيوتر بيفهم الحروف',
+        note: 'من ASCII لـUnicode وUTF-8: إزاي الحرف بيبقى رقم وبيتخزن بايتات، والفرق بين الترميز والتشفير، وليه اللينك العربي شكله كده.',
+        steps: [
+          {
+            title: 'الترميز مش تشفير',
+            desc: 'الترميز (Encoding) طريقة كتابة البيانات بصيغة تانية عشان تتنقل أو تتخزن — مفيش سر فيه ومفيش مفتاح. التشفير (Encryption) بيخفي المحتوى ومحتاج مفتاح.',
+            time: 'أسبوع',
+            links: [
+              { name: 'WHATWG — مواصفة الترميزات', url: 'https://encoding.spec.whatwg.org/' },
+              { name: 'RFC 4648 — Base16/32/64', url: 'https://www.rfc-editor.org/rfc/rfc4648' },
+              { name: 'Joel on Software — Unicode', url: 'https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/' }
+            ],
+            explain: { lines: [
+              'Base64 وUTF-8 وHex كلهم ترميز: أي حد يقدر يرجعهم للأصل في ثانية، من غير مفتاح.',
+              'التشفير الحقيقي (AES أو RSA) محتاج مفتاح، ومن غيره المحتوى مش مفهوم — حتى لو شكله بايتات عشوائية.',
+              'غلطة شائعة: «شفرت البيانات بـBase64». ده ترميز مش تشفير، وأي حد بيفكها.',
+              'القاعدة: لو مفيش مفتاح، مفيش تشفير. لو الكل يقدر يفكها، دي طريقة كتابة.'
+            ] }
+          },
+          {
+            title: 'ASCII: ١٢٨ رمز و٧ بت',
+            desc: 'ASCII جدول بـ١٢٨ رمز (٠–١٢٧) وكل رمز ٧ بت. منه ٣٢ رمز تحكم مش مطبوعة، والباقي حروف وأرقام ورموز. الحروف الكبيرة ٦٥–٩٠، والصغيرة ٩٧–١٢٢، والأرقام ٤٨–٥٧.',
+            time: 'أسبوع',
+            links: [
+              { name: 'man ascii', url: 'https://man7.org/linux/man-pages/man7/ascii.7.html' },
+              { name: 'Unicode — جداول الرموز', url: 'https://www.unicode.org/charts/' }
+            ],
+            explain: { lines: [
+              '٧ بت = ٢ أس ٧ = ١٢٨ احتمال، وده سقف ASCII.',
+              'A–Z من ٦٥ لـ٩٠، وa–z من ٩٧ لـ١٢٢، و0–9 من ٤٨ لـ٥٧.',
+              'الفرق بين A وa هو ٣٢ بالظبط — تحويل الحالة عملية طرح واحدة.',
+              'أول ٣٢ رمز تحكم: السطر الجديد ١٠، التاب ٩، وغيرها — مش مطبوعة بس ليها وظيفة.'
+            ] }
+          },
+          {
+            title: 'إزاي الحرف بيبقى رقم',
+            desc: 'الحرف في الذاكرة رقم. A = ٦٥ = 0x41 = 01000001. الملف مش بيخزن الحرف، بيخزن البايت ٤١، والبرنامج اللي بيقراه هو اللي بيرجّعه حرف.',
+            time: 'أسبوع',
+            links: [
+              { name: 'MDN — charCodeAt', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/charCodeAt' },
+              { name: 'MDN — Code point', url: 'https://developer.mozilla.org/en-US/docs/Glossary/Code_point' }
+            ],
+            explain: { lines: [
+              '"A".charCodeAt(0) بيرجع ٦٥.',
+              '٦٥ بالعشري = 0x41 بالهيكس = 01000001 بالثنائي — نفس القيمة بثلاث صيغ.',
+              'الملف بيخزن 0x41، والترميز هو اللي بيقول للبرنامج يقراه كـA.',
+              'جرّب في Console: "A".charCodeAt(0).toString(16) هيرجع "41".'
+            ] }
+          },
+          {
+            title: 'ليه ١٢٨ حرف مكانوش كفاية',
+            desc: 'ASCII أمريكي بالكامل: مالوش عربي ولا صيني ولا حروف أوروبية بعلامات (é, ü). وكل توسيع محلي عمل صفحة ترميز خاصة، فبقى نفس الرقم بيدل على حروف مختلفة حسب الصفحة.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Unicode — ما هو Unicode', url: 'https://www.unicode.org/standard/WhatIsUnicode.html' },
+              { name: 'Unicode — الموقع الرسمي', url: 'https://home.unicode.org/' }
+            ],
+            explain: { lines: [
+              'اللغات التانية محتاجة آلاف الرموز، و٧ بت مش بتكفي.',
+              'قبل Unicode كان فيه صفحات ترميز لكل منطقة (Windows-1256 للعربي مثلًا)، ونفس البايت بيدل على حرف مختلف.',
+              'النتيجة: ملف بيتبان صح على جهاز وبيطلع رموز غريبة على جهاز تاني.',
+              'الحل مكانش صفحة أكبر، الحل جدول واحد لكل رموز العالم + ترميزات متعددة له.'
+            ] }
+          },
+          {
+            title: 'Unicode وUTF-8: جدول وترميز',
+            desc: 'Unicode جدول بكل رموز العالم، وكل رمز ليه رقم (كودبوينت). UTF-8 هو طريقة تحويل الكودبوينت لبايتات. الاتنين مش نفس الحاجة.',
+            time: 'أسبوعين',
+            links: [
+              { name: 'Unicode — جدول العربي U+0600', url: 'https://www.unicode.org/charts/PDF/U0600.pdf' },
+              { name: 'Unicode — أسئلة UTF وBOM', url: 'https://www.unicode.org/faq/utf_bom.html' },
+              { name: 'WHATWG — مواصفة الترميزات', url: 'https://encoding.spec.whatwg.org/' }
+            ],
+            explain: { lines: [
+              'الكودبوينت رقم مجرد: A = U+0041، ومحمد = U+0645 U+062D U+0645 U+062F.',
+              'UTF-8 بيكتب الكودبوينت في ١ لـ٤ بايت: الإنجليزي بايت، والعربي بايتين، ورموز تانية ٣ أو ٤.',
+              'عشان كده ملف UTF-8 فيه عربي أكبر من نفس النص بالإنجليزي — كل حرف بياخد بايتين.',
+              'UTF-8 متوافق مع ASCII: أول ١٢٨ رمز ليهم نفس البايت، فالملفات القديمة فضلت مقروءة.',
+              'لو الملف اتقرا بترميز غلط، البايتات بتتفسر غلط وبيطلع mojibake — الملف سليم والقراءة هي الغلط.'
+            ] }
+          },
+          {
+            title: 'Base64: ليه بيستخدم وإزاي ترجّعه',
+            desc: 'Base64 بيحوّل أي بايتات لنص ASCII بـ٦٤ رمز عشان يعدّي في أنظمة بتكسر البايتات: إيميلات وJSON ولينكات. مش تشفير ولا سر، والحجم بيكبر حوالي ٣٣٪.',
+            time: 'أسبوع',
+            links: [
+              { name: 'RFC 4648 — Base64', url: 'https://www.rfc-editor.org/rfc/rfc4648' },
+              { name: 'MDN — Base64', url: 'https://developer.mozilla.org/en-US/docs/Glossary/Base64' },
+              { name: 'MDN — btoa', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/btoa' },
+              { name: 'MDN — atob', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/atob' }
+            ],
+            explain: { lines: [
+              '٦٤ رمز = A–Z وa–z و0–9 و+ و/، وعلامة = للحشو في الآخر.',
+              'ليه: بعض الأنظمة بتتعامل مع نص بس، والبايتات الخام بتتكسر فيها.',
+              'btoa وatob في المتصفح بيعملوا التحويل، وأداة Base64 في المنصة بتوريك النتيجة على طول.',
+              'الحجم بيكبر ٣٣٪ لأن كل ٣ بايت بيبقوا ٤ حروف — في ملف كبير ده فرق حقيقي.',
+              'أي حد يقدر يفكها في ثانية — عشان كده مش مكان أسرار.'
+            ] }
+          },
+          {
+            title: 'Hex وURL encoding',
+            desc: 'Hex صيغة كتابة البايتات برقمين لكل بايت، وURL encoding بيحوّل الحروف اللي مش مسموحة في اللينك لـ%XX. «م» في UTF-8 = D9 85، وفي اللينك بتبقى %D9%85.',
+            time: 'أسبوع',
+            links: [
+              { name: 'MDN — Percent-encoding', url: 'https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding' },
+              { name: 'MDN — encodeURIComponent', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent' },
+              { name: 'RFC 3986 — صيغة الـURI', url: 'https://www.rfc-editor.org/rfc/rfc3986' }
+            ],
+            explain: { lines: [
+              'Hex مش ترميز حروف، هو طريقة عرض: كل بايت = رقمين من 0–9 وA–F.',
+              'اللينك مسموح فيه إنجليزي وأرقام ورموز محددة؛ أي حاجة تانية بتتحوّل لـ%XX.',
+              'م = U+0645 = D9 85 في UTF-8 = %D9%85 في اللينك — نفس الحرف بثلاث صور.',
+              'عشان كده اللينك العربي طويل وشكله غريب: كل حرف عربي بيبقى ٦ حروف في اللينك.',
+              'encodeURIComponent بتعمل التحويل ده، ولازم تستخدمها لما تحط قيمة جوه لينك.'
+            ] }
+          },
+          {
+            title: 'جرّب بنفسك',
+            desc: 'أدوات المتصفح كفاية: TextEncoder بيحوّل نص لبايتات، وTextDecoder بيرجّعه نص، وأداة Base64 وأداة التشفير في المنصة بيكمّلوا الصورة.',
+            time: 'أسبوع',
+            links: [
+              { name: 'MDN — TextEncoder', url: 'https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder' },
+              { name: 'MDN — TextDecoder', url: 'https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder' },
+              { name: 'MDN — Base64', url: 'https://developer.mozilla.org/en-US/docs/Glossary/Base64' }
+            ],
+            explain: { lines: [
+              'new TextEncoder().encode("محمد") بيرجع Uint8Array فيها ٨ بايت.',
+              'new TextDecoder("utf-8").decode(bytes) بيرجّع النص، وجرّب ترميز تاني وشوف الـmojibake.',
+              'أداة Base64 في المنصة بتوريك التحويل ورجوعه، وأداة Cipher بتوريك الفرق بين الترميز والتشفير جنب بعض.',
+              'التشفير الحقيقي (AES/RSA) مكانه في مجال الأمن السيبراني مش هنا — هنا بنفهم إزاي البيانات بتتكتب، مش إزاي تتخبى.'
+            ] }
+          }
+        ]
+      }
+    ];
+    var cb = D.fields.filter(function (x) { return x.id === 'computerbasics'; })[0];
+    if (cb && !cb.phases.some(function (p) { return p.title === 'إزاي الكمبيوتر بيفهم الحروف'; })) {
+      stamp('computerbasics', cbEnc, cb.phases.length, 'q');
+      cb.phases = cb.phases.concat(cbEnc);
+    }
+  })();
+
+
+
+
+  /* ============================================================
+     مرحلة «إزاي الإنترنت مترابط ومين بيديره» — مجال الشبكات، آخر المجال
+     إضافة في الآخر (٢١ ديسمبر ٢٠٢٦) — ٦ خطوات، ٢٤ لينك
+     ============================================================ */
+  (function () {
+    var netPh = [
+      {
+        title: 'إزاي الإنترنت مترابط ومين بيديره',
+        note: 'الإنترنت مش سحابة: هو أنظمة مستقلة بتتبادل مسارات، وأسماء على جذور معروفة، وكابلات في قاع البحر. المرحلة دي بتوريك مين بيدير إيه، وإزاي تشوف ده بنفسك بأدوات على جهازك.',
+        steps: [
+          {
+            title: 'ICMP: ping و traceroute — رسالة تحكم مش بورت',
+            desc: 'ICMP بروتوكول رسايل تحكم في طبقة الشبكة (RFC 792)، مش TCP ولا UDP ومالوش بورت. ping بيبعت Echo Request ويستنى Echo Reply، و traceroute بيستغل TTL: كل راوتر بيقلله، ولما يوصل صفر بيرد Time Exceeded — فبتشوف المسار راوتر راوتر.',
+            time: 'أسبوع',
+            links: [
+              { name: 'RFC 792 — Internet Control Message Protocol', url: 'https://www.rfc-editor.org/rfc/rfc792' },
+              { name: 'Cloudflare Learning — إيه هو ICMP', url: 'https://www.cloudflare.com/learning/ddos/glossary/internet-control-message-protocol-icmp/' },
+              { name: 'Cloudflare Learning — إيه هو traceroute / MTR', url: 'https://www.cloudflare.com/learning/network-layer/what-is-traceroute/' }
+            ],
+            explain: { lines: [
+              'ping بيقيس الوصول والزمن، مش «سرعة النت»: نتيجته RTT لجهاز واحد في اللحظة دي.',
+              'traceroute بيبعت رسايل بـTTL = 1، 2، 3… وكل راوتر بيرمي Time Exceeded، فالسطور بتتراكم لحد الهدف.',
+              'لو ping فشل مش معناها الجهاز ميّت: كتير من الشبكات بتحجب ICMP عمدًا.',
+              'المسار اللي بيوصلك مش بالضرورة هو نفسه مسار الرجوع.'
+            ] }
+          },
+          {
+            title: 'إزاي شبكات العالم بتتكلم: AS و BGP',
+            desc: 'الإنترنت مش شبكة واحدة، هو آلاف الأنظمة المستقلة (AS)، كل واحد ليه رقم ASN ونطاقات IP معلنة. BGP هو اللي بيتبادل المسارات بينهم: iBGP جوه النظام، و eBGP بين الأنظمة — ومن غير BGP مفيش طريق من شبكتك لشبكة تانية.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Cloudflare Learning — إيه هو BGP', url: 'https://www.cloudflare.com/learning/security/glossary/what-is-bgp/' },
+              { name: 'RFC 4271 — Border Gateway Protocol 4', url: 'https://www.rfc-editor.org/rfc/rfc4271' },
+              { name: 'RIPE NCC — إيه هو رقم AS', url: 'https://www.ripe.net/manage-ips-and-asns/as-numbers/' },
+              { name: 'Hurricane Electric — BGP toolkit', url: 'https://bgp.he.net/' }
+            ],
+            explain: { lines: [
+              'AS = شبكة أو مجموعة شبكات تحت إدارة واحدة (شركة، جامعة، مزود خدمة) وليها رقم ASN.',
+              'BGP مش بيدوّر على «أقصر طريق»: القرار على سياسة — مين جارك، وإيه اللي مسموح تعلنه.',
+              'eBGP بين الأنظمة المستقلة، iBGP جوه النظام الواحد — نفس البروتوكول بسياقين مختلفين.',
+              'جدول مسارات الإنترنت بيتحدّث كل ثانية، ومفيش جهاز واحد شايفه كله.'
+            ] }
+          },
+          {
+            title: 'مين بيدير الأسماء: ICANN وDNS root — ومين بيدير الـIPات: RIRs',
+            desc: 'الأسماء مش ملك حد: ICANN بتنسق نظام الأسماء (DNS) وأسماء النطاقات العليا، و13 مجموعة سيرفرات جذر بتجاوب أول سؤال في أي بحث. الـIPات بتتوزع على سجلات إقليمية (RIRs): RIPE NCC لأوروبا والشرق الأوسط وآسيا الوسطى، ARIN لأمريكا الشمالية، AFRINIC لأفريقيا، APNIC لآسيا والمحيط الهادئ، LACNIC لأمريكا اللاتينية.',
+            time: 'أسبوعين',
+            links: [
+              { name: 'ICANN — الموقع الرسمي', url: 'https://www.icann.org/' },
+              { name: 'Root Servers — الـ13 جذر', url: 'https://root-servers.org/' },
+              { name: 'RFC 1034 — مبادئ DNS', url: 'https://www.rfc-editor.org/rfc/rfc1034' },
+              { name: 'RIPE NCC — أوروبا والشرق الأوسط', url: 'https://www.ripe.net/' },
+              { name: 'ARIN — أمريكا الشمالية', url: 'https://www.arin.net/' },
+              { name: 'AFRINIC — أفريقيا', url: 'https://afrinic.net/' },
+              { name: 'APNIC — آسيا والمحيط الهادئ', url: 'https://www.apnic.net/' }
+            ],
+            explain: { lines: [
+              'سيرفرات الجذر 13 «عنوان» بس، وكل عنوان وراه عشرات الأجهزة في أماكن مختلفة (anycast).',
+              'DNS بيترجم الاسم لعنوان IP، والجذور آخر محطة يعرفها الـresolver — مش بتعرف كل النطاقات.',
+              'RIRs مش بتدير الأسماء، بتدير عناوين IP وأرقام ASN وتوزعها على مزودين محليين.',
+              'مصر وأفريقيا في نطاق AFRINIC للعناوين، والشرق الأوسط في RIPE — وده اللي بيحدد مين بيديك بلوك IP.'
+            ] }
+          },
+          {
+            title: 'الـIXPs والكابلات البحرية: الإنترنت مش سحابة',
+            desc: 'الترافيك بيمشي في كابلات فيبر حقيقية: IXP مكان واحد بتتقابل فيه الشبكات وبتتبادل الترافيك مباشرة (peering) بدون مزود وسيط، وأغلب الترافيك بين القارات بيمشي في كابلات بحرية على خرائط منشورة.',
+            time: 'أسبوع',
+            links: [
+              { name: 'TeleGeography — خريطة الكابلات البحرية', url: 'https://www.submarinecablemap.com/' },
+              { name: 'TeleGeography — أبحاث الشبكات', url: 'https://www.telegeography.com/' },
+              { name: 'Internet Society — إيه هو IXP', url: 'https://www.internetsociety.org/issues/ixps/' }
+            ],
+            explain: { lines: [
+              'IXP = مبنى فيه سويتشات، بتوصل فيه الشبكات وتتبادل ترافيك محلي — أسرع وأرخص من لفّة بره البلد.',
+              'الكابل البحري بيتبني بتحالف شركات وبيتعرض للقطع (مراسي سفن، زلازل) — وده أشهر سبب لبطء دولي.',
+              'الخريطة العامة بتوريك مين بيملك إيه، وأين نقاط الهبوط على الشواطئ.',
+              'لو موقع محلي سريع وموقع أجنبي بطيء، المشكلة مش في خطك بالضرورة.'
+            ] }
+          },
+          {
+            title: 'مين بيقفل النت: قطع الكابل، حجب DNS، وإغلاق BGP',
+            desc: 'الشبكة بتتقفل بثلاث طرق موثقة: قطع فيبر (كابل بحري أو وصلة أرضية)، حجب على مستوى DNS (الاسم مش بيترجم)، أو سحب المسارات من BGP (الشبكة بقت مش موجودة في الجدول). وأشهر الأمثلة موثقة في تقارير المنظمات اللي بترصد الانقطاعات.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Internet Society — تقارير الانقطاعات', url: 'https://www.internetsociety.org/internet-shutdowns/' },
+              { name: 'Access Now — #KeepItOn', url: 'https://www.accessnow.org/keepiton/' },
+              { name: 'Cloudflare Radar — انقطاعات وترافيك لحظي', url: 'https://radar.cloudflare.com/' }
+            ],
+            explain: { lines: [
+              'قبل ما تقول «النت قاطع»: جرّب عنوان IP مباشرة (زي 8.8.8.8) — لو شغال والاسم مش شغال، المشكلة DNS.',
+              'حجب DNS بيخلي الموقع مش موجود بالاسم، لكن عنوانه IP لسه بيوصل.',
+              'سحب مسار BGP بيخلي شبكة كاملة مش موجودة من برّه، حتى لو أجهزتها شغالة جوّه.',
+              'Cloudflare Radar و Internet Society بينشروا بيانات موثقة — الأرقام من هناك، مش من الإحساس.'
+            ] }
+          },
+          {
+            title: 'إزاي تشوف ده بنفسك: traceroute و whois و bgp.he.net',
+            desc: 'أدوات مجانية على جهازك وعلى الويب: traceroute / tracert للمسار، whois لمين بيملك العنوان أو الدومين، bgp.he.net و stat.ripe.net لشوف إعلانات BGP لأي ASN، و Cloudflare Radar لصورة عامة.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Hurricane Electric — bgp.he.net', url: 'https://bgp.he.net/' },
+              { name: 'RIPE Stat — بيانات التوجيه والعناوين', url: 'https://stat.ripe.net/' },
+              { name: 'ARIN — whois', url: 'https://search.arin.net/' },
+              { name: 'Cloudflare Radar', url: 'https://radar.cloudflare.com/' }
+            ],
+            explain: { lines: [
+              'tracert على ويندوز، traceroute على لينكس وماك — نفس الفكرة.',
+              'whois بيرجّع مين مسجل عليه البلوك أو الدومين، ومتى، ومين المسؤول عنه.',
+              'bgp.he.net: اكتب اسم شركة أو ASN وشوف كل النطاقات اللي بتعلنها وجيرانها.',
+              'قارن نتيجتك من شبكة تانية — المسار بيتغيّر حسب مزودك، وده طبيعي.'
+            ] }
+          }
+        ]
+      }
+    ];
+    var nf = D.fields.filter(function (x) { return x.id === 'networks'; })[0];
+    if (nf && !nf.phases.some(function (p) { return p.title === 'إزاي الإنترنت مترابط ومين بيديره'; })) {
+      stamp('networks', netPh, nf.phases.length, 'q');
+      nf.phases = nf.phases.concat(netPh);
+    }
+  })();
+
+  /* ============================================================
+     مرحلة «أنواع الاستضافة والسيرفرات» — مجال الشبكات، آخر المجال
+     إضافة في الآخر (٢١ ديسمبر ٢٠٢٦) — ٦ خطوات، ٢٠ لينك
+     ============================================================ */
+  (function () {
+    var hostPh = [
+      {
+        title: 'أنواع الاستضافة والسيرفرات',
+        note: 'الاستضافة مش «سيرفر» وبس: اختيار نوعها بيحدد الفلوس والتحكم والسرعة. المرحلة دي بتفرّق بين الأنواع بالمصادر الرسمية، وبعدها تعرف تختار لمشروع صغير بمعايير مش بإحساس.',
+        steps: [
+          {
+            title: 'Shared وCloud وDedicated وVDS/VPS: الفرق الحقيقي',
+            desc: 'Shared استضافة مشتركة: مواقع كتير على نفس السيرفر ونفس النظام، من غير صلاحيات مدير، وأرخص حاجة — وجارك المزعج بيأثر عليك. Cloud: موارد من مجموعة أجهزة بتتوزع وتتوسّع عند الطلب وبتحاسب على الاستخدام. Dedicated: سيرفر فيزيائي كامل ليك لوحدك بكل تحكمه. VPS/VDS: شريحة افتراضية من سيرفر فيزيائي بموارد مضمونة وصلاحيات مدير كاملة.',
+            time: 'أسبوع',
+            links: [
+              { name: 'DigitalOcean — Droplets (سيرفرات افتراضية)', url: 'https://docs.digitalocean.com/products/droplets/' },
+              { name: 'DigitalOcean — أسعار وأنواع الخطط', url: 'https://www.digitalocean.com/pricing/droplets' },
+              { name: 'AWS — إيه هي الاستضافة السحابية', url: 'https://aws.amazon.com/what-is/cloud-hosting/' },
+              { name: 'AWS — مفاهيم EC2', url: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html' }
+            ],
+            explain: { lines: [
+              'الفرق الجوهري مش «سيرفر أقوى»: الفرق في مين بيدير النظام، ومين بيتشارك الموارد، وإيه اللي بتدفعه.',
+              'Shared = بتستأجر مساحة على سيرفر حد تاني. مفيش root، ومفيش تحكم في إصدارات النظام.',
+              'Cloud = موارد من مجموعة أجهزة، فلو جهاز وقع الخدمة بتكمل، والتوسّع بضغطة.',
+              'VPS = سيرفر فيزيائي متقسّم ببرنامج افتراضية؛ ليك root وموارد مضمونة، بس الهارد مش بتاعك.',
+              'Dedicated = الهارد بتاعك بالكامل، وأغلى حاجة، ومسؤولية الإدارة كلها عليك.'
+            ] }
+          },
+          {
+            title: 'VPS ولا Dedicated — وإمتى تختار إيه',
+            desc: 'VPS بيديك التحكم الكامل بتكلفة أقل، وبياخد دقايق يتعمل وبيتوسّع بسرعة. Dedicated بيديك الهارد لوحده من غير أي مشاركة، وثبات أداء أعلى تحت حمل ثقيل مستمر، ومحتاج إدارة وإصلاح قطع غيار. القاعدة: ابدأ VPS، وارقّي لـDedicated لما تبقى المشكلة في الهارد نفسه مش في الإعداد.',
+            time: 'أسبوع',
+            links: [
+              { name: 'AWS — Dedicated Hosts', url: 'https://aws.amazon.com/ec2/dedicated-hosts/' },
+              { name: 'AWS — إيه هو VPS', url: 'https://aws.amazon.com/what-is/vps/' },
+              { name: 'Vultr — Cloud Compute', url: 'https://www.vultr.com/products/cloud-compute/' },
+              { name: 'Vultr — الأسعار', url: 'https://www.vultr.com/pricing/' }
+            ],
+            explain: { lines: [
+              'VPS مناسب لمعظم المشاريع الصغيرة والمتوسطة: موقع، API، قاعدة بيانات صغيرة.',
+              'Dedicated بيفرق لما تحتاج كل الـCPU والرام باستمرار، أو تراخيص معينة، أو متطلبات امتثال.',
+              '«موارد مضمونة» في VPS مش معناها إنك لوحدك على الهارد — فيه جيران، بس بيتقسّم بحدود.',
+              'أشهر غلطة: تدفع في Dedicated وانت لسه محتاج تحسّن الكود والكاش الأول.'
+            ] }
+          },
+          {
+            title: 'لوحات التحكم: cPanel وPlesk — بيعملوا إيه فعلًا',
+            desc: 'لوحة تحكم بتجمع المهام المتكررة في واجهة: المواقع والنطاقات، قواعد البيانات، الإيميل، شهادات SSL، مهام مجدولة، نسخ احتياطي، وإحصاءات. cPanel بيشتغل على لينكس وليه WHM لإدارة السيرفر والموزعين، وPlesk بيدعم لينكس وويندوز. اللوحة مش بتحل محل إدارة النظام: التحديثات والصلاحيات والحماية مسؤوليتك أو مسؤولية مزوّدك.',
+            time: 'أسبوع',
+            links: [
+              { name: 'cPanel — التوثيق الرسمي', url: 'https://docs.cpanel.net/' },
+              { name: 'Plesk — التوثيق الرسمي', url: 'https://docs.plesk.com/' },
+              { name: 'Plesk — الموقع الرسمي', url: 'https://www.plesk.com/' }
+            ],
+            explain: { lines: [
+              'cPanel/WHM = لوحة المستخدم + لوحة المدير على لينكس.',
+              'Plesk = نفس الفكرة وبتدعم ويندوز كمان، ومفيدة لو مشروعك على IIS.',
+              'اللي بتعمله فعلًا: نطاقات، داتابيز، إيميل، SSL، Cron، باك أب، وإحصاءات — مش تحسين أداء ولا أمان عميق.',
+              'لوحة تحكم مفتوحة على الإنترنت بحساب ضعيف = أخطر من السيرفر نفسه.'
+            ] }
+          },
+          {
+            title: 'الافتراضية: KVM وVMware — والفرق بين VM وContainer',
+            desc: 'الافتراضية (Virtualization) بتقسّم سيرفر فيزيائي لأجهزة كاملة، كل واحد ليه نظامه ونواته. KVM جزء من لينكس وبيدّي افتراضية بالهارد مباشرة، وVMware vSphere حل مؤسسات لإدارة أساطيل أجهزة افتراضية. الحاويات (Containers زي Docker) مش بتعمل نظام كامل: بتشارك نواة المضيف، فبتقوم أسرع وأخف، بس العزل أضعف من VM.',
+            time: 'أسبوعين',
+            links: [
+              { name: 'KVM — الصفحة الرسمية', url: 'https://www.linux-kvm.org/page/Main_Page' },
+              { name: 'KVM — دليل الاستخدام', url: 'https://linux-kvm.org/page/HOWTO' },
+              { name: 'Docker — نظرة عامة', url: 'https://docs.docker.com/get-started/docker-overview/' },
+              { name: 'VMware — vSphere', url: 'https://www.vmware.com/products/cloud-infrastructure/vsphere' }
+            ],
+            explain: { lines: [
+              'VM = نظام كامل جوّه نظام، بيعزل العملية عن المضيف تقريبًا زي جهاز مستقل.',
+              'Container = عملية معزولة بتشارك نواة المضيف: أخف وأسرع، بس لو النواة اتخرقت الحماية أضعف.',
+              'KVM بيستخدم تعليمات المعالج (VT-x/AMD-V) في الأداء شبه المباشر.',
+              'VMware أوسع في الإدارة المؤسسية (vMotion، مجموعات، سياسات) وتراخيصها بتتحسب.',
+              'قاعدة عملية: VM لعزل كامل ونظم مختلفة، Container لنفس التطبيق على أكتر من بيئة.'
+            ] }
+          },
+          {
+            title: 'إزاي تختار استضافة لمشروع صغير فعليًا',
+            desc: 'المعايير اللي بتفرق: السعر الشهري والسنوي، الرام والـCPU وسرعة القرص، النسخ الاحتياطي (تلقائي ولا بإيدك)، الدعم (وقت الاستجابة)، مكان السيرفر بالنسبة لجمهورك، سهولة الترقية، وسياسة الإلغاء. اكتب المعايير دي في جدول قبل ما تدفع، وقارن ٣ عروض بنفس الأرقام.',
+            time: 'أسبوع',
+            links: [
+              { name: 'DigitalOcean — دروس وشروحات رسمية', url: 'https://www.digitalocean.com/community/tutorials' },
+              { name: 'DigitalOcean — تفاصيل الأسعار', url: 'https://docs.digitalocean.com/products/droplets/details/pricing/' },
+              { name: 'AWS — Elastic Load Balancing', url: 'https://aws.amazon.com/elasticloadbalancing/' }
+            ],
+            explain: { lines: [
+              'السعر مش رقم واحد: فيه رسوم نقل بيانات (bandwidth) ونسخ احتياطي وعناوين IP إضافية.',
+              'النسخ الاحتياطي لازم يكون تلقائي ومُختبر استرجاعه، مش «بنعمل نسخة كل شهر».',
+              'لو جمهورك في مصر، سيرفر في أوروبا أو الشرق الأوسط أسرع من أمريكا بفرق ملحوظ.',
+              'اختبر الترقية: هل بتقدر تزوّد الرام من غير ما تعيد تنصيب كل حاجة؟',
+              'اقرا سياسة الإلغاء والاسترجاع قبل الدفع — ده اللي بيوجع بعدين.'
+            ] }
+          },
+          {
+            title: 'المصطلحات: SFTP · SSH · WPS · Load Balancer وغيرهم',
+            desc: 'سطر لكل مصطلح هتشوفه في أي لوحة استضافة: SFTP نقل ملفات مشفّر عبر SSH · SSH دخول سطر أوامر آمن للسيرفر · WPS إعداد أمان الواي فاي (Wi-Fi Protected Setup) وسيلة ربط سريعة وبتتوقف عشان ثغراتها · Load Balancer موزّع بيقسّم الطلبات على أكتر من سيرفر · Shared Hosting استضافة مشتركة · Cloud Hosting موارد سحابية بتتوسّع عند الطلب · Dedicated Server سيرفر فيزيائي كامل ليك · cPanel لوحة تحكم لينكس · Plesk لوحة تحكم لينكس وويندوز · KVM تقنية افتراضية بالهارد.',
+            time: 'مرجع',
+            links: [
+              { name: 'OpenSSH — الموقع الرسمي', url: 'https://www.openssh.com/' },
+              { name: 'RFC 4253 — بروتوكول SSH', url: 'https://datatracker.ietf.org/doc/html/rfc4253' },
+              { name: 'WinSCP — دليل SFTP', url: 'https://winscp.net/eng/docs/introduction' },
+              { name: 'Wi-Fi Alliance — أمان شبكات الواي فاي', url: 'https://www.wi-fi.org/discover-wi-fi/security' }
+            ],
+            explain: { lines: [
+              'SFTP = نقل ملفات جوّه قناة SSH (بورت ٢٢ عادةً). مش FTP عادي — ده بيبعت كلمة السر مكشوفة.',
+              'SSH = الطريق الآمن للدخول للسيرفر: مفاتيح بدل كلمة سر، وممنوع root بالكلمة.',
+              'WPS = زرار ربط الواي فاي السريع؛ اتقفل في أغلب الراوترات لأن رمز PIN بتاعه بيتكسر.',
+              'Load Balancer = بيوزّع الطلبات على أكتر من سيرفر، وبيشيل السيرفر اللي وقع من الخدمة.',
+              'Shared / Cloud / Dedicated / cPanel / Plesk / KVM — التعريفات فوق في نفس الخطوة، والخطوات اللي قبلها بتفصّلها.'
+            ] }
+          }
+        ]
+      }
+    ];
+    var nf2 = D.fields.filter(function (x) { return x.id === 'networks'; })[0];
+    if (nf2 && !nf2.phases.some(function (p) { return p.title === 'أنواع الاستضافة والسيرفرات'; })) {
+      stamp('networks', hostPh, nf2.phases.length, 'q');
+      nf2.phases = nf2.phases.concat(hostPh);
+    }
+  })();
+
+  /* ============================================================
+     مرجع «المهمة — CMD — PowerShell — Linux» (٢١ ديسمبر ٢٠٢٦)
+     ٤٠ مهمة في جدول ٤ أعمدة جوه «مراجع سريعة» — مجموعة «طرفية»
+     ============================================================ */
+  (function () {
+    var q = window.VOLTHUB_DATA.quickRefs;
+    if (!q || !Array.isArray(q.refs)) return;
+    if (q.refs.some(function (r) { return r.id === 'shell-commands'; })) return;
+    q.refs.push({
+      id: 'shell-commands',
+      kind: 'keys',
+      title: 'المهمة — CMD — PowerShell — Linux',
+      sub: 'نفس المهمة بأمر ويندوز (CMD وPowerShell) وأمر لينكس. دوس على أي أمر ينسخه.',
+      cols: ['المهمة', 'CMD', 'PowerShell', 'Linux'],
+      rows: [
+        ['عرض محتويات المجلد', 'dir', 'Get-ChildItem', 'ls -la'],
+        ['عرض الملفات المخفية', 'dir /a', 'Get-ChildItem -Force', 'ls -la'],
+        ['تغيير المجلد', 'cd C:\\path', 'Set-Location C:\\path', 'cd /path'],
+        ['الرجوع للمجلد الأعلى', 'cd ..', 'Set-Location ..', 'cd ..'],
+        ['معرفة مكانك الحالي', 'cd', 'Get-Location', 'pwd'],
+        ['إنشاء مجلد', 'mkdir name', 'New-Item -ItemType Directory name', 'mkdir -p name'],
+        ['إنشاء ملف فاضي', 'type nul > f.txt', 'New-Item -ItemType File f.txt', 'touch f.txt'],
+        ['نسخ ملف', 'copy a.txt b.txt', 'Copy-Item a.txt b.txt', 'cp a.txt b.txt'],
+        ['نسخ مجلد بكل محتوياته', 'xcopy src dst /E /I', 'Copy-Item src dst -Recurse', 'cp -r src dst'],
+        ['نقل أو إعادة تسمية', 'move a.txt b.txt', 'Move-Item a.txt b.txt', 'mv a.txt b.txt'],
+        ['حذف ملف', 'del a.txt', 'Remove-Item a.txt', 'rm a.txt'],
+        ['حذف مجلد بكل ما فيه', 'rmdir /s /q dir', 'Remove-Item dir -Recurse -Force', 'rm -rf dir'],
+        ['عرض محتوى ملف', 'type f.txt', 'Get-Content f.txt', 'cat f.txt'],
+        ['آخر ٢٠ سطر من ملف', '—', 'Get-Content f.txt -Tail 20', 'tail -n 20 f.txt'],
+        ['البحث عن نص جوه الملفات', 'findstr /s /i "word" *.txt', 'Select-String -Pattern word -Path *.txt', 'grep -rni "word" .'],
+        ['البحث عن ملف بالاسم', 'where /r . *.txt', 'Get-ChildItem -Recurse -Filter *.txt', 'find . -name "*.txt"'],
+        ['مقارنة ملفين', 'fc a.txt b.txt', 'Compare-Object (Get-Content a.txt) (Get-Content b.txt)', 'diff a.txt b.txt'],
+        ['حجم مجلد', '—', 'Get-ChildItem -Recurse | Measure-Object -Property Length -Sum', 'du -sh dir'],
+        ['ضغط مجلد (ZIP)', 'tar -a -c -f out.zip dir', 'Compress-Archive -Path dir -DestinationPath out.zip', 'zip -r out.zip dir'],
+        ['فك الضغط', 'tar -x -f out.zip', 'Expand-Archive -Path out.zip -DestinationPath .', 'unzip out.zip'],
+        ['عنوان IP الحالي', 'ipconfig', 'Get-NetIPAddress', 'ip a'],
+        ['كل تفاصيل الشبكة', 'ipconfig /all', 'Get-NetIPConfiguration -Detailed', 'ip addr show'],
+        ['تفريغ كاش الـDNS', 'ipconfig /flushdns', 'Clear-DnsClientCache', 'resolvectl flush-caches'],
+        ['اختبار الوصول لجهاز', 'ping host', 'Test-Connection host', 'ping -c 4 host'],
+        ['تتبع مسار الاتصال', 'tracert host', 'Test-NetConnection host -TraceRoute', 'traceroute host'],
+        ['الاتصالات والپورتات المفتوحة', 'netstat -ano', 'Get-NetTCPConnection', 'ss -tunap'],
+        ['معرفة اسم الجهاز', 'hostname', '$env:COMPUTERNAME', 'hostname'],
+        ['إعداد IP ثابت', 'netsh interface ip set address name static ...', 'New-NetIPAddress -InterfaceAlias name ...', 'nmcli con mod name ipv4.addresses ...'],
+        ['فتح پورت في الفايروول', 'netsh advfirewall firewall add rule ...', 'New-NetFirewallRule -DisplayName r -Direction Inbound -LocalPort 80 -Protocol TCP -Action Allow', 'ufw allow 80/tcp'],
+        ['العمليات الشغالة', 'tasklist', 'Get-Process', 'ps aux'],
+        ['قتل عملية', 'taskkill /PID 1234 /F', 'Stop-Process -Id 1234 -Force', 'kill -9 1234'],
+        ['حالة الخدمات', 'sc query', 'Get-Service', 'systemctl status'],
+        ['تشغيل أو إيقاف خدمة', 'net start svc / net stop svc', 'Start-Service svc / Stop-Service svc', 'systemctl start svc'],
+        ['جدولة مهمة دورية', 'schtasks /create ...', 'Register-ScheduledTask ...', 'crontab -e'],
+        ['إعادة تشغيل الجهاز', 'shutdown /r /t 0', 'Restart-Computer', 'reboot'],
+        ['تشغيل أمر بصلاحيات مدير', 'Run as administrator (من القائمة)', 'Start-Process pwsh -Verb RunAs', 'sudo command'],
+        ['سياسة تنفيذ السكربتات', '—', 'Get-ExecutionPolicy / Set-ExecutionPolicy', 'chmod +x script.sh'],
+        ['صلاحيات ملف أو مجلد', 'icacls f.txt', 'Get-Acl f.txt / Set-Acl', 'chmod 644 f.txt / chown'],
+        ['إصدار النظام', 'ver', 'Get-ComputerInfo', 'uname -a'],
+        ['مساحة الأقراص', 'fsutil volume diskfree C:', 'Get-PSDrive -PSProvider FileSystem', 'df -h']
+      ]
+    });
+  })();
+
+  /* ============================================================
+     مرحلة «طرفية ويندوز: CMD وPowerShell» — مجال أساسيات الكمبيوتر، آخر المجال
+     إضافة في الآخر (٢١ ديسمبر ٢٠٢٦) — ٦ خطوات، ١٦ لينك
+     ============================================================ */
+  (function () {
+    var termPh = [
+      {
+        title: 'طرفية ويندوز: CMD وPowerShell',
+        note: 'المحتوى هنا كله متبني على لينكس، وأنت شغال على ويندوز. المرحلة دي بتعطيك نفس القدرة على جهازك: أوامر الملفات والشبكة والعمليات، وإزاي تفرّق بين CMD وPowerShell، ومشروع صغير تربط بيه كله.',
+        steps: [
+          {
+            title: 'الفرق بين CMD وPowerShell: نصوص مقابل كائنات',
+            desc: 'CMD موجه أوامر قديم بيطلّع نص، وأي معالجة بتحصل ببارامترات الأمر نفسه. PowerShell بيطلّع كائنات (Objects) ليها خصائص وأساليب، فتقدر تمرّر ناتج أمر لأمر تاني بالأنبوب | وتفلتر وتختار أعمدة. الأمر في CMD زي dir بيرجّع نص، وفي PowerShell Get-ChildItem بيرجّع ملفات كائنات فيها الاسم والحجم والتاريخ.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Microsoft Learn — مرجع أوامر ويندوز (CMD)', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands' },
+              { name: 'Microsoft Learn — توثيق PowerShell', url: 'https://learn.microsoft.com/en-us/powershell/' },
+              { name: 'Microsoft Learn — PowerShell: الكائنات', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_objects' },
+              { name: 'Microsoft Learn — ابدأ مع PowerShell 101', url: 'https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started' }
+            ],
+            explain: { lines: [
+              'CMD = نصوص: الناتج بيتطبع، ومفيش خصائص تقدر تفلترها.',
+              'PowerShell = كائنات: تقدر تعمل .Name أو .Length على الناتج، وتفلتر بـWhere-Object.',
+              'أوامر CMD بتشتغل جوه PowerShell عادي، والعكس مش صحيح.',
+              'Get-Help و Get-Command أول حاجتين تتعلمهم في PowerShell — فيهم كل حاجة.',
+              'الأنبوب | في PowerShell بيمرّر كائن كامل، مش نص، وده الفرق الجوهري.'
+            ] }
+          },
+          {
+            title: 'أوامر الملفات: من dir لـGet-ChildItem',
+            desc: 'نفس الشغل بأسماء مختلفة: dir / Get-ChildItem · cd / Set-Location · copy / Copy-Item · move / Move-Item · del / Remove-Item · type / Get-Content. الفرق الحقيقي بيبان في الحذف والنسخ: PowerShell محتاج -Recurse عشان ينزل جوّه المجلدات، و-Recurse -Force بيمسح مجلد كامل من غير سؤال — وده أخطر أمر في القايمة.',
+            time: 'أسبوع',
+            links: [
+              { name: 'ss64 — مرجع أوامر CMD', url: 'https://ss64.com/nt/' },
+              { name: 'ss64 — مرجع أوامر PowerShell', url: 'https://ss64.com/ps/' },
+              { name: 'Microsoft Learn — robocopy (نسخ متقدّم)', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy' },
+              { name: 'Microsoft Learn — Compress-Archive (ضغط)', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/compress-archive' }
+            ],
+            explain: { lines: [
+              'copy في CMD بينسخ ملف؛ xcopy أو robocopy للمجلدات والشغل الجدّي.',
+              'Remove-Item -Recurse -Force بيمسح من غير سؤال ومفيش Recycle Bin — راجع المسار مرتين.',
+              'أسماء فيها مسافات لازم تتحط في علامات تنصيص: "C:\\My Folder".',
+              'Get-Content -Tail 20 = tail في لينكس، ومفيش مقابل مباشر في CMD.',
+              'الجدول الكامل للمهام في «مراجع سريعة» ← مجموعة «طرفية».'
+            ] }
+          },
+          {
+            title: 'الشبكة: ipconfig · netstat · ping · tracert',
+            desc: 'ipconfig بيوريك العنوان والبوابة والـDNS (و /all للتفاصيل، و /flushdns لتفريغ الكاش). ping بيختبر الوصول، و tracert بيتتبع المسار، و netstat -ano بيوريك الاتصالات المفتوحة وأرقام العمليات. في PowerShell: Get-NetIPAddress و Get-NetTCPConnection و Test-NetConnection -TraceRoute.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Microsoft Learn — ipconfig', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig' },
+              { name: 'Microsoft Learn — netstat', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat' },
+              { name: 'Microsoft Learn — Get-NetTCPConnection', url: 'https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection' },
+              { name: 'Microsoft Learn — Test-NetConnection', url: 'https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection' }
+            ],
+            explain: { lines: [
+              'netstat -ano بيوصلك لعنوان الاتصال ورقم العملية (PID) اللي فاتحاه.',
+              'ping بيرد عليه ICMP — بعض الشبكات بتحجبه، فالفشل مش دليل إن الجهاز ميّت.',
+              'Test-NetConnection host -Port 443 بيختبر پورت معيّن، وده أدق من ping لخدمة ويب.',
+              'ipconfig /flushdns أول حاجة تعملها لو الدومين مش بيتفتح والإنترنت شغال.',
+              'netstat -ano | findstr :443 في CMD = Get-NetTCPConnection -LocalPort 443 في PowerShell.'
+            ] }
+          },
+          {
+            title: 'العمليات والخدمات: tasklist · taskkill · Get-Process',
+            desc: 'tasklist بيعرض العمليات وPID، و taskkill /PID 1234 /F بيقفلها بالقوة. في PowerShell: Get-Process و Stop-Process. الخدمات لوحدها: sc query في CMD، و Get-Service و Start-Service و Stop-Service في PowerShell — والخدمات بتشتغل من غير واجهة وممكن تعطّل حاجات من غير ما تلاحظ.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Microsoft Learn — tasklist', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist' },
+              { name: 'Microsoft Learn — taskkill', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill' },
+              { name: 'Microsoft Learn — Get-Process', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process' },
+              { name: 'Microsoft Learn — Get-Service', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service' }
+            ],
+            explain: { lines: [
+              'الـPID هو الرقم اللي بتربط بيه بين netstat والعمليات اللي شغالة.',
+              'taskkill /F بيقتل من غير مهلة — لو التطبيق بيحفظ بيانات، هتضيع.',
+              'Get-Process | Sort-Object CPU -Descending بيوريك أكتر العمليات استهلاكًا.',
+              'الخدمة (Service) مش برنامج بتشغله — بتقوم مع النظام وبتحتاج صلاحيات مدير لتغييرها.',
+              'قبل ما توقف خدمة، اكتب اسم الحالة الأصلية عشان ترجّعها زي ما كانت.'
+            ] }
+          },
+          {
+            title: 'الصلاحيات والتنفيذ: Run as admin و ExecutionPolicy',
+            desc: 'بعض الأوامر محتاجة صلاحيات مدير (Run as administrator)، من غيرها هتطلع Access denied أو هتشتغل نص شغل. وExecutionPolicy في PowerShell مش حماية أمنية: هي سياسة بتحكم تشغيل السكربتات (Restricted · RemoteSigned · AllSigned · Unrestricted · Bypass). أغلب مشاكل «السكربت مش بيشتغل» سببها السياسة أو إن الملف جاي من الإنترنت (Zone.Identifier).',
+            time: 'أسبوع',
+            links: [
+              { name: 'Microsoft Learn — about Execution Policies', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies' },
+              { name: 'Microsoft Learn — Start-Process (تشغيل كمدير)', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-process' },
+              { name: 'Microsoft Learn — نظرة عامة على السكربتات', url: 'https://learn.microsoft.com/en-us/powershell/scripting/overview' },
+              { name: 'PowerShell — المستودع الرسمي', url: 'https://github.com/PowerShell/PowerShell' }
+            ],
+            explain: { lines: [
+              'الصلاحية جزء من العملية نفسها: تشغيل التطبيق كمدير بيفتح عليه أبواب كتير.',
+              'ExecutionPolicy مش حماية: أي حد يقدر يعدّيها بـ-Bypass، فمتعتبرهاش جدار حماية.',
+              'RemoteSigned أشهر إعداد آمن: السكربتات المحلية بتشتغل، واللي جاي من النت لازم يكون موقّع.',
+              'ملف متحمّل من الإنترنت ممكن يكون محجوب — Unblock-File بيحل المشكلة.',
+              'متشغّلش سكربت مش فاهمه بصلاحيات مدير، حتى لو جاي من صاحبك.'
+            ] }
+          },
+          {
+            title: 'مشروع صغير: تقرير حالة الجهاز بأمر واحد',
+            desc: 'اكتب سكربت صغير بيطلّع تقرير: اسم الجهاز، إصدار النظام، مساحة الأقراص، أعلى ٥ عمليات في الرام، وحالة خدمة معيّنة — كله في ملف نصي بتاريخ اليوم. ده تمرين بيجمع كل اللي فات: ملفات، شبكة، عمليات، خدمات، وصلاحيات، ومخرجات في ملف.',
+            time: 'أسبوع',
+            links: [
+              { name: 'Microsoft Learn — مرجع أوامر ويندوز (CMD)', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands' },
+              { name: 'ss64 — مرجع أوامر PowerShell', url: 'https://ss64.com/ps/' },
+              { name: 'Microsoft Learn — PowerShell 101', url: 'https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started' },
+              { name: 'Microsoft Learn — Get-Process', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process' }
+            ],
+            explain: { lines: [
+              'ابدأ بأمر واحد بيشتغل، وبعدها ضيف سطر سطر — مش العكس.',
+              'خزّن الناتج في ملف: ... | Out-File report.txt (أو >> للإضافة).',
+              'حط التاريخ في اسم الملف عشان تقدر تقارن بين أيام.',
+              'شغّله من Task Scheduler كل يوم، وبعدها راجع إن الملف بيتكتب فعلًا.',
+              'لو الأمر محتاج صلاحيات مدير، شغّل الـTask بصلاحيات System أو Admin.'
+            ] }
+          }
+        ]
+      }
+    ];
+    var cb2 = D.fields.filter(function (x) { return x.id === 'computerbasics'; })[0];
+    if (cb2 && !cb2.phases.some(function (p) { return p.title === 'طرفية ويندوز: CMD وPowerShell'; })) {
+      stamp('computerbasics', termPh, cb2.phases.length, 'q');
+      cb2.phases = cb2.phases.concat(termPh);
+    }
+  })();
 
   /* ============================================================
      خطوة «الـAFK والشغل الوهمي» — field employee، مرحلة «الشغل» (١)
@@ -53194,4 +54302,4534 @@ window.VOLTHUB_DATA.library = {
   f.duration = '٦ مراحل · ٢٣ خطوة';
 })();
 
+/* ============================================================
+   VoltHub — إضافة ديسمبر ٢٠٢٦ (د)
+   مرحلة «استنساخ صوتك على جهازك» + أداة VoiceStudio في تاب الأدوات.
+   بتتحط في آخر مجال الذكاء الاصطناعي (ai) عشان متزحّش ترقيم BANK['ai'].stages القديم.
+   كل الحقايق من README الريبو نفسه: github.com/debpalash/VoiceStudio
+   ============================================================ */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  if (!D || !D.fields) return;
+  var F = D.fields.filter(function (f) { return f.id === 'ai'; })[0];
+  if (!F) return;
+  var TITLE = 'استنساخ صوتك على جهازك';
+  if (F.phases.some(function (p) { return p.title === TITLE; })) return;
+
+  var NOTE = 'أداة واحدة بتحوّل جهازك لاستوديو صوت: استنساخ وتصميم صوت ودبلجة وتفريغ، كله محلي من غير حساب ولا اشتراك. من «إيه هي» لحد «إيه حدودها ورخصتها».';
+  var idx = F.phases.length;
+
+  var raw = [
+
+    {
+      title: 'إيه VoiceStudio',
+      time: 'يوم',
+      desc: 'استوديو صوت بالذكاء الاصطناعي بيشتغل على جهازك انت: استنساخ صوت، تصميم صوت بالوصف، دبلجة فيديو، تفريغ، وتلاوة، بأكتر من ٦٤٦ لغة.',
+      links: [
+        { name: 'المشروع على GitHub', url: 'https://github.com/debpalash/VoiceStudio' },
+        { name: 'آخر إصدار (المثبّتات)', url: 'https://github.com/debpalash/VoiceStudio/releases/latest' },
+        { name: 'فهرس الوثائق', url: 'https://github.com/debpalash/VoiceStudio/blob/main/docs/README.md' }
+      ],
+      explain: { lines: [
+        'وصف الريبو: استوديو صوت AI على جهازك، بيستنسخ ويصمّم أصوات ويدبلج ويملي ويفرّغ ويتلو، وبيشتغل على اللابتوب والديسكتوب والسيرفرات والموبايل والتابلت.',
+        'النسخة الأساسية مجانية بالكامل وبتشتغل على عتادك من غير حساب. Pro وCloud اختياريين، ومش شرط لأي حاجة في المرحلة دي.',
+        'المحرّك الافتراضي اسمه OmniVoice (المشروع الأصلي k2-fsa/OmniVoice)، وفي عشرات المحرّكات التانية تنزّلها من Model Manager، كل واحد بأوزانه.',
+        'البرنامج بيسألك قبل ما ينزّل أي موديل، فمش هتصحى على جيجابايتات نزلت لوحدها.',
+        'ليه ده مهم في مسارك: ElevenLabs اللي فوق في المرحلة دي خدمة سحابية، بتدفع فيها شهري وملفاتك بتروح لسيرفرهم. VoiceStudio بيشتغل عندك، ملفاتك مش بتخرج من جهازك، ومفيش اشتراك. المقابل إن العتاد والوقت عليك.',
+        'الحاجة اللي بتفرّق: البرنامج أداة، مش هو اللي بيحدد الجودة. المحرّك والتسجيل المرجعي هما اللي بيحددوها.'
+      ] }
+    },
+
+    {
+      title: 'إيه اللي محتاجه: جهاز ونظام',
+      time: 'يوم',
+      desc: 'مش لازم كرت شاشة قوي عشان تشتغل، بس الكرت القوي بيفرق في السرعة. المهم: نظام مدعوم ومساحة للموديلات.',
+      links: [
+        { name: 'الأنظمة والتسطيب', url: 'https://github.com/debpalash/VoiceStudio/blob/main/docs/README.md' },
+        { name: 'الأداء حسب العتاد', url: 'https://github.com/debpalash/VoiceStudio/blob/main/docs/performance.md' }
+      ],
+      explain: { lines: [
+        'الأنظمة: ويندوز ١٠ و١١ نسخة ٦٤ بت (NVIDIA CUDA، وAMD ROCm اختياري، وCPU)، ماك 13.3 وأحدث على Apple Silicon بـ Metal، ولينكس ٦٤ بت (CUDA أو CPU أو Vulkan للمحرّكات GGUF).',
+        'الموبايل: أندرويد ١٠+ و iOS و iPadOS 17+، نسخ معاينة، وبتشتغل أوفلاين بعد ما الموديل يتنزّل.',
+        'كرت AMD على ويندوز: لسه تجريبي وعلى كروت محددة من RDNA 2 (سلسلة RX 6000 بـ gfx1030 أو gfx1031 أو gfx1032). RX 6500 XT مستثنى بالنص.',
+        'من غير كرت شاشة خالص؟ البرنامج شغال على المعالج، بس أبطأ. ده كلام الريبو نفسه مش تخمين.',
+        'الرام و VRAM: الريبو مش بينشر رقم ثابت، لأن كل محرّك وكل موديل ليه حجمه. الرقم بيتحدد على جهازك وقت ما تختار الموديل في Model Manager، فابدأ بأصغر واحد وشوف.',
+        'مساحة القرص هي اللي بتوجع: كل موديل بيتنزّل مرة ويقعد. اختار محرّك واحد واشتغل عليه بدل ما تنزّل كل حاجة.'
+      ] }
+    },
+
+    {
+      title: 'التسطيب والتشغيل',
+      time: 'يوم',
+      desc: 'أمر واحد على ماك ولينكس، وأمر واحد على ويندوز. وبعدها بتفتح Voice cloning وتشتغل.',
+      links: [
+        { name: 'سكربت التسطيب', url: 'https://voicestudio.sh/install' },
+        { name: 'المثبّتات (DMG · EXE · DEB · AppImage)', url: 'https://github.com/debpalash/VoiceStudio/releases/latest' },
+        { name: 'التسطيب بـ Docker', url: 'https://github.com/debpalash/VoiceStudio/blob/main/docs/install/docker.md' }
+      ],
+      parts: [
+        { title: 'ماك ولينكس', code: 'curl -fsSL https://voicestudio.sh/install | sh', note: 'أمر واحد في الـterminal.' },
+        { title: 'ويندوز (PowerShell)', code: 'irm https://voicestudio.sh/install.ps1 | iex', note: 'أمر واحد في PowerShell.' }
+      ],
+      explain: { lines: [
+        'مش مرتاح لأمر بينزّل ويشغّل سكربت؟ نزّل المثبّت من صفحة الإصدارات: DMG لماك، EXE لويندوز، و DEB أو AppImage أو Snap أو AUR للينكس.',
+        'فيه كمان صورة Docker: بتشغّلها على سيرفر أو جهاز تاني، وبتفتحها من المتصفح على البورت 3900 بمفتاح API بتعمله بنفسك.',
+        'لو مسطّب Snap، لازم تدّي البرنامج إذن المايك: sudo snap connect voicestudio:audio-record',
+        'أول فتح بيسألك تنزّل الموديل، وبعدها بتختار المحرّك من Model Manager.',
+        'الشغل اليومي: Voice cloning، تختار صوت أو تضيف تسجيل مرجعي، تكتب النص، وتضغط Generate.'
+      ] }
+    },
+
+    {
+      title: 'استنساخ صوتك: من تسجيل نضيف لكلام',
+      time: 'أسبوع',
+      desc: 'الاستنساخ بيحوّل تسجيل مرجعي نضيف لكلام بصوت مألوف. الجودة بتتحدد بنقاء التسجيل قبل أي إعداد تاني.',
+      links: [
+        { name: 'كتالوج المميزات والمحرّكات', url: 'https://github.com/debpalash/VoiceStudio/blob/main/docs/feature-catalog.md' },
+        { name: 'الكلام التعبيري (Expressive speech)', url: 'https://github.com/debpalash/VoiceStudio/blob/main/docs/expressive-speech.md' }
+      ],
+      explain: { lines: [
+        'الخطوات زي ما الريبو بيقول: افتح Voice cloning، اختار صوت من الموجودين أو ضيف تسجيل مرجعي نضيف، اكتب النص، واضغط Generate.',
+        '«تسجيل مرجعي نضيف» مش مصطلح فاضي: صوت واحد بس، من غير موسيقى ولا ضوضاء خلفية، من غير صدى أوضة فاضية، ومسافة ثابتة من المايك.',
+        'سجّل بصوتك انت الأول. لو هتستنسخ صوت حد تاني، لازم يكون بإذنه، والكلام ده في آخر خطوة بالتفصيل.',
+        'لو الناتج ضعيف، الترتيب الصح للإصلاح: التسجيل المرجعي الأول، بعده النص (علامات الترقيم بتفرق في الإيقاع)، وبعده المحرّك.',
+        'مش عندك تسجيل مرجعي؟ استخدم Voice design: بتوصف الصوت بالكلام وهو بيولّده، من غير أي عينة.'
+      ] }
+    },
+
+    {
+      title: 'إيه اللي بيقدر يعمله غير الاستنساخ',
+      time: 'يوم',
+      desc: 'نفس البرنامج فيه دبلجة فيديو وتفريغ وكتب صوتية وربط بـ API. كلهم محليين.',
+      links: [
+        { name: 'فهرس الوثائق', url: 'https://github.com/debpalash/VoiceStudio/blob/main/docs/README.md' },
+        { name: 'الربط بـ MCP', url: 'https://github.com/debpalash/VoiceStudio/blob/main/docs/mcp.md' }
+      ],
+      explain: { lines: [
+        'دبلجة فيديو: يترجم الفيديو ويحط الكلام متزامن مع الأصل.',
+        'تصميم صوت: توصف الصوت بالكلام فيتولّد.',
+        'إملاء وتفريغ: أداة إملاء عايمة على الشاشة، وتفريغ محلي للصوت.',
+        'تلاوة وطوابير: قصص وكتب صوتية ومهام بتشتغل في طابور.',
+        'ربط وأتمتة: API محلي و MCP ووصفات جاهزة ومجلدات مراقبة، يعني تقدر توصّله بسكربت أو بأداة تانية بدل ما تشتغل بالماوس.',
+        'موسيقى: قسم Music ثم Make Music بيولّد تراكات وأغاني محليًا عن طريق ACE Music، وله إعداد وشروط موديلات مكتوبة في وثائق الريبو.'
+      ] }
+    },
+
+    {
+      title: 'حدود النسخة المحلية',
+      time: 'يوم',
+      desc: 'المحلي مش سحابة: كل حاجة على عتادك، والسرعة والجودة بيتحكم فيهم جهازك والمحرّك اللي اخترته.',
+      links: [
+        { name: 'الأداء حسب العتاد', url: 'https://github.com/debpalash/VoiceStudio/blob/main/docs/performance.md' },
+        { name: 'تراخيص الموديلات', url: 'https://github.com/debpalash/VoiceStudio/blob/main/docs/licensing/model-inventory.md' }
+      ],
+      explain: { lines: [
+        'السرعة بتعتمد على المحرّك والعتاد، والريبو بيحيل لصفحة أداء فيها المقارنة بدل رقم واحد لكل الأجهزة. متصدّقش رقم سرعة من غير جهازك انت.',
+        'من غير GPU البرنامج شغال، بس أبطأ. حد حقيقي، مش عيب مؤقت هيتصلح لوحده.',
+        'الموديلات بتتنزّل عندك وبتاخد مساحة، وكل موديل ليه ترخيصه.',
+        'أهم سطر لأي شغل بفلوس: أوزان OmniVoice الافتراضية ترخيصها CC-BY-NC، يعني مش للاستخدام التجاري. والريبو بيقول راجع ترخيص كل موديل في Model Manager قبل شغل العملا.',
+        'Pro نسخة مدفوعة مقفولة المصدر وبتطلب حساب، وميزتها إن مستخدم واحد يشتغل على ٣ أجهزة وبيبعت المهام لكرت شاشة تاني. لو شغلك شخصي على جهازك، مش محتاجها.',
+        'Cloud لسه مش متاح، هو API مستضاف وقائمة انتظار. يعني دلوقتي كل حاجة محلية فعلًا، والـGPU عندك هو السرعة.',
+        'الجودة: كل محرّك ليه شخصيته وأخطاؤه. الناتج بيتسمع بالودان ويتظبط، مش بيتنشر على طول.'
+      ] }
+    },
+
+    {
+      title: 'الترخيص والأخلاقيات: AGPL-3.0 وإذن صاحب الصوت',
+      time: 'يوم',
+      desc: 'مجاني للاستخدام حتى التجاري، بشرط واحد مهم. وشرط تاني أهم: مفيش استنساخ صوت حد من غير إذنه.',
+      links: [
+        { name: 'رخصة AGPL-3.0', url: 'https://github.com/debpalash/VoiceStudio/blob/main/LICENSE' },
+        { name: 'ملاحظات الترخيص', url: 'https://github.com/debpalash/VoiceStudio/blob/main/LICENSE-NOTICE.md' }
+      ],
+      explain: { lines: [
+        'الريبو بيقول بالنص: AGPL-3.0 بتغطي البرنامج، بما فيها الاستخدام التجاري وفق شروطها.',
+        'AGPL-3.0 زي GPL بس بتقفل ثغرة السحابة: لو أخدت الكود وعدّلته وشغّلته كخدمة على الشبكة، اللي بيستخدموه من الشبكة ليهم حق ياخدوا الكود المعدّل. عشان كده الشركات بتتجنبها.',
+        'عمليًا: استخدام شخصي أو تعليمي من غير أي وجع. تعديل لنفسك؟ تمام. تقدمه كخدمة لناس؟ لازم تلتزم بالرخصة وتوفّر الكود.',
+        'الرخصة مش بتغطي كل حاجة: أوزان الموديلات والأصوات والمخرجات ليهم تراخيص لوحدهم، والـModel Manager بيعرض ترخيص كل موديل. وده اللي بيخلي البرنامج AGPL والأوزان الافتراضية غير تجارية في نفس الوقت.',
+        'الأخلاقيات، والسطر ده في الريبو حرفيًا: استنسخ صوت حد بإذنه بس. الإذن مش «هو مش هيعرف»، الإذن إن صاحب الصوت وافق على الاستخدام ده بالتحديد.',
+        'قبل أي شغل بفلوس أو نشر: اتفق كتابةً على النطاق (فين هيتنشر، لمدة قد إيه، وهل ينفع يتعدّل)، واحفظ الإذن. ده بيحميك انت قبل أي حد.',
+        'مفيش استنساخ لصوت مشهور «عشان ترند»، ولا صوت زميل «عشان هزار»، ولا أصوات ناس مش موجودة. المخرج اللي بيطلع من الأداة مش بيسألك، فالسؤال لازم يكون منك قبلها.'
+      ] }
+    }
+
+  ];
+
+  var steps = raw.map(function (st, si) {
+    var out = {
+      title: st.title,
+      desc: st.desc,
+      time: st.time,
+      links: st.links || [],
+      id: 'ai:' + idx + ':' + si,
+      fieldId: 'ai',
+      phaseTitle: TITLE,
+      phaseIndex: idx,
+      order: si
+    };
+    if (st.explain) out.explain = st.explain;
+    if (st.parts) out.parts = st.parts;
+    return out;
+  });
+
+  F.phases.push({ title: TITLE, note: NOTE, steps: steps });
+
+  /* --- الأداة في تاب الأدوات: نفس شكل أدوات الريبوهات المفتوحة المصدر --- */
+  if (!F.courses) F.courses = [];
+  if (!F.courses.some(function (c) { return c.url === 'https://github.com/debpalash/VoiceStudio'; })) {
+    F.courses.push({
+      name: 'VoiceStudio — استوديو صوت AI على جهازك',
+      provider: 'GitHub · debpalash',
+      url: 'https://github.com/debpalash/VoiceStudio',
+      price: 'مجاني · مفتوح المصدر',
+      cert: false,
+      note: 'استنساخ صوت من تسجيل مرجعي، وتصميم صوت بالوصف، ودبلجة فيديو، وتفريغ وكتب صوتية، بأكتر من ٦٤٦ لغة ومن غير حساب. AGPL-3.0، وأوزان الموديل الافتراضي CC-BY-NC يعني مش للاستخدام التجاري.',
+      group: 'أدوات مفتوحة المصدر'
+    });
+  }
 })();
+
+})();
+
+/* ============================================================
+   VoltHub — إضافة ديسمبر ٢٠٢٦ (هـ)
+   مرحلة «فيلم كرتوني من موبايلك» — ٤ خطوات + التجميع.
+   بتتحط في آخر مجال الذكاء الاصطناعي (ai) عشان متزحّش ترقيم BANK['ai'].stages القديم.
+   البرومبتات الأربعة نصها من عمرو نفسه، بستايل أنيميشن ثلاثي الأبعاد بدل اسم أي استوديو،
+   ومن غير أسماء براندات جوه البرومبتات — اسم الأداة مكانه الشرح.
+   الفيديو العربي اتأكدت منه بنفسي (oEmbed + صفحة الفيديو): قناة OSHA Ai.
+   ============================================================ */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  if (!D || !D.fields) return;
+  var F = D.fields.filter(function (f) { return f.id === 'ai'; })[0];
+  if (!F) return;
+  var TITLE = 'فيلم كرتوني من موبايلك';
+  if (F.phases.some(function (p) { return p.title === TITLE; })) return;
+
+  var NOTE = '٤ خطوات من الفكرة للفيلم: قصة، صور بنفس الشخصية، وصف فيديو لكل صورة، وتجميع — كله من الموبايل، والبرومبتات جاهزة للنسخ.';
+  var idx = F.phases.length;
+
+  var raw = [
+
+    {
+      title: 'القصة: ٤ مشاهد في نص واحد',
+      time: 'يوم',
+      desc: 'ابدأ بالسكربت قبل أي صورة. اطلب قصة قصيرة من ٤ مشاهد، ولكل مشهد المكان والوقت والوصف البصري والحوار. اكتب البرومبتات الأربعة كلها في نفس المحادثة: الموديل بيفضل فاكر القصة والشخصية، وده اللي بيخلي الصور ماشية على نفس الحكاية.',
+      video: { id: 'S8ZT2dtDbgY', title: 'شرح عمل فيلم كرتوني كامل بخطوات بسيطة عن طريق موقع جروك', channel: 'OSHA Ai', lang: 'ar' },
+      explain: { lines: [
+        'الترتيب هو اللي بيفرق: قصة الأول، وبعدها صور، وبعدها وصف فيديو، وبعدها مقاطع. لو بدأت بالصور، هتطلع صور حلوة مش بتعمل حكاية.',
+        'القصة القصيرة أهم من الفيلم الطويل: ٤ مشاهد بس، كل مشهد فكرته واحدة واضحة، والباقي بيتظبط في المونتاج.',
+        'اكتب كل البرومبتات في نفس المحادثة. أول برومبت بيبني القصة، والتاني والتالت والرابع بيبني عليها، فلو فتحت محادثة جديدة كل مرة هتضيع الشخصية والأسلوب.'
+      ] },
+      parts: [
+        {
+          title: 'برومبت القصة',
+          kind: 'prompt',
+          file: 'prompt-1-story.txt',
+          meta: 'PLAIN TEXT · UTF-8',
+          dir: 'rtl',
+          tags: ['جاهز للنسخ', 'القصة', '٤ مشاهد'],
+          code: 'اكتب لي سكربت لقصة قصيرة عن ولد عمره ١٠ سنين، من ٤ مشاهد: يصحى الصباح، يروح المدرسة، يرجع البيت، ينام. لكل مشهد: المكان، والوقت، ووصف بصري، والحوار.'
+        }
+      ]
+    },
+
+    {
+      title: 'الصور: نفس الولد في كل مشهد',
+      time: 'يوم',
+      desc: 'حوّل كل مشهد لبرومبت صورة مفصّل، وسوّ الصور واحدة واحدة مش كلها مرة واحدة. أهم شرط في الخطوة دي: شكل الولد وملابسه نفسهم في الأربع صور — لو اتغيروا، المشاهد هتبان زي أربع أفلام مختلفة.',
+      explain: { lines: [
+        'الستايل هنا أنيميشن ثلاثي الأبعاد: إضاءة ناعمة، ملامح كرتونية، وخلفيات فيها تفاصيل. الستايل الواحد في كل المشاهد هو اللي بيخلي الفيلم يبان فيلم واحد.',
+        'لو الموديل ساب شكل الولد اتغير في مشهد، ارفع صورة المشهد الأول مع الطلب وقوله: نفس الشخص ونفس اللبس.',
+        'صورة واحدة لكل مشهد. أربع صور مرة واحدة بتخلي الموديل يهلّي التفاصيل اللي في السكربت.'
+      ] },
+      parts: [
+        {
+          title: 'برومبت الصور',
+          kind: 'prompt',
+          file: 'prompt-2-images.txt',
+          meta: 'PLAIN TEXT · UTF-8',
+          dir: 'rtl',
+          tags: ['جاهز للنسخ', 'الصور', 'ستايل موحّد'],
+          code: 'حوّل كل مشهد إلى برومبت صورة مفصّل بستايل أنيميشن ثلاثي الأبعاد، وسوّ الصور واحدة واحدة، وخلّ شكل الولد وملابسه نفسها في كل المشاهد.'
+        }
+      ]
+    },
+
+    {
+      title: 'وصف الفيديو: ٨ ثواني لكل صورة',
+      time: 'يوم',
+      desc: 'كل صورة بتتحول لمقطع مدته ٨ ثواني، والمقطع محتاج وصف مكتوب. الوصف لازم يقول حركة الكاميرا، والإضاءة، وحركة الشخصيات، والأصوات — من غير الأربعة دول المقطع بيطلع ساكن أو عشوائي.',
+      explain: { lines: [
+        'حركة الكاميرا هي اللي بتدّي إحساس السينما: زووم بطيء، بان، أو لقطة ثابتة. اختار حركة واحدة لكل مشهد.',
+        'الإضاءة بتحدد المزاج: صبح دافي، فصل مظلل، ليل أزرق. اكتبها في الوصف بدل ما تسيبها للموديل.',
+        'الأصوات اللي في الوصف هي أصوات المشهد (خطوات، باب، عصافير) — مش الموسيقى. الموسيقى بتتحط في التجميع.'
+      ] },
+      parts: [
+        {
+          title: 'برومبت وصف الفيديو',
+          kind: 'prompt',
+          file: 'prompt-3-video-desc.txt',
+          meta: 'PLAIN TEXT · UTF-8',
+          dir: 'rtl',
+          tags: ['جاهز للنسخ', 'وصف الفيديو', '٨ ثواني'],
+          code: 'حوّل كل صورة إلى وصف فيديو مدته ٨ ثواني: حركة الكاميرا، والإضاءة، وحركة الشخصيات، والأصوات.'
+        }
+      ]
+    },
+
+    {
+      title: 'المقطع المتحرك: صورة + وصف',
+      time: 'يوم',
+      desc: 'ارفع صورة المشهد في أداة الفيديو جوه Gemini، والصق وصفه، وكرّرها لكل مشهد. صورة واحدة مع وصفها في كل مرة: الوصف اللي مكتوب لمشهد تاني بيطلع مقطع مش على الحكاية.',
+      explain: { lines: [
+        'كل مشهد بيتعمل لوحده. لو أداة الفيديو بترفض الصورة أو بتطلع مقطع غريب، قصّر الوصف: حركة كاميرا واحدة وحركة شخصية واحدة.',
+        'راجع المقطع قبل ما تكمّل: لو الولد اتغير أو الحركة بقت مش منطقية، أعد توليد نفس المشهد بدل ما تصلّحه في المونتاج.',
+        'نزّل المقاطع بأعلى دقة متاحة، عشان التجميع مش بيرجّع جودة ضاعت.'
+      ] },
+      parts: [
+        {
+          title: 'خطوات المقطع المتحرك',
+          kind: 'prompt',
+          file: 'prompt-4-clip.txt',
+          meta: 'PLAIN TEXT · UTF-8',
+          dir: 'rtl',
+          tags: ['جاهز للنسخ', 'توليد المقاطع'],
+          code: 'افتح أداة الفيديو، وارفع صورة المشهد، والصق وصفه، وكرّرها لكل مشهد.'
+        }
+      ]
+    },
+
+    {
+      title: 'التجميع والتصدير',
+      time: 'يوم',
+      desc: 'حط المقاطع بالترتيب في CapCut، وارفع الدقة، وأضف صوت وموسيقى، وصدّر بدقة 1080. الترتيب هو اللي بيعمل الحكاية: مقطع واحد في مكان غلط بيخلي القصة تتلغبط.',
+      links: [
+        { name: 'CapCut', url: 'https://www.capcut.com' }
+      ],
+      explain: { lines: [
+        'ابدأ من غير موسيقى: رتّب المقاطع واتأكد إن الحكاية مفهومة، وبعدها ضيف الصوت.',
+        'الموسيقى تحت الكلام مش فوقه. لو الحوار مش مسموع، وطّي الموسيقى مش ترفع الحوار.',
+        'التصدير 1080 أفقي للفيلم، وللموبايل والشورتس صدّر 1080 عمودي 9:16 من نفس المقاطع.'
+      ] }
+    }
+
+  ];
+
+  var steps = raw.map(function (st, si) {
+    var out = {
+      title: st.title,
+      desc: st.desc,
+      time: st.time,
+      links: st.links || [],
+      id: 'ai:' + idx + ':' + si,
+      fieldId: 'ai',
+      phaseTitle: TITLE,
+      phaseIndex: idx,
+      order: si
+    };
+    if (st.explain) out.explain = st.explain;
+    if (st.parts) out.parts = st.parts;
+    if (st.video) out.video = st.video;
+    return out;
+  });
+
+  F.phases.push({ title: TITLE, note: NOTE, steps: steps });
+})();
+
+/* ===== مراجع سريعة: بيانات الموبايل (IMEI · MEID · MAC · IP · SN · FCC · CE · SAR · VoLTE · APN · Bootloader) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var q = D.quickRefs;
+  if (!q || !q.refs || q.__phoneids) return;
+  q.__phoneids = true;
+  var ref = {
+    id: 'phone-ids',
+    kind: 'keys',
+    title: 'بيانات الموبايل',
+    sub: 'أرقام ومعرّفات وشهادات الجهاز وبيانات النظام والأمان: يعني إيه، وفين تلاقيها في إعدادات الموبايل. المسارات المكتوبة هي الشائعة في أندرويد، وفي آيفون أغلبها تحت «الإعدادات ← عام ← حول» — والأسماء بتختلف شوية من جهاز لجهاز.',
+    cols: ['الحاجة', 'يعني إيه · وفين تلاقيها'],
+    rows: [
+      ['IMEI', 'الرقم الدولي اللي بيميز الجهاز نفسه، وبيتطبع على العلبة وعلى الجهاز. فين: الإعدادات ← حول الهاتف ← الحالة، أو اتصل بـ \u2066*#06#\u2069.'],
+      ['MEID', 'معرّف بديل للجهاز بيتستخدم في شبكات CDMA، وطوله ١٤ رقم هيكس بدل ١٥ رقم في IMEI. فين: نفس صفحة معلومات الجهاز أو الحالة، وساعات بيتطبع على العلبة.'],
+      ['MAC Address', 'العنوان الفيزيائي اللي المصنع بيديه لكرت الواي فاي والبلوتوث، ومش بيتغير. فين: الإعدادات ← حول الهاتف ← الحالة ← عنوان Wi-Fi MAC، أو الشبكة والإنترنت ← واي فاي ← اضغط على الشبكة المتصلة.'],
+      ['IP Address', 'عنوان الجهاز جوه الشبكة اللي هو متوصل بيها، وبيتغير لما تتوصل بشبكة تانية. فين: الشبكة والإنترنت ← واي فاي ← الشبكة المتصلة ← تفاصيل ← عنوان IP.'],
+      ['Serial Number', 'الرقم التسلسلي اللي المصنع بيديه لكل جهاز، وبيتطلب في الضمان والصيانة. فين: الإعدادات ← حول الهاتف ← الحالة أو معلومات الجهاز، وعلى العلبة والفاتورة.'],
+      ['المعالج / SoC', 'الشريحة اللي جواها المعالج والجرافيك وبتحدد أداء الجهاز وكفاءة البطارية — Snapdragon من كوالكوم، وExynos من سامسونج، وMediaTek تايوانية، وTensor من جوجل في أجهزة Pixel. فين: الإعدادات ← حول الهاتف ← معلومات الجهاز، أو بتطبيق زي CPU-Z / Device Info.'],
+      ['FCC', 'علامة مطابقة أمريكية من لجنة الاتصالات الفيدرالية: معناها إن الجهاز مطابق لحدود الاتصالات والانبعاثات. دي شهادة للجهاز نفسه مش شهادة لأي شخص. فين: على العلبة وتحت الجهاز أو جوه درج البطارية، وفي صفحة المعلومات التنظيمية في الإعدادات.'],
+      ['CE', 'علامة مطابقة أوروبية: معناها إن الجهاز مطابق لمعايير السلامة والصحة والبيئة في الاتحاد الأوروبي، وهي كمان شهادة للجهاز. فين: على العلبة وعلى ظهر الجهاز أو جنب درج الشريحة.'],
+      ['SAR', 'معدل امتصاص الجسم لطاقة الراديو من الجهاز، وبيتقاس بوحدة وات لكل كيلو جرام، وكل بلد بيحدد حد أقصى ليه. فين: في دليل الجهاز أو على العلبة، وفي بعض الأجهزة: الإعدادات ← حول الهاتف ← المعلومات القانونية.'],
+      ['Build Number', 'رقم بناء نسخة النظام اللي على جهازك، وبيتغيّر مع كل تحديث فبيقولك إنت على أي إصدار بالظبط. فين: الإعدادات ← حول الهاتف ← معلومات البرنامج ← رقم الإصدار / Build number، وفي آيفون هو رقم البناء اللي بين قوسين جنب إصدار iOS.'],
+      ['Kernel Version', 'نسخة نواة النظام — الجزء اللي بيدير العتاد والذاكرة، ورقمها بيوريك تاريخ بناء النواة. فين: الإعدادات ← حول الهاتف ← معلومات البرنامج ← Kernel version.'],
+      ['Baseband Version', 'نسخة سوفتوير المودم اللي بيشغّل الشبكة (الاتصال والجيل الرابع والخامس)، وبتتغيّر مع تحديثات الشبكة مش مع تحديثات النظام. فين: الإعدادات ← حول الهاتف ← معلومات البرنامج ← Baseband version، واسمه في بعض الأجهزة «نسخة النطاق الأساسي».'],
+      ['إصدار الواجهة', 'نسخة الواجهة اللي الشركة بتحطها فوق أندرويد: One UI عند سامسونج، HyperOS عند شاومي (بقت بدل MIUI)، OxygenOS عند ون بلس — والرقم جنب الاسم بيقول جيل الواجهة. فين: الإعدادات ← حول الهاتف ← معلومات البرنامج ← اسم الواجهة ورقمها.'],
+      ['Demo Mode', 'وضع عرض بيخلي شكل النظام نضيف للتصوير أو للمحلات — نسخة System UI: شريط الحالة بساعة 12:00 وبطارية 100% ومن غير إشعارات؛ ونسخة Retail: الجهاز بيتقفل على تطبيقات العرض ويخفي باقي النظام. فين: الإعدادات ← خيارات المطور ← Demo mode، ووضع Retail بيتفعّل من إعدادات الجهاز أو بكود خاص بالمحلات وبيتقفل بإعادة التشغيل.'],
+      ['Bootloader', 'برنامج صغير بيشتغل قبل نظام التشغيل، وهو اللي بيقرر يفتح النظام أو الريكفري. فين: مش في الإعدادات العادية — بيظهر وقت التشغيل بمفاتيح معينة، وحالته (مقفول أو مفتوح) بتتشوف بأدوات على الكمبيوتر زي fastboot.'],
+      ['OEM Unlocking', 'المفتاح اللي بيسمح بفتح البوتلودر لتسطيب روم أو ريكفري مخصص؛ قفله تاني بيمسح بيانات الجهاز في أجهزة كتير، وعلى سامسونج فتح البوتلودر بيكسر Knox نهائي — العداد بيولّع ومش بيرجع حتى لو رجعت النظام الأصلي. فين: من خيارات المطور (الإعدادات ← حول الهاتف ← معلومات البرنامج ← اضغط رقم الإصدار 7 مرات) ← OEM unlocking.'],
+      ['Android Security Patch', 'تاريخ آخر تحديث أمان نزل لجهازك، يعني إنت متغطي من الثغرات لحد الشهر ده — ولو التاريخ قديم بأكتر من كام شهر يبقى جهازك متأخر في الأمان. فين: الإعدادات ← حول الهاتف ← معلومات البرنامج ← مستوى تصحيح أمان أندرويد، وبيقابله «تحديث نظام Google Play» في أجهزة كتير.'],
+      ['SE for Android Status', 'حالة SELinux، نظام صلاحيات جوه أندرويد بيفصل التطبيقات عن بعض ويمنع أي برنامج يوصل لبيانات غيره — Enforcing معناها شغال وبيحمي، وPermissive معناها متوقف للتشخيص بس. فين: الإعدادات ← حول الهاتف ← معلومات البرنامج ← SE for Android status، وممكن متظهرش في كل الأجهزة.'],
+      ['Security Software Version', 'نسخة برنامج الحماية المدمج في النظام (تصحيحات أمان جاية مع النظام نفسه) — بيظهر في أجهزة سامسونج بأسماء زي MDF، وفي ماركات تانية بيقابله «تحديث نظام Google Play». فين: الإعدادات ← حول الهاتف ← معلومات البرنامج ← Security software version.'],
+      ['Knox (سامسونج)', 'منصة أمان من سامسونج بتحمي النظام والبيانات وتفصل الشغل عن الشخصي، وليها عداد بيقفل شوية مميزات لو البوتلودر اتفتح أو الجهاز اتعمل له روت. فين: الإعدادات ← الأمان والخصوصية ← Knox، والنسخة في معلومات البرنامج ← Knox version — ودي حاجة سامسونج بس، مش موجودة في أي ماركة تانية.'],
+      ['3GPP / AT Commands', '3GPP هي المنظمة اللي بتكتب مواصفات شبكات الموبايل (2G/3G/4G/5G)، وAT Commands أوامر نصية بتبدأ بـ AT بتبعتها للمودم للتحكم فيه أو السؤال عن حالته (الشبكة، IMEI، APN) — والمواصفة الرسمية بتاعتها 3GPP TS 27.007. فين: في شاشات معلومات المودم/الراديو أو في معلومات النظام في بعض الأجهزة.'],
+      ['VoLTE', 'مكالمات صوتية عبر شبكة 4G بدل شبكة الجيل التاني، بجودة أعلى وبتخلي النت شغال أثناء المكالمة. فين: الشبكة والإنترنت ← شبكات الموبايل ← VoLTE أو «مكالمات 4G»، وبيظهر بس لو المشغل مفعّلها.'],
+      ['APN', 'إعدادات نقطة الوصول اللي الموبايل بيستخدمها عشان يدخل على نت المشغل، سواء الإنترنت أو MMS. فين: الشبكة والإنترنت ← شبكات الموبايل ← أسماء نقاط الوصول (APN).'],
+      ['A2DP', 'بروفايل بلوتوث لنقل الصوت الستيريو من الموبايل للسماعة أو السبيكر؛ جودة الصوت بتتأثر بالكوديك ودعم الجهازين. فين: إعدادات Bluetooth ← الجهاز المتصل ← فعّل «صوت الوسائط» (الاسم والمسار بيختلفوا حسب الجهاز).'],
+      ['AVRCP', 'بروفايل بلوتوث للتحكم في مشغّل الوسائط عن بُعد، زي تشغيل أو إيقاف أو تخطي أغنية من أزرار السماعة؛ هو مش مسؤول عن نقل الصوت نفسه. فين: أزرار التحكم على السماعة، وإصدار AVRCP ممكن تلاقيه في خيارات المطوّر على أندرويد.'],
+      ['AVC (H.264)', 'معيار ترميز فيديو، مش بروفايل بلوتوث؛ H.264 هو الاسم الشائع لـ AVC. فين: مواصفات تسجيل الفيديو/الكاميرا أو تفاصيل ملف فيديو، مش إعدادات البلوتوث عادة.'],
+      ['PBAP', 'Phone Book Access Profile: بروفايل بيسمح للجهاز المتصل، زي العربية، يوصل لجهات الاتصال وسجل المكالمات بعد الموافقة. فين: إعدادات Bluetooth ← الجهاز المتصل ← مشاركة جهات الاتصال/سجل المكالمات؛ اقفلها لو مش عايز تشاركهم.'],
+    ]
+  };
+  var at = q.refs.findIndex(function (r) { return r.id === 'boot-bios-keys'; });
+  if (at < 0) at = q.refs.length - 1;
+  q.refs.splice(at + 1, 0, ref);
+})();
+/* ============================================================
+   تبويبات اللغة — الدفعة الأولى: الإنجليزي (٢١ ديسمبر ٢٠٢٦)
+   كل محتوى التابات الجديدة هنا، ومش بيلمس أي مجال تاني.
+   الشكل: window.VOLTHUB_DATA.langTabs[fieldId] = { vocab, grammar, ... }
+   التابات بتظهر بس لو المحتوى موجود، زي باقي تابات المجال.
+   ============================================================ */
+window.VOLTHUB_DATA.langTabs = {
+ "english": {
+  "meta": {
+   "code": "en",
+   "name": "الإنجليزي",
+   "stageNote": "التابات الجديدة دي فهرس أوسع لنفس المسار: كل تاب بياخد مرحلة موجودة (قواعد، مفردات، استماع، كلام، كتابة) ويوسّعها بالتفصيل بدل ما يكررها."
+  },
+  "vocab": {
+   "note": "المفردات مش قائمة تحفظها مرة وتخلص: الكلمة بتثبت لما تشوفها في جملة وتستخدمها. ابدأ بقوائم التكرار العالي (أول ٣٠٠٠ كلمة) مش بكلمات نادرة من الأفلام، واتعلم الكلمة مع الكلمة اللي بتيجي معاها (make a mistake مش do a mistake). ١٠ كلمات جديدة في اليوم كفاية لو بتراجعهم بكروت.",
+   "sets": [
+    {
+     "id": "a1-first",
+     "level": "A1",
+     "title": "أول ١٢ كلمة تحتاجها",
+     "note": "كلمات بتتكرر في كل محادثة أول أسبوع: التعريف بالنفس، الطلب، الشكر، الاعتذار.",
+     "words": [
+      [
+       "hello",
+       "أهلاً",
+       "Hello, my name is Amr.",
+       "أهلاً، اسمي عمرو.",
+       "تعبير",
+       "هيلو"
+      ],
+      [
+       "please",
+       "من فضلك",
+       "Please open the window.",
+       "من فضلك افتح الشباك.",
+       "تعبير",
+       "بليز"
+      ],
+      [
+       "thanks",
+       "شكراً",
+       "Thanks for your help.",
+       "شكراً على مساعدتك.",
+       "تعبير",
+       "ثانكس"
+      ],
+      [
+       "sorry",
+       "آسف",
+       "Sorry, I'm late.",
+       "آسف، أنا متأخر.",
+       "صفة",
+       "سوري"
+      ],
+      [
+       "name",
+       "اسم",
+       "Her name is Sara.",
+       "اسمها سارة.",
+       "اسم",
+       "نيم"
+      ],
+      [
+       "from",
+       "من (بلد/مكان)",
+       "I'm from Egypt.",
+       "أنا من مصر.",
+       "حرف جر",
+       "فروم"
+      ],
+      [
+       "live",
+       "يعيش / يسكن",
+       "I live in Cairo.",
+       "أنا ساكن في القاهرة.",
+       "فعل",
+       "ليڤ"
+      ],
+      [
+       "work",
+       "يعمل / شغل",
+       "I work at a school.",
+       "أنا بشتغل في مدرسة.",
+       "فعل",
+       "وورك"
+      ],
+      [
+       "study",
+       "يدرس",
+       "I study English every day.",
+       "بذاكر إنجليزي كل يوم.",
+       "فعل",
+       "ستادي"
+      ],
+      [
+       "want",
+       "يريد",
+       "I want a coffee, please.",
+       "عايز قهوة، من فضلك.",
+       "فعل",
+       "وونت"
+      ],
+      [
+       "need",
+       "يحتاج",
+       "I need help.",
+       "محتاج مساعدة.",
+       "فعل",
+       "نيد"
+      ],
+      [
+       "like",
+       "يحب / يعجبه",
+       "I like this song.",
+       "بحب الأغنية دي.",
+       "فعل",
+       "لايك"
+      ]
+     ]
+    },
+    {
+     "id": "a1-numbers-time",
+     "level": "A1",
+     "title": "الأرقام والوقت والفلوس",
+     "note": "أكتر حاجة بتوقف المبتدئ في الكلام: يقول رقم أو سعر ببطء. دي كلمات بتتحفظ بالاستخدام مش بالقراءة.",
+     "words": [
+      [
+       "one / first",
+       "واحد / الأول",
+       "This is my first lesson.",
+       "ده أول درس ليا.",
+       "اسم",
+       "وَن / فيرست"
+      ],
+      [
+       "half",
+       "نصف",
+       "It's half past seven.",
+       "الساعة سبعة ونص.",
+       "اسم",
+       "هاف"
+      ],
+      [
+       "quarter",
+       "ربع",
+       "A quarter to nine.",
+       "تسعة إلا ربع.",
+       "اسم",
+       "كوارتر"
+      ],
+      [
+       "hour",
+       "ساعة (مدة)",
+       "The class is one hour.",
+       "الحصة ساعة واحدة.",
+       "اسم",
+       "آور"
+      ],
+      [
+       "minute",
+       "دقيقة",
+       "Wait a minute, please.",
+       "استنى دقيقة، من فضلك.",
+       "اسم",
+       "مينيت"
+      ],
+      [
+       "today",
+       "النهاردة",
+       "I'm busy today.",
+       "أنا مشغول النهاردة.",
+       "تعبير",
+       "توداي"
+      ],
+      [
+       "tomorrow",
+       "بكرة",
+       "See you tomorrow.",
+       "أشوفك بكرة.",
+       "تعبير",
+       "تومورو"
+      ],
+      [
+       "yesterday",
+       "امبارح",
+       "I called you yesterday.",
+       "كلمتك امبارح.",
+       "تعبير",
+       "يسترداي"
+      ],
+      [
+       "cheap",
+       "رخيص",
+       "This one is cheap.",
+       "ده رخيص.",
+       "صفة",
+       "تشيب"
+      ],
+      [
+       "expensive",
+       "غالي",
+       "That bag is expensive.",
+       "الشنطة دي غالية.",
+       "صفة",
+       "إكسبنسيڤ"
+      ],
+      [
+       "price",
+       "سعر",
+       "What's the price?",
+       "السعر كام؟",
+       "اسم",
+       "برايس"
+      ],
+      [
+       "change",
+       "فكة / باقي",
+       "Here's your change.",
+       "اتفضل الباقي.",
+       "اسم",
+       "تشينج"
+      ]
+     ]
+    },
+    {
+     "id": "a2-daily",
+     "level": "A2",
+     "title": "الحياة اليومية: بيت ومواصلات وأكل",
+     "note": "مفردات A2 بتغطي ٨٠٪ من المواقف اليومية. ركّز على الأفعال اللي بتستخدمها فعلًا (take, get, bring, borrow).",
+     "words": [
+      [
+       "borrow",
+       "يستعير",
+       "Can I borrow your pen?",
+       "ممكن أستعير قلمك؟",
+       "فعل",
+       "بورو"
+      ],
+      [
+       "lend",
+       "يُعير (يدّي حد حاجة)",
+       "Can you lend me 20 pounds?",
+       "ممكن تعيرني ٢٠ جنيه؟",
+       "فعل",
+       "لِند"
+      ],
+      [
+       "take",
+       "يأخذ / يستغرق",
+       "It takes 20 minutes by bus.",
+       "بياخد ٢٠ دقيقة بالأتوبيس.",
+       "فعل",
+       "تيك"
+      ],
+      [
+       "catch",
+       "يلحق (مواصلة)",
+       "I need to catch the 8 o'clock train.",
+       "لازم ألحق قطار الساعة ٨.",
+       "فعل",
+       "كاتش"
+      ],
+      [
+       "miss",
+       "يفوّت",
+       "I missed the bus this morning.",
+       "فوّت الأتوبيس الصبح.",
+       "فعل",
+       "ميس"
+      ],
+      [
+       "traffic",
+       "زحمة",
+       "There was heavy traffic.",
+       "كان في زحمة جامدة.",
+       "اسم",
+       "ترافيك"
+      ],
+      [
+       "neighbour",
+       "جار",
+       "My neighbour is a doctor.",
+       "جاري دكتور.",
+       "اسم",
+       "نيبور"
+      ],
+      [
+       "rent",
+       "إيجار / يستأجر",
+       "The rent is due on Sunday.",
+       "الإيجار مستحق يوم الحد.",
+       "اسم",
+       "رِنت"
+      ],
+      [
+       "repair",
+       "يصلّح",
+       "I need to repair my laptop.",
+       "محتاج أصلّح اللابتوب.",
+       "فعل",
+       "ريبير"
+      ],
+      [
+       "receipt",
+       "إيصال",
+       "Keep the receipt, please.",
+       "خد الإيصال، من فضلك.",
+       "اسم",
+       "ريسيت"
+      ],
+      [
+       "order",
+       "يطلب",
+       "I'd like to order now.",
+       "عايز أطلب دلوقتي.",
+       "فعل",
+       "أوردر"
+      ],
+      [
+       "bill",
+       "فاتورة",
+       "Could we have the bill?",
+       "ممكن الفاتورة؟",
+       "اسم",
+       "بيل"
+      ]
+     ]
+    },
+    {
+     "id": "b1-work",
+     "level": "B1",
+     "title": "الشغل والدراسة",
+     "note": "دي الكلمات اللي بتخليك تشارك في اجتماع أو تكتب إيميل شغل من غير ما تبان مترجم حرفيًا.",
+     "words": [
+      [
+       "deadline",
+       "آخر ميعاد",
+       "The deadline is next Thursday.",
+       "آخر ميعاد الخميس الجاي.",
+       "اسم",
+       "ديدلاين"
+      ],
+      [
+       "schedule",
+       "جدول مواعيد",
+       "Let's check the schedule.",
+       "خلينا نشوف الجدول.",
+       "اسم",
+       "سكيدجول"
+      ],
+      [
+       "apply",
+       "يقدّم (على وظيفة/منحة)",
+       "I applied for a scholarship.",
+       "قدّمت على منحة.",
+       "فعل",
+       "أپلاي"
+      ],
+      [
+       "interview",
+       "مقابلة",
+       "My interview is on Monday.",
+       "مقابلتي يوم الاتنين.",
+       "اسم",
+       "إنترڤيو"
+      ],
+      [
+       "experience",
+       "خبرة",
+       "Do you have any experience?",
+       "عندك أي خبرة؟",
+       "اسم",
+       "إكسبيرينس"
+      ],
+      [
+       "responsible for",
+       "مسؤول عن",
+       "I'm responsible for the reports.",
+       "أنا مسؤول عن التقارير.",
+       "تعبير",
+       "ريسپونسيبل فور"
+      ],
+      [
+       "improve",
+       "يحسّن",
+       "I want to improve my writing.",
+       "عايز أحسّن كتابتي.",
+       "فعل",
+       "إمپروڤ"
+      ],
+      [
+       "achieve",
+       "يحقق",
+       "We achieved our target.",
+       "حققنا هدفنا.",
+       "فعل",
+       "أتشيڤ"
+      ],
+      [
+       "research",
+       "بحث",
+       "I'm doing research on AI.",
+       "بعمل بحث عن الذكاء الاصطناعي.",
+       "اسم",
+       "ريسيرتش"
+      ],
+      [
+       "present",
+       "يقدّم / يعرض",
+       "She presented her idea.",
+       "هي عرضت فكرتها.",
+       "فعل",
+       "بريزنت"
+      ],
+      [
+       "colleague",
+       "زميل شغل",
+       "My colleague helped me.",
+       "زميلي في الشغل ساعدني.",
+       "اسم",
+       "كوليج"
+      ],
+      [
+       "feedback",
+       "ملاحظات/تقييم",
+       "Thanks for the feedback.",
+       "شكراً على الملاحظات.",
+       "اسم",
+       "فيدباك"
+      ]
+     ]
+    },
+    {
+     "id": "b2-opinion",
+     "level": "B2",
+     "title": "الرأي والنقاش",
+     "note": "الفرق بين B1 وB2 إنك تعبّر عن رأي وتدعمه بدليل، مش بس تقول I think. دي الكلمات اللي بتعمل ده.",
+     "words": [
+      [
+       "argue",
+       "يجادل / يرى أن",
+       "Some people argue that exams are unfair.",
+       "فيه ناس بترى إن الامتحانات مش عادلة.",
+       "فعل",
+       "أرجيو"
+      ],
+      [
+       "evidence",
+       "دليل",
+       "There is little evidence for that.",
+       "فيه دليل ضعيف على كده.",
+       "اسم",
+       "إڤيدنس"
+      ],
+      [
+       "significant",
+       "مهم/كبير الأثر",
+       "There was a significant change.",
+       "كان فيه تغيير مهم.",
+       "صفة",
+       "سيجنيفيكانت"
+      ],
+      [
+       "tend to",
+       "يميل إلى",
+       "Young people tend to use phones more.",
+       "الشباب بيميلوا لاستخدام الموبايل أكتر.",
+       "تعبير",
+       "تِند تو"
+      ],
+      [
+       "on the other hand",
+       "من ناحية تانية",
+       "On the other hand, it costs money.",
+       "من ناحية تانية، بيكلف فلوس.",
+       "تعبير",
+       "أون ذي أذر هاند"
+      ],
+      [
+       "although",
+       "رغم أن",
+       "Although it's hard, it's useful.",
+       "رغم إنه صعب، هو مفيد.",
+       "حرف ربط",
+       "أولذو"
+      ],
+      [
+       "advantage",
+       "ميزة",
+       "One advantage is the low price.",
+       "ميزة من الميزات هي السعر القليل.",
+       "اسم",
+       "أدڤانتج"
+      ],
+      [
+       "drawback",
+       "عيب",
+       "The main drawback is the time.",
+       "العيب الأساسي هو الوقت.",
+       "اسم",
+       "دروباك"
+      ],
+      [
+       "assume",
+       "يفترض",
+       "Don't assume everyone agrees.",
+       "متفرضش إن الكل موافق.",
+       "فعل",
+       "أسيوم"
+      ],
+      [
+       "convince",
+       "يقنع",
+       "He convinced me to try it.",
+       "أقنعني أجربه.",
+       "فعل",
+       "كونڤينس"
+      ],
+      [
+       "compare",
+       "يقارن",
+       "Compare the two options first.",
+       "قارن الاختيارين الأول.",
+       "فعل",
+       "كومپير"
+      ],
+      [
+       "conclusion",
+       "استنتاج",
+       "In conclusion, the benefits are bigger.",
+       "في الختام، الفوايد أكبر.",
+       "اسم",
+       "كونكلوجن"
+      ]
+     ]
+    },
+    {
+     "id": "c1-academic",
+     "level": "C1",
+     "title": "لغة أكاديمية ومهنية",
+     "note": "C1 مش كلمات أصعب، هي كلمات بتقول فكرة في كلمة واحدة بدقة (mitigate بدل make less). استخدمها في الكتابة الرسمية مش في الشات.",
+     "words": [
+      [
+       "mitigate",
+       "يخفف (أثر سلبي)",
+       "The app helps mitigate the problem.",
+       "التطبيق بيساعد يخفف المشكلة.",
+       "فعل",
+       "ميتيجيت"
+      ],
+      [
+       "substantial",
+       "كبير/جوهري",
+       "There is substantial evidence.",
+       "فيه أدلة كبيرة.",
+       "صفة",
+       "سابستانشال"
+      ],
+      [
+       "constraint",
+       "قيد",
+       "Time is the main constraint.",
+       "الوقت هو القيد الأساسي.",
+       "اسم",
+       "كونستراينت"
+      ],
+      [
+       "implement",
+       "ينفّذ",
+       "We implemented the plan in May.",
+       "نفّذنا الخطة في مايو.",
+       "فعل",
+       "إمپلمنت"
+      ],
+      [
+       "facilitate",
+       "يسهّل",
+       "The tool facilitates teamwork.",
+       "الأداة بتسهّل الشغل الجماعي.",
+       "فعل",
+       "فاسيليتيت"
+      ],
+      [
+       "underlying",
+       "كامن/أساسي",
+       "The underlying cause is cost.",
+       "السبب الكامن هو التكلفة.",
+       "صفة",
+       "أندرلايينج"
+      ],
+      [
+       "considerable",
+       "معتبر",
+       "It took considerable effort.",
+       "خد مجهود معتبر.",
+       "صفة",
+       "كونسيدرابل"
+      ],
+      [
+       "framework",
+       "إطار عمل",
+       "We need a clear framework.",
+       "محتاجين إطار عمل واضح.",
+       "اسم",
+       "فريموورك"
+      ],
+      [
+       "allocate",
+       "يخصّص",
+       "Allocate more time to practice.",
+       "خصّص وقت أكتر للتمرين.",
+       "فعل",
+       "ألوكيت"
+      ],
+      [
+       "derive",
+       "يستمد/يستنتج",
+       "The results derive from the data.",
+       "النتايج مستمدة من البيانات.",
+       "فعل",
+       "ديرايف"
+      ],
+      [
+       "coherent",
+       "متماسك",
+       "Write a coherent paragraph.",
+       "اكتب فقرة متماسكة.",
+       "صفة",
+       "كوهيرنت"
+      ],
+      [
+       "implication",
+       "تأثير/تبعة",
+       "Consider the implications first.",
+       "فكّر في التبعات الأول.",
+       "اسم",
+       "إمپليكيشِن"
+      ]
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "title": "التعريف بنفسك",
+     "level": "A1",
+     "items": [
+      [
+       "My name is Amr, and I'm from Egypt.",
+       "اسمي عمرو، وأنا من مصر.",
+       "أول لقاء"
+      ],
+      [
+       "I'm 18 years old.",
+       "عندي ١٨ سنة.",
+       "لما يسألوك عن سنك"
+      ],
+      [
+       "I'm a student. I study computer science.",
+       "أنا طالب. بدرس علوم حاسب.",
+       "تعريف بالشغل/الدراسة"
+      ],
+      [
+       "I've been learning English for two years.",
+       "بتعلم إنجليزي من سنتين.",
+       "لما يسألوك عن الإنجليزي"
+      ],
+      [
+       "Nice to meet you. / Nice to meet you too.",
+       "تشرفت بمعرفتك. / وأنا كمان.",
+       "بعد التعريف"
+      ],
+      [
+       "How do you say ... in English?",
+       "تقول ... بالإنجليزي إزاي؟",
+       "لما تنسى كلمة"
+      ],
+      [
+       "Could you say that again, please?",
+       "ممكن تقولها تاني، من فضلك؟",
+       "لما متفهمش"
+      ],
+      [
+       "Sorry, I didn't catch that.",
+       "معلش، مسمعتهاش.",
+       "لما تفوتك كلمة"
+      ]
+     ]
+    },
+    {
+     "title": "الطلب بلطف (مش أوامر)",
+     "level": "A2",
+     "items": [
+      [
+       "Could I have a glass of water, please?",
+       "ممكن كوباية مياه، من فضلك؟",
+       "مطعم/كافيه"
+      ],
+      [
+       "Would you mind opening the window?",
+       "تزعجك تفتح الشباك؟",
+       "طلب من حد"
+      ],
+      [
+       "Can you help me with this, please?",
+       "ممكن تساعدني في ده، من فضلك؟",
+       "طلب مساعدة"
+      ],
+      [
+       "Do you know where the station is?",
+       "تعرف المحطة فين؟",
+       "سؤال عن مكان"
+      ],
+      [
+       "I'd like to book a table for two.",
+       "عايز أحجز ترابيزة لاتنين.",
+       "مطعم"
+      ],
+      [
+       "Is it possible to pay by card?",
+       "ممكن أدفع بالكارت؟",
+       "دفع"
+      ],
+      [
+       "I'm looking for a pharmacy.",
+       "بدوّر على صيدلية.",
+       "لما تتوه"
+      ],
+      [
+       "Excuse me, could you speak more slowly?",
+       "لو سمحت، ممكن تتكلم أبطأ؟",
+       "لما السرعة تبقى صعبة"
+      ]
+     ]
+    },
+    {
+     "title": "في المطار والمسافات",
+     "level": "A2",
+     "items": [
+      [
+       "I'd like to check in, please.",
+       "عايز أعمل تشيك إن، من فضلك.",
+       "شباك الشركة"
+      ],
+      [
+       "Just one carry-on bag.",
+       "شنطة يد واحدة بس.",
+       "سؤال الأمتعة"
+      ],
+      [
+       "Is the flight delayed?",
+       "الطيارة متأخرة؟",
+       "تأخير"
+      ],
+      [
+       "Which gate is it?",
+       "البوابة رقم كام؟",
+       "بعد التشيك إن"
+      ],
+      [
+       "I have a connecting flight to Cairo.",
+       "عندي رحلة ترانزيت للقاهرة.",
+       "ترانزيت"
+      ],
+      [
+       "My luggage hasn't arrived.",
+       "شنطتي مجتش.",
+       "الاستلام"
+      ],
+      [
+       "Where can I get a taxi?",
+       "أجيب تاكسي منين؟",
+       "بره المطار"
+      ],
+      [
+       "How long does it take to get to the centre?",
+       "بياخد قد إيه للوصول للنص؟",
+       "سؤال عن المسافة"
+      ]
+     ]
+    },
+    {
+     "title": "في المطعم والكافيه",
+     "level": "A2",
+     "items": [
+      [
+       "A table for two, please.",
+       "ترابيزة لاتنين، من فضلك.",
+       "الدخول"
+      ],
+      [
+       "What do you recommend?",
+       "ترشح إيه؟",
+       "اختيار الأكل"
+      ],
+      [
+       "I'm allergic to nuts.",
+       "عندي حساسية من المكسرات.",
+       "حساسية"
+      ],
+      [
+       "Could I have this without onions?",
+       "ممكن ده من غير بصل؟",
+       "تعديل الطلب"
+      ],
+      [
+       "Could we have the bill, please?",
+       "ممكن الفاتورة، من فضلك؟",
+       "الدفع"
+      ],
+      [
+       "Can I pay by card?",
+       "أقدر أدفع بالكارت؟",
+       "الدفع"
+      ],
+      [
+       "This isn't what I ordered.",
+       "ده مش اللي طلبته.",
+       "مشكلة في الطلب"
+      ],
+      [
+       "It was delicious, thank you.",
+       "كان لذيذ، شكراً.",
+       "بعد الأكل"
+      ]
+     ]
+    },
+    {
+     "title": "عند الدكتور والصيدلية",
+     "level": "B1",
+     "items": [
+      [
+       "I'd like to make an appointment.",
+       "عايز أحجز ميعاد.",
+       "حجز"
+      ],
+      [
+       "I have a sore throat and a headache.",
+       "عندي التهاب في الزور وصداع.",
+       "وصف الأعراض"
+      ],
+      [
+       "It started three days ago.",
+       "بدأ من تلات أيام.",
+       "مدة الأعراض"
+      ],
+      [
+       "I'm allergic to penicillin.",
+       "عندي حساسية من البنسلين.",
+       "مهم جداً"
+      ],
+      [
+       "Do I need a prescription for this?",
+       "محتاج روشتة للحاجة دي؟",
+       "صيدلية"
+      ],
+      [
+       "How often should I take it?",
+       "آخده كل قد إيه؟",
+       "تعليمات الدوا"
+      ],
+      [
+       "Are there any side effects?",
+       "فيه أي أعراض جانبية؟",
+       "سؤال مهم"
+      ],
+      [
+       "Thank you, doctor. That's very helpful.",
+       "شكراً يا دكتور. ده مفيد جداً.",
+       "نهاية الزيارة"
+      ]
+     ]
+    },
+    {
+     "title": "مقابلة عمل",
+     "level": "B1",
+     "items": [
+      [
+       "Thanks for having me.",
+       "شكراً على استضافتكم ليا.",
+       "البداية"
+      ],
+      [
+       "I have two years of experience in ...",
+       "عندي سنتين خبرة في ...",
+       "الخبرة"
+      ],
+      [
+       "I'm good at working under pressure.",
+       "أنا كويس في الشغل تحت ضغط.",
+       "نقطة قوة"
+      ],
+      [
+       "Could you tell me more about the role?",
+       "ممكن تقوللي أكتر عن الوظيفة؟",
+       "أسئلة"
+      ],
+      [
+       "My weakness is that I take on too much.",
+       "ضعفي إني بحمّل نفسي أكتر من اللازم.",
+       "سؤال نقطة الضعف"
+      ],
+      [
+       "I'd like to grow in a team like this.",
+       "عايز أتطور في فريق زي ده.",
+       "الدافع"
+      ],
+      [
+       "When can I expect to hear back?",
+       "أستنى رد امتى؟",
+       "الختام"
+      ],
+      [
+       "Thank you for your time.",
+       "شكراً على وقتكم.",
+       "الختام"
+      ]
+     ]
+    },
+    {
+     "title": "الاعتذار والشكر والمجاملة",
+     "level": "A2",
+     "items": [
+      [
+       "I'm really sorry about that.",
+       "أنا آسف جداً على ده.",
+       "اعتذار"
+      ],
+      [
+       "It won't happen again.",
+       "مش هتحصل تاني.",
+       "اعتذار"
+      ],
+      [
+       "No worries at all.",
+       "ولا يهمك خالص.",
+       "رد على اعتذار"
+      ],
+      [
+       "Thanks a lot, I really appreciate it.",
+       "شكراً جداً، أنا مقدّر ده.",
+       "شكر"
+      ],
+      [
+       "You're welcome. / Don't mention it.",
+       "العفو. / ولا يهمك.",
+       "رد على شكر"
+      ],
+      [
+       "That's a great idea.",
+       "دي فكرة عظيمة.",
+       "مجاملة"
+      ],
+      [
+       "Well done, that was really good.",
+       "برافو، ده كان كويس جداً.",
+       "تشجيع"
+      ],
+      [
+       "Congratulations on your result!",
+       "مبروك على نتيجتك!",
+       "تهنئة"
+      ]
+     ]
+    },
+    {
+     "title": "Small talk (الكلام القصير اللي بيفتح العلاقات)",
+     "level": "B1",
+     "items": [
+      [
+       "How's it going?",
+       "إيه الأخبار؟",
+       "تحية غير رسمية"
+      ],
+      [
+       "Not bad, thanks. How about you?",
+       "مش وحش، شكراً. وانت؟",
+       "رد"
+      ],
+      [
+       "Lovely weather today, isn't it?",
+       "الجو جميل النهاردة، مش كده؟",
+       "كلام عن الجو"
+      ],
+      [
+       "Have you been here before?",
+       "زرت المكان ده قبل كده؟",
+       "موقف جديد"
+      ],
+      [
+       "What do you do?",
+       "بتشتغل إيه؟",
+       "سؤال عن الشغل"
+      ],
+      [
+       "How was your weekend?",
+       "الويك إند كان عامل إيه؟",
+       "بعد الويك إند"
+      ],
+      [
+       "I'm into football and coding.",
+       "أنا مهتم بالكورة والبرمجة.",
+       "الهوايات"
+      ],
+      [
+       "Anyway, it was nice talking to you.",
+       "على العموم، كان كلام لطيف معاك.",
+       "إنهاء المحادثة"
+      ]
+     ]
+    }
+   ]
+  },
+  "grammar": {
+   "note": "الترتيب هنا بالمستوى مش بالصفحة: اتعلم القاعدة، اعمل ١٠ تمارين عليها، واستخدمها في كلام مكتوب أو مسجّل في نفس الأسبوع. القاعدة اللي مش بتستخدمها بتتنسي، مهما فهمتها. المصادر كلها مجانية ومرتبة بنفس المستويات.",
+   "topics": [
+    {
+     "level": "A1",
+     "title": "فعل be: am / is / are",
+     "en": "Verb to be",
+     "ar": "أساس كل جملة إنجليزية. am مع I، is مع he/she/it، are مع you/we/they. في النفي بنحط not بعد الفعل، وفي السؤال بنقدّم الفعل على الفاعل.",
+     "ex": [
+      [
+       "I am a student.",
+       "أنا طالب."
+      ],
+      [
+       "She isn't here.",
+       "هي مش هنا."
+      ],
+      [
+       "Are you ready?",
+       "انت جاهز؟"
+      ]
+     ],
+     "tip": "متقولش I am agree؛ الصح I agree لأن agree فعل مش صفة.",
+     "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+     "src": "Cambridge Grammar"
+    },
+    {
+     "level": "A1",
+     "title": "a / an / the",
+     "en": "Articles",
+     "ar": "a/an لمرة أولى أو حاجة من نوعها، the لما الحاجة معروفة للسامع أو ذكرتها قبل كده. الجمع غير المحدد بياخد صفر أداة.",
+     "ex": [
+      [
+       "I saw a dog. The dog was black.",
+       "شفت كلب. الكلب ده كان أسود."
+      ],
+      [
+       "She's an engineer.",
+       "هي مهندسة."
+      ],
+      [
+       "Books are expensive.",
+       "الكتب غالية."
+      ]
+     ],
+     "tip": "العربي مش فيه a/an، فبتنساها. قبل كل اسم مفرد قابل للعد اسأل: محدد ولا لأ؟",
+     "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+     "src": "Cambridge Grammar"
+    },
+    {
+     "level": "A1",
+     "title": "المضارع البسيط",
+     "en": "Present simple",
+     "ar": "للروتين والحقائق. مع he/she/it بنزود s، والنفي والسؤال بdo/does.",
+     "ex": [
+      [
+       "I work every day.",
+       "بشتغل كل يوم."
+      ],
+      [
+       "He doesn't like coffee.",
+       "هو مش بيحب القهوة."
+      ],
+      [
+       "Do you speak English?",
+       "بتتكلم إنجليزي؟"
+      ]
+     ],
+     "tip": "نسيان الـs مع he/she/it أشهر غلطة: He work ✗ → He works ✓.",
+     "url": "https://www.perfect-english-grammar.com/present-simple.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A1",
+     "title": "المضارع المستمر",
+     "en": "Present continuous",
+     "ar": "لحاجة بتحصل دلوقتي أو خطة قريبة. التكوين am/is/are + فعل+ing.",
+     "ex": [
+      [
+       "I'm studying now.",
+       "بذاكر دلوقتي."
+      ],
+      [
+       "They're coming tomorrow.",
+       "هما جايين بكرة."
+      ],
+      [
+       "She isn't working today.",
+       "هي مش شغالة النهاردة."
+      ]
+     ],
+     "tip": "أفعال الحالة (know, like, want) مش بتاخد ing في المعنى العادي.",
+     "url": "https://www.perfect-english-grammar.com/present-continuous.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A1",
+     "title": "there is / there are",
+     "en": "There is / There are",
+     "ar": "بتقول إن فيه حاجة موجودة. is للمفرد، are للجمع، وفي النفي isn't/aren't any.",
+     "ex": [
+      [
+       "There is a problem.",
+       "فيه مشكلة."
+      ],
+      [
+       "There are two chairs.",
+       "فيه كرسيين."
+      ],
+      [
+       "There isn't any milk.",
+       "مفيش لبن."
+      ]
+     ],
+     "tip": "متبدأش بـThere have: الصح There is/are.",
+     "url": "https://www.perfect-english-grammar.com/there-is-there-are.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A1",
+     "title": "can / can't",
+     "en": "Ability and permission",
+     "ar": "للقدرة والطلب. بعدها الفعل في المصدر من غير to.",
+     "ex": [
+      [
+       "I can swim.",
+       "أعرف أعوم."
+      ],
+      [
+       "Can I use your phone?",
+       "ممكن أستخدم تليفونك؟"
+      ],
+      [
+       "She can't come today.",
+       "هي مش قادرة تيجي النهاردة."
+      ]
+     ],
+     "tip": "can to swim ✗. ومن غير s مع he: He can swim ✓.",
+     "url": "https://www.perfect-english-grammar.com/modal-verbs.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A1",
+     "title": "in / on / at للوقت",
+     "en": "Prepositions of time",
+     "ar": "at للساعة والأوقات المحددة، on لليوم والتاريخ، in للشهر والسنة والفترة.",
+     "ex": [
+      [
+       "at 7 o'clock",
+       "الساعة ٧"
+      ],
+      [
+       "on Monday",
+       "يوم الاتنين"
+      ],
+      [
+       "in July",
+       "في يوليو"
+      ]
+     ],
+     "tip": "at night بس in the morning/afternoon/evening.",
+     "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+     "src": "Cambridge Grammar"
+    },
+    {
+     "level": "A1",
+     "title": "أدوات السؤال",
+     "en": "Question words",
+     "ar": "what / where / when / who / why / how + فعل مساعد. الترتيب: أداة + مساعد + فاعل + فعل.",
+     "ex": [
+      [
+       "Where do you live?",
+       "بتسكن فين؟"
+      ],
+      [
+       "Why did he leave?",
+       "ليه مشي؟"
+      ],
+      [
+       "How much is it?",
+       "بكام؟"
+      ]
+     ],
+     "tip": "متحطش أداة السؤال والفعل المساعد مع بعض في نفس المكان: Where you live? ✗",
+     "url": "https://www.perfect-english-grammar.com/questions.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A2",
+     "title": "الماضي البسيط",
+     "en": "Past simple",
+     "ar": "لحدث خلص في وقت معروف. الأفعال المنتظمة +ed، والشاذة بتتحفظ (go→went). النفي والسؤال بdid.",
+     "ex": [
+      [
+       "I watched a film yesterday.",
+       "شفت فيلم امبارح."
+      ],
+      [
+       "She went home early.",
+       "هي رجعت البيت بدري."
+      ],
+      [
+       "Did you call him?",
+       "كلمته؟"
+      ]
+     ],
+     "tip": "بعد did الفعل بيرجع مصدر: Did you went ✗ → Did you go ✓.",
+     "url": "https://www.perfect-english-grammar.com/past-simple.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A2",
+     "title": "الماضي المستمر",
+     "en": "Past continuous",
+     "ar": "لحدث كان مستمر في وقت ماضي، وغالبًا بيتقاطع مع حدث قصير (past simple).",
+     "ex": [
+      [
+       "I was cooking when he called.",
+       "كنت بطخي لما كلمني."
+      ],
+      [
+       "They were waiting at the station.",
+       "كانوا مستنيين في المحطة."
+      ],
+      [
+       "It wasn't raining.",
+       "مكانش بتمطر."
+      ]
+     ],
+     "tip": "الحدث اللي بيقطع بيبقى past simple مش مستمر.",
+     "url": "https://www.perfect-english-grammar.com/past-continuous.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A2",
+     "title": "المقارنة والتفضيل",
+     "en": "Comparatives & superlatives",
+     "ar": "الصفة القصيرة بتاخد er/est، والطويلة more/most. some/any هنا كمان للكميات.",
+     "ex": [
+      [
+       "This book is cheaper.",
+       "الكتاب ده أرخص."
+      ],
+      [
+       "She's the most organised person here.",
+       "هي أكتر شخص منظم هنا."
+      ],
+      [
+       "It's better than before.",
+       "أحسن من قبل."
+      ]
+     ],
+     "tip": "more cheaper ✗. والصفة اللي بآخر y بتتحول i: easy→easier.",
+     "url": "https://www.perfect-english-grammar.com/comparatives.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A2",
+     "title": "will / going to للمستقبل",
+     "en": "Future forms",
+     "ar": "going to لخطة متقررة أو توقع مبني على دليل، will لقرار لحظي أو وعد أو توقع عام.",
+     "ex": [
+      [
+       "I'm going to study tonight.",
+       "هذاكر الليلة (خطة)."
+      ],
+      [
+       "I'll help you.",
+       "هساعدك (قرار دلوقتي)."
+      ],
+      [
+       "Look at those clouds — it's going to rain.",
+       "بص على السحاب، هتمطر."
+      ]
+     ],
+     "tip": "مش كل مستقبل will؛ الخطة المقررة going to أو present continuous.",
+     "url": "https://www.perfect-english-grammar.com/will-or-be-going-to.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A2",
+     "title": "المضارع التام (مقدمة)",
+     "en": "Present perfect",
+     "ar": "لحاجة حصلت في وقت غير محدد أو ليها أثر دلوقتي. التكوين have/has + التصريف التالت.",
+     "ex": [
+      [
+       "I have finished my homework.",
+       "خلصت الواجب."
+      ],
+      [
+       "She has never been to London.",
+       "هي عمرها ما راحت لندن."
+      ],
+      [
+       "Have you eaten?",
+       "أكلت؟"
+      ]
+     ],
+     "tip": "مع كلمة وقت ماضي محدد (yesterday, in 2020) استخدم past simple مش present perfect.",
+     "url": "https://www.perfect-english-grammar.com/present-perfect.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A2",
+     "title": "العد والكم: some/any/much/many",
+     "en": "Countable & uncountable",
+     "ar": "some في الإثبات، any في النفي والسؤال. many للمعدود، much لغير المعدود، a lot of للاتنين.",
+     "ex": [
+      [
+       "I have some money.",
+       "عندي شوية فلوس."
+      ],
+      [
+       "There isn't much time.",
+       "مفيش وقت كتير."
+      ],
+      [
+       "How many students?",
+       "كام طالب؟"
+      ]
+     ],
+     "tip": "informations ✗ / advices ✗ — دي غير معدودة: information, advice, furniture.",
+     "url": "https://www.perfect-english-grammar.com/countable-and-uncountable-nouns.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A2",
+     "title": "must / have to / should",
+     "en": "Modal verbs of obligation",
+     "ar": "must إلزام قوي من المتكلم، have to إلزام من بره، should نصيحة. النفي مختلف: mustn't = ممنوع، don't have to = مش لازم.",
+     "ex": [
+      [
+       "You must wear a seatbelt.",
+       "لازم تربط الحزام."
+      ],
+      [
+       "I have to work on Saturday.",
+       "لازم أشتغل السبت."
+      ],
+      [
+       "You should sleep earlier.",
+       "الأفضل تنام بدري."
+      ]
+     ],
+     "tip": "mustn't ≠ don't have to. الأولى منع، التانية اختيار.",
+     "url": "https://www.perfect-english-grammar.com/modal-verbs.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "A2",
+     "title": "فعل + ing ولا to + فعل",
+     "en": "Gerunds & infinitives",
+     "ar": "بعض الأفعال بيتبعها ing (enjoy, finish, avoid)، وبعضها to (want, decide, hope). مجموعة بتقبل الاتنين بمعنى مختلف (stop).",
+     "ex": [
+      [
+       "I enjoy reading.",
+       "أنا بستمتع بالقراءة."
+      ],
+      [
+       "I want to learn.",
+       "عايز أتعلم."
+      ],
+      [
+       "He stopped smoking.",
+       "بطل يدخن."
+      ]
+     ],
+     "tip": "اتعلم كل فعل مع اللي بيتبعه ككتلة واحدة، مش قاعدة عامة.",
+     "url": "https://www.perfect-english-grammar.com/gerunds-and-infinitives.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B1",
+     "title": "المضارع التام ضد الماضي البسيط",
+     "en": "Present perfect vs past simple",
+     "ar": "التام وقت غير محدد أو لسه مستمر، والماضي وقت محدد خلص. مع for (مدة) و since (نقطة بداية) بنستخدم التام.",
+     "ex": [
+      [
+       "I've lived here for three years.",
+       "ساكن هنا من تلات سنين."
+      ],
+      [
+       "I lived there in 2019.",
+       "سكنت هناك في ٢٠١٩."
+      ],
+      [
+       "She has just left.",
+       "هي لسه ماشية."
+      ]
+     ],
+     "tip": "for + مدة، since + نقطة. for three years ✓ / since three years ✗.",
+     "url": "https://www.perfect-english-grammar.com/present-perfect-or-past-simple.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B1",
+     "title": "used to",
+     "en": "Past habits",
+     "ar": "لعادات قديمة انتهت. النفي didn't use to، والسؤال Did you use to...?",
+     "ex": [
+      [
+       "I used to play football every day.",
+       "كنت بلعب كورة كل يوم."
+      ],
+      [
+       "She didn't use to like coffee.",
+       "مكانتش بتحب القهوة."
+      ],
+      [
+       "Did you use to live here?",
+       "كنت ساكن هنا؟"
+      ]
+     ],
+     "tip": "used to + مصدر بس، مش ing: used to playing ✗.",
+     "url": "https://www.perfect-english-grammar.com/used-to.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B1",
+     "title": "الشرط الأول",
+     "en": "First conditional",
+     "ar": "حالة واقعية في المستقبل: if + مضارع بسيط، والنتيجة will. متحطش will بعد if.",
+     "ex": [
+      [
+       "If you study, you will pass.",
+       "لو ذاكرت، هتنجح."
+      ],
+      [
+       "If it rains, we'll stay home.",
+       "لو مطرت، هنقعد البيت."
+      ],
+      [
+       "I'll call you if I'm late.",
+       "هكلمك لو اتأخرت."
+      ]
+     ],
+     "tip": "If you will study ✗. بعد if مضارع بسيط.",
+     "url": "https://www.perfect-english-grammar.com/first-conditional.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B1",
+     "title": "الشرط الثاني",
+     "en": "Second conditional",
+     "ar": "حالة خيالية أو غير محتملة دلوقتي: if + ماضي بسيط، والنتيجة would + مصدر.",
+     "ex": [
+      [
+       "If I had more time, I would travel.",
+       "لو عندي وقت أكتر، كنت سافرت."
+      ],
+      [
+       "If I were you, I'd apply.",
+       "لو أنا مكانك، كنت قدمت."
+      ],
+      [
+       "What would you do if you won?",
+       "هتعمل إيه لو كسبت؟"
+      ]
+     ],
+     "tip": "في الشرط الثاني بنقول If I were مش If I was في الكتابة الرسمية.",
+     "url": "https://www.perfect-english-grammar.com/second-conditional.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B1",
+     "title": "الجمل الوصلية",
+     "en": "Relative clauses",
+     "ar": "who للأشخاص، which للأشياء، that للاتنين في الكلام العادي، where للمكان.",
+     "ex": [
+      [
+       "The teacher who helped me was kind.",
+       "المدرس اللي ساعدني كان لطيف."
+      ],
+      [
+       "This is the book that changed my mind.",
+       "ده الكتاب اللي غيّر رأيي."
+      ],
+      [
+       "The city where I grew up is small.",
+       "المدينة اللي اتربيت فيها صغيرة."
+      ]
+     ],
+     "tip": "متعيدش الضمير: the book that I bought it ✗.",
+     "url": "https://www.perfect-english-grammar.com/relative-clauses.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B1",
+     "title": "المبني للمجهول",
+     "en": "Passive voice",
+     "ar": "لما الفاعل مش مهم أو مش معروف: be + التصريف التالت. الزمن بيتحدد من be.",
+     "ex": [
+      [
+       "The report was written by Sara.",
+       "التقرير كتبته سارة."
+      ],
+      [
+       "English is spoken here.",
+       "الإنجليزي بيتكلم هنا."
+      ],
+      [
+       "The emails have been sent.",
+       "الإيميلات اتبعتت."
+      ]
+     ],
+     "tip": "متحولش كل جملة لمجهول؛ المجهول بيخفي المسؤولية، وده مش دايمًا مطلوب.",
+     "url": "https://www.perfect-english-grammar.com/",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B1",
+     "title": "الكلام المنقول",
+     "en": "Reported speech",
+     "ar": "لما تنقل كلام حد: الفعل بيرجع خطوة للوراء (present→past) والضمائر بتتغير.",
+     "ex": [
+      [
+       "She said she was tired.",
+       "قالت إنها تعبانة."
+      ],
+      [
+       "He told me he would call.",
+       "قاللي إنه هيكلمني."
+      ],
+      [
+       "They asked if I was ready.",
+       "سألوني إذا كنت جاهز."
+      ]
+     ],
+     "tip": "say + كلام مباشر، tell + شخص: He told me ✓ / He said me ✗.",
+     "url": "https://www.perfect-english-grammar.com/reported-speech.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B1",
+     "title": "روابط الجمل",
+     "en": "Linking words",
+     "ar": "because للسبب، so للنتيجة، although للتناقض، however للتحول في الكتابة، in addition للإضافة.",
+     "ex": [
+      [
+       "I stayed home because I was ill.",
+       "قعدت البيت لأني كنت عيان."
+      ],
+      [
+       "It was late, so we left.",
+       "كان الوقت متأخر، فمشينا."
+      ],
+      [
+       "Although it was hard, I finished.",
+       "رغم إنه كان صعب، خلصته."
+      ]
+     ],
+     "tip": "although + جملة كاملة. رغم إن بالعربي بتتقال مع اسم: Although the rain ✗.",
+     "url": "https://owl.purdue.edu/owl/general_writing/mechanics/index.html",
+     "src": "Purdue OWL"
+    },
+    {
+     "level": "B2",
+     "title": "الشرط الثالث",
+     "en": "Third conditional",
+     "ar": "ندم على الماضي: if + had + تصريف تالت، والنتيجة would have + تصريف تالت.",
+     "ex": [
+      [
+       "If I had studied, I would have passed.",
+       "لو كنت ذاكرت، كنت نجحت."
+      ],
+      [
+       "She wouldn't have come if she'd known.",
+       "مكانتش جت لو كانت عرفت."
+      ],
+      [
+       "If we had left earlier, we wouldn't have missed it.",
+       "لو مشينا بدري، مكانش فاتنا."
+      ]
+     ],
+     "tip": "متخلطش: if I would have ✗. بعد if بنستخدم had + p.p.",
+     "url": "https://www.perfect-english-grammar.com/third-conditional.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B2",
+     "title": "wish / if only",
+     "en": "Wishes and regrets",
+     "ar": "wish + ماضي بسيط لتمني الحاضر، wish + had + p.p للندم على الماضي، wish + would لتغيير سلوك حد.",
+     "ex": [
+      [
+       "I wish I had more time.",
+       "ياريت عندي وقت أكتر."
+      ],
+      [
+       "I wish I had listened.",
+       "ياريتني كنت سمعت الكلام."
+      ],
+      [
+       "I wish he would stop calling.",
+       "ياريت يبطل يكلمني."
+      ]
+     ],
+     "tip": "wish + present بيدّي معنى مختلف تمامًا؛ استخدم الماضي للتمني.",
+     "url": "https://www.perfect-english-grammar.com/wish.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B2",
+     "title": "modals of deduction",
+     "en": "must / might / can't be",
+     "ar": "للاستنتاج: must be أكيد، might/could be محتمل، can't be مستحيل.",
+     "ex": [
+      [
+       "He must be tired.",
+       "أكيد هو تعبان."
+      ],
+      [
+       "She might be at work.",
+       "ممكن تكون في الشغل."
+      ],
+      [
+       "That can't be true.",
+       "ده مستحيل يكون صح."
+      ]
+     ],
+     "tip": "مفيش mustn't be للاستنتاج السلبي؛ استخدم can't be.",
+     "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+     "src": "Cambridge Grammar"
+    },
+    {
+     "level": "B2",
+     "title": "المبني للمجهول المتقدم",
+     "en": "Advanced passives",
+     "ar": "مع الأفعال الناقصة (must be done)، والأفعال اللي بتاخد مفعولين (I was given a book)، وit is said that.",
+     "ex": [
+      [
+       "The work must be finished today.",
+       "الشغل لازم يخلص النهاردة."
+      ],
+      [
+       "I was given a second chance.",
+       "اتديت فرصة تانية."
+      ],
+      [
+       "It is said that he left the country.",
+       "بيتقال إنه ساب البلد."
+      ]
+     ],
+     "tip": "الجملة المبنية للمجهول لازم يبقى فيها be + p.p، مش p.p لوحده.",
+     "url": "https://www.perfect-english-grammar.com/",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B2",
+     "title": "المستقبل التام والمستمر",
+     "en": "Future perfect & continuous",
+     "ar": "will have + p.p لحاجة هتكون خلصت قبل وقت مستقبلي، will be + ing لحاجة هتكون مستمرة وقت مستقبلي.",
+     "ex": [
+      [
+       "By 2030, I will have finished university.",
+       "بحلول ٢٠٣٠، هكون خلصت الجامعة."
+      ],
+      [
+       "At 8, I'll be studying.",
+       "الساعة ٨ هكون بذاكر."
+      ],
+      [
+       "Will you have finished by then?",
+       "هتكون خلصت بحلول ساعتها؟"
+      ]
+     ],
+     "tip": "by + وقت مع المستقبل التام، وat + وقت مع المستقبل المستمر.",
+     "url": "https://www.perfect-english-grammar.com/future-perfect.html",
+     "src": "Perfect English Grammar"
+    },
+    {
+     "level": "B2",
+     "title": "جمل اسم الفاعل",
+     "en": "Participle clauses",
+     "ar": "اختصار جملة كاملة بـ-ing أو p.p، وده بيخلي الكتابة أكاديمية وأكتر كثافة.",
+     "ex": [
+      [
+       "Having finished the report, she went home.",
+       "بعد ما خلصت التقرير، رجعت البيت."
+      ],
+      [
+       "Written in 1920, the book is still relevant.",
+       "الكتاب اللي اتكتب في ١٩٢٠ لسه مهم."
+      ],
+      [
+       "Walking home, I saw the accident.",
+       "وأنا ماشي البيت، شفت الحادثة."
+      ]
+     ],
+     "tip": "الفاعل في الجملتين لازم يكون واحد، وإلا الجملة تبقى غلط ومضحكة.",
+     "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+     "src": "Cambridge Grammar"
+    },
+    {
+     "level": "B2",
+     "title": "القلب (Inversion)",
+     "en": "Inversion",
+     "ar": "بعد الظروف السلبية (never, rarely, hardly) بنقلب ترتيب الفاعل والفعل المساعد، وده أسلوب تأكيد راقي.",
+     "ex": [
+      [
+       "Never have I seen such a thing.",
+       "عمري ما شفت حاجة زي كده."
+      ],
+      [
+       "Rarely does he complain.",
+       "نادرًا ما بيشتكي."
+      ],
+      [
+       "Not only did she pass, but she also got top marks.",
+       "مش بس نجحت، لكن جابت أعلى درجات."
+      ]
+     ],
+     "tip": "محتاج فعل مساعد (do/does/did/have) عشان تقلب.",
+     "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+     "src": "Cambridge Grammar"
+    },
+    {
+     "level": "C1",
+     "title": "الصيغة الشرطية الرسمية",
+     "en": "Mandative subjunctive",
+     "ar": "بعد أفعال الطلب الرسمية (suggest, recommend, insist) بنستخدم الفعل في المصدر من غير s: It is essential that he be present.",
+     "ex": [
+      [
+       "I suggest that he apply for the job.",
+       "أقترح إنه يقدم على الوظيفة."
+      ],
+      [
+       "It is essential that everyone be informed.",
+       "من الأساسي إن الكل يعرف."
+      ],
+      [
+       "They insisted that she stay.",
+       "أصروا إنها تفضل."
+      ]
+     ],
+     "tip": "في الإنجليزية البريطانية ممكن should + مصدر، لكن في الأمريكي المصدر المجرد هو القاعدة.",
+     "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+     "src": "Cambridge Grammar"
+    },
+    {
+     "level": "C1",
+     "title": "التحوّط في الكلام الأكاديمي",
+     "en": "Hedging",
+     "ar": "الأكاديمي مش بيقول الحقيقة بشكل مطلق: may, tend to, it appears that, to some extent. ده مش ضعف، ده دقة.",
+     "ex": [
+      [
+       "This may suggest a link between the two.",
+       "ده ممكن يشير لوجود رابط بين الاتنين."
+      ],
+      [
+       "The results tend to support the theory.",
+       "النتايج بتميل لدعم النظرية."
+      ],
+      [
+       "It appears that the effect is limited.",
+       "يبدو إن التأثير محدود."
+      ]
+     ],
+     "tip": "الإفراط في التحوط بيضعف النص؛ واحدة أو اتنين في الفقرة كفاية.",
+     "url": "https://owl.purdue.edu/owl/general_writing/index.html",
+     "src": "Purdue OWL"
+    },
+    {
+     "level": "C1",
+     "title": "التحويل الاسمي",
+     "en": "Nominalisation",
+     "ar": "تحويل الفعل لاسم (decide → decision) بيخلي الكتابة أكتر رسمية وكثافة، وبيستخدم في التقارير والأبحاث.",
+     "ex": [
+      [
+       "The decision was made after long discussion.",
+       "القرار اتاخد بعد نقاش طويل."
+      ],
+      [
+       "The implementation of the plan failed.",
+       "تنفيذ الخطة فشل."
+      ],
+      [
+       "An increase in demand was recorded.",
+       "اتسجلت زيادة في الطلب."
+      ]
+     ],
+     "tip": "الإكثار منها بيخلي الجملة جافة وغامضة؛ استخدمها في الفقرة الرسمية بس.",
+     "url": "https://owl.purdue.edu/owl/general_writing/index.html",
+     "src": "Purdue OWL"
+    },
+    {
+     "level": "C1",
+     "title": "الحذف والإحلال وروابط الخطاب",
+     "en": "Ellipsis, substitution & discourse markers",
+     "ar": "الكلام الطبيعي بيحذف المتكرر (I can and I will) ويحل محله (so do I, neither did she)، وروابط الخطاب بتنظم النص (however, therefore, moreover).",
+     "ex": [
+      [
+       "I can swim and so can she.",
+       "أنا أعرف أعوم وهي كمان."
+      ],
+      [
+       "He didn't come, and neither did I.",
+       "هو مجاش وأنا كمان."
+      ],
+      [
+       "The data is limited; therefore, conclusions are tentative.",
+       "البيانات محدودة؛ بالتالي الاستنتاجات مبدئية."
+      ]
+     ],
+     "tip": "روابط الخطاب مش حشو: كل واحدة بتقول علاقة مختلفة، فمتحطش however بدل and.",
+     "url": "https://owl.purdue.edu/owl/general_writing/index.html",
+     "src": "Purdue OWL"
+    },
+    {
+     "level": "C2",
+     "title": "المستوى اللغوي والتضمين",
+     "en": "Register & connotation",
+     "ar": "نفس المعنى بدرجات: kids / children / minors؛ وcheap vs affordable مش نفس الإحساس. اختيار الكلمة بيقول موقفك.",
+     "ex": [
+      [
+       "The scheme was affordable for most families.",
+       "المشروع كان في متناول أغلب الأسر."
+      ],
+      [
+       "The plan was cheap and poorly made.",
+       "الخطة كانت رخيصة ومتعملة بشكل سيئ."
+      ],
+      [
+       "We request your assistance.",
+       "نرجو مساعدتكم (رسمي)."
+      ]
+     ],
+     "tip": "الكلمة اللي في القاموس «مرادف» مش دايمًا بنفس الدرجة أو الإحساس.",
+     "url": "https://dictionary.cambridge.org/",
+     "src": "Cambridge Dictionary"
+    },
+    {
+     "level": "C2",
+     "title": "التراكيب التأكيدية والقلب المتقدم",
+     "en": "Cleft sentences & advanced inversion",
+     "ar": "It was X that... / What I need is... لتأكيد جزء معين من الجملة، وHad I known... بدل If I had known.",
+     "ex": [
+      [
+       "It was the deadline that caused the problem.",
+       "الموعد النهائي هو اللي سبب المشكلة."
+      ],
+      [
+       "What we need is more practice.",
+       "اللي محتاجينه هو تمرين أكتر."
+      ],
+      [
+       "Had I known, I would have applied.",
+       "لو كنت عرفت، كنت قدمت."
+      ]
+     ],
+     "tip": "التراكيب دي للكتابة والخطابة؛ الإكثار منها في الكلام اليومي بيبان مصطنع.",
+     "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+     "src": "Cambridge Grammar"
+    },
+    {
+     "level": "C2",
+     "title": "الفروق الدقيقة بين الأزمنة",
+     "en": "Fine tense distinctions",
+     "ar": "would vs used to، will vs be going to، present perfect continuous vs simple: الفرق مش في القاعدة، في النية والنتيجة.",
+     "ex": [
+      [
+       "I used to live in Cairo. (مش ساكن دلوقتي)",
+       "كنت ساكن في القاهرة."
+      ],
+      [
+       "I've been working all day. (لسه مستمر/أثره باين)",
+       "شغال طول اليوم."
+      ],
+      [
+       "I've worked here for years. (حقيقة ثابتة)",
+       "بشتغل هنا من سنين."
+      ]
+     ],
+     "tip": "used to للحالة القديمة اللي انتهت، would للعادة القديمة بس مش للحالة.",
+     "url": "https://dictionary.cambridge.org/grammar/british-grammar/",
+     "src": "Cambridge Grammar"
+    }
+   ]
+  },
+  "listening": {
+   "note": "ده فهرس مصادر مرتب بالمستوى للمرحلة «استماع بمستواك» و«استماع حقيقي» في المسار. القاعدة: نفس المقطع مرتين (مرة بدون نص ومرة بالنص) أفضل من ٥ مقاطع جديدة. ١٥ دقيقة يوميًا كفاية لو منتظمة.",
+   "method": [
+    [
+     "١",
+     "اسمع مرة من غير نص",
+     "الهدف تفهم الفكرة العامة مش كل كلمة. لو فهمت ٦٠٪ يبقى المستوى مناسب."
+    ],
+    [
+     "٢",
+     "اسمع تاني ومعاك النص",
+     "علّم الكلمات اللي فوتتك. متترجمش كل حاجة — ٥ كلمات جديدة كفاية للمقطع."
+    ],
+    [
+     "٣",
+     "اسمع تالتة من غير نص",
+     "هتسمع حاجات أكتر بكتير. ده اللي بيبني الأذن، مش القراءة."
+    ],
+    [
+     "٤",
+     "قول اللي فهمته بصوت عالي",
+     "دقيقة واحدة بس، بكلماتك. ده بيربط الاستماع بالكلام."
+    ]
+   ],
+   "levels": [
+    {
+     "level": "A1–A2",
+     "desc": "سرعة بطيئة ونطق واضح وجمل قصيرة. لو لسه بتبدأ، ابعد عن الأفلام والمسلسلات تمامًا في الشهر الأول.",
+     "items": [
+      {
+       "name": "BBC Learning English — Course",
+       "provider": "BBC",
+       "url": "https://www.bbc.co.uk/learningenglish",
+       "desc": "دروس متدرجة من الصفر، كل درس ٥–١٠ دقايق مع نص وصوت.",
+       "len": "٥–١٠ دقايق",
+       "accent": "بريطاني",
+       "price": "مجاني"
+      },
+      {
+       "name": "VOA Learning English — Beginning",
+       "provider": "Voice of America",
+       "url": "https://learningenglish.voanews.com/",
+       "desc": "أخبار ودروس بسرعة بطيئة ومفردات محدودة (١٥٠٠ كلمة). مناسب جدًا للبداية.",
+       "len": "٣–٨ دقايق",
+       "accent": "أمريكي",
+       "price": "مجاني"
+      },
+      {
+       "name": "ESL Lab — Easy",
+       "provider": "esl-lab.com",
+       "url": "https://www.esl-lab.com/easy/",
+       "desc": "مقاطع مواقف حقيقية (مطعم، مطار، تليفون) مع أسئلة فهم ونص.",
+       "len": "١–٣ دقايق",
+       "accent": "أمريكي",
+       "price": "مجاني"
+      },
+      {
+       "name": "ELLLO — Level 1–2",
+       "provider": "elllo.org",
+       "url": "https://elllo.org/english/levels/",
+       "desc": "مكتبة محادثات قصيرة بمستويات مرقّمة، وفيها لهجات مختلفة.",
+       "len": "١–٢ دقيقة",
+       "accent": "متنوع",
+       "price": "مجاني"
+      },
+      {
+       "name": "News in Levels — Level 1",
+       "provider": "News in Levels",
+       "url": "https://www.newsinlevels.com/",
+       "desc": "نفس الخبر بتلات مستويات، فتقدر تقارن نفس المحتوى بمستويات مختلفة.",
+       "len": "٢–٣ دقايق",
+       "accent": "أمريكي",
+       "price": "مجاني"
+      }
+     ]
+    },
+    {
+     "level": "B1",
+     "desc": "سرعة طبيعية نسبيًا ومواضيع أطول. هنا بتبدأ تفهم من غير نص، وده اللي بيفتح البودكاست.",
+     "items": [
+      {
+       "name": "6 Minute English",
+       "provider": "BBC Learning English",
+       "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english",
+       "desc": "٦ دقايق عن موضوع واحد، بمفردات جديدة ونص كامل — أفضل حلقة يومية للمستوى ده.",
+       "len": "٦ دقايق",
+       "accent": "بريطاني",
+       "price": "مجاني"
+      },
+      {
+       "name": "The English We Speak",
+       "provider": "BBC Learning English",
+       "url": "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak",
+       "desc": "تعبير إنجليزي واحد كل حلقة، ٣ دقايق — ممتاز للكلام الطبيعي مش الكتابي.",
+       "len": "٣ دقايق",
+       "accent": "بريطاني",
+       "price": "مجاني"
+      },
+      {
+       "name": "English at Work",
+       "provider": "BBC Learning English",
+       "url": "https://www.bbc.co.uk/learningenglish/english/features/english-at-work",
+       "desc": "مسلسل دراما قصير عن شغل مكتبي: اجتماعات، إيميلات، مشاكل فريق. بمستوى B1.",
+       "len": "٥ دقايق",
+       "accent": "بريطاني",
+       "price": "مجاني"
+      },
+      {
+       "name": "VOA Learning English — Intermediate",
+       "provider": "Voice of America",
+       "url": "https://learningenglish.voanews.com/",
+       "desc": "أخبار ومواضيع علمية بسرعة متوسطة مع نص وشرح مفردات.",
+       "len": "٥–١٠ دقايق",
+       "accent": "أمريكي",
+       "price": "مجاني"
+      },
+      {
+       "name": "British Council LearnEnglish — Listening B1",
+       "provider": "British Council",
+       "url": "https://learnenglish.britishcouncil.org/skills/listening",
+       "desc": "تمارين استماع متدرجة بمستويات CEFR مع أسئلة ونصوص.",
+       "len": "٣–٦ دقايق",
+       "accent": "بريطاني",
+       "price": "مجاني"
+      }
+     ]
+    },
+    {
+     "level": "B2",
+     "desc": "سرعة طبيعية ومحتوى أصلي. الهدف هنا: تتابع فكرة طويلة من غير ما تتوه، وتفهم اللهجات.",
+     "items": [
+      {
+       "name": "TED Talks",
+       "provider": "TED",
+       "url": "https://www.ted.com/talks",
+       "desc": "محاضرات ١٠–١٨ دقيقة، مع نص اختياري وترجمة. ابدأ بموضوع تعرفه عشان التركيز يبقى على اللغة.",
+       "len": "١٠–١٨ دقيقة",
+       "accent": "متنوع",
+       "price": "مجاني"
+      },
+      {
+       "name": "TED-Ed",
+       "provider": "TED-Ed",
+       "url": "https://ed.ted.com/",
+       "desc": "دروس أنيميشن ٤–٦ دقايق بمستوى أكاديمي مبسّط، مع أسئلة ونص.",
+       "len": "٤–٦ دقايق",
+       "accent": "متنوع",
+       "price": "مجاني"
+      },
+      {
+       "name": "ELLLO — Level 5–6",
+       "provider": "elllo.org",
+       "url": "https://elllo.org/english/levels/",
+       "desc": "محادثات أطول بلهجات مختلفة (بريطاني، أمريكي، أسترالي، إيرلندي).",
+       "len": "٢–٥ دقايق",
+       "accent": "متنوع",
+       "price": "مجاني"
+      },
+      {
+       "name": "News in Levels — Level 3",
+       "provider": "News in Levels",
+       "url": "https://www.newsinlevels.com/",
+       "desc": "نفس الخبر بالمستوى الأصلي تقريبًا — كويس للانتقال للأخبار الحقيقية.",
+       "len": "٢–٣ دقايق",
+       "accent": "أمريكي",
+       "price": "مجاني"
+      },
+      {
+       "name": "BBC Learning English — LingoHack",
+       "provider": "BBC",
+       "url": "https://www.bbc.co.uk/learningenglish/english/features/lingohack",
+       "desc": "خبر حقيقي في دقيقتين مع شرح مفردات الأخبار.",
+       "len": "٢ دقايق",
+       "accent": "بريطاني",
+       "price": "مجاني"
+      }
+     ]
+    },
+    {
+     "level": "C1–C2",
+     "desc": "محتوى أصلي بدون تبسيط: سرعة، لهجات، تعبيرات ثقافية، ومصطلحات تخصصية. هنا بتتعلم من المحتوى نفسه.",
+     "items": [
+      {
+       "name": "BBC Global News Podcast",
+       "provider": "BBC World Service",
+       "url": "https://www.bbc.co.uk/programmes/p02nq0gn",
+       "desc": "نشرة أخبار عالمية يومية بنطق واضح — أفضل مدخل للأخبار الحقيقية.",
+       "len": "٢٥–٣٠ دقيقة",
+       "accent": "بريطاني/عالمي",
+       "price": "مجاني"
+      },
+      {
+       "name": "TED Talks — موضوعات تخصصية",
+       "provider": "TED",
+       "url": "https://www.ted.com/topics",
+       "desc": "اختار موضوع في مجالك (تقنية، صحة، اقتصاد) واسمع بنص إنجليزي فقط.",
+       "len": "١٠–١٨ دقيقة",
+       "accent": "متنوع",
+       "price": "مجاني"
+      },
+      {
+       "name": "The Daily",
+       "provider": "The New York Times",
+       "url": "https://www.nytimes.com/column/the-daily",
+       "desc": "قصة خبرية واحدة كل يوم بعمق. كلام طبيعي وسريع — مش للمبتدئين.",
+       "len": "٢٠–٣٠ دقيقة",
+       "accent": "أمريكي",
+       "price": "مجاني (بحساب)"
+      },
+      {
+       "name": "NPR Podcasts",
+       "provider": "NPR",
+       "url": "https://www.npr.org/podcasts",
+       "desc": "مجموعة برامج أمريكية بمحتوى ثقافي وعلمي، بسرعة طبيعية كاملة.",
+       "len": "٢٠–٦٠ دقيقة",
+       "accent": "أمريكي",
+       "price": "مجاني"
+      }
+     ]
+    }
+   ]
+  },
+  "shadowing": {
+   "note": "الشادوينج معناه تسمع جملة قصيرة وتقولها في نفس اللحظة بنفس الإيقاع والنغمة — مش تترجمها. ده اللي بيظبط النطق والطلاقة أكتر من أي قاعدة. ١٠ دقايق يوميًا كفاية. ابدأ بمقاطع ٣٠ ثانية بس.",
+   "method": [
+    [
+     "١",
+     "اختار مقطع قصير بمستواك",
+     "٣٠–٦٠ ثانية، بنطق واضح، ومعاه نص. مقطع طويل في الأول بيقتل الحماس."
+    ],
+    [
+     "٢",
+     "اسمع واقرا النص",
+     "مرة واحدة بس تفهم المعنى. لو مش فاهم كلمة، شوف معناها وخلاص — مش وقت تحليل."
+    ],
+    [
+     "٣",
+     "اسمع جملة ووقّف، وقولها",
+     "جملة واحدة كل مرة. قلّد الإيقاع والنغمة، مش الحروف بس. كرر ٣ مرات."
+    ],
+    [
+     "٤",
+     "شادو مع الصوت",
+     "شغّل والصوت شغال وقول معاه في نفس الوقت. ده أصعب خطوة، وهي اللي بتفرق."
+    ],
+    [
+     "٥",
+     "سجّل نفسك وقارن",
+     "سجّل ٣٠ ثانية واسمعلها جنب الأصل. سجّل الفرق في دفتر: أي صوت بيتكرر غلط؟"
+    ],
+    [
+     "٦",
+     "ارجع للمقطع بعد يومين",
+     "التكرار المتباعد بيثبت. نفس المقطع بعد يومين أسهل بكتير — ده مقياس تقدمك."
+    ]
+   ],
+   "clips": [
+    {
+     "title": "6 Minute English — مقطع ٣٠ ثانية",
+     "source": "BBC Learning English",
+     "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english",
+     "level": "B1",
+     "focus": "الإيقاع والنغمة في الكلام العادي",
+     "why": "المذيعين بيتكلموا بوضوح وبسرعة متوسطة، والنص موجود — مثالي للشادوينج الأول."
+    },
+    {
+     "title": "The English We Speak",
+     "source": "BBC Learning English",
+     "url": "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak",
+     "level": "B1",
+     "focus": "التعبيرات العامية والنغمة",
+     "why": "٣ دقايق بس، وفيه تعبير واحد بيتكرر كذا مرة — سهل تثبيته."
+    },
+    {
+     "title": "English at Work",
+     "source": "BBC Learning English",
+     "url": "https://www.bbc.co.uk/learningenglish/english/features/english-at-work",
+     "level": "B1",
+     "focus": "حوارات شغل ومجاملة",
+     "why": "حوارات تمثيلية قصيرة فيها أدوار، فتقدر تلعب دور واحد منهم."
+    },
+    {
+     "title": "VOA Learning English",
+     "source": "Voice of America",
+     "url": "https://learningenglish.voanews.com/",
+     "level": "A2",
+     "focus": "وضوح الحروف ونهايات الكلمات",
+     "why": "سرعة بطيئة مقصودة، مناسبة لو لسه بتظبط الحروف (th, v, p/b)."
+    },
+    {
+     "title": "TED-Ed — درس ٤ دقايق",
+     "source": "TED-Ed",
+     "url": "https://ed.ted.com/",
+     "level": "B2",
+     "focus": "الكلام الأكاديمي المبسّط",
+     "why": "سرد منظم وجمل كاملة، مع نص — كويس للانتقال من الحوار للشرح."
+    },
+    {
+     "title": "TED Talk — أول ٣ دقايق",
+     "source": "TED",
+     "url": "https://www.ted.com/talks",
+     "level": "C1",
+     "focus": "الطلاقة والتأكيد والإيقاع الخطابي",
+     "why": "المتحدثين بيعيدوا الفكرة بصيغ مختلفة، وده بيوسّع تعبيرك."
+    },
+    {
+     "title": "YouGlish — جملة واحدة",
+     "source": "YouGlish",
+     "url": "https://youglish.com/",
+     "level": "كل المستويات",
+     "focus": "نطق كلمة معينة في سياقات مختلفة",
+     "why": "اكتب الكلمة اللي بتغلط فيها واسمع ١٠ ناس يقولونها — مش مقطع كامل، جملة."
+    },
+    {
+     "title": "Forvo — نطق كلمة",
+     "source": "Forvo",
+     "url": "https://forvo.com/",
+     "level": "كل المستويات",
+     "focus": "نطق الكلمات الصعبة بلهجات مختلفة",
+     "why": "قاموس نطق بشري؛ مفيد لما تكون مش متأكد من كلمة واحدة."
+    }
+   ],
+   "scripts": [
+    {
+     "title": "التعريف بنفسك في مقابلة",
+     "level": "A2",
+     "focus": "النغمة الهادية والثقة",
+     "lines": [
+      [
+       "Good morning. Thank you for the opportunity.",
+       "صباح الخير. شكرًا على الفرصة."
+      ],
+      [
+       "My name is Amr, and I'm from Egypt.",
+       "اسمي عمرو، وأنا من مصر."
+      ],
+      [
+       "I've been learning English for about two years.",
+       "بتعلم إنجليزي من حوالي سنتين."
+      ],
+      [
+       "I'm interested in technology and design.",
+       "أنا مهتم بالتقنية والتصميم."
+      ],
+      [
+       "I'd like to improve my speaking skills.",
+       "عايز أحسّن مهارات الكلام عندي."
+      ],
+      [
+       "Thank you for your time.",
+       "شكرًا على وقتك."
+      ]
+     ]
+    },
+    {
+     "title": "في المطار — تشيك إن",
+     "level": "A2",
+     "focus": "الأرقام والتواريخ بوضوح",
+     "lines": [
+      [
+       "Hello. I'd like to check in for the flight to Cairo.",
+       "مرحبًا. عايز أعمل تشيك إن لرحلة القاهرة."
+      ],
+      [
+       "Here's my passport and my ticket.",
+       "اتفضل جواز سفري وتذكرتي."
+      ],
+      [
+       "I have one suitcase and one carry-on bag.",
+       "عندي شنطة واحدة وشنطة يد."
+      ],
+      [
+       "Could I have a window seat, please?",
+       "ممكن كرسي جنب الشباك، من فضلك؟"
+      ],
+      [
+       "What time does boarding start?",
+       "الصعود بيبدأ امتى؟"
+      ],
+      [
+       "Thank you very much. Have a nice day.",
+       "شكرًا جزيلًا. يوم سعيد."
+      ]
+     ]
+    },
+    {
+     "title": "في الكافيه — طلب ودفع",
+     "level": "A1–A2",
+     "focus": "الطلبات المهذبة",
+     "lines": [
+      [
+       "Hi. Could I have a coffee, please?",
+       "أهلًا. ممكن قهوة، من فضلك؟"
+      ],
+      [
+       "A small one, with milk but no sugar.",
+       "صغيرة، بلبن بس من غير سكر."
+      ],
+      [
+       "How much is that?",
+       "بكام ده؟"
+      ],
+      [
+       "Can I pay by card?",
+       "ممكن أدفع بالكارت؟"
+      ],
+      [
+       "Yes, that's fine. Thank you.",
+       "أيوه، ده كويس. شكرًا."
+      ],
+      [
+       "Have a good day!",
+       "يوم سعيد!"
+      ]
+     ]
+    }
+   ]
+  },
+  "podcasts": {
+   "note": "البودكاست أحسن حاجة للاستماع الطويل، بس مش كل بودكاست مناسب لكل مستوى. اللي تحت مرتب بالمستوى: ابدأ باللي بيبطّأ الكلام ويشرح، وبعدها انتقل للأصلي. اسمع في المواصلات أو وانت ماشي — الوقت اللي بيضيع هو أحسن وقت للاستماع.",
+   "items": [
+    {
+     "name": "6 Minute English",
+     "provider": "BBC Learning English",
+     "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english",
+     "level": "A2–B1",
+     "desc": "٦ دقايق عن موضوع واحد، مفردات جديدة ونص. أفضل نقطة بداية لو بتفهم ٥٠–٧٠٪ من الكلام البطيء.",
+     "cadence": "أسبوعي",
+     "price": "مجاني"
+    },
+    {
+     "name": "The English We Speak",
+     "provider": "BBC Learning English",
+     "url": "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak",
+     "level": "B1",
+     "desc": "تعبير عامي واحد كل حلقة في ٣ دقايق — بيبني اللغة اللي بتسمعها في الأفلام مش الكتب.",
+     "cadence": "أسبوعي",
+     "price": "مجاني"
+    },
+    {
+     "name": "English at Work",
+     "provider": "BBC Learning English",
+     "url": "https://www.bbc.co.uk/learningenglish/english/features/english-at-work",
+     "level": "A2–B1",
+     "desc": "مسلسل دراما شغل مكتبي، ٥ دقايق للحلقة، مع نص وتعبيرات جاهزة.",
+     "cadence": "مسلسل (١٠ حلقات)",
+     "price": "مجاني"
+    },
+    {
+     "name": "VOA Learning English Podcast",
+     "provider": "Voice of America",
+     "url": "https://learningenglish.voanews.com/podcasts",
+     "level": "A2–B1",
+     "desc": "أخبار ودروس بسرعة بطيئة ومفردات محدودة — كويس تبدأ بيه قبل الأخبار الحقيقية.",
+     "cadence": "يومي",
+     "price": "مجاني"
+    },
+    {
+     "name": "Culips ESL Podcast",
+     "provider": "Culips",
+     "url": "https://www.culips.com/",
+     "level": "A2–B2",
+     "desc": "حلقات محادثة طبيعية بشرح للمفردات والتعبيرات، وفيها سلسلة للمبتدئين.",
+     "cadence": "أسبوعي",
+     "price": "مجاني"
+    },
+    {
+     "name": "Coffee Break English",
+     "provider": "Coffee Break Languages",
+     "url": "https://coffeebreaklanguages.com/coffeebreakenglish/",
+     "level": "A1–B1",
+     "desc": "دروس قصيرة بأسلوب محادثة بين مدرّس وطالب — لطيف لو بتحس إن الدروس جافة.",
+     "cadence": "موسمي",
+     "price": "مجاني (فيه جزء مدفوع)"
+    },
+    {
+     "name": "ESLPod",
+     "provider": "ESLPod",
+     "url": "https://www.eslpod.com/",
+     "level": "A2–B1",
+     "desc": "شرح بطيء لحوار يومي، كلمة بكلمة. قديم بس لسه من أفضل اللي بيشرح.",
+     "cadence": "مستمر",
+     "price": "مجاني (الموسم الأول) + مدفوع"
+    },
+    {
+     "name": "Luke's English Podcast",
+     "provider": "Luke Thompson",
+     "url": "https://teacherluke.co.uk/",
+     "level": "B1–C1",
+     "desc": "مدرّس بريطاني بيتكلم بحرية عن مواضيع متنوعة — تدريب حقيقي على الكلام الطبيعي غير المرتب.",
+     "cadence": "أسبوعي",
+     "price": "مجاني"
+    },
+    {
+     "name": "All Ears English",
+     "provider": "All Ears English",
+     "url": "https://www.allearsenglish.com/",
+     "level": "B1–B2",
+     "desc": "محادثات أمريكية قصيرة عن مواضيع يومية وتعبيرات، بمستوى متوسط.",
+     "cadence": "يومي",
+     "price": "مجاني (فيه محتوى مدفوع)"
+    },
+    {
+     "name": "TED Talks Daily",
+     "provider": "TED",
+     "url": "https://www.ted.com/podcasts/ted-talks-daily",
+     "level": "B2–C1",
+     "desc": "محاضرة TED كل يوم — أفكار كبيرة بلغة واضحة ومنظمة.",
+     "cadence": "يومي",
+     "price": "مجاني"
+    },
+    {
+     "name": "BBC Global News Podcast",
+     "provider": "BBC World Service",
+     "url": "https://www.bbc.co.uk/programmes/p02nq0gn",
+     "level": "C1",
+     "desc": "أخبار العالم مرتين يوميًا — انتقال طبيعي من المحتوى التعليمي للأصلي.",
+     "cadence": "مرتين يوميًا",
+     "price": "مجاني"
+    },
+    {
+     "name": "The Daily",
+     "provider": "The New York Times",
+     "url": "https://www.nytimes.com/column/the-daily",
+     "level": "C1",
+     "desc": "قصة واحدة كل يوم بعمق، بمقابلات وسرد سريع. مش للمستوى المتوسط.",
+     "cadence": "يومي",
+     "price": "مجاني (بحساب)"
+    }
+   ]
+  },
+  "speaking": {
+   "note": "الكلام مش بيجي من الحفظ، بيجي من التكرار في مواقف حقيقية. المرحلة «الكلام اليومي» في المسار بتقول سجّل دقيقة كل يوم — التاب ده بيحوّل الكلام لكلام ملموس: أسئلة جاهزة، شركاء، وتمارين مواقف. متستناش حد يجي يكلمك: اتكلم لوحدك بصوت عالي، ده تمرين مش جنان.",
+   "routine": [
+    [
+     "١",
+     "٣ دقايق إحماء",
+     "قول بصوت عالي: النهاردة عملت إيه امبارح، وناوي تعمل إيه النهاردة. جمل بسيطة، بدون توقف."
+    ],
+    [
+     "٢",
+     "٥ دقايق على سؤال واحد",
+     "اختار سؤال من اللي تحت. جاوب ٦٠ ثانية، سجّل نفسك، واسمعلها مرة واحدة بس."
+    ],
+    [
+     "٣",
+     "٢ دقيقة تصحيح",
+     "اكتب ٣ أخطاء سمعتها في نفسك. مش كل الأخطاء — ٣ بس. المرة الجاية ركّز على واحدة منهم."
+    ],
+    [
+     "٤",
+     "مكالمة أو شراكة أسبوعيًا",
+     "مرة كل أسبوع على الأقل مع حد حقيقي أو AI. الكلام مع حد بيختلف عن الكلام مع نفسك."
+    ],
+    [
+     "٥",
+     "سجّل تقدمك",
+     "احفظ تسجيل أول الشهر. بعد شهر اسمعه — الفرق هو اللي بيخليك تكمل."
+    ]
+   ],
+   "prompts": [
+    {
+     "level": "A1",
+     "items": [
+      "Introduce yourself in 5 sentences: name, city, study, hobby, one goal.",
+      "Describe your room. What's in it and where is it?",
+      "What did you eat today? Breakfast, lunch, dinner.",
+      "Talk about your family. How many people, and what do they do?",
+      "Describe your favourite day of the week and why.",
+      "What do you do every morning? Use 6 verbs.",
+      "Say 5 things you can do and 3 things you can't do.",
+      "Describe the weather today and what you're wearing."
+     ]
+    },
+    {
+     "level": "A2",
+     "items": [
+      "Tell the story of your last trip or a day out. Past tense only.",
+      "What's your favourite app? What does it do and why do you use it?",
+      "Compare two cities you know: which is better for students and why?",
+      "Describe a person you admire. Three things about them.",
+      "You have 1000 pounds. How do you spend it?",
+      "Talk about a film you watched recently. What happened in it?",
+      "Explain your daily routine and one thing you want to change.",
+      "Give directions from your home to the nearest pharmacy."
+     ]
+    },
+    {
+     "level": "B1",
+     "items": [
+      "Some people say school doesn't prepare you for real life. Do you agree? Give two reasons.",
+      "Describe a problem in your city and one solution you would try.",
+      "Talk about a skill you learned alone. How did you do it and what was hard?",
+      "Should students work while studying? Argue one side for 90 seconds.",
+      "Tell a story that changed how you think about something.",
+      "Compare learning online and learning in a classroom.",
+      "If you could change one thing about your school, what would it be?",
+      "Explain a topic you know well to someone who knows nothing about it."
+     ]
+    },
+    {
+     "level": "B2",
+     "items": [
+      "To what extent should technology be used in education? Give evidence from your own experience.",
+      "Discuss the advantages and drawbacks of social media for teenagers.",
+      "Some argue that free university education is a right. Do you agree?",
+      "Describe a decision you regret and what you learned. Use the third conditional.",
+      "How has the internet changed the way people learn languages?",
+      "Present a two-minute argument for and against working from home.",
+      "Explain a scientific or technical idea to a non-specialist in 90 seconds.",
+      "What makes a good leader? Use examples, not general statements."
+     ]
+    },
+    {
+     "level": "C1",
+     "items": [
+      "Evaluate the claim that remote work has weakened teamwork. Support with reasons.",
+      "Discuss how AI tools might change assessment in education over the next decade.",
+      "Present a policy proposal for reducing youth unemployment in Egypt, with costs.",
+      "Summarise and then challenge a common belief about learning styles.",
+      "Explain a complex process in your field and anticipate two objections.",
+      "Debate: economic growth should be prioritised over environmental protection.",
+      "Describe a research question you would like to answer and how you would design a study.",
+      "Give a 2-minute talk with a clear thesis, two supports, and a conclusion."
+     ]
+    }
+   ],
+   "partners": [
+    {
+     "name": "ConversationExchange",
+     "url": "https://www.conversationexchange.com/",
+     "desc": "تبادل لغوي: بتعلم حد عربي وهو بيعلمك إنجليزي، بالشات أو مكالمة.",
+     "price": "مجاني"
+    },
+    {
+     "name": "Tandem",
+     "url": "https://tandem.net/",
+     "desc": "تطبيق شركاء لغة مع مراجعة للملفات الشخصية، نص وصوت ومكالمة.",
+     "price": "مجاني (ميزات مدفوعة)"
+    },
+    {
+     "name": "HelloTalk",
+     "url": "https://www.hellotalk.com/",
+     "desc": "أكبر مجتمع تبادل لغوي: منشورات وتصحيح متبادل ومكالمات.",
+     "price": "مجاني (ميزات مدفوعة)"
+    },
+    {
+     "name": "InterPals",
+     "url": "https://www.interpals.net/",
+     "desc": "مجتمع قديم للتبادل اللغوي والصداقة الثقافية — ابحث عن شركاء جادين.",
+     "price": "مجاني"
+    },
+    {
+     "name": "r/language_exchange",
+     "url": "https://www.reddit.com/r/language_exchange/",
+     "desc": "سبريدت للتبادل اللغوي: اكتب بوست بمستواك وهدفك ولاقي شريك.",
+     "price": "مجاني"
+    },
+    {
+     "name": "italki",
+     "url": "https://www.italki.com/",
+     "desc": "مدرّس خصوصي بأسعار مختلفة — لو عايز تصحيح منظم أسبوعي.",
+     "price": "مدفوع"
+    },
+    {
+     "name": "Cambly",
+     "url": "https://www.cambly.com/english",
+     "desc": "مكالمات قصيرة مع متحدثين أصليين بدون حجز مسبق.",
+     "price": "مدفوع"
+    },
+    {
+     "name": "Preply",
+     "url": "https://preply.com/",
+     "desc": "مدرّسين بأسعار متعددة، حجز مرن، وتقييمات للمدرّس.",
+     "price": "مدفوع"
+    }
+   ],
+   "ai": [
+    [
+     "اطلب تصحيح مش تقييم",
+     "قول للـAI: \"Correct my English. Show only the mistakes and the corrected sentence. Don't rewrite everything.\" لو سبتها تكتب من جديد، هتتعلم نسختها مش نسختك."
+    ],
+    [
+     "اتكلم بصوت",
+     "استخدم الوضع الصوتي (Gemini Live أو ChatGPT voice) واتكلم ٣ دقايق عن سؤال من اللي فوق. الصوت أهم من الكتابة هنا."
+    ],
+    [
+     "خليها تلعب دور",
+     "\"Act as a job interviewer. Ask me one question at a time. After 5 questions, give me 3 language mistakes and 1 thing to improve.\""
+    ],
+    [
+     "اطلب مستوى محدد",
+     "\"Speak to me at B1 level. Use simple words. Correct only big mistakes.\" وإلا هتتكلم بمستوى أعلى منك وده مش تمرين."
+    ],
+    [
+     "متخليهاش تترجم",
+     "متقولش \"translate\". قول \"explain in simple English\" — الترجمة بتمنعك من التفكير بالإنجليزي."
+    ],
+    [
+     "الـAI مش شريك حقيقي",
+     "مش هيديك إحساس التوتر الطبيعي في الكلام مع بني آدم. استخدمه للتمرين اليومي، وشركاء حقيقيين مرة أسبوعيًا."
+    ]
+   ],
+   "situations": [
+    {
+     "name": "مقابلة عمل قصيرة",
+     "level": "B1",
+     "task": "٥ أسئلة: عرّف بنفسك، ليه الوظيفة دي، نقطة قوة، نقطة ضعف، أسئلة ليهم.",
+     "win": "كل إجابة ٤٥ ثانية، وفيها مثال واحد حقيقي مش كلام عام."
+    },
+    {
+     "name": "شكوى في محل أو خدمة",
+     "level": "B1",
+     "task": "حاجة اشتريتها بايظة: اشرح المشكلة، اطلب حل، واتفق على ميعاد.",
+     "win": "تبدأ بهدوء، تشرح بالوقائع، وتقفل بحل واضح."
+    },
+    {
+     "name": "حجز فندق بالتليفون",
+     "level": "A2",
+     "task": "احجز ليلتين، اسأل عن الفطار والإلغاء والسعر النهائي.",
+     "win": "تستخدم أرقام وتواريخ بوضوح، وتسأل سؤال متابعة واحد على الأقل."
+    },
+    {
+     "name": "تقديم نفسك في فريق جديد",
+     "level": "B1",
+     "task": "٦٠ ثانية: اسمك، دورك، خبرتك، وحاجة شخصية خفيفة.",
+     "win": "تبدأ وتخلص في الوقت، وتخلي حد يفتكر حاجة عنك."
+    },
+    {
+     "name": "مناقشة مشروع مع زميل",
+     "level": "B2",
+     "task": "اقترح فكرة، اسمع اعتراض، ورد عليه بدليل، ووصلوا لقرار.",
+     "win": "تستخدم I see your point, but… وتقفل بقرار مكتوب."
+    },
+    {
+     "name": "موقف طارئ في السفر",
+     "level": "B1",
+     "task": "شنطتك ضاعت: اشرح للاستعلامات، ادي وصف الشنطة، اسأل عن الخطوة الجاية.",
+     "win": "معلومات دقيقة (لون، حجم، رقم رحلة) بدون تلعثم."
+    },
+    {
+     "name": "شرح فكرة تقنية لغير متخصص",
+     "level": "B2",
+     "task": "اشرح فكرة من مجالك في ٩٠ ثانية بدون مصطلحات.",
+     "win": "تشبيه واحد واضح + مثال واحد + جملة خلاصة."
+    },
+    {
+     "name": "مكالمة عمل رسمية",
+     "level": "B2",
+     "task": "اطلب تأجيل ميعاد، اشرح السبب باختصار، واقترح بديلين.",
+     "win": "مقدمة قصيرة، سبب مختصر، اقتراح محدد، وشكر في الآخر."
+    }
+   ],
+   "exam": [
+    [
+     "IELTS Speaking",
+     "٣ أجزاء: أسئلة شخصية (٤–٥ دقايق)، كارت موضوع تتكلم عنه دقيقتين بعد دقيقة تحضير، ثم أسئلة أعمق. التقييم على الطلاقة، المفردات، القواعد، والنطق — مش على اللهجة."
+    ],
+    [
+     "TOEFL Speaking",
+     "مهام مرتبطة بمحتوى مسموع/مقروء + مهمة رأي شخصي. الوقت محدود جدًا (٤٥–٦٠ ثانية)، فالتدريب على الهيكل أهم من الحفظ."
+    ],
+    [
+     "طريقة الكارت (IELTS Part 2)",
+     "دقيقة تحضير: اكتب ٤ كلمات بس (مين/إمتى/إيه/ليه). اتكلم بالترتيب ده. لو وقفت، ارجع لتفصيلة صغيرة — التفصيل بيفتح كلام."
+    ],
+    [
+     "الوقت مش عدوك",
+     "٤٥ ثانية كفاية لـ٣ جمل لو عندك هيكل: رأي + سبب + مثال. اللي بيخلص بدري بيبان مش عارف، واللي بيطول بيلخبط."
+    ],
+    [
+     "سجّل وقيّم",
+     "سجل إجابة كاملة وقيّمها بنفسك على ٤ محاور (طلاقة/مفردات/قواعد/نطق) من ١ لـ٩. التقييم الذاتي بيحسّن الأداء أسرع من التخمين."
+    ]
+   ]
+  },
+  "writing": {
+   "note": "الكتابة بتتحسن بالتصحيح مش بالكتابة الكتير. اكتب حاجة قصيرة، صحّحها بنفسك بقايمة مراجعة، وبعدها خلي أداة أو حد يصححها. المرحلة «الكتابة» في المسار بتقول باراجراف ١٠٠ كلمة أسبوعيًا — التاب ده بيقولك إزاي تكتبه صح.",
+   "types": [
+    {
+     "name": "إيميل رسمي",
+     "en": "Formal email",
+     "level": "B1",
+     "structure": [
+      "تحية رسمية: Dear Mr / Ms + الاسم، أو Dear Sir or Madam",
+      "سبب الرسالة في أول سطر",
+      "التفاصيل في فقرة قصيرة (٢–٣ جمل)",
+      "الطلب أو الخطوة المطلوبة بوضوح",
+      "ختام: Kind regards / Yours sincerely + اسمك"
+     ],
+     "phrases": [
+      [
+       "I am writing to enquire about…",
+       "أكتب للاستفسار عن…"
+      ],
+      [
+       "I would be grateful if you could…",
+       "سأكون ممتنًا لو أمكنك…"
+      ],
+      [
+       "Please find attached…",
+       "تجد مرفقًا…"
+      ],
+      [
+       "I look forward to hearing from you.",
+       "أتطلع لسماع ردكم."
+      ]
+     ],
+     "tip": "الإيميل الرسمي مش معناه كلام صعب: جمل قصيرة ومباشرة أفضل من كلمات كبيرة.",
+     "url": "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/index.html",
+     "src": "Purdue OWL"
+    },
+    {
+     "name": "رسالة غير رسمية",
+     "en": "Informal message",
+     "level": "A2",
+     "structure": [
+      "تحية خفيفة: Hi / Hey + الاسم",
+      "سبب الرسالة",
+      "الخبر أو السؤال",
+      "سؤال عنهم في الآخر",
+      "ختام: See you / Take care"
+     ],
+     "phrases": [
+      [
+       "How's it going?",
+       "إيه الأخبار؟"
+      ],
+      [
+       "Just wanted to ask…",
+       "كنت عايز أسأل بس…"
+      ],
+      [
+       "Let me know what you think.",
+       "قوللي رأيك."
+      ],
+      [
+       "Talk soon!",
+       "نتكلم قريب!"
+      ]
+     ],
+     "tip": "في الرسائل غير الرسمية الاختصارات مسموحة (I'm, don't) — في الرسمي لأ.",
+     "url": "https://learnenglish.britishcouncil.org/skills/writing",
+     "src": "British Council"
+    },
+    {
+     "name": "الفقرة المنظمة",
+     "en": "Paragraph (PEEL)",
+     "level": "B1",
+     "structure": [
+      "Point: جملة واحدة تقول الفكرة",
+      "Evidence: مثال أو دليل",
+      "Explain: اشرح الدليل",
+      "Link: اربط بالفكرة اللي بعدها"
+     ],
+     "phrases": [
+      [
+       "One reason is that…",
+       "سبب من الأسباب إن…"
+      ],
+      [
+       "For example,…",
+       "على سبيل المثال…"
+      ],
+      [
+       "This shows that…",
+       "ده بيوضح إن…"
+      ],
+      [
+       "As a result,…",
+       "نتيجة لكده…"
+      ]
+     ],
+     "tip": "فقرة واحدة = فكرة واحدة. لو لقيت نفسك بتقول فكرتين، اعمل فقرتين.",
+     "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html",
+     "src": "Purdue OWL"
+    },
+    {
+     "name": "مقال رأي",
+     "en": "Opinion essay",
+     "level": "B2",
+     "structure": [
+      "مقدمة: الموضوع + رأيك بوضوح (أو خطة المقال)",
+      "سبب أول + مثال",
+      "سبب تاني + مثال",
+      "اعتراض معاكس + رد قصير",
+      "خاتمة: أعيد رأيك بصيغة تانية"
+     ],
+     "phrases": [
+      [
+       "In my view,…",
+       "من وجهة نظري…"
+      ],
+      [
+       "It is often argued that…",
+       "بيتقال كتير إن…"
+      ],
+      [
+       "However, this argument ignores…",
+       "لكن الحجة دي بتتجاهل…"
+      ],
+      [
+       "To sum up,…",
+       "خلاصة القول…"
+      ]
+     ],
+     "tip": "متكتبش In my opinion في كل فقرة. مرة في المقدمة كفاية.",
+     "url": "https://learnenglish.britishcouncil.org/skills/writing",
+     "src": "British Council"
+    },
+    {
+     "name": "مقال مزايا وعيوب",
+     "en": "Advantages & disadvantages",
+     "level": "B2",
+     "structure": [
+      "مقدمة: الموضوع بدون رأي",
+      "ميزتين بمثالين",
+      "عيبين بمثالين",
+      "خاتمة: توازن + رأيك لو مطلوب"
+     ],
+     "phrases": [
+      [
+       "The main advantage is…",
+       "الميزة الأساسية هي…"
+      ],
+      [
+       "On the other hand,…",
+       "من ناحية تانية…"
+      ],
+      [
+       "A further drawback is…",
+       "عيب تاني هو…"
+      ],
+      [
+       "On balance,…",
+       "بالمحصلة…"
+      ]
+     ],
+     "tip": "خلي عدد المزايا والعيوب متوازن، وإلا المقال يبقى رأي متخفي.",
+     "url": "https://owl.purdue.edu/owl/general_writing/index.html",
+     "src": "Purdue OWL"
+    },
+    {
+     "name": "تقرير قصير",
+     "en": "Short report",
+     "level": "B2",
+     "structure": [
+      "عنوان + الغرض",
+      "المنهج أو طريقة جمع المعلومات",
+      "النتائج (أرقام/ملاحظات)",
+      "التوصيات"
+     ],
+     "phrases": [
+      [
+       "The aim of this report is to…",
+       "هدف التقرير هو…"
+      ],
+      [
+       "The findings suggest that…",
+       "النتائج بتشير إلى…"
+      ],
+      [
+       "It is recommended that…",
+       "يُوصى بأن…"
+      ],
+      [
+       "Further research is needed.",
+       "محتاج بحث إضافي."
+      ]
+     ],
+     "tip": "التقرير بيقوله الأرقام مش الإحساس: بدل very many اكتب 34 من 50.",
+     "url": "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/index.html",
+     "src": "Purdue OWL"
+    },
+    {
+     "name": "السيرة الذاتية (CV)",
+     "en": "CV / résumé",
+     "level": "B1",
+     "structure": [
+      "بيانات التواصل + سطر ملخص",
+      "التعليم",
+      "الخبرة/المشاريع (نتائج بأرقام)",
+      "المهارات (لغات، تقنية)",
+      "شهادات ودورات"
+     ],
+     "phrases": [
+      [
+       "Built a platform used by 500 students.",
+       "بنيت منصة بيستخدمها ٥٠٠ طالب."
+      ],
+      [
+       "Led a team of four.",
+       "قدت فريق من ٤ أفراد."
+      ],
+      [
+       "Improved response time by 30%.",
+       "حسّنت زمن الاستجابة بنسبة ٣٠٪."
+      ]
+     ],
+     "tip": "اكتب إنجاز مش مسؤولية: \"responsible for social media\" أضعف من \"grew followers from 200 to 4,000\".",
+     "url": "https://europa.eu/europass/en",
+     "src": "Europass"
+    },
+    {
+     "name": "خطاب تغطية",
+     "en": "Cover letter",
+     "level": "B2",
+     "structure": [
+      "لمين وليه بتكتب",
+      "جملتين عن خبرتك المرتبطة بالوظيفة",
+      "مثال واحد بنتيجة",
+      "ليه انت للشركة دي تحديدًا",
+      "دعوة لمقابلة + شكر"
+     ],
+     "phrases": [
+      [
+       "I am applying for the position of…",
+       "أنا أتقدم لوظيفة…"
+      ],
+      [
+       "In my previous role, I…",
+       "في دوري السابق، أنا…"
+      ],
+      [
+       "I believe I can contribute to…",
+       "أعتقد إني أقدر أساهم في…"
+      ],
+      [
+       "I would welcome the opportunity to discuss…",
+       "أرحب بفرصة مناقشة…"
+      ]
+     ],
+     "tip": "الخطاب مش نسخة من الـCV: هو بيقول ليه انت مناسب للشركة دي، مش بيعيد سيرتك.",
+     "url": "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/index.html",
+     "src": "Purdue OWL"
+    },
+    {
+     "name": "التلخيص وإعادة الصياغة",
+     "en": "Summary & paraphrase",
+     "level": "B1",
+     "structure": [
+      "اقرا وحدد الفكرة الرئيسية",
+      "اكتبها بكلماتك بدون النظر للنص",
+      "قارن: هل المعنى اتغير؟",
+      "اذكر المصدر لو ده مطلوب"
+     ],
+     "phrases": [
+      [
+       "The article argues that…",
+       "المقال بيرى إن…"
+      ],
+      [
+       "In other words,…",
+       "بعبارة تانية…"
+      ],
+      [
+       "The author suggests…",
+       "المؤلف بيقترح…"
+      ]
+     ],
+     "tip": "إعادة الصياغة مش تغيير كلمات بس — لازم تغيّر تركيب الجملة كمان.",
+     "url": "https://owl.purdue.edu/owl/research_and_citation/using_research/index.html",
+     "src": "Purdue OWL"
+    },
+    {
+     "name": "الملخص الشخصي / statement",
+     "en": "Personal statement",
+     "level": "B2",
+     "structure": [
+      "جملة افتتاحية فيها دافع حقيقي",
+      "قصة قصيرة تشرح بدايتك",
+      "إنجاز واحد محدد",
+      "ليه البرنامج/الجامعة دي",
+      "خطتك بعدها"
+     ],
+     "phrases": [
+      [
+       "My interest in … began when…",
+       "اهتمامي بـ… بدأ لما…"
+      ],
+      [
+       "This experience taught me…",
+       "التجربة دي علمتني…"
+      ],
+      [
+       "I hope to develop…",
+       "أتمنى أطوّر…"
+      ]
+     ],
+     "tip": "الجملة الأولى بتحدد مصير الباقي. ابدأ بحكاية أو سؤال، مش بـ\"I am writing to apply\".",
+     "url": "https://learnenglish.britishcouncil.org/skills/writing",
+     "src": "British Council"
+    }
+   ],
+   "tools": [
+    {
+     "name": "Write & Improve",
+     "url": "https://writeandimprove.com/",
+     "desc": "من Cambridge: تكتب نص وتاخد تصحيح فوري بمستوى CEFR — مجاني.",
+     "price": "مجاني"
+    },
+    {
+     "name": "LanguageTool",
+     "url": "https://languagetool.org/",
+     "desc": "تصحيح قواعد وإملاء لأكتر من لغة، بيدعم العربي كمان.",
+     "price": "مجاني (ميزات مدفوعة)"
+    },
+    {
+     "name": "Hemingway Editor",
+     "url": "https://hemingwayapp.com/",
+     "desc": "بيوضح الجمل الطويلة والمعقدة ويقيس قابلية القراءة.",
+     "price": "مجاني"
+    },
+    {
+     "name": "DeepL Write",
+     "url": "https://www.deepl.com/write",
+     "desc": "اقتراحات صياغة بديلة بالإنجليزي — مفيد للرسمي والأكاديمي.",
+     "price": "مجاني (محدود)"
+    },
+    {
+     "name": "Grammarly",
+     "url": "https://www.grammarly.com/",
+     "desc": "تصحيح أثناء الكتابة في المتصفح، النسخة المجانية كفاية للأساسيات.",
+     "price": "مجاني (ميزات مدفوعة)"
+    },
+    {
+     "name": "Purdue OWL",
+     "url": "https://owl.purdue.edu/owl/purdue_owl.html",
+     "desc": "المرجع الأشهر لهيكل المقال والإيميل والاقتباس الأكاديمي.",
+     "price": "مجاني"
+    },
+    {
+     "name": "Europass",
+     "url": "https://europa.eu/europass/en",
+     "desc": "بناء CV أوروبي مجاني بصيغة معتمدة، وبيصدّر PDF.",
+     "price": "مجاني"
+    }
+   ],
+   "checklist": [
+    "كل فقرة فيها فكرة واحدة؟",
+    "الجمل طويلة أكتر من ٢٥ كلمة؟ قصّها.",
+    "الضمائر واضحة (it / this بيرجع على إيه؟)",
+    "الأزمنة متسقة داخل الفقرة؟",
+    "في كلمات مكررة ٣ مرات؟ غيّر واحدة.",
+    "الروابط منطقية (because / however / so) مش حشو؟",
+    "المقدمة بتقول موضوعك في أول سطرين؟",
+    "الخاتمة بتضيف حاجة مش بتعيد المقدمة حرفيًا؟",
+    "الأسماء المفردة فيها a/an/the صح؟",
+    "قريت النص بصوت عالي مرة؟ (الأذن بتلقط اللي العين بتفوته)"
+   ]
+  },
+  "formats": {
+   "note": "دي صيغ جاهزة للنسخ — مش قوالب ملفات (القوالب في تاب «قوالب»)، دي نصوص إنجليزية تكتبها في إيميل أو رسالة أو مقال. غيّر اللي بين الأقواس [ ] بس، وشيل أي سطر مش محتاجه. الصيغ دي من كتابتي ومش منقولة من كتاب.",
+   "items": [
+    {
+     "title": "إيميل رسمي — استفسار",
+     "desc": "تسأل جهة رسمية عن معلومة أو إجراء. مناسب للجامعات والشركات.",
+     "filename": "email-formal-enquiry.txt",
+     "body": "Subject: Enquiry about [topic / programme name]\n\nDear [Mr/Ms Last Name],\n\nI am writing to enquire about [the application deadline / the course requirements].\n\nMy name is [your name], and I am [a student / a recent graduate] in [field] at [school or university]. I would like to know [your specific question].\n\nI would be grateful if you could also confirm [second question, if any].\n\nThank you for your time. I look forward to hearing from you.\n\nKind regards,\n[Your full name]\n[Phone] | [Email]"
+    },
+    {
+     "title": "إيميل متابعة",
+     "desc": "بعتت إيميل ومحدش رد. متابعة مؤدبة بعد ٥–٧ أيام.",
+     "filename": "email-follow-up.txt",
+     "body": "Subject: Following up on my email of [date]\n\nDear [Mr/Ms Last Name],\n\nI hope you are well. I am writing to follow up on my email of [date] regarding [topic].\n\nI understand you may be busy, so I wanted to check whether you had a chance to look at it. Please let me know if you need any further information from me.\n\nThank you again for your help.\n\nKind regards,\n[Your full name]"
+    },
+    {
+     "title": "إيميل اعتذار / تأجيل",
+     "desc": "تعتذر عن تأخير أو تطلب تأجيل ميعاد.",
+     "filename": "email-apology.txt",
+     "body": "Subject: Apology for the delay — [project / task name]\n\nDear [Name],\n\nI am writing to apologise for the delay in [sending the report / completing the task].\n\nI had [a family emergency / an unexpected workload] this week, which affected my schedule. I should have informed you earlier, and I am sorry for that.\n\nI will send [the completed work] by [day, date]. If this is too late for your deadline, I am happy to discuss an alternative.\n\nThank you for your understanding.\n\nKind regards,\n[Your full name]"
+    },
+    {
+     "title": "رسالة لصديق",
+     "desc": "رسالة قصيرة غير رسمية — خبر أو سؤال.",
+     "filename": "message-friend.txt",
+     "body": "Hey [name],\n\nHow's it going? Sorry I haven't written in a while — [reason: exams / work / travel].\n\nI wanted to tell you about [news]. Also, I was wondering: [your question].\n\nLet me know what you think. Talk soon!\n\n[Your name]"
+    },
+    {
+     "title": "تقديم نفسك (سكريبت ٦٠ ثانية)",
+     "desc": "للمقابلات، الاجتماعات، أو أي موقف بتعرّف فيه بنفسك.",
+     "filename": "self-introduction.txt",
+     "body": "Hi, I'm [name], and I'm from [city], Egypt.\n\nI'm [a student / a junior developer] working on [field or project].\n\nI've been learning English for [time], and my main goal this year is to [speak confidently in meetings / pass IELTS].\n\nOutside of study, I'm interested in [hobby 1] and [hobby 2].\n\nNice to meet you."
+    },
+    {
+     "title": "خطاب تغطية (Cover letter)",
+     "desc": "مع الـCV، لوظيفة أو تدريب.",
+     "filename": "cover-letter.txt",
+     "body": "Dear [Hiring Manager's name],\n\nI am applying for the position of [job title] at [company].\n\nI am [a final-year student / a graduate] in [field], with experience in [skill 1] and [skill 2]. In my most recent project, I [what you built or did], which [result: reached 500 users / reduced time by 30%].\n\nI am particularly interested in [company] because [specific reason — a product, a value, a project you know].\n\nI would welcome the opportunity to discuss how I could contribute to your team. Thank you for your consideration.\n\nSincerely,\n[Your full name]\n[Email] | [Phone] | [Portfolio link]"
+    },
+    {
+     "title": "سيرة ذاتية — هيكل جاهز",
+     "desc": "أقسام الـCV بالترتيب، وكل قسم بسطرين. انسخه في Europass أو أي محرر.",
+     "filename": "cv-skeleton.txt",
+     "body": "[FULL NAME]\n[City, Country] | [Phone] | [Email] | [Portfolio / GitHub]\n\nPROFILE\n[One or two lines: who you are, what you do, what you are looking for.]\n\nEDUCATION\n[School / university], [City] — [Degree / grade], [Year]\nRelevant coursework: [3 subjects]\n\nEXPERIENCE / PROJECTS\n[Project or role], [Organisation] — [Month Year – Month Year]\n- [What you did, with a number: built X used by Y people]\n- [What improved, with a result: reduced time by Z%]\n\nSKILLS\nLanguages: Arabic (native), English ([B2 / IELTS 6.5])\nTechnical: [tools, languages]\n\nCERTIFICATES & COURSES\n[Course name] — [Provider], [Year]"
+    },
+    {
+     "title": "مقال رأي — هيكل جاهز",
+     "desc": "خمس فقرات: مقدمة، سببين، اعتراض ورد، خاتمة.",
+     "filename": "opinion-essay-skeleton.txt",
+     "body": "[Topic] is often discussed, and opinions differ. In my view, [your position in one sentence].\n\nOne reason for this is that [reason 1]. For example, [specific example]. This shows that [link back to your position].\n\nA second reason is that [reason 2]. [Evidence or example]. As a result, [consequence].\n\nSome people argue that [opposing view]. However, this argument ignores [what it misses]. [One sentence response].\n\nIn conclusion, [restate your position in different words]. While [acknowledge the other side briefly], [your final judgement]."
+    },
+    {
+     "title": "تقرير قصير",
+     "desc": "تقرير مدرسي أو شغل: غرض، نتائج، توصيات.",
+     "filename": "short-report.txt",
+     "body": "REPORT: [Title]\nPrepared by: [Name] | Date: [Date]\n\n1. AIM\nThe aim of this report is to [describe the purpose].\n\n2. METHOD\nData was collected through [survey of 30 students / interviews / observation] in [place, period].\n\n3. FINDINGS\n- [Finding 1 with a number]\n- [Finding 2 with a number]\n- [Finding 3 with a number]\n\n4. RECOMMENDATIONS\nIt is recommended that [action 1]. In addition, [action 2].\n\n5. CONCLUSION\n[Two lines summarising the main point.]"
+    },
+    {
+     "title": "خطة ٩٠ يوم لتعلم الإنجليزي",
+     "desc": "خطة مكتوبة تبدأ بيها بكرة — عدّل الأرقام على مستواك.",
+     "filename": "english-90-day-plan.txt",
+     "body": "MY 90-DAY ENGLISH PLAN\nStart date: [date] | Current level: [A2 / B1] | Target: [B1 / B2]\n\nDAILY (30 minutes)\n- 10 min vocabulary: [10 new words in Anki]\n- 10 min listening: [6 Minute English, one episode, twice]\n- 10 min speaking: [record one answer, 60 seconds]\n\nWEEKLY\n- 1 writing task: [one email or paragraph, corrected]\n- 1 live conversation: [partner / AI voice, 20 minutes]\n- 1 review: [re-do the week's vocabulary cards]\n\nMONTHLY CHECK\n- Month 1: [finish A2 grammar list]\n- Month 2: [first full mock test]\n- Month 3: [second mock test + decide on exam date]\n\nWHAT I WILL NOT DO\n- [Watch series without subtitles before B2]\n- [Translate every word I don't know]\n- [Study 4 hours one day and nothing for a week]"
+    },
+    {
+     "title": "سؤال مؤدب لمدرّس أو مشرف",
+     "desc": "تطلب توضيح أو تمديد ميعاد بأسلوب محترم.",
+     "filename": "email-to-teacher.txt",
+     "body": "Subject: Question about [assignment / lesson topic]\n\nDear [Mr/Ms Last Name],\n\nI hope you are well. I have a question about [the assignment / the topic we covered on Tuesday].\n\nI understood [what you did understand], but I am not sure about [the specific point]. Could you please explain [the point] or point me to a resource?\n\nThank you for your help.\n\nBest regards,\n[Your name], [class / group]"
+    }
+   ]
+  },
+  "quiz": {
+   "note": "كل جملة متقسمة تلات أجزاء، واحد فيهم بس غلط. دوس على الجزء اللي شايفه غلط: لو صح هيبقى أخضر ويظهرلك التصحيح، ولو غلط هيبقى أحمر وتقدر تجرب تاني. النتيجة بتتحسب على أول محاولة. كل الأسئلة مكتوبة هنا مخصوص للموقع.",
+   "items": [
+    [
+     "A1",
+     "جرامر",
+     [
+      "She",
+      "go",
+      "to school every day."
+     ],
+     1,
+     "goes",
+     "مع she/he/it الفعل بياخد s في المضارع البسيط."
+    ],
+    [
+     "A1",
+     "جرامر",
+     [
+      "I",
+      "are",
+      "a student."
+     ],
+     1,
+     "am",
+     "مع I بنستخدم am مش are."
+    ],
+    [
+     "A1",
+     "جرامر",
+     [
+      "They",
+      "is",
+      "my friends."
+     ],
+     1,
+     "are",
+     "الجمع بياخد are."
+    ],
+    [
+     "A1",
+     "جرامر",
+     [
+      "He",
+      "don't",
+      "like coffee."
+     ],
+     1,
+     "doesn't",
+     "مع he النفي بdoesn't مش don't."
+    ],
+    [
+     "A1",
+     "جرامر",
+     [
+      "There",
+      "is",
+      "two chairs in the room."
+     ],
+     1,
+     "are",
+     "مع الجمع بنقول there are."
+    ],
+    [
+     "A1",
+     "جرامر",
+     [
+      "I have",
+      "a",
+      "orange."
+     ],
+     1,
+     "an",
+     "قبل الحروف المتحركة (a, e, i, o, u) بنستخدم an."
+    ],
+    [
+     "A1",
+     "جرامر",
+     [
+      "My father",
+      "work",
+      "in a bank."
+     ],
+     1,
+     "works",
+     "he/she/it بياخد s: works."
+    ],
+    [
+     "A1",
+     "جرامر",
+     [
+      "We",
+      "was",
+      "at home yesterday."
+     ],
+     1,
+     "were",
+     "we/you/they معاهم were."
+    ],
+    [
+     "A1",
+     "جرامر",
+     [
+      "She can",
+      "to swim",
+      "very well."
+     ],
+     1,
+     "swim",
+     "بعد can الفعل بييجي مصدر من غير to."
+    ],
+    [
+     "A1",
+     "جرامر",
+     [
+      "How much",
+      "students",
+      "are in the class?"
+     ],
+     1,
+     "many",
+     "students معدود، فبنسأل بـhow many."
+    ],
+    [
+     "A1",
+     "مفردات",
+     [
+      "I need to",
+      "lend",
+      "some money from the bank."
+     ],
+     1,
+     "borrow",
+     "borrow = تستلف، lend = تُقرض."
+    ],
+    [
+     "A1",
+     "مفردات",
+     [
+      "Please",
+      "make",
+      "a photo of us."
+     ],
+     1,
+     "take",
+     "بنقول take a photo مش make a photo."
+    ],
+    [
+     "A1",
+     "مفردات",
+     [
+      "Can you",
+      "say",
+      "me your name?"
+     ],
+     1,
+     "tell",
+     "tell + شخص، say + الكلام نفسه."
+    ],
+    [
+     "A1",
+     "حروف جر",
+     [
+      "I was born",
+      "on",
+      "2010."
+     ],
+     1,
+     "in",
+     "مع السنة بنستخدم in مش on."
+    ],
+    [
+     "A1",
+     "حروف جر",
+     [
+      "See you",
+      "in",
+      "Monday."
+     ],
+     1,
+     "on",
+     "مع أيام الأسبوع بنستخدم on."
+    ],
+    [
+     "A1",
+     "حروف جر",
+     [
+      "She goes to work",
+      "at",
+      "the morning."
+     ],
+     1,
+     "in",
+     "in the morning / in the afternoon / in the evening."
+    ],
+    [
+     "A1",
+     "ترتيب الكلمات",
+     [
+      "I",
+      "very like",
+      "this song."
+     ],
+     1,
+     "like this song very much",
+     "very مش بتعدّل الفعل؛ بنقول like ... very much."
+    ],
+    [
+     "A1",
+     "ترتيب الكلمات",
+     [
+      "He",
+      "always is",
+      "late."
+     ],
+     1,
+     "is always",
+     "ظرف التكرار بييجي بعد فعل be: he is always late."
+    ],
+    [
+     "A1",
+     "أخطاء شائعة",
+     [
+      "I am agree",
+      "with",
+      "you."
+     ],
+     0,
+     "I agree",
+     "agree فعل، مش صفة، فمفيش am قبلها."
+    ],
+    [
+     "A1",
+     "أخطاء شائعة",
+     [
+      "I didn't",
+      "went",
+      "to the party."
+     ],
+     1,
+     "go",
+     "بعد didn't الفعل بيرجع مصدر."
+    ],
+    [
+     "A1",
+     "أخطاء شائعة",
+     [
+      "She is",
+      "more taller",
+      "than her sister."
+     ],
+     1,
+     "taller",
+     "taller أصلاً مقارنة، فمفيش more."
+    ],
+    [
+     "A1",
+     "أخطاء شائعة",
+     [
+      "I have",
+      "a good news",
+      "for you."
+     ],
+     1,
+     "good news",
+     "news غير معدودة، فمفيش a."
+    ],
+    [
+     "A2",
+     "جرامر",
+     [
+      "Yesterday I",
+      "go",
+      "to the market."
+     ],
+     1,
+     "went",
+     "مع yesterday بنستخدم الماضي البسيط."
+    ],
+    [
+     "A2",
+     "جرامر",
+     [
+      "She",
+      "has finished",
+      "her homework yesterday."
+     ],
+     1,
+     "finished",
+     "مع وقت ماضي محدد بنستخدم الماضي البسيط مش التام."
+    ],
+    [
+     "A2",
+     "جرامر",
+     [
+      "If it",
+      "will rain",
+      "we will stay home."
+     ],
+     1,
+     "rains",
+     "بعد if بنستخدم مضارع بسيط مش will."
+    ],
+    [
+     "A2",
+     "جرامر",
+     [
+      "I am",
+      "interesting",
+      "in history."
+     ],
+     1,
+     "interested",
+     "interested = شخص مهتم، interesting = حاجة مشوّقة."
+    ],
+    [
+     "A2",
+     "جرامر",
+     [
+      "He",
+      "enjoys",
+      "to read books."
+     ],
+     1,
+     "reading",
+     "enjoy بياخد فعل + ing."
+    ],
+    [
+     "A2",
+     "جرامر",
+     [
+      "She",
+      "didn't",
+      "went home early."
+     ],
+     1,
+     "go",
+     "بعد didn't الفعل مصدر."
+    ],
+    [
+     "A2",
+     "جرامر",
+     [
+      "There",
+      "were",
+      "a lot of traffic today."
+     ],
+     1,
+     "was",
+     "traffic غير معدودة، فبتاخد was."
+    ],
+    [
+     "A2",
+     "جرامر",
+     [
+      "I have lived here",
+      "since",
+      "three years."
+     ],
+     1,
+     "for",
+     "for + مدة، since + نقطة بداية."
+    ],
+    [
+     "A2",
+     "جرامر",
+     [
+      "This is",
+      "the most easiest",
+      "question."
+     ],
+     1,
+     "the easiest",
+     "easiest أصلاً تفضيل، فمفيش most."
+    ],
+    [
+     "A2",
+     "جرامر",
+     [
+      "He asked me",
+      "where do I live",
+      "."
+     ],
+     1,
+     "where I lived",
+     "في الكلام غير المباشر الترتيب عادي بدون do."
+    ],
+    [
+     "A2",
+     "مفردات",
+     [
+      "I need to",
+      "do",
+      "a decision about my future."
+     ],
+     1,
+     "make",
+     "بنقول make a decision."
+    ],
+    [
+     "A2",
+     "مفردات",
+     [
+      "She",
+      "said",
+      "me that she was tired."
+     ],
+     1,
+     "told",
+     "tell + شخص (told me)، say من غير مفعول شخص."
+    ],
+    [
+     "A2",
+     "مفردات",
+     [
+      "We had",
+      "a big travel",
+      "last summer."
+     ],
+     1,
+     "a long trip",
+     "travel غير معدودة؛ بنقول a trip أو a journey."
+    ],
+    [
+     "A2",
+     "مفردات",
+     [
+      "He is very",
+      "sensible",
+      "to cold weather."
+     ],
+     1,
+     "sensitive",
+     "sensitive = حساس، sensible = عاقل."
+    ],
+    [
+     "A2",
+     "حروف جر",
+     [
+      "I'm good",
+      "in",
+      "maths."
+     ],
+     1,
+     "at",
+     "good at + مهارة."
+    ],
+    [
+     "A2",
+     "حروف جر",
+     [
+      "She is married",
+      "with",
+      "a doctor."
+     ],
+     1,
+     "to",
+     "married to + شخص."
+    ],
+    [
+     "A2",
+     "حروف جر",
+     [
+      "We arrived",
+      "to",
+      "the airport late."
+     ],
+     1,
+     "at",
+     "arrive at مكان، arrive in مدينة/بلد."
+    ],
+    [
+     "A2",
+     "حروف جر",
+     [
+      "I'm looking forward",
+      "for",
+      "meeting you."
+     ],
+     1,
+     "to",
+     "look forward to + فعل+ing."
+    ],
+    [
+     "A2",
+     "ترتيب الكلمات",
+     [
+      "She",
+      "gave to him",
+      "the book."
+     ],
+     1,
+     "gave him",
+     "الفعل give بياخد مفعولين بدون to: gave him the book."
+    ],
+    [
+     "A2",
+     "ترتيب الكلمات",
+     [
+      "I",
+      "like very much",
+      "this film."
+     ],
+     1,
+     "like this film very much",
+     "very much بتيجي في الآخر."
+    ],
+    [
+     "A2",
+     "أخطاء شائعة",
+     [
+      "I am living",
+      "here",
+      "since 2020."
+     ],
+     0,
+     "I have lived",
+     "مع since بنستخدم المضارع التام."
+    ],
+    [
+     "A2",
+     "أخطاء شائعة",
+     [
+      "He",
+      "don't have",
+      "any money."
+     ],
+     1,
+     "doesn't have",
+     "مع he النفي بdoesn't."
+    ],
+    [
+     "A2",
+     "أخطاء شائعة",
+     [
+      "Can you",
+      "explain me",
+      "this rule?"
+     ],
+     1,
+     "explain this rule to me",
+     "explain بياخد to قبل الشخص."
+    ],
+    [
+     "B1",
+     "جرامر",
+     [
+      "When I arrived,",
+      "he has already left",
+      "."
+     ],
+     1,
+     "he had already left",
+     "حدث قبل حدث ماضي تاني: past perfect."
+    ],
+    [
+     "B1",
+     "جرامر",
+     [
+      "If I",
+      "would have",
+      "more time, I would travel."
+     ],
+     1,
+     "had",
+     "الشرط التاني: if + past simple."
+    ],
+    [
+     "B1",
+     "جرامر",
+     [
+      "She suggested",
+      "to go",
+      "to the cinema."
+     ],
+     1,
+     "going",
+     "suggest + فعل+ing."
+    ],
+    [
+     "B1",
+     "جرامر",
+     [
+      "The report",
+      "was wrote",
+      "by the manager."
+     ],
+     1,
+     "was written",
+     "المبني للمجهول: be + التصريف التالت."
+    ],
+    [
+     "B1",
+     "جرامر",
+     [
+      "I'm used to",
+      "get up",
+      "early."
+     ],
+     1,
+     "getting up",
+     "used to + فعل+ing لما تكون عادة موجودة."
+    ],
+    [
+     "B1",
+     "جرامر",
+     [
+      "The number of students",
+      "are",
+      "increasing every year."
+     ],
+     1,
+     "is",
+     "the number of + جمع بياخد فعل مفرد."
+    ],
+    [
+     "B1",
+     "جرامر",
+     [
+      "He said",
+      "that he will come",
+      "tomorrow."
+     ],
+     1,
+     "would come",
+     "في الكلام المنقول will بتتحول would."
+    ],
+    [
+     "B1",
+     "جرامر",
+     [
+      "This is the man",
+      "which",
+      "helped me."
+     ],
+     1,
+     "who",
+     "who للأشخاص، which للأشياء."
+    ],
+    [
+     "B1",
+     "جرامر",
+     [
+      "I'd rather",
+      "to stay",
+      "at home tonight."
+     ],
+     1,
+     "stay",
+     "would rather + مصدر بدون to."
+    ],
+    [
+     "B1",
+     "جرامر",
+     [
+      "Despite",
+      "it was raining",
+      ", we went out."
+     ],
+     1,
+     "the rain",
+     "despite + اسم/فعل+ing، مش جملة كاملة."
+    ],
+    [
+     "B1",
+     "مفردات",
+     [
+      "The film was",
+      "boring",
+      "and I was boring too."
+     ],
+     2,
+     "bored",
+     "boring بتوصف الحاجة، bored بتوصف الشخص."
+    ],
+    [
+     "B1",
+     "مفردات",
+     [
+      "I made a lot of",
+      "progresses",
+      "in my English this year."
+     ],
+     1,
+     "progress",
+     "progress غير معدودة، فمفيش جمع بـes."
+    ],
+    [
+     "B1",
+     "مفردات",
+     [
+      "She has",
+      "a very strong pronunciation",
+      "in English."
+     ],
+     1,
+     "a very strong accent",
+     "بنقول accent قوي، مش pronunciation قوي."
+    ],
+    [
+     "B1",
+     "حروف جر",
+     [
+      "I'm afraid",
+      "from",
+      "dogs."
+     ],
+     1,
+     "of",
+     "afraid of مش afraid from."
+    ],
+    [
+     "B1",
+     "حروف جر",
+     [
+      "He insisted",
+      "to pay",
+      "for the meal."
+     ],
+     1,
+     "on paying",
+     "insist on + فعل+ing."
+    ],
+    [
+     "B1",
+     "حروف جر",
+     [
+      "We discussed",
+      "about",
+      "the plan."
+     ],
+     1,
+     "the plan",
+     "discuss بياخد مفعول مباشر بدون about."
+    ],
+    [
+     "B1",
+     "ترتيب الكلمات",
+     [
+      "Never I have",
+      "seen",
+      "such a thing."
+     ],
+     0,
+     "Never have I",
+     "بعد never بنقلب الترتيب."
+    ],
+    [
+     "B1",
+     "ترتيب الكلمات",
+     [
+      "He asked me",
+      "what time was it",
+      "."
+     ],
+     1,
+     "what time it was",
+     "في الكلام غير المباشر الفعل في الآخر."
+    ],
+    [
+     "B1",
+     "أخطاء شائعة",
+     [
+      "I have",
+      "less",
+      "friends than before."
+     ],
+     1,
+     "fewer",
+     "fewer للمعدود، less لغير المعدود."
+    ],
+    [
+     "B1",
+     "أخطاء شائعة",
+     [
+      "She",
+      "explained me",
+      "the problem."
+     ],
+     1,
+     "explained the problem to me",
+     "explain + to + الشخص."
+    ],
+    [
+     "B1",
+     "أخطاء شائعة",
+     [
+      "He is",
+      "more intelligenter",
+      "than his brother."
+     ],
+     1,
+     "more intelligent",
+     "مفيش more مع صفة أصلاً في صيغة التفضيل."
+    ],
+    [
+     "B1",
+     "أخطاء شائعة",
+     [
+      "I look forward",
+      "to hear",
+      "from you."
+     ],
+     1,
+     "to hearing",
+     "look forward to + فعل+ing."
+    ],
+    [
+     "B1",
+     "أخطاء شائعة",
+     [
+      "Everybody",
+      "have",
+      "finished the test."
+     ],
+     1,
+     "has",
+     "everybody مفرد فبياخد has."
+    ],
+    [
+     "B1",
+     "أخطاء شائعة",
+     [
+      "I would rather",
+      "you don't",
+      "tell anyone."
+     ],
+     1,
+     "didn't",
+     "would rather + past simple للحد التاني."
+    ],
+    [
+     "B1",
+     "أخطاء شائعة",
+     [
+      "The news",
+      "are",
+      "very surprising."
+     ],
+     1,
+     "is",
+     "news مفرد رغم الـs."
+    ],
+    [
+     "B1",
+     "أخطاء شائعة",
+     [
+      "She",
+      "has been working",
+      "here since three months."
+     ],
+     1,
+     "for three months",
+     "since + نقطة بداية، for + مدة."
+    ]
+   ]
+  },
+  "opportunities": {
+   "note": "فرص حقيقية مرتبطة بالإنجليزي: شهادات مجانية، برامج مجانية من جهات رسمية، وامتحانات مدفوعة مكتوب عليها السعر. راجع الصفحة الرسمية قبل أي موعد — التواريخ بتتغير، ومفيش فرصة هنا محتاجة فلوس من غير ما تكون مكتوب عليها.",
+   "items": [
+    {
+     "title": "شهادة إنجليزي للمبرمجين A2",
+     "org": "freeCodeCamp",
+     "url": "https://www.freecodecamp.org/learn/a2-english-for-developers/",
+     "desc": "دورة مجانية بمستوى A2 مخصوصة للمبرمجين، بامتحان وشهادة مجانية في الآخر — موجودة كمان في تاب الكورسات.",
+     "type": "شهادة مجانية",
+     "price": "مجاني"
+    },
+    {
+     "title": "شهادة إنجليزي للمبرمجين B1",
+     "org": "freeCodeCamp",
+     "url": "https://www.freecodecamp.org/learn/b1-english-for-developers/",
+     "desc": "المستوى اللي بعد A2: محادثة شغل ومصطلحات تقنية، وامتحان شهادة مجاني.",
+     "type": "شهادة مجانية",
+     "price": "مجاني"
+    },
+    {
+     "title": "اختبار تحديد مستوى معتمد",
+     "org": "Cambridge English",
+     "url": "https://www.cambridgeenglish.org/test-your-english/",
+     "desc": "اختبار مستوى مجاني من Cambridge بيقولك مستوى CEFR التقريبي — أول خطوة في المسار.",
+     "type": "تحديد مستوى",
+     "price": "مجاني"
+    },
+    {
+     "title": "موارد Cambridge المجانية",
+     "org": "Cambridge English",
+     "url": "https://www.cambridgeenglish.org/learning-english/free-resources/",
+     "desc": "أوراق تدريب وامتحانات تجريبية رسمية لكل المستويات — من غير تسجيل.",
+     "type": "موارد وامتحانات تجريبية",
+     "price": "مجاني"
+    },
+    {
+     "title": "IELTS — التحضير الرسمي",
+     "org": "IELTS",
+     "url": "https://www.ielts.org/take-a-test/preparation-resources",
+     "desc": "نماذج وأدلة تحضير رسمية من الجهة اللي بتعمل الامتحان. الامتحان نفسه برسوم.",
+     "type": "امتحان دولي",
+     "price": "التحضير مجاني · الامتحان مدفوع"
+    },
+    {
+     "title": "TOEFL iBT — تحضير",
+     "org": "ETS",
+     "url": "https://www.ets.org/toefl/test-takers/ibt/prepare.html",
+     "desc": "مواد تحضير رسمية واختبار تجريبي مجاني محدود. الامتحان برسوم.",
+     "type": "امتحان دولي",
+     "price": "التحضير مجاني · الامتحان مدفوع"
+    },
+    {
+     "title": "Duolingo English Test",
+     "org": "Duolingo",
+     "url": "https://englishtest.duolingo.com/",
+     "desc": "امتحان إنجليزي أونلاين مقبول في جامعات كتير، ونتيجته أسرع من IELTS. فيه تدريب مجاني على الموقع.",
+     "type": "امتحان دولي",
+     "price": "مدفوع · التدريب مجاني"
+    },
+    {
+     "title": "English Access Microscholarship",
+     "org": "US Department of State",
+     "url": "https://exchanges.state.gov/non-us/program/english-access-microscholarship-program",
+     "desc": "برنامج منح لتعليم الإنجليزي للطلاب ١٣–٢٠ سنة في بلاد منها مصر، بتمويل أمريكي — تابع إعلانات السفارة الأمريكية في القاهرة.",
+     "type": "منحة",
+     "price": "مجاني"
+    },
+    {
+     "title": "American English — موارد مجانية",
+     "org": "US Department of State",
+     "url": "https://americanenglish.state.gov/resources",
+     "desc": "كتب ومواد تدريس ودروس أمريكية مجانية للتحميل، وندوات أونلاين للمدرسين والمتعلمين.",
+     "type": "موارد مجانية",
+     "price": "مجاني"
+    },
+    {
+     "title": "OpenLearn — لغات",
+     "org": "The Open University",
+     "url": "https://www.open.edu/openlearn/languages",
+     "desc": "كورسات لغات مجانية من جامعة مفتوحة، وبعضها بيدّي شهادة مشاركة مجانية.",
+     "type": "كورسات مجانية",
+     "price": "مجاني"
+    },
+    {
+     "title": "British Council Egypt — إنجليزي",
+     "org": "British Council",
+     "url": "https://www.britishcouncil.org.eg/en/english",
+     "desc": "كورسات وامتحانات IELTS في مصر، وموارد مجانية على موقع LearnEnglish.",
+     "type": "كورسات وامتحانات",
+     "price": "الكورسات مدفوعة · الموارد مجانية"
+    },
+    {
+     "title": "Toastmasters — خطابة",
+     "org": "Toastmasters International",
+     "url": "https://www.toastmasters.org/",
+     "desc": "أندية خطابة بالإنجليزي في القاهرة والإسكندرية — زيارة الاجتماع مجانًا، والعضوية برسوم سنوية.",
+     "type": "ممارسة كلام",
+     "price": "الزيارة مجانية · العضوية مدفوعة"
+    }
+   ]
+  },
+  "books": [
+   {
+    "title": "English Grammar in Use",
+    "author": "Raymond Murphy — Cambridge",
+    "note": "كتاب القواعد الأشهر في العالم: صفحة شرح + صفحة تمارين لكل قاعدة، بمستويات. مدفوع (كتاب أو نسخة إلكترونية) — الشراء من صفحة الناشر الرسمية.",
+    "url": "https://www.cambridge.org/gb/cambridgeenglish/catalog/grammar-vocabulary-and-pronunciation/english-grammar-use-5th-edition"
+   },
+   {
+    "title": "Cambridge Grammar (مرجع أونلاين)",
+    "author": "Cambridge University Press",
+    "note": "مرجع قواعد كامل مجاني على الموقع: شرح لكل قاعدة بأمثلة وملاحظات استخدام. ده اللي بيفتحه الواحد بدل ما يدوّر في جوجل.",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/"
+   },
+   {
+    "title": "Purdue OWL",
+    "author": "Purdue University",
+    "note": "دليل الكتابة الأكاديمية والمهنية: هيكل المقال، الإيميل، الاقتباس، وعلامات الترقيم. مجاني بالكامل.",
+    "url": "https://owl.purdue.edu/owl/purdue_owl.html"
+   },
+   {
+    "title": "Oxford 3000 / 5000",
+    "author": "Oxford University Press",
+    "note": "قوائم الكلمات الأكثر استخدامًا في الإنجليزي، مرتبة بالمستوى (A1–B2/C1). ابدأ بالـ3000 — دي بتغطي معظم الكلام اليومي.",
+    "url": "https://www.oxfordlearnersdictionaries.com/wordlists/oxford3000-5000"
+   },
+   {
+    "title": "Oxford Advanced Learner's Dictionary",
+    "author": "Oxford University Press",
+    "note": "قاموس المتعلمين: معنى مبسّط، أمثلة، نطق صوتي، وبيقولك مستوى الكلمة. مجاني أونلاين.",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   },
+   {
+    "title": "The Elements of Style",
+    "author": "William Strunk Jr. (1918)",
+    "note": "كتاب صغير عن الكتابة الواضحة، من الملكية العامة — نسخة مجانية كاملة على Project Gutenberg. لسه بينصح بيه لحد اليوم.",
+    "url": "https://www.gutenberg.org/ebooks/37134"
+   },
+   {
+    "title": "Project Gutenberg — قراءة موسّعة",
+    "author": "Project Gutenberg",
+    "note": "أكتر من ٧٠ ألف كتاب بالإنجليزي ملكية عامة ومجاني بالكامل: ابدأ بكتب قصيرة (short stories) عشان تخلّص كتاب وتكمّل.",
+    "url": "https://www.gutenberg.org/"
+   },
+   {
+    "title": "American English — مكتبة مجانية",
+    "author": "US Department of State",
+    "note": "كتب ومواد قراءة واستماع أمريكية مجانية للتحميل، بعضها بمستويات مبسطة للمتعلمين.",
+    "url": "https://americanenglish.state.gov/resources"
+   },
+   {
+    "title": "Cambridge English — موارد مجانية",
+    "author": "Cambridge University Press & Assessment",
+    "note": "أوراق تدريب وامتحانات تجريبية رسمية لكل المستويات — مجانية بدون تسجيل.",
+    "url": "https://www.cambridgeenglish.org/learning-english/free-resources/"
+   },
+   {
+    "title": "IELTS — نماذج التحضير الرسمية",
+    "author": "IELTS / British Council / IDP",
+    "note": "نماذج امتحانات وأدلة تحضير رسمية مجانية، والامتحان نفسه برسوم.",
+    "url": "https://www.ielts.org/take-a-test/preparation-resources"
+   }
+  ],
+  "tips": [
+   "الاستمرارية أهم من عدد الساعات: ٣٠ دقيقة كل يوم أحسن من ٤ ساعات مرة في الأسبوع. المخ بيثبت اللغة بالتكرار المتباعد.",
+   "اتعلم الكلمة في جملة، مش لوحدها. make a decision مش do a decision — الكلمة اللي بتيجي معاها (collocation) هي اللي بتخلي كلامك طبيعي.",
+   "متترجمش كلمة بكلمة وانت بتقرا أو بتسمع. اقرا الجملة كلها واستنتج المعنى، وبعدها شوف القاموس لو محتاج.",
+   "سجّل نفسك مرة في الأسبوع. الأخطاء اللي بتسمعها بنفسك بتختفي أسرع من اللي حد بيقولها لك.",
+   "احتفظ بدفتر أخطاء: ٣ أخطاء بتكررها، مش ٣٠. راجعهم قبل كل تمرين كتابة أو كلام.",
+   "المستوى مش رقم في الشهادة: لو بتفهم ٧٠٪ من مقطع بمستواك، ده المستوى المناسب للتدريب. أعلى من كده بيحبط، وأقل بيملّل.",
+   "الإنجليزي مش امتحان قواعد: القواعد ٢٠٪ من التقدم، والباقي استماع وكلام وقراءة حقيقية.",
+   "متستناش «تبقى جاهز» عشان تتكلم. الكلام بيبدأ من أول أسبوع بجمل بسيطة، والثقة بتبني بالاستخدام مش بالانتظار.",
+   "استخدم الـAI للتصحيح مش للترجمة. \"صحّح لي\" بتعلمك، و\"ترجم لي\" بتخليك تعتمد عليه.",
+   "المراجعة قبل النوم بتفرق: راجع ١٠ كلمات قبل ما تنام، وفي الصبح هتلاقي نسبتهم أعلى. النوم بيثبت المعلومة.",
+   "القراءة بصوت عالي ٥ دقايق يوميًا بتحسّن النطق والطلاقة، ومحتاجة صفر تجهيز.",
+   "الامتحان (IELTS/TOEFL) ليه استراتيجية: جرّب نموذج كامل بالوقت قبل الامتحان الحقيقي بشهر على الأقل، واعرف درجة كل جزء."
+  ]
+ }
+};

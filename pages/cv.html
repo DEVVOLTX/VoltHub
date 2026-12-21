@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script src="../js/landscape.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مولّد الـ CV من تقدمك · VoltHub</title>
+<meta name="description" content="حوّل اللي خلصته في VoltHub لسيرة ذاتية إنجليزي جاهزة للـ ATS: خطوات ومجالات ومراحل وامتحانات، على شكل PDF للطباعة وملف TXT. كله على جهازك، مفيش أي حاجة بتتبعت.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volt-hub-tau.vercel.app/pages/cv">
+<meta name="theme-color" content="#070b0e">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/neo-standalone.css">
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body.vh-cv{margin:0;line-height:1.8}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 70px}
+
+  /* ---------- البار ---------- */
+  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+  .brand .mark{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;
+    background:linear-gradient(145deg,#a78bfa,#7c3aed);box-shadow:0 0 18px rgba(124,58,237,.7);color:#fff}
+  .brand b{font-size:17px;letter-spacing:.02em;color:#fff}
+  .bar .spacer{flex:1}
+  .bar .back{font-size:.8rem;padding:7px 14px}
+
+  /* ---------- الهيرو ---------- */
+  .hero{margin-top:16px;padding:26px 22px 22px}
+  .hero h1{margin:0 0 10px;font-size:clamp(1.7rem,5.4vw,2.5rem);line-height:1.18;
+    background:linear-gradient(180deg,#fff 35%,#c9bfff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:0;color:var(--n-muted);font-size:.95rem;max-width:70ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .meta span{font-size:.76rem;font-weight:700;color:var(--n-muted);
+    background:rgba(255,255,255,.05);border:1px solid var(--n-line);border-radius:99px;padding:5px 12px}
+  .meta span b{color:var(--n-text)}
+
+  /* ---------- الشبكة ---------- */
+  .grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+  .grid[hidden]{display:none!important}
+
+  /* ---------- الفورم ---------- */
+  .panel{background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+    border:1px solid var(--n-line);border-radius:20px;box-shadow:var(--n-shadow)}
+  .form{padding:18px 18px 16px}
+  .form h2{margin:0 0 4px;font-size:1rem;color:#fff}
+  .form .hint{margin:0 0 14px;font-size:.78rem;color:var(--n-muted);line-height:1.65}
+  .fld{margin-bottom:11px}
+  .fld label{display:block;font-size:.76rem;font-weight:700;color:var(--n-muted);margin-bottom:5px}
+  .fld label small{font-weight:600;color:#8f88b8}
+  .fld input{width:100%;font-family:var(--n-font);font-size:.88rem;color:#fff;
+    background:rgba(9,6,24,.62);border:1px solid var(--n-line);border-radius:11px;padding:9px 12px;outline:none}
+  .fld input:focus{border-color:rgba(167,139,250,.7);box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+  .fld.ltr input{direction:ltr;text-align:left;font-family:var(--n-mono);font-size:.82rem}
+  .acts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .acts button{width:100%;font-size:.9rem;padding:12px 14px}
+  .acts button.ghost{background:rgba(255,255,255,.06);border:1px solid var(--n-line-2);box-shadow:none}
+  .acts button[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+  .acts .reset{background:none;border:0;box-shadow:none;color:var(--n-muted);font-size:.76rem;
+    font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 0}
+  .note{margin-top:12px;font-size:.75rem;color:var(--n-muted);line-height:1.7;
+    background:rgba(0,212,232,.07);border:1px solid rgba(0,212,232,.24);border-radius:12px;padding:10px 12px}
+  .note b{color:#c9f6fb}
+
+  /* ---------- الأرقام ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .stat{background:rgba(255,255,255,.05);border:1px solid var(--n-line);border-radius:13px;padding:9px 10px;text-align:center}
+  .stat b{display:block;font-family:var(--n-mono);font-size:1.05rem;color:#fff;line-height:1.3}
+  .stat span{font-size:.68rem;color:var(--n-muted);font-weight:700}
+
+  /* ---------- المعاينة ---------- */
+  .preview{padding:16px}
+  .preview .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .preview .head h2{margin:0;font-size:.95rem;color:#fff}
+  .preview .head .tag{font-size:.7rem;font-weight:700;color:#b8aef0;background:rgba(139,92,246,.16);
+    border:1px solid rgba(167,139,250,.35);border-radius:99px;padding:3px 9px}
+  .preview .head .spacer{flex:1}
+  .preview .head .pbtn{font-size:.76rem;padding:7px 13px;border-radius:11px}
+  .paperwrap{overflow-x:auto;padding-bottom:6px}
+
+  /* ---------- ورقة الـ CV (إنجليزي، عمود واحد، أبيض) ---------- */
+  .cv-sheet{
+    width:210mm;min-height:297mm;margin:0 auto;padding:16mm 15mm;background:#fff;color:#111;
+    direction:ltr;text-align:left;font-family:Arial,Helvetica,'Liberation Sans',sans-serif;
+    font-size:10.4pt;line-height:1.5;border-radius:6px;box-shadow:0 24px 60px -30px rgba(0,0,0,.85);
+  }
+  .cv-sheet *{max-width:100%}
+  /* اللون الأسود بالقوة: ستايل الموقع بيلوّن h1/h2 جوه .panel، والـ CV لازم يفضل أبيض/أسود */
+  .cv-sheet h1,.cv-sheet h2,.cv-sheet p,.cv-sheet li,.cv-sheet span,.cv-sheet small{color:#111!important;-webkit-text-fill-color:#111!important}
+  .cv-sheet h1{font-size:20pt;line-height:1.15;margin:0 0 3px;font-weight:700;letter-spacing:.01em}
+  .cv-sheet .cv-contact{margin:0 0 2px;font-size:9.6pt;color:#222;word-break:break-word}
+  .cv-sheet .cv-contact span.sep{color:#888;padding:0 4px}
+  .cv-sheet .cv-headline{margin:6px 0 0;font-size:10.8pt;font-weight:700;color:#111}
+  .cv-sheet h2{font-size:10.6pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    margin:14px 0 5px;padding-bottom:3px;border-bottom:1px solid #bbb}
+  .cv-sheet p{margin:0 0 6px}
+  .cv-sheet ul{margin:0;padding-left:16px}
+  .cv-sheet li{margin:0 0 3px}
+  .cv-sheet .cv-sub{font-weight:700;margin:6px 0 2px}
+  .cv-sheet .cv-sub small{font-weight:400;color:#444}
+  .cv-sheet .cv-muted{color:#444}
+
+  /* ---------- الحالة الفاضية ---------- */
+  .empty{display:none;padding:26px 22px}
+  .empty.on{display:block}
+  .empty h2{margin:0 0 8px;font-size:1.15rem;color:#fff}
+  .empty p{margin:0 0 10px;color:var(--n-muted);font-size:.9rem;max-width:64ch}
+  .empty ol{margin:0 0 14px;padding-inline-start:20px;color:var(--n-muted);font-size:.9rem}
+  .empty li{margin-bottom:7px}
+  .empty li b{color:#fff}
+  .empty .go{display:inline-block;font-size:.85rem;font-weight:800;padding:10px 18px;border-radius:13px;
+    background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;text-decoration:none;border:1px solid rgba(167,139,250,.45)}
+
+  .foot{margin-top:16px;padding:18px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .foot p{margin:0;font-size:.78rem;color:var(--n-muted)}
+  .foot a{font-size:.78rem}
+
+  @media (max-width:1180px){
+    .cv-sheet{width:100%;min-height:0}
+  }
+  @media (max-width:980px){
+    .grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .cv-sheet{width:100%;min-height:0;padding:22px 18px;font-size:10pt}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* ================= الطباعة: ورقة A4 نضيفة ================= */
+  @page{size:A4;margin:15mm 14mm}
+  @media print{
+    html,body{background:#fff!important;color:#000!important;margin:0!important;padding:0!important}
+    body.vh-cv{background:#fff!important}
+    .no-print,.bar,.hero,.form,.foot,.empty,.preview .head,.stats{display:none!important}
+    .wrap{max-width:none;margin:0;padding:0}
+    .grid{display:block;margin:0}
+    .preview{padding:0;border:0!important;background:#fff!important;box-shadow:none!important;border-radius:0!important}
+    .paperwrap{overflow:visible;padding:0}
+    .cv-sheet{
+      width:auto!important;min-height:0!important;margin:0!important;padding:0!important;
+      box-shadow:none!important;border-radius:0!important;background:#fff!important;color:#000!important;
+      font-size:10.2pt!important;
+    }
+    .cv-sheet h1,.cv-sheet h2,.cv-sheet p,.cv-sheet li,.cv-sheet .cv-sub{color:#000!important}
+    .cv-sheet h2{border-bottom-color:#000!important}
+    .cv-sheet ul,.cv-sheet li{break-inside:avoid;page-break-inside:avoid}
+    .cv-sheet section{break-inside:avoid}
+  }
+</style>
+</head>
+<body class="vh-skin vh-cv">
+
+<header class="bar no-print">
+  <a class="brand" href="../index.html"><span class="mark">⚡</span><b>VoltHub</b></a>
+  <span class="spacer"></span>
+  <a class="back" href="../index.html">→ الرئيسية</a>
+</header>
+
+<main class="wrap">
+
+  <section class="panel hero no-print">
+    <h1>مولّد الـ CV من تقدمك</h1>
+    <p>الصفحة دي بتاخد اللي خلصته فعلًا في VoltHub (خطوات، مراحل، وامتحانات) وبتطلع منه سيرة ذاتية إنجليزي عمود واحد جاهزة لأنظمة الـ ATS: نسخة للطباعة/PDF ونسخة TXT للصق في فورمات التقديم. مفيش أي حاجة بتتبعت لأي مكان؛ كل الحساب بيحصل في المتصفح بتاعك.</p>
+    <div class="meta">
+      <span>بيقرا تقدمك من <b>الجهاز ده</b></span>
+      <span>عمود واحد · من غير جداول ولا أيقونات</span>
+      <span>من غير رقم تليفون · الإيميل في الهيدر</span>
+    </div>
+  </section>
+
+  <!-- الحالة الفاضية -->
+  <section class="panel empty" id="cvEmpty">
+    <h2>لسه مفيش تقدم محفوظ على الجهاز ده</h2>
+    <p>الـ CV بيتبني من اللي علّمته «خلصت» في المسارات، فمحتاج خطوات حقيقية الأول. اعمل دول وبعدين ارجع للصفحة دي:</p>
+    <ol>
+      <li><b>افتح مجال</b> وابدأ من أول مرحلة فيه، وعلّم كل خطوة تخلصها.</li>
+      <li><b>كمّل مرحلة كاملة</b>: المرحلة بتتحسب لما كل خطواتها تتعلّم.</li>
+      <li><b>ادخل امتحان المرحلة</b> من آخر المرحلة، ونجاحك فيه بيتكتب في الـ CV كتقييم.</li>
+      <li>لو عايز سطر أقوى، خلّص مجال كامل وادخل <b>امتحان المجال</b>.</li>
+    </ol>
+    <p style="margin-bottom:14px">لو عندك تقدم على جهاز تاني، افتح الموقع عليه وصدّر تقدمك (إعدادات ← تصدير) واستورده هنا.</p>
+    <a class="go" href="../index.html">→ ابدأ من الرئيسية</a>
+  </section>
+
+  <div class="grid" id="cvGrid" hidden>
+    <!-- الفورم -->
+    <section class="panel form no-print">
+      <h2>بياناتك</h2>
+      <p class="hint">اكتبها زي ما تحب تظهر. مفيش خانة لرقم تليفون بالقصد؛ الإيميل بس في الهيدر. البيانات دي بتتحفظ في المتصفح بتاعك بس.</p>
+
+      <div class="fld"><label for="cvName">الاسم</label><input id="cvName" type="text" autocomplete="name" placeholder="Amr Taha"></div>
+      <div class="fld ltr"><label for="cvEmail">الإيميل <small>(بيظهر في الهيدر)</small></label><input id="cvEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="fld ltr"><label for="cvGithub">GitHub</label><input id="cvGithub" type="text" placeholder="github.com/username"></div>
+      <div class="fld ltr"><label for="cvSite">موقع / بورتفوليو</label><input id="cvSite" type="text" placeholder="yoursite.com"></div>
+      <div class="fld"><label for="cvLocation">المكان <small>(اختياري)</small></label><input id="cvLocation" type="text" placeholder="Damanhur, Egypt"></div>
+      <div class="fld ltr"><label for="cvTitle">المسمى في الـ CV</label><input id="cvTitle" type="text" placeholder="Student &amp; Aspiring Developer"></div>
+      <div class="fld"><label for="cvEdu">سطر التعليم <small>(اختياري)</small></label><input id="cvEdu" type="text" placeholder="Secondary school, Egyptian Baccalaureate, 2026"></div>
+      <div class="fld"><label for="cvExtra">مهارات زيادة <small>(اختياري، بين فاصلة)</small></label><input id="cvExtra" type="text" placeholder="Git, Figma, Excel"></div>
+
+      <div class="acts">
+        <button id="cvPrint" type="button">🖨 طباعة / حفظ PDF</button>
+        <button id="cvTxt" class="ghost" type="button">⬇ تحميل نسخة TXT</button>
+        <button id="cvReset" class="reset" type="button">مسح البيانات اللي كتبتها</button>
+      </div>
+      <p class="note"><b>للـ PDF:</b> اضغط «طباعة» واختار «حفظ كـ PDF»، مقاس A4، والهوامش الافتراضية. الورقة بيضا ومقصوصة على المحتوى، من غير أي حاجة من الموقع.</p>
+    </section>
+
+    <!-- المعاينة -->
+    <section class="panel preview">
+      <div class="head no-print">
+        <h2>المعاينة</h2>
+        <span class="tag" id="cvSourceTag">من تقدمك على الجهاز</span>
+        <span class="spacer"></span>
+        <button class="pbtn" id="cvPrint2" type="button">طباعة / PDF</button>
+      </div>
+      <div class="stats no-print" id="cvStats"></div>
+      <div class="paperwrap">
+        <article class="cv-sheet" id="cvSheet" aria-live="polite"></article>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel foot no-print">
+    <p>VoltHub ⚡ مولّد الـ CV · كل الحساب على جهازك</p>
+    <a class="back" href="../index.html">→ الرئيسية</a>
+  </section>
+</main>
+
+<noscript><p style="padding:20px;color:#fff">الصفحة دي محتاجة JavaScript عشان تقرا تقدمك من المتصفح.</p></noscript>
+<script src="../js/cv-builder.js"></script>
+</body>
+</html>

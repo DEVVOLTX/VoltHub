@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script src="../js/landscape.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مسرد المصطلحات — VoltHub ⚡ 772 مصطلح بالعربي والإنجليزي</title>
+<meta name="description" content="مسرد مصطلحات VoltHub: 772 مصطلح تقني بتعريف من سطر واحد، بحث فوري بالعربي والإنجليزي، وفلاتر بالمستوى والمجال، وكل مصطلح مربوط بالمرحلة اللي بيتعلّم فيها.">
+<meta name="theme-color" content="#070b0e">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volt-hub-tau.vercel.app/pages/glossary">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="VoltHub">
+<meta property="og:title" content="مسرد المصطلحات — VoltHub">
+<meta property="og:description" content="772 مصطلح تقني بتعريف من سطر واحد، ببحث فوري وفلاتر بالمستوى والمجال.">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b0e; --ink:#ece8ff; --ink-2:#c9c2ea; --muted:#a79dcf;
+    --violet:#8b5cf6; --violet-2:#a78bfa; --violet-3:#c4b5fd; --deep:#6d28d9;
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+    --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.07);
+    --ok:#4ade80; --warn:#fbbf24;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg); color:var(--ink);
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    min-height:100vh; overflow-x:hidden;
+  }
+  .bg{position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 78% -12%, rgba(109,40,217,.55), transparent 62%),
+      radial-gradient(760px 460px at 12% 4%, rgba(139,92,246,.30), transparent 60%),
+      radial-gradient(700px 700px at 50% 118%, rgba(59,130,246,.16), transparent 65%),
+      linear-gradient(180deg,#0a0a1c 0%, #070b0e 46%, #070b0e 100%);
+  }
+  .bg::after{content:""; position:absolute; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size:26px 26px; opacity:.35;
+    -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+            mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+  }
+  .wrap{width:100%; max-width:1280px; margin:0 auto; padding:0 18px}
+  a{color:inherit}
+
+  /* ---------- الهيدر ---------- */
+  .head{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0 6px}
+  .brand{display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    font-family:"Anton",Impact,sans-serif; font-size:21px; letter-spacing:2.2px;
+    color:#eafcff; direction:ltr}
+  .brand svg{width:22px; height:22px; display:block; filter:drop-shadow(0 0 10px rgba(139,92,246,.9))}
+  .brand b{color:var(--violet-2)}
+  .back{font-size:12.5px; font-weight:700; color:var(--ink-2); text-decoration:none;
+    border:1px solid var(--line-2); background:var(--glass); padding:7px 14px; border-radius:99px;
+    transition:.18s}
+  .back:hover{color:#fff; border-color:rgba(167,139,250,.55); background:rgba(139,92,246,.14)}
+
+  /* ---------- الهيرو ---------- */
+  .hero{padding:22px 0 14px; text-align:center}
+  .hero h1{margin:0; font-size:clamp(28px,5.2vw,46px); line-height:1.15; font-weight:900; letter-spacing:-.4px;
+    background:linear-gradient(100deg,#fff 8%, var(--violet-3) 52%, #8bd5ff 96%);
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero .sub{margin:10px auto 0; max-width:640px; color:var(--ink-2); font-size:14.5px; line-height:1.85}
+  .stats{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:16px 0 0}
+  .stat{display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius:99px;
+    background:var(--glass); border:1px solid var(--line); font-size:12.5px; font-weight:700; color:var(--ink-2)}
+  .stat i{width:7px; height:7px; border-radius:50%; background:var(--violet-2); box-shadow:0 0 10px var(--violet-2); font-style:normal}
+  .stat.b i{background:var(--ok); box-shadow:0 0 10px var(--ok)}
+  .stat.a i{background:var(--violet-2); box-shadow:0 0 10px var(--violet-2)}
+  .stat.r i{background:var(--warn); box-shadow:0 0 10px var(--warn)}
+
+  /* ---------- البار ---------- */
+  .bar{position:sticky; top:0; z-index:30; margin:16px 0 18px; padding:12px 0 12px;
+    background:linear-gradient(180deg, rgba(7,11,14,.94), rgba(7,11,14,.78));
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.07)}
+  .searchbox{position:relative; display:flex; align-items:center}
+  .searchbox svg{position:absolute; inset-inline-start:16px; width:19px; height:19px; color:var(--violet-2); pointer-events:none}
+  #q{width:100%; padding:15px 46px 15px 46px; border-radius:16px; font-family:inherit; font-size:15.5px; font-weight:600;
+    color:var(--ink); background:rgba(255,255,255,.06); border:1px solid var(--line-2);
+    outline:none; transition:.18s; appearance:none}
+  #q::placeholder{color:#8f88b5; font-weight:600}
+  #q:focus{border-color:rgba(167,139,250,.75); background:rgba(139,92,246,.10);
+    box-shadow:0 0 0 4px rgba(139,92,246,.14)}
+  #clear{position:absolute; inset-inline-end:10px; width:30px; height:30px; border-radius:50%;
+    border:0; background:rgba(255,255,255,.10); color:var(--ink-2); font-size:17px; line-height:1;
+    cursor:pointer; display:none; align-items:center; justify-content:center}
+  #clear.on{display:flex}
+  #clear:hover{background:rgba(255,255,255,.18); color:#fff}
+
+  .filters{display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap}
+  .lvl{display:inline-flex; gap:6px; padding:4px; border-radius:99px; background:var(--glass); border:1px solid var(--line)}
+  .lvl button{border:0; background:transparent; color:var(--muted); font-family:inherit; font-weight:700;
+    font-size:12.5px; padding:7px 13px; border-radius:99px; cursor:pointer; transition:.16s; white-space:nowrap}
+  .lvl button:hover{color:var(--ink)}
+  .lvl button[aria-pressed="true"]{background:linear-gradient(150deg,var(--violet),var(--deep)); color:#fff;
+    box-shadow:0 6px 18px rgba(109,40,217,.45)}
+  #group{font-family:inherit; font-weight:700; font-size:12.5px; color:var(--ink-2);
+    background:var(--glass); border:1px solid var(--line); border-radius:99px; padding:9px 14px;
+    outline:none; cursor:pointer; max-width:100%}
+  #group:focus{border-color:rgba(167,139,250,.6)}
+  #group option{background:#12101f; color:var(--ink)}
+  .count{margin-inline-start:auto; font-size:12.5px; font-weight:700; color:var(--muted); white-space:nowrap}
+  .count b{color:var(--violet-3); font-size:14px}
+
+  /* ---------- الكاردات ---------- */
+  .grid{display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); padding-bottom:10px}
+  .card{position:relative; padding:15px 16px 13px; border-radius:var(--r);
+    background:linear-gradient(165deg, rgba(255,255,255,.062), rgba(255,255,255,.028));
+    border:1px solid var(--line); transition:.18s; overflow:hidden}
+  .card::before{content:""; position:absolute; inset-inline-start:0; top:14px; bottom:14px; width:2px;
+    border-radius:2px; background:linear-gradient(180deg,var(--violet-2),transparent); opacity:.55}
+  .card:hover{border-color:rgba(167,139,250,.42); background:linear-gradient(165deg, rgba(139,92,246,.13), rgba(255,255,255,.03));
+    transform:translateY(-1px)}
+  .t-en{font-family:"JetBrains Mono",ui-monospace,monospace; direction:ltr; text-align:start;
+    font-size:13px; font-weight:600; letter-spacing:.2px; color:var(--violet-3); word-break:break-word}
+  .t-ar{margin-top:3px; font-size:17px; font-weight:900; line-height:1.4; color:#fff}
+  .t-def{margin:7px 0 0; font-size:13.5px; line-height:1.85; color:var(--ink-2)}
+  .t-meta{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:11px}
+  .badge{font-size:11px; font-weight:800; padding:3px 9px; border-radius:99px; border:1px solid transparent}
+  .badge.basic{color:#b7f7cd; background:rgba(74,222,128,.13); border-color:rgba(74,222,128,.32)}
+  .badge.advanced{color:#e3d8ff; background:rgba(139,92,246,.20); border-color:rgba(167,139,250,.42)}
+  .badge.reference{color:#ffe6a3; background:rgba(251,191,36,.12); border-color:rgba(251,191,36,.32)}
+  .tag{font-size:11px; font-weight:700; color:var(--muted); padding:3px 9px; border-radius:99px;
+    background:rgba(255,255,255,.05); border:1px solid var(--line)}
+  .t-link{display:flex; margin-top:9px}
+  .go{display:inline-flex; align-items:center; gap:6px; max-width:100%;
+    font-size:11.5px; font-weight:800; color:var(--violet-3); text-decoration:none; line-height:1.6;
+    padding:5px 11px; border-radius:99px; background:rgba(139,92,246,.12);
+    border:1px solid rgba(167,139,250,.24); transition:.16s}
+  .go::before{content:"←"; font-size:11px; opacity:.8}
+  .go:hover{color:#fff; background:rgba(139,92,246,.26); border-color:rgba(167,139,250,.6)}
+  mark{background:rgba(167,139,250,.32); color:#fff; border-radius:4px; padding:0 2px}
+
+  /* ---------- حالات ---------- */
+  .empty{display:none; text-align:center; padding:48px 16px 60px; color:var(--muted)}
+  .empty.on{display:block}
+  .empty .big{font-size:38px; line-height:1; margin-bottom:12px; filter:grayscale(.2)}
+  .empty h2{margin:0 0 8px; font-size:18px; color:var(--ink)}
+  .empty p{margin:0; font-size:13.5px; line-height:1.9}
+  .more{display:none; width:100%; margin:6px 0 30px; padding:14px; border-radius:14px; cursor:pointer;
+    font-family:inherit; font-weight:800; font-size:13.5px; color:var(--ink);
+    background:var(--glass-2); border:1px solid var(--line-2); transition:.18s}
+  .more.on{display:block}
+  .more:hover{background:rgba(139,92,246,.18); border-color:rgba(167,139,250,.55); color:#fff}
+  .hint{display:none; margin:0 0 12px; padding:10px 13px; border-radius:12px; text-align:start;
+    background:rgba(251,191,36,.09); border:1px solid rgba(251,191,36,.26); color:#ffe6a3;
+    font-size:12.5px; font-weight:700; line-height:1.8}
+  .hint.on{display:block}
+  .reset{margin-top:16px; font-family:inherit; font-weight:800; font-size:12.5px; color:var(--ink);
+    background:var(--glass-2); border:1px solid var(--line-2); padding:9px 18px; border-radius:99px; cursor:pointer}
+  .reset:hover{background:rgba(139,92,246,.2); border-color:rgba(167,139,250,.55); color:#fff}
+  .hint{display:none; margin:0 0 12px; padding:10px 13px; border-radius:12px; text-align:start;
+    background:rgba(251,191,36,.09); border:1px solid rgba(251,191,36,.26); color:#ffe6a3;
+    font-size:12.5px; font-weight:700; line-height:1.8}
+  .hint.on{display:block}
+  .reset{margin-top:16px; font-family:inherit; font-weight:800; font-size:12.5px; color:var(--ink);
+    background:var(--glass-2); border:1px solid var(--line-2); padding:9px 18px; border-radius:99px; cursor:pointer}
+  .reset:hover{background:rgba(139,92,246,.2); border-color:rgba(167,139,250,.55); color:#fff}
+  .hint{display:none; margin:0 0 12px; padding:10px 13px; border-radius:12px; text-align:start;
+    background:rgba(251,191,36,.09); border:1px solid rgba(251,191,36,.26); color:#ffe6a3;
+    font-size:12.5px; font-weight:700; line-height:1.8}
+  .hint.on{display:block}
+  .reset{margin-top:16px; font-family:inherit; font-weight:800; font-size:12.5px; color:var(--ink);
+    background:var(--glass-2); border:1px solid var(--line-2); padding:9px 18px; border-radius:99px; cursor:pointer}
+  .reset:hover{background:rgba(139,92,246,.2); border-color:rgba(167,139,250,.55); color:#fff}
+  .hint{display:none; margin:0 0 12px; padding:10px 13px; border-radius:12px; text-align:start;
+    background:rgba(251,191,36,.09); border:1px solid rgba(251,191,36,.26); color:#ffe6a3;
+    font-size:12.5px; font-weight:700; line-height:1.8}
+  .hint.on{display:block}
+  .reset{margin-top:16px; font-family:inherit; font-weight:800; font-size:12.5px; color:var(--ink);
+    background:var(--glass-2); border:1px solid var(--line-2); padding:9px 18px; border-radius:99px; cursor:pointer}
+  .reset:hover{background:rgba(139,92,246,.2); border-color:rgba(167,139,250,.55); color:#fff}
+  .hint{display:none; margin:0 0 12px; padding:10px 13px; border-radius:12px; text-align:start;
+    background:rgba(251,191,36,.09); border:1px solid rgba(251,191,36,.26); color:#ffe6a3;
+    font-size:12.5px; font-weight:700; line-height:1.8}
+  .hint.on{display:block}
+  .reset{margin-top:16px; font-family:inherit; font-weight:800; font-size:12.5px; color:var(--ink);
+    background:var(--glass-2); border:1px solid var(--line-2); padding:9px 18px; border-radius:99px; cursor:pointer}
+  .reset:hover{background:rgba(139,92,246,.2); border-color:rgba(167,139,250,.55); color:#fff}
+  .hint{display:none; margin:0 0 12px; padding:10px 13px; border-radius:12px; text-align:start;
+    background:rgba(251,191,36,.09); border:1px solid rgba(251,191,36,.26); color:#ffe6a3;
+    font-size:12.5px; font-weight:700; line-height:1.8}
+  .hint.on{display:block}
+  .reset{margin-top:16px; font-family:inherit; font-weight:800; font-size:12.5px; color:var(--ink);
+    background:var(--glass-2); border:1px solid var(--line-2); padding:9px 18px; border-radius:99px; cursor:pointer}
+  .reset:hover{background:rgba(139,92,246,.2); border-color:rgba(167,139,250,.55); color:#fff}
+  .hint{display:none; margin:0 0 12px; padding:10px 13px; border-radius:12px; text-align:start;
+    background:rgba(251,191,36,.09); border:1px solid rgba(251,191,36,.26); color:#ffe6a3;
+    font-size:12.5px; font-weight:700; line-height:1.8}
+  .hint.on{display:block}
+  .reset{margin-top:16px; font-family:inherit; font-weight:800; font-size:12.5px; color:var(--ink);
+    background:var(--glass-2); border:1px solid var(--line-2); padding:9px 18px; border-radius:99px; cursor:pointer}
+  .reset:hover{background:rgba(139,92,246,.2); border-color:rgba(167,139,250,.55); color:#fff}
+  .hint{display:none; margin:0 0 12px; padding:10px 13px; border-radius:12px; text-align:start;
+    background:rgba(251,191,36,.09); border:1px solid rgba(251,191,36,.26); color:#ffe6a3;
+    font-size:12.5px; font-weight:700; line-height:1.8}
+  .hint.on{display:block}
+  .reset{margin-top:16px; font-family:inherit; font-weight:800; font-size:12.5px; color:var(--ink);
+    background:var(--glass-2); border:1px solid var(--line-2); padding:9px 18px; border-radius:99px; cursor:pointer}
+  .reset:hover{background:rgba(139,92,246,.2); border-color:rgba(167,139,250,.55); color:#fff}
+  .hint{display:none; margin:0 0 12px; padding:10px 13px; border-radius:12px; text-align:start;
+    background:rgba(251,191,36,.09); border:1px solid rgba(251,191,36,.26); color:#ffe6a3;
+    font-size:12.5px; font-weight:700; line-height:1.8}
+  .hint.on{display:block}
+  .reset{margin-top:16px; font-family:inherit; font-weight:800; font-size:12.5px; color:var(--ink);
+    background:var(--glass-2); border:1px solid var(--line-2); padding:9px 18px; border-radius:99px; cursor:pointer}
+  .reset:hover{background:rgba(139,92,246,.2); border-color:rgba(167,139,250,.55); color:#fff}
+  .skel{height:112px; border-radius:var(--r); background:linear-gradient(100deg, rgba(255,255,255,.05), rgba(255,255,255,.09), rgba(255,255,255,.05));
+    background-size:200% 100%; animation:sk 1.2s linear infinite; border:1px solid var(--line)}
+  @keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+
+  footer{border-top:1px solid rgba(255,255,255,.07); margin-top:10px; padding:22px 0 40px; text-align:center;
+    color:#8f88b5; font-size:12px; line-height:2}
+  footer b{color:var(--ink-2)}
+  @media (max-width:520px){
+    .wrap{padding:0 13px}
+    .hero{padding:16px 0 8px}
+    .hero .sub{font-size:13px}
+    .grid{grid-template-columns:1fr; gap:10px}
+    .filters{display:grid; grid-template-columns:auto 1fr; align-items:center; gap:8px}
+    .lvl{grid-column:1 / -1; grid-row:1; width:100%; justify-content:space-between}
+    .lvl button{padding:7px 11px; font-size:12px}
+    .count{grid-column:1; grid-row:2; margin:0; padding-inline-start:4px; font-size:12px; text-align:start; white-space:nowrap}
+    #group{grid-column:2; grid-row:2; width:100%; min-width:0; padding:9px 12px}
+    .t-ar{font-size:16px}
+    .t-def{font-size:13px}
+    .bar{padding:10px 0}
+    #q{padding:13px 42px; font-size:14.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="wrap head">
+  <a class="brand" href="/" aria-label="VoltHub">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 2 5 13.2h5.1L9.6 22 19 10.4h-5.4L13.5 2z" fill="url(#g1)"/><defs><linearGradient id="g1" x1="5" y1="2" x2="19" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs></svg>
+    <span>VOLT<b>HUB</b></span>
+  </a>
+  <a class="back" href="/">الرئيسية ←</a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>مسرد المصطلحات</h1>
+    <p class="sub">كل مصطلح تقني في VoltHub في سطر واحد: الاسم بالإنجليزي، المقابل بالعربي، وتعريف مختصر. ابحث بأي لغة، وفلتر بالمستوى أو المجال، واضغط على المصطلح يوديك لمرحلته.</p>
+    <div class="stats">
+      <span class="stat"><i></i>772 مصطلح</span>
+      <span class="stat b"><i></i>161 أساسي</span>
+      <span class="stat a"><i></i>230 متقدم</span>
+      <span class="stat r"><i></i>381 مرجعي</span>
+      <span class="stat"><i></i>37 مجال</span>
+    </div>
+  </section>
+
+  <div class="bar">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="ابحث: VPN · شبكة · DNS · توكن …" aria-label="ابحث في المصطلحات" enterkeyhint="search">
+      <button id="clear" type="button" aria-label="امسح البحث">×</button>
+    </div>
+    <div class="filters">
+      <div class="lvl" role="group" aria-label="المستوى">
+        <button type="button" data-level="" aria-pressed="true">الكل</button>
+        <button type="button" data-level="basic" aria-pressed="false">أساسي</button>
+        <button type="button" data-level="advanced" aria-pressed="false">متقدم</button>
+        <button type="button" data-level="reference" aria-pressed="false">مرجعي</button>
+      </div>
+      <select id="group" aria-label="المجال"><option value="">كل المجالات</option></select>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div id="hint" class="hint"></div>
+  <div id="hint" class="hint"></div>
+  <div id="hint" class="hint"></div>
+  <div id="hint" class="hint"></div>
+  <div id="hint" class="hint"></div>
+  <div id="hint" class="hint"></div>
+  <div id="hint" class="hint"></div>
+  <div id="hint" class="hint"></div>
+  <div id="hint" class="hint"></div>
+  <div id="list" class="grid" aria-busy="true"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <div id="empty" class="empty">
+    <div class="big">🔍</div>
+    <h2>مفيش مصطلح بالاسم ده</h2>
+    <p>جرّب كلمة أقصر، أو اكتبها بالإنجليزي، أو شيل الفلاتر.</p>
+    <button id="reset" class="reset" type="button">شيل البحث والفلاتر</button>
+  </div>
+  <button id="more" class="more" type="button"></button>
+</main>
+
+<footer>
+  <b>المستوى:</b> أساسي = بيتعلّم في مرحلة من أول المسار · متقدم = في مرحلة متأخرة أو مجال متقدم ·
+  مرجعي = مذكور بس أو لسه مش على المنصة.<br>
+  المسرد ده مبني على جرد مصطلحات المنصة، والتعديل عليه في ملف واحد.
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var FIELD_NAMES = {"accounting": "المحاسبة والمالية", "agritech": "الزراعة الذكية", "ai": "الذكاء الاصطناعي", "aidev": "الذكاء الاصطناعي في التطوير", "algs": "الخوارزميات وهياكل البيانات", "anime": "الأنمي والمانجا والمانهوا", "apidesign": "تصميم الـ API", "art3d": "ثنائي وثلاثي الأبعاد", "automation": "الأتمتة", "automech": "ميكانيكا وصيانة السيارات", "aviation": "الطيران والطيّار", "backend": "الباك إند", "blockchain": "البلوكشين والعقود الذكية", "carpenter": "النجار", "cloud": "الحوسبة السحابية", "computerbasics": "أساسيات الكمبيوتر", "crm": "أنظمة إدارة العملاء", "cyber": "الأمن السيبراني", "data": "تحليل البيانات", "databases": "قواعد البيانات", "devops": "ديف أوبس", "doctor": "الدكتور", "drones": "الدرونز", "dubbing": "الدوبلاج والتعليق الصوتي والبودكاست", "ecommerce": "التجارة الإلكترونية", "editing": "المونتاج", "electrician": "الكهرباء المنزلية والصناعية", "employee": "الموظف", "eng-aero": "هندسة الفضاء", "eng-bio": "الهندسة الطبية الحيوية", "eng-chem": "الهندسة الكيميائية", "eng-civil": "الهندسة المدنية", "eng-elec": "الهندسة الكهربائية", "eng-env": "هندسة البيئة والمياه", "eng-mat": "هندسة المواد واللحام", "eng-mech": "الهندسة الميكانيكية", "eng-mecha": "الميكاترونيكس والروبوتيكس", "engineer": "المهندس", "esports": "الإسبورتس", "farmer": "المزارع", "fitness": "جيم وتمرين", "fitpro": "مدرب لياقة وأخصائي تغذية", "freelance": "الفريلانس", "games": "ألعاب الفيديو", "graphic": "الجرافيك ديزاين", "interior": "التصميم الداخلي", "islam": "الدين الإسلامي", "langs": "لغات البرمجة", "laravel": "Laravel", "marketing": "التسويق الرقمي وريادة الأعمال", "med-allied": "مجالات صحية قريبة", "med-derm": "الجلدية والتجميل", "med-family": "طب الأسرة والصحة العامة", "merchant": "التاجر", "ml": "تعلم الآلة", "mobile": "تطوير الموبايل", "motion": "الموشن جرافيك", "networks": "الشبكات", "nextjs": "Next.js", "office": "الأوفيس والإنتاجية", "opensource": "المساهمة في مفتوح المصدر", "os": "أساسيات نظام التشغيل", "phonerepair": "صيانة الموبايل واللابتوب", "plumber": "السباك", "print3d": "الطباعة ثلاثية الأبعاد", "programming": "البرمجة", "prompt": "هندسة البرومبت", "qa": "اختبار البرمجيات", "raspberry": "راسبيري باي والذكاء الاصطناعي على الأجهزة الصغيرة", "seo": "الـ SEO", "skills": "مهارات", "student": "الطالب — البكالوريا المصرية", "sysdesign": "تصميم الأنظمة", "uiux": "واجهات وتجربة المستخدم", "visual": "المصمم المرئي"};
+  var SOURCES = ['../assets/glossary.json', 'assets/glossary.json'];
+  var PAGE = 60;
+  var LEVEL_AR = { basic: 'أساسي', advanced: 'متقدم', reference: 'مرجعي' };
+
+  var el = {
+    q: document.getElementById('q'),
+    clear: document.getElementById('clear'),
+    group: document.getElementById('group'),
+    count: document.getElementById('count'),
+    list: document.getElementById('list'),
+    empty: document.getElementById('empty'),
+    hint: document.getElementById('hint'),
+    reset: document.getElementById('reset'),
+    hint: document.getElementById('hint'),
+    reset: document.getElementById('reset'),
+    hint: document.getElementById('hint'),
+    reset: document.getElementById('reset'),
+    hint: document.getElementById('hint'),
+    reset: document.getElementById('reset'),
+    hint: document.getElementById('hint'),
+    reset: document.getElementById('reset'),
+    hint: document.getElementById('hint'),
+    reset: document.getElementById('reset'),
+    hint: document.getElementById('hint'),
+    reset: document.getElementById('reset'),
+    hint: document.getElementById('hint'),
+    reset: document.getElementById('reset'),
+    hint: document.getElementById('hint'),
+    reset: document.getElementById('reset'),
+    more: document.getElementById('more')
+  };
+  var lvlButtons = Array.prototype.slice.call(document.querySelectorAll('.lvl button'));
+
+  var ALL = [], VIEW = [], shown = 0;
+  var state = { q: '', level: '', group: '' };
+
+  /* ---------- تطبيع البحث: نفس تطبيع app.js ---------- */
+  var TASHKEEL = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  var LETTER = /[\p{L}\p{N}]/u;
+  var AR_FIX = /[أإآٱىؤئةڤڢڥڪڰکگﻜ]/g;
+  var FIX = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ؤ': 'و', 'ئ': 'ي', 'ة': 'ه',
+              'ڤ': 'ف', 'ڢ': 'ف', 'ڥ': 'ف', 'ڪ': 'ك', 'ڰ': 'ك', 'ک': 'ك', 'گ': 'ك', 'ﻜ': 'ك' };
+  var NON_WORD = /[^\p{L}\p{N}]+/gu;
+  function norm(s) {
+    if (s == null) return '';
+    return String(s).toLowerCase().replace(TASHKEEL, '').replace(AR_FIX, function (c) { return FIX[c]; })
+      .replace(NON_WORD, ' ').trim();
+  }
+
+  /* ---------- أرقام عربية هندية ---------- */
+  var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; }); }
+
+  function esc(s) { return String(s == null ? '' : s); }
+
+  /* ---------- تلوين الكلمة المطلوبة ---------- */
+  function highlight(text, tokens) {
+    var frag = document.createDocumentFragment();
+    var src = esc(text);
+    if (!tokens.length || !src) { frag.appendChild(document.createTextNode(src)); return frag; }
+    var low = src.toLowerCase(), hits = [];
+    tokens.forEach(function (t) {
+      if (t.length < 2) return;
+      var from = 0, at;
+      while ((at = low.indexOf(t, from)) !== -1) { hits.push([at, at + t.length]); from = at + t.length; }
+    });
+    if (!hits.length) { frag.appendChild(document.createTextNode(src)); return frag; }
+    hits.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+    var merged = [], cur = hits[0];
+    for (var i = 1; i < hits.length; i++) {
+      if (hits[i][0] <= cur[1]) { cur[1] = Math.max(cur[1], hits[i][1]); }
+      else { merged.push(cur); cur = hits[i]; }
+    }
+    merged.push(cur);
+    var pos = 0;
+    merged.forEach(function (h) {
+      if (h[0] > pos) frag.appendChild(document.createTextNode(src.slice(pos, h[0])));
+      var m = document.createElement('mark');
+      m.textContent = src.slice(h[0], h[1]);
+      frag.appendChild(m);
+      pos = h[1];
+    });
+    if (pos < src.length) frag.appendChild(document.createTextNode(src.slice(pos)));
+    return frag;
+  }
+
+  /* ---------- تحميل البيانات ---------- */
+  function load() {
+    var i = 0;
+    function next() {
+      if (i >= SOURCES.length) { fail(); return; }
+      var url = SOURCES[i++];
+      fetch(url, { credentials: 'same-origin' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (data) {
+        if (!Array.isArray(data) || !data.length) throw new Error('empty');
+        boot(data);
+      }).catch(next);
+    }
+    next();
+  }
+  function fail() {
+    el.list.setAttribute('aria-busy', 'false');
+    el.list.innerHTML = '';
+    el.empty.classList.add('on');
+    el.empty.querySelector('h2').textContent = 'مش قادر يحمّل المسرد';
+    el.empty.querySelector('p').textContent = 'ملف assets/glossary.json مش موجود في المسار الصح. حدّث الصفحة وجرّب تاني.';
+    el.count.textContent = '';
+  }
+
+  function boot(data) {
+    ALL = data.map(function (t) {
+      var en = t.en || '', ar = t.ar || '', df = t.def || '';
+      return {
+        en: en, ar: ar, def: df,
+        level: t.level || 'reference', group: t.group || '', field: t.field || null, ref: t.ref || '',
+        enN: norm(en), arN: norm(ar),
+        hay: norm([en, ar, df].join(' ')),
+        noAl: noAlWords([en, ar, df].join(' ')),
+        words: norm([en, ar].join(' ')).split(' ')
+      };
+    });
+    buildGroups();
+    readURL();
+    apply();
+  }
+
+  function buildGroups() {
+    var counts = {};
+    ALL.forEach(function (t) { if (t.group) counts[t.group] = (counts[t.group] || 0) + 1; });
+    var names = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    names.forEach(function (g) {
+      var o = document.createElement('option');
+      o.value = g; o.textContent = g + ' (' + arNum(counts[g]) + ')';
+      el.group.appendChild(o);
+    });
+  }
+
+  /* ---------- الفلترة والترتيب ----------
+     ٤ = مطابقة تامة للكلمة · ٣ = الكلمة أو المصطلح بيبدأ بيها
+     ٢ = كلمة كاملة جوه النص · ١ = substring (٤ حروف أو أكتر بس) */
+  function tokens(q) { var n = norm(q); return n ? n.split(' ').filter(Boolean) : []; }
+
+  /* «ال» التعريف في أول الكلمة مش بتفرق في البحث: توكن = التوكن */
+  function stripAl(w) {
+    return (w && w.length > 3 && w.slice(0, 2) === 'ال') ? w.slice(2) : w;
+  }
+  function noAlWords(str) {
+    return norm(str).split(' ').map(stripAl).join(' ');
+  }
+
+  /* بداية كلمة جوه اسم ملزوق: OpenVPN ← "vpn" (حرف كبير جوه الكلمة) */
+  function camelStart(raw, tk) {
+    if (!raw || !tk) return false;
+    var low = raw.toLowerCase(), from = 0, at;
+    while ((at = low.indexOf(tk, from)) !== -1) {
+      var prev = at > 0 ? raw.charAt(at - 1) : '';
+      var here = raw.charAt(at);
+      if (prev && /[a-z0-9]/.test(prev) && /[A-Z]/.test(here)) return true;
+      from = at + tk.length;
+    }
+    return false;
+  }
+
+  function tokenRank(t, tk) {
+    var k = stripAl(tk);
+    if (stripAl(t.enN) === k || stripAl(t.arN) === k) return 4;
+    if (stripAl(t.enN).indexOf(k) === 0 || stripAl(t.arN).indexOf(k) === 0) return 3;
+    for (var i = 0; i < t.words.length; i++) { if (stripAl(t.words[i]).indexOf(k) === 0) return 3; }
+    if (camelStart(t.en, tk)) return 3;
+    if ((' ' + t.noAl + ' ').indexOf(' ' + k + ' ') !== -1) return 2;
+    if (t.hay.indexOf(tk) !== -1) return 1;
+    return 0;
+  }
+
+  function rankOf(t, qn, toks) {
+    if (!toks.length) return 5;
+    if (stripAl(t.enN) === stripAl(qn) || stripAl(t.arN) === stripAl(qn)) return 4;
+    var best = 4;
+    for (var i = 0; i < toks.length; i++) {
+      var r = tokenRank(t, toks[i]);
+      if (!r) return 0;
+      if (r < best) best = r;
+    }
+    /* substring ممنوع لو الاستعلام كله أقل من ٤ حروف */
+    if (best === 1 && qn.length < 4) return 0;
+    return best;
+  }
+
+  function apply() {
+    var toks = tokens(state.q);
+    var qn = norm(state.q);
+    var out = [];
+    for (var i = 0; i < ALL.length; i++) {
+      var t = ALL[i];
+      if (state.level && t.level !== state.level) continue;
+      if (state.group && t.group !== state.group) continue;
+      var s = rankOf(t, qn, toks);
+      if (!s) continue;
+      out.push({ t: t, s: s, i: i });
+    }
+    var weakOnly = false;
+    if (toks.length) {
+      out.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+      weakOnly = out.length > 0 && out[0].s === 1;
+    }
+    if (weakOnly) {
+      el.hint.textContent = 'مفيش مصطلح بيبدأ بالكلمة دي، دي نتايج فيها نفس الحروف جوه التعريف. جرّب كلمة أدق.';
+      el.hint.classList.add('on');
+    } else {
+      el.hint.classList.remove('on');
+      el.hint.textContent = '';
+    }
+    VIEW = out.map(function (o) { return o.t; });
+    shown = 0;
+    el.list.innerHTML = '';
+    render(true);
+    updateCount();
+    el.clear.classList.toggle('on', !!state.q);
+  }
+
+  function updateCount() {
+    if (!VIEW.length) { el.count.textContent = 'مفيش نتايج'; }
+    else if (VIEW.length === ALL.length && !state.q && !state.level && !state.group) {
+      el.count.innerHTML = '<b>' + arNum(ALL.length) + '</b> مصطلح';
+    } else {
+      el.count.innerHTML = '<b>' + arNum(VIEW.length) + '</b> من ' + arNum(ALL.length);
+    }
+    el.empty.classList.toggle('on', VIEW.length === 0);
+    el.more.classList.toggle('on', VIEW.length > shown);
+    el.more.textContent = 'اعرض المزيد (' + arNum(VIEW.length - shown) + ' فاضل)';
+  }
+
+  function card(t, toks) {
+    var d = document.createElement('article');
+    d.className = 'card';
+
+    var en = document.createElement('div');
+    en.className = 't-en';
+    en.appendChild(highlight(t.en, toks));
+
+    var ar = document.createElement('h3');
+    ar.className = 't-ar';
+    ar.appendChild(highlight(t.ar, toks));
+
+    var df = document.createElement('p');
+    df.className = 't-def';
+    df.appendChild(highlight(t.def, toks));
+
+    var meta = document.createElement('div');
+    meta.className = 't-meta';
+
+    var b = document.createElement('span');
+    b.className = 'badge ' + t.level;
+    b.textContent = LEVEL_AR[t.level] || t.level;
+    meta.appendChild(b);
+
+    if (t.group) {
+      var g = document.createElement('span');
+      g.className = 'tag';
+      g.textContent = t.group;
+      meta.appendChild(g);
+    }
+
+    d.appendChild(en);
+    d.appendChild(ar);
+    d.appendChild(df);
+    d.appendChild(meta);
+
+    if (t.ref) {
+      var row = document.createElement('div');
+      row.className = 't-link';
+      var a = document.createElement('a');
+      a.className = 'go';
+      a.href = t.ref;
+      var fname = FIELD_NAMES[t.field] || '';
+      var st = /stage-(\d+)/.exec(t.ref);
+      a.textContent = fname ? (fname + (st ? ' · المرحلة ' + arNum(+st[1] + 1) : '')) : 'افتح المجال';
+      a.title = 'افتح المصطلح في مساره داخل VoltHub';
+      row.appendChild(a);
+      d.appendChild(row);
+    }
+    return d;
+  }
+
+  function render(reset) {
+    if (reset) { el.list.innerHTML = ''; }
+    var toks = tokens(state.q);
+    var end = Math.min(shown + PAGE, VIEW.length);
+    var frag = document.createDocumentFragment();
+    for (var i = shown; i < end; i++) frag.appendChild(card(VIEW[i], toks));
+    el.list.appendChild(frag);
+    shown = end;
+    el.list.setAttribute('aria-busy', 'false');
+    el.more.classList.toggle('on', VIEW.length > shown);
+    el.more.textContent = 'اعرض المزيد (' + arNum(Math.max(0, VIEW.length - shown)) + ' فاضل)';
+  }
+
+  /* ---------- الرابط ---------- */
+  function readURL() {
+    try {
+      var p = new URLSearchParams(location.search);
+      state.q = p.get('q') || '';
+      state.level = p.get('level') || '';
+      state.group = p.get('group') || '';
+    } catch (e) { /* ملف محلي */ }
+    el.q.value = state.q;
+    if (state.group) {
+      var ok = Array.prototype.some.call(el.group.options, function (o) { return o.value === state.group; });
+      if (ok) el.group.value = state.group; else state.group = '';
+    }
+    lvlButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.level === state.level)); });
+  }
+
+  var urlTimer = null;
+  function writeURL() {
+    if (urlTimer) clearTimeout(urlTimer);
+    urlTimer = setTimeout(function () {
+      try {
+        var p = new URLSearchParams();
+        if (state.q) p.set('q', state.q);
+        if (state.level) p.set('level', state.level);
+        if (state.group) p.set('group', state.group);
+        var s = p.toString();
+        history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+      } catch (e) { /* ملف محلي */ }
+    }, 220);
+  }
+
+  /* ---------- الأحداث ---------- */
+  var t = null;
+  el.q.addEventListener('input', function () {
+    if (t) clearTimeout(t);
+    t = setTimeout(function () {
+      state.q = el.q.value;
+      apply(); writeURL();
+    }, 90);
+  });
+  el.q.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { el.q.value = ''; state.q = ''; apply(); writeURL(); }
+  });
+  el.clear.addEventListener('click', function () {
+    el.q.value = ''; state.q = ''; el.q.focus(); apply(); writeURL();
+  });
+  lvlButtons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.level = b.dataset.level;
+      lvlButtons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      apply(); writeURL();
+    });
+  });
+  el.group.addEventListener('change', function () {
+    state.group = el.group.value; apply(); writeURL();
+  });
+  el.more.addEventListener('click', function () { render(false); });
+  el.reset.addEventListener('click', function () {
+    state = { q: '', level: '', group: '' };
+    el.q.value = ''; el.group.value = '';
+    lvlButtons.forEach(function (x) { x.setAttribute('aria-pressed', String(!x.dataset.level)); });
+    apply(); writeURL(); el.q.focus();
+  });
+  el.reset.addEventListener('click', function () {
+    state = { q: '', level: '', group: '' };
+    el.q.value = ''; el.group.value = '';
+    lvlButtons.forEach(function (x) { x.setAttribute('aria-pressed', String(!x.dataset.level)); });
+    apply(); writeURL(); el.q.focus();
+  });
+  el.reset.addEventListener('click', function () {
+    state = { q: '', level: '', group: '' };
+    el.q.value = ''; el.group.value = '';
+    lvlButtons.forEach(function (x) { x.setAttribute('aria-pressed', String(!x.dataset.level)); });
+    apply(); writeURL(); el.q.focus();
+  });
+  el.reset.addEventListener('click', function () {
+    state = { q: '', level: '', group: '' };
+    el.q.value = ''; el.group.value = '';
+    lvlButtons.forEach(function (x) { x.setAttribute('aria-pressed', String(!x.dataset.level)); });
+    apply(); writeURL(); el.q.focus();
+  });
+  el.reset.addEventListener('click', function () {
+    state = { q: '', level: '', group: '' };
+    el.q.value = ''; el.group.value = '';
+    lvlButtons.forEach(function (x) { x.setAttribute('aria-pressed', String(!x.dataset.level)); });
+    apply(); writeURL(); el.q.focus();
+  });
+  el.reset.addEventListener('click', function () {
+    state = { q: '', level: '', group: '' };
+    el.q.value = ''; el.group.value = '';
+    lvlButtons.forEach(function (x) { x.setAttribute('aria-pressed', String(!x.dataset.level)); });
+    apply(); writeURL(); el.q.focus();
+  });
+  el.reset.addEventListener('click', function () {
+    state = { q: '', level: '', group: '' };
+    el.q.value = ''; el.group.value = '';
+    lvlButtons.forEach(function (x) { x.setAttribute('aria-pressed', String(!x.dataset.level)); });
+    apply(); writeURL(); el.q.focus();
+  });
+  el.reset.addEventListener('click', function () {
+    state = { q: '', level: '', group: '' };
+    el.q.value = ''; el.group.value = '';
+    lvlButtons.forEach(function (x) { x.setAttribute('aria-pressed', String(!x.dataset.level)); });
+    apply(); writeURL(); el.q.focus();
+  });
+  el.reset.addEventListener('click', function () {
+    state = { q: '', level: '', group: '' };
+    el.q.value = ''; el.group.value = '';
+    lvlButtons.forEach(function (x) { x.setAttribute('aria-pressed', String(!x.dataset.level)); });
+    apply(); writeURL(); el.q.focus();
+  });
+
+  /* نفس Service Worker بتاع الموقع: بيسجّل نفسه هنا كمان عشان
+     اللي أول زيارة ليه تبقى من الصفحة دي تشتغل أوفلاين بعدها. */
+  try {
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    }
+  } catch (e) {}
+
+  load();
+})();
+</script>
+</body>
+</html>

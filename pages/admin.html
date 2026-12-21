@@ -1,990 +1,903 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
-    <title>VoltHub — طابور الشهادات</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        background: #05080a;
-        color: #e9f5f8;
-        font-family: "Cairo", "Noto Sans Arabic", sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-      body {
-        min-height: 100vh;
-        background-image:
-          radial-gradient(
-            700px 500px at 88% -10%,
-            rgba(0, 212, 232, 0.16),
-            transparent 70%
-          ),
-          radial-gradient(
-            600px 500px at 0% 110%,
-            rgba(75, 77, 240, 0.16),
-            transparent 70%
-          );
-      }
-      .wrap {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 26px 18px 80px;
-      }
-      .bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 28px;
-        flex-wrap: wrap;
-      }
-      .brand {
-        font-family: "Anton", Impact, sans-serif;
-        font-size: 24px;
-        letter-spacing: 2.4px;
-        color: #eafcff;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        text-decoration: none;
-        direction: ltr;
-      }
-      .brand .dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #00d4e8;
-        box-shadow: 0 0 16px #00d4e8;
-      }
-      .brand b {
-        color: #00d4e8;
-      }
-      .tag {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        letter-spacing: 0.3em;
-        color: #6f8c98;
-        border: 1px solid rgba(0, 212, 232, 0.25);
-        padding: 6px 10px;
-        border-radius: 9px;
-        direction: ltr;
-      }
-      .panel {
-        background: linear-gradient(
-          165deg,
-          rgba(255, 255, 255, 0.07),
-          rgba(255, 255, 255, 0.02)
-        );
-        border: 1px solid rgba(0, 212, 232, 0.22);
-        border-radius: 20px;
-        padding: 22px 20px;
-        box-shadow: 0 30px 70px -50px #000;
-      }
-      .panel h1 {
-        margin: 0 0 8px;
-        font-size: 20px;
-      }
-      .panel p {
-        margin: 0 0 16px;
-        font-size: 13.5px;
-        color: #8ba3ad;
-        line-height: 1.9;
-      }
-      label {
-        display: block;
-        font-size: 12.5px;
-        color: #9dbcc6;
-        margin: 12px 0 7px;
-      }
-      input,
-      textarea,
-      select {
-        width: 100%;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(0, 212, 232, 0.26);
-        border-radius: 12px;
-        color: #eafcff;
-        font-family: "Cairo", sans-serif;
-        font-size: 14px;
-        padding: 11px 13px;
-        outline: none;
-      }
-      input:focus,
-      textarea:focus,
-      select:focus {
-        border-color: rgba(0, 212, 232, 0.7);
-        box-shadow: 0 0 0 3px rgba(0, 212, 232, 0.12);
-      }
-      input.ltr {
-        font-family: "JetBrains Mono", monospace;
-        direction: ltr;
-        unicode-bidi: isolate;
-        letter-spacing: 0.06em;
-      }
-      .row {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-      }
-      .row > * {
-        flex: 1 1 220px;
-        min-width: 0;
-      }
-      button {
-        font-family: "Cairo", sans-serif;
-        font-weight: 800;
-        font-size: 14px;
-        border: 0;
-        border-radius: 12px;
-        padding: 11px 18px;
-        cursor: pointer;
-        color: #04161b;
-        background: linear-gradient(135deg, #00d4e8, #39e58c);
-        box-shadow: 0 10px 26px -14px rgba(0, 212, 232, 0.9);
-      }
-      button:hover {
-        filter: brightness(1.06);
-      }
-      button.ghost {
-        background: rgba(255, 255, 255, 0.06);
-        color: #cfe3ea;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        box-shadow: none;
-      }
-      button.danger {
-        background: linear-gradient(135deg, #ff7a7a, #ff4d6d);
-        color: #2a0508;
-      }
-      button:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
-        filter: none;
-      }
-      .tabs {
-        display: flex;
-        gap: 8px;
-        margin: 22px 0 16px;
-        flex-wrap: wrap;
-      }
-      .tabs button {
-        background: rgba(255, 255, 255, 0.05);
-        color: #9dbcc6;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: none;
-        font-weight: 600;
-      }
-      .tabs button.on {
-        background: linear-gradient(
-          135deg,
-          rgba(0, 212, 232, 0.22),
-          rgba(57, 229, 140, 0.16)
-        );
-        color: #eafcff;
-        border-color: rgba(0, 212, 232, 0.5);
-      }
-      .card {
-        background: linear-gradient(
-          165deg,
-          rgba(255, 255, 255, 0.065),
-          rgba(255, 255, 255, 0.018)
-        );
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 18px;
-        padding: 18px;
-        margin-bottom: 14px;
-      }
-      .card.pending {
-        border-color: rgba(0, 212, 232, 0.3);
-      }
-      .card.approved {
-        border-color: rgba(57, 229, 140, 0.34);
-      }
-      .card.rejected {
-        border-color: rgba(255, 107, 107, 0.3);
-      }
-      .card .who {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .card .name {
-        font-size: 18px;
-        font-weight: 800;
-      }
-      .card .latin {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11.5px;
-        letter-spacing: 0.18em;
-        color: #7fa6b3;
-        direction: ltr;
-        unicode-bidi: isolate;
-      }
-      .card .unit {
-        font-size: 14.5px;
-        color: #8fd9e6;
-        margin-top: 4px;
-      }
-      .chip {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        padding: 4px 9px;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        color: #9dbcc6;
-        direction: ltr;
-        unicode-bidi: isolate;
-      }
-      .chip.code {
-        color: #c9ffe4;
-        border-color: rgba(57, 229, 140, 0.4);
-      }
-      .ev {
-        margin-top: 14px;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 8px;
-      }
-      .ev div {
-        background: rgba(0, 0, 0, 0.28);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 11px;
-        padding: 9px 11px;
-      }
-      .ev span {
-        display: block;
-        font-size: 10.5px;
-        color: #7c96a1;
-        letter-spacing: 0.06em;
-        margin-bottom: 4px;
-      }
-      .ev b {
-        font-size: 13.5px;
-        font-weight: 700;
-        color: #dfeef3;
-      }
-      .ev b.mono {
-        font-family: "JetBrains Mono", monospace;
-        direction: ltr;
-        unicode-bidi: isolate;
-        display: inline-block;
-      }
-      .note {
-        font-size: 11.5px;
-        color: #6f8c98;
-        margin-top: 10px;
-        line-height: 1.8;
-      }
-      .actions {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin-top: 14px;
-      }
-      .link {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        color: #8fd9e6;
-        text-decoration: none;
-        direction: ltr;
-        unicode-bidi: isolate;
-        display: inline-block;
-        word-break: break-all;
-      }
-      .toast {
-        position: fixed;
-        left: 50%;
-        bottom: 26px;
-        transform: translate(-50%, 20px);
-        background: rgba(10, 22, 28, 0.96);
-        border: 1px solid rgba(0, 212, 232, 0.4);
-        color: #eafcff;
-        padding: 12px 18px;
-        border-radius: 13px;
-        font-size: 13.5px;
-        opacity: 0;
-        pointer-events: none;
-        transition: 0.25s;
-        max-width: 90vw;
-        text-align: center;
-        z-index: 50;
-      }
-      .toast.on {
-        opacity: 1;
-        transform: translate(-50%, 0);
-      }
-      .empty {
-        text-align: center;
-        color: #6f8c98;
-        font-size: 13.5px;
-        padding: 26px 10px;
-      }
-      .err {
-        color: #ff9a9a;
-        font-size: 12.5px;
-        margin-top: 10px;
-        line-height: 1.8;
-      }
-    </style>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../css/neo-standalone.css">
+<head>
+<script src="../js/landscape.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>VoltHub — لوحة الإدارة</title>
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../fonts/fonts.css" />
+<link rel="stylesheet" href="../css/neo-standalone.css" />
+<style>
+  :root{
+    --adm-bg:#080a16; --adm-card:rgba(255,255,255,.045); --adm-line:rgba(255,255,255,.11);
+    --adm-line-2:rgba(255,255,255,.18); --adm-tx:#e9e4ff; --adm-mut:#a49ccb; --adm-mut-2:#8b84b8;
+    --adm-cyan:#00d4e8; --adm-violet:#a78bfa; --adm-green:#4ade80; --adm-rose:#f43f5e; --adm-amber:#fbbf24;
+  }
+  html,body{margin:0;padding:0}
+  body.vh-admin{
+    min-height:100vh; color:var(--adm-tx); font-family:var(--font-ar,"Cairo",system-ui,sans-serif);
+    background:
+      radial-gradient(1100px 620px at 82% -12%, rgba(124,58,237,.30), transparent 62%),
+      radial-gradient(900px 520px at 8% 8%, rgba(0,212,232,.14), transparent 60%),
+      linear-gradient(180deg,#0a0c1a 0%, #080a16 55%, #06070f 100%);
+    background-attachment:fixed;
+  }
+  *{box-sizing:border-box}
+  a{color:var(--adm-cyan);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 16px 70px}
+
+  /* ---------- الهيدر ---------- */
+  .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:Anton,sans-serif;font-size:17px;letter-spacing:.6px;color:#fff}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#00d4e8,#7c3aed);box-shadow:0 0 14px rgba(0,212,232,.85)}
+  .brand b{color:var(--adm-cyan);font-weight:400}
+  .tag{font:700 10.5px/1 var(--font-mono,monospace);letter-spacing:1.4px;padding:7px 10px;border-radius:8px;
+    border:1px solid rgba(167,139,250,.42);background:rgba(124,58,237,.2);color:#d9c9ff;direction:ltr}
+  .bar .spacer{margin-inline-start:auto}
+  .lock{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:11px;cursor:pointer;
+    border:1px solid var(--adm-line);background:rgba(255,255,255,.05);color:#cfcae8;font:700 12px var(--font-ar)}
+  .lock:hover{background:rgba(255,255,255,.1);color:#fff}
+
+  /* ---------- الكروت العامة ---------- */
+  .panel{padding:22px;border-radius:22px;border:1px solid var(--adm-line);
+    background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+    box-shadow:0 30px 70px -44px #000, inset 0 1px 0 rgba(255,255,255,.07);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)}
+  .panel h1{margin:0 0 8px;font:900 23px/1.3 var(--font-ar);color:#fff}
+  .panel p{margin:0 0 16px;color:var(--adm-mut);font-size:12.8px;line-height:1.85}
+  label{display:block;margin:0 0 6px;font:700 12px var(--font-ar);color:#d8d2f5}
+  input[type=text],input[type=password],input[type=email],textarea,select{
+    width:100%;padding:11px 13px;border-radius:13px;border:1px solid var(--adm-line-2);
+    background:rgba(8,6,20,.55);color:var(--adm-tx);font:400 13px var(--font-ar);outline:none;
+    transition:border-color .16s, box-shadow .16s}
+  input:focus,textarea:focus{border-color:rgba(0,212,232,.55);box-shadow:0 0 0 3px rgba(0,212,232,.13)}
+  textarea{resize:vertical;min-height:96px;line-height:1.8}
+  .ltr{direction:ltr;text-align:left;font-family:var(--font-mono,monospace)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  .actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0 0}
+  button{font-family:var(--font-ar);cursor:pointer;border:0;border-radius:13px;transition:transform .14s,filter .14s,background .14s,border-color .14s}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.55;cursor:progress}
+  .btn{min-height:42px;padding:0 20px;background:linear-gradient(135deg,#7c3aed,#00d4e8);color:#fff;
+    font:800 13px var(--font-ar);box-shadow:0 16px 34px -20px rgba(0,212,232,.9)}
+  .btn:hover{filter:brightness(1.07)}
+  .ghost{min-height:42px;padding:0 16px;border:1px solid var(--adm-line-2);background:rgba(255,255,255,.05);
+    color:#e2ddff;font:700 12.5px var(--font-ar)}
+  .ghost:hover{background:rgba(255,255,255,.1)}
+  .danger{min-height:42px;padding:0 16px;border:1px solid rgba(244,63,94,.45);background:rgba(244,63,94,.14);
+    color:#ffc2cd;font:700 12.5px var(--font-ar)}
+  .danger:hover{background:rgba(244,63,94,.24)}
+  .ok{min-height:42px;padding:0 16px;border:1px solid rgba(74,222,128,.4);background:rgba(74,222,128,.14);
+    color:#b6f7cd;font:700 12.5px var(--font-ar)}
+  .ok:hover{background:rgba(74,222,128,.24)}
+  .err{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(244,63,94,.4);
+    background:rgba(244,63,94,.12);color:#ffb3c0;font:600 12px var(--font-ar);line-height:1.7}
+  /* .note و .empty و .card أسماء موجودة كمان في سكين الموقع العام
+     (neo-standalone.css) — بنلغي الصندوق اللي بتحطه عشان النص يبان سطر عادي */
+  body.vh-admin .note{background:none!important;border:0!important;border-radius:0!important;padding:0!important}
+  .note{margin:9px 0 0;color:var(--adm-mut-2);font-size:11.6px;line-height:1.8}
+  .warn{margin:12px 0 0;padding:11px 13px;border-radius:13px;border:1px solid rgba(251,191,36,.4);
+    background:rgba(251,191,36,.1);color:#ffe3a3;font:600 11.8px var(--font-ar);line-height:1.8}
+  .chk{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--font-ar);color:#cfcae8;cursor:pointer;user-select:none}
+  .chk input{width:16px;height:16px;accent-color:#00d4e8;cursor:pointer}
+
+  /* ---------- التابات ---------- */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .tab{min-height:40px;padding:0 18px;border-radius:13px;border:1px solid var(--adm-line);
+    background:rgba(255,255,255,.045);color:#cfcae8;font:700 12.8px var(--font-ar)}
+  .tab:hover{background:rgba(255,255,255,.09)}
+  .tab.on{color:#fff;border-color:rgba(0,212,232,.5);background:rgba(0,212,232,.15);box-shadow:0 0 0 1px rgba(0,212,232,.18) inset}
+  .tab .n{display:inline-block;margin-inline-start:7px;padding:2px 7px;border-radius:8px;
+    background:rgba(255,255,255,.12);font:800 10.5px var(--font-mono,monospace)}
+
+  /* ---------- أرقام سريعة ---------- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:10px;margin:0 0 18px}
+  .stat{padding:14px 15px;border-radius:17px;border:1px solid var(--adm-line);background:rgba(255,255,255,.04)}
+  .stat b{display:block;font:900 22px/1.1 var(--font-mono,monospace);color:#fff;direction:ltr;text-align:right}
+  .stat span{display:block;margin:5px 0 0;font:600 11px var(--font-ar);color:var(--adm-mut)}
+  .stat.hot b{color:#ffd27a}
+  .stat.good b{color:#7ff0b0}
+  .stat.bad b{color:#ff9db1}
+  .stat.cool b{color:#8ff0ff}
+
+  /* ---------- البحث والفلاتر ---------- */
+  .tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+  .tools .search{position:relative;flex:1 1 240px;min-width:200px}
+  .tools .search input{padding-inline-start:36px}
+  .tools .search svg{position:absolute;inset-inline-start:11px;top:50%;transform:translateY(-50%);
+    width:16px;height:16px;color:var(--adm-mut-2);pointer-events:none}
+  .chip{padding:8px 13px;border-radius:11px;border:1px solid var(--adm-line);background:rgba(255,255,255,.04);
+    color:#cfcae8;font:700 12px var(--font-ar);cursor:pointer}
+  .chip:hover{background:rgba(255,255,255,.09)}
+  .chip.on{color:#fff;background:rgba(124,58,237,.3);border-color:rgba(167,139,250,.5)}
+
+  /* ---------- كارت الطلب ---------- */
+  .card{margin:0 0 12px;padding:16px;border-radius:18px;border:1px solid var(--adm-line);
+    background:rgba(255,255,255,.04);border-inline-start:3px solid transparent}
+  .card.pending{border-inline-start-color:var(--adm-amber)}
+  .card.approved{border-inline-start-color:var(--adm-green)}
+  .card.rejected{border-inline-start-color:var(--adm-rose)}
+  .card .who{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+  .card .name{font:800 14.5px var(--font-ar);color:#fff}
+  .card .name .latin{font:600 11.5px var(--font-mono,monospace);color:var(--adm-mut);margin-inline-start:6px}
+  .card .unit{margin:4px 0 0;color:#bdb5e4;font-size:12.4px}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:9px;
+    font:700 10.8px var(--font-ar);border:1px solid var(--adm-line);background:rgba(255,255,255,.06);color:#cfcae8}
+  .badge.pending{color:#ffe0a3;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.13)}
+  .badge.approved{color:#b6f7cd;border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.13)}
+  .badge.rejected{color:#ffc2cd;border-color:rgba(244,63,94,.4);background:rgba(244,63,94,.13)}
+  .badge.revoked{color:#ffd0d0;border-color:rgba(244,63,94,.55);background:rgba(244,63,94,.2)}
+  .badge.code{font-family:var(--font-mono,monospace);direction:ltr;color:#8ff0ff;border-color:rgba(0,212,232,.35);background:rgba(0,212,232,.1)}
+  .ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:12px 0 0}
+  .ev > div{padding:9px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+  .ev span{display:block;font:600 10.5px var(--font-ar);color:var(--adm-mut-2)}
+  .ev b{display:block;margin:3px 0 0;font:700 12.4px var(--font-ar);color:#efeaff}
+  .ev b.mono{font-family:var(--font-mono,monospace);direction:ltr;text-align:left}
+  .empty{padding:34px 18px;text-align:center;border-radius:18px;border:1px dashed var(--adm-line-2);
+    color:var(--adm-mut);font:400 13px var(--font-ar);line-height:1.9}
+  .skel{height:96px;border-radius:18px;margin:0 0 12px;border:1px solid rgba(255,255,255,.07);
+    background:linear-gradient(90deg,rgba(255,255,255,.03),rgba(255,255,255,.08),rgba(255,255,255,.03));
+    background-size:200% 100%;animation:sh 1.3s linear infinite}
+  @keyframes sh{0%{background-position:0 0}100%{background-position:-200% 0}}
+
+  /* ---------- محرر الرسالة + المعاينة ---------- */
+  .msg-grid{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+  @media(max-width:900px){.msg-grid{grid-template-columns:1fr}}
+  .field{margin:0 0 13px}
+  .field .hint{display:flex;justify-content:space-between;gap:8px;margin:6px 0 0;font:600 10.8px var(--font-ar);color:var(--adm-mut-2)}
+  .field .hint .count{direction:ltr;font-family:var(--font-mono,monospace)}
+  .seg{display:inline-flex;padding:4px;border-radius:13px;border:1px solid var(--adm-line);background:rgba(255,255,255,.04);gap:4px}
+  .seg button{min-height:34px;padding:0 14px;border-radius:10px;background:transparent;color:#cfcae8;font:700 12px var(--font-ar)}
+  .seg button.on{background:linear-gradient(135deg,rgba(124,58,237,.55),rgba(0,212,232,.35));color:#fff}
+
+  .pv{position:sticky;top:16px;padding:16px;border-radius:20px;border:1px solid var(--adm-line);
+    background:linear-gradient(170deg,rgba(20,16,44,.96),rgba(10,9,26,.96));
+    box-shadow:0 34px 80px -46px #000, inset 0 1px 0 rgba(255,255,255,.08)}
+  .pv-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+  .pv-h b{font:800 12.5px var(--font-ar);color:#fff}
+  .pv-h i{font:600 10.5px var(--font-ar);color:var(--adm-mut-2);font-style:normal}
+  .pv-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;
+    padding:11px;border-radius:14px;border:1px solid rgba(167,139,250,.22);background:rgba(124,58,237,.13)}
+  .pv-ico{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;
+    color:#c9b8ff;border:1px solid rgba(167,139,250,.38);background:rgba(124,58,237,.18)}
+  .pv-ico svg{width:16px;height:16px}
+  .pv-tx b{display:block;font:800 12.8px/1.5 var(--font-ar);color:#fff;overflow-wrap:anywhere}
+  .pv-tx i{display:block;margin:3px 0 0;font:400 11.6px/1.65 var(--font-ar);color:#b9b2dc;font-style:normal;overflow-wrap:anywhere}
+  .pv-tx em{display:block;margin:6px 0 0;font:700 10.5px var(--font-ar);color:#8b84b8;font-style:normal}
+  .pv-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;background:#00d4e8;box-shadow:0 0 10px rgba(0,212,232,.9)}
+  .pv-f{margin:12px 0 0;font:600 10.8px/1.7 var(--font-ar);color:var(--adm-mut-2)}
+  .sent{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border-radius:14px;
+    border:1px solid var(--adm-line);background:rgba(255,255,255,.035);margin:0 0 9px}
+  .sent .ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+    color:#8ff0ff;border:1px solid rgba(0,212,232,.3);background:rgba(0,212,232,.1)}
+  .sent .ico svg{width:14px;height:14px}
+  .sent b{display:block;font:800 12.6px var(--font-ar);color:#fff}
+  .sent p{margin:3px 0 0;font:400 11.6px/1.7 var(--font-ar);color:#b9b2dc;overflow-wrap:anywhere}
+  .sent em{display:block;margin:5px 0 0;font:600 10.4px var(--font-ar);color:var(--adm-mut-2);font-style:normal}
+
+  /* ---------- توست ---------- */
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:0 auto;width:max-content;max-width:calc(100vw - 28px);
+    padding:12px 18px;border-radius:14px;background:rgba(12,10,28,.96);border:1px solid rgba(0,212,232,.42);
+    color:#eafcff;font:700 12.5px var(--font-ar);box-shadow:0 24px 60px -30px #000;
+    opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:200}
+  .toast.on{opacity:1;transform:none}
+  [hidden]{display:none!important}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
-  <body class="vh-skin vh-admin">
-    <div class="wrap">
-      <div class="bar">
-        <a class="brand" href="/"
-          ><span class="dot"></span><span>VOLT<b>HUB</b></span></a
-        >
-        <span class="tag">ADMIN · CERTIFICATES</span>
+<body class="vh-skin vh-admin">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/"><span class="dot"></span><span>VOLT<b>HUB</b></span></a>
+      <span class="tag">ADMIN · CONTROL</span>
+      <span class="spacer"></span>
+      <button class="lock" id="signout" hidden>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        اقفل اللوحة
+      </button>
+    </div>
+
+    <!-- ================= بوابة المفتاح ================= -->
+    <div class="panel" id="gate">
+      <h1>لوحة الإدارة</h1>
+      <p>
+        المفتاح هو نفسه <span class="ltr">CERT_ISSUE_SECRET</span> اللي في Vercel. بيتحفظ في التاب ده بس
+        (وبيتشال أول ما تقفل التاب)، وبيتبعت مع كل طلب في هيدر
+        <span class="ltr">x-issue-key</span>. من غيره السيرفر بيرفض كل حاجة.
+      </p>
+      <label for="keyIn">مفتاح الإدارة</label>
+      <input id="keyIn" class="ltr" type="password" autocomplete="off" spellcheck="false" placeholder="CERT_ISSUE_SECRET" />
+      <div class="actions">
+        <button class="btn" id="saveKey">افتح اللوحة</button>
+        <label class="chk"><input type="checkbox" id="remember" /> افتكرني على الجهاز ده</label>
+      </div>
+      <div class="err" id="gateErr" hidden></div>
+      <p class="note">
+        سيبه من غير علامة لو الجهاز مش بتاعك: المفتاح بيفضل في الذاكرة وبس وبيضيع مع التاب.
+        علامة «افتكرني» بتخزنه في المتصفح — أنسب لو ده اللابتوب بتاعك انت بس.
+      </p>
+    </div>
+
+    <!-- ================= اللوحة ================= -->
+    <div id="board" hidden>
+      <div class="tabs">
+        <button class="tab on" data-view="requests">الطلبات والشهادات<span class="n" id="tabN">0</span></button>
+        <button class="tab" data-view="messages">رسايل المستخدمين</button>
       </div>
 
-      <div class="panel" id="gate">
-        <h1>طابور الشهادات</h1>
-        <p>
-          المفتاح بيتحفظ في المتصفح ده بس، وبيتبعت مع كل طلب في هيدر. لو مسحت
-          بيانات المتصفح هتحتاج تلزقه تاني.
-        </p>
-        <label for="keyIn">مفتاح الإدارة (CERT_ISSUE_SECRET)</label>
-        <input
-          id="keyIn"
-          class="ltr"
-          type="password"
-          autocomplete="off"
-          placeholder="المفتاح"
-        />
-        <div class="actions">
-          <button id="saveKey">افتح الطابور</button
-          ><button class="ghost" id="forgetKey" hidden>امسح المفتاح</button>
-        </div>
-        <div class="err" id="gateErr" hidden></div>
-      </div>
+      <div class="stats" id="stats"></div>
 
-      <div id="board" hidden>
-        <div class="tabs">
-          <button data-status="pending" class="on">مستنية المراجعة</button>
-          <button data-status="approved">تمت الموافقة</button>
-          <button data-status="rejected">مرفوضة</button>
+      <!-- ---------- الطلبات ---------- -->
+      <section id="view-requests">
+        <div class="tools">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="q" type="text" placeholder="دوّر بالاسم أو الوحدة أو الكود أو الإيميل…" autocomplete="off" />
+          </div>
+          <button class="chip on" data-status="pending">مستنية</button>
+          <button class="chip" data-status="approved">موافَق عليها</button>
+          <button class="chip" data-status="rejected">مرفوضة</button>
+          <button class="chip" data-status="all">الكل</button>
           <button class="ghost" id="reload">تحديث</button>
-          <button class="ghost" id="signout">خروج</button>
         </div>
         <div id="list"></div>
-      </div>
+      </section>
+
+      <!-- ---------- الرسايل ---------- -->
+      <section id="view-messages" hidden>
+        <div class="msg-grid">
+          <div class="panel" style="padding:18px">
+            <h1 style="font-size:18px">رسالة للمستخدمين</h1>
+            <p style="margin-bottom:14px">
+              بتظهر في مركز الإشعارات (الجرس) على أجهزة المستخدمين، وبتتبعت push كمان لو مفعّل.
+              النص بيتنضّف قبل التخزين: مفيش HTML، وحد أقصى للطول.
+            </p>
+
+            <div class="field">
+              <label for="mTitle">العنوان</label>
+              <input id="mTitle" type="text" maxlength="120" placeholder="مثال: مراحل جديدة في مجال الذكاء الاصطناعي" />
+              <div class="hint"><span>سطر واحد قصير — ده اللي بيبان أول حاجة</span><span class="count" id="cTitle">0 / 120</span></div>
+            </div>
+
+            <div class="field">
+              <label for="mBody">الرسالة</label>
+              <textarea id="mBody" maxlength="600" placeholder="اكتب التفاصيل في سطرين كتير: إيه اللي اتضاف، وفين يلاقيه."></textarea>
+              <div class="hint"><span>سطرين كفاية — الرسالة الطويلة بتتقص في الـpush</span><span class="count" id="cBody">0 / 600</span></div>
+            </div>
+
+            <div class="field">
+              <label for="mUrl">اللينك (اختياري)</label>
+              <input id="mUrl" class="ltr" type="text" maxlength="200" placeholder="/#/f/ai/roadmap" />
+              <div class="hint"><span>لازم يبدأ بـ / — لينكات برّه الموقع بتترمي</span><span class="count" id="cUrl">0 / 200</span></div>
+            </div>
+
+            <div class="field">
+              <label>لمين؟</label>
+              <div class="seg" id="aud">
+                <button class="on" data-aud="all">كل المشتركين</button>
+                <button data-aud="user">مستخدم واحد</button>
+              </div>
+              <div id="userWrap" hidden style="margin-top:11px">
+                <input id="mUser" class="ltr" type="text" placeholder="إيميل الحساب أو الـuuid" autocomplete="off" />
+                <div class="hint"><span>الإيميل بيتحوّل لصاحب الحساب على السيرفر — مش بيتخزن في الإشعار</span></div>
+              </div>
+            </div>
+
+            <div class="actions" style="margin-top:4px">
+              <label class="chk"><input type="checkbox" id="mPush" checked /> ابعت push كمان</label>
+            </div>
+
+            <div class="actions">
+              <button class="btn" id="mSend">ابعت الرسالة</button>
+              <button class="ghost" id="mClear">امسح</button>
+            </div>
+            <div class="err" id="mErr" hidden></div>
+            <div class="warn" id="mWarn" hidden></div>
+          </div>
+
+          <div class="pv">
+            <div class="pv-h"><b>معاينة</b><i>شكلها في مركز الإشعارات</i></div>
+            <div class="pv-item">
+              <span class="pv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2a5.4 5.4 0 0 0-5.4 5.4c0 4.2-1.6 5.6-1.6 5.6h14s-1.6-1.4-1.6-5.6A5.4 5.4 0 0 0 12 4.2z"/><path d="M10 18.4a2.2 2.2 0 0 0 4 0"/></svg></span>
+              <span class="pv-tx"><b id="pvTitle">العنوان هيبان هنا</b><i id="pvBody">والرسالة تحتيه.</i><em>الآن</em></span>
+              <span class="pv-dot"></span>
+            </div>
+            <p class="pv-f" id="pvFoot">هتظهر لكل اللي مفعّلين الإشعارات.</p>
+          </div>
+        </div>
+
+        <h1 style="font-size:16px;margin:24px 0 12px">آخر الرسايل</h1>
+        <div id="sentList"></div>
+      </section>
     </div>
-    <div class="toast" id="toast"></div>
+  </div>
 
-    <script src="/js/cert.js"></script>
-    <script>
-      (function () {
-        var K = "volthub.admin.key";
-        var key = "";
-        try {
-          key = localStorage.getItem(K) || "";
-        } catch (e) {
-          key = "";
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/cert.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var K_OLD = 'volthub.admin.key';       // المكان القديم (localStorage)
+    var K_KEEP = 'volthub.admin.keep.v1';  // لو اختار «افتكرني»
+    var K_SESS = 'volthub.admin.sess.v1';  // التاب الحالي
+
+    var key = '';
+    var status = 'pending';
+    var view = 'requests';
+    var q = '';
+    var rows = [];
+    var editing = null;
+    var audit = 'all';
+    var statsData = null;
+
+    function el(id) { return document.getElementById(id); }
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function say(msg) {
+      var t = el('toast');
+      t.textContent = msg;
+      t.classList.add('on');
+      clearTimeout(say._t);
+      say._t = setTimeout(function () { t.classList.remove('on'); }, 3600);
+    }
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      var d = new Date(iso);
+      if (isNaN(d)) return '—';
+      try {
+        return d.toLocaleString('ar-EG', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch (e) { return d.toISOString().slice(0, 16).replace('T', ' '); }
+    }
+    function ar(n) {
+      return String(n == null ? 0 : n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+    }
+
+    /* ---------- النداءات ---------- */
+    function api(path, opts) {
+      opts = opts || {};
+      var headers = { 'x-issue-key': key };
+      if (opts.body) headers['content-type'] = 'application/json';
+      return fetch(path, {
+        method: opts.method || 'GET',
+        headers: headers,
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+        cache: 'no-store'
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          return { ok: r.ok, status: r.status, json: j };
+        });
+      });
+    }
+
+    /* ---------- المفتاح ---------- */
+    function readKey() {
+      try {
+        var s = sessionStorage.getItem(K_SESS);
+        if (s) return s;
+      } catch (e) {}
+      try {
+        var k = localStorage.getItem(K_KEEP);
+        if (k) return k;
+      } catch (e) {}
+      return '';
+    }
+    function storeKey(v, keep) {
+      try { sessionStorage.setItem(K_SESS, v); } catch (e) {}
+      try {
+        if (keep) localStorage.setItem(K_KEEP, v); else localStorage.removeItem(K_KEEP);
+        localStorage.removeItem(K_OLD);   /* النسخة القديمة كانت بتفضل للأبد */
+      } catch (e) {}
+    }
+    function forgetKey() {
+      try { sessionStorage.removeItem(K_SESS); } catch (e) {}
+      try { localStorage.removeItem(K_KEEP); localStorage.removeItem(K_OLD); } catch (e) {}
+    }
+
+    /* ---------- الأرقام ---------- */
+    function paintStats(s) {
+      statsData = s || {};
+      var cards = [
+        { k: 'pending', l: 'مستنية المراجعة', c: 'hot' },
+        { k: 'approved', l: 'موافَق عليها', c: 'good' },
+        { k: 'rejected', l: 'مرفوضة', c: 'bad' },
+        { k: 'revoked', l: 'شهادات موقوفة', c: 'bad' },
+        { k: 'issued_today', l: 'اتصدر النهاردة', c: 'cool' },
+        { k: 'certificates', l: 'إجمالي الشهادات', c: '' },
+        { k: 'messages', l: 'رسايل اتبعتت', c: 'cool' }
+      ];
+      el('stats').innerHTML = cards.map(function (c) {
+        return '<div class="stat ' + c.c + '"><b>' + (statsData[c.k] || 0) + '</b><span>' + esc(c.l) + '</span></div>';
+      }).join('');
+      el('tabN').textContent = statsData.pending || 0;
+    }
+
+    function loadStats() {
+      return api('/api/admin?stats=1').then(function (r) {
+        if (r.status === 401) { lockOut('المفتاح غلط أو اتغير على السيرفر.'); return; }
+        if (!r.ok) return;
+        paintStats(r.json.stats || {});
+        warnSecret(r.json.secret);
+      }).catch(function () {});
+    }
+
+    function warnSecret(sec) {
+      var w = el('mWarn');
+      if (!w) return;
+      if (sec && sec.ok === false) {
+        w.hidden = false;
+        w.textContent = sec.reason === 'missing'
+          ? 'مفتاح الإدارة مش متظبط على السيرفر (CERT_ISSUE_SECRET). الإرسال مش هيشتغل.'
+          : 'مفتاح الإدارة قصير (' + (sec.length || 0) + ' حرف، والحد الأدنى ' + sec.min + '). مفتاح قصير = سهل التخمين. غيّره في Vercel.';
+      } else {
+        w.hidden = true;
+      }
+    }
+
+    /* ---------- الطلبات ---------- */
+    function examBlock(r) {
+      var ex = null;
+      if (r.exam_score != null) ex = { score: r.exam_score, total: r.exam_total, type: r.exam_type };
+      else if (r.evidence && r.evidence.exam && r.evidence.exam.score != null) {
+        ex = { score: r.evidence.exam.score, total: r.evidence.exam.total, type: r.evidence.exam.type };
+      }
+      if (!ex || ex.score == null) return '<div class="note">مفيش نتيجة اختبار على الطلب ده.</div>';
+      var isField = ex.type === 'field';
+      var total = ex.total || (isField ? 15 : 5);
+      var pass = isField ? 11 : 4;
+      var ok = ex.score >= pass;
+      return '<div class="note">' + (isField ? 'اختبار المجال' : 'اختبار المرحلة') + ': <b style="color:' +
+        (ok ? '#7cf0b3' : '#ffb3b3') + '">' + esc(ex.score) + ' / ' + esc(total) + '</b>' +
+        (ok ? ' · ناجح' : ' · مش ناجح') + ' (النجاح ' + pass + ')</div>';
+    }
+
+    function evBlock(r) {
+      var ev = r.evidence || {};
+      var track = ev.track || {}, stage = ev.stage || {}, steps = ev.steps || {};
+      var cells = [];
+      if (steps.total != null) cells.push(['خطوات مكتملة', (steps.done || 0) + ' / ' + steps.total, false]);
+      if (track.title) cells.push(['المسار', track.title, false]);
+      if (stage.title) cells.push(['المرحلة', stage.title, false]);
+      var dd = ev.dates || {};
+      if (dd.started_at) cells.push(['بدأ', fmtDate(dd.started_at), false]);
+      if (dd.finished_at) cells.push(['خلّص', fmtDate(dd.finished_at), false]);
+      var snap = r.record_snapshot || {};
+      if (snap.study_seconds) cells.push(['وقت مذاكرة', Math.round(snap.study_seconds / 60) + ' دقيقة', false]);
+      if (Array.isArray(snap.exams) && snap.exams.length) cells.push(['امتحانات مراحل', snap.exams.length, false]);
+      if (!cells.length) return '<div class="note">الطلب اتبعت من غير بيانات تقدم.</div>';
+      return '<div class="ev">' + cells.map(function (c) {
+        return '<div><span>' + esc(c[0]) + '</span><b' + (c[2] ? ' class="mono"' : '') + '>' + esc(c[1]) + '</b></div>';
+      }).join('') + '</div>' +
+        '<div class="note">البيانات دي جاية من جهاز المتعلّم (localStorage) — إثبات إنه ضغط على الخطوات، مش إثبات إنه خلّصها فعلاً.</div>';
+    }
+
+    function card(r) {
+      var cls = r.status === 'approved' ? 'approved' : r.status === 'rejected' ? 'rejected' : 'pending';
+      var typeAr = { language: 'لغة', stage: 'مرحلة', track: 'مسار', field: 'مجال' }[r.unit_type] || r.unit_type || '';
+      var revoked = r.cert_status === 'revoked';
+      var h = '<div class="card ' + cls + '" data-id="' + esc(r.id) + '">';
+      h += '<div class="who"><div>';
+      h += '<div class="name">' + esc(r.holder_name) +
+        (r.holder_latin ? ' <span class="latin">' + esc(r.holder_latin) + '</span>' : '') + '</div>';
+      h += '<div class="unit">' + esc(r.unit_name) + (typeAr ? ' · ' + esc(typeAr) : '') +
+        (r.unit_sub ? ' · ' + esc(r.unit_sub) : '') + '</div>';
+      h += '</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">';
+      if (r.code) h += '<span class="badge code">' + esc(r.code) + '</span>';
+      if (revoked) h += '<span class="badge revoked">موقوفة</span>';
+      h += '<span class="badge ' + cls + '">' +
+        ({ pending: 'مستنية', approved: 'موافَق عليها', rejected: 'مرفوضة' }[r.status] || esc(r.status)) + '</span>';
+      h += '</div></div>';
+      h += '<div class="note">' + (r.email ? 'إيميل: <span class="ltr">' + esc(r.email) + '</span>' : 'مفيش إيميل — الشهادة مش مربوطة بحساب') +
+        ' · اتطلب ' + esc(fmtDate(r.created_at)) +
+        (r.reviewed_at ? ' · اتراجع ' + esc(fmtDate(r.reviewed_at)) : '') + '</div>';
+      h += examBlock(r);
+      h += evBlock(r);
+
+      if (editing === r.id) {
+        h += '<div class="row" style="margin-top:14px">' +
+          '<div><label>الاسم</label><input id="e-name" type="text" value="' + esc(r.holder_name) + '"></div>' +
+          '<div><label>الاسم باللاتيني</label><input id="e-latin" class="ltr" type="text" value="' + esc(r.holder_latin || '') + '"></div>' +
+          '</div><div class="row">' +
+          '<div><label>اسم الوحدة</label><input id="e-unit" type="text" value="' + esc(r.unit_name) + '"></div>' +
+          '<div><label>الإيميل</label><input id="e-email" class="ltr" type="text" value="' + esc(r.email || '') + '"></div>' +
+          '</div><div class="actions"><button class="ok" data-act="save-edit">حفظ التعديل</button>' +
+          '<button class="ghost" data-act="cancel-edit">إلغاء</button></div>';
+      } else {
+        h += '<div class="actions">';
+        if (r.status === 'pending') {
+          h += '<button class="btn" data-act="approve">موافقة وإصدار الكود</button>';
+          h += '<button class="ghost" data-act="edit">تعديل</button>';
+          h += '<button class="danger" data-act="reject">رفض</button>';
         }
-        var status = (function () {
-          var h = (location.hash || "").replace("#", "");
-          return ["pending", "approved", "rejected"].indexOf(h) === -1
-            ? "pending"
-            : h;
-        })();
-        var rows = [];
-        var editing = null;
+        if (r.status === 'approved') {
+          h += '<a class="badge code" style="padding:8px 12px" href="/verify/' + esc(r.code) + '" target="_blank" rel="noopener">/verify/' + esc(r.code) + '</a>';
+          h += '<button class="ghost" data-act="email"' + (r.email ? '' : ' disabled title="مفيش إيميل على الطلب"') + '>أرسل الشهادة على الإيميل</button>';
+          h += '<button class="ghost" data-act="copy">انسخ الكود</button>';
+          h += '<button class="' + (revoked ? 'ok' : 'danger') + '" data-act="revoke" data-next="' + (revoked ? 'active' : 'revoked') + '">' +
+            (revoked ? 'رجّع الشهادة' : 'أوقف الشهادة') + '</button>';
+        }
+        if (r.status === 'rejected' && r.admin_note) h += '<span class="note">ملاحظة: ' + esc(r.admin_note) + '</span>';
+        h += '</div>';
+        if (r.status === 'pending') {
+          h += '<div id="rej-' + esc(r.id) + '" hidden style="margin-top:10px"><label>سبب الرفض (اختياري)</label>' +
+            '<input id="rejnote-' + esc(r.id) + '" type="text" placeholder="مثال: الخطوات مش مكتملة"></div>';
+        }
+      }
+      return h + '</div>';
+    }
 
-        var el = function (id) {
-          return document.getElementById(id);
+    function render() {
+      var box = el('list');
+      if (!rows.length) {
+        box.innerHTML = '<div class="empty">' + (q ? 'مفيش نتايج للبحث ده.' : 'مفيش طلبات في الحالة دي.') + '</div>';
+        return;
+      }
+      box.innerHTML = rows.map(card).join('');
+    }
+
+    function loadList(silent) {
+      if (!silent) el('list').innerHTML = '<div class="skel"></div><div class="skel"></div>';
+      var path = '/api/admin?status=' + encodeURIComponent(status) + (q ? '&q=' + encodeURIComponent(q) : '');
+      return api(path).then(function (r) {
+        if (r.status === 401) { lockOut('المفتاح غلط أو اتغير على السيرفر.'); return; }
+        if (!r.ok) {
+          el('list').innerHTML = '<div class="empty">' + esc((r.json && r.json.error) || 'مشكلة في السيرفر') + '</div>';
+          return;
+        }
+        rows = r.json.requests || [];
+        render();
+      }).catch(function () {
+        el('list').innerHTML = '<div class="empty">مش قادر أوصل للسيرفر.</div>';
+      });
+    }
+
+    /* ---------- الرسايل ---------- */
+    function paintPreview() {
+      var t = el('mTitle').value.trim();
+      var b = el('mBody').value.trim();
+      var u = el('mUrl').value.trim();
+      el('pvTitle').textContent = t || 'العنوان هيبان هنا';
+      el('pvBody').textContent = b || 'والرسالة تحتيه.';
+      el('cTitle').textContent = t.length + ' / 120';
+      el('cBody').textContent = b.length + ' / 600';
+      el('cUrl').textContent = u.length + ' / 200';
+      var foot = audit === 'all'
+        ? 'هتظهر لكل الزوار في مركز الإشعارات' + (el('mPush').checked ? '، و push لكل الأجهزة المشتركة.' : '.')
+        : 'هتظهر للمستخدم ده بس' + (el('mPush').checked ? '، و push على أجهزته.' : '.');
+      if (u) foot += ' اللينك: ' + u;
+      el('pvFoot').textContent = foot;
+    }
+
+    function setAudience(v) {
+      audit = v;
+      Array.prototype.forEach.call(el('aud').querySelectorAll('button'), function (b) {
+        b.classList.toggle('on', b.getAttribute('data-aud') === v);
+      });
+      el('userWrap').hidden = v !== 'user';
+      paintPreview();
+    }
+
+    function sendMessage() {
+      var title = el('mTitle').value.trim();
+      var body = el('mBody').value.trim();
+      var url = el('mUrl').value.trim();
+      var user = el('mUser').value.trim();
+      var err = el('mErr');
+      err.hidden = true;
+
+      if (title.length < 3) { err.hidden = false; err.textContent = 'العنوان لازم ٣ حروف على الأقل.'; el('mTitle').focus(); return; }
+      if (body.length < 3) { err.hidden = false; err.textContent = 'الرسالة لازم ٣ حروف على الأقل.'; el('mBody').focus(); return; }
+      if (url && url.charAt(0) !== '/') { err.hidden = false; err.textContent = 'اللينك لازم يبدأ بـ / (لينك جوه الموقع).'; el('mUrl').focus(); return; }
+      if (audit === 'user' && !user) { err.hidden = false; err.textContent = 'اكتب إيميل المستخدم أو الـuuid.'; el('mUser').focus(); return; }
+
+      var btn = el('mSend');
+      btn.disabled = true;
+      btn.textContent = 'بيبعت…';
+
+      api('/api/admin', {
+        method: 'POST',
+        body: {
+          action: 'message',
+          title: title, body: body, url: url,
+          audience: audit,
+          user: audit === 'user' ? user : '',
+          push: el('mPush').checked
+        }
+      }).then(function (r) {
+        btn.disabled = false;
+        btn.textContent = 'ابعت الرسالة';
+        if (r.status === 401) { lockOut('المفتاح غلط أو اتغير على السيرفر.'); return; }
+        if (!r.ok || !r.json || r.json.ok !== true) {
+          err.hidden = false;
+          var code = (r.json && r.json.error) || ('http ' + r.status);
+          err.textContent = code === 'user_not_found'
+            ? 'مفيش حساب بالإيميل ده. اتأكد إنه مسجّل دخول على الموقع مرة، أو استخدم الـuuid.'
+            : 'الإرسال فشل: ' + code;
+          return;
+        }
+        var j = r.json;
+        if (j.duplicate) { say('نفس الرسالة اتبعتت قبل كده بدقايق — مش هتتكرر.'); return; }
+        var extra = '';
+        if (j.push && j.push.ok) extra = ' · push على ' + ar(j.push.sent || 0) + ' جهاز';
+        else if (j.push && j.push.error === 'push_not_configured') extra = ' · push مش متظبط (VAPID مش في Vercel)';
+        else if (j.push && j.push.error === 'push_not_available') extra = ' · push متوقف (web-push مش متثبت)';
+        else if (j.push && j.push.error && j.push.error !== 'skipped') extra = ' · push فشل: ' + j.push.error;
+        say('اتنشرت في مركز الإشعارات' + extra);
+        el('mTitle').value = ''; el('mBody').value = ''; el('mUrl').value = '';
+        paintPreview();
+        loadMessages(); loadStats();
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'ابعت الرسالة';
+        err.hidden = false;
+        err.textContent = 'مش قادر أوصل للسيرفر.';
+      });
+    }
+
+    function loadMessages() {
+      var box = el('sentList');
+      box.innerHTML = '<div class="skel" style="height:70px"></div>';
+      return api('/api/admin?messages=1').then(function (r) {
+        if (r.status === 401) { lockOut('المفتاح غلط أو اتغير على السيرفر.'); return; }
+        if (!r.ok) { box.innerHTML = '<div class="empty">' + esc((r.json && r.json.error) || 'مش قادر أجيب الرسايل') + '</div>'; return; }
+        var list = r.json.messages || [];
+        if (!list.length) { box.innerHTML = '<div class="empty">لسه مفيش رسايل مبعوتة.</div>'; return; }
+        box.innerHTML = list.map(function (m) {
+          return '<div class="sent"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15v11h-15z"/><path d="M4.5 7l7.5 6 7.5-6"/></svg></span>' +
+            '<span style="min-width:0"><b>' + esc(m.title) + '</b><p>' + esc(m.body) + '</p>' +
+            '<em>' + esc(fmtDate(m.created_at)) + ' · ' + (m.user_id ? 'مستخدم واحد' : 'الكل') +
+            (m.url ? ' · ' + esc(m.url) : '') + '</em></span></div>';
+        }).join('');
+      }).catch(function () {
+        box.innerHTML = '<div class="empty">مش قادر أوصل للسيرفر.</div>';
+      });
+    }
+
+    /* ---------- شهادة PDF/إيميل (نفس القديم) ---------- */
+    function buildQrCanvas(rec, px) {
+      px = px || 656;
+      return new Promise(function (resolve, reject) {
+        if (!window.VoltCert || !window.VoltCert.qrSvg) { reject(new Error('qr_unavailable')); return; }
+        var svg = window.VoltCert.qrSvg(rec.verifyUrl, px, '#000000', '#ffffff');
+        if (!svg) { reject(new Error('qr_unavailable')); return; }
+        var img = new Image();
+        img.onload = function () {
+          var qcv = document.createElement('canvas');
+          qcv.width = px; qcv.height = px;
+          var qctx = qcv.getContext('2d');
+          qctx.fillStyle = '#ffffff'; qctx.fillRect(0, 0, px, px);
+          qctx.imageSmoothingEnabled = false;
+          qctx.drawImage(img, 0, 0, px, px);
+          try { resolve(qcv.toDataURL('image/png')); } catch (e) { reject(e); }
         };
-        function esc(s) {
-          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-            return {
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            }[c];
-          });
-        }
-        function say(msg) {
-          var t = el("toast");
-          t.textContent = msg;
-          t.classList.add("on");
-          clearTimeout(say._t);
-          say._t = setTimeout(function () {
-            t.classList.remove("on");
-          }, 3200);
-        }
-        /* QR لوحده على أبيض: 656×656 = 41 موديول × 16px، فالحواف تطلع حادة */
-        function buildQrCanvas(rec, px) {
-          px = px || 656;
-          return new Promise(function (resolve, reject) {
-            var svg = window.VoltCert.qrSvg(rec.verifyUrl, px, "#000000", "#ffffff");
-            if (!svg) {
-              reject(new Error("qr_unavailable"));
-              return;
-            }
-            var img = new Image();
-            img.onload = function () {
-              var qcv = document.createElement("canvas");
-              qcv.width = px;
-              qcv.height = px;
-              var qctx = qcv.getContext("2d");
-              qctx.fillStyle = "#ffffff";
-              qctx.fillRect(0, 0, px, px);
-              qctx.imageSmoothingEnabled = false;
-              qctx.drawImage(img, 0, 0, px, px);
-              try {
-                resolve(qcv.toDataURL("image/png"));
-              } catch (e) {
-                reject(e);
-              }
-            };
-            img.onerror = function () {
-              reject(new Error("qr_render_failed"));
-            };
-            img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-          });
-        }
+        img.onerror = function () { reject(new Error('qr_render_failed')); };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      });
+    }
 
-  function api(path, opts) {
-          opts = opts || {};
-          var headers = { "x-issue-key": key };
-          if (opts.body) headers["content-type"] = "application/json";
-          return fetch(path, {
-            method: opts.method || "GET",
-            headers: headers,
-            body: opts.body ? JSON.stringify(opts.body) : undefined,
-          }).then(function (r) {
-            return r
-              .json()
-              .catch(function () {
-                return {};
-              })
-              .then(function (j) {
-                return { ok: r.ok, status: r.status, json: j };
-              });
-          });
+    function emailCert(r, btn) {
+      if (!r.email) { say('مفيش إيميل على الطلب ده'); return; }
+      if (!window.VoltCert) { say('ملف الشهادات مش محمّل'); return; }
+      btn.disabled = true;
+      var label = btn.textContent;
+      btn.textContent = 'بنجهّز الصورة…';
+      var rec = {
+        name: r.holder_name, latin: r.holder_latin || '', type: r.unit_type,
+        unit: r.unit_name, sub: r.unit_sub || '',
+        date: window.VoltCert.fmtDate(new Date().toISOString().slice(0, 10)),
+        id: r.code, typeLabel: '', verifyUrl: location.origin + '/v/' + r.code
+      };
+      rec.typeLabel = { language: 'شهادة إتمام لغة', stage: 'شهادة إتمام مرحلة', track: 'شهادة إتمام مسار', field: 'شهادة إتمام مجال' }[r.unit_type] || 'شهادة إتمام';
+      var dataUrl;
+      try { dataUrl = window.VoltCert.buildLandscapeCanvas(rec).toDataURL('image/jpeg', 0.92); }
+      catch (e) { btn.disabled = false; btn.textContent = label; say('مش قادر أجهّز صورة الشهادة'); return; }
+      btn.textContent = 'بنبعت…';
+      buildQrCanvas(rec, 656).catch(function () { return null; }).then(function (qrData) {
+        var payload = { request_id: r.id, to: r.email, holder_name: r.holder_name, unit_name: r.unit_name, code: r.code, image: dataUrl };
+        if (qrData) payload.qr_image = qrData;
+        return api('/api/mail', { method: 'POST', body: payload });
+      }).then(function (res) {
+        btn.disabled = false; btn.textContent = label;
+        if (res.ok) { say('اتبعتت على ' + r.email); return; }
+        if (res.json && res.json.error === 'mail_not_configured') {
+          say('الإيميل مش متظبط على السيرفر: ' + (res.json.missing || []).join(', '));
+          return;
         }
+        say('الإرسال فشل: ' + ((res.json && (res.json.provider || res.json.error)) || 'خطأ غير معروف'));
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = label; say('مش قادر أوصل للسيرفر');
+      });
+    }
 
-        function fmtDate(iso) {
-          if (!iso) return "—";
-          var d = new Date(iso);
-          if (isNaN(d)) return "—";
-          try {
-            return d.toLocaleString("ar-EG", {
-              day: "2-digit",
-              month: "short",
-              year: "numeric",
-              hour: "2-digit",
-              minute: "2-digit",
-            });
-          } catch (e) {
-            return d.toISOString().slice(0, 16).replace("T", " ");
-          }
-        }
+    /* ---------- القفل والفتح ---------- */
+    function lockOut(msg) {
+      key = '';
+      forgetKey();
+      el('board').hidden = true;
+      el('gate').hidden = false;
+      el('signout').hidden = true;
+      el('keyIn').value = '';
+      el('remember').checked = false;
+      if (msg) { el('gateErr').hidden = false; el('gateErr').textContent = msg; }
+    }
 
-        // نتيجة الاختبار اللي جت مع الطلب. لو أعمدة الاختبار مكانتش متسجلة
-        // وقت الطلب، السيرفر بيحفظها في evidence.exam — فبنقرا الاتنين.
-        function examBlock(r) {
-          var ex = null;
-          if (r.exam_score != null) {
-            ex = { score: r.exam_score, total: r.exam_total, type: r.exam_type };
-          } else if (r.evidence && r.evidence.exam && r.evidence.exam.score != null) {
-            ex = {
-              score: r.evidence.exam.score,
-              total: r.evidence.exam.total,
-              type: r.evidence.exam.type,
-            };
-          }
-          if (!ex || ex.score == null) {
-            return '<div class="note">مفيش نتيجة اختبار على الطلب ده.</div>';
-          }
-          var isField = ex.type === "field";
-          var total = ex.total || (isField ? 15 : 5);
-          var pass = isField ? 11 : 4;
-          var ok = ex.score >= pass;
-          return (
-            '<div class="note">' +
-            (isField ? "اختبار المجال" : "اختبار المرحلة") +
-            ': <b style="color:' +
-            (ok ? "#7cf0b3" : "#ffb3b3") +
-            '">' +
-            esc(ex.score) +
-            " / " +
-            esc(total) +
-            "</b>" +
-            (ok ? " · ناجح" : " · مش ناجح") +
-            " (النجاح " +
-            pass +
-            ")</div>"
-          );
-        }
+    function openBoard() {
+      el('gate').hidden = true;
+      el('board').hidden = false;
+      el('signout').hidden = false;
+      loadStats();
+      loadList(false);
+      loadMessages();
+    }
 
-        function evBlock(r) {
-          var ev = r.evidence || {};
-          var track = ev.track || {};
-          var stage = ev.stage || {};
-          var steps = ev.steps || {};
-          var cells = [];
-          if (steps.total != null)
-            cells.push([
-              "خطوات مكتملة",
-              (steps.done || 0) + " / " + steps.total,
-              false,
-            ]);
-          if (track.title) cells.push(["المسار", track.title, false]);
-          if (stage.title) cells.push(["المرحلة", stage.title, false]);
-          var dd = ev.dates || {};
-          if (dd.started_at) cells.push(["بدأ", fmtDate(dd.started_at), false]);
-          if (dd.finished_at)
-            cells.push(["خلّص", fmtDate(dd.finished_at), false]);
-          var last = ev.local && ev.local.last_progress_update;
-          if (last) cells.push(["آخر تحديث للتقدم", fmtDate(last), false]);
-          if (ev.client && ev.client.tz)
-            cells.push(["توقيت الجهاز", ev.client.tz, true]);
-          if (!cells.length)
-            return '<div class="note">الطلب اتبعت من غير بيانات تقدم.</div>';
-          return (
-            '<div class="ev">' +
-            cells
-              .map(function (c) {
-                return (
-                  "<div><span>" +
-                  esc(c[0]) +
-                  "</span><b" +
-                  (c[2] ? ' class="mono"' : "") +
-                  ">" +
-                  esc(c[1]) +
-                  "</b></div>"
-                );
-              })
-              .join("") +
-            "</div>" +
-            '<div class="note">البيانات دي جاية من جهاز المتعلّم (localStorage) — إثبات إنه ضغط على الخطوات، مش إثبات إنه خلّصها فعلاً. مفيش عندنا سيرفر بيتابع التقدم، فالقرار قرارك.</div>'
-          );
-        }
+    /* ---------- الأحداث ---------- */
+    el('saveKey').addEventListener('click', function () {
+      var v = el('keyIn').value.trim();
+      if (!v) { el('gateErr').hidden = false; el('gateErr').textContent = 'لازم تلزق المفتاح.'; return; }
+      key = v;
+      storeKey(v, el('remember').checked);
+      el('gateErr').hidden = true;
+      openBoard();
+    });
+    el('keyIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') el('saveKey').click(); });
+    el('signout').addEventListener('click', function () { lockOut('اتقفلت. المفتاح اتشال من المتصفح.'); });
+    el('reload').addEventListener('click', function () { loadStats(); loadList(false); });
 
-        function card(r) {
-          var cls =
-            r.status === "approved"
-              ? "approved"
-              : r.status === "rejected"
-                ? "rejected"
-                : "pending";
-          var typeAr =
-            { language: "لغة", stage: "مرحلة", track: "مسار", field: "مجال" }[
-              r.unit_type
-            ] || r.unit_type;
-          var html =
-            '<div class="card ' + cls + '" data-id="' + esc(r.id) + '">';
-          html += '<div class="who"><div>';
-          html +=
-            '<div class="name">' +
-            esc(r.holder_name) +
-            (r.holder_latin
-              ? ' <span class="latin">' + esc(r.holder_latin) + "</span>"
-              : "") +
-            "</div>";
-          html +=
-            '<div class="unit">' +
-            esc(r.unit_name) +
-            " · " +
-            esc(typeAr) +
-            "</div>";
-          html += "</div><div>";
-          if (r.code)
-            html += '<span class="chip code">' + esc(r.code) + "</span> ";
-          html += '<span class="chip">' + esc(r.status) + "</span></div></div>";
-          if (r.email)
-            html +=
-              '<div class="note">إيميل: <span class="link">' +
-              esc(r.email) +
-              "</span></div>";
-          else
-            html +=
-              '<div class="note">مفيش إيميل — الإرسال متوقف للطلب ده.</div>';
-          html += examBlock(r);
-          html += evBlock(r);
-
-          if (editing === r.id) {
-            html +=
-              '<div class="row" style="margin-top:14px">' +
-              '<div><label>الاسم</label><input id="e-name" value="' +
-              esc(r.holder_name) +
-              '"></div>' +
-              '<div><label>الاسم باللاتيني</label><input id="e-latin" class="ltr" value="' +
-              esc(r.holder_latin || "") +
-              '"></div>' +
-              '</div><div class="row"><div><label>اسم الوحدة</label><input id="e-unit" value="' +
-              esc(r.unit_name) +
-              '"></div>' +
-              '<div><label>الإيميل</label><input id="e-email" class="ltr" value="' +
-              esc(r.email || "") +
-              '"></div></div>' +
-              '<div class="actions"><button data-act="save-edit">حفظ التعديل</button>' +
-              '<button class="ghost" data-act="cancel-edit">إلغاء</button></div>';
-          } else {
-            html += '<div class="actions">';
-            if (r.status === "pending") {
-              html += '<button data-act="approve">موافقة وإصدار الكود</button>';
-              html += '<button class="ghost" data-act="edit">تعديل</button>';
-              html += '<button class="danger" data-act="reject">رفض</button>';
-            }
-            if (r.status === "approved") {
-              html +=
-                '<a class="link" href="/verify/' +
-                esc(r.code) +
-                '" target="_blank">/verify/' +
-                esc(r.code) +
-                "</a>";
-              html +=
-                '<button data-act="email"' +
-                (r.email ? "" : ' disabled title="مفيش إيميل على الطلب"') +
-                ">أرسل الشهادة على الإيميل</button>";
-              html +=
-                '<button class="ghost" data-act="copy">انسخ الكود</button>';
-            }
-            if (r.status === "rejected" && r.admin_note) {
-              html +=
-                '<span class="note">ملاحظة: ' + esc(r.admin_note) + "</span>";
-            }
-            html += "</div>";
-            if (r.status === "pending") {
-              html +=
-                '<div id="rej-' +
-                esc(r.id) +
-                '" hidden><label>سبب الرفض (اختياري)</label>' +
-                '<input id="rejnote-' +
-                esc(r.id) +
-                '" placeholder="مثال: الخطوات مش مكتملة"></div>';
-            }
-          }
-          html += "</div>";
-          return html;
-        }
-
-        function render() {
-          var box = el("list");
-          if (!rows.length) {
-            box.innerHTML = '<div class="empty">مفيش طلبات في الحالة دي.</div>';
-            return;
-          }
-          box.innerHTML = rows.map(card).join("");
-        }
-
-        function load(silent) {
-          if (!silent)
-            el("list").innerHTML = '<div class="empty">بنجيب الطلبات…</div>';
-          return api("/api/admin?status=" + encodeURIComponent(status))
-            .then(function (r) {
-              if (r.status === 401) {
-                signOut();
-                say("المفتاح غلط أو مش متسجّل في السيرفر.");
-                return;
-              }
-              if (!r.ok) {
-                el("list").innerHTML =
-                  '<div class="empty">' +
-                  esc((r.json && r.json.error) || "مشكلة في السيرفر") +
-                  "</div>";
-                return;
-              }
-              rows = r.json.requests || [];
-              render();
-            })
-            .catch(function () {
-              el("list").innerHTML =
-                '<div class="empty">مش قادر أوصل للسيرفر.</div>';
-            });
-        }
-
-        function signOut() {
-          key = "";
-          try {
-            localStorage.removeItem(K);
-          } catch (e) {}
-          el("board").hidden = true;
-          el("gate").hidden = false;
-          el("forgetKey").hidden = true;
-          el("keyIn").value = "";
-        }
-
-        function open() {
-          el("gate").hidden = true;
-          el("board").hidden = false;
-          el("forgetKey").hidden = false;
-          load(false);
-        }
-
-        el("saveKey").addEventListener("click", function () {
-          var v = el("keyIn").value.trim();
-          if (!v) {
-            el("gateErr").hidden = false;
-            el("gateErr").textContent = "لازم تلزق المفتاح.";
-            return;
-          }
-          key = v;
-          try {
-            localStorage.setItem(K, key);
-          } catch (e) {}
-          el("gateErr").hidden = true;
-          open();
+    Array.prototype.forEach.call(document.querySelectorAll('.tab[data-view]'), function (b) {
+      b.addEventListener('click', function () {
+        view = b.getAttribute('data-view');
+        Array.prototype.forEach.call(document.querySelectorAll('.tab[data-view]'), function (x) {
+          x.classList.toggle('on', x === b);
         });
-        el("forgetKey").addEventListener("click", signOut);
-        el("signout").addEventListener("click", signOut);
-        el("reload").addEventListener("click", function () {
-          load(false);
+        el('view-requests').hidden = view !== 'requests';
+        el('view-messages').hidden = view !== 'messages';
+        if (view === 'messages') { loadMessages(); paintPreview(); }
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-status]'), function (b) {
+      b.addEventListener('click', function () {
+        status = b.getAttribute('data-status');
+        Array.prototype.forEach.call(document.querySelectorAll('.chip[data-status]'), function (x) {
+          x.classList.toggle('on', x === b);
         });
+        editing = null;
+        loadList(false);
+      });
+    });
 
-        Array.prototype.forEach.call(
-          document.querySelectorAll(".tabs [data-status]"),
-          function (b) {
-            b.addEventListener("click", function () {
-              status = b.getAttribute("data-status");
-              try {
-                history.replaceState(null, "", "#" + status);
-              } catch (e) {}
-              Array.prototype.forEach.call(
-                document.querySelectorAll(".tabs [data-status]"),
-                function (x) {
-                  x.classList.toggle("on", x === b);
-                },
-              );
-              editing = null;
-              load(false);
-            });
-          },
-        );
+    var qTimer = null;
+    el('q').addEventListener('input', function () {
+      clearTimeout(qTimer);
+      qTimer = setTimeout(function () {
+        q = el('q').value.trim();
+        loadList(false);
+      }, 320);
+    });
 
-        function row(id) {
-          for (var i = 0; i < rows.length; i++)
-            if (rows[i].id === id) return rows[i];
-          return null;
-        }
+    Array.prototype.forEach.call(el('aud').querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () { setAudience(b.getAttribute('data-aud')); });
+    });
+    el('mTitle').addEventListener('input', paintPreview);
+    el('mBody').addEventListener('input', paintPreview);
+    el('mUrl').addEventListener('input', paintPreview);
+    el('mPush').addEventListener('change', paintPreview);
+    el('mSend').addEventListener('click', sendMessage);
+    el('mClear').addEventListener('click', function () {
+      el('mTitle').value = ''; el('mBody').value = ''; el('mUrl').value = ''; el('mUser').value = '';
+      el('mErr').hidden = true;
+      paintPreview();
+    });
 
-        el("list").addEventListener("click", function (e) {
-          var btn = e.target.closest ? e.target.closest("[data-act]") : null;
-          if (!btn) return;
-          var cardEl = btn.closest(".card");
-          if (!cardEl) return;
-          var id = cardEl.getAttribute("data-id");
-          var r = row(id);
-          var act = btn.getAttribute("data-act");
-          if (!r) return;
+    /* أفعال الكروت */
+    el('list').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!btn) return;
+      var cardEl = btn.closest('.card');
+      if (!cardEl) return;
+      var id = cardEl.getAttribute('data-id');
+      var r = null;
+      for (var i = 0; i < rows.length; i++) if (rows[i].id === id) r = rows[i];
+      if (!r) return;
+      var act = btn.getAttribute('data-act');
 
-          if (act === "edit") {
-            editing = id;
-            render();
-            return;
-          }
-          if (act === "cancel-edit") {
-            editing = null;
-            render();
-            return;
-          }
-          if (act === "save-edit") {
-            btn.disabled = true;
-            api("/api/admin", {
-              method: "POST",
-              body: {
-                id: id,
-                action: "edit",
-                holder_name: el("e-name").value.trim(),
-                holder_latin: el("e-latin").value.trim(),
-                unit_name: el("e-unit").value.trim(),
-                email: el("e-email").value.trim(),
-              },
-            }).then(function (res) {
-              btn.disabled = false;
-              if (!res.ok) {
-                say((res.json && res.json.error) || "التعديل فشل");
-                return;
-              }
-              editing = null;
-              say("اتحفظ التعديل");
-              load(true);
-            });
-            return;
-          }
-          if (act === "copy") {
-            try {
-              navigator.clipboard.writeText(r.code);
-              say("اتنسخ الكود");
-            } catch (e) {
-              say(r.code);
-            }
-            return;
-          }
-          if (act === "reject") {
-            var box = document.getElementById("rej-" + id);
-            if (box && box.hidden) {
-              box.hidden = false;
-              return;
-            }
-            var noteEl = document.getElementById("rejnote-" + id);
-            btn.disabled = true;
-            api("/api/admin", {
-              method: "POST",
-              body: {
-                id: id,
-                action: "reject",
-                admin_note: noteEl ? noteEl.value.trim() : "",
-              },
-            }).then(function (res) {
-              btn.disabled = false;
-              if (!res.ok) {
-                say((res.json && res.json.error) || "الرفض فشل");
-                return;
-              }
-              say("اترفض الطلب");
-              load(true);
-            });
-            return;
-          }
-          if (act === "approve") {
-            btn.disabled = true;
-            btn.textContent = "بنصدر…";
-            api("/api/admin", {
-              method: "POST",
-              body: { id: id, action: "approve" },
-            }).then(function (res) {
-              btn.disabled = false;
-              btn.textContent = "موافقة وإصدار الكود";
-              if (!res.ok) {
-                say((res.json && res.json.error) || "الإصدار فشل");
-                if (res.json && res.json.code)
-                  say("الكود اتصدر بس الطلب ما اتحدّثش: " + res.json.code);
-                return;
-              }
-              say("اتصدر الكود " + res.json.code);
-              status = "approved";
-              Array.prototype.forEach.call(
-                document.querySelectorAll(".tabs [data-status]"),
-                function (x) {
-                  x.classList.toggle(
-                    "on",
-                    x.getAttribute("data-status") === "approved",
-                  );
-                },
-              );
-              load(true);
-            });
-            return;
-          }
-          if (act === "email") {
-            if (!r.email) {
-              say("مفيش إيميل على الطلب ده");
-              return;
-            }
-            btn.disabled = true;
-            var label = btn.textContent;
-            btn.textContent = "بنجهّز الصورة…";
-            var rec = {
-              name: r.holder_name,
-              latin: r.holder_latin || "",
-              type: r.unit_type,
-              unit: r.unit_name,
-              sub: r.unit_sub || "",
-              date: window.VoltCert.fmtDate(
-                new Date().toISOString().slice(0, 10),
-              ),
-              id: r.code,
-              typeLabel: "",
-              verifyUrl: location.origin + "/v/" + r.code,
-            };
-            rec.typeLabel =
-              {
-                language: "شهادة إتمام لغة",
-                stage: "شهادة إتمام مرحلة",
-                track: "شهادة إتمام مسار",
-                field: "شهادة إتمام مجال",
-              }[r.unit_type] || "شهادة إتمام";
-            var cv, dataUrl;
-            try {
-              cv = window.VoltCert.buildLandscapeCanvas(rec);
-              dataUrl = cv.toDataURL("image/jpeg", 0.92);
-            } catch (err) {
-              btn.disabled = false;
-              btn.textContent = label;
-              say("مش قادر أجهّز صورة الشهادة");
-              return;
-            }
-            btn.textContent = "بنبعت…";
-            buildQrCanvas(rec, 656)
-              .catch(function () {
-                return null;
-              })
-              .then(function (qrData) {
-                var payload = {
-                  request_id: r.id,
-                  to: r.email,
-                  holder_name: r.holder_name,
-                  unit_name: r.unit_name,
-                  code: r.code,
-                  image: dataUrl,
-                };
-                if (qrData) payload.qr_image = qrData;
-                return api("/api/mail", { method: "POST", body: payload });
-              })
-              .then(function (res) {
-                btn.disabled = false;
-                btn.textContent = label;
-                if (res.ok) {
-                  say("اتبعتت على " + r.email);
-                  load(true);
-                  return;
-                }
-                if (res.json && res.json.error === "mail_not_configured") {
-                  say(
-                    "الإيميل مش متظبط على السيرفر: " +
-                      (res.json.missing || []).join(", "),
-                  );
-                  return;
-                }
-                say(
-                  "الإرسال فشل: " +
-                    ((res.json && (res.json.provider || res.json.error)) ||
-                      "خطأ غير معروف"),
-                );
-              })
-              .catch(function () {
-                btn.disabled = false;
-                btn.textContent = label;
-                say("مش قادر أوصل للسيرفر");
-              });
-          }
+      if (act === 'edit') { editing = id; render(); return; }
+      if (act === 'cancel-edit') { editing = null; render(); return; }
+
+      if (act === 'save-edit') {
+        btn.disabled = true;
+        api('/api/admin', { method: 'POST', body: {
+          id: id, action: 'edit',
+          holder_name: el('e-name').value.trim(),
+          holder_latin: el('e-latin').value.trim(),
+          unit_name: el('e-unit').value.trim(),
+          email: el('e-email').value.trim()
+        }}).then(function (res) {
+          btn.disabled = false;
+          if (!res.ok) { say((res.json && res.json.error) || 'التعديل فشل'); return; }
+          editing = null; say('اتحفظ التعديل'); loadList(true); loadStats();
         });
+        return;
+      }
 
-        Array.prototype.forEach.call(
-          document.querySelectorAll(".tabs [data-status]"),
-          function (x) {
-            x.classList.toggle("on", x.getAttribute("data-status") === status);
-          },
-        );
-        if (key) {
-          el("keyIn").value = key;
-          open();
-        } else {
-          el("gate").hidden = false;
-        }
-      })();
-    </script>
+      if (act === 'copy') {
+        try { navigator.clipboard.writeText(r.code); say('اتنسخ الكود'); } catch (err) { say(r.code); }
+        return;
+      }
+
+      if (act === 'reject') {
+        var box = document.getElementById('rej-' + id);
+        if (box && box.hidden) { box.hidden = false; return; }
+        var noteEl = document.getElementById('rejnote-' + id);
+        btn.disabled = true;
+        api('/api/admin', { method: 'POST', body: { id: id, action: 'reject', admin_note: noteEl ? noteEl.value.trim() : '' } })
+          .then(function (res) {
+            btn.disabled = false;
+            if (!res.ok) { say((res.json && res.json.error) || 'الرفض فشل'); return; }
+            say('اترفض الطلب'); loadList(true); loadStats();
+          });
+        return;
+      }
+
+      if (act === 'approve') {
+        btn.disabled = true;
+        btn.textContent = 'بنصدر…';
+        api('/api/admin', { method: 'POST', body: { id: id, action: 'approve' } }).then(function (res) {
+          btn.disabled = false;
+          btn.textContent = 'موافقة وإصدار الكود';
+          if (!res.ok) {
+            say((res.json && res.json.error) || 'الإصدار فشل');
+            if (res.json && res.json.code) say('الكود اتصدر بس الطلب ما اتحدّثش: ' + res.json.code);
+            return;
+          }
+          say('اتصدر الكود ' + res.json.code);
+          status = 'approved';
+          Array.prototype.forEach.call(document.querySelectorAll('.chip[data-status]'), function (x) {
+            x.classList.toggle('on', x.getAttribute('data-status') === 'approved');
+          });
+          loadList(true); loadStats();
+        });
+        return;
+      }
+
+      if (act === 'revoke') {
+        var next = btn.getAttribute('data-next');
+        btn.disabled = true;
+        api('/api/admin', { method: 'POST', body: { id: id, action: 'status', code: r.code, value: next } })
+          .then(function (res) {
+            btn.disabled = false;
+            if (!res.ok) { say((res.json && res.json.error) || 'التغيير فشل'); return; }
+            say(next === 'revoked' ? 'الشهادة اتوقفت — صفحة التحقق هتقول كده' : 'الشهادة رجعت سارية');
+            loadList(true); loadStats();
+          });
+        return;
+      }
+
+      if (act === 'email') { emailCert(r, btn); return; }
+    });
+
+    /* ---------- البداية ---------- */
+    key = readKey();
+    if (key) {
+      el('keyIn').value = key;
+      try { el('remember').checked = !!localStorage.getItem(K_KEEP); } catch (e) {}
+      openBoard();
+    } else {
+      el('gate').hidden = false;
+    }
+    paintPreview();
+  })();
+  </script>
   <script src="../js/orientation.js"></script>
 </body>
 </html>
