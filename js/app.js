@@ -11082,6 +11082,11 @@ body.sx-focus-on{overflow:hidden}
     const raw = _qi === -1 ? rawAll : rawAll.slice(0, _qi);
     const hashQuery = _qi === -1 ? '' : rawAll.slice(_qi + 1);
     const parts = raw.split('/').filter(Boolean);
+    /* صفحة الحساب بتسجّل مستمع على تغيير حالة الدخول (accOff) وبتعيد رسم نفسها
+       من جواه. أول ما نسيب مسار #/account لازم المستمع يتشال، وإلا أي تغيير
+       حالة في الخلفية (تجديد توكن، مزامنة، رجوع الشبكة) هيرسم صفحة الحساب
+       فوق الصفحة اللي المستخدم واقف عليها. */
+    if (parts[0] !== 'account' && accOff) { try { accOff(); } catch (e) {} accOff = null; }
     if (parts[0] === 'f' && parts[1]) {
       const _gf = D.fields.find(function (x) { return x.id === parts[1]; });
       if (_gf && _gf.go) { location.hash = _gf.go; return; }
