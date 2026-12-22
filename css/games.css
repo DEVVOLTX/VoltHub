@@ -357,3 +357,7 @@
   background:radial-gradient(120% 120% at 50% 0%, rgba(124,58,237,.45), rgba(6,4,15,0) 70%);
 }
 @media (max-width:520px){ .gm-em{font-size:58px} }
+
+/* ---- مدينتي (city builder) ---- */
+.cta{position:absolute;inset:0;z-index:2}
+.cta svg{width:100%;height:100%;display:block}

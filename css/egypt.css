@@ -1,0 +1,207 @@
+/* ============================================================
+   VoltHub — css/egypt.css
+   قسم «استكشف مصر» جوه مجال التاريخ: كروت ٣D للأثر، صفحة تفاصيل،
+   خريطة مبسّطة، وأسئلة «علل» بإجاباتها النموذجية.
+   الألوان من neo.css: بنفسجي + سماوي على خلفية كحلي.
+   ============================================================ */
+
+.eg-page { padding: 4px 0 40px; }
+
+/* ---------- الهيدر ---------- */
+.eg-hero { position: relative; margin: 8px 0 18px; padding: 22px 20px; border-radius: 26px;
+  border: 1px solid rgba(255,255,255,.13);
+  background: radial-gradient(120% 130% at 15% 0%, rgba(124,58,237,.32), transparent 55%),
+              radial-gradient(100% 120% at 92% 8%, rgba(0,212,232,.18), transparent 60%),
+              linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
+  box-shadow: 0 34px 80px -48px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.09); overflow: hidden; }
+.eg-hero::after { content: ''; position: absolute; inset: auto -60px -120px auto; width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(0,212,232,.22), transparent 65%); filter: blur(10px); pointer-events: none; }
+.eg-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(167,139,250,.35); background: rgba(124,58,237,.16);
+  color: #d8d0ff; font: 700 12px var(--font-ar); }
+.eg-eyebrow svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.eg-hero h1 { margin: 12px 0 8px; font: 900 clamp(26px,4.4vw,40px)/1.25 var(--font-ar); color: #fff; }
+.eg-hero h1 span { background: linear-gradient(100deg,#00d4e8,#a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.eg-hero p { margin: 0; max-width: 720px; color: var(--muted); font-size: 13.5px; line-height: 1.9; }
+.eg-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.eg-stat { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.045); font: 600 12px var(--font-ar); color: #e6e1ff; }
+.eg-stat b { font-weight: 800; color: #fff; }
+.eg-stat svg { width: 13px; height: 13px; fill: none; stroke: #8be9f6; stroke-width: 1.8; flex: 0 0 auto; }
+
+/* ---------- صيغة الإجابة ---------- */
+.eg-formulas { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin: 0 0 20px; }
+.eg-formula { padding: 18px; border-radius: 20px; border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.022)); }
+.eg-formula h3 { margin: 0 0 4px; font: 800 15px var(--font-ar); color: #fff; display: flex; align-items: center; gap: 8px; }
+.eg-formula h3 em { font-style: normal; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 8px;
+  background: rgba(0,212,232,.14); border: 1px solid rgba(0,212,232,.35); color: #9feaf4; }
+.eg-formula ol { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.eg-formula li { position: relative; padding-inline-start: 26px; font-size: 12.8px; line-height: 1.8; color: #ded9f7; }
+.eg-formula li::before { content: attr(data-n); position: absolute; inset-inline-start: 0; top: 2px; width: 18px; height: 18px;
+  display: grid; place-items: center; border-radius: 6px; font: 800 11px var(--font-ar);
+  background: rgba(167,139,250,.18); border: 1px solid rgba(167,139,250,.4); color: #cfc2ff; }
+.eg-ex { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.28);
+  border: 1px dashed rgba(255,255,255,.16); font-size: 12.6px; line-height: 1.85; color: #d9d4f2; }
+.eg-ex b { color: #9feaf4; font-weight: 800; }
+.eg-ex .eg-ex-a { display: block; margin-top: 6px; color: #efeaff; }
+
+/* ---------- فلاتر ---------- */
+.eg-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; align-items: center; }
+.eg-chip { display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.045); color: #cfcae8;
+  font: 600 12.5px var(--font-ar); cursor: pointer; transition: .18s; }
+.eg-chip:hover { background: rgba(255,255,255,.09); color: #fff; border-color: rgba(167,139,250,.4); }
+.eg-chip[aria-pressed="true"] { color: #fff; border-color: rgba(0,212,232,.55); background: rgba(0,212,232,.14);
+  box-shadow: 0 0 0 1px rgba(0,212,232,.18) inset; }
+.eg-chip i { font-style: normal; font-size: 11px; opacity: .75; }
+
+/* ---------- شبكة الكروت ---------- */
+.eg-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.eg-card { position: relative; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04);
+  box-shadow: 0 30px 60px -44px rgba(0,0,0,.95); text-decoration: none; color: inherit;
+  transition: transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s, box-shadow .22s; }
+.eg-card:hover { transform: translateY(-4px); border-color: rgba(167,139,250,.45);
+  box-shadow: 0 40px 70px -40px rgba(124,58,237,.55); }
+.eg-card-art { position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  background: radial-gradient(120% 100% at 50% 0%, #2a2158 0%, #191141 45%, #0d0a26 100%); }
+.eg-card-art::after { content: ''; position: absolute; inset: 0;
+  background: radial-gradient(70% 60% at 50% 92%, rgba(0,212,232,.16), transparent 70%); pointer-events: none; }
+.eg-card-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.eg-card-badge { position: absolute; top: 10px; inset-inline-start: 10px; z-index: 2;
+  padding: 5px 10px; border-radius: 9px; font: 700 10.5px var(--font-ar);
+  background: rgba(6,4,15,.6); border: 1px solid rgba(255,255,255,.18); color: #dcd6ff;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.eg-card-unesco { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  padding: 5px 9px; border-radius: 9px; font: 700 10px var(--font-ar);
+  background: rgba(0,212,232,.16); border: 1px solid rgba(0,212,232,.4); color: #a9edf6; }
+.eg-card-unesco svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.eg-card-body { padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.eg-card-body h3 { margin: 0; font: 800 15.5px/1.45 var(--font-ar); color: #fff; }
+.eg-card-body p { margin: 0; font-size: 12.2px; line-height: 1.8; color: var(--muted); flex: 1; }
+.eg-card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.eg-tag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px;
+  font: 600 10.5px var(--font-ar); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: #c9c3e6; }
+.eg-tag svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.eg-go { margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 14px; border-radius: 12px; font: 800 12.5px var(--font-ar); color: #04121a;
+  background: linear-gradient(135deg,#22d3ee,#38bdf8); border: 1px solid rgba(255,255,255,.25);
+  box-shadow: 0 12px 26px -14px rgba(34,211,238,.85); }
+.eg-card:hover .eg-go { background: linear-gradient(135deg,#5ee7ff,#7dd3fc); }
+.eg-go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+
+/* ---------- صفحة الأثر ---------- */
+.eg-back { display: inline-flex; align-items: center; gap: 7px; margin: 2px 0 14px; padding: 8px 13px;
+  border-radius: 11px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.05);
+  color: #cfcae8; font: 600 12.5px var(--font-ar); text-decoration: none; }
+.eg-back:hover { color: #fff; border-color: rgba(167,139,250,.45); background: rgba(255,255,255,.09); }
+.eg-back svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+.eg-detail-hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; align-items: stretch; margin-bottom: 18px; }
+.eg-detail-art { position: relative; border-radius: 24px; overflow: hidden; min-height: 260px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: radial-gradient(120% 100% at 50% 0%, #2c2360 0%, #191141 48%, #0c0924 100%);
+  box-shadow: 0 34px 70px -46px rgba(0,0,0,.95); }
+.eg-detail-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eg-detail-art .eg-card-badge { top: 12px; inset-inline-start: 12px; }
+.eg-detail-art .eg-card-unesco { top: 12px; inset-inline-end: 12px; }
+.eg-detail-info { padding: 20px; border-radius: 24px; border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.022));
+  display: flex; flex-direction: column; gap: 10px; }
+.eg-detail-info h1 { margin: 0; font: 900 clamp(21px,2.6vw,29px)/1.35 var(--font-ar); color: #fff; }
+.eg-detail-info .eg-en { font: 600 11.5px var(--font-roboto,ui-sans-serif); color: #8f88b8; letter-spacing: .04em; direction: ltr; text-align: start; }
+.eg-detail-info p { margin: 0; font-size: 13px; line-height: 1.9; color: var(--muted); }
+.eg-facts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 4px; }
+.eg-fact { padding: 9px 11px; border-radius: 12px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08); }
+.eg-fact span { display: block; font: 600 10.5px var(--font-ar); color: #9a93c4; margin-bottom: 3px; }
+.eg-fact b { display: block; font: 700 12.3px/1.6 var(--font-ar); color: #f0ecff; }
+
+.eg-sec { margin: 20px 0; }
+.eg-sec-h { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; }
+.eg-sec-h svg { width: 17px; height: 17px; fill: none; stroke: #8be9f6; stroke-width: 1.8; }
+.eg-sec-h h2 { margin: 0; font: 800 16px var(--font-ar); color: #fff; }
+.eg-sec-h small { font: 600 11px var(--font-ar); color: #9a93c4; margin-inline-start: auto; }
+
+.eg-map-wrap { display: grid; grid-template-columns: 1.35fr .65fr; gap: 14px; align-items: stretch; }
+.eg-map { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.1);
+  background: radial-gradient(90% 90% at 50% 20%, #161038, #0a0720 75%); aspect-ratio: 10 / 9; min-height: 300px; }
+.eg-map svg { display: block; width: 100%; height: 100%; }
+.eg-map-side { justify-content: flex-start; }
+.eg-map-side { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.035); }
+.eg-map-side h4 { margin: 0 0 2px; font: 800 13px var(--font-ar); color: #fff; }
+.eg-map-side p { margin: 0; font-size: 12.2px; line-height: 1.8; color: var(--muted); }
+.eg-map-side .eg-coord { margin-top: auto; font: 600 11px ui-monospace,Menlo,monospace; color: #8be9f6; direction: ltr; text-align: start; }
+
+.eg-story p { margin: 0 0 10px; font-size: 13.2px; line-height: 2; color: #ded9f2; }
+.eg-story p:last-child { margin-bottom: 0; }
+
+.eg-why-list { display: grid; gap: 10px; }
+.eg-why-item { border-radius: 16px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.035); overflow: hidden; }
+.eg-why-q { width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; text-align: start;
+  background: none; border: 0; cursor: pointer; color: #f1edff; font: 700 13px/1.85 var(--font-ar); }
+.eg-why-q:hover { background: rgba(255,255,255,.04); }
+.eg-why-q .eg-qbadge { flex: 0 0 auto; margin-top: 2px; padding: 3px 8px; border-radius: 7px; font: 800 10px var(--font-ar);
+  background: rgba(167,139,250,.16); border: 1px solid rgba(167,139,250,.4); color: #d3c7ff; }
+.eg-why-q .eg-chev { margin-inline-start: auto; flex: 0 0 auto; width: 15px; height: 15px; margin-top: 4px;
+  fill: none; stroke: #9a93c4; stroke-width: 2; transition: transform .2s; }
+.eg-why-item.open .eg-why-q .eg-chev { transform: rotate(180deg); stroke: #8be9f6; }
+.eg-why-a { display: none; padding: 0 14px 14px 14px; }
+.eg-why-item.open .eg-why-a { display: block; }
+.eg-why-a .eg-a-label { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px;
+  font: 800 10.5px var(--font-ar); color: #6ee7b7; }
+.eg-why-a .eg-a-label svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.eg-why-a p { margin: 0; font-size: 12.8px; line-height: 2; color: #d7d1ef; padding-inline-start: 2px;
+  border-inline-start: 2px solid rgba(110,231,183,.35); padding-inline-start: 12px; }
+
+.eg-terms { display: flex; flex-wrap: wrap; gap: 8px; }
+.eg-term { flex: 1 1 240px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08); }
+.eg-term b { display: block; font: 800 12px var(--font-ar); color: #9feaf4; margin-bottom: 3px; }
+.eg-term span { font-size: 11.8px; line-height: 1.75; color: var(--muted); }
+
+.eg-dnav { display: flex; gap: 10px; margin-top: 18px; }
+.eg-dnav a { flex: 1; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); text-decoration: none; color: #cfcae8; }
+.eg-dnav a:hover { border-color: rgba(167,139,250,.45); background: rgba(255,255,255,.08); color: #fff; }
+.eg-dnav small { font: 600 10.5px var(--font-ar); color: #9a93c4; }
+.eg-dnav b { font: 700 12.5px var(--font-ar); }
+
+.eg-note { margin: 18px 0 0; padding: 13px 15px; border-radius: 14px; font-size: 12px; line-height: 1.85;
+  color: #b7b0d8; background: rgba(124,58,237,.1); border: 1px solid rgba(167,139,250,.25); }
+.eg-credit { margin: 18px 0 0; text-align: center; font: 600 11.5px var(--font-ar); color: #8f88b8; }
+.eg-credit a { color: #9feaf4; text-decoration: none; }
+.eg-credit a:hover { text-decoration: underline; }
+
+/* زرار «افتح استكشف مصر» جوه خطوة مجال التاريخ */
+.step .s-go[href^="#/egypt"] { display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.22);
+  background: linear-gradient(135deg,#7c3aed,#a78bfa); color: #fff; font-weight: 800;
+  box-shadow: 0 14px 30px -18px rgba(124,58,237,.95); }
+.step .s-go[href^="#/egypt"]:hover { background: linear-gradient(135deg,#8b5cf6,#c4b5fd); }
+
+/* ---------- موبايل ---------- */
+@media (max-width: 980px) {
+  .eg-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .eg-detail-hero { grid-template-columns: 1fr; }
+  .eg-map-wrap { grid-template-columns: 1fr; }
+  .eg-formulas { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .eg-hero { padding: 18px 16px; border-radius: 22px; }
+  .eg-grid { grid-template-columns: 1fr; gap: 13px; }
+  .eg-card-art { aspect-ratio: 16 / 10; }
+  .eg-card-body h3 { font-size: 15px; }
+  .eg-facts { grid-template-columns: 1fr 1fr; }
+  .eg-detail-info { padding: 16px; }
+  .eg-why-q { font-size: 12.4px; padding: 12px; }
+  .eg-dnav { flex-direction: column; }
+  .eg-filters { gap: 6px; }
+  .eg-chip { padding: 8px 12px; font-size: 12px; }
+  .eg-map { min-height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eg-card, .eg-chip, .eg-go { transition: none; }
+  .eg-card:hover { transform: none; }
+}

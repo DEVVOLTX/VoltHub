@@ -14,6 +14,11 @@
       href: '/games/voltx-racing/', art: 'vx', featured: true
     },
     {
+      id: 'city', name: 'مدينتي', en: 'My City', kind: 'بناء', size: '١.٣ ميجا',
+      desc: 'مدينة 3D تبنى فيها بنفسك: بيوت وعمارات ومحلات ومدارس، رصيد محدود وسكان بيدفعوا كل ساعة، ونهار وليل بيغيّروا شكل المدينة. الكاميرا حرة، والبناء بيتحفظ على جهازك.',
+      href: '/games/city/', art: 'ct', featured: true
+    },
+    {
       id: 'quran', name: 'رحلة الآيات', en: 'Verse Journey', kind: 'قصص', size: '٦٠ كيلو',
       desc: 'لعبة تعليمية: تمشي في عالم وتجمع آيات، وكل آية تفتح قصتها وسؤالها، وفي الآخر امتحان ترتيب أحداث. المرحلة الأولى: سفينة نوح.',
       href: '/games/quran/', art: 'qr'
@@ -135,9 +140,10 @@
     }
   ];
 
-  var FILTERS = ['الكل', 'بازل', 'أرкад', 'أكشن', 'ذكاء', 'كلاسيك', 'أرقام', 'كوتشينة', 'استراتيجية', 'سباق', 'طبخ', 'تصويب', 'مغامرة', 'قصص'];
+  var FILTERS = ['الكل', 'بازل', 'أرкад', 'أكشن', 'ذكاء', 'كلاسيك', 'أرقام', 'كوتشينة', 'استراتيجية', 'بناء', 'سباق', 'طبخ', 'تصويب', 'مغامرة', 'قصص'];
 
   var ART = {
+    ct: '<div class="cta"><svg viewBox="0 0 520 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ctsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2140"/><stop offset="1" stop-color="#0b0818"/></linearGradient><radialGradient id="ctglow" cx="50%" cy="14%" r="62%"><stop offset="0" stop-color="#f0c88c" stop-opacity=".4"/><stop offset="1" stop-color="#f0c88c" stop-opacity="0"/></radialGradient></defs><rect width="520" height="190" fill="url(#ctsky)"/><rect width="520" height="190" fill="url(#ctglow)"/><polygon points="70,104 260,186 450,104 260,22" fill="#b3aa9b" opacity=".5"/><polygon points="70,104 260,186 450,104 260,22" fill="none" stroke="rgba(255,255,255,.16)"/><g stroke="rgba(255,255,255,.09)"><line x1="118" y1="80" x2="308" y2="162"/><line x1="166" y1="56" x2="356" y2="138"/><line x1="214" y1="32" x2="404" y2="114"/><line x1="118" y1="128" x2="308" y2="46"/><line x1="166" y1="152" x2="356" y2="70"/><line x1="214" y1="176" x2="404" y2="94"/></g><polygon points="125,80 150,92.5 150,138.5 125,126" fill="#d3c9b7"/><polygon points="150,92.5 175,80 175,126 150,138.5" fill="#e8e0d2"/><polygon points="150,67.5 175,80 150,92.5 125,80" fill="#f4eee3"/><polygon points="193,116 212,125.5 212,155.5 193,146" fill="#c9bfad"/><polygon points="212,125.5 231,116 231,146 212,155.5" fill="#ded4c4"/><polygon points="212,106.5 231,116 212,125.5 193,116" fill="#efe7db"/><polygon points="273,76 300,89.5 300,147.5 273,134" fill="#8e5738"/><polygon points="300,89.5 327,76 327,134 300,147.5" fill="#b4734a"/><polygon points="300,62.5 327,76 300,89.5 273,76" fill="#c98a5e"/><polygon points="237,90 252,97.5 252,119.5 237,112" fill="#cbbfad"/><polygon points="252,97.5 267,90 267,112 252,119.5" fill="#e4dbcb"/><polygon points="252,82.5 267,90 252,97.5 237,90" fill="#f2ece1"/><polygon points="94,117 108,124.0 108,141.0 94,134" fill="#b3a99b"/><polygon points="108,124.0 122,117 122,134 108,141.0" fill="#d6cec2"/><polygon points="108,110.0 122,117 108,124.0 94,117" fill="#e8e2d8"/><polygon points="355,112 372,120.5 372,146.5 355,138" fill="#a5aeb2"/><polygon points="372,120.5 389,112 389,138 372,146.5" fill="#c9d0d3"/><polygon points="372,103.5 389,112 372,120.5 355,112" fill="#dfe4e6"/><polygon points="319,93 332,99.5 332,118.5 319,112" fill="#d3c9b7"/><polygon points="332,99.5 345,93 345,112 332,118.5" fill="#e8e0d2"/><polygon points="332,86.5 345,93 332,99.5 319,93" fill="#f4eee3"/><rect x="150" y="146" width="222" height="36" rx="11" fill="rgba(10,8,22,.8)" stroke="rgba(255,255,255,.15)"/><rect x="162" y="152" width="26" height="24" rx="7" fill="rgba(255,255,255,.14)"/><rect x="202" y="152" width="26" height="24" rx="7" fill="rgba(255,255,255,.14)"/><rect x="242" y="152" width="26" height="24" rx="7" fill="#f2a13c"/><rect x="282" y="152" width="26" height="24" rx="7" fill="rgba(255,255,255,.14)"/><rect x="322" y="152" width="26" height="24" rx="7" fill="rgba(255,255,255,.14)"/></svg></div>',
     lg: '<div class="lg"><div class="lg-grid"></div>' +
         '<span class="lg-in a">0</span><span class="lg-in b">1</span>' +
         '<div class="lg-gate">AND</div><div class="lg-wire"></div>' +

@@ -750,6 +750,30 @@
     let t = document.querySelector('.toast');
     if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
     t.textContent = msg;
+    /* الشريط السفلي في الموبايل (.vhx-tabs: z-index 130، bottom 10px + safe-area)
+       كان بيغطي الرسالة: .toast في style.css على bottom:22px وz-index:99.
+       بنرفع الرسالة فوق الشريط بمقدار ارتفاعه + مكانه + 14px، وبنرفع الـz-index
+       بتاعها فوقه. على الديسكتوب الشريط مخفي (display:none) فبنسيب القيم اللي
+       في الـCSS زي ما هي. في العرض بالعرض الشريط بيبقى rail جانبي مش شريط سفلي،
+       فبنكتفي برفع الـz-index من غير ما نرفع الرسالة لفوق. */
+    const nav = document.querySelector('.vhx-tabs');
+    const nr = (nav && nav.getClientRects().length) ? nav.getBoundingClientRect() : null;
+    const bottomBar = !!(nr && nr.width > nr.height && nr.height < 160);
+    if (bottomBar) {
+      const navBottom = parseFloat(getComputedStyle(nav).bottom) || 0;
+      t.style.bottom = Math.round(nr.height + navBottom + 14) + 'px';
+      /* فوق المحتوى مش فوق فراغ: خلفية .toast في الـneo شفافة
+         (--panel-3: rgba(255,255,255,.11))، فبنخليها معتمة عشان النص يبان */
+      t.style.background = 'rgba(14,11,30,.96)';
+      t.style.webkitBackdropFilter = 'blur(14px) saturate(140%)';
+      t.style.backdropFilter = 'blur(14px) saturate(140%)';
+    } else {
+      t.style.bottom = '';
+      t.style.background = '';
+      t.style.webkitBackdropFilter = '';
+      t.style.backdropFilter = '';
+    }
+    t.style.zIndex = nr ? '140' : '';
     requestAnimationFrame(() => t.classList.add('show'));
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
@@ -9105,6 +9129,10 @@ body.sx-focus-on{overflow:hidden}
       title = 'التحديات — ' + SITE_NAME;
       desc = 'تحدي ٧ أيام لكل مجال: خطوة كل يوم، وتقدمك محفوظ على جهازك.';
       ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
+    } else if (parts[0] === 'egypt') {
+      title = 'استكشف مصر — ' + SITE_NAME;
+      desc = 'أشهر آثار مصر كارت كارت: مكانها على الخريطة، اللي بناها وامتى، وأسئلة علل بإجاباتها النموذجية بأسلوب الامتحان.';
+      ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, inLanguage: 'ar', isPartOf: site };
     } else if (parts[0] === 'suggest') {
       title = 'اقتراحات الزوار — ' + SITE_NAME;
       desc = 'لوحة اقتراحات VoltHub: اكتب اقتراحك وقيّم الموقع بالنجوم، وشوف اقتراحات الزوار التانية وصوّت للأهم.';
@@ -11116,6 +11144,9 @@ body.sx-focus-on{overflow:hidden}
       renderStats();
     } else if (parts[0] === 'suggest' && window.VHL_SUGGEST) {
       window.VHL_SUGGEST.render(app);
+    } else if (parts[0] === 'egypt' && window.VHL_EGYPT) {
+      /* #/egypt = قسم «استكشف مصر»، و #/egypt/<id> = صفحة أثر */
+      window.VHL_EGYPT.render(app, parts);
     } else if (parts[0] === 'plan' && parts[1] === 'p' && parts[2]) {
       /* لينك خطة مشترك: #/plan/p/<field>/<hours>/<date> — معاينة بس */
       renderPlanShare(parts[2], parts[3], parts[4]);

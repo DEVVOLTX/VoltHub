@@ -159,6 +159,7 @@
 
 <script src="../js/tools-meta.js"></script>
 <script src="../js/icons.js"></script>
+<script src="../js/icons-holo.js"></script>
 <script>
 (function () {
   'use strict';
@@ -364,7 +365,8 @@
     current = id;
     shTitle.textContent = t.t;
     shDesc.textContent = t.d;
-    shIco.textContent = t.i;
+    /* أيقونة SVG بتتحط كـHTML، والإيموجي القديم زي ما هو */
+    if (String(t.i || '').trim().charAt(0) === '<') shIco.innerHTML = t.i; else shIco.textContent = t.i;
     shLoad.hidden = false;
     shLoad.textContent = 'بيفتح…';
     frameH = 240;

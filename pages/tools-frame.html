@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/tools-lab.css">
 <link rel="stylesheet" href="../css/pixelfx.css">
+<link rel="stylesheet" href="../css/holo.css">
+<link rel="stylesheet" href="../css/heartfx.css">
 <style>
   html,body{margin:0;padding:0;background:#0c0819;color:#eae7f7;font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.65}
   /* مهم: style.css بيحط min-height على body، وده بيخلي ارتفاع المحتوى = ارتفاع الفريم
@@ -66,7 +68,9 @@
     ? load('../js/tools-extra.js')
     : chunk === 'files'
       ? load('../js/tools-files.js')
-      : load('../js/tools.js').then(function () { return load('../js/tools-lab.js'); }).then(function () { return load('../js/pixelfx.js'); });
+      : chunk === 'city'
+        ? load('../js/tools.js').then(function () { return load('../js/tools-city.js'); })
+        : load('../js/tools.js').then(function () { return load('../js/tools-lab.js'); }).then(function () { return load('../js/tools-loaders.js'); }).then(function () { return load('../js/pixelfx.js'); }).then(function () { return load('../js/heartfx.js'); }).then(function () { return load('../js/holo.js'); });
 
   boot.then(function () {
     var T = window.VOLTHUB_TOOLS;

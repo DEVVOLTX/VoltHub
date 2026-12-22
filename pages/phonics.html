@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script src="../js/landscape.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الفونكس — أصوات الإنجليزي اللي بتتلخبط | VoltHub ⚡</title>
+<meta name="description" content="الفونكس في VoltHub: ٢٢ موضوع لأصوات الإنجليزي اللي بتتلخبط (tion/sion، silent b، kn/wr، ed…)، كل موضوع بصوتين جنب بعض، وكلمات بنطقها بالعربي ومعناها، وصندوق «تذكّر» في الآخر.">
+<meta name="theme-color" content="#06040f">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volt-hub-tau.vercel.app/pages/phonics">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="VoltHub">
+<meta property="og:title" content="الفونكس — أصوات الإنجليزي اللي بتتلخبط | VoltHub">
+<meta property="og:description" content="٢٢ موضوع لأصوات الإنجليزي اللي بتتلخبط: صوتين جنب بعض، كلمات بنطقها ومعناها، وتذكير في سطر.">
+<meta property="og:url" content="https://volt-hub-tau.vercel.app/pages/phonics">
+<meta property="og:image" content="https://volt-hub-tau.vercel.app/og-image.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/vh-nav.css">
+<link rel="stylesheet" href="../css/phonics.css">
+</head>
+<body>
+
+<!-- النافبار المشترك -->
+<div id="vhNavMount"></div>
+
+<div class="wrap">
+
+  <!-- الهيدر -->
+  <div class="pg-head">
+    <nav class="crumb" aria-label="مسار الصفحة">
+      <a href="../index.html">الرئيسية</a>
+      <span class="sep">/</span>
+      <a href="../index.html#/f/english">الإنجليزي</a>
+      <span class="sep">/</span>
+      <span>الفونكس</span>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <span class="kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2.5l2-5.5 3 11 2.5-7 2 3.5H21"/></svg>
+      الإنجليزي · النطق
+    </span>
+    <h1>الفونكس</h1>
+    <p>٢٢ صوت في الإنجليزي بيتلخبطوا مع بعض. كل موضوع بيحط الصوتين جنب بعض، بكلمات بننطقها ونفهم معناها، وفي الآخر سطر واحد تفتكره.</p>
+    <div class="hero-stats">
+      <span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4 20 8l-8 4.6L4 8z"/><path d="M4 12.4 12 17l8-4.6"/><path d="M4 16.6 12 21.2l8-4.6"/></svg><b>٢٢</b> موضوع</span>
+      <span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 5.4A2 2 0 0 1 6.6 3.4H19v15.2H6.6a2 2 0 0 0-2 2z"/><path d="M4.6 18.6A2 2 0 0 1 6.6 16.6H19"/></svg><b id="wordTotal">١١٠</b> كلمة</span>
+      <span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 16.6h5.6"/><path d="M10 19.4h4"/><path d="M12 3.6a5.4 5.4 0 0 0-3.2 9.8c.5.4.8 1 .8 1.6h4.8c0-.6.3-1.2.8-1.6A5.4 5.4 0 0 0 12 3.6z"/></svg>سطر تذكّر لكل موضوع</span>
+    </div>
+  </header>
+
+  <!-- الفهرس -->
+  <div class="index-view">
+    <div class="toolbar">
+      <div class="search">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.6 15.6 20 20"/></svg></span>
+        <input id="q" type="search" placeholder="دوّر على صوت أو كلمة… مثلاً: tion، أو knife" autocomplete="off" aria-label="بحث في مواضيع الفونكس">
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">مفيش موضوع بالكلمة دي. جرّب حروف إنجليزي زي <span class="en">tion</span> أو <span class="en">kn</span>.</div>
+  </div>
+
+  <!-- صفحة الموضوع -->
+  <section class="detail" id="detail" aria-live="polite"></section>
+
+  <p class="note-line">النطق العربي هنا تقريبي عشان يوصّلك الصوت بسرعة — الـIPA هو المرجع الأدق. اضغط أيقونة السماعة تسمع الكلمة بصوت المتصفح.</p>
+</div>
+
+<script src="../js/vh-nav.js"></script>
+<script src="../data/phonics.js"></script>
+<script src="../js/phonics.js"></script>
+</body>
+</html>

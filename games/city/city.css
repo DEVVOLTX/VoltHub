@@ -1,0 +1,389 @@
+/* ============================================================
+   VoltHub — مدينتي · ستايل مشترك للعبة (games/city) ولأداة
+   التخطيط (pages/city-plan + شيت الأدوات).
+   كله بنفس هوية VoltHub: زجاج غامق، بنفسجي، وسماوي.
+   ============================================================ */
+:root {
+  --ct-bg: #08061a;
+  --ct-panel: rgba(18, 14, 40, .78);
+  --ct-panel-2: rgba(28, 22, 56, .92);
+  --ct-line: rgba(255, 255, 255, .13);
+  --ct-line-2: rgba(255, 255, 255, .22);
+  --ct-txt: #f2f0ff;
+  --ct-dim: #b3aad6;
+  --ct-acc: #a855f7;
+  --ct-acc-2: #7c3aed;
+  --ct-cyan: #22d3ee;
+  --ct-amber: #f2a13c;
+  --ct-ok: #4ade80;
+  --ct-bad: #f87171;
+  --ct-r: 16px;
+  --ct-font: 'Cairo', system-ui, 'Segoe UI', Tahoma, sans-serif;
+}
+* { box-sizing: border-box }
+
+/* صفحة اللعبة: شاشة كاملة من غير سكرول */
+body.ct-body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: var(--ct-bg) }
+html:has(body.ct-body) { height: 100% }
+
+/* ---------- اللعبة: شاشة كاملة ---------- */
+.ct-app {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a14;
+  color: var(--ct-txt);
+  font-family: var(--ct-font);
+  -webkit-tap-highlight-color: transparent;
+}
+.ct-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.ct-canvas:active { cursor: grabbing }
+
+/* ---------- الشريط العلوي ---------- */
+.ct-top {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 4, 16, .78), rgba(6, 4, 16, 0));
+}
+.ct-top > * { pointer-events: auto }
+.ct-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-inline-start: auto }
+.ct-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 11px;
+  border-radius: 12px;
+  background: var(--ct-panel);
+  border: 1px solid var(--ct-line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  min-width: 62px;
+}
+.ct-pill b { font-size: 13.5px; font-weight: 800; line-height: 1.2; letter-spacing: .2px }
+.ct-pill small { font-size: 9.5px; color: var(--ct-dim); line-height: 1.3 }
+.ct-pill.good b { color: var(--ct-ok) }
+.ct-pill.warn b { color: var(--ct-amber) }
+.ct-pill.bad b { color: var(--ct-bad) }
+
+/* ---------- أزرار عايمة ---------- */
+.ct-side {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 64px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ct-ib {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  border: 1px solid var(--ct-line);
+  background: var(--ct-panel);
+  color: #ddd6ff;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: .15s;
+  padding: 0;
+}
+.ct-ib:hover { border-color: var(--ct-line-2); color: #fff; transform: translateY(-1px) }
+.ct-ib.on { background: linear-gradient(135deg, var(--ct-acc-2), var(--ct-acc)); border-color: transparent; color: #fff }
+.ct-ib.danger.on { background: linear-gradient(135deg, #b91c1c, #ef5350) }
+.ct-ib svg { width: 20px; height: 20px; display: block }
+.ct-ib:disabled { opacity: .35; cursor: default }
+
+/* ---------- شريط البناء تحت ---------- */
+.ct-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 7;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: linear-gradient(0deg, rgba(8, 6, 22, .94), rgba(8, 6, 22, .62) 70%, rgba(8, 6, 22, 0));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.ct-cats { display: flex; gap: 6px; justify-content: center; margin-bottom: 7px; flex-wrap: wrap }
+.ct-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ct-dim);
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid var(--ct-line);
+  border-radius: 11px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: .15s;
+}
+.ct-tab svg { width: 16px; height: 16px }
+.ct-tab:hover { color: #fff }
+.ct-tab.on {
+  color: #fff;
+  background: linear-gradient(135deg, var(--ct-acc-2), var(--ct-acc));
+  border-color: transparent;
+  box-shadow: 0 10px 24px -14px var(--ct-acc);
+}
+.ct-items {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: none;
+  justify-content: center;
+}
+.ct-items::-webkit-scrollbar { display: none }
+.ct-item {
+  flex: 0 0 auto;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 4px 6px;
+  border-radius: 13px;
+  border: 1px solid var(--ct-line);
+  background: rgba(255, 255, 255, .045);
+  color: var(--ct-txt);
+  font: inherit;
+  cursor: pointer;
+  transition: .14s;
+}
+.ct-item:hover { border-color: var(--ct-line-2); background: rgba(255, 255, 255, .08) }
+.ct-item.on {
+  border-color: var(--ct-amber);
+  background: rgba(242, 161, 60, .16);
+  box-shadow: 0 0 0 1px rgba(242, 161, 60, .5) inset, 0 12px 26px -18px var(--ct-amber);
+}
+.ct-item.locked { opacity: .42 }
+.ct-item svg { display: block }
+.ct-item b { font-size: 11px; font-weight: 700; line-height: 1.25; text-align: center }
+.ct-item small { font-size: 10px; color: var(--ct-dim); font-variant-numeric: tabular-nums }
+.ct-item.on small { color: #ffd9a8 }
+.ct-item .lk { font-size: 9px; color: var(--ct-amber) }
+
+/* ---------- رسايل ---------- */
+.ct-toast {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 132px;
+  z-index: 9;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.ct-toast span {
+  background: rgba(12, 8, 28, .94);
+  border: 1px solid var(--ct-line-2);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 15px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: .22s;
+  box-shadow: 0 18px 40px -20px #000;
+}
+.ct-toast.show span { opacity: 1; transform: none }
+.ct-toast.bad span { border-color: rgba(248, 113, 113, .6); color: #ffc9c9 }
+.ct-toast.good span { border-color: rgba(74, 222, 128, .55); color: #b9f6ca }
+
+/* ---------- شاشة البداية ---------- */
+.ct-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(60, 30, 120, .55), rgba(6, 4, 16, .93) 60%), #06040f;
+  text-align: center;
+  overflow: auto;
+}
+.ct-menu[hidden] { display: none }
+.ct-card { max-width: 430px; width: 100% }
+.ct-card h1 { margin: 0; font-size: 1.9rem; font-weight: 900; letter-spacing: -.5px }
+.ct-card .en {
+  font: 700 11px/1 var(--ct-font);
+  letter-spacing: .32em;
+  color: var(--ct-cyan);
+  margin: 7px 0 12px;
+}
+.ct-card p { margin: 0 0 14px; font-size: 13px; line-height: 1.85; color: var(--ct-dim) }
+.ct-card ul { list-style: none; padding: 0; margin: 0 0 16px; text-align: start; display: grid; gap: 6px }
+.ct-card li { font-size: 11.5px; color: var(--ct-dim); line-height: 1.7 }
+.ct-card li b { color: #dcd4ff }
+.ct-go {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--ct-acc-2), var(--ct-acc));
+  box-shadow: 0 20px 44px -22px var(--ct-acc), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+.ct-go:hover { filter: brightness(1.08) }
+.ct-ghost {
+  width: 100%;
+  margin-top: 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #d7cfff;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--ct-line);
+  background: rgba(255, 255, 255, .05);
+}
+.ct-ghost:hover { background: rgba(255, 255, 255, .1) }
+.ct-credit { margin-top: 14px; font-size: 10.5px; color: #8d84b5; letter-spacing: .02em }
+
+/* ---------- أداة التخطيط ---------- */
+.ct-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ct-txt);
+  font-family: var(--ct-font);
+}
+.ct-plan-stage {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  border-radius: var(--ct-r);
+  overflow: hidden;
+  border: 1px solid var(--ct-line);
+  background: #0a0a14;
+}
+.ct-plan-stage canvas { display: block; width: 100%; height: 100%; touch-action: none }
+.ct-plan-stage .ct-side { top: 10px; inset-inline-end: 10px }
+.ct-plan-stage .ct-hint {
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 10px;
+  z-index: 5;
+  font-size: 11px;
+  color: #ded6ff;
+  background: rgba(10, 8, 24, .78);
+  border: 1px solid var(--ct-line);
+  border-radius: 10px;
+  padding: 6px 10px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.ct-plan-grid { display: grid; gap: 10px; grid-template-columns: 1fr }
+.ct-row { display: flex; gap: 7px; flex-wrap: wrap }
+.ct-lab { font-size: 11px; font-weight: 700; color: var(--ct-dim); margin: 0 0 5px }
+.ct-in {
+  font: inherit;
+  font-size: 13px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--ct-line);
+  background: rgba(255, 255, 255, .06);
+  color: var(--ct-txt);
+  outline: none;
+}
+.ct-in:focus { border-color: var(--ct-acc); background: rgba(168, 85, 247, .1) }
+.ct-b {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e6e0ff;
+  cursor: pointer;
+  padding: 8px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--ct-line);
+  background: rgba(255, 255, 255, .06);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: .14s;
+}
+.ct-b svg { width: 15px; height: 15px }
+.ct-b:hover { background: rgba(255, 255, 255, .12); border-color: var(--ct-line-2) }
+.ct-b.on {
+  background: linear-gradient(135deg, var(--ct-acc-2), var(--ct-acc));
+  border-color: transparent;
+  color: #fff;
+}
+.ct-b.prim {
+  background: linear-gradient(135deg, #0891b2, var(--ct-cyan));
+  border-color: transparent;
+  color: #04121a;
+  font-weight: 800;
+}
+.ct-b:disabled { opacity: .45; cursor: default }
+.ct-plan .ct-cats { justify-content: flex-start }
+.ct-plan .ct-items { justify-content: flex-start }
+.ct-plan .ct-item { width: 84px }
+.ct-zoneb { display: flex; gap: 6px; flex-wrap: wrap }
+.ct-zoneb .ct-b i {
+  width: 10px; height: 10px; border-radius: 3px; display: block; background: currentColor;
+}
+.ct-stat { font-size: 11px; color: var(--ct-dim) }
+.ct-stat b { color: #fff }
+
+@media (max-width: 620px) {
+  .ct-top { padding: 8px 8px }
+  .ct-pill { min-width: 46px; padding: 3px 7px }
+  .ct-pill small { font-size: 8.5px }
+  .ct-back { font-size: 10px; padding: 5px 8px; gap: 3px }
+  .ct-back svg { width: 12px; height: 12px }
+  .ct-pill b { font-size: 12.5px }
+  .ct-side { top: 58px; gap: 6px }
+  .ct-ib { width: 38px; height: 38px }
+  .ct-item { width: 78px }
+  .ct-plan-stage { height: 340px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-ib, .ct-item, .ct-b, .ct-toast span { transition: none }
+}
+
+/* ---------- زرار الرجوع ---------- */
+.ct-back{
+  display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+  font-size:11.5px;font-weight:800;color:#dcd6ff;
+  padding:7px 11px;border-radius:11px;
+  background:var(--ct-panel);border:1px solid var(--ct-line);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.ct-back svg{width:14px;height:14px}
+.ct-back:hover{color:#fff;border-color:var(--ct-line-2)}
+
+/* صف فيه حاجتين جنب بعض (مناطق + وقت) */
+.ct-pair{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:560px){ .ct-pair{grid-template-columns:1.6fr 1fr} }

@@ -555,6 +555,8 @@
     <script src="/js/supabase-config.js"></script>
     <script src="/js/cert.js"></script>
     <script src="/js/cert-record.js"></script>
+    <script src="/data/proofs.js"></script>
+    <script src="/js/proofs.js"></script>
     <script>
       (function () {
         var statusEl = document.getElementById("status");
@@ -719,7 +721,7 @@
 
           bodyEl.innerHTML =
             warn +
-            '<article class="vcert">' +
+            '<article class="vcert" data-fid="' + esc(rec.fieldId) + '">' +
             '<div class="vmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.2 4.4 13.1c-.4.5 0 1.2.6 1.2h4.6l-1.5 8.1c-.1.7.7 1.1 1.2.6l9.4-12.1c.4-.5 0-1.2-.6-1.2h-4.7l1.6-7.9c.1-.7-.7-1.1-1.2-.6z" fill="#fff"/></svg></div>' +
             '<p class="vkind">' + esc(rec.typeLabel || "شهادة إتمام") + "</p>" +
             '<h2 class="vname">' + esc(rec.name) + "</h2>" +

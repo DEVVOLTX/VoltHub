@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-21.9';
+const VERSION = '2026-12-22.1';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -13,6 +13,18 @@ const SHELL = [
   './index.html',
   './pages/all.html',
   './js/app.js',
+  './js/egypt.js',
+  './data/egypt.js',
+  './css/egypt.css',
+  './data/fields-pack-2026-12-22.js',
+  './js/heartfx.js',
+  './css/heartfx.css',
+  './js/tools-loaders.js',
+  './js/ui-prompts-loaders.js',
+  './js/holo.js',
+  './js/icons-holo.js',
+  './css/holo.css',
+  './data/fields-pack-2026-12-22-holo.js',
   './libs/fuse.min.js',
   './js/icons.js',
   './js/orientation.js',
@@ -112,6 +124,17 @@ const SHELL = [
   './assets/cyber-library/book-8.webp',
   './css/games.css',
   './js/games.js',
+  './games/city/',
+  './games/city/index.html',
+  './games/city/city.css',
+  './games/city/data.js',
+  './games/city/engine.js',
+  './games/city/game.js',
+  './games/city/planner.js',
+  './games/city/three.module.js',
+  './games/city/manifest.webmanifest',
+  './js/tools-city.js',
+  './pages/city-plan.html',
   './games/vh-game.css',
   './games/tetris/',
   './games/tetris/jquery.min.js',

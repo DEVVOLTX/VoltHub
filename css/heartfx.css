@@ -1,0 +1,157 @@
+/* ============================================================
+   VoltHub — heartfx.css
+   أداة «قلب بالبارتيكلز». كل الكلاسات بادئتها hfx- عشان متتعارضش
+   مع أي ستايل تاني في المنصة.
+   ============================================================ */
+
+.hfx{
+  --hfx-red:#ff2d55;
+  --hfx-red-2:#ff7d97;
+  --hfx-white:#fff4f7;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  font-family:inherit;
+  color:var(--text, #eae7f7);
+}
+
+/* ---------- المسرح (الكانفس) ---------- */
+.hfx-stage{
+  position:relative;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(255,45,85,.26);
+  background:
+    radial-gradient(120% 88% at 50% 4%, rgba(255,45,85,.13), rgba(6,4,14,.97) 60%),
+    #06040e;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 20px 48px -30px rgba(255,45,85,.6);
+}
+.hfx-stage canvas{
+  display:block;
+  width:100%;
+  height:auto;
+  touch-action:manipulation;
+}
+.hfx-empty{
+  position:absolute;
+  inset-inline:0;
+  bottom:12px;
+  text-align:center;
+  font-size:11.5px;
+  color:rgba(255,244,247,.5);
+  pointer-events:none;
+  transition:opacity .25s;
+}
+.hfx-empty[hidden]{display:none}
+
+/* ---------- التحكم ---------- */
+.hfx-form{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.hfx-lbl{
+  font-size:12px;
+  color:var(--muted, #9aa3b2);
+  white-space:nowrap;
+}
+.hfx-inp{
+  flex:1 1 190px;
+  min-width:0;
+  font:inherit;
+  font-size:14px;
+  padding:11px 14px;
+  border-radius:12px;
+  border:1px solid var(--line, rgba(255,255,255,.12));
+  background:rgba(255,255,255,.05);
+  color:inherit;
+  outline:none;
+  transition:border-color .15s, background .15s;
+}
+.hfx-inp::placeholder{color:rgba(234,231,247,.38)}
+.hfx-inp:focus{
+  border-color:rgba(255,45,85,.55);
+  background:rgba(255,45,85,.08);
+}
+
+.hfx-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  padding:10px 16px;
+  border-radius:12px;
+  border:1px solid rgba(255,45,85,.4);
+  background:linear-gradient(135deg, #b81f43, #ff2d55);
+  color:#fff;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform .12s, box-shadow .15s, filter .15s;
+  box-shadow:0 10px 24px -14px rgba(255,45,85,.9);
+}
+.hfx-btn:hover{filter:brightness(1.06)}
+.hfx-btn:active{transform:scale(.985)}
+.hfx-btn:focus-visible{outline:2px solid #ff7d97;outline-offset:2px}
+.hfx-btn svg{width:16px;height:16px;flex:none}
+.hfx-btn[disabled]{opacity:.5;cursor:default;box-shadow:none}
+.hfx-btn.ghost{
+  background:rgba(255,255,255,.045);
+  border-color:var(--line, rgba(255,255,255,.14));
+  color:var(--text, #eae7f7);
+  box-shadow:none;
+  font-weight:600;
+}
+.hfx-btn.ghost:hover{border-color:rgba(255,125,151,.5);background:rgba(255,45,85,.1)}
+
+.hfx-chips{display:flex;flex-wrap:wrap;gap:7px}
+.hfx-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font:inherit;
+  font-size:12px;
+  padding:7px 13px;
+  border-radius:99px;
+  border:1px solid var(--line, rgba(255,255,255,.12));
+  background:transparent;
+  color:var(--muted, #9aa3b2);
+  cursor:pointer;
+  transition:.15s;
+}
+.hfx-chip:hover{color:var(--text, #eae7f7)}
+.hfx-chip.on{
+  border-color:rgba(255,45,85,.5);
+  background:rgba(255,45,85,.14);
+  color:#ffd9e2;
+  font-weight:700;
+}
+.hfx-chip svg{width:15px;height:15px}
+
+/* ---------- ملاحظات ---------- */
+.hfx-note{
+  font-size:11.5px;
+  line-height:1.85;
+  color:var(--muted-2, #7d8595);
+  margin:0;
+}
+.hfx-note b{color:var(--muted, #9aa3b2);font-weight:700}
+.hfx-credit{
+  font-size:11px;
+  color:rgba(234,231,247,.42);
+  text-align:center;
+  margin:2px 0 0;
+}
+.hfx-credit a{
+  color:rgba(255,125,151,.85);
+  text-decoration:none;
+}
+.hfx-credit a:hover{text-decoration:underline}
+
+@media (max-width:520px){
+  .hfx-form{gap:7px}
+  .hfx-inp{flex-basis:100%}
+  .hfx-btn{flex:1 1 auto;justify-content:center}
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08061a">
+<title>مدينتي | VoltHub</title>
+<meta name="description" content="مدينتي — لعبة بناء مدينة 3D جوه المتصفح: حط بيوت ومحلات ومدارس، خلّي السكان يزيدوا، وشوف المدينة بالليل والنهار.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="city.css">
+<script src="../orient.js" defer></script>
+</head>
+<body class="ct-body">
+<div class="ct-app" id="app">
+  <canvas class="ct-canvas" id="gl" aria-label="مدينة ثلاثية الأبعاد"></canvas>
+
+  <div class="ct-top">
+    <a class="ct-back" href="../../index.html#/games">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      قاعة الأركيد
+    </a>
+    <div class="ct-pills">
+      <div class="ct-pill"><b id="pMoney">24,000</b><small>رصيد</small></div>
+      <div class="ct-pill"><b id="pPop">0</b><small>سكان</small></div>
+      <div class="ct-pill" id="pHappyPill"><b id="pHappy">60</b><small>سعادة</small></div>
+      <div class="ct-pill"><b id="pLevel">حي صغير</b><small>المستوى</small></div>
+    </div>
+  </div>
+
+  <div class="ct-side">
+    <button class="ct-ib" id="bRot" title="لف المبنى (R)" aria-label="لف المبنى">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-2.5M20 15A8 8 0 0 1 6 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="ct-ib danger" id="bDel" title="هدم (X)" aria-label="هدم">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="ct-ib" id="bPause" title="إيقاف/تشغيل الوقت" aria-label="إيقاف الوقت">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="pausePath" d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <button class="ct-ib" id="bView" title="منظور علوي" aria-label="منظور علوي">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="ct-ib" id="bNew" title="مدينة جديدة" aria-label="مدينة جديدة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="ct-bar">
+    <div class="ct-cats" id="cats"></div>
+    <div class="ct-items" id="items"></div>
+  </div>
+
+  <div class="ct-toast" id="toast"><span></span></div>
+
+  <div class="ct-menu" id="menu">
+    <div class="ct-card">
+      <h1>مدينتي</h1>
+      <div class="en">MY CITY · 3D</div>
+      <p>ابدأ بقطعة أرض فاضية، حط بيوت ومحلات ومدارس، وخلّي السكان يزيدوا. كل مبنى بيكلّف، وكل خدمة بترفع سعادة الناس — ولو زحمت المدينة من غير مدارس ومستشفيات، الدخل بيقل.</p>
+      <ul>
+        <li><b>اختار مبنى</b> من الشريط اللي تحت، وبعدين دوس على الأرض.</li>
+        <li><b>R</b> بيلف المبنى · <b>X</b> وضع الهدم · <b>سحب بإصبعين</b> تحرّك الكاميرا.</li>
+        <li>اللعبة بتتحفظ لوحدها على جهازك — ترجع تلاقي مدينتك زي ما هي.</li>
+      </ul>
+      <button class="ct-go" id="startBtn">ابدأ المدينة</button>
+      <button class="ct-ghost" id="wipeBtn" hidden>مدينة جديدة من الأول</button>
+      <div class="ct-credit">لعبة أصلية من VoltHub · three.js (MIT) · Design by A. Essam</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
