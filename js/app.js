@@ -11167,6 +11167,9 @@ body.sx-focus-on{overflow:hidden}
     } else if (parts[0] === 'groups') {
       /* #/groups = صفحة مجموعات كلمات (pages/word-groups) */
       location.replace('/pages/word-groups'); return;
+    } else if (parts[0] === 'idioms') {
+      /* #/idioms = صفحة تعبيرات الإنجليزي (pages/idioms) */
+      location.replace('/pages/idioms'); return;
     } else if (parts[0] === 'glossary') {
       /* #/glossary = نفس صفحة المسرد المستقلة (pages/glossary) */
       location.replace('/pages/glossary'); return;

@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-22.5';
+const VERSION = '2026-12-22.6';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -409,7 +409,11 @@ const SHELL = [
   './games/charge-run/game.js',
   './games/charge-run/index.html',
   './games/charge-run/manifest.webmanifest',
-  './games/charge-run/vh.css'
+  './games/charge-run/vh.css',
+  './pages/idioms.html',
+  './css/idioms.css',
+  './js/idioms.js',
+  './data/idioms.js'
 ];
 
 self.addEventListener('install', (event) => {
