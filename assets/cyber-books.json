@@ -1,100 +1,107 @@
 {
-  "_note": "كتب ومراجع مجال الأمن السيبراني اللي بتتضاف من ملف لوحدها. التحديث = رفع الملف ده بس. الموقع بيقراه أول ما يتفتح ويضيف اللي مش موجود أصلًا في data.js (المطابقة بالرابط أو بالعنوان). لو الملف مش موجود، الكتب اللي في data.js بتفضل زي ما هي.",
-  "_schema": {
-    "updated": "تاريخ آخر تحديث للملف (YYYY-MM-DD)",
-    "books": "مصفوفة المراجع، الترتيب هو ترتيب العرض",
-    "books[].title": "عنوان الكتاب زي ما هو",
-    "books[].author": "المؤلف أو الجهة",
-    "books[].url": "لينك القراءة أو صفحة الكتاب الرسمية (لازم يفتح)",
-    "books[].note": "سطرين بالعربي: الكتاب ده بيديك إيه",
-    "books[].free": "true لو النص متاح مجانًا بشكل قانوني",
-    "books[].chapters": "مصفوفة فصول (اختياري)"
+ "_note": "كتب ومراجع مجال الأمن السيبراني اللي بتتضاف من ملف لوحدها. التحديث = رفع الملف ده بس. الموقع بيقراه أول ما يتفتح ويضيف اللي مش موجود أصلًا في data.js (المطابقة بالرابط أو بالعنوان). لو الملف مش موجود، الكتب اللي في data.js بتفضل زي ما هي.",
+ "_schema": {
+  "updated": "تاريخ آخر تحديث للملف (YYYY-MM-DD)",
+  "books": "مصفوفة المراجع، الترتيب هو ترتيب العرض",
+  "books[].title": "عنوان الكتاب زي ما هو",
+  "books[].author": "المؤلف أو الجهة",
+  "books[].url": "لينك القراءة أو صفحة الكتاب الرسمية (لازم يفتح)",
+  "books[].note": "سطرين بالعربي: الكتاب ده بيديك إيه",
+  "books[].free": "true لو النص متاح مجانًا بشكل قانوني",
+  "books[].chapters": "مصفوفة فصول (اختياري)"
+ },
+ "updated": "2026-12-22",
+ "books": [
+  {
+   "title": "Security Engineering (3rd edition)",
+   "author": "Ross Anderson",
+   "url": "https://www.cl.cam.ac.uk/~rja14/book.html",
+   "note": "المرجع اللي بيشرح الأمن كنُظم مش كأدوات: البشر والعمليات والتشفير والأنظمة الموزعة. النسخة التالتة متاحة للقراءة مجانًا على موقع المؤلف.",
+   "free": true
   },
-  "updated": "2026-12-21",
-  "books": [
-    {
-      "title": "Security Engineering (3rd edition)",
-      "author": "Ross Anderson",
-      "url": "https://www.cl.cam.ac.uk/~rja14/book.html",
-      "note": "المرجع اللي بيشرح الأمن كنُظم مش كأدوات: البشر والعمليات والتشفير والأنظمة الموزعة. النسخة التالتة متاحة للقراءة مجانًا على موقع المؤلف.",
-      "free": true
-    },
-    {
-      "title": "The Linux Command Line",
-      "author": "William Shotts",
-      "url": "https://linuxcommand.org/tlcl.php",
-      "note": "الكتاب اللي بيخليك مرتاح في الطرفية: من أول أمر لحد كتابة سكربتات. النسخة PDF مجانية بترخيص مفتوح.",
-      "free": true
-    },
-    {
-      "title": "OWASP Mobile Application Security Testing Guide",
-      "author": "OWASP",
-      "url": "https://owasp.org/www-project-mobile-security-testing-guide/",
-      "note": "نسخة الموبايل من الدليل: اختبار تطبيقات أندرويد وiOS والـ API اللي وراها، مع أدوات كل خطوة.",
-      "free": true
-    },
-    {
-      "title": "NIST SP 800-115 · Technical Guide to Information Security Testing and Assessment",
-      "author": "NIST",
-      "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
-      "note": "المرجع الرسمي لمنهجية الاختبار والتقييم: التخطيط، التنفيذ، وتحليل النتائج بلغة تقارير احترافية.",
-      "free": true
-    },
-    {
-      "title": "OWASP Top 10",
-      "author": "OWASP",
-      "url": "https://owasp.org/www-project-top-ten/",
-      "note": "أشهر عشر مخاطر في تطبيقات الويب، كل واحدة بشرحها وطريقة منعها. أول حاجة تقراها قبل أي كورس ويب.",
-      "free": true
-    },
-    {
-      "title": "OWASP Cheat Sheet Series",
-      "author": "OWASP",
-      "url": "https://cheatsheetseries.owasp.org/",
-      "note": "مرجع سريع لكل موضوع أمني على شكل ورقة واحدة: كلمات السر، الجلسات، رفع الملفات، الـ API. بترجع له وانت بتكتب كود أو بتراجع تطبيق.",
-      "free": true
-    },
-    {
-      "title": "OWASP Web Security Testing Guide",
-      "author": "OWASP Foundation",
-      "url": "https://owasp.org/projects/web-security-testing-guide",
-      "note": "الدليل المرجعي لاختبار أمن تطبيقات الويب: كل نوع اختبار بخطواته وأمثلته، ومتاح مجانًا PDF وHTML.",
-      "free": true
-    },
-    {
-      "title": "Practical Cryptography for Developers",
-      "author": "Svetlin Nakov",
-      "url": "https://cryptobook.nakov.com/",
-      "note": "كتاب مجاني للمبرمجين: التشفير والهاش والتوقيعات الرقمية بأمثلة كود، من غير رياضيات زيادة عن اللزوم.",
-      "free": true
-    },
-    {
-      "title": "CIS Critical Security Controls Version 8",
-      "author": "Center for Internet Security",
-      "url": "https://www.cisecurity.org/controls/v8",
-      "note": "١٨ مجموعة تحكّم مرتبة بالأولوية، هي اللغة المشتركة اللي بيستخدمها فريق الأمن في الشركات: تنفعك تبدأ منها في أي شغل دفاعي.",
-      "free": true
-    },
-    {
-      "title": "Reverse Engineering for Beginners",
-      "author": "Dennis Yurichev",
-      "url": "https://beginners.re/",
-      "note": "بيشرح أساسيات الهندسة العكسية ولغة التجميع (Assembly) لمعماريات زي x86 وARM من الصفر. مناسب لو عايز تفهم إزاي البرامج بتشتغل على مستوى الكود المترجم وتقرأ ملفات التنفيذ.",
-      "free": true
-    },
-    {
-      "title": "A Graduate Course in Applied Cryptography",
-      "author": "Dan Boneh and Victor Shoup",
-      "url": "https://toc.cryptobook.us/",
-      "note": "مرجع أكاديمي وعملي بيشرح التشفير الحديث بداية من التشفير المتماثل ودوال التجزئة لحد البروتوكولات المعقدة. بيركز على الأساس الرياضي وإزاي تستخدم خوارزميات التشفير بشكل سليم.",
-      "free": true
-    },
-    {
-      "title": "MITRE ATT&CK",
-      "author": "MITRE",
-      "url": "https://attack.mitre.org/",
-      "note": "قاعدة معرفية ومرجع أساسي بيوثق التكتيكات والتقنيات اللي بيستخدمها المهاجمون في الهجمات السيبرانية الحقيقية. بيساعد فرق الحماية والاختبار على تصنيف التهديدات وتقييم كفاءة أنظمة الرصد.",
-      "free": true
-    }
-  ]
+  {
+   "title": "The Linux Command Line",
+   "author": "William Shotts",
+   "url": "https://linuxcommand.org/tlcl.php",
+   "note": "الكتاب اللي بيخليك مرتاح في الطرفية: من أول أمر لحد كتابة سكربتات. النسخة PDF مجانية بترخيص مفتوح.",
+   "free": true
+  },
+  {
+   "title": "OWASP Mobile Application Security Testing Guide",
+   "author": "OWASP",
+   "url": "https://owasp.org/www-project-mobile-security-testing-guide/",
+   "note": "نسخة الموبايل من الدليل: اختبار تطبيقات أندرويد وiOS والـ API اللي وراها، مع أدوات كل خطوة.",
+   "free": true
+  },
+  {
+   "title": "NIST SP 800-115 · Technical Guide to Information Security Testing and Assessment",
+   "author": "NIST",
+   "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
+   "note": "المرجع الرسمي لمنهجية الاختبار والتقييم: التخطيط، التنفيذ، وتحليل النتائج بلغة تقارير احترافية.",
+   "free": true
+  },
+  {
+   "title": "OWASP Top 10",
+   "author": "OWASP",
+   "url": "https://owasp.org/www-project-top-ten/",
+   "note": "أشهر عشر مخاطر في تطبيقات الويب، كل واحدة بشرحها وطريقة منعها. أول حاجة تقراها قبل أي كورس ويب.",
+   "free": true
+  },
+  {
+   "title": "OWASP Cheat Sheet Series",
+   "author": "OWASP",
+   "url": "https://cheatsheetseries.owasp.org/",
+   "note": "مرجع سريع لكل موضوع أمني على شكل ورقة واحدة: كلمات السر، الجلسات، رفع الملفات، الـ API. بترجع له وانت بتكتب كود أو بتراجع تطبيق.",
+   "free": true
+  },
+  {
+   "title": "OWASP Web Security Testing Guide",
+   "author": "OWASP Foundation",
+   "url": "https://owasp.org/projects/web-security-testing-guide",
+   "note": "الدليل المرجعي لاختبار أمن تطبيقات الويب: كل نوع اختبار بخطواته وأمثلته، ومتاح مجانًا PDF وHTML.",
+   "free": true
+  },
+  {
+   "title": "Practical Cryptography for Developers",
+   "author": "Svetlin Nakov",
+   "url": "https://cryptobook.nakov.com/",
+   "note": "كتاب مجاني للمبرمجين: التشفير والهاش والتوقيعات الرقمية بأمثلة كود، من غير رياضيات زيادة عن اللزوم.",
+   "free": true
+  },
+  {
+   "title": "CIS Critical Security Controls Version 8",
+   "author": "Center for Internet Security",
+   "url": "https://www.cisecurity.org/controls/v8",
+   "note": "١٨ مجموعة تحكّم مرتبة بالأولوية، هي اللغة المشتركة اللي بيستخدمها فريق الأمن في الشركات: تنفعك تبدأ منها في أي شغل دفاعي.",
+   "free": true
+  },
+  {
+   "title": "Reverse Engineering for Beginners",
+   "author": "Dennis Yurichev",
+   "url": "https://beginners.re/",
+   "note": "بيشرح أساسيات الهندسة العكسية ولغة التجميع (Assembly) لمعماريات زي x86 وARM من الصفر. مناسب لو عايز تفهم إزاي البرامج بتشتغل على مستوى الكود المترجم وتقرأ ملفات التنفيذ.",
+   "free": true
+  },
+  {
+   "title": "A Graduate Course in Applied Cryptography",
+   "author": "Dan Boneh and Victor Shoup",
+   "url": "https://toc.cryptobook.us/",
+   "note": "مرجع أكاديمي وعملي بيشرح التشفير الحديث بداية من التشفير المتماثل ودوال التجزئة لحد البروتوكولات المعقدة. بيركز على الأساس الرياضي وإزاي تستخدم خوارزميات التشفير بشكل سليم.",
+   "free": true
+  },
+  {
+   "title": "MITRE ATT&CK",
+   "author": "MITRE",
+   "url": "https://attack.mitre.org/",
+   "note": "قاعدة معرفية ومرجع أساسي بيوثق التكتيكات والتقنيات اللي بيستخدمها المهاجمون في الهجمات السيبرانية الحقيقية. بيساعد فرق الحماية والاختبار على تصنيف التهديدات وتقييم كفاءة أنظمة الرصد.",
+   "free": true
+  },
+  {
+   "title": "Language Models from the Ground Up",
+   "author": "Rolling Edition",
+   "url": "https://rollingedition.com/language-models-from-the-ground-up",
+   "note": "كتاب مجاني بيبني موديل لغة من الصفر: توكنز، إمبيدنج، attention، transformer، وتدريب موديل صغير على CPU — بأمثلة بايثون ونمباي. الإصدار 2026.12.6.",
+   "free": true
+  }
+ ]
 }
