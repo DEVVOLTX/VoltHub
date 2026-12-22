@@ -3,262 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>شهادة إتمام — VoltHub</title>
-<style>
-@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;500;600&display=swap");
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#05080a;color:#e9f5f8;font-family:'Cairo','Noto Sans Arabic',sans-serif;-webkit-font-smoothing:antialiased}
-.page{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:26px;padding:28px 16px 60px}
-.stage{width:100%;max-width:1440px;display:flex;justify-content:center}
-.vcard-wrap{width:100%;display:flex;justify-content:center;overflow:hidden}
-/* ---------- the certificate (design A) ---------- */
-.vcard{position:relative;width:1440px;height:1018px;flex:0 0 auto;transform-origin:top center;background:#05080a;overflow:hidden;border-radius:34px}
-.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
-.g1{width:720px;height:720px;right:-160px;top:-260px;background:radial-gradient(circle,#00d4e8 0%,rgba(0,212,232,0) 70%)}
-.g2{width:640px;height:640px;left:-180px;bottom:-240px;background:radial-gradient(circle,#4b4df0 0%,rgba(75,77,240,0) 70%);opacity:.42}
-.g3{width:520px;height:520px;left:44%;top:32%;background:radial-gradient(circle,#f04bad 0%,rgba(240,75,173,0) 70%);opacity:.20}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,232,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,232,.06) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 78%);mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 78%)}
-.card{position:absolute;inset:64px;border-radius:30px;padding:46px 60px 34px;display:flex;flex-direction:column;
-  background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.022) 46%,rgba(0,212,232,.05));
-  border:1px solid rgba(0,212,232,.30);
-  box-shadow:0 40px 90px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.13),inset 0 0 60px rgba(0,212,232,.05);
-  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
-.gold{position:absolute;inset:15px;border-radius:20px;border:1px solid rgba(214,178,94,.30);pointer-events:none;
-  box-shadow:inset 0 0 40px rgba(214,178,94,.05)}
-.stamp{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%) rotate(-9deg);font-family:'Anton',Impact,sans-serif;
-  font-size:150px;letter-spacing:22px;color:rgba(233,245,248,.013);border:2px solid rgba(233,245,248,.011);
-  padding:4px 30px 0;border-radius:16px;pointer-events:none;white-space:nowrap;direction:ltr}
-.top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
-.brand{font-family:'Anton',Impact,sans-serif;font-size:27px;letter-spacing:2.4px;color:#eafcff;display:flex;align-items:center;gap:10px;direction:ltr}
-.brand span{display:inline-block}
-.brand .dot{width:9px;height:9px;border-radius:50%;background:#00d4e8;box-shadow:0 0 16px #00d4e8}
-.brand b{color:#00d4e8}
-.kicker{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#6f8c98}
-.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1;padding-bottom:6px}
-.eyebrow{font-size:15px;color:#8fd9e6;letter-spacing:.16em;margin-bottom:10px}
-.eyebrow::before,.eyebrow::after{content:'';display:inline-block;width:38px;height:1px;background:linear-gradient(90deg,transparent,#00d4e8);vertical-align:middle;margin:0 14px}
-.eyebrow::after{background:linear-gradient(270deg,transparent,#00d4e8)}
-h1{margin:0;font-size:74px;line-height:1.16;font-weight:900;color:#f2fdff;letter-spacing:-.5px;text-shadow:0 0 46px rgba(0,212,232,.28)}
-.latin{margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:.42em;color:#7fa6b3;text-transform:uppercase;direction:ltr}
-.unit{margin-top:24px;font-size:56px;font-weight:900;line-height:1.25;color:#00d4e8;text-shadow:0 0 34px rgba(0,212,232,.35)}
-.csub{margin-top:10px;font-size:19px;color:#c6dde4;font-weight:300}
-.dateline{margin-top:22px;display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;color:#9dbcc6;direction:rtl}
-.dateline .k{font-family:'Cairo',sans-serif;font-size:13.5px;color:#8ba3ad}
-.dateline .v{color:#dfeef3;unicode-bidi:isolate;direction:ltr}
-.dateline .sep{color:#4d6673}
-.dateline .k{unicode-bidi:isolate}
-.dateline::before{content:'';display:inline-block;width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,232,.55))}
-.logos{display:flex;align-items:center;justify-content:center;gap:26px;padding:18px 0 14px;border-top:1px solid rgba(0,212,232,.13);position:relative;z-index:1}
-.logos svg{width:27px;height:27px;fill:rgba(255,255,255,.42)}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid rgba(0,212,232,.16);padding-top:14px;position:relative;z-index:1;direction:ltr}
-.foot-l{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:#7c96a1;unicode-bidi:isolate}
-.foot-c{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:#7c96a1}
-.foot-c .ltr{direction:ltr;unicode-bidi:isolate}
-.foot-c .ar{direction:rtl;unicode-bidi:isolate;font-family:'Cairo',sans-serif;letter-spacing:0;font-size:12px}
-.foot-c .sep{color:#4d6673}
-.foot-l{direction:ltr}
-.qr{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:-6px}
-.qrimg{width:84px;height:84px;border-radius:8px;overflow:hidden;background:#fff;padding:4px;box-shadow:0 8px 20px -12px rgba(0,0,0,.9)}
-.qrimg svg{width:100%;height:100%;display:block}
-.qr span{font-size:10.5px;color:#7c96a1}
-/* ---------- actions ---------- */
-.actions{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
-.share-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:16px;border:1px solid rgba(0,212,232,.45);
-  background:linear-gradient(160deg,rgba(0,212,232,.18),rgba(0,212,232,.06));color:#eafcff;font-family:'Cairo',sans-serif;
-  font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 18px 40px -22px rgba(0,212,232,.8)}
-.share-btn:hover{background:linear-gradient(160deg,rgba(0,212,232,.28),rgba(0,212,232,.1))}
-.share-btn:disabled{opacity:.6;cursor:progress}
-.dl-btn{background:linear-gradient(160deg,#7ff4ff,#00d4e8 55%,#00b6c8);color:#04191d;border-color:transparent;
-  box-shadow:0 18px 40px -22px rgba(0,212,232,.9)}
-.dl-btn:hover{background:linear-gradient(160deg,#9ff8ff,#22e0f2 55%,#00c6d8)}
-.hint{font-size:13px;color:#7c96a1}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(10,20,26,.95);border:1px solid rgba(0,212,232,.35);
-  color:#eafcff;padding:12px 20px;border-radius:14px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
-.toast.on{opacity:1}
-.req-link{font-size:13.5px;color:#8fd9e6;text-decoration:none;border-bottom:1px dashed rgba(143,217,230,.5);padding-bottom:2px;white-space:nowrap}
-.req-link:hover{color:#eafcff;border-bottom-color:rgba(234,252,255,.75)}
-/* ---------- طلب الكود لما مفيش كود في اللينك ---------- */
-.ask{max-width:520px;margin:0 auto;text-align:center;padding:28px 20px 32px;border-radius:22px;
-  border:1px solid rgba(0,212,232,.24);background:rgba(13,21,27,.72)}
-.ask[hidden]{display:none}
-.ask h1{margin:0 0 8px;font-size:22px;font-weight:800;color:#eafcff}
-.ask p{margin:0 0 18px;font-size:13.5px;line-height:1.9;color:#8ba3ad}
-.askerr{margin:0 0 14px;font-size:13px;color:#ff8a8a}
-.ask form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0}
-.ask input{flex:1 1 190px;min-width:0;height:52px;padding:0 16px;border-radius:14px;
-  border:1px solid rgba(0,212,232,.35);background:#0a1116;color:#eafcff;
-  font-family:'JetBrains Mono',monospace;font-size:17px;letter-spacing:.08em;text-align:center}
-.ask input:focus{outline:none;border-color:rgba(0,212,232,.75);box-shadow:0 0 0 4px rgba(0,212,232,.12)}
-@media(max-width:900px){.ask{margin:6px;padding:24px 16px 28px}.ask form .share-btn{width:100%}}
-.bare .page{padding:0;gap:0}
-.bare .actions,.bare .hint{display:none}
-@media(max-width:900px){
-  .page{padding:14px 10px 40px}
-  .share-btn{width:100%;justify-content:center}
-}
-</style>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>الشهادة — VoltHub</title>
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../css/neo-standalone.css">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px;
+    font-family: "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+    color: #ece8ff;
+    background: radial-gradient(1200px 600px at 50% -10%, #1b1140 0%, #0b0826 55%, #07041a 100%);
+  }
+  .box {
+    width: 100%; max-width: 420px; text-align: center;
+    padding: 28px 22px; border-radius: 22px;
+    background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+    border: 1px solid rgba(167,139,250,.28);
+  }
+  .box b { display: block; font-size: 17px; font-weight: 900; margin-bottom: 8px; }
+  .box p { margin: 0 0 18px; font-size: 13px; line-height: 1.9; color: #b6a9dd; }
+  .box a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 22px; border-radius: 14px; text-decoration: none;
+    font-weight: 900; font-size: 14px; color: #fff;
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    border: 1px solid rgba(167,139,250,.5);
+  }
+</style>
 </head>
-<body class="vh-skin vh-cert">
-<div class="page">
-  <div class="ask" id="ask" hidden>
-    <h1>اكتب كود الشهادة</h1>
-    <p>الكود مكتوب في الشهادة نفسها، أو في اللينك اللي وصلك.</p>
-    <p class="askerr" id="askErr" hidden></p>
-    <form id="askForm" autocomplete="off" novalidate>
-      <input id="askInput" type="text" dir="ltr" spellcheck="false" autocapitalize="characters"
-        autocomplete="off" placeholder="PY4N-2026" aria-label="كود الشهادة" />
-      <button class="share-btn dl-btn" type="submit">اعرض الشهادة</button>
-    </form>
+<body>
+  <!-- الشهادة بقت بتتعرض بتصميم واحد بس (A4). الصفحة دي فاضلة عشان
+       اللينكات القديمة /cert?code=XXXX توصل لمكانها الصح. -->
+  <div class="box">
+    <b>بننقلك على الشهادة…</b>
+    <p>الشهادة بقت بتتعرض بتصميم واحد جديد، مقاس A4، وينفع تطبعها أو تحفظها PDF من نفس الصفحة.</p>
+    <a id="go" href="/pages/certificate">افتح الشهادة</a>
   </div>
-  <div class="stage"><div class="vcard-wrap" id="wrap"><div id="cert"></div></div></div>
-  <div class="actions">
-    <a class="share-btn" id="newCertLink" href="/pages/certificate">الشهادة بالتصميم الجديد (A4)</a>
-  </div>
-  <div class="actions">
-    <button class="share-btn dl-btn" id="downloadBtn" type="button">حمّل الشهادة</button>
-    <span class="hint">صورة الشهادة كاملة · JPEG 1920×1200 · تنفع للحفظ والطباعة</span>
-  </div>
-  <div class="actions">
-    <button class="share-btn" id="shareBtn" type="button">شارك شهادتك</button>
-    <span class="hint">صورة ستوري 1080×1920 جاهزة لواتساب وإنستجرام</span>
-    <a class="req-link" href="/pages/request">اطلب شهادتك</a>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
-<script src="/js/supabase-config.js"></script>
-<script src="/js/cert.js"></script>
-<script>
-(function () {
-  var params = new URLSearchParams(location.search);
-  if (params.get('bare')) document.body.classList.add('bare');
-  var code = params.get('code') || (location.hash || '').replace(/^#/, '');
-  var certEl = document.getElementById('cert');
-  var wrap = document.getElementById('wrap');
-  var toast = document.getElementById('toast');
-  var askEl = document.getElementById('ask');
-  var askErr = document.getElementById('askErr');
-  var stageEl = document.querySelector('.stage');
-  var actionRows = document.querySelectorAll('.actions');
-
-  function showAsk(msg) {
-    if (stageEl) stageEl.style.display = 'none';
-    Array.prototype.forEach.call(actionRows, function (a) { a.style.display = 'none'; });
-    if (askEl) askEl.hidden = false;
-    if (askErr) {
-      askErr.textContent = msg || '';
-      askErr.hidden = !msg;
-    }
-    var inp = document.getElementById('askInput');
-    if (inp) { try { inp.focus(); } catch (e) {} }
-  }
-
-  function hideAsk() {
-    if (askEl) askEl.hidden = true;
-    if (stageEl) stageEl.style.display = '';
-    Array.prototype.forEach.call(actionRows, function (a) { a.style.display = ''; });
-  }
-
-  function load(raw) {
-    var c = window.VoltCert.normalizeCode(raw);
-    if (!c) { showAsk(''); return; }
-    window.VoltCert.lookupAsync(c, function (rec) {
-      if (!rec) {
-        document.title = 'الكود مش موجود — VoltHub';
-        certEl.innerHTML = '';
-        showAsk('الكود ده مش موجود في سجل شهادات VoltHub. اتأكد منه وجرّب تاني.');
-        return;
-      }
-      hideAsk();
-      start(rec);
-    });
-  }
-
-  var askForm = document.getElementById('askForm');
-  if (askForm) {
-    askForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var v = document.getElementById('askInput').value;
-      var c = window.VoltCert.normalizeCode(v);
-      if (!c) { try { document.getElementById('askInput').focus(); } catch (err) {} return; }
-      try { history.replaceState(null, '', '/cert?code=' + encodeURIComponent(c)); } catch (err) {}
-      load(c);
-    });
-  }
-
-  if (code) load(code);
-  else showAsk('');
-
-  function start(rec) {
-  window.VoltCert.renderCard(certEl, rec);
-  var newLink = document.getElementById('newCertLink');
-  if (newLink) newLink.href = '/pages/certificate?code=' + encodeURIComponent(rec.id);
-  document.title = window.VoltCert.titleOf(rec) + ' — VoltHub';
-
-  function fit() {
-    var card = certEl.querySelector('.vcard');
-    if (!card) return;
-    var avail = wrap.clientWidth;
-    var s = Math.min(1, avail / 1440);
-    card.style.transform = 'scale(' + s + ')';
-    wrap.style.height = (1018 * s) + 'px';
-  }
-  fit();
-  window.addEventListener('resize', fit);
-
-  function say(msg) {
-    toast.textContent = msg;
-    toast.classList.add('on');
-    clearTimeout(say._t);
-    say._t = setTimeout(function () { toast.classList.remove('on'); }, 2600);
-  }
-
-  var btn = document.getElementById('shareBtn');
-  btn.addEventListener('click', function () {
-    btn.disabled = true;
-    var label = btn.textContent;
-    btn.textContent = 'بنجهّز الصورة…';
-    window.VoltCert.share(rec).then(function (res) {
-      if (res === 'downloaded') say('نزّلنا الصورة — ارفعها ستوري من واتساب أو إنستجرام');
-      else if (res === 'shared') say('تمام، اختار واتساب أو إنستجرام');
-    }).catch(function (e) {
-      say('حصلت مشكلة في تجهيز الصورة');
-    }).then(function () {
-      btn.disabled = false; btn.textContent = label;
-    });
-  });
-
-  function dataUrlToBlob(dataUrl) {
-    var parts = String(dataUrl).split(',');
-    var mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
-    var bin = atob(parts[1] || '');
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new Blob([bytes], { type: mime });
-  }
-
-  var dlBtn = document.getElementById('downloadBtn');
-  if (dlBtn) dlBtn.addEventListener('click', function () {
-    dlBtn.disabled = true;
-    var dlLabel = dlBtn.textContent;
-    dlBtn.textContent = 'بنجهّز الشهادة…';
-    try {
-      var lcv = window.VoltCert.buildLandscapeCanvas(rec);
-      var ldata = lcv.toDataURL('image/jpeg', 0.92);
-      var lname = 'volthub-certificate-' + rec.id + '.jpg';
-      window.VoltCert.downloadBlob(dataUrlToBlob(ldata), lname);
-      say('نزّلنا الشهادة — ' + lname);
-    } catch (e) {
-      say('حصلت مشكلة في تجهيز الشهادة');
-    }
-    setTimeout(function () { dlBtn.disabled = false; dlBtn.textContent = dlLabel; }, 900);
-  });
-  }
-})();
-</script>
-<script src="../js/orientation.js"></script>
+  <script>
+    (function () {
+      var code = '';
+      try {
+        var p = new URLSearchParams(location.search);
+        code = p.get('code') || (location.hash || '').replace(/^#/, '');
+      } catch (e) { code = ''; }
+      code = String(code || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      var url = code ? '/pages/certificate?code=' + encodeURIComponent(code) : '/verify';
+      var a = document.getElementById('go');
+      if (a) a.href = url;
+      try { location.replace(url); } catch (e) {}
+    })();
+  </script>
 </body>
 </html>

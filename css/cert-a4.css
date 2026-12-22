@@ -323,3 +323,11 @@ body.vh-certpage{
   .vh-cp-btn{padding:10px 16px;font-size:13.5px}
   .vh-cp-hint{display:block;font-size:12px;color:#a49ccb;text-align:center;line-height:1.9;margin:0}
 }
+
+/* ---------- الشهادة جوه صفحة التحقق (/v/CODE?embed=1) ----------
+   نفس الشهادة بالتصميم الجديد، من غير شريط الأدوات، وبخلفية شفافة
+   عشان تندمج مع كارت الصفحة اللي حاوطها. */
+body.vh-embed{background:transparent}
+body.vh-embed .vh-cp-bar{display:none}
+body.vh-embed .vh-cp-wrap{min-height:0;padding:0;gap:0;display:block}
+body.vh-embed .vh-cp-stage{max-width:none;display:block;padding:0}

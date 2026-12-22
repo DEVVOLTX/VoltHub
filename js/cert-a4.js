@@ -193,24 +193,24 @@
   };
 
   var params = new URLSearchParams(location.search);
+  /* جوه صفحة التحقق (/v/CODE): الشهادة بس، من غير شريط الأدوات */
+  if (params.get('embed') === '1') document.body.classList.add('vh-embed');
   var code = V_normalize(params.get('code') || (location.hash || '').replace(/^#/, ''));
   function V_normalize(c) {
     return window.VoltCert ? window.VoltCert.normalizeCode(c) : String(c || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
   }
 
-  /* الشهادة الحقيقية: بنخفي كلام المعاينة، والستوري بيروح للصفحة القديمة بنفس الكود */
+  /* الشهادة الحقيقية: بنخفي كلام المعاينة */
   function markReal(rec) {
     document.body.classList.add('is-real');
     var note = document.querySelector('.vh-cp-note');
     var hint = document.querySelector('.vh-cp-hint');
     if (note) note.hidden = true;
     if (hint) hint.hidden = true;
-    var old = document.getElementById('storyLink');
-    if (old) old.href = '/cert?code=' + encodeURIComponent(rec.id);
     var t = document.getElementById('titleText');
     if (t) t.textContent = 'شهادة إتمام VoltHub · ' + (rec.unit || '');
     var sub = document.getElementById('subText');
-    if (sub) sub.textContent = 'اضغط اطبع / احفظ PDF، أو شارك الشهادة كصورة ستوري.';
+    if (sub) sub.textContent = 'اضغط اطبع / احفظ PDF — نفس الشكل بالظبط على الورق.';
   }
 
   /* الكود مش موجود: مبنعرضش شهادة نموذج باسم حد تاني — بنقول الحقيقة وبنعرض البدائل */
@@ -221,9 +221,7 @@
     if (hint) hint.hidden = true;
     if (note) note.hidden = true;
     var pb = document.getElementById('printBtn');
-    var sl = document.getElementById('storyLink');
     if (pb) pb.hidden = true;
-    if (sl) sl.hidden = true;
     var sub = document.getElementById('subText');
     if (sub) sub.textContent = 'مفيش شهادة بالكود ده، فمفيش حاجة تتطبع.';
     if (!stage) return;

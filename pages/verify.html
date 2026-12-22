@@ -301,6 +301,24 @@
         color: #a79dcf;
         line-height: 1.7;
       }
+      .vcertframe {
+        margin: 0 0 14px;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.38);
+      }
+      .vcertframe iframe {
+        display: block;
+        width: 100%;
+        height: 520px;
+        border: 0;
+        background: #fff;
+      }
+      @media (max-width: 640px) {
+        .vcertframe iframe { height: 300px; }
+      }
       .vshort {
         display: block;
         margin-top: 10px;
@@ -735,24 +753,10 @@
 
           bodyEl.innerHTML =
             warn +
-            '<article class="vcert" data-fid="' + esc(rec.fieldId) + '">' +
-            '<div class="vmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.2 4.4 13.1c-.4.5 0 1.2.6 1.2h4.6l-1.5 8.1c-.1.7.7 1.1 1.2.6l9.4-12.1c.4-.5 0-1.2-.6-1.2h-4.7l1.6-7.9c.1-.7-.7-1.1-1.2-.6z" fill="#fff"/></svg></div>' +
-            '<p class="vkind">' + esc(rec.typeLabel || "شهادة إتمام") + "</p>" +
-            '<h2 class="vname">' + esc(rec.name) + "</h2>" +
-            (rec.latin ? '<p class="vlatin">' + esc(rec.latin) + "</p>" : "") +
-            '<div class="vrule"></div>' +
-            '<p class="vunit">' + unitHTML + "</p>" +
-            prog +
-            '<div class="vgrid">' +
-            '<div class="cell"><span class="k">تاريخ الإتمام</span><span class="v ar">' + esc(dateTxt) + "</span></div>" +
-            '<div class="cell"><span class="k">رقم الشهادة</span><span class="v mono">' + esc(rec.id) + "</span></div>" +
-            "</div>" +
-            '<div class="vqr"><div class="box" id="qrcode"></div><div class="txt">' +
-            "<b>امسح الكود بكاميرا الموبايل</b>" +
-            "<span>بيوصلك لنفس الصفحة دي في أي وقت، ومن غير ما تسأل حد.</span>" +
-            "</div></div>" +
+            /* الشهادة نفسها: النسخة الجديدة (A4) مدمجة هنا. مفيش نسخة تانية معاها. */
+            '<div class="vcertframe"><iframe id="certFrame" title="شهادة ' + esc(rec.name) + '" ' +
+            'src="/pages/certificate?code=' + encodeURIComponent(rec.id) + '&amp;embed=1" scrolling="no" loading="lazy"></iframe></div>' +
             '<a class="vshort" href="/v/' + esc(rec.id) + '">' + esc(shortLink) + "</a>" +
-            "</article>" +
             '<div id="recHost"></div>' +
             foot +
             '<div class="vactions">' +
@@ -763,14 +767,24 @@
             '<a class="vcta" href="' + esc(href) + '"><span>اعمل زي ' + esc(rec.name) + '</span><span class="arw">←</span></a>' +
             '<p class="vcta-note">نفس المجال من الأول، خطوة بخطوة، مجانًا.</p>' +
             '<div class="vrow">' +
-            '<a class="vghost vopen" href="/pages/certificate?code=' + encodeURIComponent(rec.id) + '">افتح الشهادة (A4)</a>' +
-            '<button class="vghost" type="button" id="downloadBtn">حمّل صورة الشهادة</button>' +
+            '<a class="vghost vopen" href="/pages/certificate?code=' + encodeURIComponent(rec.id) + '">افتح الشهادة في صفحة كاملة</a>' +
             '<button class="vghost" type="button" id="copyBtn">انسخ لينك الشهادة</button>' +
             "</div></div>";
 
-          try {
-            document.getElementById("qrcode").innerHTML = V.qrSvg(rec.verifyUrl, 176, "#06131a", "#ffffff");
-          } catch (e) {}
+          /* ارتفاع الإطار = مقاس الشهادة نفسه (A4 بالعرض 297×210)، فالورقة بتتملى بالظبط */
+          var fr = document.getElementById("certFrame");
+          if (fr) {
+            var syncFrame = function () {
+              var w = fr.clientWidth || 0;
+              if (w > 40) fr.style.height = Math.round(w * 210 / 297) + "px";
+            };
+            syncFrame();
+            fr.addEventListener("load", function () {
+              syncFrame();
+              setTimeout(syncFrame, 600);
+            });
+            window.addEventListener("resize", syncFrame);
+          }
 
           /* سجل التعلّم: بيترسم من نفس البيانات اللي فوق (اللي جاية من السيرفر) */
           try {
@@ -779,9 +793,6 @@
             var host = document.getElementById("recHost");
             if (host) host.innerHTML = "";
           }
-
-          var dl = document.getElementById("downloadBtn");
-          if (dl) dl.addEventListener("click", function () { download(); });
 
           var cp = document.getElementById("copyBtn");
           if (cp) cp.addEventListener("click", function () {
@@ -806,32 +817,6 @@
               setTimeout(function () { t.remove(); }, 500);
             }
           });
-        }
-
-        function dataUrlToBlob(dataUrl) {
-          var parts = String(dataUrl).split(",");
-          var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
-          var bin = atob(parts[1] || "");
-          var bytes = new Uint8Array(bin.length);
-          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          return new Blob([bytes], { type: mime });
-        }
-
-        function download() {
-          if (!curRec) return;
-          var btn = document.getElementById("downloadBtn");
-          var label = btn ? btn.textContent : "";
-          if (btn) { btn.disabled = true; btn.textContent = "بنجهّز الشهادة…"; }
-          try {
-            var cv = V.buildLandscapeCanvas(curRec);
-            V.downloadBlob(dataUrlToBlob(cv.toDataURL("image/jpeg", 0.92)), "volthub-certificate-" + curRec.id + ".jpg");
-            if (btn) btn.textContent = "نزّلنا الشهادة";
-          } catch (e) {
-            if (btn) btn.textContent = "حصلت مشكلة، جرّب تاني";
-          }
-          setTimeout(function () {
-            if (btn) { btn.disabled = false; btn.textContent = label; }
-          }, 1600);
         }
 
         function check(raw) {
