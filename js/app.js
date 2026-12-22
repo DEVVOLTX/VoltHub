@@ -3581,11 +3581,34 @@ body.sx-focus-on{overflow:hidden}
       });
     }
     /* التابات بتتزحلق أفقيًا على الموبايل — لو التاب المفتوح على الطرف، بنجيبها في النص
-       عشان يبان إنه هو اللي مفتوح (مش بيأثر على أي حاجة لو التابات كلها ظاهرة) */
-    const _actTab = document.querySelector('.tab.active');
-    if (_actTab && _actTab.scrollIntoView) {
-      try { _actTab.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+       عشان يبان إنه هو اللي مفتوح (مش بيأثر على أي حاجة لو التابات كلها ظاهرة).
+       scrollIntoView مش مضمون في RTL، وكمان بيتحسب قبل ما خطوط الموقع تتحمّل وتغيّر عرض
+       التابات، فالتاب كان بيفضل بره الشاشة. بنحسب مكان التاب بنفسنا ونكرّرها بعد تحميل الخطوط. */
+    const _centerActiveTab = () => {
+      const act = document.querySelector('.tab.active');
+      if (!act || !tabsEl) return;
+      /* الديسكتوب: التابات كلها تقريبًا ظاهرة والشريط بيتحرك بالزرار — مانلمسوش */
+      if (window.innerWidth >= 1024) return;
+      const ar = act.getBoundingClientRect();
+      const tr = tabsEl.getBoundingClientRect();
+      if (ar.left >= tr.left - 2 && ar.right <= tr.right + 2) return; /* ظاهر كله */
+      /* الهدف بيتحسب من الصفر كل مرة (مش بالفرق) عشان يتكرر بأمان لو الشكل اتغير */
+      const target = ar.left + tabsEl.scrollLeft - tr.left - (tabsEl.clientWidth - ar.width) / 2;
+      /* scroll-behavior:smooth على الشريط بيخلي القفزة أنيميشن — بنقفلها لحظة الضبط بس */
+      const prev = tabsEl.style.scrollBehavior;
+      tabsEl.style.scrollBehavior = 'auto';
+      tabsEl.scrollLeft = target;
+      tabsEl.style.scrollBehavior = prev;
+    };
+    requestAnimationFrame(_centerActiveTab);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(_centerActiveTab).catch(() => {});
     }
+    /* الصفحة ساعات بتترسم تاني بعد الرسم الأول (خطوط، جلسة، تحديث)، والرسمة
+       الجديدة بتعمل شريط جديد من أوله — فبنفضل نضبط الشريط أول ما يبان مش في النص
+       لحد ما الشكل يستقر (٦ ثواني). الضبط آمن لو اتكرر: لو التاب في النص مش بيعمل حاجة */
+    const _ctTick = setInterval(_centerActiveTab, 300);
+    setTimeout(() => { clearInterval(_ctTick); _centerActiveTab(); }, 6000);
 
     const shareBtn = document.getElementById('sharePlan');
     if (shareBtn) shareBtn.addEventListener('click', () => exportPlanImage(f));
@@ -11135,6 +11158,15 @@ body.sx-focus-on{overflow:hidden}
       window.VHL_DL.render(app);
     } else if (parts[0] === 'games' && window.VHL_GAMES) {
       window.VHL_GAMES.render(app);
+    } else if (parts[0] === 'phonics') {
+      /* #/phonics = صفحة الفونكس المستقلة (pages/phonics) */
+      location.replace('/pages/phonics'); return;
+    } else if (parts[0] === 'scales') {
+      /* #/scales = صفحة سلالم الكلمات (pages/word-scales) */
+      location.replace('/pages/word-scales'); return;
+    } else if (parts[0] === 'groups') {
+      /* #/groups = صفحة مجموعات كلمات (pages/word-groups) */
+      location.replace('/pages/word-groups'); return;
     } else if (parts[0] === 'glossary') {
       /* #/glossary = نفس صفحة المسرد المستقلة (pages/glossary) */
       location.replace('/pages/glossary'); return;

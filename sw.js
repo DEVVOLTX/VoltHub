@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-22.1';
+const VERSION = '2026-12-22.3';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -49,6 +49,11 @@ const SHELL = [
   './data/skills.js',
   './data/exams.js',
   './data/field-prompts.js',
+  './data/fields-pack-2026-12-22-islam-3.js',
+  './data/fields-pack-2026-12-22-islam-2.js',
+  './data/fields-pack-2026-12-22-islam-4.js',
+  './data/fields-pack-2026-12-22-islam-1.js',
+  './data/fields-pack-2026-12-22-islam-5.js',
   './js/tools.js',
   './js/tools-lab.js',
   './js/pixelfx.js',
