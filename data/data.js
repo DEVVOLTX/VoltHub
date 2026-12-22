@@ -13306,12 +13306,12 @@ https://api.example.com/v1
           SLV("MATLAB",
             "لغة هندسية تجارية، أساسية في الهندسة الكهربائية والميكانيكية ومعالجة الإشارات، ومستخدمة في الجامعات والشركات. مش مجانية، وبديلها المفتوح هو Octave.",
             "من ٤ أسابيع",
-            { name: "MATLAB Onramp — كورس مجاني", url: "https://matlabacademy.mathworks.com/" },
+            { name: "MATLAB Onramp — كورس مجاني", url: "https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted" },
             { name: "MathWorks Certified MATLAB Associate", url: "https://www.mathworks.com/training-schedule/certification.html" },
             { logo: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.323 16.25C3.13 15.354 1.64 14.31 0 13.12l5.814-2.237 2.386 1.79c-1.79 2.086-2.982 2.831-3.877 3.577zm15.952-6.261c-.447-1.193-.745-2.385-1.193-3.578-.447-1.343-.894-2.535-1.64-3.579-.299-.447-.895-1.49-1.64-1.49-.15 0-.299.148-.448.148-.447.15-1.043 1.043-1.193 1.64-.447.745-1.342 1.938-1.938 2.683-.149.299-.447.597-.596.746-.447.298-.894.745-1.491 1.043-.15 0-.298.149-.447.149-.447 0-.745.298-1.043.447-.447.447-.894 1.043-1.342 1.49 0 .15-.15.299-.298.448l2.236 1.64c1.64-1.938 3.578-3.876 4.92-7.603 0 0-.448 4.026-4.026 8.349-2.236 2.534-4.025 3.876-4.324 4.174 0 0 .597-.149 1.194.15 1.193.446 1.789 2.087 2.236 3.279.298.894.745 1.64 1.043 2.534 1.193-.298 1.938-.745 2.683-1.491.745-.746 1.491-1.64 2.236-2.385 1.342-1.64 2.982-3.728 5.069-2.684.298.15.745.447.894.596.447.298.745.596 1.193 1.043.745.597 1.043 1.044 1.64 1.343-1.491-2.982-2.534-5.964-3.727-9.094z\"/></svg>", mono: null, color: "#E16737" },
             [],
             { v: { id: "zF5lKWY87z8", title: "Introduction to MATLAB in 8 Minutes | What is MATLAB? | MATLAB for Beginners | Simplilearn", channel: "Simplilearn" }, c: [{ n: "Simplilearn", u: "/@SimplilearnOfficial", ar: false }], k: [{ k: "ide", n: "MATLAB", u: "https://www.mathworks.com/products/matlab.html" }, { k: "rt", n: "MATLAB", u: "https://www.mathworks.com/products/matlab.html" }, { k: "play", n: "OneCompiler", u: "https://onecompiler.com/" }] },
-              L("MATLAB Onramp — كورس مجاني", "https://matlabacademy.mathworks.com/"),
+              L("MATLAB Onramp — كورس مجاني", "https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted"),
               L("توثيق MATLAB", "https://www.mathworks.com/help/matlab/")),
           SLV("SQL",
             "مش لغة برمجة عامة، لكنها اللغة اللي بتتكلم بيها مع قواعد البيانات وبتشتغل في كل مجال تقريبًا. أي وظيفة بتحلل بيانات أو بتشتغل على سيرفر هتحتاجها. اتعلمها بعد أول لغة.",
@@ -14685,7 +14685,7 @@ https://api.example.com/v1
     ],
     books: [
       { title: 'Crucial Conversations', author: 'Kerry Patterson et al.', url: 'https://cruciallearning.com/crucial-conversations-book/', note: 'إزاي تفتح محادثة صعبة من غير ما العلاقة تتكسر: الحقائق، المشاعر، والنتيجة.', free: false },
-      { title: 'Getting to Yes', author: 'Roger Fisher & William Ury', url: 'https://www.pon.harvard.edu/', note: 'أساس التفاوض على المصالح: فصل الناس عن المشكلة، والبدائل (BATNA) — من برنامج التفاوض في هارفارد.', free: false },
+      { title: 'Getting to Yes', author: 'Roger Fisher & William Ury', url: 'https://www.pon.harvard.edu/shop/getting-to-yes-negotiating-agreement-without-giving-in/', note: 'أساس التفاوض على المصالح: فصل الناس عن المشكلة، والبدائل (BATNA) — من برنامج التفاوض في هارفارد.', free: false },
       { title: 'Deep Work', author: 'Cal Newport', url: 'https://calnewport.com/books/deep-work/', note: 'إزاي تحمي التركيز العميق في عالم مليان إشعارات — الأساس العملي لإدارة وقتك.', free: false }
     ],
     creators: [
@@ -14805,7 +14805,7 @@ https://api.example.com/v1
       { name: 'Common Sense Education', provider: 'Common Sense', url: 'https://www.commonsense.org/education', price: 'مجاني', cert: false, note: 'أدوات وخطط دروس ومراجعات لتطبيقات الفصل، وحماية الخصوصية الرقمية للطلبة.', group: 'مجاني' }
     ],
     books: [
-      { title: 'Teach Like a Champion 3.0', author: 'Doug Lemov', url: 'https://www.teachlikeachampion.org/', note: '٦٣ تقنية محددة للفصل: إدارة الوقت، السؤال، والتحقق من الفهم — كل تقنية بخطوات تنفذها بكرة الصبح.', free: false },
+      { title: 'Teach Like a Champion 3.0', author: 'Doug Lemov', url: 'https://teachlikeachampion.org/books/teach-like-a-champion-3-0/', note: '٦٣ تقنية محددة للفصل: إدارة الوقت، السؤال، والتحقق من الفهم — كل تقنية بخطوات تنفذها بكرة الصبح.', free: false },
       { title: 'Understanding by Design', author: 'Grant Wiggins & Jay McTighe', url: 'https://www.ascd.org/books/understanding-by-design-expanded-2nd-edition', note: 'ابدأ من النتيجة المطلوبة والتقييم، وبعدها خطط الدرس — عكس الطريقة المعتادة، وده اللي بيخلي التخطيط دقيق.', free: false }
     ],
     creators: [
@@ -15940,14 +15940,14 @@ https://api.example.com/v1
         { title: 'شكل التقرير', desc: 'عنوان واضح، ملخص، خطوات إعادة إنتاج، إثبات (screenshot أو curl)، الأثر على العمل، والإصلاح المقترح. تقرير واضح بيتقبل أسرع من ثغرة خطيرة مشروحة وحش.', time: 'أسبوع', links: [{ name: 'HackerOne — دليل الإفصاح', url: 'https://www.hackerone.com/terms/disclosure-guidelines' }] }
       ] },
       { title: 'أول باونتي', note: 'البداية الحقيقية مش أول ثغرة، البداية هي إنك تفضل بعد أول رفض.', steps: [
-        { title: 'خطة ٣٠ يوم', desc: 'أسبوع تقرا بلاغات منشورة، أسبوع تتعلم نوع ثغرة واحد بجد، وأسبوعين recon واختبار على برنامج واحد بس.', time: 'شهر', links: [{ name: 'HackerOne Hacktivity', url: 'https://hackerone.com/hacktivity/overview' }, { name: 'Hacker101 — تدريب مجاني', url: 'https://www.hacker101.com/' }] },
+        { title: 'خطة ٣٠ يوم', desc: 'أسبوع تقرا بلاغات منشورة، أسبوع تتعلم نوع ثغرة واحد بجد، وأسبوعين recon واختبار على برنامج واحد بس.', time: 'شهر', links: [{ name: 'HackerOne Hacktivity', url: 'https://hackerone.com/hacktivity/overview' }, { name: 'Hacker101 — تدريب مجاني', url: 'https://www.hacker101.com/playlists/' }] },
         { title: 'بعد أول رفض', desc: 'الرفض عادي وحصل لكل واحد في المجال. اقرا السبب، اسأل لو مش واضح، وارجع لنوع تاني أو برنامج تاني. الثبات هو الفرق.', time: 'مستمر', links: [{ name: 'Hacker101', url: 'https://www.hacker101.com/' }, { name: 'Bugcrowd', url: 'https://www.bugcrowd.com/' }] }
       ] }
     ],
     courses: [
       { name: 'Bug Bounty بالعربي | Web Penetration Testing', provider: 'Udemy', url: 'https://www.udemy.com/course/bug-bounty-web-penetration-testing/', price: 'مدفوع', cert: false, note: 'كورس عربي في اختبار اختراق الويب وصيد الثغرات. السعر على صفحة Udemy وقت الفحص (ديسمبر ٢٠٢٦)، وفيه تخفيضات متكررة.', group: 'مدفوع · عربي' },
       { name: 'اختبار اختراق واكتشاف ثغرات الويب والحصول على مكافآت مالية', provider: 'Udemy', url: 'https://www.udemy.com/course/bug-bounty-hunting-arabic/', price: 'مدفوع', cert: false, note: 'كورس عربي تاني في نفس المسار، بيغطي اكتشاف الثغرات والتقرير. السعر على صفحة Udemy.', group: 'مدفوع · عربي' },
-      { name: 'Hacker101', provider: 'HackerOne', url: 'https://www.hacker101.com/', price: 'مجاني', cert: false, note: 'كورس مجاني من HackerOne بفيديوهات وCTF، ونقاطه بتفتح برامج خاصة على المنصة.', group: 'مجاني' },
+      { name: 'Hacker101', provider: 'HackerOne', url: 'https://www.hacker101.com/playlists/', price: 'مجاني', cert: false, note: 'كورس مجاني من HackerOne بفيديوهات وCTF، ونقاطه بتفتح برامج خاصة على المنصة.', group: 'مجاني' },
       { name: 'Web Security Academy', provider: 'PortSwigger', url: 'https://portswigger.net/web-security', price: 'مجاني', cert: false, note: 'أفضل لابات ويب مجانية: كل نوع ثغرة بشرح ولاب تطبيقي — ده اللي بتتعلم عليه قبل أي برنامج.', group: 'مجاني' },
       { name: 'Vulnerability Disclosure Guidelines', provider: 'HackerOne', url: 'https://www.hackerone.com/terms/disclosure-guidelines', price: 'مجاني', cert: false, note: 'الدليل الرسمي لإزاي تبلّغ عن ثغرة بشكل صح — اقراه قبل أول بلاغ.', group: 'مجاني' },
       { name: 'Hacktivity', provider: 'HackerOne', url: 'https://hackerone.com/hacktivity/overview', price: 'مجاني', cert: false, note: 'بلاغات منشورة من باحثين حقيقيين — اقراها زي ما بتقرا كتاب، وده أسرع طريق تفهم إيه اللي بيتقبل.', group: 'مجاني' },
@@ -30485,7 +30485,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "Practical Electricity",
     "author": "T. Rosenberg",
-    "url": "https://openlibrary.org/",
+    "url": "https://openlibrary.org/books/OL6603411M/Practical_electricity",
     "note": "شرح عملي مبسّط للكهرباء المنزلية — متاح في المكتبات العامة.",
     "free": false
    },
@@ -30924,7 +30924,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "How to Win Friends and Influence People",
     "author": "Dale Carnegie",
-    "url": "https://www.dalecarnegie.com/",
+    "url": "https://www.simonandschuster.com/books/How-to-Win-Friends-and-Influence-People/Dale-Carnegie/Dale-Carnegie-Books/9781982171452",
     "note": "أساس التعامل مع الناس — قديم بس لسه بيفرق في أول شغل. مدفوع.",
     "free": false
    }
@@ -34815,7 +34815,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "Solar Energy: The Physics and Engineering",
     "author": "Smalley",
-    "url": "https://www.cambridge.org/",
+    "url": "https://www.bloomsbury.com/us/solar-energy-9781906860325/",
     "note": "أساس فيزيائي وهندسي للنظام الشمسي. مدفوع.",
     "free": false
    },
@@ -35240,7 +35240,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "Automotive Technology",
     "author": "Jack Erjavec",
-    "url": "https://www.cengage.com/",
+    "url": "https://ngl.cengage.com/products/9780357934616",
     "note": "المرجع التدريبي الشامل لميكانيكا السيارات. مدفوع.",
     "free": false
    },
@@ -35667,7 +35667,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "ACCA — معايير حسابات الأحمال والتصميم",
     "provider": "ACCA",
-    "url": "https://www.acca.org/",
+    "url": "https://www.acca.org/standards/technical-manuals/manual-j",
     "price": "مدفوع (عضويات ومعايير)",
     "cert": true,
     "note": "ACCA هي مرجع حسابات الحمل (Manual J) وتصميم الدكتات. مش كورس للمبتدئ، بس المعايير دي هي اللي بتفرق بين تركيب بالتقدير وتركيب بالحساب.",
@@ -35685,7 +35685,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "ASHRAE — مراجع ومعايير التبريد",
     "provider": "ASHRAE",
-    "url": "https://www.ashrae.org/",
+    "url": "https://www.ashrae.org/technical-resources/publications-library/ashrae-handbook/description-2025-ashrae-handbook-fundamentals",
     "price": "مدفوع (كتب ومعايير) · بعض المحتوى مجاني",
     "cert": false,
     "note": "المرجع العالمي لأي حد بيدور على أرقام مضبوطة: معايير الراحة، جودة الهوا، وحسابات الأحمال. تستخدمه كمرجع وقت الحاجة مش تقراه من الأول للآخر.",
@@ -37527,7 +37527,7 @@ window.VOLTHUB_DATA.library = {
    {
     "name": "Milady — مناهج الحلاقة والتجميل",
     "provider": "Milady (Cengage)",
-    "url": "https://www.milady.com/",
+    "url": "https://www.milady.com/catalog/milady-standard-barbering",
     "price": "مدفوع (كتب ومناهج)",
     "cert": true,
     "note": "المناهج المعتمدة في مدارس الحلاقة والتجميل في أمريكا: تشريح الشعر، القص، الصبغة، والتعقيم. مدفوعة، وهي المرجع اللي بتبني عليه أغلب الشهادات.",
@@ -38329,7 +38329,7 @@ window.VOLTHUB_DATA.library = {
       "links": [
        {
         "name": "NEBOSH — الشهادات",
-        "url": "https://www.nebosh.org.uk/"
+        "url": "https://www.nebosh.org.uk/qualifications"
        }
       ],
       "id": "hse:3:0",
@@ -41800,7 +41800,7 @@ window.VOLTHUB_DATA.library = {
    {
     "title": "Raspberry Pi Cookbook",
     "author": "Simon Monk",
-    "url": "https://simonmonk.org/",
+    "url": "https://simonmonk.org/pi-cookbook-ed4",
     "note": "وصفات جاهزة لكل مشكلة تقابلها: GPIO، كاميرا، شبكة، وحساسات — مفيد كمرجع سريع مش للقراءة من الغلاف للغلاف.",
     "free": false
    },
