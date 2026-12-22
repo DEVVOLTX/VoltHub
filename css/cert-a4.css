@@ -1,0 +1,314 @@
+/* ============================================================
+   VoltHub — شهادة الإتمام (تصميم A4 بالعرض، جاهز للطباعة)
+   الشكل مأخوذ من هيكل شهادات الأكاديميات: إطار مزدوج، بلوك الهوية فوق،
+   رقم التحقق في الناحية التانية، CERTIFICATE في النص، اسم صاحب الشهادة
+   على خط، شريط اسم المجال، تاريخ الإصدار، ختم دائري، وخط توقيع.
+   الهوية هنا بتاعة VoltHub: كحلي + بنفسجي، Cairo + Anton.
+   ============================================================ */
+
+:root{
+  --vh-ink:#14102b;
+  --vh-navy:#0b0826;
+  --vh-purple:#6d28d9;
+  --vh-violet:#7c3aed;
+  --vh-lav:#a78bfa;
+  --vh-cyan:#00d4e8;
+  --vh-muted:#6b6386;
+  --vh-faint:#9a93b3;
+  --vh-paper:#ffffff;
+  --vh-tint:#f6f3ff;
+  --ar:'Cairo','Noto Sans Arabic',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',monospace;
+  --dis:'Anton',Impact,sans-serif;
+}
+
+*{box-sizing:border-box}
+
+/* ---------- بره الشهادة: خلفية الموقع ---------- */
+html,body{margin:0;padding:0}
+body.vh-certpage{
+  background:
+    radial-gradient(1100px 700px at 50% 106%, rgba(124,58,237,.45), transparent 62%),
+    radial-gradient(820px 560px at 88% 8%, rgba(0,212,232,.10), transparent 66%),
+    radial-gradient(900px 620px at 6% -6%, rgba(76,29,149,.40), transparent 62%),
+    linear-gradient(180deg,#070517 0%,#0b0826 44%,#150b33 76%,#1c0f42 100%);
+  background-attachment:fixed;
+  color:#f2f0ff;
+  font-family:var(--ar);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+.vh-cp-wrap{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  gap:16px;padding:26px 16px 40px;
+}
+.vh-cp-bar{
+  width:100%;max-width:1240px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.vh-cp-title{display:flex;flex-direction:column;gap:2px}
+.vh-cp-title b{font-size:16px;font-weight:800;letter-spacing:.2px}
+.vh-cp-title span{font-size:12.5px;color:#a49ccb}
+.vh-cp-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vh-cp-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 20px;border-radius:14px;cursor:pointer;
+  font-family:var(--ar);font-size:14.5px;font-weight:700;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.07);color:#f2f0ff;
+  text-decoration:none;
+}
+.vh-cp-btn:hover{background:rgba(255,255,255,.12)}
+.vh-cp-btn.primary{
+  border-color:transparent;
+  background:linear-gradient(160deg,#a78bfa,#7c3aed 60%,#6d28d9);
+  box-shadow:0 16px 36px -20px rgba(124,58,237,.95);
+}
+.vh-cp-btn.primary:hover{background:linear-gradient(160deg,#b9a2ff,#8b5cf6 60%,#7c3aed)}
+.vh-cp-hint{display:none}
+.vh-cp-note{
+  width:100%;max-width:1240px;margin:0;
+  font-size:12.5px;line-height:1.9;color:#a49ccb;
+}
+.vh-cp-note code{font-family:var(--mono);font-size:12px;color:#cfc6ff;direction:ltr;unicode-bidi:isolate}
+
+/* ---------- مقاس الورقة: بيتصغّر على الشاشة، ثابت في الطباعة ---------- */
+.vh-cp-stage{width:100%;max-width:1240px;display:flex;justify-content:center}
+.vh-cp-fit{position:relative;width:100%}
+/* بعد ما الجافاسكريبت يقيس المقاس: الورقة بتتوسّط بالظبط ومفيش سكرول أفقي */
+.vh-cp-fit.is-fitted{overflow:hidden}
+.vh-cp-fit.is-fitted .vh-sheet{position:absolute;top:0;left:50%;transform-origin:top center}
+.vh-sheet{
+  position:relative;
+  width:297mm;height:210mm;
+  background:var(--vh-paper);
+  color:var(--vh-ink);
+  overflow:hidden;
+  transform-origin:top center;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.10);
+  direction:rtl;
+  font-family:var(--ar);
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+/* ---------- الإطار ---------- */
+.vh-frame{position:absolute;inset:8mm;border:.7pt solid var(--vh-navy);pointer-events:none}
+.vh-frame::before{content:'';position:absolute;inset:2mm;border:.45pt solid rgba(20,16,43,.42)}
+.vh-corner{position:absolute;width:7.5mm;height:7.5mm;pointer-events:none}
+.vh-corner i{position:absolute;background:var(--vh-violet)}
+.vh-corner i.h{height:.8mm;width:100%}
+.vh-corner i.v{width:.8mm;height:100%}
+.vh-corner.tr{top:10.4mm;right:10.4mm}
+.vh-corner.tr i.h{top:0;right:0}
+.vh-corner.tr i.v{top:0;right:0}
+.vh-corner.tl{top:10.4mm;left:10.4mm}
+.vh-corner.tl i.h{top:0;left:0}
+.vh-corner.tl i.v{top:0;left:0}
+.vh-corner.br{bottom:10.4mm;right:10.4mm}
+.vh-corner.br i.h{bottom:0;right:0}
+.vh-corner.br i.v{bottom:0;right:0}
+.vh-corner.bl{bottom:10.4mm;left:10.4mm}
+.vh-corner.bl i.h{bottom:0;left:0}
+.vh-corner.bl i.v{bottom:0;left:0}
+
+/* ---------- العلامة المائية ---------- */
+.vh-wm{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;overflow:hidden;
+}
+.vh-wm{align-items:center}
+.vh-wm svg{width:104mm;height:104mm;opacity:.042;transform:translateY(2mm)}
+
+/* ---------- محتوى الشهادة ---------- */
+.vh-body{
+  position:absolute;inset:0;
+  padding:13.5mm 20mm 18mm;
+  display:flex;flex-direction:column;
+}
+
+/* الهيدر: الهوية يمين (بداية السطر في RTL)، رقم التحقق شمال */
+.vh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10mm}
+.vh-brand{display:flex;align-items:center;gap:4.2mm}
+.vh-mark{
+  width:15mm;height:15mm;border-radius:3.2mm;flex:0 0 auto;
+  background:linear-gradient(145deg,#7c3aed,#4c1d95 70%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3mm 6mm -3mm rgba(76,29,149,.75);
+}
+.vh-mark svg{width:8.4mm;height:8.4mm;fill:#fff}
+.vh-brand-tx{display:flex;flex-direction:column;gap:1.1mm;line-height:1}
+.vh-brand-tx b{
+  font-family:var(--dis);font-size:19pt;letter-spacing:.10em;
+  color:var(--vh-navy);direction:ltr;unicode-bidi:isolate;
+}
+.vh-brand-tx b span{color:var(--vh-violet)}
+.vh-brand-tx i{
+  font-style:normal;font-size:7.4pt;letter-spacing:.16em;font-weight:600;
+  color:var(--vh-muted);direction:rtl;
+}
+
+.vh-verif{display:flex;flex-direction:column;align-items:flex-start;gap:2.2mm;text-align:left}
+.vh-verif-lbl{
+  font-family:var(--mono);font-size:6.4pt;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--vh-faint);direction:ltr;
+}
+.vh-verif-id{
+  font-family:var(--mono);font-size:10.5pt;font-weight:600;letter-spacing:.05em;
+  color:var(--vh-navy);direction:ltr;unicode-bidi:isolate;
+}
+.vh-verif-foot{display:flex;align-items:center;gap:2.6mm;margin-top:.6mm}
+.vh-qr{
+  width:18.5mm;height:18.5mm;padding:1.2mm;background:#fff;
+  border:.4pt solid rgba(20,16,43,.18);
+}
+.vh-qr svg{width:100%;height:100%;display:block}
+.vh-verif-sub{display:flex;flex-direction:column;gap:.6mm}
+.vh-verif-sub span{font-size:6.8pt;line-height:1.5;color:var(--vh-muted);max-width:38mm}
+.vh-verif-sub em{
+  font-style:normal;font-family:var(--mono);font-size:6.4pt;color:var(--vh-violet);
+  direction:ltr;unicode-bidi:isolate;
+}
+
+/* العنوان */
+.vh-title{margin-top:3.4mm;text-align:center}
+.vh-title h1{
+  margin:0;font-family:var(--dis);font-size:29pt;letter-spacing:.30em;
+  color:var(--vh-navy);direction:ltr;unicode-bidi:isolate;text-indent:.30em;
+}
+.vh-title .rule{
+  margin:2.4mm auto 0;width:150mm;
+  display:flex;align-items:center;gap:3mm;
+}
+.vh-title .rule i{flex:1;height:.6pt;background:rgba(109,40,217,.55)}
+.vh-title .rule b{
+  font-family:var(--mono);font-size:7.6pt;letter-spacing:.26em;font-weight:500;
+  color:var(--vh-violet);direction:ltr;white-space:nowrap;
+}
+.vh-title .ar{
+  margin-top:1.4mm;font-size:10pt;font-weight:700;color:var(--vh-muted);letter-spacing:.02em;
+}
+
+/* التصديق + الاسم */
+.vh-cert{margin-top:3.4mm;text-align:center}
+.vh-cert .pre{
+  font-family:var(--mono);font-size:7.4pt;letter-spacing:.22em;
+  color:var(--vh-muted);direction:ltr;unicode-bidi:isolate;
+}
+.vh-cert .pre-ar{margin-top:1mm;font-size:8.6pt;color:var(--vh-muted)}
+.vh-name{
+  margin:2.6mm auto 0;padding:0 4mm;
+  font-size:30pt;font-weight:900;line-height:1.22;color:var(--vh-navy);
+  max-width:186mm;width:fit-content;
+  overflow-wrap:anywhere;
+}
+.vh-name-rule{width:152mm;height:.6pt;background:rgba(20,16,43,.32);margin:2mm auto 0}
+.vh-name-lat{
+  margin-top:1.9mm;font-family:var(--mono);font-size:7.6pt;letter-spacing:.24em;
+  color:var(--vh-faint);direction:ltr;unicode-bidi:isolate;
+}
+.vh-bodyline{margin-top:2.4mm;text-align:center;font-size:8.6pt;color:#4a4463;line-height:1.7}
+.vh-bodyline span{display:block}
+.vh-bodyline .en{
+  font-family:var(--ar);font-size:8.2pt;color:#5b5478;direction:ltr;unicode-bidi:isolate;
+}
+
+/* شريط اسم المجال */
+.vh-band{
+  margin-top:3.4mm;padding:3mm 8mm 3.2mm;
+  border:.9pt solid rgba(109,40,217,.62);
+  background:linear-gradient(180deg,#f7f4ff,#f2edff);
+  text-align:center;position:relative;
+}
+.vh-band::before,.vh-band::after{
+  content:'';position:absolute;top:-.9pt;bottom:-.9pt;width:2.2mm;background:var(--vh-violet);
+}
+.vh-band::before{right:-.9pt}
+.vh-band::after{left:-.9pt}
+.vh-band .ar{
+  font-size:20pt;font-weight:800;line-height:1.35;color:var(--vh-purple);
+}
+.vh-band .en{
+  margin-top:1.2mm;font-size:10.2pt;font-weight:700;letter-spacing:.16em;
+  color:var(--vh-navy);direction:ltr;unicode-bidi:isolate;text-transform:uppercase;
+}
+.vh-band .sub{margin-top:1.6mm;font-size:8.2pt;color:#5b5478}
+
+/* الصف السفلي: التاريخ · الختم · التوقيع */
+.vh-foot{
+  margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:6mm;min-height:31mm;
+}
+.vh-cell{width:58mm;display:flex;flex-direction:column;gap:1.4mm}
+.vh-cell .k{
+  font-family:var(--mono);font-size:6.4pt;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--vh-faint);direction:ltr;
+}
+.vh-cell .v{font-size:12pt;font-weight:800;color:var(--vh-navy);line-height:1.3}
+.vh-cell .v.ar{font-size:10.5pt;font-weight:700;color:#4a4463}
+.vh-cell .line{height:.6pt;background:rgba(20,16,43,.28);margin-top:.6mm}
+.vh-cell.date{align-items:flex-start;text-align:right}
+.vh-cell.date .v{direction:ltr;unicode-bidi:isolate;font-family:var(--mono);font-size:11pt;letter-spacing:.03em}
+.vh-cell.date .v.ar{direction:rtl;unicode-bidi:isolate;font-family:var(--ar);font-size:10.5pt;font-weight:700;letter-spacing:0}
+
+/* ختم التحقق */
+.vh-seal{width:30mm;display:flex;flex-direction:column;align-items:center;gap:1.6mm;flex:0 0 auto}
+.vh-seal .disc{
+  width:25mm;height:25mm;border-radius:50%;
+  border:1.1pt solid var(--vh-violet);
+  box-shadow:inset 0 0 0 1.4mm #fff,inset 0 0 0 1.8mm rgba(109,40,217,.45);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4mm;
+  color:var(--vh-purple);
+}
+.vh-seal .disc svg{width:5.6mm;height:5.6mm;fill:var(--vh-violet)}
+.vh-seal .disc b{
+  font-family:var(--mono);font-size:7.2pt;letter-spacing:.14em;font-weight:700;direction:ltr;
+}
+.vh-seal .disc span{font-size:5.6pt;letter-spacing:.1em;color:var(--vh-muted);direction:ltr}
+.vh-seal .cap{font-size:6.6pt;color:var(--vh-faint);letter-spacing:.02em}
+
+/* التوقيع */
+.vh-cell.sign{align-items:flex-end;text-align:left}
+.vh-sig{
+  width:56mm;height:11mm;
+  display:flex;align-items:flex-end;justify-content:flex-end;
+}
+.vh-sig svg{width:100%;height:100%;overflow:visible}
+.vh-cell.sign .name{font-size:10pt;font-weight:800;color:var(--vh-navy);direction:ltr;unicode-bidi:isolate}
+.vh-cell.sign .role{font-size:7pt;color:var(--vh-muted);direction:ltr;unicode-bidi:isolate}
+
+/* شريط صغير تحت الإطار */
+.vh-legal{
+  position:absolute;left:34mm;right:34mm;bottom:11.4mm;
+  display:flex;align-items:center;justify-content:space-between;gap:6mm;
+  font-size:6.4pt;color:var(--vh-faint);
+}
+.vh-legal .mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.04em}
+.vh-legal .credit{letter-spacing:.06em}
+
+/* ---------- الطباعة ---------- */
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{background:#fff !important}
+  body.vh-certpage{background:#fff !important;color:#000}
+  .vh-cp-bar,.vh-cp-note,.vh-cp-hint{display:none !important}
+  .vh-cp-wrap{padding:0 !important;gap:0 !important;display:block}
+  .vh-cp-stage{max-width:none;display:block}
+  .vh-cp-fit{width:auto;height:auto !important;overflow:visible !important}
+  .vh-cp-fit .vh-sheet{position:static !important;transform:none !important;left:auto !important}
+  .vh-sheet{
+    transform:none !important;
+    box-shadow:none !important;
+    width:297mm;height:210mm;
+    margin:0;
+    page-break-after:avoid;
+  }
+}
+
+/* ---------- الموبايل ---------- */
+@media screen and (max-width:640px){
+  .vh-cp-wrap{padding:14px 10px 28px;gap:12px}
+  .vh-cp-title b{font-size:14.5px}
+  .vh-cp-btn{padding:10px 16px;font-size:13.5px}
+  .vh-cp-hint{display:block;font-size:12px;color:#a49ccb;text-align:center;line-height:1.9;margin:0}
+}
