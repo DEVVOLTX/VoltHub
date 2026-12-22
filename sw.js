@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-22.7';
+const VERSION = '2026-12-23.3';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -27,6 +27,11 @@ const SHELL = [
   './data/fields-pack-2026-12-22-holo.js',
   './data/fields-pack-2026-12-22-backend.js',
   './data/fields-pack-2026-12-22-sysdesign.js',
+  './data/langpack-2026-12-23-causative.js',
+  './pages/causatives.html',
+  './css/causatives.css',
+  './data/causatives.js',
+  './js/causatives.js',
   './libs/fuse.min.js',
   './js/icons.js',
   './js/orientation.js',
