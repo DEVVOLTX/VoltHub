@@ -116,6 +116,9 @@ h1{margin:0;font-size:74px;line-height:1.16;font-weight:900;color:#f2fdff;letter
   </div>
   <div class="stage"><div class="vcard-wrap" id="wrap"><div id="cert"></div></div></div>
   <div class="actions">
+    <a class="share-btn" id="newCertLink" href="/pages/certificate">الشهادة بالتصميم الجديد (A4)</a>
+  </div>
+  <div class="actions">
     <button class="share-btn dl-btn" id="downloadBtn" type="button">حمّل الشهادة</button>
     <span class="hint">صورة الشهادة كاملة · JPEG 1920×1200 · تنفع للحفظ والطباعة</span>
   </div>
@@ -191,6 +194,8 @@ h1{margin:0;font-size:74px;line-height:1.16;font-weight:900;color:#f2fdff;letter
 
   function start(rec) {
   window.VoltCert.renderCard(certEl, rec);
+  var newLink = document.getElementById('newCertLink');
+  if (newLink) newLink.href = '/pages/certificate?code=' + encodeURIComponent(rec.id);
   document.title = window.VoltCert.titleOf(rec) + ' — VoltHub';
 
   function fit() {

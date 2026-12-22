@@ -209,11 +209,17 @@
     '.vhr-spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:vhspin .7s linear infinite;vertical-align:-2px;margin-inline-end:6px}',
     '@keyframes vhspin{to{transform:rotate(360deg)}}',
     '.vhr-mine{display:grid;gap:8px}',
-    '.vhr-mine a.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);text-decoration:none;color:#ece8ff;font-size:13px;font-weight:800}',
-    '.vhr-mine a.item:hover{border-color:rgba(167,139,250,.5);background:rgba(139,92,246,.1)}',
+    '.vhr-mine .item{display:flex;align-items:stretch;gap:8px}',
+    '.vhr-mine a.main{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);text-decoration:none;color:#ece8ff;font-size:13px;font-weight:800}',
+    '.vhr-mine a.main:hover{border-color:rgba(167,139,250,.5);background:rgba(139,92,246,.1)}',
+    '.vhr-mine .meta{display:flex;align-items:center;gap:8px;direction:ltr}',
+    '.vhr-mine .code{font-family:JetBrains Mono,monospace;font-size:10.5px;color:#9a90c0}',
+    '.vhr-mine .go{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#c4b5fd}',
+    '.vhr-mine a.rec{flex:0 0 auto;display:flex;align-items:center;padding:0 12px;border-radius:14px;border:1px solid rgba(255,255,255,.09);color:#9a90c0;font-size:11.5px;font-weight:700;text-decoration:none}',
+    '.vhr-mine a.rec:hover{border-color:rgba(167,139,250,.45);color:#ece8ff}',
     '.vhr-mine .st{font-size:10.5px;font-weight:800;color:#8ce0a8}',
     '.vhr-mine .st.off{color:#ffb3b3}',
-    '@media (max-width:560px){.vhr-stats{grid-template-columns:repeat(2,1fr)}.vhr-form .row{flex-direction:column}.vhr-form input,.vhr-btn{width:100%}}',
+    '@media (max-width:560px){.vhr-stats{grid-template-columns:repeat(2,1fr)}.vhr-form .row{flex-direction:column}.vhr-form input{flex:0 0 auto}.vhr-form input,.vhr-btn{width:100%}}',
     '@media (prefers-reduced-motion:reduce){.vhr-spin{animation:none}}'
   ].join('\n');
 
@@ -547,7 +553,7 @@
     injectCSS();
     box.innerHTML = '<div class="vhr">' +
       '<div class="vhr-h"><h2>شهاداتي ومشاريعي</h2></div>' +
-      '<p class="vhr-sub">الشهادات اللي اتطلبت من الجهاز ده. افتح الشهادة تشوف سجلها كامل، أو ضيف مشروع جديد والـAI يقيّمه.</p>' +
+      '<p class="vhr-sub">الشهادات اللي اتطلبت من الجهاز ده. افتح أي شهادة تشوفها أو تطبعها، و«السجل» فيه مشاريعك وتقييم الـAI.</p>' +
       '<div class="vhr-mine" id="vhrMineList"></div>' +
       '<form class="vhr-form" id="vhrAddCode" autocomplete="off" novalidate>' +
       '<label for="vhrCode">عندك كود شهادة؟ اكتبه هنا عشان يتحفظ مع شهاداتك</label>' +
@@ -568,10 +574,13 @@
         return;
       }
       listEl.innerHTML = items.map(function (it) {
-        return '<a class="item" href="/v/' + esc(it.code) + '" data-code="' + esc(it.code) + '">' +
+        return '<div class="item" data-code="' + esc(it.code) + '">' +
+          '<a class="main" href="/pages/certificate?code=' + encodeURIComponent(it.code) + '">' +
           '<span><b style="display:block">' + esc(it.unit || it.code) + '</b>' +
-          '<span style="font-family:JetBrains Mono,monospace;font-size:10.5px;color:#9a90c0;direction:ltr">' + esc(it.code) + '</span></span>' +
-          '<span class="st" data-st="' + esc(it.code) + '">افتح السجل ←</span></a>';
+          '<span class="meta"><span class="code">' + esc(it.code) + '</span>' +
+          '<span class="st" data-st="' + esc(it.code) + '"></span></span></span>' +
+          '<span class="go">افتح الشهادة ←</span></a>' +
+          '<a class="rec" href="/v/' + encodeURIComponent(it.code) + '" title="سجل التعلّم والمشاريع">السجل</a></div>';
       }).join('');
 
       items.forEach(function (it) {
@@ -585,8 +594,9 @@
           el.textContent = label;
           if (rec.status !== 'active') el.className = 'st off';
         }).catch(function () {
+          /* السجل مش متاح دلوقتي: مش بنحط علامة حمرا على كل شهادة، الشهادة نفسها شغالة */
           var el = listEl.querySelector('[data-st="' + it.code + '"]');
-          if (el) { el.textContent = 'مش لاقي السجل'; el.className = 'st off'; }
+          if (el) el.textContent = '';
         });
       });
     }

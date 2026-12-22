@@ -61,7 +61,7 @@
     'بايثون': 'Python', 'جافا سكريبت': 'JavaScript', 'جافاسكريبت': 'JavaScript',
     'تايب سكريبت': 'TypeScript', 'سي شارب': 'C#', 'سي بلس بلس': 'C++',
     'البرمجة': 'Programming', 'الأمن السيبراني': 'Cybersecurity',
-    'لغات البداية': 'Getting Started', 'المسار كامل': 'Full Track'
+    'المسار كامل': 'Full Track'
   };
 
   function txt(id, val) {
@@ -198,17 +198,55 @@
     return window.VoltCert ? window.VoltCert.normalizeCode(c) : String(c || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
   }
 
+  /* الشهادة الحقيقية: بنخفي كلام المعاينة، والستوري بيروح للصفحة القديمة بنفس الكود */
+  function markReal(rec) {
+    document.body.classList.add('is-real');
+    var note = document.querySelector('.vh-cp-note');
+    var hint = document.querySelector('.vh-cp-hint');
+    if (note) note.hidden = true;
+    if (hint) hint.hidden = true;
+    var old = document.getElementById('storyLink');
+    if (old) old.href = '/cert?code=' + encodeURIComponent(rec.id);
+    var t = document.getElementById('titleText');
+    if (t) t.textContent = 'شهادة إتمام VoltHub · ' + (rec.unit || '');
+    var sub = document.getElementById('subText');
+    if (sub) sub.textContent = 'اضغط اطبع / احفظ PDF، أو شارك الشهادة كصورة ستوري.';
+  }
+
+  /* الكود مش موجود: مبنعرضش شهادة نموذج باسم حد تاني — بنقول الحقيقة وبنعرض البدائل */
+  function showMissing() {
+    var stage = document.querySelector('.vh-cp-stage');
+    var note = document.querySelector('.vh-cp-note');
+    var hint = document.querySelector('.vh-cp-hint');
+    if (hint) hint.hidden = true;
+    if (note) note.hidden = true;
+    var pb = document.getElementById('printBtn');
+    var sl = document.getElementById('storyLink');
+    if (pb) pb.hidden = true;
+    if (sl) sl.hidden = true;
+    var sub = document.getElementById('subText');
+    if (sub) sub.textContent = 'مفيش شهادة بالكود ده، فمفيش حاجة تتطبع.';
+    if (!stage) return;
+    stage.innerHTML =
+      '<div class="vh-cp-miss">' +
+        '<b>الكود <span dir="ltr">' + code + '</span> مش مسجّل في سجل شهادات VoltHub</b>' +
+        '<p>اتأكد من الكود زي ما هو مكتوب على الشهادة. لو الكود صح والشهادة لسه جديدة، جرّب تحدّث الصفحة بعد شوية.</p>' +
+        '<div class="vh-cp-miss-row">' +
+          '<a class="vh-cp-btn primary" href="/pages/certificate?code=' + encodeURIComponent(code) + '">جرّب تاني</a>' +
+          '<a class="vh-cp-btn" href="/v/' + encodeURIComponent(code) + '">صفحة التحقق</a>' +
+          '<a class="vh-cp-btn" href="/pages/request">اطلب شهادتك</a>' +
+        '</div>' +
+      '</div>';
+  }
+
   fill(SAMPLE);
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   if (code && window.VoltCert) {
     window.VoltCert.lookupAsync(code, function (rec) {
-      if (rec) { fill(rec); fit(); }
-      else {
-        var note = document.querySelector('.vh-cp-note');
-        if (note) note.textContent = 'الكود ده مش موجود في سجل الشهادات — اللي معروض نموذج تصميم.';
-      }
+      if (rec) { fill(rec); fit(); markReal(rec); }
+      else { showMissing(); }
     });
   }
 

@@ -501,6 +501,12 @@
       body.vh-verify .vunit,
       body.vh-verify .vstate h1,
       body.vh-verify .vbad .try button { font-family: "Cairo", sans-serif; }
+      body.vh-verify a.vopen {
+        border-color: rgba(167,139,250,.55) !important;
+        background: linear-gradient(160deg, rgba(167,139,250,.26), rgba(124,58,237,.18)) !important;
+        color: #fff !important; font-weight: 800;
+      }
+      body.vh-verify a.vopen:hover { background: linear-gradient(160deg, rgba(167,139,250,.36), rgba(124,58,237,.26)) !important; }
       body.vh-verify button.vghost {
         background: rgba(255, 255, 255, 0.055);
         border: 1px solid rgba(255, 255, 255, 0.14);
@@ -749,7 +755,8 @@
             '<a class="vcta" href="' + esc(href) + '"><span>اعمل زي ' + esc(rec.name) + '</span><span class="arw">←</span></a>' +
             '<p class="vcta-note">نفس المجال من الأول، خطوة بخطوة، مجانًا.</p>' +
             '<div class="vrow">' +
-            '<button class="vghost" type="button" id="downloadBtn">حمّل الشهادة</button>' +
+            '<a class="vghost vopen" href="/pages/certificate?code=' + encodeURIComponent(rec.id) + '">افتح الشهادة (A4)</a>' +
+            '<button class="vghost" type="button" id="downloadBtn">حمّل صورة الشهادة</button>' +
             '<button class="vghost" type="button" id="copyBtn">انسخ لينك الشهادة</button>' +
             "</div></div>";
 
@@ -844,7 +851,9 @@
               return;
             }
             statusEl.innerHTML = stateHTML("bad", "!", "مش قادر أوصل للسجل", "اتأكد من النت وجرّب تحديث الصفحة — الصفحة دي بتقرا السجل من السيرفر.");
-            bodyEl.innerHTML = "";
+            bodyEl.innerHTML = '<div class="vactions" style="margin-top:18px">' +
+              '<a class="vcta" href="/pages/certificate?code=' + encodeURIComponent(code) + '">' +
+              '<span>افتح الشهادة (تصميم A4)</span><span class="arw">←</span></a></div>';
             hintEl.hidden = false;
           });
         }

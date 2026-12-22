@@ -752,11 +752,12 @@
               if (s === "approved" && res.json.code) {
                 saveMine(res.json.code, res.json.unit_name || "");
                 st.innerHTML =
-                  '<a class="link" href="/verify/' +
+                  '<a class="link" href="/pages/certificate?code=' +
+                  encodeURIComponent(res.json.code) +
+                  '">افتح الشهادة ←</a>' +
+                  ' <span style="font-family:JetBrains Mono,monospace;font-size:11.5px;color:#9a90c0;direction:ltr">' +
                   esc(res.json.code) +
-                  '">/verify/' +
-                  esc(res.json.code) +
-                  "</a>";
+                  "</span>";
               } else if (s === "rejected" && res.json.admin_note) {
                 st.innerHTML =
                   '<span style="font-size:12px;color:#ffb3b3">' +
