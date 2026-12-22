@@ -1,7 +1,7 @@
 /* ============================================================
    VoltHub — سجل الشهادة (النسخة الكاملة)
    ------------------------------------------------------------
-   • بيقرا السجل من /api/record (سيرفر) — مفيش قراءة من المتصفح.
+   • بيقرا السجل من /api/cert?r=record (سيرفر) — مفيش قراءة من المتصفح.
    • بيرسم: ساعات المذاكرة، نتيجة كل امتحان مرحلة، المشاريع، وتقييم الـAI.
    • تسليم مشروع: السيرفر بيجيب ملف المشروع (GitHub أو موقع شغّال)،
      والتقييم بيتعمل بمفتاح Gemini بتاع الزائر (نفس مفتاح المساعد)،
@@ -13,8 +13,9 @@
 (function () {
   'use strict';
 
-  var API_RECORD = '/api/record';
-  var API_PROJECT = '/api/project';
+  /* دالة واحدة على السيرفر (Vercel Hobby: ١٢ دالة بس) — الراوتر في api/cert.js */
+  var API_RECORD = '/api/cert?r=record';
+  var API_PROJECT = '/api/cert?r=project';
   var K_SESSION = 'volthub.auth.v1';
   var K_AI = 'volthub.ai.settings.v1';
   var K_MINE = 'volthub.certs.mine.v1';
@@ -84,7 +85,7 @@
   /* ---------- السجل من السيرفر ---------- */
   function fetchRecord(code) {
     var s = session();
-    var url = API_RECORD + '?code=' + encodeURIComponent(String(code || ''));
+    var url = API_RECORD + (API_RECORD.indexOf('?') === -1 ? '?' : '&') + 'code=' + encodeURIComponent(String(code || ''));
     var headers = { accept: 'application/json' };
     if (s && s.token) headers.authorization = 'Bearer ' + s.token;
     return fetch(url, { headers: headers, cache: 'no-store' })
