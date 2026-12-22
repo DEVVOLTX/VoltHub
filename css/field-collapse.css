@@ -1,0 +1,133 @@
+/* ============================================================
+   VoltHub — css/field-collapse.css
+   شكل «الاتجاه ٤» في صفحة المجال: مراحل مطوية + شريط ملتصق.
+   بيتحمّل بعد باقي ملفات الـCSS، وبيستخدم نفس متغيّرات الموقع
+   (--accent، --line، --panel، --font-mono…) فمفيش ألوان جديدة.
+   ============================================================ */
+
+/* ---------- رأس المرحلة (زرار) ---------- */
+.phase .vhfc-head{
+  display:flex;align-items:center;gap:11px;width:100%;
+  padding:11px 12px;margin:0;background:none;border:0;
+  font:inherit;color:inherit;text-align:start;cursor:pointer;
+  border-radius:14px;
+  transition:background .15s;
+}
+.phase .vhfc-head:hover{background:rgba(255,255,255,.045)}
+.phase .vhfc-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.vhfc-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.vhfc-t{
+  font-size:16px;font-weight:700;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.vhfc-m{
+  display:flex;align-items:center;gap:8px;
+  font-size:11.5px;line-height:1.5;color:var(--muted-2);
+  font-family:var(--font-mono);
+}
+.vhfc-prog{
+  flex-shrink:0;width:64px;height:5px;border-radius:99px;
+  background:rgba(255,255,255,.1);overflow:hidden;
+}
+.vhfc-prog i{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(to left,var(--accent),var(--accent-2));
+  transition:width .3s;
+}
+.vhfc-chev{
+  flex-shrink:0;display:grid;place-items:center;color:var(--muted-2);
+  transition:transform .18s;
+}
+.phase:not(.vhfc-collapsed) .vhfc-chev{transform:rotate(180deg);color:var(--accent)}
+.phase:not(.vhfc-collapsed) .vhfc-head{background:rgba(255,255,255,.03)}
+
+/* المرحلة خلصت: الرقم بيبقى أخضر */
+.phase.vhfc-done .phase-num{
+  background:rgba(57,229,140,.16);
+  border-color:rgba(57,229,140,.5);
+  color:var(--ok);
+}
+
+/* ---------- المطوية: بنخفي كل حاجة بعد الرأس ---------- */
+.phase.vhfc-collapsed{padding:2px}
+.phase.vhfc-collapsed>.vhfc-head{padding:10px 12px}
+.phase.vhfc-collapsed>.vhfc-head~*{display:none}
+
+/* ---------- الشريط الملتصق ---------- */
+.vhfc-bar{
+  position:sticky;top:118px;z-index:55;
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 14px;padding:7px 10px;border-radius:14px;
+  background:rgba(9,6,22,.9);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid var(--line);
+  box-shadow:0 12px 34px -22px #000;
+}
+.vhfc-name{
+  flex-shrink:0;max-width:150px;
+  font-size:12.5px;font-weight:700;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.vhfc-track{
+  display:flex;gap:6px;flex:1;min-width:0;
+  overflow-x:auto;scrollbar-width:none;padding:1px;
+}
+.vhfc-track::-webkit-scrollbar{display:none}
+.vhfc-track.is-over{
+  -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 18px),transparent);
+  mask-image:linear-gradient(to left,#000 calc(100% - 18px),transparent);
+}
+.vhfc-chip{
+  flex-shrink:0;min-width:30px;height:30px;padding:0 7px;
+  display:grid;place-items:center;border-radius:9px;cursor:pointer;
+  font-family:var(--font-mono);font-size:12px;
+  color:var(--muted-2);background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  transition:color .15s,border-color .15s,background .15s;
+}
+.vhfc-chip:hover{color:var(--text);border-color:var(--line-strong)}
+.vhfc-chip.is-done{color:var(--ok);border-color:rgba(57,229,140,.35);background:rgba(57,229,140,.1)}
+.vhfc-chip.is-cur{
+  color:#04141a;font-weight:700;border-color:transparent;
+  background:linear-gradient(160deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 0 3px rgba(0,212,232,.18);
+}
+.vhfc-cur{
+  flex-shrink:1;min-width:0;font-size:11.5px;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.vhfc-pos,.vhfc-pct{
+  flex-shrink:0;font-family:var(--font-mono);font-size:11px;
+  white-space:nowrap;padding-inline-start:6px;
+}
+.vhfc-pos{color:var(--accent)}
+.vhfc-pct{color:var(--muted-2)}
+.vhfc-line{
+  position:absolute;inset-inline:10px;bottom:3px;height:2px;
+  border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;
+}
+.vhfc-line b{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(to left,var(--accent),var(--accent-2));
+  transition:width .3s;
+}
+
+/* ---------- موبايل ---------- */
+@media(max-width:640px){
+  .phase .vhfc-head{gap:9px;padding:10px}
+  .vhfc-t{font-size:14px}
+  .vhfc-m{font-size:10.5px;gap:6px}
+  .vhfc-prog{width:42px;height:4px}
+  .phase.vhfc-collapsed>.vhfc-head{padding:9px 10px}
+  .vhfc-bar{gap:7px;padding:5px 7px;border-radius:12px;margin-bottom:10px}
+  .vhfc-name{max-width:88px;font-size:11.5px}
+  .vhfc-cur{display:none}
+  .vhfc-chip{min-width:25px;height:25px;font-size:11px;border-radius:8px}
+}
+
+/* ---------- تقليل الحركة ---------- */
+@media(prefers-reduced-motion:reduce){
+  .phase .vhfc-head,.vhfc-chev,.vhfc-prog i,.vhfc-line b,.vhfc-chip{transition:none}
+  .phase:not(.vhfc-collapsed) .vhfc-chev{transition:none}
+}
