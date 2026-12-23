@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="../css/tools-lab.css">
 <link rel="stylesheet" href="../css/pixelfx.css">
 <link rel="stylesheet" href="../css/holo.css">
+<link rel="stylesheet" href="../css/tools-shell.css">
 <link rel="stylesheet" href="../css/anatomy.css">
 <link rel="stylesheet" href="../css/heartfx.css">
 <style>
@@ -29,6 +30,7 @@
 <body>
 <div id="root"><div class="boot">بيفتح…</div></div>
 <script src="../js/search-norm.js"></script>
+<script src="../js/tool-shell.js"></script>
 <script>
 (function () {
   'use strict';
@@ -86,6 +88,11 @@
     try { ok = T.mount(id, root.querySelector('.tool-body')); }
     catch (e) { fail('الأداة وقعت وهي بتفتح: ' + (e && e.message ? e.message : e)); return; }
     if (!ok) fail('مش قادر أفتح الأداة.');
+    /* قشرة «اتجاه ١»: ترتيب نفس عناصر الأداة في لوحة واحدة (إدخال يمين، نتيجة شمال) */
+    try {
+      var body = root.querySelector('.tool-body');
+      if (body) { body.setAttribute('data-tool', id); if (window.VH_SHELL) window.VH_SHELL.apply(body); }
+    } catch (e) {}
     setTimeout(reportH, 60); setTimeout(reportH, 400);
   }).catch(function () {
     fail('مش قادر أحمّل الأداة — اتأكد من النت وجرب تاني.');

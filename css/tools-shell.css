@@ -1,0 +1,40 @@
+/* ============================================================
+   VoltHub — tools-shell.css
+   قشرة «اتجاه ١ · لوحة واحدة»: الإدخال والنتيجة جنب بعض على
+   الديسكتوب (النتيجة على الشمال)، تحت بعض على الموبايل، والشرح
+   مطوي في الآخر. الشكل بس — مفيش أي لمس لمنطق الأدوات.
+   ============================================================ */
+.tool-body .tshell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  gap:14px;align-items:start}
+.tool-body .ts-col{min-width:0;border-radius:18px;border:1px solid rgba(255,255,255,.11);
+  background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  padding:14px 15px 15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.tool-body .ts-in{order:1}
+.tool-body .ts-out{order:2;border-color:rgba(0,212,232,.30);
+  background:radial-gradient(120% 140% at 50% -10%,rgba(0,212,232,.10),transparent 62%),
+    linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.tool-body .ts-col > *:first-child{margin-top:0}
+.tool-body .ts-col > *:last-child{margin-bottom:0}
+.tool-body .ts-bar{display:flex;align-items:center;gap:7px;margin:0 0 11px;
+  padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.09);flex-wrap:wrap}
+.tool-body .ts-bar .ts-t{font-size:11.5px;font-weight:800;color:#9aa0b5;letter-spacing:.2px}
+.tool-body .ts-bar .ts-end{margin-inline-start:auto;display:flex;gap:6px}
+.tool-body .ts-btn{display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  font-family:inherit;font-size:11.5px;font-weight:700;color:#eae7f7;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-radius:10px;padding:5px 10px;transition:background .15s,border-color .15s}
+.tool-body .ts-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(0,212,232,.5)}
+.tool-body .ts-acc{grid-column:1/-1;order:3;margin-top:2px;border:1px solid rgba(255,255,255,.12);
+  border-radius:15px;background:rgba(255,255,255,.035);overflow:hidden}
+.tool-body .ts-acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;
+  padding:9px 13px;font-size:12.5px;font-weight:700;color:#eae7f7}
+.tool-body .ts-acc > summary::-webkit-details-marker{display:none}
+.tool-body .ts-acc > summary:before{content:"";width:7px;height:7px;border-right:2px solid #00d4e8;
+  border-bottom:2px solid #00d4e8;transform:rotate(45deg);margin-inline-start:2px;transition:transform .18s}
+.tool-body .ts-acc[open] > summary:before{transform:rotate(-135deg)}
+.tool-body .ts-acc .ts-ab{padding:2px 13px 12px}
+.tool-body .ts-acc .ts-ab > *:first-child{margin-top:0}
+@media (max-width:639px){
+  .tool-body .tshell{grid-template-columns:1fr;gap:11px}
+  .tool-body .ts-col{padding:12px 12px 13px;border-radius:16px}
+}

@@ -1078,7 +1078,6 @@
     opportunities: '<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.5"/>',
     prompts: '<path d="M20.4 5.6H3.6v10.6h4.3v3.5l4.4-3.5h8.1z"/><path d="M7.6 9.4h8.8M7.6 12.4h5.6"/>',
     vocab: '<path d="M4.4 5.4h8.8a2.6 2.6 0 0 1 2.6 2.6v10.4H7a2.6 2.6 0 0 1-2.6-2.6z"/><path d="M15.8 8h2.2a1.6 1.6 0 0 1 1.6 1.6v8.8H9.4"/><path d="M7.4 9.2h5.2M7.4 12.2h5.2"/>',
-    sentences: '<rect x="3.6" y="5.2" width="16.8" height="13.6" rx="2.6"/><path d="M3.6 9.8h16.8M9.8 9.8v9"/>',
     grammar: '<path d="M8.6 8.2 5.4 12l3.2 3.8M15.4 8.2 18.6 12l-3.2 3.8"/><path d="M13.4 6.4l-2.8 11.2"/>',
     listening: '<path d="M4.2 13.6v-1.8a7.8 7.8 0 0 1 15.6 0v1.8"/><path d="M4.2 13.4h2.4v5.2H5.6a1.4 1.4 0 0 1-1.4-1.4zM19.8 13.4h-2.4v5.2h1a1.4 1.4 0 0 0 1.4-1.4z"/>',
     shadowing: '<circle cx="12" cy="16.4" r="2.2"/><path d="M12 4.4v9.8M6.4 8.4v3.2M17.6 8.4v3.2M3.4 10v1.2M20.6 10v1.2"/>',
@@ -1264,10 +1263,17 @@
     });
   }
 
-  /* ---------- تطبيع النص: دالة واحدة لكل الموقع في js/search-norm.js ---------- */
-  const SX_TASHKEEL = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/;   /* من غير /g: بنستخدم test على حرف حرف */
+  /* ---------- تطبيع النص: عربي (همزات/تاء مربوطة/تشكيل) + إنجليزي ---------- */
+  const SX_TASHKEEL = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
   const SX_LETTER = /[\p{L}\p{N}]/u;
-  const SX_FIX_MAP = VHNorm.FIX;
+  const SX_ARABIC_FIX = /[أإآٱىؤئةڤڢڥڪڰکگﻜ]/g;
+  const SX_FIX_MAP = {
+    'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ؤ': 'و', 'ئ': 'ي', 'ة': 'ه',
+    /* نفس الحرف مكتوب بشكل تاني: ڤ/ڢ/ڥ = ف · ڪ/ڰ/ک/گ/ﻜ = ك */
+    'ڤ': 'ف', 'ڢ': 'ف', 'ڥ': 'ف',
+    'ڪ': 'ك', 'ڰ': 'ك', 'ک': 'ك', 'گ': 'ك', 'ﻜ': 'ك'
+  };
+  const SX_NON_WORD = /[^\p{L}\p{N}]+/gu;
 
   /* بيرجّع النص المطبَّع + خريطة لكل حرف مطبَّع بيرجّعه لمكانه في الأصل
      (عشان نعلّم الكلمة اللي اتكتبت في العنوان الأصلي) */
@@ -1291,7 +1297,13 @@
   }
   /* نسخة سريعة: بترجّع النص المطبَّع وبس (من غير خريطة) — دي اللي بيستخدمها الفهرس */
   function sxNorm(str) {
-    return VHNorm.norm(str);
+    if (str == null) return '';
+    return String(str)
+      .toLowerCase()
+      .replace(SX_TASHKEEL, '')
+      .replace(SX_ARABIC_FIX, (c) => SX_FIX_MAP[c])
+      .replace(SX_NON_WORD, ' ')
+      .trim();
   }
 
   /* بيلوّن الكلمات المطلوبة جوه النص الأصلي بأمان (كل حاجة بتتعمل escape) */
@@ -1586,10 +1598,22 @@
   /* محاولة احتياطية: ق ↔ ك و ج ↔ ك و ق ↔ ج — بتتعمل بس لما المحاولة الأولى
      ترجّع صفر نتايج، عشان «كلب» مايرجعش «قلب» في المحاولة العادية.
      التبديل بيتم على الكلمة كلها، والأشكال بتتجرب بالترتيب لحد أول واحد يلاقي نتايج. */
-  /* المحاولة الاحتياطية (ق ↔ ك) بقت في js/search-norm.js — بتشتغل بس
-     لما البحث الأساسي يطلع فاضي، ومش بتلمس أي نتيجة ظاهرة. */
+  const SX_CONFUSE = [
+    { 'ق': 'ك', 'ك': 'ق' },
+    { 'ج': 'ك', 'ك': 'ج' },
+    { 'ق': 'ج', 'ج': 'ق' }
+  ];
   function sxConfuseVariants(str) {
-    return VHNorm.variants(str);
+    if (!str) return [];
+    const src = String(str);
+    const out = [], seen = {};
+    seen[src] = 1;
+    for (let i = 0; i < SX_CONFUSE.length; i++) {
+      const m = SX_CONFUSE[i];
+      const v = src.replace(/[قكج]/g, (c) => (m[c] || c));
+      if (v !== src && !seen[v]) { seen[v] = 1; out.push(v); }
+    }
+    return out;
   }
 
   function sxSearch(q, opts) {
@@ -3339,21 +3363,22 @@ body.sx-focus-on{overflow:hidden}
     const list = root.querySelector('#vscodeExtList');
     const chips = Array.prototype.slice.call(root.querySelectorAll('[data-ext-filter]'));
     let mode = 'all';
-    /* بحث عربي متسامح: التطبيع الموحّد بتاع الموقع كله (js/search-norm.js) */
-    const norm = (s) => VHNorm.norm(s);
+    /* بحث عربي متسامح: نشيل التشكيل والتطويل ونوحّد الألف والياء والتاء المربوطة */
+    const norm = (s) => String(s == null ? '' : s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647');
 
     function paint() {
-      const raw = String(input.value || '').trim();
-      const q = norm(raw);
-      const pool = all.filter(function (row) {
+      const q = norm(input.value).trim();
+      const matched = all.filter(function (row) {
         const id = row.ext.id;
         if (mode === 'essential' && VSCODE_ESSENTIAL_IDS.indexOf(id) === -1) return false;
         if (mode === 'beginner' && VSCODE_BEGINNER_IDS.indexOf(id) === -1) return false;
-        return true;
+        if (!q) return true;
+        return norm(row.ext.name).indexOf(q) !== -1 || norm(id).indexOf(q) !== -1 || norm(row.ext.desc).indexOf(q) !== -1;
       });
-      const matched = raw ? VHNorm.filter(pool, raw, function (row) {
-        return row.ext.name + ' ' + row.ext.id + ' ' + row.ext.desc;
-      }).items : pool;
       const visible = groups.map(function (group, gi) {
         return {
           title: group.title,
@@ -3408,13 +3433,13 @@ body.sx-focus-on{overflow:hidden}
   /* محتوى تابات اللغة لمجال معين (الإنجليزي حاليًا) — أو null لو المجال مش لغة */
   function langOf(f) {
     const t = (D.langTabs || {})[f && f.id];
-    return (t && (t.vocab || t.grammar || t.sentences)) ? t : null;
+    return (t && (t.vocab || t.grammar)) ? t : null;
   }
 
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
-    tab = ['roadmap', 'extensions', 'videos', 'playlists', 'courses', 'books', 'library', 'summary', 'prompts', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes', 'vocab', 'sentences', 'grammar', 'listening', 'shadowing', 'podcasts', 'speaking', 'writing', 'formats', 'quiz'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    tab = ['roadmap', 'extensions', 'videos', 'courses', 'books', 'library', 'summary', 'prompts', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes', 'vocab', 'grammar', 'listening', 'shadowing', 'podcasts', 'speaking', 'writing', 'formats', 'quiz', 'playlists'].indexOf(tab) !== -1 ? tab : 'roadmap';
     /* لينكات قديمة: #/f/<id>/library بقت بتفتح تاب الكتب */
     if (tab === 'library') tab = 'books';
     const p = fieldProgress(f);
@@ -3435,16 +3460,15 @@ body.sx-focus-on{overflow:hidden}
     const _tabEntries = {
       roadmap: { id: 'roadmap', label: 'المسار', ico: tabIco('roadmap'), n: steps.length, show: steps.length > 0 },
       extensions: { id: 'extensions', label: 'إضافات VS Code', ico: '<span class="ico">&lt;/&gt;</span>', n: (f.vscodeExtensions && f.vscodeExtensions.groups || []).reduce((sum, group) => sum + group.items.length, 0), show: f.id === 'programming' && !!f.vscodeExtensions },
-      vocab: { id: 'vocab', label: 'كلمات وجمل', ico: tabIco('vocab'), n: (_lang && _lang.vocab) ? _lang.vocab.sets.length + _lang.vocab.phrases.length : 0, show: !!(_lang && _lang.vocab) },
-      sentences: { id: 'sentences', label: 'جمل', ico: tabIco('sentences'), n: (_lang && _lang.sentences) ? _sum(_lang.sentences.sections) : 0, show: !!(_lang && _lang.sentences) },
-      grammar: { id: 'grammar', label: 'جرامر', ico: tabIco('grammar'), n: (_lang && _lang.grammar) ? _lang.grammar.topics.length : 0, show: !!(_lang && _lang.grammar) },
-      listening: { id: 'listening', label: 'استماع', ico: tabIco('listening'), n: (_lang && _lang.listening) ? _sum(_lang.listening.levels) : 0, show: !!(_lang && _lang.listening) },
-      shadowing: { id: 'shadowing', label: 'شادوينج', ico: tabIco('shadowing'), n: (_lang && _lang.shadowing) ? _lang.shadowing.clips.length + _lang.shadowing.scripts.length : 0, show: !!(_lang && _lang.shadowing) },
-      podcasts: { id: 'podcasts', label: 'بودكاست', ico: tabIco('podcasts'), n: (_lang && _lang.podcasts) ? _lang.podcasts.items.length : 0, show: !!(_lang && _lang.podcasts) },
-      speaking: { id: 'speaking', label: 'محادثة', ico: tabIco('speaking'), n: (_lang && _lang.speaking) ? _sum(_lang.speaking.prompts) : 0, show: !!(_lang && _lang.speaking) },
-      writing: { id: 'writing', label: 'كتابة', ico: tabIco('writing'), n: (_lang && _lang.writing) ? _lang.writing.types.length : 0, show: !!(_lang && _lang.writing) },
-      formats: { id: 'formats', label: 'صيغ', ico: tabIco('formats'), n: (_lang && _lang.formats) ? _lang.formats.items.length : 0, show: !!(_lang && _lang.formats) },
-      quiz: { id: 'quiz', label: 'اختار الغلط', ico: tabIco('quiz'), n: (_lang && _lang.quiz) ? _lang.quiz.items.length : 0, show: !!(_lang && _lang.quiz) },
+      vocab: { id: 'vocab', label: 'كلمات وجمل', ico: tabIco('vocab'), n: _lang ? _lang.vocab.sets.length + _lang.vocab.phrases.length : 0, show: !!(_lang && _lang.vocab) },
+      grammar: { id: 'grammar', label: 'جرامر', ico: tabIco('grammar'), n: _lang ? _lang.grammar.topics.length : 0, show: !!(_lang && _lang.grammar) },
+      listening: { id: 'listening', label: 'استماع', ico: tabIco('listening'), n: _lang ? _sum(_lang.listening.levels) : 0, show: !!(_lang && _lang.listening) },
+      shadowing: { id: 'shadowing', label: 'شادوينج', ico: tabIco('shadowing'), n: _lang ? _lang.shadowing.clips.length + _lang.shadowing.scripts.length : 0, show: !!(_lang && _lang.shadowing) },
+      podcasts: { id: 'podcasts', label: 'بودكاست', ico: tabIco('podcasts'), n: _lang ? _lang.podcasts.items.length : 0, show: !!(_lang && _lang.podcasts) },
+      speaking: { id: 'speaking', label: 'محادثة', ico: tabIco('speaking'), n: _lang ? _sum(_lang.speaking.prompts) : 0, show: !!(_lang && _lang.speaking) },
+      writing: { id: 'writing', label: 'كتابة', ico: tabIco('writing'), n: _lang ? _lang.writing.types.length : 0, show: !!(_lang && _lang.writing) },
+      formats: { id: 'formats', label: 'صيغ', ico: tabIco('formats'), n: _lang ? _lang.formats.items.length : 0, show: !!(_lang && _lang.formats) },
+      quiz: { id: 'quiz', label: 'اختار الغلط', ico: tabIco('quiz'), n: _lang && _lang.quiz ? _lang.quiz.items.length : 0, show: !!(_lang && _lang.quiz) },
       videos: { id: 'videos', label: 'فيديوهات', ico: tabIco('videos'), n: _vids.length, show: _vids.length > 0 },
       playlists: { id: 'playlists', label: 'بلايليست', ico: tabIco('playlists'), n: (window.VHPlaylists ? window.VHPlaylists.count(f.id) : 0), show: !!(window.VHPlaylists && window.VHPlaylists.count(f.id) > 0) },
       courses: { id: 'courses', label: 'كورسات', ico: tabIco('courses'), n: (f.courses || []).length, show: (f.courses || []).length > 0 },
@@ -3457,11 +3481,11 @@ body.sx-focus-on{overflow:hidden}
       notes: { id: 'notes', label: 'ملاحظات', ico: tabIco('notes'), n: _nTips, show: _nTips > 0 || _ownNote },
       creators: { id: 'creators', label: 'صنّاع المحتوى', ico: tabIco('creators'), n: (f.creators || []).length, show: (f.creators || []).length > 0 },
       news: { id: 'news', label: 'أخبار وثغرات', ico: tabIco('news'), n: 0, show: f.id === 'cyber' },
-      opportunities: { id: 'opportunities', label: 'فرص', ico: tabIco('opportunities'), n: (_lang && _lang.opportunities) ? _lang.opportunities.items.length : 0, show: f.id === 'cyber' || !!(_lang && _lang.opportunities) }
+      opportunities: { id: 'opportunities', label: 'فرص', ico: tabIco('opportunities'), n: _lang && _lang.opportunities ? _lang.opportunities.items.length : 0, show: f.id === 'cyber' || !!(_lang && _lang.opportunities) }
     };
     /* ترتيب تابات اللغة زي ما عمرو طلبه بالحرف: المسار · كلمات وجمل · جرامر · استماع · شادوينج · بودكاست · محادثة · كتابة · صيغ · ملاحظات · كورسات · كتب · فرص، وبعدها أي تاب تاني فيه محتوى */
     const _tabOrder = _lang
-      ? ['roadmap', 'vocab', 'sentences', 'grammar', 'listening', 'shadowing', 'podcasts', 'speaking', 'writing', 'formats', 'quiz', 'notes', 'courses', 'books', 'opportunities', 'videos', 'playlists', 'creators', 'summary', 'prompts', 'tools', 'templates', 'files', 'extensions', 'news']
+      ? ['roadmap', 'vocab', 'grammar', 'listening', 'shadowing', 'podcasts', 'speaking', 'writing', 'formats', 'quiz', 'notes', 'courses', 'books', 'opportunities', 'videos', 'playlists', 'creators', 'summary', 'prompts', 'tools', 'templates', 'files', 'extensions', 'news']
       : ['roadmap', 'extensions', 'videos', 'playlists', 'courses', 'books', 'summary', 'prompts', 'tools', 'templates', 'files', 'notes', 'creators', 'news', 'opportunities'];
     const tabList = _tabOrder.map(function (id) { return _tabEntries[id]; }).filter(function (t) { return t && t.show; });
     const visibleTabs = tabList.filter(t => t.show);
@@ -3660,7 +3684,6 @@ body.sx-focus-on{overflow:hidden}
     else if (tab === 'news') renderNews(body, f);
     else if (tab === 'opportunities') { if (_lang) renderLangOpportunities(body, f); else renderOpportunities(body, f); }
     else if (tab === 'vocab') renderLangVocab(body, f);
-    else if (tab === 'sentences') renderLangSentences(body, f);
     else if (tab === 'grammar') renderLangGrammar(body, f);
     else if (tab === 'listening') renderLangListening(body, f);
     else if (tab === 'shadowing') renderLangShadowing(body, f);
@@ -3897,7 +3920,6 @@ body.sx-focus-on{overflow:hidden}
       </div>
       <section class="phase" id="stage-${idx}">
         ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
-        ${(window.VOLTHUB_PHYS && window.VOLTHUB_PHYS.slotHTML) ? window.VOLTHUB_PHYS.slotHTML(f, idx) : ''}
         <div class="ph-skill-line" data-phskills="${f.id}:${idx}" hidden></div>
         ${phase.project ? `<div class="week-proj"><span class="wp-label">مشروع الأسبوع</span><b>${esc(phase.project.t)}</b><span class="wp-desc">${esc(phase.project.d)}</span></div>` : ''}
         ${phase.steps.map((s, si) => stepHTML(f, s, si + 1)).join('')}
@@ -4566,7 +4588,7 @@ body.sx-focus-on{overflow:hidden}
     flowchart: 'code', jsontree: 'code', erd: 'code', codeimg: 'other',
     datetime: 'time',
     refranges: 'refs',
-    flashcards: 'study', quiz: 'study', sites: 'study', anatomy: 'refs',
+    flashcards: 'study', quiz: 'study', sites: 'study',
     dl: 'other'
   };
   const K_TOOLCAT = 'volthub.tools.cat.v1';
@@ -4875,172 +4897,6 @@ body.sx-focus-on{overflow:hidden}
         '<a class="vhl-tool" href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer">Anki — كروت المراجعة ←</a>' +
         '<a class="vhl-tool" href="https://youglish.com/" target="_blank" rel="noopener noreferrer">YouGlish — نطق الكلمة في جمل حقيقية ←</a>' +
       '</div>';
-  }
-
-  /* ---------- تاب جمل (جدول ٣ أعمدة بأقسام) ---------- */
-  function ensureSentencesCSS() {
-    if (document.getElementById('langSentencesCSS')) return;
-    const st = document.createElement('style');
-    st.id = 'langSentencesCSS';
-    st.textContent = [
-      '.vhs-note{font-size:.88rem;line-height:1.95;color:var(--muted);margin:0 0 14px;max-width:920px;text-align:start}',
-      '.vhs-stage{font-size:.8rem;line-height:1.8;color:var(--muted-2);margin:0 0 16px;padding:9px 12px;border-radius:11px;border:1px dashed var(--line);background:rgba(255,255,255,.02)}',
-      '.vhs-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:7px 14px;margin:0 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}',
-      '.vhs-lg{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);line-height:1.6}',
-      '.vhs-lg b{flex:0 0 auto;min-width:38px;text-align:center;padding:2px 6px;border-radius:7px;background:rgba(0,212,232,.12);border:1px solid rgba(0,212,232,.28);color:#9fe9f4;font:800 .74rem var(--font-mono)}',
-      '.vhs-bar{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin:0 0 16px}',
-      '.vhs-jump{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}',
-      '.vhs-jump button{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:600 .78rem var(--font-sans,inherit);cursor:pointer;white-space:nowrap}',
-      '.vhs-jump button:hover{border-color:var(--accent);color:var(--accent)}',
-      '.vhs-jump .n{font:800 .66rem var(--font-mono);color:var(--muted-2)}',
-      '.vhs-search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;background:rgba(0,0,0,.25);padding:7px 11px;min-width:min(270px,100%)}',
-      '.vhs-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:600 .84rem var(--font-sans,inherit)}',
-      '.vhs-search input::placeholder{color:var(--muted-2);font-weight:600}',
-      '.vhs-shown{font:700 .72rem var(--font-mono);color:var(--muted-2);white-space:nowrap}',
-      '.vhs-sec{margin:0 0 26px;scroll-margin-top:96px}',
-      '.vhs-head{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(30,41,89,.95),rgba(76,29,149,.82));border:1px solid rgba(255,255,255,.10);margin:0 0 8px}',
-      '.vhs-badge{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.15);color:#fff;font:900 .9rem var(--font-mono);direction:ltr}',
-      '.vhs-htxt{flex:1;min-width:0}',
-      '.vhs-htxt h2{margin:0;font-size:.98rem;font-weight:800;color:#fff;line-height:1.5}',
-      '.vhs-de-t{display:block;margin-top:2px;font:600 .72rem var(--font-mono);color:#c7b8ff;direction:ltr;text-align:left}',
-      '.vhs-count{flex:0 0 auto;font:700 .7rem var(--font-mono);color:#dfe3ff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);border-radius:7px;padding:3px 8px;white-space:nowrap}',
-      '.vhs-secnote{margin:0 0 8px;font-size:.79rem;line-height:1.85;color:var(--muted-2)}',
-      '.vhs-tblwrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}',
-      '.vhs-table{width:100%;border-collapse:collapse;table-layout:fixed}',
-      '.vhs-table thead th{font:800 .74rem var(--font-sans,inherit);color:#dfe3ff;background:rgba(255,255,255,.06);padding:9px 10px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}',
-      '.vhs-table thead th.vhs-de{color:#fff;direction:ltr;text-align:left}',
-      '.vhs-table thead th.vhs-pr{color:#9fe9f4}',
-      '.vhs-table thead th.vhs-ar{color:#ffd08a}',
-      '.vhs-table th.vhs-n,.vhs-table td.vhs-n{width:46px;text-align:center}',
-      '.vhs-table th.vhs-de,.vhs-table td.vhs-de{width:33%}',
-      '.vhs-table th.vhs-pr,.vhs-table td.vhs-pr{width:25%}',
-      '.vhs-table td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.055);font-size:.84rem;line-height:1.75;vertical-align:middle;overflow-wrap:anywhere}',
-      '.vhs-table tbody tr:last-child td{border-bottom:0}',
-      '.vhs-table tbody tr:hover td{background:rgba(0,212,232,.055)}',
-      '.vhs-table td.vhs-n{font:800 .74rem var(--font-mono);color:var(--muted-2);direction:ltr}',
-      '.vhs-table td.vhs-de{direction:ltr;text-align:left;font-weight:700;color:#fff;font-size:.86rem}',
-      '.vhs-table td.vhs-pr{color:#9fe9f4;font-size:.8rem}',
-      '.vhs-table td.vhs-ar{color:var(--text);font-size:.82rem}',
-      '.vhs-hide{display:none!important}',
-      '.vhs-none{padding:14px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted-2);font-size:.84rem}',
-      '@media(max-width:640px){',
-      '.vhs-tblwrap{border:0;background:transparent;overflow:visible}',
-      '.vhs-table,.vhs-table tbody{display:block}',
-      '.vhs-table thead{display:none}',
-      '.vhs-table tr{display:grid;grid-template-columns:32px 1fr;gap:2px 10px;padding:9px 11px;margin:0 0 7px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}',
-      '.vhs-table td{border:0;padding:0;width:auto!important}',
-      '.vhs-table td.vhs-n{grid-row:1/span 3;grid-column:1;align-self:start;width:34px;height:24px;border-radius:7px;background:rgba(0,212,232,.12);border:1px solid rgba(0,212,232,.28);color:#9fe9f4;display:grid;place-items:center}',
-      '.vhs-table td{line-height:1.6}',
-      '.vhs-table td.vhs-de{grid-column:2;grid-row:1}',
-      '.vhs-table td.vhs-pr{grid-column:2;grid-row:2}',
-      '.vhs-table td.vhs-ar{grid-column:2;grid-row:3}',
-      '.vhs-table tbody tr:hover td{background:transparent}',
-      '.vhs-head{padding:10px 12px;gap:9px}',
-      '.vhs-htxt h2{font-size:.9rem}',
-      '.vhs-legend{padding:10px 12px}',
-      '.vhs-bar{flex-direction:column;align-items:stretch;gap:8px}',
-      '.vhs-jump{width:100%}',
-      '.vhs-search{min-width:0;width:100%}',
-      '}'
-    ].join('');
-    document.head.appendChild(st);
-  }
-
-  /* تطبيع بسيط للبحث: نشيل التشكيل والتطويل ونوحّد الألف والياء والتاء المربوطة */
-  function vhsNorm(s) {
-    return String(s == null ? '' : s).toLowerCase()
-      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
-      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
-      .replace(/\u0649/g, '\u064A')
-      .replace(/\u0626/g, '\u064A')
-      .replace(/\u0624/g, '\u0648')
-      .replace(/\u0629/g, '\u0647')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  function renderLangSentences(root, f) {
-    const L = langOf(f);
-    if (!L || !L.sentences) { root.innerHTML = '<div class="empty">مفيش محتوى لسه.</div>'; return; }
-    ensureSentencesCSS();
-    const S = L.sentences;
-    const secs = S.sections || [];
-    let n = 0;
-    const secHTML = secs.map(function (sec, si) {
-      const rows = (sec.items || []).map(function (it) {
-        n += 1;
-        return '<tr class="vhs-row" data-q="' + esc(vhsNorm(it[0] + ' ' + it[1] + ' ' + it[2])) + '">' +
-          '<td class="vhs-n">' + n + '</td>' +
-          '<td class="vhs-de" dir="ltr" lang="de">' + esc(it[0]) + '</td>' +
-          '<td class="vhs-pr">' + esc(it[1]) + '</td>' +
-          '<td class="vhs-ar">' + esc(it[2]) + '</td>' +
-        '</tr>';
-      }).join('');
-      return '<section class="vhs-sec" id="' + esc('vhs-sec-' + (sec.id || si)) + '" data-sec="' + si + '">' +
-        '<div class="vhs-head">' +
-          '<span class="vhs-badge">' + (si + 1) + '</span>' +
-          '<div class="vhs-htxt"><h2>' + esc(sec.title) + '</h2>' +
-            (sec.de ? '<span class="vhs-de-t">' + esc(sec.de) + '</span>' : '') +
-          '</div>' +
-          '<span class="vhs-count">' + (sec.items || []).length + ' جملة</span>' +
-        '</div>' +
-        (sec.note ? '<p class="vhs-secnote">' + esc(sec.note) + '</p>' : '') +
-        '<div class="vhs-tblwrap"><table class="vhs-table"><thead><tr>' +
-          '<th class="vhs-n">#</th><th class="vhs-de">الجملة الألمانية</th><th class="vhs-pr">النطق بالعربي</th><th class="vhs-ar">الترجمة</th>' +
-        '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      '</section>';
-    }).join('');
-    const total = n;
-    const jump = secs.map(function (sec, si) {
-      return '<button type="button" data-jump="' + si + '"><span class="n">' + (si + 1) + '</span>' + esc(sec.title) + '</button>';
-    }).join('');
-    const legend = (S.pron || []).map(function (p) {
-      return '<span class="vhs-lg"><b>' + esc(p[0]) + '</b>' + esc(p[1]) + '</span>';
-    }).join('');
-    root.innerHTML =
-      '<p class="vhs-note">' + esc(S.note || '') + '</p>' +
-      (L.meta && L.meta.stageNote ? '<p class="vhs-stage">' + esc(L.meta.stageNote) + '</p>' : '') +
-      (legend ? '<div class="vhs-legend">' + legend + '</div>' : '') +
-      '<div class="vhs-bar">' +
-        '<div class="vhs-jump">' + jump + '</div>' +
-        '<label class="vhs-search"><input type="search" id="vhsSearch" placeholder="دوّر على جملة أو كلمة…" aria-label="بحث في الجمل" autocomplete="off"><span class="vhs-shown" id="vhsShown">' + total + ' جملة</span></label>' +
-      '</div>' +
-      '<div id="vhsBody">' + secHTML + '</div>' +
-      '<p class="vhs-none vhs-hide" id="vhsNone">مفيش جملة فيها الكلمة دي. جرّب كلمة أقصر.</p>';
-
-    /* البحث: بيفلتر الصفوف ويخفي القسم اللي فضل فاضي */
-    const inp = root.querySelector('#vhsSearch');
-    const shownEl = root.querySelector('#vhsShown');
-    const noneEl = root.querySelector('#vhsNone');
-    const rows = Array.prototype.slice.call(root.querySelectorAll('.vhs-row'));
-    const sections = Array.prototype.slice.call(root.querySelectorAll('.vhs-sec'));
-    function applyFilter() {
-      const q = vhsNorm(inp.value);
-      let shown = 0;
-      rows.forEach(function (r) {
-        const ok = !q || (r.getAttribute('data-q') || '').indexOf(q) !== -1;
-        r.classList.toggle('vhs-hide', !ok);
-        if (ok) shown += 1;
-      });
-      sections.forEach(function (s) {
-        const any = s.querySelectorAll('.vhs-row:not(.vhs-hide)').length;
-        s.classList.toggle('vhs-hide', !any);
-      });
-      shownEl.textContent = q ? (shown + ' من ' + total) : (total + ' جملة');
-      noneEl.classList.toggle('vhs-hide', shown > 0);
-    }
-    if (inp) inp.addEventListener('input', applyFilter);
-
-    /* الزراير اللي فوق بتعمل سكرول للقسم (مش لينكات # عشان مسار الموقع) */
-    root.querySelectorAll('[data-jump]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        const i = Number(b.getAttribute('data-jump'));
-        const el = root.querySelector('.vhs-sec[data-sec="' + i + '"]');
-        if (!el) return;
-        if (inp && inp.value) { inp.value = ''; applyFilter(); }
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
   }
 
   /* ---------- تاب الجرامر ---------- */
@@ -6943,8 +6799,10 @@ body.sx-focus-on{overflow:hidden}
   /* ---------- بحث محلي في محتوى المنصة (للمساعد) ---------- */
   let aiIndex = null, aiRetrieved = [];
   function aiNorm(t) {
-    /* نفس تطبيع البحث الموحّد بتاع الموقع */
-    return VHNorm.norm(t);
+    return String(t || '')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .toLowerCase();
   }
   function aiTokens(t) {
     return aiNorm(t).split(/[^0-9a-z\u0600-\u06FF]+/)
@@ -10107,8 +9965,8 @@ body.sx-focus-on{overflow:hidden}
   const QR_GROUPS = [
     { id: 'win', title: 'ويندوز', sub: 'اختصارات النظام الأساسية، وتقييم أداء ويندوز',
       ids: ['windows-shortcuts', 'win-winsat'] },
-    { id: 'office', title: 'أوفيس', sub: '٢٠ اختصار Excel: التحرير والتنقل والتحديد والتنسيق',
-      ids: ['excel-keys'] },
+    { id: 'office', title: 'أوفيس', sub: 'اختصارات Excel: التحرير والتنقل والتحديد والتنسيق',
+      ids: ['excel-edit', 'excel-move', 'excel-select', 'excel-format'] },
     { id: 'bios', title: 'أوامر وBIOS', sub: 'أوامر Run، ومفاتيح Boot Menu و BIOS/UEFI، وبيانات الموبايل',
       ids: ['run-commands', 'boot-bios-keys', 'phone-ids'] },
     { id: 'shell', title: 'طرفية', sub: 'المهمة الواحدة بأمر CMD وPowerShell ولينكس', ids: ['shell-commands'] },
@@ -10117,7 +9975,7 @@ body.sx-focus-on{overflow:hidden}
             'dialects-from-where', 'dialects-who'] }
   ];
   const QR_WIDE_MIN = 20; /* الكروت اللي عندها ٢٠ صف أو أكتر بتاخد عرض كامل لوحدها */
-  const QR_INTRO = 'جداول مرجعية تفتحها وقت الحاجة، خمس مجموعات: اختصارات ويندوز وتقييم أداء الجهاز، و٢٠ اختصار Excel، وأوامر Run ومفاتيح Boot Menu و BIOS/UEFI وبيانات الموبايل (IMEI وMAC)، وأوامر الطرفية CMD وPowerShell ولينكس، والكلمة الواحدة بكل لهجة عربية جنب بعضها. نص حقيقي — ابحث فيه، وانسخ منه.';
+  const QR_INTRO = 'جداول مرجعية تفتحها وقت الحاجة: اختصارات ويندوز، واختصارات Excel، وأوامر Run، ومفاتيح Boot Menu و BIOS/UEFI لكل براند، وبيانات الموبايل (IMEI وMAC والشهادات)، وكلمات اللهجات العربية جنب بعضها. نص حقيقي — ابحث فيه، وانسخ منه.';
 
   function qrGroups(refs) {
     const byId = {};
@@ -10382,7 +10240,7 @@ body.sx-focus-on{overflow:hidden}
             '<button class="qr-chip qr-all" type="button" data-all="close">اقفل الكل</button>' +
           '</span>' +
         '</div>' +
-        '<p class="qr-hint">دوس على أي كارت يتفتح على صفوفه — أو اكتب في البحث فوق، وهو بيفتح لوحده الكروت اللي فيها نتيجة.</p>' +
+        '<p class="qr-hint">طريقة الشغل: كل مجموعة ليها عنوانها، وكل كارت <b>بيتقفل ويتفتح</b> — افتح اللي محتاجه بس. الكروت جوه كل مجموعة في <b>شبكة عمودين</b> على الديسكتوب، والجداول الطويلة (<b>٢٠ صف أو أكتر</b>) بتاخد عرض كامل لوحدها. البحث فوق <b>ثابت</b> وبيفتح الكروت اللي فيها نتيجة.</p>' +
       '</section>' +
       '<div class="qr-sticky">' +
         '<div class="qr-searchwrap">' +
@@ -10416,7 +10274,6 @@ body.sx-focus-on{overflow:hidden}
 
     const setOpen = (c, v) => { c.open = v; saved.set(c, v); };
     const groupCards = (id) => Array.prototype.slice.call(wrap.querySelectorAll('#qr-g-' + id + ' .qr-card'));
-    const allRows = Array.prototype.slice.call(wrap.querySelectorAll('.qr-card tbody tr'));
 
     const syncToggles = () => {
       gtoggles.forEach(b => {
@@ -10427,32 +10284,30 @@ body.sx-focus-on{overflow:hidden}
     };
 
     const filter = () => {
-      const q = (inp.value || '').trim();
-      xb.classList.toggle('on', !!q);
-      /* تطبيع واحد لكل الموقع + احتياطي ق↔ك + رجوع للبحث بالحرف */
-      const hitSet = q ? new Set(VHNorm.filter(allRows, q, (tr) => tr.dataset.q || '').items) : null;
+      const v = (inp.value || '').trim().toLowerCase();
+      xb.classList.toggle('on', !!v);
       let shown = 0;
       cards.forEach(c => {
         let hits = 0;
         c.querySelectorAll('tbody tr').forEach(tr => {
-          const hit = !q || hitSet.has(tr);
+          const hit = !v || (tr.dataset.q || '').indexOf(v) >= 0;
           tr.classList.toggle('hide', !hit);
           if (hit) hits += 1;
         });
         shown += hits;
         const em = c.querySelector('.qr-nores');
         if (em) em.hidden = hits !== 0;
-        c.style.display = (q && hits === 0) ? 'none' : '';
-        c.open = q ? hits > 0 : saved.get(c);
+        c.style.display = (v && hits === 0) ? 'none' : '';
+        c.open = v ? hits > 0 : saved.get(c);
       });
       grps.forEach(g => {
         const visible = Array.prototype.slice.call(g.querySelectorAll('.qr-card')).some(c => c.style.display !== 'none');
         g.classList.toggle('grphide', !visible);
       });
-      cnt.textContent = q ? (shown + ' نتيجة') : (total + ' صف');
+      cnt.textContent = v ? (shown + ' نتيجة') : (total + ' صف');
       if (nores) {
-        if (q && shown === 0) {
-          nores.innerHTML = 'مفيش صف مطابق لـ «<b>' + esc(q) + '</b>». جرّب كلمة تانية زي Ctrl أو F12 أو Dell أو IMEI.';
+        if (v && shown === 0) {
+          nores.innerHTML = 'مفيش صف مطابق لـ «<b>' + esc(v) + '</b>». جرّب كلمة تانية زي Ctrl أو F12 أو Dell أو IMEI.';
           nores.hidden = false;
         } else {
           nores.hidden = true;
@@ -11310,9 +11165,6 @@ body.sx-focus-on{overflow:hidden}
       window.VHL_DL.render(app);
     } else if (parts[0] === 'games' && window.VHL_GAMES) {
       window.VHL_GAMES.render(app);
-    } else if (parts[0] === 'anatomy') {
-      /* #/anatomy = صفحة التشريح التفاعلي المستقلة (pages/anatomy) */
-      location.replace('/pages/anatomy'); return;
     } else if (parts[0] === 'phonics') {
       /* #/phonics = صفحة الفونكس المستقلة (pages/phonics) */
       location.replace('/pages/phonics'); return;
@@ -12321,10 +12173,11 @@ body.sx-focus-on{overflow:hidden}
       if (err) { app.innerHTML = skErrorHTML(err.message); const b = document.getElementById('vkRetry'); if (b) b.addEventListener('click', function () { vkRetry(); renderSkillIndex(); }); return; }
       const all = (SK.data.skills || []).slice().sort(function (a, b) { return (b.fields_count || 0) - (a.fields_count || 0) || a.name.localeCompare(b.name); });
       const paint = function () {
-        const q = String(input.value || '').trim();
-        const hit = !q ? all : VHNorm.filter(all, q, function (s) {
-          return [s.name, s.name_en, s.ar].concat(s.aliases || []).join(' ');
-        }).items;
+        const q = String(input.value || '').trim().toLowerCase();
+        const hit = !q ? all : all.filter(function (s) {
+          const hay = [s.name, s.name_en, s.ar].concat(s.aliases || []).join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
         countEl.textContent = q
           ? skNum(hit.length) + ' نتيجة من ' + skNum(all.length) + ' مهارة'
           : skNum(all.length) + ' مهارة في ' + skNum((SK.data.stats && SK.data.stats.fields_with_skills) || 0) + ' مجال';
