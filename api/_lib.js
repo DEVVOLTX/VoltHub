@@ -255,10 +255,13 @@ async function issueCertificate(fields) {
   };
   let withExtra = !!(extra.field_id || extra.stage_index);
   const snap = (fields.record && typeof fields.record === 'object') ? fields.record : null;
-  const rec = snap ? {
-    study_seconds: intIn(snap.study_seconds, 0, 60 * 60 * 24 * 365 * 5, 0),
-    exam_results: Array.isArray(snap.exams) ? snap.exams.slice(0, MAX_EXAMS) : [],
-    holder_email: fields.holder_email ? String(fields.holder_email).toLowerCase().slice(0, 160) : null,
+  /* الإيميل لوحده كفاية إننا نكتب أعمدة السجل: الشهادة اللي مربوطة بحساب
+     لازم يبقى فيها holder_email حتى لو مفيش لقطة تقدّم معاها. */
+  const wantEmail = !!fields.holder_email;
+  const rec = (snap || wantEmail) ? {
+    study_seconds: snap ? intIn(snap.study_seconds, 0, 60 * 60 * 24 * 365 * 5, 0) : 0,
+    exam_results: (snap && Array.isArray(snap.exams)) ? snap.exams.slice(0, MAX_EXAMS) : [],
+    holder_email: wantEmail ? String(fields.holder_email).toLowerCase().slice(0, 160) : null,
     status: 'active',
     projects: []
   } : null;

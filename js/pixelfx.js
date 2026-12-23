@@ -1574,12 +1574,12 @@
     var cards = [];
     var cardTimer = 0;
     function buildCards() {
-      var q = st.q.trim().toLowerCase();
-      var list = EFFECTS.filter(function (e) {
-        if (st.group !== 'all' && e.g !== st.group) return false;
-        if (!q) return true;
-        return (e.n + ' ' + e.en + ' ' + e.id + ' ' + groupName(e.g)).toLowerCase().indexOf(q) !== -1;
-      });
+      var qRaw = String(st.q || '').trim();
+      var pool = EFFECTS.filter(function (e) { return st.group === 'all' || e.g === st.group; });
+      /* تطبيع موحّد + احتياطي ق↔ك + رجوع للحرف (js/search-norm.js) */
+      var list = qRaw ? VHNorm.filter(pool, qRaw, function (e) {
+        return e.n + ' ' + e.en + ' ' + e.id + ' ' + groupName(e.g);
+      }).items : pool;
       cards = [];
       gridEl.innerHTML = '';
       if (!list.length) {

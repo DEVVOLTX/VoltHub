@@ -211,15 +211,24 @@
   function apply() {
     var grid = $('#grid'), empty = $('#empty');
     if (!grid) return;
-    var q = state.q.trim().toLowerCase();
+    var qRaw = String(state.q || '').trim();
     var shownGroups = 0, shownWords = 0;
+    /* تطبيع موحّد + احتياطي ق↔ك + رجوع للحرف (js/search-norm.js) */
+    var hitSet = null;
+    if (qRaw) {
+      hitSet = new Set(VHNorm.filter(
+        Array.prototype.slice.call(grid.querySelectorAll('.item, .pair, .fam')),
+        qRaw,
+        function (row) { return row.textContent; }
+      ).items);
+    }
 
     Array.prototype.forEach.call(grid.children, function (card) {
       var gid = card.getAttribute('data-id');
       var inGroup = state.g === 'all' || state.g === gid;
       var hits = 0;
       Array.prototype.forEach.call(card.querySelectorAll('.item, .pair, .fam'), function (row) {
-        var hit = inGroup && (!q || row.textContent.toLowerCase().indexOf(q) !== -1);
+        var hit = inGroup && (!qRaw || hitSet.has(row));
         row.style.display = hit ? '' : 'none';
         if (hit) hits++;
       });
@@ -232,7 +241,7 @@
     });
 
     if (empty) empty.style.display = shownGroups ? 'none' : 'block';
-    updateCount(shownGroups, shownWords, !!(q || state.g !== 'all'));
+    updateCount(shownGroups, shownWords, !!(qRaw || state.g !== 'all'));
   }
 
   /* ---------- قسم ٤: النطق ---------- */

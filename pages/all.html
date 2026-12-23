@@ -157,6 +157,7 @@
   </div>
 </div>
 
+<script src="../js/search-norm.js"></script>
 <script src="../js/tools-meta.js"></script>
 <script src="../js/icons.js"></script>
 <script src="../js/icons-holo.js"></script>
@@ -199,18 +200,8 @@
     'cv': 'سيرة ذاتية وظيفة'
   };
 
-  function norm(s) {
-    return String(s || '')
-      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
-      .replace(/[أإآٱ]/g, 'ا')
-      .replace(/ى/g, 'ي')
-      .replace(/ة/g, 'ه')
-      .replace(/[ؤئ]/g, 'ء')
-      .replace(/[^\w\u0600-\u06FF ]+/g, ' ')
-      .toLowerCase()
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
+  /* التطبيع الموحّد بتاع الموقع كله (js/search-norm.js) */
+  var norm = window.VHNorm.norm;
 
   var ALL = Object.keys(META).map(function (id) {
     var m = META[id] || {};
@@ -315,11 +306,34 @@
   }
 
   function render() {
-    var q = norm(state.q);
+    var raw = String(state.q || '').trim();
+    var q = norm(raw);
+    var hitIds = null;
+    if (raw) {
+      /* البحث الموحّد: تطبيع ← احتياطي ق↔ك ← رجوع للحرف */
+      /* نفس قاعدة البحث القديمة: الوصف بيتفحص لو الاستعلام ٣ حروف أو أكتر */
+      var hayFn = q.length > 2
+        ? function (t) { return t.t + ' ' + t.d; }
+        : function (t) { return t.t; };
+      var res = VHNorm.filter(ALL, raw, hayFn);
+      hitIds = {};
+      res.items.forEach(function (t) { hitIds[t.id] = 1; });
+      /* كلمات البحث الإضافية (بي دي اف ← pdf…) — نفس سلوك البحث القديم: أول كلمة بس */
+      var syn = SYN[q];
+      if (syn) {
+        var synFirst = norm(syn).split(' ')[0];
+        if (synFirst) {
+          ALL.forEach(function (t) {
+            if (hitIds[t.id]) return;
+            if ((t.nt + ' ' + t.nd).indexOf(synFirst) !== -1) hitIds[t.id] = 1;
+          });
+        }
+      }
+    }
     var html = '', shown = 0;
     CATS.forEach(function (c) {
       if (state.cat !== 'all' && state.cat !== c.id) return;
-      var items = ALL.filter(function (t) { return t.c === c.id && matches(t, q); });
+      var items = ALL.filter(function (t) { return t.c === c.id && (!hitIds || hitIds[t.id]); });
       if (!items.length) return;
       shown += items.length;
       html += '<section class="cat"><div class="cat-head"><h2>' + c.label + '</h2><span>' + ar(items.length) + ' أداة</span></div><div class="grid">' +

@@ -115,16 +115,24 @@
   });
 
   function filter(q) {
-    q = (q || '').trim().toLowerCase();
+    var qRaw = String(q || '').trim();
     var grid = $('#grid'), empty = $('#empty'), shown = 0;
+    /* تطبيع موحّد + احتياطي ق↔ك + رجوع للحرف (js/search-norm.js) */
+    var hitIds = null;
+    if (qRaw) {
+      hitIds = {};
+      VHNorm.filter(Array.prototype.slice.call(grid.children), qRaw, function (card) {
+        return HAY[card.getAttribute('data-id')] || '';
+      }).items.forEach(function (card) { hitIds[card.getAttribute('data-id')] = 1; });
+    }
     Array.prototype.forEach.call(grid.children, function (card) {
-      var hit = !q || (HAY[card.getAttribute('data-id')] || '').indexOf(q) !== -1;
+      var hit = !qRaw || hitIds[card.getAttribute('data-id')];
       card.style.display = hit ? '' : 'none';
       if (hit) shown++;
     });
     if (empty) empty.style.display = shown ? 'none' : 'block';
     var cnt = $('#count');
-    if (cnt) cnt.innerHTML = q ? 'نتيجة <b>' + toAr(shown) + '</b>' : '<b>' + toAr(SCALES.length) + '</b> سلم';
+    if (cnt) cnt.innerHTML = qRaw ? 'نتيجة <b>' + toAr(shown) + '</b>' : '<b>' + toAr(SCALES.length) + '</b> سلم';
   }
 
   /* ---------- قسم ٤: النطق ---------- */

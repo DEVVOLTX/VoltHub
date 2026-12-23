@@ -442,11 +442,12 @@ var PV = {
       return c ? c.name : '';
     }
     function current() {
-      var term = (state.q || '').trim().toLowerCase();
+      var term = String(state.q || '').trim();
       if (term) {
-        return D.items.filter(function (it) {
-          return (it.t + ' ' + it.d + ' ' + it.catName + ' ' + it.skinName + ' ' + it.promptAr + ' ' + it.promptEn).toLowerCase().indexOf(term) > -1;
-        });
+        /* تطبيع موحّد + احتياطي ق↔ك + رجوع للحرف (js/search-norm.js) */
+        return VHNorm.filter(D.items, term, function (it) {
+          return it.t + ' ' + it.d + ' ' + it.catName + ' ' + it.skinName + ' ' + it.promptAr + ' ' + it.promptEn;
+        }).items;
       }
       return D.items.filter(function (it) {
         if (state.cat) return it.cat === state.cat;

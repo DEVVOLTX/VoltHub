@@ -5,6 +5,7 @@
    c = القسم · k = ملف الكود اللي فيه الأداة · l:1 = قايمة لينكات
    ============================================================ */
 window.VOLTHUB_TOOLS_META = {
+  anatomy: {t:'التشريح التفاعلي', i:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="4.6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.4v6.2M12 13.6l-3.6 6.2M12 13.6l3.6 6.2M7.6 10.4h8.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="13.6" r="1.5" fill="currentColor"/></svg>', d:'هيكل وعضلات وأعضاء وأعصاب وشرايين وأوردة كطبقات تتشغّل وتتقفل، وبطاقة لكل عضو باسمه ووظيفته', c:'tech', k:'anatomy'},
   heartfx: {t:'قلب بالبارتيكلز', i:'❤️', d:'اكتب اسمك وشوف البارتيكلز بتكوّن قلب بينبض والاسم جواه — وتنزّلها صورة PNG', c:'fun'},
   pixelfx: {t:'مختبر إفكتات البكسل', i:'✨', d:'إفكتات بكسل متحركة على شخصية، وتصدير PNG شفاف وسبريت شيت', c:'tech'},
   aesenc: {t:'تشفير AES بكلمة سر', i:'🔐', d:'شفّر نص بكلمة سر وفكّه في المتصفح', c:'tech'},
@@ -21,7 +22,7 @@ window.VOLTHUB_TOOLS_META = {
   bodyfat: {t:'نسبة دهون الجسم', i:'📏', d:'معادلة البحرية الأمريكية بالقياسات', c:'tech'},
   breakeven: {t:'نقطة التعادل', i:'⚖️', d:'كام وحدة تبيع عشان تغطي التكاليف', c:'tech'},
   calculator: {t:'حاسبة', i:'🧮', d:'حساب سريع بالكيبورد أو بالضغط', c:'tech'},
-  calories: {t:'حاسبة السعرات', i:'🔥', d:'تقدير الحرق اليومي بمعادلة Mifflin-St Jeor', c:'tech'},
+  calories: {t:'حاسبة السعرات والماكروز', i:'🔥', d:'سعراتك وماكروز بروتين وكارب ودهون، بهدف تنشيف أو تضخيم', c:'tech'},
   caption: {t:'كابشنات سوشيال', i:'✍️', d:'٥ كابشنات بالعامية مع هاشتاجات', c:'tech'},
   cipher: {t:'تحويل وشفرات', i:'🔐', d:'Binary، Base64، Morse، قيصر، Vigenère، هاشات وأكتر', c:'tech'},
   cityplan: {t:'مخطّط المدينة 3D', i:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 19V9l5-3v13M8 19V6l6-3v16M14 19V10l7 3v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 19h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>', d:'حط مباني ومناطق على أرض وشوفها 3D، وصدّر صورة PNG بترويسة جاهزة للعرض', c:'tech', k:'city'},

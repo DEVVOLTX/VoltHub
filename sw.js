@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-23.1';
+const VERSION = '2026-12-23.5';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -12,10 +12,17 @@ const SHELL = [
   './',
   './index.html',
   './pages/all.html',
+  './pages/anatomy.html',
+  './js/anatomy.js',
+  './css/anatomy.css',
   './js/app.js',
+  './js/search-norm.js',
   './js/egypt.js',
   './data/egypt.js',
   './css/egypt.css',
+  './css/physics-cards.css',
+  './data/physics-cards.js',
+  './js/physics-cards.js',
   './data/fields-pack-2026-12-22.js',
   './js/heartfx.js',
   './css/heartfx.css',
@@ -51,6 +58,7 @@ const SHELL = [
   './data/skills.js',
   './data/exams.js',
   './data/field-prompts.js',
+  './data/langpack-2026-12-23-german-sentences.js',
   './data/fields-pack-2026-12-22-islam-3.js',
   './data/fields-pack-2026-12-22-islam-2.js',
   './data/fields-pack-2026-12-22-islam-4.js',
@@ -413,7 +421,13 @@ const SHELL = [
   './pages/idioms.html',
   './css/idioms.css',
   './js/idioms.js',
-  './data/idioms.js'
+  './data/idioms.js',
+  './js/playlists.js',
+  './data/playlists-2026-12-23.js',
+  './data/pack-2026-12-23-cyber.js',
+  './js/fileicons.js',
+  './js/fileicons-mount.js',
+  './pages/tools-frame.html'
 ];
 
 self.addEventListener('install', (event) => {

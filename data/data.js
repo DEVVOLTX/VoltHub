@@ -1642,7 +1642,7 @@ const TOOLS_BASIC = ['calculator', 'converter', 'percentage', 'datetime', 'digit
     tagline: 'مدخل التخصصات الطبية: العلوم الأساسية والأمراض والأدوية والمذاكرة، و١٢ مسار تخصص تبدأ منهم.',
     level: 'من الصفر',
     duration: 'حوالي ٧ سنين دراسة وتدريب إلزامي في مصر (٥+٢ في البرنامج المتكامل أو ٦+١ في القديم)، وبعدها تخصص',
-    tools: ['calculator','converter','percentage','datetime','clincalc','refranges','bmi','calories','water','labs','flashcards','quiz','sites'],
+    tools: ['calculator','converter','percentage','datetime','clincalc','refranges','anatomy','bmi','calories','water','labs','flashcards','quiz','sites'],
     templates: ['med-soap', 'med-case', 'med-history', 'med-exam', 'med-term-plan', 'med-drug-table', 'med-patient-ed', 'med-anki', 'cv'],
     phases: [
       {
@@ -1673,6 +1673,7 @@ const TOOLS_BASIC = ['calculator', 'converter', 'percentage', 'datetime', 'digit
         steps: [
           S('التشريح (Anatomy)', 'شكل الجسم وأماكن الأعضاء: الهيكل العظمي، العضلات، القلب والأوعية، الجهاز العصبي، الصدر والبطن والحوض، الرأس والرقبة. بيتذاكر بالصور والنماذج والـ 3D، مش بالقراية بس.',
             'سنة',
+            L('أداة التشريح التفاعلية (فولتهب) ←', '#/anatomy'),
             L('Kenhub', 'https://www.kenhub.com/'),
             L('TeachMeAnatomy', 'https://teachmeanatomy.info/')),
           S('الفسيولوجي (Physiology)', 'الأعضاء بتشتغل إزاي: القلب والدورة الدموية، التنفس، الكلى والسوائل، الهضم، الغدد والهرمونات، الأعصاب والعضلات. لو فهمت الطبيعي، المرض هيبان لك كأنه خلل في الطبيعي.',
@@ -12752,11 +12753,62 @@ https://api.example.com/v1
       CR('GAMER SNACK | جيمر سناك', 1, 'https://yt3.googleusercontent.com/ytc/AIdro_ky8qyzq3_iBDFV_1xZc0UBii_ze801g8utdZg383p-IW8=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/channel/UC1KysDNrX5h8f5Hid62wX_Q' }], 'مراجعات وأخبار'),
       CR('VGA4A', 1, 'https://yt3.googleusercontent.com/ytc/AIdro_loWVaBzkgXGeyqWx-aJecph-G1ShEdXF4xUUXrRidH1HQ=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/channel/UCJWIMH12DxtsJZL3u0afHYA' }], 'مراجعات وأخبار'),
       CR('إلْ سورس | L-Source', 1, 'https://yt3.googleusercontent.com/v7FUcJThJV2Di4ODGpNpD2Ir61oVOp4FjkQJK5udiK4jeHlms5qGdlnFQr6_P4CHklNJqzAYXA=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/channel/UCpiuXOvAuP-nC6uEPooAFNg' }], 'تحليل وتغطية'),
-      CR('IGN', 0, 'https://yt3.googleusercontent.com/4jRpju9vRtgoIA6SxuIomVcCmjub6ydA1TzGRHts853ZzxRITi41gxP50jTuGBdUlvAgehZJK8Y=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@IGN' }]),
-      CR('GameSpot', 0, 'https://yt3.googleusercontent.com/2q8-YlqtAs3pWHamRcooAOvt_M88afnTwo7DYwqvHV9OSGlf2pBa5h3QJGeHrBkBidUjaL0mpA=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@gamespot' }]),
-      CR('Skill Up', 0, 'https://yt3.googleusercontent.com/CcyQzLCpV1rVfUWeaEgRut_FZGTkOfM7VFc0dG80dm6UraKtid4Tbetka8elQPn-4AABg3k-8A=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@SkillUp' }]),
-      CR('Game Maker\'s Toolkit', 0, 'https://yt3.googleusercontent.com/fZzS7tuwCW14i6tAAtGG6q8E1Y3-_k2G36mbn7VNKHOwtaJ4vKF8Es8Ky6745TiNGOAVSAyR6A=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@GMTK' }]),
-      CR('theScore esports', 0, 'https://yt3.googleusercontent.com/ytc/AIdro_mEpsvCCkBrxRjU2YNUrNcdwS24be9mRbhpWrnSyGJnhUI=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@theScoreesports' }])
+      CR('IGN', 0, 'https://yt3.googleusercontent.com/4jRpju9vRtgoIA6SxuIomVcCmjub6ydA1TzGRHts853ZzxRITi41gxP50jTuGBdUlvAgehZJK8Y=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@IGN' }], 'مراجعات وأخبار'),
+      CR('GameSpot', 0, 'https://yt3.googleusercontent.com/2q8-YlqtAs3pWHamRcooAOvt_M88afnTwo7DYwqvHV9OSGlf2pBa5h3QJGeHrBkBidUjaL0mpA=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@gamespot' }], 'مراجعات وأخبار'),
+      CR('Skill Up', 0, 'https://yt3.googleusercontent.com/CcyQzLCpV1rVfUWeaEgRut_FZGTkOfM7VFc0dG80dm6UraKtid4Tbetka8elQPn-4AABg3k-8A=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@SkillUp' }], 'مراجعات وأخبار'),
+      CR('Game Maker\'s Toolkit', 0, 'https://yt3.googleusercontent.com/fZzS7tuwCW14i6tAAtGG6q8E1Y3-_k2G36mbn7VNKHOwtaJ4vKF8Es8Ky6745TiNGOAVSAyR6A=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@GMTK' }], 'تحليل وتغطية'),
+      CR('theScore esports', 0, 'https://yt3.googleusercontent.com/ytc/AIdro_mEpsvCCkBrxRjU2YNUrNcdwS24be9mRbhpWrnSyGJnhUI=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@theScoreesports' }], 'تحليل وتغطية'),
+      /* --- دفعة ٢٣ ديسمبر ٢٠٢٦: ٥٠ قناة ألعاب (العربي الأول: فري فاير · ماين كرافت · روبلوكس · بلايستيشن وكونسول · كورة وألعاب كرة القدم · مراجعات وأخبار) --- */
+      CR('Garena Free Fire Middle East and Africa - Arabic', 1, 'https://yt3.googleusercontent.com/Mw4mFd-XRVx7jZ6KV4Clx1kkBBdoNHonUIxypissPDmV09vIBmMAvZQraAzWNjzHbDFOpUBl=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@GarenaFreeFireMENA' }], 'فري فاير'),
+      CR('BEPO FF', 1, 'https://yt3.googleusercontent.com/FYY2Kz4r45ZzpjDSD9Zn47_Gi1-Q4LgsTDbT-Uvn1Vv8SCmv65104niky8F4hNP1I-2oynQHTA=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@BEPOFF1' }], 'فري فاير'),
+      CR('Mazen Nabil', 1, 'https://yt3.googleusercontent.com/SZHL2nHE7zAPXfaCjEuwOuph54TlAU0Df_cugGBiWQWyg0mEz2AZH8i7aMFWd3E24DLU-_x5=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@MazenNabil1' }], 'فري فاير'),
+      CR('ZAIN YT', 1, 'https://yt3.googleusercontent.com/K5DH2xs-RyGDFJqR_T_CIXzKSHs_zeZ0zDIY5TaPEndBuL4AfCAcIeYe7m1LHU40FnCCTFpx7Q=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@ZAINYT1M' }], 'فري فاير'),
+      CR('KROLO FF', 1, 'https://yt3.googleusercontent.com/qpwVj3VyMxur5aC24Z03oNlkPLaxaACddZFTd9AHHXDyybLByj337_NtESyI3h63TK0ejIy5=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@KROLO-FF1M' }], 'فري فاير'),
+      CR('حسونة - Hassone', 1, 'https://yt3.googleusercontent.com/jUfpJhhBla5wHQaqcZyPRMfrz2Hx0-yG-igoW1luxSWdFpXwsBCbOGC0aL6MN0ZR5aUWYeEchQ=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@hassone-TV' }], 'فري فاير'),
+      CR('مستر جيجي Mr GG', 1, 'https://yt3.googleusercontent.com/ytc/AIdro_m0miQ0nI5ueKw1TW5EdIf6GeI8bXGYUj9U0Ekt_ZtsxV8=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Mr_GG' }], 'ماين كرافت'),
+      CR('3BaaDi - عبادي', 1, 'https://yt3.googleusercontent.com/RYBJYmBrbOfR4cA6ytPrVpsg5F8NJwyVnlpORZBKL28krfXlD942fG24uJOXvYde85nlpZEl=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@3BaaDi' }], 'ماين كرافت'),
+      CR('HaiperEXE', 1, 'https://yt3.googleusercontent.com/PDH2HYTc5JJrLCVCkDtukVahVPzI7q_9isZkcqRqWTTTty-W3fA8Z2_KMhaTYxnwIbiI3NCm6g=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@HaiperEXE' }], 'ماين كرافت'),
+      CR('سبيد - SPEED', 1, 'https://yt3.googleusercontent.com/ytc/AIdro_kNcWLXbNxpEtBiTKr9ci6PYDddWsWby5wjyec1WpeZzzI=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@iiSPEED95ii' }], 'ماين كرافت'),
+      CR('Fariis47', 1, 'https://yt3.googleusercontent.com/jh1ZGv4--rmPN2-kDfHRducEC5wiCOPd3QFM9M0JAesYMig6shR9pql3rOxO_TQqQzpTuvNfSmI=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@fariis47' }], 'ماين كرافت'),
+      CR('Ury - يري', 1, 'https://yt3.googleusercontent.com/AN65Kkz-SnlF1GXDS93KOXAf8OkHZeEj5zSbZ8hOODv1fRJZUwb33Y2b2m3ic7_dqX5gxQ6Fpw=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Ury' }], 'ماين كرافت'),
+      CR('Omarmu AR', 1, 'https://yt3.googleusercontent.com/Tj6Hn1W4xhOTS-wLGa05uKWY9kZ-j7C1iCNWtK3WecPf52eM7bPx_L4X_7GaRRSl19PmD1mUFA=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@OmarmuAR' }], 'ماين كرافت'),
+      CR('Rest رست', 1, 'https://yt3.googleusercontent.com/dWPJAHNPJgCQ3dUlyqdtcs0M1hKmo4Ddt3KGhc7_rQbClybz2XOuAa_n7XAtxi-Sbhi49vucyg=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Restt_' }], 'ماين كرافت'),
+      CR('Aly & Toty Gaming', 1, 'https://yt3.googleusercontent.com/ytc/AIdro_l5MgsKmebbBXuNRfzjBjcnzZgy4unQqEAVPjSDM0a-fv4=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@AlyTotyGaming' }], 'روبلوكس'),
+      CR('Ahmad Roblox', 1, 'https://yt3.googleusercontent.com/plgdmo0oH3kHERFfZ449c_XWOgzVfGwdp9fVFI5eBdYtmZFGLoaGrkbPGSHc5Jtey-6bzw8Vsw=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@ahmadroblox5806' }], 'روبلوكس'),
+      CR('RTQ', 1, 'https://yt3.googleusercontent.com/SiQ57JBcfQW1acyFdoGs0t3nPJc3c59cmMT5A_Xewq0qBsIArUQvQqe3ogJt-o3y2idD66rQRg=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@RTQ3H' }], 'روبلوكس'),
+      CR('Mr Abdellatif', 1, 'https://yt3.googleusercontent.com/lCYF094dReEzuRh0iKeqE0hlV5P_R8mauMwjV1r70IPKBxi2EnfivDNEzfJLFwsYSlRj_zbl1Q=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@MrAbdellatif' }], 'روبلوكس'),
+      CR('Samer Roblox', 1, 'https://yt3.googleusercontent.com/z7P8meqAFDISZqXl6bsb-V-HulDx0SVyhjBl3f7XtSKHv0KphCqr-1iI6aUE1I96-G6lS4j6gQ=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@SamerRoblox' }], 'روبلوكس'),
+      CR('Sultan Roblox', 1, 'https://yt3.googleusercontent.com/gPMmHp3O33kPZChyk3MqnRNol8sZf-sqez_BJcfpCibF53O3cHAesjvlE5DKWrQLNCjPRTDm=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@SUL-ROBOX' }], 'روبلوكس'),
+      CR('سلستيال Celestial', 1, 'https://yt3.googleusercontent.com/3x68vDtbNxDEXBjtd3rJJQRSKfGHxl0uisclau45gqSvEK2MXytkVOQ2y61dHpxiVUu7L3rDag=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Celestial_SA' }], 'روبلوكس'),
+      CR('مغامرات ماهر و أسيل - Roblox', 1, 'https://yt3.googleusercontent.com/T9l9_WZPlYuaffFmNNWKTXzgU_aLYtmweXe8lVzn4u1g7sYBvvUXQ_cZ3h7S8YJ977rm4zbydg=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Maher-RYT' }], 'روبلوكس'),
+      CR('Aboali Roblox Challenges ابوعلي تحديات روبلوكس', 1, 'https://yt3.googleusercontent.com/ytc/AIdro_lpJLPsrMzm8WaQgKkR7xuoWaWZLqB99R9ucBeVGf-Igg=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@AboaliMaps' }], 'روبلوكس'),
+      CR('PlayStation Arabia بلايستيشن العربية', 1, 'https://yt3.googleusercontent.com/AEVMwsn7Urz_dhjHYaLQstTe39aR8DLrjwdYQXs_MT-x7XIWae6Ok3hMxR9PEa8yVSjvEsVY9g=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@PlayStationArabia' }], 'بلايستيشن وكونسول'),
+      CR('POARO9', 1, 'https://yt3.googleusercontent.com/5OfuTH5iffCL5WgqdYEzvgPqU9s4dVEtMRdHGNAENUUhr_b_6QCZP18lRf7tT88aRA6QUnokxr4=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@poaro9' }], 'بلايستيشن وكونسول'),
+      CR('FADI KG', 1, 'https://yt3.googleusercontent.com/w0HJagfyaPIb1cShY_jfXCgJCj4FJOhxGIwO7YC27o9BuROrC46O3iNQ1iq9uiml4Ug5QS38cg=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@FADI-KG' }], 'بلايستيشن وكونسول'),
+      CR('عربي فوتبول 1', 1, 'https://yt3.googleusercontent.com/_ZHPrCrBHfXufrLAuxi5NaRerm0uvY7dPbJEDueoSYwmEcqJeT9zISc98B02XDvIEAur-M7w=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@3arabi_1' }], 'كورة وألعاب كرة القدم'),
+      CR('عربي فوتبول 2', 1, 'https://yt3.googleusercontent.com/so0T1aUd_QptBTzTWDErgMN9EpN0xjQf2APfdMAYpwo_Hm2_ppFkvwVZKvGJFR0MdVVKmtl6Kg=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@3arabi_2' }], 'كورة وألعاب كرة القدم'),
+      CR('MessiGaming10', 1, 'https://yt3.googleusercontent.com/dfc-jVL5XeK8kFFhp6XrkxzLM7yRppJV8YWv-kLqs3FsFTTAbVvp868GKjVzdvtfH-npc1FV=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@messigaming10' }], 'كورة وألعاب كرة القدم'),
+      CR('Mohamed Adel TV', 1, 'https://yt3.googleusercontent.com/DZG7rkAd6WYiuEt-krARIWiJ2yijBdaqrrV6AmC2-N4l3mOQ8bKMvUryhP-mSQO-tyDdzD2EhA=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Abo-Adel' }], 'كورة وألعاب كرة القدم'),
+      CR('MASTER OF GAMES', 1, 'https://yt3.googleusercontent.com/jX4NHZ7_TH5AXH-6xP_yIyW_3bztP4O2zksn971OZHmP9xTxrSa0BuG5yz8rRfiVsOAt0YFuag=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@MASTER_OF_GAMES' }], 'كورة وألعاب كرة القدم'),
+      CR('من بره التمنتاشر', 1, 'https://yt3.googleusercontent.com/nUZoAHoYbF9dPqOu4F1bDu0mSpfPHIGfA3-Z24tAfca1iA2JUukg3C-nc9h5L47msduxQZS9eA=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@mn_brh_altmntashr' }], 'كورة وألعاب كرة القدم'),
+      CR('TONY GAMING', 1, 'https://yt3.googleusercontent.com/E0xbBkZYbF2ak9y1x4UMwh1KxzYHxJ89qdehAqy5aCMaoDAlYzuNg4O--1ZIsXf9pmNF-nbkfQ=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@tonygaming10' }], 'كورة وألعاب كرة القدم'),
+      CR('Saudi Gamer - سعودي جيمر', 1, 'https://yt3.googleusercontent.com/ytc/AIdro_kDO6BEshjgPRmZ-eM9GOhkt7PYNz7dT999Dgkmljap32NF=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@SaudiGamer' }], 'مراجعات وأخبار'),
+      CR('سوري جيمر - Syrian Gamer', 1, 'https://yt3.googleusercontent.com/ytc/AIdro_kwcFsTVK3VpectiplporUR069LPOjv0LcWw5UM3dM_wJ4=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@SyrianGamer1' }], 'مراجعات وأخبار'),
+      CR('Ahmed ElSory', 1, 'https://yt3.googleusercontent.com/SgoAL1xopn5Ej2M_GAwarrzYfisCauK9CS35WDO3obiew-YOjddVx6swAGoh3MOr8gwKxEUnTQ=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@AhmedElSory' }], 'مراجعات وأخبار'),
+      CR('كتاب الالعاب - Games Book', 1, 'https://yt3.googleusercontent.com/3vPreLSBDLzfP6oQi_MfvNQGo42a50SZFGbHc4LiN-yryA333R5lF1WCh0KsERJkCqlZ-f0RPg=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Games-Book' }], 'مراجعات وأخبار'),
+      CR('1st Step Gaming', 1, 'https://yt3.googleusercontent.com/02pHIZkF6yWvnRYcajRIRzB5Tjo69Xrn_NnOIXh4Vn5pZaR9vxszSiWxwQEk7nvFIwt4z9nKdw=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@1ststepgaming' }], 'مراجعات وأخبار'),
+      CR('El Husamo', 1, 'https://yt3.googleusercontent.com/0u_Cuu9eU6vo2g_RJRhLDt2twenL7p5XWXQrj3FY8gXgZ0XU5ijTjL7BeuCNlnYm3Uc6A3FmZ-M=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@ElHusamo' }], 'ألعاب متنوعة'),
+      CR('AboFlah Gaming', 1, 'https://yt3.googleusercontent.com/lcBbrkPjWpfO7iqsVshGaNoKbIMpay7XfPjEEpzOeNEeN_UAOQG_OKsdJ1ndVgHoxcqgvTzr=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@Aboflah_Gaming' }], 'ألعاب متنوعة'),
+      CR('Minecraft', 0, 'https://yt3.googleusercontent.com/yHHNGylyE9om5jMTitmdlDuoPdPR4u-uo4wvVAtYHyukjswT7DjG346ZCWmkcdl1aR2JGoID=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@minecraft' }], 'ماين كرافت'),
+      CR('Dream', 0, 'https://yt3.googleusercontent.com/In7JtEzLm2klae8nEa04D9OEYn_Sz8DUCEEs3lon3db0d2B7Ng4-jNRWv3C5hetujaqAj9mwBg=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@dream' }], 'ماين كرافت'),
+      CR('GeminiTay', 0, 'https://yt3.googleusercontent.com/tYX8ubbbisP96eMyCT29L8QNgfjGPssGo-lbQAfbEOg1fg_0oVKo3fksvNi362t8hQae1ZWiAg=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@GeminiTayMC' }], 'ماين كرافت'),
+      CR('Roblox', 0, 'https://yt3.googleusercontent.com/dFyNUrJMni-6k7tZHcgAZ4tFMQ0jM3U3fBwEl0wDPU2jVZ3q--7FyJU_0ianrTNNmDC8HuP2=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@Roblox' }], 'روبلوكس'),
+      CR('KreekCraft', 0, 'https://yt3.googleusercontent.com/MqaOQq_mgjOxp3zNbcO75Pdf0VZq8u60p3MxxuXXBoCXUZcAneDWYg232m5QMCrtPHu5iCYI6F8=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@KreekCraft' }], 'روبلوكس'),
+      CR('Glitch', 0, 'https://yt3.googleusercontent.com/cRHMPz7-MLqYNvJKKxsags2mQQQeBesSOYm9kmCzTe_2gJhsQ_FQA9n8pMuAashhKZaWUJ-rzQ=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@GlitchPlaysRoblox' }], 'روبلوكس'),
+      CR('Garena Free Fire Global', 0, 'https://yt3.googleusercontent.com/r6nfM1nhHGSGI1Ubepnd2J8WohPnP9WZ1SCBtNGMrK1c3G4XusqQ4gtKDa97_jDDmGSOu-yBmw=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@GarenaFreeFireGlobal' }], 'فري فاير'),
+      CR('PlayStation', 0, 'https://yt3.googleusercontent.com/uiQh9JC7wAmCl63jhNilJvAcqNbwnMmUf5FUCQBecipe6yGmUWpPvAMVixALEt6xpPOVbsouzw=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@PlayStation' }], 'بلايستيشن وكونسول'),
+      CR('eFootball', 0, 'https://yt3.googleusercontent.com/RtuZ8ez4lN2lDj65NZyPZfjRkXMQOwM7y-z5kgd_KBmktoOGjsnl6N687bEjqn5pxdcH6WwA=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@play_efootball' }], 'كورة وألعاب كرة القدم'),
+      CR('gameranx', 0, 'https://yt3.googleusercontent.com/ytc/AIdro_mT3hsjvr0yyS6bW4inz3956572zV_j4t7TLsEOkK0G1VM=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@gameranxTV' }], 'مراجعات وأخبار')
     ],
     anime: [
       CR('ANEX SENPAI', 1, 'https://yt3.googleusercontent.com/guS3O40yDSdbJpA4gklyDevs83v8wcxDB1AwxOlotLmG7WGocyosHqPzOUYSQPilQ9tFWW7hnZQ=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/channel/UCWkhP_z9_LmLCA-ni3Cjh_g' }], 'تحليل ونقاش'),
@@ -14457,6 +14509,7 @@ https://api.example.com/v1
         steps: (ph.steps || []).map(function (st, si) {
           return {
             title: st.title, desc: st.desc, time: st.time, links: st.links,
+            video: st.video, explain: st.explain,
             id: o.id + ':' + pi + ':' + si, fieldId: o.id,
             phaseTitle: ph.title, phaseIndex: pi, order: pi * 100 + si
           };
@@ -16322,7 +16375,8 @@ https://api.example.com/v1
     outline: ['قبل ما تبدأ', 'A1', 'A2', 'B1', 'الامتحان', 'الخطة'],
     phases: [
       { title: 'قبل ما تبدأ', note: 'الألمانية مش صعبة أكتر من غيرها، بس ترتيب الجملة والقواعد مختلفة. أول شهرين بيحددوا إذا هتكمّل ولا لأ.', steps: [
-        { title: 'الأبجدية والنطق', desc: 'الحروف الزيادة (ä ö ü ß) وأصوات زي ch وsch. اتعلم النطق من أول يوم عشان متحفظش كلمات غلط وتضطر تعيدها.', time: 'أسبوعين', links: [{ name: 'DW — تعلّم الألمانية بالعربي', url: 'https://learngerman.dw.com/ar/overview' }] },
+        { title: 'الأبجدية والنطق', desc: 'الحروف الزيادة (ä ö ü ß) وأصوات زي ch وsch. اتعلم النطق من أول يوم عشان متحفظش كلمات غلط وتضطر تعيدها.', time: 'أسبوعين', links: [{ name: 'DW — تعلّم الألمانية بالعربي', url: 'https://learngerman.dw.com/ar/overview' }],
+          video: { id: 'LjP0J1X97ho', title: 'صوتيات اللغة الألمانية I الحلقة الأولى (1)', channel: 'Mafdy Farouk | بتاع ألماني | ALGermanist', views: '٥٤ ألف مشاهدة', dur: '٥٩ دقيقة' } },
         { title: 'خطة يومية واقعية', desc: '٢٠–٣٠ دقيقة يوميًا أحسن من ٣ ساعات يوم الجمعة. حدد: مفردات (Anki) + قاعدة + استماع قصير + جملة مكتوبة كل يوم.', time: 'أسبوع', links: [{ name: 'Anki — flashcards', url: 'https://apps.ankiweb.net/' }] }
       ] },
       { title: 'A1', note: 'المستوى ده بيخليك تعرّف بنفسك وتتعامل في مواقف بسيطة.', steps: [
@@ -16356,6 +16410,9 @@ https://api.example.com/v1
       { name: 'DW Learn German — صفحة المستويات', provider: 'Deutsche Welle', url: 'https://www.dw.com/en/learn-german/s-2469', price: 'مجاني', cert: false, note: 'مدخل DW لكل الكورسات والمستويات، ومنه أخبار بطيئة للاستماع.', group: 'مجاني' },
       { name: 'dict.cc', provider: 'dict.cc', url: 'https://dict.cc/', price: 'مجاني', cert: false, note: 'قاموس ألماني–إنجليزي بملايين المداخل وأمثلة استخدام — أسرع من الترجمة الآلية.', group: 'مجاني' },
       { name: 'Anki', provider: 'Anki', url: 'https://apps.ankiweb.net/', price: 'مجاني', cert: false, note: 'برنامج كروت بتكرار متباعد (مجاني على الكمبيوتر وأندرويد) — الطريقة الأثبت لحفظ المفردات.', group: 'مجاني' }
+    ],
+    creators: [
+      { name: 'Mafdy Farouk | بتاع ألماني | ALGermanist', ar: true, logo: 'https://yt3.googleusercontent.com/H34nl9C8S7E8vNZHIXEqRqZyh4oQ-J75Dj-nrZI_LzHCtHcHlVZjfr4ZRn6mfRjamqlHKzJGcg=s128-c-k-c0x00ffffff-no-rj', links: [{ p: 'يوتيوب', u: 'https://www.youtube.com/@mafdyfarouk-algermanist' }], desc: 'مفدي فاروق: سلسلة «صوتيات اللغة الألمانية» لتعلم النطق من الصفر، ومدخل للغة الألمانية، وحلقات عن الدراسة والتدريب والشغل في ألمانيا.' }
     ]
   });
 
@@ -20636,35 +20693,35 @@ window.VOLTHUB_DATA.quickRefs = {
   if (!q || !q.refs || q.__excel) return;
   q.__excel = true;
   var C = ['الاختصار', 'وظيفته'];
-  var cards = [
-    ['excel-edit', 'اختصارات Excel — التحرير', 'الأربع عمليات الأساسية على الخلايا.', [
+  var ref = {
+    id: 'excel-keys',
+    kind: 'keys',
+    title: 'اختصارات Excel — كاملة',
+    sub: '٢٠ اختصار في جدول واحد: التحرير، والتنقل، والتحديد، والتنسيق.',
+    cols: C,
+    rows: [
       ['Ctrl + C', 'نسخ'], ['Ctrl + X', 'قص'], ['Ctrl + V', 'لصق'],
-      ['Ctrl + Z', 'تراجع'], ['Ctrl + Y', 'إعادة آخر إجراء']]],
-    ['excel-move', 'اختصارات Excel — التحرير والتنقل', 'الحركة جوه الشيت من غير ما تسكرول بالماوس.', [
+      ['Ctrl + Z', 'تراجع'], ['Ctrl + Y', 'إعادة آخر إجراء'],
       ['Ctrl + الأسهم', 'الانتقال لأبعد خلية ممتلئة في الاتجاه'],
       ['Ctrl + Home', 'الانتقال لأول خلية (A1)'],
       ['Ctrl + End', 'الانتقال لآخر خلية مستخدمة'],
       ['Page Up / Page Down', 'التحرك صفحة لأعلى أو لأسفل'],
-      ['Alt + Page Up / Page Down', 'التحرك صفحة يمين أو يسار']]],
-    ['excel-select', 'اختصارات Excel — التحديد', 'تحديد نطاقات كبيرة في ثانية.', [
+      ['Alt + Page Up / Page Down', 'التحرك صفحة يمين أو يسار'],
       ['Ctrl + Shift + الأسهم', 'تحديد حتى آخر خلية ممتلئة في الاتجاه'],
       ['Shift + Space', 'تحديد صف كامل'],
       ['Ctrl + Space', 'تحديد عمود كامل'],
       ['Ctrl + A', 'تحديد الجدول الحالي أو الورقة كلها'],
-      ['Ctrl + Shift + L', 'تشغيل / إلغاء الفلتر']]],
-    ['excel-format', 'اختصارات Excel — التنسيق والعرض', 'تنسيق سريع من غير ما تفتح القوائم.', [
+      ['Ctrl + Shift + L', 'تشغيل / إلغاء الفلتر'],
       ['Ctrl + B', 'تنسيق غامق (Bold)'],
       ['Ctrl + I', 'تنسيق مائل (Italic)'],
       ['Ctrl + U', 'خط تحت النص (Underline)'],
       ['Ctrl + 1', 'فتح إعدادات تنسيق الخلايا'],
-      ['Alt + Enter', 'إدخال سطر جديد داخل نفس الخلية']]]
-  ];
-  var refs = cards.map(function (c) {
-    return { id: c[0], kind: 'keys', title: c[1], sub: c[2], cols: C, rows: c[3] };
-  });
+      ['Alt + Enter', 'إدخال سطر جديد داخل نفس الخلية']
+    ]
+  };
   var at = q.refs.findIndex(function (r) { return r.id === 'windows-shortcuts'; });
   if (at < 0) at = q.refs.length - 1;
-  q.refs.splice.apply(q.refs, [at + 1, 0].concat(refs));
+  q.refs.splice(at + 1, 0, ref);
 })();
 
 /* ===== مراجع سريعة: أوامر Run ===== */

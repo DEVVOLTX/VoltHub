@@ -1442,13 +1442,14 @@
 
     function draw() {
       var hits = [];
-      var ql = q.trim().toLowerCase();
-      rows.forEach(function (r) {
-        if (!ql) return;
-        var inKey = String(r.key).toLowerCase().indexOf(ql) !== -1;
-        var inVal = !r.box && String(r.val).toLowerCase().indexOf(ql) !== -1;
-        if (inKey || inVal) hits.push(r.path);
-      });
+      var qRaw = String(q || '').trim();
+      var ql = qRaw.toLowerCase();
+      if (qRaw) {
+        /* تطبيع موحّد + احتياطي ق↔ك + رجوع للحرف (js/search-norm.js) */
+        VHNorm.filter(rows, qRaw, function (r) {
+          return String(r.key) + ' ' + (r.box ? '' : String(r.val));
+        }).items.forEach(function (r) { hits.push(r.path); });
+      }
       var visible = function (r) {
         if (!ql) {
           var anc = ancestorsOf(r.path);

@@ -194,9 +194,18 @@
   function apply() {
     var grid = $('#grid'), empty = $('#empty');
     if (!grid) return;
-    var q = state.q.trim().toLowerCase();
+    var qRaw = String(state.q || '').trim();
     var shownCards = 0, shownItems = 0;
     var panel = grid.querySelector('.themes') || grid;
+    /* تطبيع موحّد + احتياطي ق↔ك + رجوع للحرف (js/search-norm.js) */
+    var hitSet = null;
+    if (qRaw) {
+      hitSet = new Set(VHNorm.filter(
+        Array.prototype.slice.call(panel.querySelectorAll('.icard, .rcard')),
+        qRaw,
+        function (row) { return row.textContent; }
+      ).items);
+    }
 
     Array.prototype.forEach.call(panel.children, function (section) {
       var tid = section.getAttribute('data-tid');
@@ -206,7 +215,7 @@
         var cardOn = themeOn || card.getAttribute('data-id') === state.g;
         var inCard = 0;
         Array.prototype.forEach.call(card.querySelectorAll('.icard, .rcard'), function (row) {
-          var hit = cardOn && (!q || row.textContent.toLowerCase().indexOf(q) !== -1);
+          var hit = cardOn && (!qRaw || hitSet.has(row));
           row.style.display = hit ? '' : 'none';
           if (hit) inCard++;
         });
@@ -220,7 +229,7 @@
     });
 
     if (empty) empty.style.display = shownCards ? 'none' : 'block';
-    updateCount(shownCards, shownItems, !!(q || state.g !== 'all'));
+    updateCount(shownCards, shownItems, !!(qRaw || state.g !== 'all'));
   }
 
   function render() {

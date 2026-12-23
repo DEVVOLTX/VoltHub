@@ -176,17 +176,25 @@
   TOPICS.forEach(function (t) { HAY[t.id] = haystack(t); });
 
   function filter(q) {
-    q = (q || '').trim().toLowerCase();
+    var qRaw = String(q || '').trim();
     var grid = $('#grid'), empty = $('#empty'), shown = 0;
+    /* تطبيع موحّد + احتياطي ق↔ك + رجوع للحرف (js/search-norm.js) */
+    var hitIds = null;
+    if (qRaw) {
+      hitIds = {};
+      VHNorm.filter(Array.prototype.slice.call(grid.children), qRaw, function (card) {
+        return HAY[card.getAttribute('data-id')] || '';
+      }).items.forEach(function (card) { hitIds[card.getAttribute('data-id')] = 1; });
+    }
     Array.prototype.forEach.call(grid.children, function (card) {
       var id = card.getAttribute('data-id');
-      var hit = !q || (HAY[id] || '').indexOf(q) !== -1;
+      var hit = !qRaw || hitIds[id];
       card.style.display = hit ? '' : 'none';
       if (hit) shown++;
     });
     if (empty) empty.style.display = shown ? 'none' : 'block';
     var c = $('#count');
-    if (c) c.innerHTML = q ? 'نتيجة <b>' + toAr(shown) + '</b>' : 'خلصت <b>' + toAr(doneCount()) + '</b> من <b>' + toAr(TOPICS.length) + '</b>';
+    if (c) c.innerHTML = qRaw ? 'نتيجة <b>' + toAr(shown) + '</b>' : 'خلصت <b>' + toAr(doneCount()) + '</b> من <b>' + toAr(TOPICS.length) + '</b>';
   }
 
   /* ---------- قسم ٦: التوجيه بالهاش ---------- */

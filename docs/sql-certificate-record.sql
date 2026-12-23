@@ -52,3 +52,7 @@ revoke select on public.certificate_requests from authenticated;
 -- select column_name, data_type from information_schema.columns
 --  where table_name = 'certificates' order by ordinal_position;
 -- ============================================================
+
+-- ١٢) إيميل صاحب الطلب على الطلب نفسه: بيتنقل لعمود holder_email وقت الموافقة،
+--     وهو اللي بيخلي صاحب الشهادة يقدر يضيف مشاريع عليها بعد كده
+alter table public.certificate_requests add column if not exists email text;

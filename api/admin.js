@@ -296,6 +296,24 @@ module.exports = async function handler(req, res) {
     return L.send(res, out.status, out.body);
   }
 
+  // مسح مشروع من سجل شهادة: للتنضيف بعد التجربة، أو لو مشروع اتسلّم بالغلط
+  if (action === 'project-remove') {
+    const code = String(body.code || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+    const pid = String(body.project_id || '').trim().slice(0, 60);
+    if (!code || !pid) return L.send(res, 400, { ok: false, error: 'bad_params' });
+    const cur = await L.sb('certificates?select=code,projects&code=eq.' + encodeURIComponent(code) + '&limit=1');
+    if (!cur.ok) return L.send(res, 502, { ok: false, error: 'lookup_failed', status: cur.status });
+    const row = (Array.isArray(cur.data) && cur.data[0]) || null;
+    if (!row) return L.send(res, 404, { ok: false, error: 'not_found' });
+    const list = L.sanitizeProjects(Array.isArray(row.projects) ? row.projects : []);
+    const next = list.filter(function (p) { return p.id !== pid; });
+    if (next.length === list.length) return L.send(res, 404, { ok: false, error: 'project_not_found' });
+    const out = await L.sb('certificates?code=eq.' + encodeURIComponent(code), { method: 'PATCH', body: { projects: next } });
+    if (!out.ok) return L.send(res, 502, { ok: false, error: 'update_failed', status: out.status });
+    audit('project:remove', code, { project_id: pid });
+    return L.send(res, 200, { ok: true, code: code, projects: next });
+  }
+
   const id = String(body.id || '').trim();
   if (!UUID.test(id)) return L.send(res, 400, { ok: false, error: 'bad_id' });
 
@@ -354,7 +372,7 @@ module.exports = async function handler(req, res) {
       // السجل: ساعات المذاكرة + نتايج الامتحانات اللي اتسجلت وقت الطلب،
       // والإيميل اللي بيربط الشهادة بحساب صاحبها (عشان يضيف مشاريع بعدين)
       record: row.record_snapshot && typeof row.record_snapshot === 'object' ? row.record_snapshot : null,
-      holder_email: row.email || null
+      holder_email: row.email || (row.evidence && row.evidence.email) || null
     });
     if (!issued.ok) {
       return L.send(res, 502, {
@@ -418,5 +436,5 @@ module.exports = async function handler(req, res) {
     return L.send(res, 200, { ok: true, code: code, status: next });
   }
 
-  return L.send(res, 400, { ok: false, error: 'unknown_action', allowed: ['approve', 'reject', 'edit', 'status', 'message'] });
+  return L.send(res, 400, { ok: false, error: 'unknown_action', allowed: ['approve', 'reject', 'edit', 'status', 'message', 'project-remove'] });
 };

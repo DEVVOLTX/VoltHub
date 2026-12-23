@@ -17,7 +17,7 @@
   (function () {
     for (var i = 0; i < D.items.length; i++) {
       var it = D.items[i];
-      it._s = (it.t + ' ' + it.d + ' ' + (it.tags || []).join(' ') + ' ' + it.catName + ' ' + it.groupName + ' ' + it.promptAr + ' ' + it.promptEn).toLowerCase();
+      it._raw = (it.t + ' ' + it.d + ' ' + (it.tags || []).join(' ') + ' ' + it.catName + ' ' + it.groupName + ' ' + it.promptAr + ' ' + it.promptEn);
     }
   })();
   var secEl = null;
@@ -159,13 +159,14 @@
   function paint() {
     if (!secEl) return;
     var grid = secEl.querySelector('#gp-grid');
-    var q = state.q.trim().toLowerCase();
-    var list = D.items.filter(function (it) {
+    var qRaw = String(state.q || '').trim();
+    var pool = D.items.filter(function (it) {
       if (state.cat && it.cat !== state.cat) return false;
       if (state.group !== 'all' && catGroup(it.cat) !== state.group) return false;
-      if (!q) return true;
-      return it._s ? it._s.indexOf(q) > -1 : false;
+      return true;
     });
+    /* تطبيع موحّد + احتياطي ق↔ك + رجوع للحرف (js/search-norm.js) */
+    var list = qRaw ? VHNorm.filter(pool, qRaw, function (it) { return it._raw || ''; }).items : pool;
     grid.innerHTML = list.map(function (it) { return cardHTML(it, it.id - 1); }).join('');
     secEl.querySelector('#gp-count').textContent = 'بيبان ' + list.length + ' من ' + D.items.length + ' برومبت';
     secEl.querySelector('#gp-empty').hidden = list.length > 0;

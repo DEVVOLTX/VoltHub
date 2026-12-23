@@ -1,0 +1,82 @@
+/* الاتجاه ب — «لوحة»: ريل تابات + شبكة محتوى */
+.b-body{padding:14px 18px 70px}
+.b-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:286px minmax(0,1fr);gap:16px;align-items:start}
+.b-side{position:sticky;top:76px;display:grid;gap:12px}
+.b-lang{padding:14px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.035))}
+.b-lang-top{display:flex;align-items:center;gap:11px}
+.b-mono{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-family:var(--font-mono);font-size:14px;font-weight:600;letter-spacing:.06em;color:#06131a;
+  background:linear-gradient(150deg,var(--cyan-2),var(--cyan));box-shadow:0 10px 26px -14px var(--cyan)}
+.b-lang h2{margin:0;font-size:16px;font-weight:900}
+.b-lang p{margin:2px 0 0;font-size:11.5px;color:var(--muted-2)}
+.b-lang .bar{margin-top:12px}
+.b-lang .meta{display:flex;justify-content:space-between;margin-top:6px;font-size:10.5px;color:var(--muted-2);font-family:var(--font-mono)}
+.b-nav{display:grid;gap:4px;padding:7px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.b-nav button{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;color:var(--muted);font-size:13px;font-weight:700;text-align:start}
+.b-nav button:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.b-nav button.on{color:#eafcff;background:linear-gradient(90deg,rgba(0,212,232,.20),rgba(0,212,232,.05));box-shadow:inset 0 0 0 1px rgba(0,212,232,.42)}
+.b-nav .ico{color:var(--cyan-2)}
+.b-nav .cnt{margin-inline-start:auto;font:600 10.5px var(--font-mono);color:var(--muted-2)}
+.b-nav .mini{height:4px;border-radius:99px;background:rgba(255,255,255,.1);width:100%;margin-top:7px;overflow:hidden}
+.b-nav .mini i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple-2))}
+.b-audio{padding:12px 14px;border-radius:16px;border:1px solid rgba(167,139,250,.3);background:rgba(124,58,237,.14)}
+.b-audio h3{margin:0 0 8px;font-size:12px;color:#e3dbff;display:flex;align-items:center;gap:6px}
+.b-audio select{width:100%;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.32);color:#e9e4ff;font-size:11.5px}
+.b-audio p{margin:7px 0 0;font-size:10.5px;color:#c9c0ea;line-height:1.7}
+
+.b-main{display:grid;gap:12px}
+.b-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.b-head h1{margin:0;font-size:17px;font-weight:900}
+.b-head .sep{width:1px;height:18px;background:var(--line)}
+.b-filters{display:flex;gap:5px;margin-inline-start:auto}
+.b-filters button{padding:4px 10px;border-radius:8px;font:600 11px var(--font-mono);color:var(--muted);border:1px solid var(--line)}
+.b-filters button.on{background:rgba(0,212,232,.2);color:#eafcff;border-color:rgba(0,212,232,.45)}
+.b-sec{display:flex;align-items:center;gap:9px;margin:4px 2px 0}
+.b-sec h2{margin:0;font-size:13.5px;font-weight:800}
+.b-sec .rule{flex:1;height:1px;background:var(--line)}
+.b-sec .n{font:600 10.5px var(--font-mono);color:var(--muted-2)}
+
+.b-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.b-card{padding:12px 13px;border-radius:15px;border:1px solid var(--line);background:var(--panel);transition:border-color .15s,background .15s}
+.b-card:hover{border-color:var(--line-strong);background:rgba(255,255,255,.07)}
+.b-card-top{display:flex;align-items:center;gap:7px}
+.b-card-top .idx{font:600 9.5px var(--font-mono);color:var(--muted-2);margin-inline-start:auto}
+.b-w{display:flex;align-items:baseline;gap:8px;margin-top:7px;flex-wrap:wrap}
+.b-w b{font-family:var(--font-dis);font-size:24px;font-weight:400;color:#fff;letter-spacing:.01em}
+.b-w span{font-size:12px;color:var(--cyan-2);font-family:var(--font-mono)}
+.b-card .ar{margin:1px 0 0;font-size:13.5px;font-weight:700}
+.b-card .ex{margin:7px 0 0;font-size:11.5px;color:var(--muted);line-height:1.7;direction:ltr;text-align:right}
+.b-card .note{margin:7px 0 0;font-size:10.5px;line-height:1.7;color:#e7c99a;padding-top:7px;border-top:1px dashed rgba(255,255,255,.1)}
+.b-card-acts{display:flex;gap:6px;margin-top:9px}
+.b-card-acts .iconbtn{width:32px;height:32px;border-radius:9px}
+.b-card-acts .sv{margin-inline-start:auto;padding:5px 10px;border-radius:9px;font-size:11px;font-weight:800;color:var(--muted);border:1px solid var(--line)}
+.b-card-acts .sv.on{color:#d6ffe4;border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.14)}
+
+.b-quote{padding:14px 15px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.b-quote .en{margin:0;font-size:15.5px;line-height:1.6;color:#eaf7ff;direction:ltr;text-align:right}
+.b-quote .ar{margin:5px 0 0;font-size:12.5px;color:#cfc7ff}
+.b-quote .why{margin:8px 0 0;font-size:11px;color:var(--muted-2);line-height:1.7}
+.b-rule{padding:14px 15px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.b-rule h3{margin:0;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.b-rule p{margin:6px 0 0;font-size:12px;line-height:1.9;color:#d9d2f5}
+.b-rule .f{margin:9px 0 0;font-family:var(--font-mono);font-size:11px;color:#bff4ff;direction:ltr;text-align:right}
+.b-clip{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:16px;border:1px solid rgba(167,139,250,.28);background:linear-gradient(120deg,rgba(124,58,237,.2),rgba(255,255,255,.04))}
+.b-clip h3{margin:0;font-size:14px}
+.b-clip p{margin:2px 0 0;font-size:11px;color:#cfc6ee}
+.b-empty{padding:40px;text-align:center;color:var(--muted-2);font-size:12px;border:1px dashed var(--line);border-radius:16px}
+
+html,body{max-width:100%;overflow-x:hidden}
+@media(max-width:980px){
+  .b-grid{grid-template-columns:minmax(0,1fr)}
+  .b-side{position:static;grid-row:auto}
+  .b-lang,.b-audio{display:none}
+  .b-nav{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow-x:auto;max-width:100%}
+  .b-nav button{flex-direction:column;gap:3px;padding:8px 2px;font-size:10px;align-items:center;min-width:0}
+  .b-nav .cnt{display:none}
+  .b-cards{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .b-body{padding:10px 12px 60px}
+  .b-head h1{font-size:15px}
+  .b-w b{font-size:21px}
+  .b-lang{padding:12px}
+}

@@ -88,10 +88,16 @@ module.exports = async function handler(req, res) {
   const unit_name = L.clean(body.unit_name, 160);
   const unit_type = L.clean(body.unit_type, 20).toLowerCase();
   const unit_sub = L.clean(body.unit_sub, 200) || null;
+  /* الإيميل هو اللي بيربط الشهادة بحساب صاحبها بعدين (زرار «ضيف مشروع»).
+     الصفحة بتبعته من زمان، والسيرفر كان بيرميه — فمكانش بيتحفظ ولا بيوصل للشهادة. */
+  const email = L.clean(body.email, 160).toLowerCase();
 
   if (holder_name.length < 2) return L.send(res, 400, { ok: false, error: 'holder_name_required' });
   if (!unit_name) return L.send(res, 400, { ok: false, error: 'unit_name_required' });
   if (L.TYPES.indexOf(unit_type) === -1) return L.send(res, 400, { ok: false, error: 'unit_type_invalid', allowed: L.TYPES });
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return L.send(res, 400, { ok: false, error: 'bad_email' });
+  }
 
   // 3) لو نفس الاسم ونفس الوحدة اتبعتوا في آخر ١٠ دقايق، رجّع الطلب الموجود
   //    بدل ما نكدّس صفوف مكررة في الطابور
@@ -127,6 +133,12 @@ module.exports = async function handler(req, res) {
     evidence: sanitizeEvidence(body.evidence),
     status: 'pending'
   };
+  if (email) {
+    baseRow.email = email;
+    /* نسخة في الـevidence كمان: لو عمود email لسه مش موجود في الجدول،
+       الإيميل ما يضيعش والأدمن يقدر يوصله بالشهادة وقت الموافقة. */
+    baseRow.evidence = Object.assign({}, baseRow.evidence, { email: email });
+  }
 
   // نتيجة الاختبار اللي الزائر ادّعاها: بتتسجل كـ"غير موثّقة" في الـevidence دايمًا.
   // السيرفر مش بيقدر يتأكد منها لأن بنك الأسئلة في المتصفح.
@@ -153,6 +165,15 @@ module.exports = async function handler(req, res) {
     examSaved = false;
   }
 
+  // لو عمود email لسه مش مضاف في certificate_requests، الطلب ما يضيعش:
+  // بنكتبه من غير العمود، والإيميل بيفضل في الـevidence.
+  let emailSaved = !!email;
+  if (!out.ok && baseRow.email && out.status === 400 && /email/i.test(String(out.text || ''))) {
+    delete baseRow.email;
+    out = await L.sb('certificate_requests', { method: 'POST', body: baseRow });
+    emailSaved = false;
+  }
+
   if (!out.ok) {
     return L.send(res, 502, { ok: false, error: 'insert_failed', status: out.status });
   }
@@ -161,6 +182,7 @@ module.exports = async function handler(req, res) {
     ok: true,
     id: created ? created.id : null,
     status: 'pending',
-    exam_saved: examSaved
+    exam_saved: examSaved,
+    email_saved: emailSaved
   });
 };

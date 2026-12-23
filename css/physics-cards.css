@@ -1,0 +1,218 @@
+/* ============================================================
+   VoltHub — css/physics-cards.css
+   ستايل «بطاقات القوانين» جوه مسار الفيزياء (مجال الطالب).
+   بيتحمّل بعد neo.css عشان يورث نفس الهوية: زجاج + بنفسجي + كحلي.
+   ============================================================ */
+
+.pc{
+  position:relative;
+  margin:18px 0 6px;
+  padding:18px 16px 14px;
+  border-radius:var(--radius);
+  border:1px solid rgba(167,139,250,.26);
+  background:
+    radial-gradient(680px 320px at 88% -10%, rgba(124,58,237,.30), transparent 70%),
+    radial-gradient(420px 260px at 0% 110%, rgba(0,212,232,.10), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.062), rgba(255,255,255,.022));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 22px 50px -34px rgba(0,0,0,.9);
+  overflow:hidden;
+}
+
+/* ---------- الهيدر ---------- */
+.pc-head{position:relative;margin-bottom:14px}
+.pc-toggle{
+  position:absolute;inset-inline-end:0;top:0;
+  font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+  color:#cfc9ea;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;
+  transition:color .18s,border-color .18s,background .18s;
+}
+.pc-toggle:hover{color:#fff;border-color:rgba(167,139,250,.55);background:rgba(255,255,255,.1)}
+.pc.is-closed .pc-chips,
+.pc.is-closed .pc-body,
+.pc.is-closed .pc-note{display:none}
+.pc.is-closed .pc-head{margin-bottom:2px}
+.pc-eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11.5px;font-weight:700;letter-spacing:.01em;
+  color:#d9d2ff;background:rgba(124,58,237,.22);
+  border:1px solid rgba(167,139,250,.38);
+  padding:4px 11px;border-radius:999px;
+}
+.pc-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.pc-head h3{
+  margin:10px 0 6px;font-size:18px;line-height:1.5;font-weight:800;
+  color:#fff;letter-spacing:0;
+}
+.pc-sub{margin:0;font-size:12.8px;line-height:1.85;color:var(--muted);max-width:74ch}
+.pc-stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pc-stats span{
+  font-size:11.5px;color:#cfc9ea;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
+}
+.pc-stats b{color:#fff;font-weight:800;margin-inline-end:3px}
+
+/* ---------- فلتر المجموعات ---------- */
+.pc-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.pc-chip{
+  flex:0 0 auto;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  color:#cfc9ea;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);border-radius:999px;
+  padding:6px 12px;transition:background .18s,border-color .18s,color .18s,transform .18s;
+}
+.pc-chip b{font-weight:800;opacity:.75;margin-inline-start:3px}
+.pc-chip:hover{color:#fff;border-color:rgba(167,139,250,.5);transform:translateY(-1px)}
+.pc-chip.on{
+  color:#fff;border-color:transparent;
+  background:linear-gradient(140deg,#8b5cf6,#6d28d9);
+  box-shadow:0 8px 22px -12px rgba(124,58,237,.95);
+}
+
+/* ---------- مجموعة ---------- */
+.pc-group{margin-top:6px}
+.pc-group + .pc-group{margin-top:20px}
+.pc-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 4px}
+.pc-group-head h4{margin:0;font-size:14.5px;font-weight:800;color:#fff}
+.pc-group-head h4 span{font-family:var(--font-mono);font-size:12px;color:var(--accent);opacity:.9}
+.pc-group-unit{font-size:11px;color:var(--muted-2)}
+.pc-group-unit b{color:#d9d2ff;font-family:var(--font-mono);font-weight:600}
+.pc-group-note{margin:0 2px 10px;font-size:11.8px;line-height:1.8;color:var(--muted-2)}
+
+/* ---------- الشبكة والكارت ---------- */
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+.pc-card{
+  display:flex;flex-direction:column;gap:9px;
+  padding:11px 11px 9px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color .2s, transform .2s, box-shadow .2s;
+}
+.pc-card:hover{
+  transform:translateY(-2px);border-color:rgba(167,139,250,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 16px 34px -22px rgba(124,58,237,.9);
+}
+.pc-c-top{display:flex;gap:9px;align-items:flex-start}
+.pc-n{
+  flex:0 0 auto;min-width:26px;height:26px;padding:0 6px;border-radius:8px;
+  display:grid;place-items:center;
+  font-family:var(--font-mono);font-size:12px;font-weight:700;color:#cbb8ff;
+  background:rgba(124,58,237,.22);border:1px solid rgba(167,139,250,.4);
+}
+.pc-tt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pc-tt b{font-size:13.6px;line-height:1.45;color:#fff;font-weight:700}
+.pc-tt small{
+  font-size:9.2px;letter-spacing:.06em;color:var(--muted-2);
+  font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* ---------- الشكل ---------- */
+.pc-figwrap{
+  border-radius:12px;padding:2px;
+  background:radial-gradient(120% 120% at 50% 0%, rgba(124,58,237,.16), rgba(6,4,15,.55));
+  border:1px solid rgba(255,255,255,.07);
+}
+.pc-fig{display:block;width:100%;height:auto;overflow:visible}
+.pc-fig text{font-family:var(--font-ar);font-size:11px;fill:#cfc9ea;direction:ltr}
+.pc-fig .tb{fill:#fff;font-weight:700}
+.pc-fig .ln{stroke:rgba(255,255,255,.55);stroke-width:1.5;fill:none}
+.pc-fig .dsh{stroke:rgba(207,201,234,.5);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+.pc-fig .brk{stroke:rgba(207,201,234,.6);stroke-width:1.2;fill:none}
+.pc-fig .brk-c{stroke:var(--accent);stroke-width:1.6;fill:none}
+.pc-fig .grd{stroke:rgba(255,255,255,.42);stroke-width:2;fill:none}
+.pc-fig .obj{fill:#8b5cf6;stroke:#c4b5fd;stroke-width:1.2}
+.pc-fig .whl{fill:#1b1533;stroke:#a78bfa;stroke-width:1.4}
+.pc-fig .plt{fill:#00d4e8;opacity:.9}
+.pc-fig .hl{fill:#00d4e8;stroke:#bff5fb;stroke-width:1}
+.pc-fig .wv{stroke:#00d4e8;stroke-width:2;fill:none;stroke-linecap:round}
+.pc-fig .arr-c{stroke:#00d4e8;stroke-width:2;fill:none;stroke-linecap:round}
+.pc-fig .arr-p{stroke:#a78bfa;stroke-width:2;fill:none;stroke-linecap:round}
+.pc-fig .arr-w{stroke:#cfc9ea;stroke-width:1.8;fill:none;stroke-linecap:round}
+.pc-fig .ring{stroke:rgba(0,212,232,.42);stroke-width:1.2;fill:none}
+.pc-fig .ring-c{stroke:rgba(74,222,128,.55)}
+.pc-fig .ring-d{stroke:rgba(251,113,133,.55)}
+.pc-fig .ok{fill:#4ade80}
+.pc-fig .bad{fill:#fb7185}
+
+/* ---------- المعنى والقانون ---------- */
+.pc-say{margin:0;font-size:11.9px;line-height:1.8;color:var(--muted)}
+.pc-eq{
+  display:flex;flex-direction:column;gap:5px;
+  padding:9px 10px;border-radius:12px;
+  background:linear-gradient(180deg, rgba(124,58,237,.20), rgba(124,58,237,.09));
+  border:1px solid rgba(167,139,250,.34);
+}
+.pc-eq-line{display:flex;flex-direction:column;gap:1px;align-items:center}
+.pc-eq-l{font-size:9.6px;color:#bda9ff;letter-spacing:.01em}
+.pc-eq-v{
+  font-family:'Cambria Math','Segoe UI Symbol',var(--font-ar),serif;
+  font-size:15.5px;line-height:1.75;color:#fff;font-weight:600;
+  text-align:center;letter-spacing:.01em;unicode-bidi:isolate;
+}
+.pc-eq-v sub,.pc-eq-v sup{font-size:.66em;font-weight:600}
+.pc-eq-v i{font-style:italic}
+.pc-eq-v .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .22em}
+.pc-eq-v .fr-n{border-bottom:1px solid rgba(255,255,255,.75);padding:0 .32em;line-height:1.35}
+.pc-eq-v .fr-d{padding:0 .32em;line-height:1.35}
+
+.pc-unit{display:flex;align-items:center;gap:6px;font-size:10.6px;color:var(--muted-2)}
+.pc-unit span{opacity:.8}
+.pc-unit b{
+  font-family:var(--font-mono);font-size:10.4px;font-weight:600;color:#bfe9f2;
+  background:rgba(0,212,232,.10);border:1px solid rgba(0,212,232,.24);
+  padding:1px 7px;border-radius:999px;
+}
+.pc-cond{
+  margin:0;font-size:10.8px;line-height:1.7;color:#fcd9a1;
+  padding:5px 8px;border-radius:9px;
+  background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.22);
+}
+
+/* ---------- رموز القياس ---------- */
+.pc-syms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.pc-syms li{display:flex;align-items:baseline;gap:6px;font-size:10.7px;line-height:1.6;color:var(--muted-2)}
+.pc-syms i{
+  flex:0 0 auto;font-family:'Cambria Math',var(--font-mono),serif;font-style:italic;
+  font-size:11.4px;color:#cbb8ff;min-width:34px;
+}
+.pc-syms span{flex:1 1 auto;color:#c9c3e4}
+.pc-syms em{
+  flex:0 0 auto;font-family:var(--font-mono);font-style:normal;font-size:9.6px;
+  color:#8f88b5;background:rgba(255,255,255,.05);padding:0 5px;border-radius:6px;
+}
+
+/* ---------- الفوتر ---------- */
+.pc-foot{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:3px}
+.pc-lesson{
+  font-size:9.8px;color:#b9b2dc;padding:2px 7px;border-radius:7px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
+}
+.pc-tag{
+  font-size:9.6px;font-weight:700;color:#7ff0d0;padding:2px 7px;border-radius:7px;
+  background:rgba(0,212,232,.10);border:1px solid rgba(0,212,232,.26);
+}
+.pc-note{
+  margin:12px 2px 0;font-size:10.8px;line-height:1.8;color:var(--muted-2);opacity:.85;
+}
+
+/* ---------- الموبايل ---------- */
+@media (max-width:620px){
+  .pc{padding:14px 11px 12px;border-radius:18px;margin:14px 0 4px}
+  .pc-head h3{font-size:16px}
+  .pc-sub{font-size:12px}
+  .pc-grid{grid-template-columns:1fr;gap:10px}
+  .pc-eq-v{font-size:15px}
+  .pc-fig text{font-size:12px}
+}
+@media (max-width:380px){
+  .pc-eq-v{font-size:13.6px}
+}
+
+/* ---------- طباعة: ورقة مراجعة ---------- */
+@media print{
+  .pc{background:#fff;border-color:#ccc;box-shadow:none}
+  .pc-head h3,.pc-tt b,.pc-eq-v{color:#000}
+  .pc-say,.pc-sub,.pc-syms span,.pc-syms em{color:#333}
+  .pc-card{break-inside:avoid;border-color:#ccc;background:#fff}
+  .pc-chips{display:none}
+}

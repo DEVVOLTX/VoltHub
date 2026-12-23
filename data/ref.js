@@ -994,7 +994,8 @@
 
   const state = { tab: 'diseases', q: '', spec: '', form: '' };
 
-  function norm(s) { return String(s).toLowerCase().replace(/[\u064B-\u065F]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه'); }
+  /* تطبيع البحث الموحّد بتاع الموقع كله (js/search-norm.js) */
+  function norm(s) { return (window.VHNorm ? window.VHNorm.norm(s) : String(s == null ? '' : s).toLowerCase()); }
 
   // صور الأمراض: كلها من Wikimedia Commons بترخيص مفتوح، وبتتحمل بالرابط. g=1 يعني صورة حساسة بتتخبي لحد ما تضغط.
   const IMG = {
@@ -1382,14 +1383,14 @@
 
     const out = root.querySelector('#refList');
     function draw() {
-      const n = norm(state.q.trim());
-      const items = list.filter(x => {
+      const qRaw = String(state.q || '').trim();
+      const pool = list.filter(x => {
         if (state.spec && x.spec.split(' / ').indexOf(state.spec) === -1) return false;
         if (meds && state.form && x.forms.indexOf(state.form) === -1) return false;
-        if (!n) return true;
-        const hay = norm(JSON.stringify(x));
-        return hay.indexOf(n) !== -1;
+        return true;
       });
+      /* تطبيع ← احتياطي ق↔ك ← رجوع للبحث بالحرف */
+      const items = qRaw ? VHNorm.filter(pool, qRaw, x => JSON.stringify(x)).items : pool;
       out.innerHTML = items.length
         ? `<div class="ref-count">${items.length} نتيجة</div>` + items.map(dis ? diseaseCard : meds ? medCard : drugCard).join('')
         : '<div class="empty">مفيش نتايج. جرّب كلمة تانية أو شيل الفلتر.</div>';

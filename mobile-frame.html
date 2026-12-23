@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>VoltHub — معاينة الموبايل</title>
+<style>
+  body{margin:0;background:#0a0718;font-family:'Cairo',system-ui,sans-serif;color:#e8e3ff;
+       display:flex;justify-content:center;padding:22px 0 0}
+  .phone{width:390px;border-radius:34px;padding:9px;background:linear-gradient(160deg,#241a4d,#120c2c);
+         border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 70px -30px #000}
+  .screen{width:372px;height:var(--h,1100px);border-radius:27px;overflow:hidden;background:#06040f;position:relative}
+  iframe{width:372px;height:var(--h,1100px);border:0;display:block}
+  .cap{width:390px;margin:10px auto 0;text-align:center;font-size:11px;color:#8b83b5}
+</style>
+</head>
+<body>
+<div>
+  <div class="phone"><div class="screen"><iframe id="f"></iframe></div></div>
+  <div class="cap" id="cap">VoltHub · معاينة موبايل 390px</div>
+</div>
+<script>
+  var Q = new URLSearchParams(location.search);
+  var d = Q.get('d') || 'a';
+  var F = Q.get('f') || ('direction-' + d + '.html');
+  var view = Q.get('view') || '';
+  var extra = [];
+  if (Q.get('tab')) extra.push('tab=' + Q.get('tab'));
+  if (view) extra.push('view=' + view);
+  var H = (new URLSearchParams(location.search).get('h') || '1100');
+  document.querySelector('.phone').style.setProperty('--h', H + 'px');
+  var tab = (new URLSearchParams(location.search).get('tab') || '');
+  document.getElementById('f').src = F + (extra.length ? '?' + extra.join('&') : '');
+  var names = { a: 'أ «بطاقة»', b: 'ب «لوحة»', c: 'ج «مسار»' };
+  document.getElementById('cap').textContent = (Q.get('f') ? 'تابات اللغة (A + B)' : 'اتجاه ' + (names[d] || d)) + ' — موبايل 390px' + (Q.get('view') ? ' · عرض ' + (Q.get('view') === 'grid' ? 'شبكة' : 'بطاقة') : '');
+</script>
+</body>
+</html>

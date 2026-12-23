@@ -26,6 +26,7 @@ module.exports = async function handler(req, res) {
   const unit_name = L.clean(body.unit_name, 160);
   const unit_type = L.clean(body.unit_type, 20).toLowerCase();
   const issued_on = L.clean(body.issued_on, 10) || L.todayInCairo();
+  const holder_email = L.clean(body.holder_email, 160).toLowerCase();
 
   if (!holder_name) return L.send(res, 400, { ok: false, error: 'holder_name_required' });
   if (!unit_name) return L.send(res, 400, { ok: false, error: 'unit_name_required' });
@@ -40,7 +41,9 @@ module.exports = async function handler(req, res) {
     unit_name,
     unit_type,
     unit_sub: L.clean(body.unit_sub, 200) || null,
-    issued_on
+    issued_on,
+    /* اختياري: إيميل صاحب الشهادة — بيربط الشهادة بحسابه عشان يضيف مشاريع */
+    holder_email: holder_email || null
   });
   if (!issued.ok) {
     return L.send(res, 502, {

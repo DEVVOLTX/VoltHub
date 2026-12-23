@@ -307,6 +307,7 @@
   المسرد ده مبني على جرد مصطلحات المنصة، والتعديل عليه في ملف واحد.
 </footer>
 
+<script src="../js/search-norm.js"></script>
 <script>
 (function () {
   'use strict';
@@ -348,18 +349,8 @@
   var ALL = [], VIEW = [], shown = 0;
   var state = { q: '', level: '', group: '' };
 
-  /* ---------- تطبيع البحث: نفس تطبيع app.js ---------- */
-  var TASHKEEL = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
-  var LETTER = /[\p{L}\p{N}]/u;
-  var AR_FIX = /[أإآٱىؤئةڤڢڥڪڰکگﻜ]/g;
-  var FIX = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ؤ': 'و', 'ئ': 'ي', 'ة': 'ه',
-              'ڤ': 'ف', 'ڢ': 'ف', 'ڥ': 'ف', 'ڪ': 'ك', 'ڰ': 'ك', 'ک': 'ك', 'گ': 'ك', 'ﻜ': 'ك' };
-  var NON_WORD = /[^\p{L}\p{N}]+/gu;
-  function norm(s) {
-    if (s == null) return '';
-    return String(s).toLowerCase().replace(TASHKEEL, '').replace(AR_FIX, function (c) { return FIX[c]; })
-      .replace(NON_WORD, ' ').trim();
-  }
+  /* ---------- تطبيع البحث: دالة واحدة لكل الموقع (js/search-norm.js) ---------- */
+  var norm = window.VHNorm.norm;
 
   /* ---------- أرقام عربية هندية ---------- */
   var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -502,9 +493,7 @@
     return best;
   }
 
-  function apply() {
-    var toks = tokens(state.q);
-    var qn = norm(state.q);
+  function collect(qn, toks) {
     var out = [];
     for (var i = 0; i < ALL.length; i++) {
       var t = ALL[i];
@@ -513,6 +502,30 @@
       var s = rankOf(t, qn, toks);
       if (!s) continue;
       out.push({ t: t, s: s, i: i });
+    }
+    return out;
+  }
+
+  function apply() {
+    var qRaw = String(state.q || '').trim();
+    var toks = tokens(qRaw);
+    var qn = norm(qRaw);
+    var out = collect(qn, toks);
+    /* مفيش نتايج بالتطبيع؟ احتياطي ق↔ك، وبعده البحث القديم بالحرف */
+    if (qRaw && !out.length) {
+      var vs = VHNorm.variants(qRaw);
+      for (var vi = 0; vi < vs.length && !out.length; vi++) {
+        out = collect(vs[vi], vs[vi].split(' ').filter(Boolean));
+      }
+      if (!out.length) {
+        var low = qRaw.toLowerCase();
+        for (var j = 0; j < ALL.length; j++) {
+          var tj = ALL[j];
+          if (state.level && tj.level !== state.level) continue;
+          if (state.group && tj.group !== state.group) continue;
+          if ((tj.en + ' ' + tj.ar + ' ' + tj.def).toLowerCase().indexOf(low) !== -1) out.push({ t: tj, s: 1, i: j });
+        }
+      }
     }
     var weakOnly = false;
     if (toks.length) {

@@ -3373,35 +3373,248 @@
     }
     [w, h].forEach(x => x.addEventListener('input', calc));
   }
+  /* --- 5.4 حاسبة السعرات والماكروز ---
+     الحرقة بمعادلة Mifflin-St Jeor، وبعدها هدف سعرات (تثبيت / تنشيف / تضخيم)
+     وتقسيم بروتين وكارب ودهون بالجرام من نسبة من السعرات (٤ و٤ و٩ سعرة لكل جرام). */
+  const CM_PRESETS = {
+    balanced: { p: 25, c: 45, f: 30 },
+    high: { p: 35, c: 40, f: 25 },
+    low: { p: 30, c: 20, f: 50 }
+  };
+  const CM_GOALS = {
+    hold: { pct: 0 },
+    cut: { pct: -0.15 },
+    bulk: { pct: 0.10 }
+  };
+  function cmCSS() {
+    if (document.getElementById('cmCSS')) return;
+    const st = document.createElement('style');
+    st.id = 'cmCSS';
+    st.textContent = [
+      '.cm-lbl{font-size:11.5px;color:var(--muted-2);margin:13px 0 6px;font-weight:700}',
+      '.cm-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}',
+      '.cm-f{display:flex;flex-direction:column;gap:4px;min-width:0}',
+      '.cm-f>span{font-size:10.5px;color:var(--muted-2)}',
+      '.cm-f.wide{grid-column:1/-1}',
+      '.cm-f .inp{width:100%;flex:none}',
+      '.cm-hint{line-height:1.9;overflow-wrap:anywhere}',
+      '.cm-eq{font-family:var(--font-mono);font-size:11.5px;color:var(--muted-2);background:#061014;border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin:11px 0 0;text-align:center;overflow-x:auto;white-space:nowrap}',
+      '.cm-goals,.cm-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}',
+      '.cm-goal{background:#081014;border:1px solid var(--line);border-radius:11px;padding:9px 6px;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;line-height:1.35;transition:border-color .15s,background .15s,color .15s}',
+      '.cm-goal small{display:block;font-size:10.5px;font-weight:400;color:var(--muted-2);margin-top:3px}',
+      '.cm-goal:hover{border-color:var(--line-strong);color:var(--text)}',
+      '.cm-goal.on{border-color:var(--line-strong);background:rgba(0,212,232,.13);color:var(--accent-2)}',
+      '.cm-goal.on small{color:var(--muted)}',
+      '.cm-hero{margin:12px 0 2px;padding:13px 12px 11px;border:1px solid var(--line-strong);border-radius:14px;background:radial-gradient(120% 130% at 50% 0,rgba(0,212,232,.10),rgba(6,16,20,.9));text-align:center}',
+      '.cm-kcal{font-family:var(--font-mono);font-size:36px;font-weight:700;color:var(--accent-2);line-height:1.1;letter-spacing:-.5px}',
+      '.cm-hero-u{font-size:12.5px;color:var(--muted)}',
+      '.cm-hero-sub{font-size:11.5px;color:var(--muted-2);margin-top:6px;line-height:1.8}',
+      '.cm-hero-sub b{color:var(--muted);font-weight:600}',
+      '.cm-presets{display:flex;gap:6px;flex-wrap:wrap}',
+      '.cm-pre{flex:1 1 30%;min-width:92px;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-family:inherit;font-size:12px;font-weight:700;padding:7px 4px;cursor:pointer;line-height:1.35;transition:border-color .15s,background .15s,color .15s}',
+      '.cm-pre small{display:block;font-size:10px;font-weight:400;color:var(--muted-2);margin-top:2px;font-family:var(--font-mono);direction:ltr}',
+      '.cm-pre:hover{border-color:var(--line-strong);color:var(--text)}',
+      '.cm-pre.on{border-color:var(--line-strong);background:rgba(0,212,232,.13);color:var(--accent-2)}',
+      '.cm-pre.on small{color:var(--muted)}',
+      '.cm-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}',
+      '.cm-card{border:1px solid var(--line);border-radius:12px;background:#061014;padding:10px 7px;text-align:center;min-width:0}',
+      '.cm-card[data-m="p"]{border-color:rgba(0,212,232,.30)}',
+      '.cm-card .cm-k{display:block;font-size:11.5px;color:var(--muted)}',
+      '.cm-card .cm-g{display:block;font-family:var(--font-mono);font-size:19px;color:var(--text);line-height:1.3;margin:2px 0 1px;white-space:nowrap}',
+      '.cm-card .cm-g i{font-style:normal;font-size:10.5px;color:var(--muted-2);font-family:var(--font-ar)}',
+      '.cm-card .cm-meta{display:block;font-size:10.5px;color:var(--muted-2)}',
+      '.cm-card .cm-perkg{display:block;font-size:10.5px;color:var(--accent);margin-top:3px;font-family:var(--font-mono);direction:ltr}',
+      '.cm-check{font-size:11.5px;line-height:1.85;margin:9px 0 0;color:var(--muted);word-break:break-word}',
+      '.cm-check.ok{color:var(--ok)}',
+      '.cm-check.bad{color:#ff9a9a}',
+      '.cm-pk{font-size:11.5px;line-height:1.85;margin:5px 0 0;color:var(--muted-2)}',
+      '.cm-warn{font-size:11.5px;line-height:1.85;margin:6px 0 0;color:#ffb648}',
+      '.cm-nums{margin-top:2px}',
+      '.cm-nums label{display:flex;flex-direction:column;gap:4px;min-width:0}',
+      '.cm-nums span{font-size:10.5px;color:var(--muted-2)}',
+      '.cm-nums .inp{width:100%;flex:none;text-align:center;font-family:var(--font-mono);font-size:13px;padding:7px 4px}',
+      '.cm-sum{font-size:11px;color:var(--muted-2);margin:6px 0 0}',
+      '.cm-sum.bad{color:#ff9a9a}',
+      '@media (max-width:430px){.cm-kcal{font-size:31px}.cm-card{padding:9px 5px}.cm-card .cm-g{font-size:16.5px}.cm-card .cm-k{font-size:11px}.cm-goal{font-size:11.5px;padding:8px 4px}.cm-pre{font-size:11.5px}}'
+    ].join('');
+    document.head.appendChild(st);
+  }
   function calories(root) {
+    cmCSS();
     root.appendChild(el(`<div>
-      <div class="field-row">
-        <select class="inp sex" aria-label="النوع"><option value="m">ذكر</option><option value="f">أنثى</option></select>
-        <input class="inp age" type="number" inputmode="numeric" placeholder="السن (سنة)" aria-label="السن">
+      <div class="cm-form">
+        <label class="cm-f"><span>النوع</span><select class="inp sex" aria-label="النوع"><option value="m">ذكر</option><option value="f">أنثى</option></select></label>
+        <label class="cm-f"><span>السن (سنة)</span><input class="inp age" type="number" inputmode="numeric" placeholder="مثال: 25" aria-label="السن"></label>
+        <label class="cm-f"><span>الوزن (كجم)</span><input class="inp w" type="number" inputmode="decimal" placeholder="مثال: 78" aria-label="الوزن"></label>
+        <label class="cm-f"><span>الطول (سم)</span><input class="inp h" type="number" inputmode="decimal" placeholder="مثال: 178" aria-label="الطول"></label>
+        <label class="cm-f wide"><span>النشاط اليومي</span><select class="inp act" aria-label="النشاط">
+          <option value="1.2">قليل الحركة (قعدة أغلب اليوم)</option>
+          <option value="1.375">نشاط خفيف (تمرين ١–٣ أيام)</option>
+          <option value="1.55">نشاط متوسط (٣–٥ أيام)</option>
+          <option value="1.725">نشاط عالي (٦–٧ أيام)</option>
+          <option value="1.9">نشاط شديد جدًا</option>
+        </select></label>
       </div>
-      <div class="field-row">
-        <input class="inp w" type="number" inputmode="decimal" placeholder="الوزن (كجم)" aria-label="الوزن">
-        <input class="inp h" type="number" inputmode="decimal" placeholder="الطول (سم)" aria-label="الطول">
+
+      <p class="cm-lbl">هدفك</p>
+      <div class="cm-goals" role="group" aria-label="هدف السعرات">
+        <button type="button" class="cm-goal" data-goal="hold" aria-pressed="false">تثبيت الوزن<small>سعراتك = حرقتك</small></button>
+        <button type="button" class="cm-goal" data-goal="cut" aria-pressed="false">تنشيف<small>−15% من الحرقة</small></button>
+        <button type="button" class="cm-goal" data-goal="bulk" aria-pressed="false">تضخيم<small>+10% من الحرقة</small></button>
       </div>
-      <div class="field-row"><select class="inp act" aria-label="النشاط">
-        <option value="1.2">قليل الحركة (قعدة أغلب اليوم)</option>
-        <option value="1.375">نشاط خفيف (تمرين ١–٣ أيام)</option>
-        <option value="1.55">نشاط متوسط (٣–٥ أيام)</option>
-        <option value="1.725">نشاط عالي (٦–٧ أيام)</option>
-        <option value="1.9">نشاط شديد جدًا</option>
-      </select></div>
-      <div class="out">—</div><p class="hint">معادلة Mifflin-St Jeor: 10×الوزن + 6.25×الطول − 5×السن، ثم +5 للذكر أو −161 للأنثى. بعدها × معامل النشاط.</p>
-      ${NOTE('تقدير تعليمي تقريبي للسعرات اللي الجسم بيحرقها. مش خطة غذائية ولا نصيحة للتخسيس أو التضخيم. للنظام الغذائي استشر أخصائي تغذية.')}
+
+      <div class="cm-hero">
+        <div><span class="cm-kcal">—</span> <span class="cm-hero-u">سعرة في اليوم</span></div>
+        <div class="cm-hero-sub">املا الوزن والطول والسن الأول</div>
+      </div>
+
+      <p class="cm-lbl">تقسيم الماكروز</p>
+      <div class="cm-presets" role="group" aria-label="تقسيم الماكروز">
+        <button type="button" class="cm-pre" data-preset="balanced" aria-pressed="true">متوازن<small>25 / 45 / 30</small></button>
+        <button type="button" class="cm-pre" data-preset="high" aria-pressed="false">عالي البروتين<small>35 / 40 / 25</small></button>
+        <button type="button" class="cm-pre" data-preset="low" aria-pressed="false">منخفض الكارب<small>30 / 20 / 50</small></button>
+      </div>
+
+      <div class="cm-cards">
+        <div class="cm-card" data-m="p"><span class="cm-k">بروتين</span><b class="cm-g">—</b><span class="cm-meta">—</span><span class="cm-perkg"></span></div>
+        <div class="cm-card" data-m="c"><span class="cm-k">كارب</span><b class="cm-g">—</b><span class="cm-meta">—</span><span class="cm-perkg"></span></div>
+        <div class="cm-card" data-m="f"><span class="cm-k">دهون</span><b class="cm-g">—</b><span class="cm-meta">—</span><span class="cm-perkg"></span></div>
+      </div>
+
+      <p class="cm-check" hidden></p>
+      <p class="cm-pk" hidden></p>
+      <p class="cm-warn" hidden>الهدف أقل من 1,200 سعرة في اليوم. دايت قليل جدًا كده محتاج متابعة من أخصائي تغذية، والأرقام هنا تقديرية.</p>
+
+      <p class="cm-lbl">النسب % (تقدر تعدّلها بنفسك)</p>
+      <div class="cm-nums">
+        <label><span>بروتين %</span><input class="inp cm-in" data-in="p" type="number" inputmode="numeric" min="0" max="100" step="1" value="25" aria-label="نسبة البروتين"></label>
+        <label><span>كارب %</span><input class="inp cm-in" data-in="c" type="number" inputmode="numeric" min="0" max="100" step="1" value="45" aria-label="نسبة الكارب"></label>
+        <label><span>دهون %</span><input class="inp cm-in" data-in="f" type="number" inputmode="numeric" min="0" max="100" step="1" value="30" aria-label="نسبة الدهون"></label>
+      </div>
+      <p class="cm-sum">المجموع 100%</p>
+
+      <div class="cm-eq" dir="ltr">BMR = 10 × kg + 6.25 × cm − 5 × age</div>
+      <p class="hint cm-hint">وبعد كده +5 لو ذكر أو −161 لو أنثى، والنتيجة × معامل النشاط = حرقتك اليومية. وكل جرام بروتين أو كارب = 4 سعرة، وكل جرام دهون = 9 سعرة.</p>
+      ${NOTE('تقدير تعليمي مش نصيحة طبية ولا خطة غذائية. الأرقام تقريبية وبتتغير من جسم لجسم. لو عندك حالة صحية (سكر، ضغط، كلى، قلب، حمل) أو سنك تحت 18، راجع طبيب أو أخصائي تغذية قبل ما تعتمد عليها.')}
     </div>`));
-    const q = (s) => root.querySelector(s), out = q('.out');
+
+    const q = (s) => root.querySelector(s);
+    const state = { goal: 'hold', preset: 'balanced', pct: { p: 25, c: 45, f: 30 } };
+    const setCards = (p, c, f, target, kg) => {
+      const fill = (m, grams, pct) => {
+        const card = q('.cm-card[data-m="' + m + '"]');
+        card.querySelector('.cm-g').innerHTML = '<span dir="ltr">' + fmt(grams) + '</span> <i>جم</i>';
+        card.querySelector('.cm-meta').innerHTML = '<span dir="ltr">' + fmt(pct) + '%</span> · <span dir="ltr">' + fmt(Math.round(grams * (m === 'f' ? 9 : 4))) + '</span> سعرة';
+      };
+      fill('p', p, state.pct.p);
+      fill('c', c, state.pct.c);
+      fill('f', f, state.pct.f);
+      const perKg = kg > 0 ? p / kg : 0;
+      q('.cm-card[data-m="p"] .cm-perkg').textContent = perKg ? perKg.toFixed(1) + ' جم/كجم' : '';
+    };
+
     function calc() {
       const a = num(q('.age').value), kg = num(q('.w').value), cm = num(q('.h').value);
-      if (!(a > 0) || !(kg > 0) || !(cm > 0)) { out.textContent = '—'; return; }
+      const heroN = q('.cm-kcal'), heroSub = q('.cm-hero-sub'), check = q('.cm-check'), pkLine = q('.cm-pk');
+      const sum = state.pct.p + state.pct.c + state.pct.f;
+      const sumEl = q('.cm-sum');
+      sumEl.textContent = 'المجموع ' + fmt(sum) + '%' + (Math.abs(sum - 100) > 0.01 ? ' — لازم يساوي 100%' : '');
+      sumEl.classList.toggle('bad', Math.abs(sum - 100) > 0.01);
+
+      if (!(a > 0) || !(kg > 0) || !(cm > 0)) {
+        heroN.textContent = '—';
+        heroSub.textContent = 'املا الوزن والطول والسن الأول';
+        root.querySelectorAll('.cm-card').forEach(c => {
+          c.querySelector('.cm-g').textContent = '—';
+          c.querySelector('.cm-meta').textContent = '—';
+          c.querySelector('.cm-perkg').textContent = '';
+        });
+        check.hidden = true; pkLine.hidden = true;
+        q('.cm-warn').hidden = true;
+        return;
+      }
+
       const bmr = 10 * kg + 6.25 * cm - 5 * a + (q('.sex').value === 'm' ? 5 : -161);
-      const tdee = bmr * num(q('.act').value);
-      out.innerHTML = `${fmt(Math.round(bmr))} <small>سعر/يوم في الراحة (BMR)</small><br>${fmt(Math.round(tdee))} <small>سعر/يوم بالنشاط (تقدير)</small>`;
+      const tdee = Math.round(bmr * num(q('.act').value));
+      const g = CM_GOALS[state.goal];
+      const target = Math.round(tdee * (1 + g.pct));
+      const diff = target - tdee;
+
+      heroN.textContent = fmt(target);
+      const diffTxt = diff === 0
+        ? '<b>سعراتك = حرقتك اليومية</b>'
+        : '<b dir="ltr">' + (diff > 0 ? '+' : '−') + fmt(Math.abs(diff)) + '</b> سعرة (' + (diff > 0 ? '+' : '−') + Math.abs(Math.round(g.pct * 100)) + '% من الحرقة)';
+      let sub = 'حرقك في الراحة <b dir="ltr">' + fmt(Math.round(bmr)) + '</b> · بحركة يومك <b dir="ltr">' + fmt(tdee) + '</b> سعرة<br>' + diffTxt;
+      if (diff !== 0) {
+        const kgWeek = Math.abs(diff) * 7 / 7700;
+        sub += ' · يعني حوالي <b dir="ltr">' + kgWeek.toFixed(1) + '</b> كجم ' + (diff < 0 ? 'نزول' : 'زيادة') + ' في الأسبوع (تقدير)';
+      }
+      heroSub.innerHTML = sub;
+
+      const pG = Math.round(target * state.pct.p / 100 / 4);
+      const cG = Math.round(target * state.pct.c / 100 / 4);
+      const fG = Math.round(target * state.pct.f / 100 / 9);
+      setCards(pG, cG, fG, target, kg);
+
+      const fromMacros = pG * 4 + cG * 4 + fG * 9;
+      const d = fromMacros - target;
+      const inTol = Math.abs(sum - 100) <= 0.01 && Math.abs(d) <= 12;
+      check.hidden = false;
+      check.className = 'cm-check ' + (inTol ? 'ok' : 'bad');
+      check.innerHTML = Math.abs(sum - 100) > 0.01
+        ? 'النسب مجموعها <span dir="ltr">' + fmt(sum) + '%</span> مش 100%، فمجموع الماكروز <span dir="ltr">' + fmt(fromMacros) + '</span> سعرة والهدف <span dir="ltr">' + fmt(target) + '</span> سعرة.'
+        : '<span dir="ltr">4×' + fmt(pG) + ' + 4×' + fmt(cG) + ' + 9×' + fmt(fG) + ' = ' + fmt(fromMacros) + '</span> سعرة · الهدف <span dir="ltr">' + fmt(target) + '</span> سعرة ' + (inTol ? '✓ مطابق' : '✗ فرق ' + fmt(d));
+
+      const perKg = pG / kg;
+      const pr = Math.round(perKg * 10) / 10;
+      const lo = Math.round(kg * 1.6), hi = Math.round(kg * 2.2), minGen = Math.round(kg * 0.8);
+      let verdict;
+      if (pr < 0.8) verdict = 'أقل من الحد الأدنى العام (0.8 جم/كجم)';
+      else if (pr < 1.6) verdict = 'معقول لو مش بتتمرن، وأقل من مدى التمرين (1.6–2.2 جم/كجم)';
+      else if (pr <= 2.2) verdict = 'داخل مدى التمرين المعتاد (1.6–2.2 جم/كجم)';
+      else if (pr <= 3) verdict = 'أعلى من المدى المعتاد، وشايع عند اللي بيتمرنوا بجد';
+      else verdict = 'عالية جدًا، وغالب الناس مش محتاجينها';
+      pkLine.hidden = false;
+      pkLine.innerHTML = 'بروتينك <span dir="ltr">' + perKg.toFixed(1) + '</span> جم لكل كجم من وزنك — ' + verdict + '. المدى للتمرين عند وزنك <span dir="ltr">' + fmt(lo) + '–' + fmt(hi) + '</span> جم، والحد العام <span dir="ltr">' + fmt(minGen) + '</span> جم.';
+      q('.cm-warn').hidden = target >= 1200;
     }
+
+    root.querySelectorAll('[data-goal]').forEach(b => b.addEventListener('click', () => {
+      state.goal = b.getAttribute('data-goal');
+      root.querySelectorAll('[data-goal]').forEach(x => {
+        const on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      calc();
+    }));
+
+    root.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+      state.preset = b.getAttribute('data-preset');
+      state.pct = Object.assign({}, CM_PRESETS[state.preset]);
+      root.querySelectorAll('[data-preset]').forEach(x => {
+        const on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      root.querySelectorAll('.cm-in').forEach(i => { i.value = state.pct[i.getAttribute('data-in')]; });
+      calc();
+    }));
+
+    root.querySelectorAll('.cm-in').forEach(i => i.addEventListener('input', () => {
+      const k = i.getAttribute('data-in');
+      const v = num(i.value);
+      state.pct[k] = isFinite(v) ? Math.max(0, Math.min(100, v)) : 0;
+      state.preset = null;
+      root.querySelectorAll('[data-preset]').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+      calc();
+    }));
+
     root.querySelectorAll('input,select').forEach(x => { x.addEventListener('input', calc); x.addEventListener('change', calc); });
+    root.querySelector('[data-goal="hold"]').classList.add('on');
+    root.querySelector('[data-goal="hold"]').setAttribute('aria-pressed', 'true');
+    root.querySelector('[data-preset="balanced"]').classList.add('on');
+    calc();
   }
   function water(root) {
     root.appendChild(el(`<div>
@@ -3781,10 +3994,11 @@
     const list = root.querySelector('.rr-list'), qi = root.querySelector('.rr-q');
     const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     function draw() {
-      const t = qi.value.trim().toLowerCase();
+      const t = String(qi.value || '').trim();
       let html = '', n = 0;
       REFR.forEach(g => {
-        const rows = g[1].filter(r => !t || (g[0] + ' ' + r.join(' ')).toLowerCase().includes(t));
+        /* تطبيع موحّد + احتياطي ق↔ك + رجوع للحرف (js/search-norm.js) */
+        const rows = !t ? g[1] : VHNorm.filter(g[1], t, (r) => g[0] + ' ' + r.join(' ')).items;
         if (!rows.length) return;
         n += rows.length;
         html += `<h4 style="margin:12px 0 6px;font-size:14px">${g[0]}</h4><div style="display:flex;flex-direction:column;gap:6px">${rows.map(r => `
@@ -8492,7 +8706,7 @@
     clincalc:   { title: 'حاسبات إكلينيكية', icon: '🩺', desc: 'GFR، BSA، Anion gap، GCS، Apgar، Wells وغيرها، للتعلم فقط' },
     refranges:  { title: 'مراجع قيم التحاليل', icon: '📋', desc: 'مدى القيم الطبيعية للتحاليل الشائعة مع بحث' },
     bmi:        { title: 'حاسبة BMI', icon: '⚖️', desc: 'مؤشر كتلة الجسم، للتعلم فقط' },
-    calories:   { title: 'حاسبة السعرات', icon: '🔥', desc: 'تقدير الحرق اليومي بمعادلة Mifflin-St Jeor' },
+    calories:   { title: 'حاسبة السعرات والماكروز', icon: '🔥', desc: 'حرقك اليومي بمعادلة Mifflin-St Jeor، وهدف تنشيف أو تضخيم، وتقسيم بروتين وكارب ودهون بالجرام' },
     water:      { title: 'حاسبة المياه', icon: '💧', desc: 'تقدير تقريبي لاحتياج السوائل' },
     labs:       { title: 'تحويل وحدات التحاليل', icon: '🧪', desc: 'سكر، دهون، كرياتينين وغيرها بين mg/dL و mmol/L' },
     flashcards: { title: 'فلاش كاردز طبية', icon: '🗂️', desc: 'مصطلحات وتشريح وفسيولوجي وأدوية وأمراض وتحاليل وإسعاف' },
@@ -8740,13 +8954,11 @@
     }
 
     function drawList() {
-      const term = String(q('.crm-q').value || '').trim().toLowerCase();
+      const term = String(q('.crm-q').value || '').trim();
       const f = q('.crm-f').value;
-      const list = db.filter(x => {
-        if (f !== 'all' && x.status !== f) return false;
-        if (!term) return true;
-        return [x.name, x.phone, x.note, x.source].join(' ').toLowerCase().indexOf(term) !== -1;
-      }).sort((a, b) => {
+      const pool = db.filter(x => f === 'all' || x.status === f);
+      /* تطبيع موحّد + احتياطي ق↔ك + رجوع للحرف (js/search-norm.js) */
+      const list = (term ? VHNorm.filter(pool, term, x => [x.name, x.phone, x.note, x.source].join(' ')).items : pool).sort((a, b) => {
         const la = late(a) ? 0 : 1, lb = late(b) ? 0 : 1;
         if (la !== lb) return la - lb;
         return (b.touched || '').localeCompare(a.touched || '');
@@ -8942,6 +9154,29 @@
     META[id] = { title: EXT_TOOLS[id].title, icon: EXT_TOOLS[id].icon, desc: EXT_TOOLS[id].desc };
     BUILDERS[id] = function (root) { extTool(root, id); };
   });
+
+  /* ============================================================
+     أداة التشريح التفاعلية — anatomy
+     الكود نفسه في js/anatomy.js (بيتحمّل من index.html ومن
+     tools-frame). لو الأداة اتفتحت قبل ما الملف يوصل، بنحمّله هنا.
+     ============================================================ */
+  META.anatomy = {
+    title: 'التشريح التفاعلي',
+    icon: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="4.6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.4v6.2M12 13.6l-3.6 6.2M12 13.6l3.6 6.2M7.6 10.4h8.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="13.6" r="1.5" fill="currentColor"/></svg>',
+    desc: 'هيكل وعضلات وأعضاء وأعصاب وشرايين وأوردة كطبقات تتشغّل وتتقفل، وبطاقة لكل عضو باسمه ووظيفته'
+  };
+  BUILDERS.anatomy = function (root) {
+    function run() {
+      if (window.VH_ANATOMY) { window.VH_ANATOMY.mount(root, {}); return; }
+      root.innerHTML = '<p style="color:#ffb4b4;font-size:13px">مش قادر أحمّل أداة التشريح — اتأكد من النت وجرب تاني.</p>';
+    }
+    if (window.VH_ANATOMY) { run(); return; }
+    var sc = document.createElement('script');
+    sc.src = '/js/anatomy.js';
+    sc.onload = run;
+    sc.onerror = run;
+    document.head.appendChild(sc);
+  };
 
   window.VOLTHUB_TOOLS = {
     meta: META,

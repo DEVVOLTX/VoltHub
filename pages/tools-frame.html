@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="../css/tools-lab.css">
 <link rel="stylesheet" href="../css/pixelfx.css">
 <link rel="stylesheet" href="../css/holo.css">
+<link rel="stylesheet" href="../css/anatomy.css">
 <link rel="stylesheet" href="../css/heartfx.css">
 <style>
   html,body{margin:0;padding:0;background:#0c0819;color:#eae7f7;font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.65}
@@ -27,6 +28,7 @@
 </head>
 <body>
 <div id="root"><div class="boot">بيفتح…</div></div>
+<script src="../js/search-norm.js"></script>
 <script>
 (function () {
   'use strict';
@@ -64,7 +66,9 @@
   /* سجل مبدئي، عشان tools-files.js يسجّل نفسه عليه */
   window.VOLTHUB_TOOLS = window.VOLTHUB_TOOLS || { meta: {}, mount: function () { return false; } };
 
-  var boot = chunk === 'extra'
+  var boot = chunk === 'anatomy'
+    ? load('../js/tools.js').then(function () { return load('../js/anatomy.js'); })
+    : chunk === 'extra'
     ? load('../js/tools-extra.js')
     : chunk === 'files'
       ? load('../js/tools-files.js')
@@ -88,5 +92,7 @@
   });
 })();
 </script>
+<script src="../js/fileicons.js"></script>
+<script src="../js/fileicons-mount.js"></script>
 </body>
 </html>

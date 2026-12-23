@@ -1,0 +1,40 @@
+/* اتجاه A + B: شريط التابات + مفتاح العرض + شبكة الكروت */
+.ab-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ab-bar .a-tabs{flex:1;margin-bottom:0}
+.a-view{display:inline-flex;padding:4px;gap:3px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.045);flex:0 0 auto}
+.a-view button{height:32px;padding:0 10px;border-radius:9px;display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:11.5px;font-weight:700;white-space:nowrap}
+.a-view button.on{color:#eafcff;background:linear-gradient(180deg,rgba(0,212,232,.24),rgba(0,212,232,.09));box-shadow:inset 0 0 0 1px rgba(0,212,232,.45)}
+.a-note.nato{border-color:rgba(167,139,250,.32);background:rgba(124,58,237,.14);color:#ddd3ff}
+.a-note.nato b{color:#cfc0ff}
+.a-note.nato .mono{font-size:11.5px;letter-spacing:.02em}
+
+/* شبكة B جوه عرض A */
+.ab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ab-grid.one{grid-template-columns:minmax(0,1fr)}
+.ab-grid .b-card{padding:12px 13px;border-radius:15px;border:1px solid var(--line);background:var(--panel)}
+.ab-grid .b-card:hover{border-color:var(--line-strong);background:rgba(255,255,255,.07)}
+.ab-grid .b-card-top{display:flex;align-items:center;gap:7px}
+.ab-grid .b-card-top .idx{font:600 9.5px var(--font-mono);color:var(--muted-2);margin-inline-start:auto}
+.ab-grid .b-w{display:flex;align-items:baseline;gap:8px;margin-top:7px;flex-wrap:wrap}
+.ab-grid .b-w b{font-family:var(--font-dis);font-size:24px;font-weight:400;color:#fff}
+.ab-grid .b-w span{font-size:12px;color:var(--cyan-2);font-family:var(--font-mono)}
+.ab-grid .ar{margin:1px 0 0;font-size:13.5px;font-weight:700}
+.ab-grid .ex{margin:7px 0 0;font-size:11.5px;color:var(--muted);line-height:1.7;direction:ltr;text-align:right}
+.ab-grid .note{margin:7px 0 0;font-size:10.5px;line-height:1.7;color:#e7c99a;padding-top:7px;border-top:1px dashed rgba(255,255,255,.1)}
+.ab-grid .b-card-acts{display:flex;gap:6px;margin-top:9px;align-items:center}
+.ab-grid .b-card-acts .iconbtn{width:32px;height:32px;border-radius:9px}
+.ab-grid .b-card-acts .sv{margin-inline-start:auto;padding:5px 10px;border-radius:9px;font-size:11px;font-weight:800;color:var(--muted);border:1px solid var(--line);background:none}
+.ab-grid .b-card-acts .sv.on{color:#d6ffe4;border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.14)}
+.ab-grid .b-quote{padding:14px 15px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.ab-grid .b-quote .en{margin:0;font-size:15.5px;line-height:1.6;color:#eaf7ff;direction:ltr;text-align:right}
+.ab-grid .b-quote .ar{margin:5px 0 0;font-size:12.5px;color:#cfc7ff}
+.ab-grid .b-quote .why{margin:8px 0 0;font-size:11px;color:var(--muted-2);line-height:1.7}
+
+@media(max-width:640px){
+  .ab-bar{flex-wrap:wrap;gap:8px}
+  .ab-bar .a-tabs{flex:1 1 100%;order:2}
+  .a-view{order:1;margin-inline-start:auto;padding:3px}
+  .a-view button{padding:0 9px;font-size:11px;height:30px}
+  .ab-grid{grid-template-columns:minmax(0,1fr)}
+  .ab-grid .b-w b{font-size:21px}
+}
