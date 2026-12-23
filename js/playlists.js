@@ -42,7 +42,11 @@
     st.textContent = [
       '.vhp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}',
       '.vhp-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}',
+      '.vhp-card{cursor:pointer}',
       '.vhp-card:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.42);box-shadow:0 18px 40px rgba(0,0,0,.45)}',
+      '.vhp-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}',
+      '.vhp-card:active{transform:translateY(-1px) scale(.995)}',
+      '.vhp-btn{pointer-events:none}',
       '.vhp-cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0d0a22;display:block;cursor:pointer}',
       '.vhp-cover img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .35s}',
       '.vhp-card:hover .vhp-cover img{transform:scale(1.07)}',
@@ -108,13 +112,29 @@
       '.vht-toast span{max-width:min(560px,92vw);padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(12,10,30,.96);color:var(--text);font-size:12.5px;line-height:1.7;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s}',
       '.vht-toast.on span{opacity:1;transform:none}',
       '@media (max-width:820px){',
-      '.vhp-grid{grid-template-columns:1fr}',
+      '.vhp-grid{grid-template-columns:1fr;gap:12px}',
+      '.vhp-body{padding:11px 12px 12px;gap:7px}',
       '.vhp-ov{padding:0}',
       '.vhp-modal,.vhs-modal{width:100%;height:100%;max-height:100%;border-radius:0;border:0}',
       '.vhp-grid2{grid-template-columns:1fr;grid-template-rows:auto 1fr}',
       '.vhp-stage{min-height:0;aspect-ratio:16/9}',
       '.vhp-list{border-inline-start:0;border-top:1px solid var(--line);max-height:none;min-height:0;flex:1}',
       '.vhs-modal{height:100%}',
+      '}',
+      /* كروت الفيديو في تاب «فيديوهات»: على الموبايل بقت كارتين في الصف بدل كارت كبير لوحده */
+      '@media (max-width:560px){',
+      '.uv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}',
+      '.uv-item{gap:5px}',
+      '.uv-item__lbl{font-size:10px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline-start:0}',
+      '.uv-card{--size:100%;max-width:100%;--rounded:14px;aspect-ratio:1/1.02;font-size:12px;margin-inline:0}',
+      '.uv-card__view{height:53%}',
+      '.uv-card__content{height:43%;padding-inline:8px}',
+      '.uv-channel__video__name{font-size:.8em;margin-bottom:4px;line-height:1.35}',
+      '.uv-channel__data{gap:6px;margin-bottom:4px}',
+      '.uv-channel__img{--size-channel:22px}',
+      '.uv-channel__name{font-size:.78em}',
+      '.uv-channel__views,.uv-channel__date{font-size:.62em}',
+      '.uv-card__play__icon{transform:scale(.72)}',
       '}'
     ].join('');
     document.head.appendChild(st);
@@ -132,8 +152,9 @@
 
   /* ---------------- الكارت (مشترك) ---------------- */
   function cardShell(o) {
-    return '<article class="vhp-card">'
-      + '<span class="vhp-cover" data-open="' + esc(o.href) + '">'
+    /* الكارت كله قابل للضغط: click + Enter + Space، والزرار شكل بس (مش عنصر تفاعلي جوه عنصر تفاعلي) */
+    return '<article class="vhp-card" data-open="' + esc(o.href) + '" tabindex="0" role="link" aria-label="' + esc(o.title) + '">'
+      + '<span class="vhp-cover">'
       + o.cover
       + '<span class="vhp-badge">' + o.badgeIcon + esc(o.badge) + '</span>'
       + (o.countText ? '<span class="vhp-count">' + esc(o.countText) + '</span>' : '')
@@ -145,7 +166,7 @@
       + (o.note ? '<p class="vhp-note">' + esc(o.note) + '</p>' : '')
       + (o.tags ? '<div class="vhp-tags">' + o.tags + '</div>' : '')
       + '<div class="vhp-actions">'
-      + '<button class="vhp-btn" data-open="' + esc(o.href) + '">' + o.btnIcon + esc(o.btnLabel) + '</button>'
+      + '<span class="vhp-btn">' + o.btnIcon + esc(o.btnLabel) + '</span>'
       + '<a class="vhp-icon" href="' + esc(o.href) + '" target="_blank" rel="noopener noreferrer" data-plain="1" title="افتح في تاب جديد" aria-label="افتح في تاب جديد">' + I.open + '</a>'
       + '</div></div></article>';
   }
@@ -428,7 +449,28 @@
     return false;
   }
 
+  /* الكارت كله بيفتح المشغل/العارض زي يوتيوب */
+  function cardOpen(card, e) {
+    var href = card.getAttribute('data-open') || '';
+    if (!href) return;
+    if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) {
+      var w = window.open(href, '_blank', 'noopener');
+      if (!w) location.href = href;
+      return;
+    }
+    if (!handleExternal(href, false)) {
+      var w2 = window.open(href, '_blank', 'noopener');
+      if (!w2) location.href = href;
+    }
+  }
+
   document.addEventListener('click', function (e) {
+    var card = e.target.closest && e.target.closest('.vhp-card');
+    if (card && !e.target.closest('a')) {
+      e.preventDefault();
+      cardOpen(card, e);
+      return;
+    }
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var inTab = a.closest('#tabBody');
@@ -443,12 +485,18 @@
   }, true);
 
   document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) {
+      var card = e.target.closest && e.target.closest('.vhp-card');
+      if (card && e.target === card) { e.preventDefault(); cardOpen(card, e); return; }
+    }
     if (e.key !== 'Escape') return;
     if (playerEl && playerEl.classList.contains('on')) closePlayer();
     else if (siteEl && siteEl.classList.contains('on')) closeSite();
   });
 
   /* ---------------- الواجهة ---------------- */
+  ensureCSS();   /* الستايل لازم يكون موجود حتى على تاب «فيديوهات» اللي مش بيمر على render */
+
   window.VHPlaylists = {
     count: function (fieldId) { return playlistsOf(fieldId).length; },
     render: render,
