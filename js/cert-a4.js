@@ -172,6 +172,21 @@
   var printBtn = document.getElementById('printBtn');
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
 
+  /* تنزيل الشهادة كصورة PNG من نفس الورقة اللي على الشاشة (js/cert-a4-png.js) */
+  var pngBtn = document.getElementById('pngBtn');
+  if (pngBtn) pngBtn.addEventListener('click', function () {
+    var label = pngBtn.textContent;
+    if (!window.VoltCertA4 || !window.VoltCertA4.downloadPNG) { window.print(); return; }
+    pngBtn.disabled = true;
+    pngBtn.textContent = 'بنجهّز الصورة…';
+    window.VoltCertA4.downloadPNG(2.6, 'volthub-certificate-' + (code || 'sample') + '.png')
+      .then(function () { pngBtn.textContent = 'اتنزلت ✓'; })
+      .catch(function () { pngBtn.textContent = 'حصلت مشكلة'; })
+      .then(function () {
+        setTimeout(function () { pngBtn.disabled = false; pngBtn.textContent = label; }, 2200);
+      });
+  });
+
   window.addEventListener('resize', fit);
   window.addEventListener('beforeprint', function () { sheet.style.transform = 'none'; fitEl.style.height = 'auto'; });
   window.addEventListener('afterprint', fit);

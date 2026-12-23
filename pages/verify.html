@@ -369,6 +369,7 @@
         line-height: 1.7;
       }
       .vrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .vrow #dlPng { grid-column: 1 / -1; }
       .vghost {
         display: flex;
         align-items: center;
@@ -767,6 +768,7 @@
             '<a class="vcta" href="' + esc(href) + '"><span>اعمل زي ' + esc(rec.name) + '</span><span class="arw">←</span></a>' +
             '<p class="vcta-note">نفس المجال من الأول، خطوة بخطوة، مجانًا.</p>' +
             '<div class="vrow">' +
+            '<button class="vghost" type="button" id="dlPng">تنزيل الشهادة (PNG)</button>' +
             '<a class="vghost vopen" href="/pages/certificate?code=' + encodeURIComponent(rec.id) + '">افتح الشهادة في صفحة كاملة</a>' +
             '<button class="vghost" type="button" id="copyBtn">انسخ لينك الشهادة</button>' +
             "</div></div>";
@@ -793,6 +795,28 @@
             var host = document.getElementById("recHost");
             if (host) host.innerHTML = "";
           }
+
+          /* تنزيل الشهادة: بيستخدم نفس محرّك التصدير اللي في صفحة A4
+             (جوه الإطار، نفس الأصل) — فاللي بيتنزّل هو اللي على الشاشة. */
+          var dlPng = document.getElementById("dlPng");
+          if (dlPng) dlPng.addEventListener("click", function () {
+            var f = document.getElementById("certFrame");
+            var api = null;
+            try { api = f && f.contentWindow && f.contentWindow.VoltCertA4; } catch (e) { api = null; }
+            if (!api || !api.downloadPNG) {
+              window.open("/pages/certificate?code=" + encodeURIComponent(rec.id), "_blank");
+              return;
+            }
+            var label = dlPng.textContent;
+            dlPng.disabled = true;
+            dlPng.textContent = "بنجهّز الصورة…";
+            api.downloadPNG(2.6, "volthub-certificate-" + rec.id + ".png")
+              .then(function () { dlPng.textContent = "اتنزلت ✓"; })
+              .catch(function () { dlPng.textContent = "حصلت مشكلة، جرّب تاني"; })
+              .then(function () {
+                setTimeout(function () { dlPng.disabled = false; dlPng.textContent = label; }, 2200);
+              });
+          });
 
           var cp = document.getElementById("copyBtn");
           if (cp) cp.addEventListener("click", function () {
