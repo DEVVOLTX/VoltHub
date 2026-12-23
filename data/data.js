@@ -58841,3 +58841,74 @@ window.VOLTHUB_DATA.langTabs = {
   ]
  }
 };
+
+
+/* ===== التصميم والموشن والمونتاج: كورسات عربي اتأكدت (٥ فيديوهات + قنوات + أدوات) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  if (!D || !D.fields) return;
+
+  var LIMON = { n: 'Limon Design', u: 'https://www.youtube.com/@limon_design', ar: true };
+  var AYA   = { n: 'Aya Ebrahim', u: 'https://www.youtube.com/@aya_2art', ar: true };
+  var HAMO  = { n: 'HAMO | حمو', u: 'https://www.youtube.com/@hamo_editz1', ar: true };
+  var HELAL = { n: 'Muhamd Helal', u: 'https://www.youtube.com/@muhamdhelal', ar: true };
+  var FARES = { n: 'Fares Toson', u: 'https://www.youtube.com/@FaresToson.1', ar: true };
+
+  var T_FIGMA = { n: 'Figma', u: 'https://www.figma.com/' };
+  var T_AI    = { n: 'Adobe Illustrator', u: 'https://www.adobe.com/products/illustrator.html' };
+  var T_PS    = { n: 'Adobe Photoshop', u: 'https://www.adobe.com/products/photoshop.html' };
+  var T_CANVA = { n: 'Canva', u: 'https://www.canva.com/' };
+  var T_AE    = { n: 'Adobe After Effects', u: 'https://www.adobe.com/products/aftereffects.html' };
+  var T_AM    = { n: 'Alight Motion', u: 'https://alightmotion.com/' };
+  var T_CAP   = { n: 'CapCut', u: 'https://www.capcut.com/' };
+  var T_DR    = { n: 'DaVinci Resolve', u: 'https://www.blackmagicdesign.com/products/davinciresolve' };
+  var T_PR    = { n: 'Adobe Premiere Pro', u: 'https://www.adobe.com/products/premiere.html' };
+  var T_AUD   = { n: 'Audacity', u: 'https://www.audacityteam.org/' };
+
+  var ADD = {
+    graphic: {
+      2: {
+        v: { id: '120NDS4WrAs', title: 'تعلم أساسيات التصميم الجرافيكي في ساعة واحدة', channel: 'Limon Design' },
+        ch: [LIMON, AYA],
+        tk: [T_FIGMA, T_AI, T_PS, T_CANVA]
+      }
+    },
+    motion: {
+      0: {
+        v: { id: '_JzkkKhLDAs', title: 'كورس لايت موشن مجاني الحلقه 1 | شرح مقدمه البرنامج', channel: 'HAMO | حمو' },
+        ch: [HAMO, HELAL],
+        tk: [T_AE, T_AM, T_CAP]
+      },
+      3: {
+        v: { id: 'aW7F-o8N3Kg', title: 'مونتاج الريلز علي الهاتف من الصفر من لايت موشن', channel: 'HAMO | حمو' },
+        ch: [HAMO],
+        tk: [T_AM, T_CAP]
+      }
+    },
+    editing: {
+      0: {
+        v: { id: 'ItJb2PFd-ME', title: 'التغذية البصرية وتكوين المشاهد | Scene Composition for Video Editing', channel: 'Muhamd Helal' },
+        ch: [HELAL, FARES],
+        tk: [T_DR, T_PR]
+      },
+      1: {
+        v: { id: '4qIv6U367n8', title: 'ازاي تعمل ساوند ديزاين احترافي | How to make professional sound design', channel: 'Fares Toson' },
+        ch: [FARES],
+        tk: [T_AUD, T_DR]
+      }
+    }
+  };
+
+  Object.keys(ADD).forEach(function (fid) {
+    var f = (D.fields || []).filter(function (x) { return x.id === fid; })[0];
+    if (!f || f.__designAr) return;
+    f.__designAr = true;
+    if (!f.extras) f.extras = {};
+    Object.keys(ADD[fid]).forEach(function (pi) {
+      var key = Number(pi);
+      if (f.extras[key]) return; /* متكتبش فوق أي حاجة موجودة */
+      if (!f.phases[key]) return;
+      f.extras[key] = ADD[fid][pi];
+    });
+  });
+})();
