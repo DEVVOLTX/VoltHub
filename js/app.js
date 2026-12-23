@@ -109,6 +109,42 @@
   ['steps', 'fields', 'phases'].forEach(k => {
     if (!studyDates[k] || typeof studyDates[k] !== 'object' || Array.isArray(studyDates[k])) studyDates[k] = {};
   });
+
+  /* ترحيل أرقام خطوات مجال الموشن جرافيك بعد ما دخلت مرحلة «الكينتيك تايب» في المكان ٣.
+     المراحل من ٢ لـ ٤ اتزحزحت خطوة، فالتقدم المحفوظ motion:pi:si بينقل لرقمه الجديد
+     (تواريخ المذاكرة كمان). بيحصل مرة واحدة. */
+  try {
+    const MK3 = 'volthub.migr.motion-ktype.v1';
+    if (!localStorage.getItem(MK3)) {
+      const mp = progress && progress.motion;
+      if (mp && typeof mp === 'object') {
+        [4, 3, 2].forEach((pi) => {
+          Object.keys(mp).forEach((k) => {
+            const m = /^motion:(\d+):(\d+)$/.exec(k);
+            if (!m || +m[1] !== pi) return;
+            const nk = 'motion:' + (pi + 1) + ':' + m[2];
+            if (!mp[nk]) mp[nk] = mp[k];
+            delete mp[k];
+          });
+        });
+        save(K_PROGRESS, progress);
+      }
+      const sd = studyDates && studyDates.steps;
+      if (sd && typeof sd === 'object') {
+        [4, 3, 2].forEach((pi) => {
+          Object.keys(sd).forEach((k) => {
+            const m = /^motion:(\d+):(\d+)$/.exec(k);
+            if (!m || +m[1] !== pi) return;
+            const nk = 'motion:' + (pi + 1) + ':' + m[2];
+            if (!sd[nk]) sd[nk] = sd[k];
+            delete sd[k];
+          });
+        });
+        save(K_DATES, studyDates);
+      }
+      localStorage.setItem(MK3, '1');
+    }
+  } catch (e) {}
   let notes = load(K_NOTES, {});
   const K_FAV = 'volthub.roadmaps.favorites.v1';
   const K_CHAL = 'volthub.roadmaps.challenges.v1';

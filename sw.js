@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-24.1';
+const VERSION = '2026-12-24.3';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -16,6 +16,8 @@ const SHELL = [
   './js/anatomy.js',
   './css/anatomy.css',
   './js/app.js',
+  './js/shelf.js',
+  './js/proofs.js',
   './js/search-norm.js',
   './js/egypt.js',
   './data/egypt.js',
@@ -39,6 +41,7 @@ const SHELL = [
   './js/orientation.js',
   './js/landscape.js',
   './css/neo.css',
+  './css/shelf.css',
   './css/style.css',
   './css/neo-standalone.css',
   './js/supabase-config.js',
@@ -57,6 +60,7 @@ const SHELL = [
   './data/channels.js',
   './data/skills.js',
   './data/exams.js',
+  './data/proofs.js',
   './data/field-prompts.js',
   './data/langpack-2026-12-23-german-sentences.js',
   './data/fields-pack-2026-12-22-islam-3.js',

@@ -12614,6 +12614,8 @@ https://api.example.com/v1
     motion: [
       CR('After Effects بالعربي', 1, 'https://yt3.googleusercontent.com/ytc/AIdro_kg4BgTYhBFYZs6VjWPHijPQwYhTdSq8DyRh2SKiwnv2w=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@adobeae_ar' }]),
       CR('mostafa makram TV', 1, 'https://yt3.googleusercontent.com/ytc/AIdro_knA3m_UWkNSgsORGKAXUD0uc97Or6OkUsdUcrwyXsDIqA=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@mostafamakram' }, { p: 'فيسبوك', u: 'https://www.facebook.com/mostafa.makram' }, { p: 'انستجرام', u: 'https://www.instagram.com/mostafamakram' }, { p: 'إكس (تويتر)', u: 'https://twitter.com/mostafamakram0' }]),
+      CR('Anas Hamza', 1, 'https://yt3.googleusercontent.com/CMo2RIVzb5mfHOigHphqBnoxQhsXt-Drs4oa_FKVHnermO-QJNVuiGkEpyK0kp7puwpuJnyOB_A=s128-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@anashamza99' }]),
+      CR('دروس ميديا | Wagih Alnajjar', 1, 'https://yt3.googleusercontent.com/EWJaEHrkSTOokT1NSrvJOXmkaXCXRmeuHZ43OawA0N_tAcra3uLIeMbTl-0b4CCLvqFvGsA=s160-c-k-c0x00ffffff-no-rj', [{ p: 'يوتيوب', u: 'https://www.youtube.com/@wagihalnajjar' }]),
       CR('Ben Marriott', 0, 'https://yt3.googleusercontent.com/ytc/AIdro_larhpv3MaxluXgD3HM0SsBSd4-G06zBkkhAP5dWVNVuJhN=s128-c-k-c0x00ffffff-no-rj', [{ p: 'YouTube', u: 'https://www.youtube.com/@BenMarriott' }])
     ],
     editing: [
@@ -19221,7 +19223,7 @@ https://api.example.com/v1
           { t: 'تصوّر وتسلم شغل لعميل بمقاسات وأسماء ملفات وتنظيم يرضيه.', f: 'photography', s: 'photography:2:2' },
           { t: 'تجهّز ٥ صور قبل/بعد تعرض بيها شغل التنقيح بتاعك.', f: 'photoedit', s: 'photoedit:2:2' },
           { t: 'تكتب وصف منتج أو مقال بجمل واضحة من غير حشو ولا كلام مكرر.', f: 'writing', s: 'writing:1:0' },
-          { t: 'تعمل لوجو متحرك ١٠ ثواني جاهز للنشر.', f: 'motion', s: 'motion:2:2' },
+          { t: 'تعمل لوجو متحرك ١٠ ثواني جاهز للنشر.', f: 'motion', s: 'motion:3:2' },
           { t: 'تطلع تراك كامل من الفكرة للميكس والماسترنج.', f: 'music', s: 'music:2:2' },
         ]
       },
@@ -58968,4 +58970,90 @@ window.VOLTHUB_DATA.langTabs = {
       f.extras[key] = ADD[fid][pi];
     });
   });
+})();
+
+/* ===== مجال الموشن جرافيك: مرحلة «الكينتيك تايب» — ديسمبر ٢٠٢٦ =====
+   المرحلة بتتحط في المكان ٣ (بعد After Effects وقبل الشغل) لأنها تقنية على البرنامج،
+   مش مرحلة تسويق أو تسليم. وبعد الإدخال بنعيد اشتقاق id/phaseIndex/order لكل مرحلة
+   من المكان ٢ لآخر المجال، عشان التقدم المحفوظ على الجهاز يفضل مربوط بالخطوة الصح
+   (الترحيل القديم موجود في js/app.js و data/exams.js). */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  if (!D || !D.fields) return;
+  var f = null;
+  for (var i = 0; i < D.fields.length; i++) { if (D.fields[i] && D.fields[i].id === 'motion') { f = D.fields[i]; break; } }
+  if (!f || !f.phases) return;
+  var TITLE = 'الكينتيك تايب';
+  if (f.phases.some(function (p) { return p && p.title === TITLE; })) return;
+
+  var PH = {
+    title: TITLE,
+    note: 'المرحلة دي عن النص نفسه كإنه هو الصورة: الكلمة هي اللي بتتحرك بدل اللقطات. المرجع اللي فتح الكلام ده ريل كينتيك تايب عربي على تيك توك، وأغلب شغل الموشن اللي بيتشترى في السوق العربي من النوع ده: كلمة كبيرة، حركة على البيت، وكيرسور بيدوس. المرحلة بتبني على اللي قبلها، فالكي فريم والـ easing اللي خدتهم في After Effects هتستخدمهم هنا على النص.',
+    steps: [
+      {
+        title: 'الكينتيك تايب يعني إيه — والفرق عن المونتاج',
+        desc: 'الكينتيك تايب هو تحريك النص نفسه: الكلمة بتدخل وتطلع وتكبر وتتغيّر، والحركة هي اللي بتحمل المعنى بدل الصورة. الفرق عن المونتاج إن المونتير بيقص لقطات موجودة أصلًا، أما هنا مفيش لقطات: انت بتعمل الصورة من الكلام. والفرق عن التايبوجرافي الساكن إن الساكن بيظبط شكل النص وهو واقف، والكينتيك بيستخدم الزمن: الكلمة اللي بتتأخر نص ثانية بتبقى هي المفاجأة في الجملة.\nامتى تستخدمه: فيديو شرح من غير تصوير، إعلان بجملة واحدة، ريل تعليمي، إنترو، أو فيديو ليريكس. وامتى تبعد عنه: لو عندك تصوير بيوصّل الفكرة أحسن، أو لو النص طويل ومحتاج قراءة هادية، لأن كل كلمة بتتحرك بتاخد من عين المشاهد.',
+        time: 'أسبوع',
+        links: [
+          { name: 'School of Motion — Kinetic Typography in After Effects (Part 1)', url: 'https://schoolofmotion.com/blog/kinetic-typography-after-effects-part-1' },
+          { name: 'EL-Haddad Academy — الكايناتك تايبوجرافي: كيف تحرّك النصوص باحتراف', url: 'https://elhaddadacademy.com/blog/%D8%A7%D9%84%D9%83%D8%A7%D9%8A%D9%86%D8%A7%D8%AA%D9%83-%D8%AA%D8%A7%D9%8A%D8%A8%D9%88%D8%AC%D8%B1%D8%A7%D9%81%D9%8A-%D9%83%D9%8A%D9%81-%D8%AA%D8%AD%D8%B1-%D9%83-%D8%A7%D9%84%D9%86%D8%B5%D9%88%D8%B5-%D8%A8%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81' }
+        ],
+        video: { id: 'jIbVoqEuSPw', title: 'أشهر 9 استايلات للموشن جرافكس', channel: 'Khater Academy', lang: 'ar' }
+      },
+      {
+        title: 'التوقيت والـ easing',
+        desc: 'التوقيت هو المسافة الزمنية بين حركتين، والـ easing هو شكل السرعة جوه الحركة الواحدة. الحركة اللي بتبدأ وتخلص بنفس السرعة (linear) بتحسّسك إنها ماكينة، واللي بتبدأ سريع وتقف بالتدريج (ease out) بتحسّسك إن ليها وزن. في After Effects ده في الـ Graph Editor: منحنى بيحدد السرعة في كل فريم، والفرق بينه وبين Easy Ease الجاهز إنك بتتحكم في شكل المنحنى نفسه.\nأرقام تشتغل بيها على الريل: إدخال الكلمة في ٦ لـ ١٢ فريم، وثبات ١٢ لـ ٢٠ فريم قبل الحركة اللي بعدها. الحركة اللي بتاخد ٣ فريمات بتبان قطع، واللي بتاخد ٤٠ فريم بتبان بطيئة ومملة على الموبايل. والإيقاع: ١٢٠ BPM معناها ضربة كل نص ثانية، فابدأ الجمل على الضربات مش بينها.',
+        time: 'أسبوعين',
+        links: [
+          { name: 'Adobe — Keyframe interpolation في After Effects', url: 'https://helpx.adobe.com/after-effects/using/keyframe-interpolation.html' }
+        ],
+        video: { id: 'dABAkyhEfH8', title: '6 - شرح Graph Editor في After Effects | كورس أفتر إيفكتس 2025 من الصفر', channel: 'Anas Hamza', lang: 'ar' }
+      },
+      {
+        title: 'إزاحة الحروف والكلمات (stagger)',
+        desc: 'الـ stagger إن الكلمات تبدأ الحركة واحدة بعد التانية بفرق ١ لـ ٣ فريم، بدل ما الجملة كلها تتحرك مع بعض. في After Effects بيتعمل بـ Text Animator + Range Selector: تختار الخاصية (Position أو Opacity أو Scale)، تحرك الـ Offset على الزمن، والـ Advanced ثم Shape بيحدد شكل الإزاحة (Square أو Ramp Up) عشان الدخول يبقى متدرج مش مسطح.\nقاعدة العربي: الاتجاه من اليمين للشمال، لأن الإزاحة من الشمال على نص عربي بتخلي العين تقرا غلط. والحروف العربية متوصلة، فتحريك كل حرف لوحده بيفك الكلمة ويطلع شكل مكسور؛ حرّك كلمة كلمة، أو استخدم إزاحة الحروف في الكلام اللاتيني والأرقام بس.',
+        time: 'أسبوعين',
+        links: [
+          { name: 'School of Motion — Animating Type with Text Animators', url: 'https://schoolofmotion.com/blog/text-animators-after-effects' }
+        ],
+        video: { id: 'jQgAJNE1uUw', title: '11 - شرح Text & Text Animation في After Effects | كورس أفتر إيفكت', channel: 'Anas Hamza', lang: 'ar' }
+      },
+      {
+        title: 'الـ mask reveal والكيرسور وحركة الواجهة',
+        desc: 'الـ mask reveal إن النص يظهر من ورا حاجز بيتحرك: ماسك على الطبقة أو Track Matte، فالكلام يبان كأنه بيتكشف أو بيتكتب. أسرع نسخة على نص عربي: ماسك مستطيل بيتوسّع مع Feather صغير، أو Range Selector على الـ Opacity بيعمل تأثير الكتابة حرف بحرف.\nالكيرسور والـ UI motion بيدّوا إحساس إن حد بيشتغل قدام المشاهد: كيرسور بيتحرك ويضغط، كارت بيتفتح، زرار بيتضغط. القاعدة إن الكيرسور يتحرك زي إيد حقيقية: يتباطأ قبل ما يقف، وضغطة صغيرة (٨٠ لـ ٩٠٪ من الحجم) قبل ما يدوس. الحركة دي هي اللي بتخلي الشاشة مسرح مش صورة.',
+        time: 'أسبوع',
+        links: [
+          { name: 'Adobe — Alpha channels و Masks و Mattes', url: 'https://helpx.adobe.com/after-effects/using/alpha-channels-masks-mattes.html' },
+          { name: 'Material Design 3 — Motion', url: 'https://m3.material.io/styles/motion/overview' }
+        ],
+        video: { id: 'E7W7VwRmeTs', title: 'تحريك الماسك - تعلم الافتر افكتس 2022 من الصفر للمبتدئين', channel: 'mostafa makram TV', lang: 'ar' }
+      },
+      {
+        title: 'أخطاء شائعة ومشروع ١٥ ثانية',
+        desc: 'تلات أخطاء بتوقع الشغل: سرعة زيادة (كل حاجة بتتحرك في نفس اللحظة فمفيش حاجة ليها وزن)، إيقاع مش متسق (حركة سريعة وبعدها سكون طويل)، ونص مش مقروء (خط رفيع، لون قريب من الخلفية، أو حجم صغير على الموبايل).\nقاعدة القراءة: الكلمة محتاجة ١٢ لـ ٢٠ فريم ثبات عشان العين تلحقها، والجملة الطويلة تتقسم لكلمات مش سطر كامل. واختبر على موبايل من مسافة ذراع: لو مش قادر تقرا الكلمة وانت واقف، المشاهد مش هيقراها وهو ماشي.\nالمشروع: ريل ١٥ ثانية بجملة واحدة من ٤ كلمات وكيرسور واحد، على صوت واحد أو SFX. اعرضه على ٣ ناس: لو قراوا كل كلمة من أول مرة، الشغل سليم.',
+        time: 'أسبوعين',
+        links: [
+          { name: 'School of Motion — 10 Typography Decisions for Better Motion Graphics', url: 'https://schoolofmotion.com/blog/tiny-typography-decisions-motion-graphics' },
+          { name: 'NN/g — The Role of Animation and Motion in UX', url: 'https://www.nngroup.com/articles/animation-purpose-ux/' }
+        ],
+        video: { id: '2DPOoa8iMJs', title: 'تحريك النصوص باحترافية في الافتر افكت', channel: 'دروس ميديا | Wagih Alnajjar', lang: 'ar' }
+      }
+    ],
+    video: { id: 'ci7zEtwxOz4', title: 'تعلم 5 طرق لتحريك النصوص بإحترافية في الموشن جرافيك باستخدام الافتر افكت', channel: 'دروس ميديا | Wagih Alnajjar', lang: 'ar' }
+  };
+
+  f.phases.splice(2, 0, PH);
+
+  for (var pi = 2; pi < f.phases.length; pi++) {
+    var ph = f.phases[pi];
+    (ph.steps || []).forEach(function (st, k) {
+      st.id = 'motion:' + pi + ':' + k;
+      st.fieldId = 'motion';
+      st.phaseTitle = ph.title;
+      st.phaseIndex = pi;
+      st.order = k;
+    });
+  }
+
+  f.duration = '٦ مراحل · ٢٠ خطوة';
 })();

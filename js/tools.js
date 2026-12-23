@@ -8690,6 +8690,857 @@
   }
 
   /* ============================================================
+     12) أدوات الذكاء الاصطناعي — عدّاد الاستهلاك وكاشف النص
+     عدّاد الاستهلاك: بيعد أي نداء generateContent بيحصل جوه
+     الموقع على مفتاح الزائر (هوك على fetch)، + إضافة يدوية.
+     كاشف النص: تحليل إحصائي محلي بالكامل، مفيش شبكة ولا مفتاح.
+     ============================================================ */
+/* ============================================================
+   عدّاد استهلاك الـAI — aimeter
+   بيعد الطلبات اللي بتحصل جوه فولتهب على مفتاح Gemini بتاع الزائر
+   + أي إضافة يدوية. جوجل مش بتوفر API للاستهلاك، فالرقم ده محلي.
+   ============================================================ */
+const AM_K = 'volthub.ai.meter.v1';
+const AM_AI = 'volthub.ai.settings.v1';
+const AM_CHECKED = '2026-12-24';
+const AM_KEEP_MS = 3 * 86400000;
+
+/* حدود جوجل المنشورة رسميًا في التوثيق بتاريخ AM_CHECKED (فري تير).
+   اللي مش منشور بنسيبه null والتطبيق بيطلب من الزائر يدخله من AI Studio. */
+const AM_PUB = {
+  'gemini-transcribe-1': { rpm: 30, tpm: 100000, rpd: 300 },
+  'gemini-transcribe-live-1': { tpm: 50000 },
+  'gemini-live-1': { rpm: 5, tpm: 65000, rpd: 20 },
+  'gemini-live-duplex-1': { rpm: 5, tpm: 65000, rpd: 5 },
+  'gemini-4-live': { tpm: 65000 },
+  'gemini-4-live-translate': { tpm: 20000 },
+  'gemini-decision-1': { rpm: 200, tpm: 50000, rpd: 10000 },
+  'gemini-decision-2': { rpm: 200, tpm: 50000, rpd: 10000 }
+};
+
+/* الموديلات اللي ليها فري تير (من صفحة الأسعار الرسمية، AM_CHECKED) */
+const AM_MODELS = [
+  { id: 'gemini-helium', n: 'Helium', g: 'نص', free: 1, note: 'الأقوى في الفري تير' },
+  { id: 'gemini-4-hydrogen', n: 'Hydrogen', g: 'نص', free: 1, note: 'سريع للمهام اليومية' },
+  { id: 'gemini-3.8-flash', n: '3.8 Flash', g: 'نص', free: 1, note: 'الافتراضي في مساعد الموقع' },
+  { id: 'gemini-3.6-flash', n: '3.6 Flash', g: 'نص', free: 1, note: 'الجيل السابق' },
+  { id: 'gemini-3.5-flash-lite', n: '3.5 Flash-Lite', g: 'نص', free: 1, note: 'أرخص وأسرع' },
+  { id: 'gemini-3.1-flash-lite', n: '3.1 Flash-Lite', g: 'نص', free: 1, note: 'خفيف للمهام الكتير' },
+  { id: 'gemini-3-flash-preview', n: '3 Flash Preview', g: 'نص', free: 1, note: 'معاينة' },
+  { id: 'gemini-2.5-flash-lite', n: '2.5 Flash-Lite', g: 'نص', free: 1, note: 'جيل أقدم' },
+  { id: 'gemini-3.8-flash-tts', n: '3.8 Flash TTS', g: 'صوت', free: 1 },
+  { id: 'gemini-3.8-flash-lite-tts', n: '3.8 Flash-Lite TTS', g: 'صوت', free: 1 },
+  { id: 'gemini-3.1-flash-tts-preview', n: '3.1 Flash TTS Preview', g: 'صوت', free: 1 },
+  { id: 'gemini-2.5-flash-preview-tts', n: '2.5 Flash Preview TTS', g: 'صوت', free: 1 },
+  { id: 'gemini-transcribe-1', n: 'Transcribe 1', g: 'تحويل كلام لنص', free: 1, note: 'حدود منشورة' },
+  { id: 'gemini-3.5-transcribe', n: '3.5 Transcribe', g: 'تحويل كلام لنص', free: 1 },
+  { id: 'gemini-live-1', n: 'Live 1', g: 'محادثة صوتية', free: 1, note: 'حدود منشورة' },
+  { id: 'gemini-live-duplex-1', n: 'Live Duplex 1', g: 'محادثة صوتية', free: 1, note: 'حدود منشورة' },
+  { id: 'gemini-4-live', n: '4 Live', g: 'محادثة صوتية', free: 1 },
+  { id: 'gemini-4-live-translate', n: '4 Live Translate', g: 'محادثة صوتية', free: 1 },
+  { id: 'gemini-decision-1', n: 'Decision 1', g: 'قرارات', free: 1, note: 'حدود منشورة' },
+  { id: 'gemini-decision-2', n: 'Decision 2', g: 'قرارات', free: 1, note: 'حدود منشورة' },
+  { id: 'gemini-embedding-001', n: 'Embedding', g: 'تضمين', free: 1 },
+  { id: 'gemini-4-carbon', n: 'Carbon', g: 'بدون فري تير', free: 0 },
+  { id: 'gemini-4-neon', n: 'Neon', g: 'بدون فري تير', free: 0 },
+  { id: 'gemini-3.1-pro-preview', n: '3.1 Pro Preview', g: 'بدون فري تير', free: 0 },
+  { id: 'gemini-omni-1.2-flash', n: 'Omni 1.2 Flash', g: 'بدون فري تير', free: 0 },
+  { id: 'gemini-nano-banana-3', n: 'Nano Banana 3', g: 'صور', free: 0 },
+  { id: 'gemini-nano-banana-2.1', n: 'Nano Banana 2.1', g: 'صور', free: 0 },
+  { id: 'gemini-3.1-flash-image', n: '3.1 Flash Image', g: 'صور', free: 0 },
+  { id: 'gemini-3.1-flash-lite-image', n: '3.1 Flash-Lite Image', g: 'صور', free: 0 },
+  { id: 'gemini-3-pro-image', n: '3 Pro Image', g: 'صور', free: 0 },
+  { id: 'gemini-2.5-flash-image', n: '2.5 Flash Image', g: 'صور', free: 0 },
+  { id: 'gemini-2.5-pro-preview-tts', n: '2.5 Pro Preview TTS', g: 'صوت', free: 0 }
+];
+const AM_TOP = ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+
+function amLoad() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(AM_K) || 'null'); } catch (e) { d = null; }
+  if (!d || typeof d !== 'object') d = {};
+  if (!Array.isArray(d.ev)) d.ev = [];
+  if (!d.lim || typeof d.lim !== 'object') d.lim = {};
+  if (!d.model) d.model = 'gemini-3.8-flash';
+  return d;
+}
+function amSave(d) {
+  try {
+    const cut = Date.now() - AM_KEEP_MS;
+    d.ev = d.ev.filter(x => x && x.t > cut).slice(-4000);
+    localStorage.setItem(AM_K, JSON.stringify(d));
+  } catch (e) { }
+}
+/* كل طلب بيضاف هنا: من الهوك التلقائي أو من الزرار اليدوي */
+function amAdd(model, tin, tout, src, ok) {
+  const d = amLoad();
+  d.ev.push({ t: Date.now(), m: String(model || ''), i: Math.max(0, Math.round(+tin || 0)), o: Math.max(0, Math.round(+tout || 0)), s: src || 'auto', ok: ok === false ? 0 : 1 });
+  amSave(d);
+  try { window.dispatchEvent(new CustomEvent('vh-ai-meter', { detail: { model: model } })); } catch (e) { }
+}
+/* الهوك: بيعد أي نداء generateContent من أي مكان في الموقع (المساعد، البحث بالصورة، الأدوات) */
+function amHook() {
+  if (window.__vhAiMeterHook) return;
+  window.__vhAiMeterHook = 1;
+  const orig = window.fetch;
+  if (typeof orig !== 'function') return;
+  window.fetch = function (input, init) {
+    let url = '';
+    try { url = typeof input === 'string' ? input : (input && input.url) || ''; } catch (e) { url = ''; }
+    const m = url.match(/generativelanguage\.googleapis\.com\/v1(?:beta)?\/models\/([^:/?]+):(generateContent|streamGenerateContent)/);
+    if (!m) return orig.apply(this, arguments);
+    const model = decodeURIComponent(m[1]);
+    const p = orig.apply(this, arguments);
+    p.then((res) => {
+      try {
+        if (!res || !res.ok) { amAdd(model, 0, 0, 'auto', false); return; }
+        res.clone().json().then((d) => {
+          const u = (d && d.usageMetadata) || {};
+          const tin = u.promptTokenCount || 0;
+          const tot = u.totalTokenCount || ((u.promptTokenCount || 0) + (u.candidatesTokenCount || 0));
+          amAdd(model, tin, Math.max(0, tot - tin), 'auto', true);
+        }).catch(() => amAdd(model, 0, 0, 'auto', true));
+      } catch (e) { }
+    }, () => { amAdd(model, 0, 0, 'auto', false); });
+    return p;
+  };
+  window.VH_AI_METER = { add: amAdd, load: amLoad, models: AM_MODELS };
+}
+amHook();
+
+function amCSS() {
+  if (document.getElementById('am-style')) return;
+  const s = document.createElement('style');
+  s.id = 'am-style';
+  s.textContent = [
+    '.am{display:block}',
+    '.am-intro,.ad-intro{max-width:78ch;margin:0 0 12px}',
+    '.am-sec{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:rgba(124,58,237,.06)}',
+    '.am-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}',
+    '.am-hd b{font-size:13.5px}',
+    '.am-n{width:22px;height:22px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--line-strong);color:var(--accent-2);display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none}',
+    '.am-tag{margin-inline-start:auto;font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted-2);white-space:nowrap}',
+    '.am-tag.ok{color:var(--ok);border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.08)}',
+    '.am-tag.bad{color:var(--warn);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)}',
+    '.am-note{font-size:11.5px;color:var(--muted-2);margin:8px 0 0;line-height:1.8}',
+    '.am-key{display:flex;gap:8px;flex-wrap:wrap}',
+    '.am-key input{flex:1 1 220px;min-width:0}',
+    '.am-models{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}',
+    '.am-chip{font-size:11.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-family:inherit}',
+    '.am-chip[aria-pressed="true"]{border-color:var(--accent-2);background:rgba(167,139,250,.16);color:#fff;font-weight:700}',
+    '.am-chip .am-free{font-size:9.5px;opacity:.75;margin-inline-start:4px}',
+    '.am-more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}',
+    '.am-more summary{cursor:pointer;font-size:11.5px;color:var(--accent-2);font-weight:700}',
+    '.am-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:5px;margin-top:8px}',
+    '.am-all button{text-align:right;font-size:11px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;font-family:inherit;display:flex;justify-content:space-between;gap:6px}',
+    '.am-all button[aria-pressed="true"]{border-color:var(--accent-2);background:rgba(167,139,250,.14)}',
+    '.am-all button[disabled]{opacity:.42;cursor:not-allowed}',
+    '.am-all small{color:var(--muted-2);font-size:9.5px}',
+    '.am-lim{display:grid;gap:8px;margin-top:4px}',
+    '.am-limrow{display:grid;grid-template-columns:86px 220px 46px;align-items:center;gap:10px;font-size:12px}',
+    '.am-limrow span{color:var(--muted)}',
+    '.am-limrow input{font-size:12px;padding:6px 8px;direction:ltr;text-align:left;width:100%;max-width:220px}',
+    '.am-limrow em{font-style:normal;font-size:11.5px;color:var(--muted-2)}',
+    '.am-gauge{margin-bottom:14px}',
+    '.am-gauge:last-child{margin-bottom:0}',
+    '.am-gtop{display:flex;align-items:baseline;gap:8px;font-size:12px;margin-bottom:6px}',
+    '.am-gtop b{font-size:12.5px}',
+    '.am-gtop .am-val{margin-inline-start:auto;font-family:var(--font-mono);font-size:12px;color:var(--text);direction:ltr;unicode-bidi:isolate}',
+    '.am-bar{height:12px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;border:1px solid var(--line-strong);position:relative}',
+    '.am-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#a78bfa);transition:width .35s}',
+    '.am-fill.warn{background:linear-gradient(90deg,#b45309,#fbbf24)}',
+    '.am-fill.bad{background:linear-gradient(90deg,#b91c1c,#f87171)}',
+    '.am-gsub{display:flex;gap:10px;font-size:10.5px;color:var(--muted-2);margin-top:6px;flex-wrap:wrap;align-items:center}',
+    '.am-cd{font-family:var(--font-mono);direction:ltr;unicode-bidi:embed}',
+    '.am-empty{font-size:12px;color:var(--muted-2);padding:10px 0;line-height:1.8}',
+    '.am-log{max-height:190px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}',
+    '.am-log table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}',
+    '.am-log th{position:sticky;top:0;background:#120a24;color:var(--accent-2);padding:6px 8px;text-align:center;border-bottom:1px solid var(--line);font-size:10.5px}',
+    '.am-log th:first-child,.am-log td:first-child{width:34%}',
+    '.am-log th:nth-child(2),.am-log td:nth-child(2){width:26%}',
+    '.am-log td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap;text-align:center}',
+    '.am-log td.ltr{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;text-align:center}',
+    '.am-add{display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:8px;margin-top:2px}',
+    '.am-add label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted-2)}',
+    '.am-add input{padding:6px 8px;font-size:12px;direction:ltr;text-align:left}',
+    '.am-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}',
+    '.am-msg{font-size:11.5px;margin-top:8px;line-height:1.7}',
+    '.am-msg.ok{color:var(--ok)}.am-msg.bad{color:#fca5a5}',
+    '.am-warn{font-size:11.5px;color:var(--warn);background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.28);border-radius:10px;padding:9px 11px;margin-top:10px;line-height:1.85}',
+    '.am-stamp{font-size:10.5px;color:var(--muted-2);margin-top:6px}',
+    '@media(max-width:520px){.am-limrow{grid-template-columns:1fr;gap:3px;margin-bottom:6px}.am-limrow em{display:none}.am-limrow input{max-width:none}.am-all{grid-template-columns:1fr 1fr}.am-add{grid-template-columns:1fr 1fr 1fr}}'
+  ].join('');
+  document.head.appendChild(s);
+}
+
+/* إعادة ضبط اليوم بتوقيت المحيط الهادي (جوجل بترجع العدّاد نص الليل PT) */
+function amPtOffset(t) {
+  const d = new Date(t);
+  const p = d.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', hour12: false });
+  const asUtc = Date.parse(p.replace(',', '') + ' UTC');
+  return isFinite(asUtc) ? asUtc - d.getTime() : -8 * 3600000;
+}
+function amDayStart(t) {
+  const s = new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const y = +s.slice(0, 4), m = +s.slice(5, 7), d = +s.slice(8, 10);
+  let guess = Date.UTC(y, m - 1, d, 0, 0, 0);
+  for (let k = 0; k < 2; k++) guess = Date.UTC(y, m - 1, d, 0, 0, 0) - amPtOffset(guess);
+  return guess;
+}
+function amDayEnd(t) { return amDayStart(amDayStart(t) + 26 * 3600000); }
+
+function aiMeter(root) {
+  amCSS();
+  /* الأداة دي لوحة فيها ٦ أقسام مش إدخال ← نتيجة، فبنمنع «قشرة الاتجاه ١»
+     إنها تعيد ترتيبها. (القشرة بتسيب أي عنصر عليه data-tshell) */
+  try { root.setAttribute('data-tshell', 'own'); } catch (e) { }
+  const d0 = amLoad();
+  root.appendChild(el(`<div class="am">
+    <p class="hint am-intro">الأداة دي بتعد طلباتك انت على مفتاح Gemini: كل نداء بيحصل <b>جوه فولتهب</b> (المساعد، البحث بالصورة، أي أداة بتستخدم المفتاح) بيتسجل لوحده، وأي حاجة بتعملها من برنامج تاني تقدر تضيفها بإيدك. جوجل مش بتوفر API بيقوللك استهلكت كام، فالرقم هنا محسوب من عندنا مش من عندهم.</p>
+
+    <div class="am-sec">
+      <div class="am-hd"><span class="am-n">١</span><b>المفتاح</b><span class="am-tag am-ktag">مفيش مفتاح</span></div>
+      <div class="am-key">
+        <input class="inp am-keyin" type="password" dir="ltr" placeholder="AIza..." autocomplete="off" spellcheck="false" aria-label="مفتاح Gemini">
+        <button class="btn" type="button" data-am="savekey">احفظ</button>
+        <button class="btn ghost" type="button" data-am="dropkey">امسح</button>
+      </div>
+      <p class="am-note">المفتاح بيتخزن في المتصفح بتاعك بس (نفس مكان مفتاح مساعد الموقع)، ومش بيتبعت لأي حد غير جوجل. لو مساعد الموقع متظبط قبل كده، المفتاح بيظهر هنا لوحده.</p>
+    </div>
+
+    <div class="am-sec">
+      <div class="am-hd"><span class="am-n">٢</span><b>الموديل</b><span class="am-tag am-mtag">3.8 Flash</span></div>
+      <div class="am-models am-top"></div>
+      <details class="am-more"><summary>كل الموديلات اللي ليها فري تير</summary><div class="am-all"></div></details>
+    </div>
+
+    <div class="am-sec">
+      <div class="am-hd"><span class="am-n">٣</span><b>الحدود</b><span class="am-tag am-ltag">—</span></div>
+      <div class="am-lim">
+        <div class="am-limrow"><span>طلبات/دقيقة</span><input class="inp am-rpm" type="number" min="1" step="1" placeholder="—"><em>RPM</em></div>
+        <div class="am-limrow"><span>توكنز/دقيقة</span><input class="inp am-tpm" type="number" min="1" step="1" placeholder="—"><em>TPM</em></div>
+        <div class="am-limrow"><span>طلبات/يوم</span><input class="inp am-rpd" type="number" min="1" step="1" placeholder="—"><em>RPD</em></div>
+      </div>
+      <div class="am-acts"><button class="btn ghost" type="button" data-am="savelim">احفظ الحدود</button></div>
+      <p class="am-note am-limnote"></p>
+      <p class="am-stamp">أرقام الحدود اللي بنعرضها منشورة في توثيق جوجل بتاريخ ${AM_CHECKED}.</p>
+    </div>
+
+    <div class="am-sec">
+      <div class="am-hd"><span class="am-n">٤</span><b>الاستهلاك</b><span class="am-tag am-nowtag">—</span></div>
+      <div class="am-gauge">
+        <div class="am-gtop"><b>طلبات في الدقيقة</b><span class="am-val am-v1">0 / —</span></div>
+        <div class="am-bar"><div class="am-fill am-f1"></div></div>
+        <div class="am-gsub"><span class="am-p1">0%</span><span>نافذة متحركة ٦٠ ثانية</span><span>تفضى بعد <span class="am-cd am-cd1">00:00</span></span></div>
+      </div>
+      <div class="am-gauge">
+        <div class="am-gtop"><b>طلبات النهارده</b><span class="am-val am-v2">0 / —</span></div>
+        <div class="am-bar"><div class="am-fill am-f2"></div></div>
+        <div class="am-gsub"><span class="am-p2">0%</span><span>بترجع نص الليل بتوقيت المحيط الهادي</span><span>فاضل <span class="am-cd am-cd2">00:00:00</span></span></div>
+      </div>
+      <div class="am-gauge">
+        <div class="am-gtop"><b>توكنز النهارده</b><span class="am-val am-v3">0 / —</span></div>
+        <div class="am-bar"><div class="am-fill am-f3"></div></div>
+        <div class="am-gsub"><span class="am-p3">0%</span><span>دخل + خرج + تفكير</span><span>فاضل <span class="am-cd am-cd3">00:00:00</span></span></div>
+      </div>
+      <div class="am-empty am-noevents">مفيش أي طلب متسجل لسه. أول ما تستخدم المساعد أو أي أداة بالمفتاح، الطلبات هتظهر هنا لوحدها.</div>
+    </div>
+
+    <div class="am-sec">
+      <div class="am-hd"><span class="am-n">٥</span><b>إضافة يدوية أو تجربة المفتاح</b></div>
+      <div class="am-add">
+        <label>عدد الطلبات<input class="inp am-mi" type="number" min="1" step="1" value="1"></label>
+        <label>توكنز دخل<input class="inp am-mtin" type="number" min="0" step="1" placeholder="0"></label>
+        <label>توكنز خرج<input class="inp am-mtout" type="number" min="0" step="1" placeholder="0"></label>
+      </div>
+      <div class="am-acts">
+        <button class="btn" type="button" data-am="add">ضيف للعدّاد</button>
+        <button class="btn ghost" type="button" data-am="test">جرّب المفتاح بطلب حقيقي</button>
+      </div>
+      <div class="am-msg"></div>
+      <p class="am-note">الزيارة من برنامج تاني (مثلًا من موبايلك أو سكريبت) مش بتتسجل هنا، لأنها مش بتعدّي على المتصفح ده. ضيفها بإيدك لو محتاج الرقم يبقى كامل.</p>
+    </div>
+
+    <div class="am-sec">
+      <div class="am-hd"><span class="am-n">٦</span><b>سجل النهارده</b><span class="am-tag am-cnttag">0 طلب</span></div>
+      <div class="am-log"></div>
+    </div>
+
+    <div class="am-warn">الرقم ده تقدير محلي، مش تقرير من جوجل: جوجل مش بتنشر API لاستهلاك المفتاح، والحدود نفسها ممكن تتغير من غير إعلان. اعتمد عليه للمتابعة، ومش كدليل على إن الحد خلص.</div>
+  </div>`));
+
+  const q = (s) => root.querySelector(s);
+  const d = amLoad();
+  let model = d.model;
+  let lim = d.lim;
+
+  const allIds = AM_MODELS.map(m => m.id);
+  if (allIds.indexOf(model) === -1) model = 'gemini-3.8-flash';
+
+  function mdl(id) { for (let i = 0; i < AM_MODELS.length; i++) if (AM_MODELS[i].id === id) return AM_MODELS[i]; return null; }
+  function nf(n) { return (+n || 0).toLocaleString('en-US'); }
+  function aiCfg() { try { return JSON.parse(localStorage.getItem(AM_AI) || '{}') || {}; } catch (e) { return {}; } }
+  function saveCfg(o) { try { localStorage.setItem(AM_AI, JSON.stringify(o)); } catch (e) { } }
+
+  function keyNow() { return String(aiCfg().key || ''); }
+  function mask(k) { return k ? k.slice(0, 6) + '…' + k.slice(-4) : ''; }
+
+  function paintKey() {
+    const k = keyNow();
+    const tag = q('.am-ktag');
+    if (k) { tag.textContent = 'محفوظ ' + mask(k); tag.className = 'am-tag am-ktag ok'; q('.am-keyin').value = ''; q('.am-keyin').placeholder = 'مفتاح محفوظ — اكتب واحد جديد لو عايز تغيّره'; }
+    else { tag.textContent = 'مفيش مفتاح'; tag.className = 'am-tag am-ktag bad'; q('.am-keyin').placeholder = 'AIza...'; }
+  }
+
+  function paintModels() {
+    const top = q('.am-top');
+    top.innerHTML = AM_TOP.map(id => {
+      const m = mdl(id);
+      return '<button type="button" class="am-chip" data-m="' + escH(id) + '" aria-pressed="' + (id === model) + '">' + escH(m.n) + '</button>';
+    }).join('');
+    q('.am-all').innerHTML = AM_MODELS.map(m => {
+      const pub = AM_PUB[m.id];
+      const tag = m.free ? (pub ? 'منشور' : 'مش منشور') : 'مدفوع';
+      return '<button type="button" data-m="' + escH(m.id) + '" aria-pressed="' + (m.id === model) + '"' + (m.free ? '' : ' disabled title="الموديل ده مش متاح على الفري تير"') + '>' +
+        '<span dir="ltr">' + escH(m.n) + '</span><small>' + tag + '</small></button>';
+    }).join('');
+    const m = mdl(model);
+    q('.am-mtag').textContent = m.n + (m.free ? '' : ' · مدفوع');
+    q('.am-mtag').className = 'am-tag am-mtag ' + (m.free ? 'ok' : 'bad');
+    q('.am-nowtag').textContent = m.n;
+  }
+
+  function paintLimits() {
+    const pub = AM_PUB[model] || null;
+    const mine = lim[model] || {};
+    const val = (k) => (mine[k] != null ? mine[k] : (pub && pub[k] != null ? pub[k] : ''));
+    q('.am-rpm').value = val('rpm');
+    q('.am-tpm').value = val('tpm');
+    q('.am-rpd').value = val('rpd');
+    const known = ['rpm', 'tpm', 'rpd'].some(k => val(k) !== '');
+    const tag = q('.am-ltag');
+    if (!mdl(model).free) { tag.textContent = 'مش على الفري تير'; tag.className = 'am-tag am-ltag bad'; }
+    else if (pub && Object.keys(pub).length) { tag.textContent = 'منشورة رسميًا'; tag.className = 'am-tag am-ltag ok'; }
+    else if (known) { tag.textContent = 'من عندك'; tag.className = 'am-tag am-ltag ok'; }
+    else { tag.textContent = 'مش منشورة'; tag.className = 'am-tag am-ltag bad'; }
+    q('.am-limnote').innerHTML = (pub && Object.keys(pub).length)
+      ? 'الأرقام دي منشورة في توثيق جوجل للموديل ده. تقدر تعدّلها لو حسابك مختلف.'
+      : 'جوجل مش بتنشر أرقام ثابتة للموديل ده في التوثيق؛ الرقم بيظهر في <a href="https://aistudio.google.com/rate-limit" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2)">لوحة الحدود في AI Studio</a> على حسابك. دخّله مرة واحدة هنا وهيفضل محفوظ. من غير رقم، النسبة مش هتتحسب.';
+  }
+
+  function evsToday() {
+    const s = amDayStart(Date.now());
+    return amLoad().ev.filter(e => e.m === model && e.t >= s);
+  }
+  function evsMinute() {
+    const cut = Date.now() - 60000;
+    return amLoad().ev.filter(e => e.m === model && e.t >= cut);
+  }
+  function sumTok(list) { let i = 0, o = 0; list.forEach(e => { i += e.i || 0; o += e.o || 0; }); return i + o; }
+
+  function paintStats() {
+    const m = mdl(model);
+    const pub = AM_PUB[model] || {};
+    const mine = lim[model] || {};
+    const L = (k) => { const v = mine[k] != null ? mine[k] : pub[k]; return (v == null || v === '' || !isFinite(+v) || +v <= 0) ? 0 : +v; };
+    const rpm = L('rpm'), tpm = L('tpm'), rpd = L('rpd');
+    const now = Date.now();
+    const today = evsToday(), min = evsMinute();
+    const tokToday = sumTok(today), tokMin = sumTok(min);
+
+    function setBar(cls, pctEl, used, limit) {
+      const f = q('.' + cls);
+      const pct = limit ? Math.min(100, used / limit * 100) : 0;
+      f.style.width = (limit ? Math.max(used ? 2 : 0, pct) : 0) + '%';
+      f.className = 'am-fill ' + cls + (pct >= 90 ? ' bad' : pct >= 70 ? ' warn' : '');
+      const p = q(pctEl);
+      p.textContent = limit ? (Math.round(pct * 10) / 10) + '%' : 'محتاج الحد';
+      p.style.color = limit ? (pct >= 90 ? '#f87171' : pct >= 70 ? '#fbbf24' : 'var(--muted-2)') : 'var(--warn)';
+      return pct;
+    }
+
+    q('.am-v1').textContent = nf(min.length) + ' / ' + (rpm ? nf(rpm) : '—');
+    q('.am-v2').textContent = nf(today.length) + ' / ' + (rpd ? nf(rpd) : '—');
+    q('.am-v3').textContent = nf(tokToday) + ' / ' + (tpm ? nf(tpm) : '—');
+    setBar('am-f1', '.am-p1', min.length, rpm);
+    setBar('am-f2', '.am-p2', today.length, rpd);
+    setBar('am-f3', '.am-p3', tokToday, tpm);
+
+    const msToMin = min.length ? Math.max(0, (Math.min.apply(null, min.map(e => e.t)) + 60000) - now) : 60000;
+    q('.am-cd1').textContent = mmss(msToMin);
+    const msToDay = Math.max(0, amDayEnd(now) - now);
+    q('.am-cd2').textContent = hhmmss(msToDay);
+    q('.am-cd3').textContent = hhmmss(msToDay);
+
+    const empty = q('.am-noevents');
+    empty.hidden = today.length > 0;
+    q('.am-cnttag').textContent = nf(today.length) + ' طلب';
+
+    const rows = today.slice(-40).reverse();
+    q('.am-log').innerHTML = rows.length ? ('<table><thead><tr><th>الوقت</th><th>توكنز</th><th>المصدر</th></tr></thead><tbody>' +
+      rows.map(e => {
+        const t = new Date(e.t);
+        const hh = String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0') + ':' + String(t.getSeconds()).padStart(2, '0');
+        const src = e.s === 'manual' ? 'إضافة يدوية' : (e.s === 'test' ? 'تجربة المفتاح' : 'تلقائي');
+        return '<tr><td class="ltr">' + hh + '</td><td class="ltr">' + nf((e.i || 0) + (e.o || 0)) + '</td><td>' + src + (e.ok === 0 ? ' · فشل' : '') + '</td></tr>';
+      }).join('') + '</tbody></table>') : '<div class="am-empty" style="padding:12px">مفيش سجل لسه.</div>';
+  }
+
+  function mmss(ms) { const s = Math.max(0, Math.round(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function hhmmss(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    return String(Math.floor(s / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function msg(t, ok) { const m = q('.am-msg'); m.textContent = t; m.className = 'am-msg ' + (ok ? 'ok' : 'bad'); }
+
+  function refresh() { paintKey(); paintModels(); paintLimits(); paintStats(); }
+
+  root.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-m]');
+    if (b) {
+      if (b.disabled) return;
+      model = b.getAttribute('data-m');
+      const dd = amLoad(); dd.model = model; amSave(dd);
+      paintModels(); paintLimits(); paintStats();
+      return;
+    }
+    const act = ev.target.closest('[data-am]');
+    if (!act) return;
+    const a = act.getAttribute('data-am');
+    if (a === 'savekey') {
+      const v = q('.am-keyin').value.trim();
+      if (v.length < 20) { msg('المفتاح قصير زيادة — مفتاح Gemini بيبدأ بـ AIza وطوله أطول من كده.', false); return; }
+      const c = aiCfg(); c.key = v; if (!c.model) c.model = model; saveCfg(c);
+      q('.am-keyin').value = ''; paintKey(); msg('المفتاح اتحفظ في المتصفح.', true);
+    } else if (a === 'dropkey') {
+      const c = aiCfg(); delete c.key; saveCfg(c); paintKey(); msg('المفتاح اتشال من المتصفح.', true);
+    } else if (a === 'savelim') {
+      const g = (s) => { const v = q(s).value.trim(); return v === '' ? null : Math.max(0, Math.round(+v)); };
+      lim[model] = { rpm: g('.am-rpm'), tpm: g('.am-tpm'), rpd: g('.am-rpd') };
+      const dd = amLoad(); dd.lim = lim; dd.model = model; amSave(dd);
+      paintLimits(); paintStats(); msg('الحدود اتحفظت للموديل ده.', true);
+    } else if (a === 'add') {
+      const n = Math.max(1, Math.min(200, Math.round(+q('.am-mi').value || 1)));
+      const tin = Math.max(0, Math.round(+q('.am-mtin').value || 0));
+      const tout = Math.max(0, Math.round(+q('.am-mtout').value || 0));
+      for (let i = 0; i < n; i++) amAdd(model, Math.round(tin / n), Math.round(tout / n), 'manual', true);
+      q('.am-mi').value = 1; q('.am-mtin').value = ''; q('.am-mtout').value = '';
+      paintStats(); msg('اتضاف ' + n + ' طلب للعدّاد.', true);
+    } else if (a === 'test') {
+      const k = keyNow();
+      if (!k) { msg('محتاج تحفظ مفتاح الأول.', false); return; }
+      msg('بيبعت طلب صغير لجوجل…', true);
+      act.disabled = true;
+      fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(k), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'قول كلمة واحدة: تمام' }] }], generationConfig: { maxOutputTokens: 8, temperature: 0 } })
+      }).then(r => r.json().then(j => ({ ok: r.ok, status: r.status, j: j }))).then(({ ok, status, j }) => {
+        if (!ok) {
+          const m = (j && j.error && j.error.message) ? String(j.error.message).slice(0, 160) : ('HTTP ' + status);
+          msg('جوجل رفضت الطلب: ' + m, false);
+          paintStats();
+          return;
+        }
+        const u = (j && j.usageMetadata) || {};
+        msg('المفتاح شغال. الطلب اتسجل في العدّاد: ' + nf(u.totalTokenCount || 0) + ' توكن.', true);
+        paintStats();
+      }).catch(() => msg('مفيش اتصال، أو المتصفح منع الطلب.', false))
+        .then(() => { act.disabled = false; });
+    }
+  });
+
+  root.addEventListener('input', (ev) => {
+    if (ev.target.classList.contains('am-keyin')) return;
+    if (ev.target.classList.contains('am-rpm') || ev.target.classList.contains('am-tpm') || ev.target.classList.contains('am-rpd')) {
+      paintStats();
+    }
+  });
+
+  window.addEventListener('vh-ai-meter', paintStats);
+  const tm = setInterval(() => {
+    if (!root.isConnected) { clearInterval(tm); return; }
+    paintStats();
+  }, 1000);
+
+  refresh();
+  return true;
+}
+
+/* ============================================================
+   كاشف نسبة الـAI — aidetector
+   تحليل إحصائي محلي بالكامل: مفيش مفتاح، مفيش سيرفر، مفيش شبكة.
+   بيرجّع «ثقة» من الإشارات اللي لقاها، مش نسبة كلمات مكتوبة بـAI.
+   ============================================================ */
+const AD_TRANS_EN = ['moreover', 'furthermore', 'additionally', 'in addition', 'however', 'nevertheless', 'nonetheless', 'overall', 'in conclusion', 'to conclude', 'in summary', 'ultimately', 'consequently', 'therefore', 'as a result', 'first and foremost', 'last but not least', 'that being said', 'with that in mind', 'on the other hand', 'it is important to note', "it's important to note", 'it is worth noting', 'in today\'s', 'when it comes to', 'at the end of the day', 'this ensures', 'by leveraging', 'not only', 'plays a crucial role', 'a testament to', 'in the ever-evolving'];
+const AD_TRANS_AR = ['علاوة على ذلك', 'بالإضافة إلى ذلك', 'من ناحية أخرى', 'في الختام', 'في النهاية', 'من الجدير بالذكر', 'من الجدير بالذكر أن', 'تجدر الإشارة', 'في سياق متصل', 'بناءً على ذلك', 'بناء على ذلك', 'بشكل عام', 'في المقابل', 'وعليه', 'بالتالي', 'نتيجة لذلك', 'أولاً وقبل كل شيء', 'أولا وقبل كل شيء', 'أخيرًا وليس آخرًا', 'أخيرا وليس آخرا', 'ومع ذلك', 'كما أنه', 'كما أنها', 'مما يساهم', 'يسهم في', 'يساعد في', 'لا يقتصر على', 'لا تقتصر على', 'ليس فقط', 'بل أيضًا', 'بل أيضا', 'يلعب دورًا', 'تلعب دورًا', 'في عالم', 'في ظل', 'بما في ذلك', 'يجدر بالذكر', 'في هذا السياق', 'وفي هذا الإطار', 'من المهم أن'];
+const AD_VOCAB_EN = ['crucial', 'pivotal', 'comprehensive', 'robust', 'seamless', 'leverage', 'delve', 'foster', 'holistic', 'nuanced', 'multifaceted', 'underscore', 'underscores', 'showcase', 'testament', 'landscape', 'realm', 'intricate', 'vibrant', 'meticulous', 'streamline', 'elevate', 'empower', 'navigate', 'embark', 'unveil', 'bolster', 'harness', 'myriad', 'plethora', 'notably', 'significantly', 'furthermore', 'utilize', 'facilitate', 'paramount', 'cutting-edge', 'game-changer', 'transformative', 'unparalleled'];
+const AD_VOCAB_AR = ['شامل', 'شاملة', 'متكامل', 'متكاملة', 'حيوي', 'حيوية', 'محوري', 'محورية', 'فعّال', 'فعال', 'متميز', 'متميزة', 'مبتكر', 'مبتكرة', 'مستدام', 'مستدامة', 'تسليط الضوء', 'يعزز', 'يعزّز', 'تعزز', 'يسهم', 'يساهم', 'ركيزة', 'ركائز', 'نهج', 'منظومة', 'حلول', 'أدوات فعّالة', 'تجربة متكاملة', 'أساس متين', 'رحلة', 'نسعى', 'نهدف إلى', 'يهدف إلى', 'تهدف إلى', 'لا غنى عنه', 'بشكل كبير', 'بشكل ملحوظ', 'في جوهره', 'على نحو'];
+const AD_CAP = { ar: 75, en: 95 };
+
+function adLang(text) {
+  const ar = (text.match(/[\u0600-\u06FF]/g) || []).length;
+  const en = (text.match(/[A-Za-z]/g) || []).length;
+  if (ar + en === 0) return 'en';
+  return ar >= en * 0.6 ? 'ar' : 'en';
+}
+function adNorm(s) {
+  return s.toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '')
+    .replace(/[\u2018\u2019\u201c\u201d"'«»]/g, '')
+    .replace(/[^\w\u0600-\u06FF\s]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+function adSplit(text) {
+  let t = String(text).replace(/\r/g, '');
+  t = t.replace(/\b(e\.g|i\.e|etc|vs|Dr|Mr|Mrs|Ms|St|No)\./gi, (m) => m.replace('.', '\u0001'));
+  t = t.replace(/([0-9])\.([0-9])/g, '$1\u0001$2');
+  const parts = t.split(/(?<=[.!?؟\u06D4])\s+|\n+/);
+  return parts.map(p => p.replace(/\u0001/g, '.').trim()).filter(p => p.replace(/[^\w\u0600-\u06FF]/g, '').length > 1);
+}
+function adWords(s) { return (s.match(/[\w\u0600-\u06FF]+/g) || []); }
+function adMean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0; }
+function adSd(a) {
+  if (a.length < 2) return 0;
+  const m = adMean(a);
+  return Math.sqrt(a.reduce((x, y) => x + (y - m) * (y - m), 0) / a.length);
+}
+function adClamp(x, lo, hi) { return Math.max(lo, Math.min(hi, x)); }
+
+function adAnalyze(text) {
+  const raw = String(text || '').trim();
+  const lang = adLang(raw);
+  const sents = adSplit(raw);
+  const lens = sents.map(s => adWords(s).length);
+  const words = adWords(raw);
+  const n = sents.length;
+  const out = { lang: lang, sents: [], signals: [], stats: {}, conf: null, cap: AD_CAP[lang], enough: false, words: words.length, n: n };
+  if (words.length < 40 || n < 3) return out;
+  out.enough = true;
+
+  const mean = adMean(lens), sd = adSd(lens);
+  const burst = mean ? sd / mean : 1;
+
+  const norm = sents.map(adNorm);
+  const transList = lang === 'ar' ? AD_TRANS_AR : AD_TRANS_EN;
+  const vocabList = lang === 'ar' ? AD_VOCAB_AR : AD_VOCAB_EN;
+
+  function startsTrans(s) {
+    const z = adNorm(s).slice(0, 46);
+    for (let i = 0; i < transList.length; i++) if (z.indexOf(transList[i]) === 0) return transList[i];
+    return '';
+  }
+  function vocabHits(s) {
+    const z = ' ' + adNorm(s) + ' ';
+    let c = 0;
+    for (let i = 0; i < vocabList.length; i++) {
+      const vv = adNorm(vocabList[i]);
+      if (!vv) continue;
+      if (lang === 'ar') {
+        let idx = 0;
+        while ((idx = z.indexOf(' ' + vv + ' ', idx)) !== -1) { c++; idx += vv.length + 1; }
+      } else {
+        const re = new RegExp('\\b' + vv.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g');
+        const m = z.match(re);
+        if (m) c += m.length;
+      }
+      if (c > 12) break;
+    }
+    return Math.min(c, 12);
+  }
+
+  /* عبارات مكررة: ٣ كلمات أو أكتر بتتكرر في أكتر من جملة */
+  const seen = {};
+  norm.forEach((s) => {
+    const w = s.split(' ').filter(Boolean);
+    const local = {};
+    for (let i = 0; i + 3 <= w.length; i++) {
+      const g = w.slice(i, i + 3).join(' ');
+      if (local[g]) continue;
+      local[g] = 1;
+      seen[g] = (seen[g] || 0) + 1;
+    }
+  });
+  const repeated = Object.keys(seen).filter(g => seen[g] > 1).sort((a, b) => seen[b] - seen[a]);
+  const repCount = repeated.reduce((c, g) => c + (seen[g] - 1), 0);
+
+  const transSents = sents.filter(s => startsTrans(s)).length;
+  const vocabTotal = sents.reduce((c, s) => c + vocabHits(s), 0);
+  const vocabDensity = words.length ? vocabTotal / words.length * 100 : 0;
+  const near = lens.filter(l => Math.abs(l - mean) <= mean * 0.2).length;
+  const nearFrac = n ? near / n : 0;
+
+  const emDash = (raw.match(/[\u2014\u2013]/g) || []).length;
+  const curly = (raw.match(/[\u201c\u201d\u2018\u2019]/g) || []).length;
+  const punctPer1k = raw.length ? (emDash + curly * 0.5) / raw.length * 1000 : 0;
+
+  const paras = raw.split(/\n\s*\n/).map(p => adWords(p).length).filter(x => x > 0);
+  const pMean = adMean(paras), pSd = adSd(paras);
+  const pUni = paras.length >= 3 && pMean ? pSd / pMean : 1;
+
+  const S = [
+    { k: 'burst', label: 'انتظام طول الجمل', w: 1.4, hit: adClamp((0.46 - burst) / 0.34, 0, 1), val: burst.toFixed(2) },
+    { k: 'trans', label: 'روابط انتقال جاهزة في أول الجملة', w: 1.1, hit: adClamp((transSents / n) / 0.4, 0, 1), val: transSents + ' من ' + n },
+    { k: 'vocab', label: 'مفردات متوقعة زيادة', w: 1.3, hit: adClamp(vocabDensity / 3.2, 0, 1), val: vocabTotal + ' كلمة' },
+    { k: 'repeat', label: 'عبارات مكررة حرفيًا', w: 0.8, hit: adClamp(repCount / Math.max(2, n * 0.6), 0, 1), val: repCount + ' تكرار' },
+    { k: 'uniform', label: 'جمل بطول شبه واحد', w: 0.7, hit: adClamp((nearFrac - 0.4) / 0.5, 0, 1), val: Math.round(nearFrac * 100) + '%' },
+    { k: 'punct', label: 'شرطات وعلامات تنصيص مطبوعة', w: 0.6, hit: adClamp(punctPer1k / 2.2, 0, 1), val: emDash + ' شرطة · ' + curly + ' علامة' },
+    { k: 'paras', label: 'فقرات بنفس الطول', w: 0.5, hit: paras.length >= 3 ? adClamp((0.4 - pUni) / 0.32, 0, 1) : 0, val: paras.length >= 3 ? pUni.toFixed(2) : '—' }
+  ];
+  const sum = S.reduce((c, s) => c + s.w * s.hit, 0);
+  let conf = Math.min(out.cap, Math.round(100 * (1 - Math.exp(-sum / 2.4))));
+  /* إشارات الشكل لوحدها (انتظام الطول) مش كفاية: لو مفيش أي إشارة لغوية
+     (رابط انتقال أو مفردة متوقعة أو عبارة مكررة) بنسقف الثقة عند ٣٥،
+     عشان النص البشري المنظّم ميتحسبش آلي لمجرد إن جمله متساوية. */
+  out.lexical = (transSents + vocabTotal + repCount) > 0;
+  if (!out.lexical) conf = Math.min(conf, 35);
+  out.conf = conf;
+  out.signals = S;
+  out.stats = {
+    mean: Math.round(mean * 10) / 10, sd: Math.round(sd * 10) / 10, burst: Math.round(burst * 100) / 100,
+    trans: transSents, vocab: vocabTotal, repCount: repCount, repTop: repeated.slice(0, 3),
+    near: Math.round(nearFrac * 100), emDash: emDash, curly: curly, paras: paras.length, words: words.length, sents: n
+  };
+
+  out.sents = sents.map((s, i) => {
+    const l = lens[i];
+    const tr = startsTrans(s);
+    const vh = vocabHits(s);
+    const sigs = [];
+    if (tr) sigs.push('رابط انتقال');
+    if (vh) sigs.push('مفردات متوقعة ×' + vh);
+    let rep = false;
+    const w = norm[i].split(' ').filter(Boolean);
+    for (let j = 0; j + 3 <= w.length; j++) { if (seen[w.slice(j, j + 3).join(' ')] > 1) { rep = true; break; } }
+    if (rep) sigs.push('عبارة مكررة');
+    if (Math.abs(l - mean) <= mean * 0.15 && mean > 6) sigs.push('طول قريب من المتوسط');
+    let sc = conf * 0.45 + (tr ? 16 : 0) + Math.min(18, vh * 6) + (rep ? 10 : 0) + (Math.abs(l - mean) <= mean * 0.15 && mean > 6 ? 8 : 0);
+    sc = Math.round(adClamp(sc, 0, out.cap));
+    return { s: s, i: i, len: l, score: sc, sigs: sigs };
+  });
+  return out;
+}
+
+function adCSS() {
+  if (document.getElementById('ad-style')) return;
+  const s = document.createElement('style');
+  s.id = 'ad-style';
+  s.textContent = [
+    '.ad-intro{max-width:78ch;margin:0 0 12px}',
+    '.ad-sec{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:rgba(124,58,237,.06)}',
+    '.ad-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}',
+    '.ad-hd b{font-size:13.5px}',
+    '.ad-n{width:22px;height:22px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--line-strong);color:var(--accent-2);display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none}',
+    '.ad-tag{margin-inline-start:auto;font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted-2);white-space:nowrap}',
+    '.ad-ta{width:100%;min-height:150px;font-size:13px;line-height:1.9;resize:vertical;font-family:var(--font-ar)}',
+    '.ad-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}',
+    '.ad-cnt{font-size:11px;color:var(--muted-2);margin-top:8px;display:flex;gap:12px;flex-wrap:wrap}',
+    '.ad-note{font-size:11.5px;color:var(--muted-2);margin:8px 0 0;line-height:1.8}',
+    '.ad-hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap}',
+    '.ad-score{font-family:var(--font-dis);font-size:44px;line-height:1;letter-spacing:.5px}',
+    '.ad-score small{font-size:14px;opacity:.6;font-family:var(--font-ar);font-weight:700}',
+    '.ad-verdict{display:flex;flex-direction:column;gap:3px}',
+    '.ad-verdict b{font-size:13px}',
+    '.ad-verdict span{font-size:11.5px;color:var(--muted-2)}',
+    '.ad-bar{height:11px;border-radius:999px;background:linear-gradient(90deg,rgba(248,113,113,.55),rgba(251,191,36,.5),rgba(0,212,232,.45),rgba(74,222,128,.5));position:relative;margin-top:14px;border:1px solid var(--line-strong)}',
+    '.ad-pin{position:absolute;top:-5px;left:100%;width:4px;height:19px;border-radius:2px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.75);transition:left .3s}',
+    '.ad-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--muted-2);margin-top:6px}',
+    '.ad-map{display:flex;flex-direction:column;gap:6px;max-height:430px;overflow:auto;padding-inline-end:2px}',
+    '.ad-row{display:grid;grid-template-columns:26px 1fr auto;gap:9px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.025);cursor:pointer}',
+    '.ad-row:hover{border-color:var(--line-strong)}',
+    '.ad-row .ad-i{font-size:10px;color:var(--muted-2);font-family:var(--font-mono);padding-top:2px}',
+    '.ad-row .ad-s{font-size:12.5px;line-height:1.85}',
+    '.ad-row .ad-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}',
+    '.ad-row .ad-chip{font-size:9.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted-2);white-space:nowrap}',
+    '.ad-row .ad-sc{font-family:var(--font-mono);font-size:11.5px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);white-space:nowrap}',
+    '.ad-sig{display:grid;gap:9px;max-width:760px}',
+    '.ad-sigrow{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;font-size:11.5px}',
+    '.ad-sigrow .ad-lb{color:var(--text);grid-column:1;grid-row:1}',
+    '.ad-sigrow .ad-vl{font-family:var(--font-mono);font-size:10.5px;color:var(--muted-2);text-align:left;grid-column:2;grid-row:1;white-space:nowrap}',
+    '.ad-sigbar{height:7px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;grid-column:1 / -1;grid-row:2;border:1px solid var(--line)}',
+    '.ad-sigbar i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#7c3aed);border-radius:999px}',
+    '.ad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}',
+    '.ad-cell{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.025)}',
+    '.ad-cell b{display:block;font-size:15px;font-family:var(--font-mono);direction:ltr;text-align:right}',
+    '.ad-cell span{font-size:10.5px;color:var(--muted-2);display:block;margin-top:2px;line-height:1.5}',
+    '.ad-empty{font-size:12px;color:var(--muted-2);padding:12px 0;line-height:1.9}',
+    '.ad-warn{font-size:11.5px;color:var(--warn);background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.28);border-radius:10px;padding:9px 11px;margin-top:10px;line-height:1.9}',
+    '.ad-warn b{color:#ffd88a}',
+    '@media(max-width:520px){.ad-sigrow{grid-template-columns:1fr;gap:4px}.ad-sigrow .ad-vl{display:block;text-align:right}.ad-score{font-size:38px}.ad-ta{min-height:190px}}'
+  ].join('');
+  document.head.appendChild(s);
+}
+
+const AD_SAMPLE_AR = 'في ظل التطور التكنولوجي المتسارع، أصبح الذكاء الاصطناعي ركيزة أساسية في منظومة التعليم الحديثة. علاوة على ذلك، فإن استخدام أدوات الذكاء الاصطناعي يسهم في تحسين تجربة التعلم بشكل كبير. بالإضافة إلى ذلك، تتيح هذه الأدوات للطلاب الوصول إلى محتوى شامل ومتكامل يلبي احتياجاتهم المختلفة. من ناحية أخرى، يمكن للمعلمين الاستفادة من هذه الأدوات في تصميم أنشطة تفاعلية تسهم في تعزيز الفهم العميق. كما أن الاعتماد على الذكاء الاصطناعي يلعب دورًا محوريًا في توفير وقت المعلم وتقليل الجهد المبذول. في الختام، يجب التأكيد على أن الذكاء الاصطناعي لا يقتصر على كونه أداة تقنية، بل يمثل نهجًا متكاملًا لتطوير العملية التعليمية بشكل مستدام.';
+const AD_SAMPLE_EN = 'Artificial intelligence has become a pivotal component of modern education. Moreover, its integration into classrooms provides a comprehensive framework for personalized learning. Furthermore, these tools enable students to navigate complex material with greater confidence and clarity. In addition, educators can leverage AI to design engaging activities that foster critical thinking. It is important to note that this shift underscores a broader transformation in how knowledge is delivered. Overall, AI is not merely a tool but a testament to the evolving landscape of education.';
+
+function adColor(sc) {
+  if (sc >= 70) return '#f87171';
+  if (sc >= 50) return '#fbbf24';
+  if (sc >= 25) return '#6cf3ff';
+  return '#4ade80';
+}
+function adVerdict(sc) {
+  if (sc >= 70) return ['إشارات قوية', 'النص فيه إشارات كتير زي اللي بتطلع من الموديلات. لسه مش دليل.'];
+  if (sc >= 50) return ['إشارات واضحة', 'فيه إشارات متكررة، وممكن كمان يكون نص بشري منضّف زيادة.'];
+  if (sc >= 25) return ['إشارات خفيفة', 'شوية إشارات بس، مش كفاية تحكم.'];
+  return ['إشارات ضعيفة', 'مفيش إشارات واضحة من اللي بنقيسها.'];
+}
+
+function aiDetect(root) {
+  adCSS();
+  /* نفس السبب: خريطة الجمل والإشارات مش عمود نتيجة واحد */
+  try { root.setAttribute('data-tshell', 'own'); } catch (e) { }
+  root.appendChild(el(`<div class="ad">
+    <p class="hint ad-intro">الصق أي نص عربي أو إنجليزي، والأداة ترجع لك خريطة جملة جملة: كل جملة ودرجة الثقة فيها والإشارات اللي لقيتها. كل الحساب في متصفحك، مفيش مفتاح ومفيش سيرفر، وبتشتغل أوفلاين.</p>
+
+    <div class="ad-sec">
+      <div class="ad-hd"><span class="ad-n">١</span><b>النص</b><span class="ad-tag ad-langtag">—</span></div>
+      <textarea class="inp ad-ta" spellcheck="false" placeholder="الصق النص هنا… (عربي أو إنجليزي)"></textarea>
+      <div class="ad-acts">
+        <button class="btn" type="button" data-ad="sample-ar">مثال عربي</button>
+        <button class="btn ghost" type="button" data-ad="sample-en">مثال إنجليزي</button>
+        <button class="btn ghost" type="button" data-ad="clear">مسح</button>
+      </div>
+      <div class="ad-cnt"><span class="ad-c1">0 كلمة</span><span class="ad-c2">0 جملة</span><span>مفيش رفع ملفات ولا حفظ للنص</span></div>
+    </div>
+
+    <div class="ad-sec">
+      <div class="ad-hd"><span class="ad-n">٢</span><b>الحكم العام</b><span class="ad-tag ad-band">—</span></div>
+      <div class="ad-hero">
+        <div class="ad-score ad-sc">—<small> / 100</small></div>
+        <div class="ad-verdict"><b class="ad-vt">مستني نص</b><span class="ad-vs">الثقة بتتحسب من الإشارات اللي تحت.</span></div>
+      </div>
+      <div class="ad-bar"><i class="ad-pin"></i></div>
+      <div class="ad-scale"><span>إشارات ضعيفة</span><span>متوسط</span><span>قوي</span></div>
+      <p class="ad-note ad-capnote"></p>
+    </div>
+
+    <div class="ad-sec">
+      <div class="ad-hd"><span class="ad-n">٣</span><b>خريطة الجمل</b><span class="ad-tag ad-mtag">—</span></div>
+      <div class="ad-map"><div class="ad-empty">لسه مفيش جمل. اكتب أو الصق نص فوق، والخريطة هتترسم هنا جملة جملة.</div></div>
+    </div>
+
+    <div class="ad-sec">
+      <div class="ad-hd"><span class="ad-n">٤</span><b>الإشارات</b></div>
+      <div class="ad-sig"><div class="ad-empty">مفيش قياس لسه.</div></div>
+    </div>
+
+    <div class="ad-sec">
+      <div class="ad-hd"><span class="ad-n">٥</span><b>أرقام النص</b></div>
+      <div class="ad-grid"><div class="ad-empty">مفيش أرقام لسه.</div></div>
+    </div>
+
+    <div class="ad-warn"><b>الرقم ده ثقة مش نسبة.</b> يعني قد إيه الإشارات اللي بنقيسها مجتمعة، مش نسبة الكلمات اللي كتبها AI ولا احتمال إن النص آلي. النص البشري ممكن يبان آلي لو اتكتب منضّم، والنص الآلي ممكن يبان بشري لو اتعاد صياغته. الأداة إشارة للمراجعة، مش دليل ولا حكم.<br><b>والعربي أضعف من الإنجليزي:</b> معظم الإشارات اللي بنقيسها (روابط الانتقال الجاهزة والمفردات المتوقعة) اتظبطت على نصوص إنجليزية، فالثقة في العربي مسقوفة عند ${AD_CAP.ar}٪ حتى لو الإشارات كتير.</div>
+  </div>`));
+
+  const q = (s) => root.querySelector(s);
+  const ta = q('.ad-ta');
+  let last = null;
+
+  function paint(res, raw) {
+    const words = (raw.match(/[\w\u0600-\u06FF]+/g) || []).length;
+    q('.ad-c1').textContent = words.toLocaleString('en-US') + ' كلمة';
+    q('.ad-c2').textContent = (res.sents.length || adSplit(raw).length) + ' جملة';
+    q('.ad-langtag').textContent = raw.trim() ? (res.lang === 'ar' ? 'عربي' : 'إنجليزي') : '—';
+
+    if (!raw.trim()) {
+      q('.ad-sc').innerHTML = '—<small> / 100</small>';
+      q('.ad-sc').style.color = 'var(--muted-2)';
+      q('.ad-vt').textContent = 'مستني نص';
+      q('.ad-vs').textContent = 'الثقة بتتحسب من الإشارات اللي تحت.';
+      q('.ad-band').textContent = '—';
+      q('.ad-pin').style.left = '100%';
+      q('.ad-capnote').textContent = '';
+      q('.ad-mtag').textContent = '—';
+      q('.ad-map').innerHTML = '<div class="ad-empty">لسه مفيش جمل. اكتب أو الصق نص فوق، والخريطة هتترسم هنا جملة جملة.</div>';
+      q('.ad-sig').innerHTML = '<div class="ad-empty">مفيش قياس لسه.</div>';
+      q('.ad-grid').innerHTML = '<div class="ad-empty">مفيش أرقام لسه.</div>';
+      return;
+    }
+    if (!res.enough) {
+      q('.ad-sc').innerHTML = '—<small> / 100</small>';
+      q('.ad-sc').style.color = 'var(--warn)';
+      q('.ad-vt').textContent = 'النص قصير';
+      q('.ad-vs').textContent = 'محتاج ٤٠ كلمة و٣ جمل على الأقل عشان الإشارات تبقى ليها معنى.';
+      q('.ad-band').textContent = 'مش كفاية';
+      q('.ad-pin').style.left = '100%';
+      q('.ad-capnote').textContent = 'مش بنطلع رقم على نص قصير، لأن أي رقم هنا هيبقى تخمين مش قياس.';
+      q('.ad-mtag').textContent = '—';
+      q('.ad-map').innerHTML = '<div class="ad-empty">النص قصير، الخريطة محتاجة ٣ جمل على الأقل.</div>';
+      q('.ad-sig').innerHTML = '<div class="ad-empty">النص قصير، مفيش إشارات تتقاس.</div>';
+      q('.ad-grid').innerHTML = '<div class="ad-empty">النص قصير، مفيش أرقام تتقاس.</div>';
+      return;
+    }
+
+    const sc = res.conf;
+    const col = adColor(sc);
+    const v = adVerdict(sc);
+    q('.ad-sc').innerHTML = sc + '<small> / 100</small>';
+    q('.ad-sc').style.color = col;
+    q('.ad-vt').textContent = v[0];
+    q('.ad-vs').textContent = v[1];
+    q('.ad-band').textContent = res.lang === 'ar' ? 'عربي · سقف ' + res.cap + '٪' : 'إنجليزي · سقف ' + res.cap + '٪';
+    q('.ad-pin').style.left = 'calc(' + (100 - sc) + '% - 2px)';
+    q('.ad-capnote').textContent = res.lang === 'ar'
+      ? 'الثقة في العربي مسقوفة عند ' + res.cap + '٪ لأن معظم الإشارات اتظبطت على نصوص إنجليزية.'
+      : 'الثقة في الإنجليزي مسقوفة عند ' + res.cap + '٪ لأن الإشارات إحصائية ومفيش إشارة واحدة قاطعة.';
+
+    q('.ad-mtag').textContent = res.sents.length + ' جملة';
+    q('.ad-map').innerHTML = res.sents.map(s => {
+      const c = adColor(s.score);
+      return '<div class="ad-row"><span class="ad-i">' + (s.i + 1) + '</span><div><div class="ad-s">' + escH(s.s) + '</div>' +
+        (s.sigs.length ? '<div class="ad-chips">' + s.sigs.map(x => '<span class="ad-chip">' + escH(x) + '</span>').join('') + '</div>' : '') +
+        '</div><span class="ad-sc" style="color:' + c + ';border-color:' + c + '44">' + s.score + '</span></div>';
+    }).join('');
+
+    q('.ad-sig').innerHTML = res.signals.map(s => {
+      const hitPct = Math.round(s.hit * 100);
+      return '<div class="ad-sigrow"><span class="ad-lb">' + escH(s.label) + '</span>' +
+        '<span class="ad-sigbar"><i style="width:' + hitPct + '%"></i></span>' +
+        '<span class="ad-vl">' + escH(s.val) + '</span></div>';
+    }).join('');
+
+    const st = res.stats;
+    q('.ad-grid').innerHTML = [
+      ['متوسط طول الجملة', st.mean + ' كلمة', ''],
+      ['تشتت الأطوال', String(st.burst), 'أقل من 0.3 = جمل متساوية'],
+      ['جمل بطول شبه واحد', st.near + '٪', 'جوّا ±٢٠٪ من المتوسط'],
+      ['روابط انتقال', st.trans + ' من ' + st.sents, 'في أول الجملة'],
+      ['مفردات متوقعة', String(st.vocab), 'من قايمة المتابعة'],
+      ['عبارات مكررة', String(st.repCount), st.repTop.length ? 'مثال: ' + st.repTop[0] : 'مفيش تكرار'],
+      ['شرطات', String(st.emDash), 'طويلة أو قصيرة'],
+      ['تنصيص مطبوع', String(st.curly), 'علامات “ ” ‘ ’']
+    ].map(r => '<div class="ad-cell"><b>' + escH(r[1]) + '</b><span>' + escH(r[0]) + (r[2] ? ' · ' + escH(r[2]) : '') + '</span></div>').join('');
+  }
+
+  function run() {
+    const raw = ta.value;
+    const res = adAnalyze(raw);
+    last = res;
+    paint(res, raw);
+  }
+
+  let tm = null;
+  ta.addEventListener('input', () => {
+    clearTimeout(tm);
+    tm = setTimeout(run, 260);
+  });
+  root.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-ad]');
+    if (!b) return;
+    const a = b.getAttribute('data-ad');
+    if (a === 'sample-ar') ta.value = AD_SAMPLE_AR;
+    else if (a === 'sample-en') ta.value = AD_SAMPLE_EN;
+    else if (a === 'clear') ta.value = '';
+    run();
+  });
+
+  run();
+  return true;
+}
+
+  /* ============================================================
      11) سجل الأدوات — registry
      META فيه عنوان وأيقونة ووصف كل أداة، وBUILDERS بيربط
      معرّف الأداة بالدالة اللي بتبنيها. الصفحة بتقرا من هنا بس.
@@ -9111,6 +9962,17 @@
     desc: 'عملاء ومصادر وحالة كل صفقة وتذكيرات وقيمة — وتصدير/استيراد JSON'
   };
 
+  META.aimeter = {
+    title: 'عدّاد استهلاك الـAI',
+    icon: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4.2 17.5a8.6 8.6 0 1 1 15.6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 14.2l3.9-3.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="14.6" r="1.6" fill="currentColor"/></svg>',
+    desc: 'طلباتك وتوكنزك على مفتاح Gemini مقابل حدود الفري تير، مع عدّاد تنازلي لإعادة الضبط'
+  };
+  META.aidetector = {
+    title: 'كاشف نسبة الـAI',
+    icon: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 3.8h7.5l3.5 3.5v6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 3.9v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 7.5v12.7h6.2M8 11h4.4M8 14h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.6" cy="15.4" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M18 17.9l2.3 2.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+    desc: 'خريطة جملة جملة بدرجة ثقة والإشارات اللي لقيتها — في المتصفح وبأوفلاين'
+  };
+
   const BUILDERS = { clincalc, refranges, bmi, calories, water, labs, flashcards, quiz, sites, sportapp, skillsapp, calculator, converter, percentage, datetime, subnet, json: jsonTool, cipher: cipherTool, schoolcards, schoolquiz, pwgen, pwstrength, regex: regexTool, color: colorTool, ohm, stress: stressTool, concrete: concreteTool, vocab, wordcount, legaldates, marketing, prayer, zakat, tasbih, exposure, flight, gpa, pomodoro, studyplan, breakeven, margin, projectname, loan, qr, currency, titles, ideas, sizechart, fabric, outfitpalette, palette, contrast, gradient, gramcup, scaler, bodyfat, worktimer, tuner, metronome, notes, cvmaker, wifipass, age };
 
   Object.assign(BUILDERS, { gradecalc, attendance, weighted, jwt, unixtime, textdiff, jsoncsv, cronexplain, tafqeet, hijri, digits, fuel, aesenc, keygen, uuidgen, hashes, curl2fetch, uaparse, gitignore, pxrem, avatarsvg, favicon, bgsvg, elecbill, splitbill, egunits, sqlgen, mockdata, imgbase64, svgmin, pwastarter, shadowgen, glassneon, blobwave, studytime, examtimer, citytime, lottery, salarycalc, savings, barcode, flatbudget, thanaweya, linkcheck, netspeed, imgzip: imgzip2, goldprice, formalemail, cssgen, fitr, ramadan, eidcard, tripcost, salarynet, invoice, wedding, pricing, mcq, doom, docxconv, nameglyph, caption, whoquiz, fuelmonth, username, million, appliance, walletfee, vat, unitprice, bizcard, sleepcalc, seomap, salaryworth, bannersize });
@@ -9177,6 +10039,9 @@
     sc.onerror = run;
     document.head.appendChild(sc);
   };
+
+
+  Object.assign(BUILDERS, { aimeter: aiMeter, aidetector: aiDetect });
 
   window.VOLTHUB_TOOLS = {
     meta: META,
