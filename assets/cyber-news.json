@@ -17,7 +17,7 @@
     "items[].source_url": "لينك المصدر الرسمي (advisory البائع أو NVD)",
     "sources": "مصادر ثابتة بتتعرض تحت القائمة (اختياري — لو مش موجودة بيستخدم اللي في data.js)"
   },
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "source": "CISA KEV + MSRC + The Hacker News + Trail of Bits + GitHub Advisory Database + NVD",
   "items": [
     {
@@ -58,6 +58,71 @@
       "action": "نزّل تحديث SAP الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-19). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
       "source_name": "CISA KEV — CVE-2026-120017",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017"
+    },
+    {
+      "date": "2026-12-24",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-159152",
+      "product": "FacileManager FacileManager",
+      "title": "ثغرة حرجة في FacileManager FacileManager",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-306`. الوصف الرسمي: `facileManager before 6.0.11 contains a missing authentication vulnerability in the client-installer branch of admin-servers.php that allows unauthenticated attackers to retrieve stored ssh_* options. Attackers can request ssh=key_priv using the fixed default account key to obtain the SSH private key and gain root on managed servers as fm_user.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `FacileManager FacileManager`. النسخ المتأثرة: `قبل 6.0.11`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث FacileManager الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-159152",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159152"
+    },
+    {
+      "date": "2026-12-23",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-158540",
+      "product": "Tenda AC8",
+      "title": "ثغرة حرجة في Tenda AC8",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-119` و`CWE-121`. الوصف الرسمي: `A vulnerability was found in Tenda AC8 02.03.01.90_multi. Affected is an unknown function of the file /goform/setWizard. Performing a manipulation of the argument wifiSSID/wifiPwd results in stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been made public and could be used.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Tenda AC8`. النسخ المتأثرة: `02.03.01.90_multi`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Tenda الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-158540",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158540"
+    },
+    {
+      "date": "2026-12-23",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-158539",
+      "product": "D-Link DIR 823X",
+      "title": "ثغرة حرجة في D-Link DIR 823X",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-287` و`CWE-306`. الوصف الرسمي: `A vulnerability has been found in D-Link DIR-823X 250416. This impacts an unknown function of the file /usr/sbin/goahead. Such manipulation of the argument sessionid leads to missing authentication. The attack may be launched remotely. The exploit has been disclosed to the public and may be used.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `D-Link DIR 823X`. النسخ المتأثرة: `250416`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث D-Link الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-158539",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158539"
+    },
+    {
+      "date": "2026-12-23",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-158537",
+      "product": "Tenda FH1201",
+      "title": "ثغرة حرجة في Tenda FH1201",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-287`. الوصف الرسمي: `A vulnerability was detected in Tenda FH1201 1.2.0.19(946). The impacted element is the function getwebuserpwd of the file /bin/httpd of the component Web Server. The manipulation of the argument mitPASSWORD results in improper authentication. The attack can be launched remotely. The exploit is now public and may be used.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Tenda FH1201`. النسخ المتأثرة: `1.2.0.19(946)`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Tenda الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-158537",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158537"
+    },
+    {
+      "date": "2026-12-23",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-158535",
+      "product": "TOTOLINK N350RT",
+      "title": "ثغرة حرجة في TOTOLINK N350RT",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-287` و`CWE-306`. الوصف الرسمي: `A weakness has been identified in TOTOLINK N350RT 9.3.5u.6466_B20250825/9.3.5u.6468_84ad6c0_B20250827. Impacted is an unknown function of the file cstecgi.cgi. Executing a manipulation of the argument topicurl can lead to missing authentication. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `TOTOLINK N350RT`. النسخ المتأثرة: `9.3.5u.6466_B20250825` و`9.3.5u.6468_84ad6c0_B20250827`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث TOTOLINK الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-158535",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158535"
     },
     {
       "date": "2026-12-22",
@@ -474,71 +539,6 @@
       "action": "دوّر على تحديث Netis الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
       "source_name": "NVD — CVE-2026-152161",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152161"
-    },
-    {
-      "date": "2026-12-15",
-      "severity": "عالي",
-      "score": 10,
-      "cve": "CVE-2026-152160",
-      "product": "Netis NC63",
-      "title": "ثغرة حرجة في Netis NC63",
-      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`CWE-77\\` و\\`CWE-78\\`. الوصف الرسمي: \\`A vulnerability has been found in Netis NC63 3.0.0.3327. Affected by this issue is some unknown functionality of the component Wake-on-LAN/WPS-PIN. Such manipulation of the argument wakeup_mac/pin_host leads to os command injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.\\`",
-      "affected": "المنتجات اللي في بيانات الثغرة: \\`Netis NC63\\`. النسخ المتأثرة: \\`3.0.0.3327\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث Netis الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-152160",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152160"
-    },
-    {
-      "date": "2026-12-15",
-      "severity": "عالي",
-      "score": 10,
-      "cve": "CVE-2026-151623",
-      "product": "Linksys E2500",
-      "title": "ثغرة حرجة في Linksys E2500",
-      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`CWE-287\\` و\\`CWE-306\\`. الوصف الرسمي: \\`A vulnerability was detected in Linksys E2500 2.0.00.001. The affected element is an unknown function of the component httpd. Performing a manipulation of the argument http_passwd results in missing authentication. Remote exploitation of the attack is possible. The exploit is now public and may be used.\\`",
-      "affected": "المنتجات اللي في بيانات الثغرة: \\`Linksys E2500\\`. النسخ المتأثرة: \\`2.0.00.001\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث Linksys الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-151623",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151623"
-    },
-    {
-      "date": "2026-12-15",
-      "severity": "عالي",
-      "score": 10,
-      "cve": "CVE-2026-151622",
-      "product": "Linksys WRT54GL",
-      "title": "ثغرة حرجة في Linksys WRT54GL",
-      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`CWE-287\\` و\\`CWE-306\\`. الوصف الرسمي: \\`A security vulnerability has been detected in Linksys WRT54GL 4.30.18. Impacted is an unknown function of the component httpd. Such manipulation leads to missing authentication. The attack may be launched remotely. The exploit has been disclosed publicly and may be used.\\`",
-      "affected": "المنتجات اللي في بيانات الثغرة: \\`Linksys WRT54GL\\`. النسخ المتأثرة: \\`4.30.18\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث Linksys الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-151622",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151622"
-    },
-    {
-      "date": "2026-12-15",
-      "severity": "عالي",
-      "score": 10,
-      "cve": "CVE-2026-151621",
-      "product": "Belkin F7D4301",
-      "title": "ثغرة حرجة في Belkin F7D4301",
-      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`CWE-287\\` و\\`CWE-306\\`. الوصف الرسمي: \\`A weakness has been identified in Belkin F7D4301 1.00.30. This issue affects some unknown processing of the component HTTP Web Management Server. This manipulation causes missing authentication. The attack may be initiated remotely. The exploit has been made available to the public and could be used for attacks.\\`",
-      "affected": "المنتجات اللي في بيانات الثغرة: \\`Belkin F7D4301\\`. النسخ المتأثرة: \\`1.00.30\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث Belkin الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-151621",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151621"
-    },
-    {
-      "date": "2026-12-14",
-      "severity": "عالي",
-      "score": 10,
-      "cve": "CVE-2026-151116",
-      "product": "TRENDnet TEW 635BRM",
-      "title": "ثغرة حرجة في TRENDnet TEW 635BRM",
-      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`CWE-119\\` و\\`CWE-787\\`. الوصف الرسمي: \\`A flaw has been found in TRENDnet TEW-635BRM up to 20261115. Affected by this vulnerability is an unknown functionality of the component mini_httpd. Executing a manipulation can lead to out-of-bounds write. It is possible to launch the attack remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.\\`",
-      "affected": "المنتجات اللي في بيانات الثغرة: \\`TRENDnet TEW 635BRM\\`. النسخ المتأثرة: \\`20261115\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث TRENDnet الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-151116",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151116"
     }
   ],
   "sources": [
