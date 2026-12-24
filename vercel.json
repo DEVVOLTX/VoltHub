@@ -7,6 +7,11 @@
       "permanent": true
     },
     {
+      "source": "/anatomy",
+      "destination": "/pages/anatomy",
+      "permanent": true
+    },
+    {
       "source": "/all",
       "destination": "/pages/all",
       "permanent": true

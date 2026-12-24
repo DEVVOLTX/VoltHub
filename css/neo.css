@@ -139,6 +139,62 @@ h1{letter-spacing:-.01em}
 .vscode-ext-link{display:inline-flex;justify-content:center;align-items:center;min-height:38px;margin-top:auto;padding:7px 10px;font-size:12px;text-decoration:none}
 @media(max-width:640px){.vscode-ext-section{margin-top:12px}.vscode-ext-intro{align-items:flex-start;padding:14px;gap:10px}.vscode-ext-intro h2{font-size:18px}.vscode-ext-intro p{font-size:12px}.vscode-ext-intro-count{min-width:68px;min-height:60px;padding:5px 8px;border-radius:13px}.vscode-ext-intro-count b{font-size:22px}.vscode-ext-intro-count span{font-size:9px}.vscode-ext-groups{gap:16px;padding:2px 0 14px}.vscode-ext-grid{grid-template-columns:1fr;gap:9px}.vscode-ext-card{padding:12px!important}.vscode-ext-card p{min-height:0}.vscode-ext-group-head h4{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.vscode-ext-card{transition:none}.vscode-ext-card:hover{transform:none}}
+
+/* ---------- شريط البحث والفلتر في تاب «إضافات VS Code» ---------- */
+.vscode-ext-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.vscode-ext-search{
+  position:relative;display:flex;align-items:center;gap:9px;flex:1 1 240px;max-width:430px;min-width:0;
+  min-height:46px;padding:0 14px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.028));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  transition:border-color .16s,box-shadow .16s,background .16s;
+}
+.vscode-ext-search:hover{border-color:rgba(255,255,255,.2)}
+.vscode-ext-search:focus-within{
+  border-color:rgba(167,139,250,.55);
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  box-shadow:0 0 0 3px rgba(124,58,237,.18),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.vscode-ext-search-ico{flex:0 0 auto;color:#a78bfa;font:400 16px/1 var(--font-ar);pointer-events:none}
+.vscode-ext-toolbar .vscode-ext-search input{
+  flex:1 1 auto;min-width:0;height:44px;padding:0;margin:0;
+  border:0;background:none;box-shadow:none;outline:none;
+  color:var(--text);font-family:inherit;font-size:14px;line-height:1.4;
+  -webkit-appearance:none;appearance:none;
+}
+.vscode-ext-search input::placeholder{color:#a49ccb;opacity:1}
+.vscode-ext-search input::-webkit-search-decoration,.vscode-ext-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.vscode-ext-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.vscode-ext-chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);
+  color:#cfcae8;font:700 13px/1 var(--font-ar);white-space:nowrap;
+  -webkit-appearance:none;appearance:none;
+  transition:background .16s,border-color .16s,color .16s,box-shadow .16s;
+}
+.vscode-ext-chip:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.22);color:#fff}
+.vscode-ext-chip.on{
+  color:#fff;background:rgba(124,58,237,.32);border-color:rgba(167,139,250,.55);
+  box-shadow:0 12px 26px -18px rgba(124,58,237,.95),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.vscode-ext-chip.on:hover{background:rgba(124,58,237,.42);border-color:rgba(167,139,250,.7)}
+.vscode-ext-chip:focus-visible{outline:none;border-color:rgba(167,139,250,.8);box-shadow:0 0 0 3px rgba(124,58,237,.32)}
+.vscode-ext-status{margin:0 2px 12px;min-height:0;color:var(--muted-2);font-size:11.5px;line-height:1.6}
+.vscode-ext-empty{
+  margin:4px 0 0;padding:22px 18px;border-radius:16px;text-align:center;
+  border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.035);
+  color:var(--muted);font-size:13px;line-height:1.8;
+}
+@media(max-width:640px){
+  .vscode-ext-toolbar{gap:9px;margin-bottom:8px}
+  .vscode-ext-search{flex:1 1 100%;max-width:none;min-height:48px;padding:0 13px;border-radius:13px}
+  .vscode-ext-toolbar .vscode-ext-search input{height:46px;font-size:16px}
+  .vscode-ext-chips{gap:7px}
+  .vscode-ext-chip{min-height:38px;padding:0 14px;font-size:12.5px}
+  .vscode-ext-status{margin-bottom:10px;font-size:11px}
+}
 .chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#cfcae8}
 .chip:hover{color:#fff;background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.2)}
 .chip.on,.tcat.on{color:#fff;background:rgba(124,58,237,.28);border-color:rgba(167,139,250,.5)}

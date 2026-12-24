@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-24.3';
+const VERSION = '2026-12-24.15';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -16,6 +16,11 @@ const SHELL = [
   './js/anatomy.js',
   './css/anatomy.css',
   './js/app.js',
+  './data/ref.js',
+  './data/langpack-2026-12-23-causative.js',
+  './js/voltguide.js',
+  './js/field-collapse.js',
+  './css/field-collapse.css',
   './js/shelf.js',
   './js/proofs.js',
   './js/search-norm.js',
@@ -59,10 +64,16 @@ const SHELL = [
   './data/fields-pack-2026-12-21-batch2.js',
   './data/channels.js',
   './data/skills.js',
+  './data/fields-pack-2026-12-24-fundamentals.js',
+  './data/fields-pack-2026-12-24-deepen1.js',
   './data/exams.js',
   './data/proofs.js',
   './data/field-prompts.js',
   './data/langpack-2026-12-23-german-sentences.js',
+  './data/langpack-2026-12-24-langlab.js',
+  './data/langpack-2026-12-24-langlab-legacy.js',
+  './js/langlab.js',
+  './css/langlab.css',
   './data/fields-pack-2026-12-22-islam-3.js',
   './data/fields-pack-2026-12-22-islam-2.js',
   './data/fields-pack-2026-12-22-islam-4.js',

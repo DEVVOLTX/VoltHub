@@ -1,0 +1,273 @@
+/* ============================================================
+   VoltHub — css/langlab.css
+   تابات اللغة: كلمات · جمل · جرامر · شادوينج
+   نفس هوية فولتهب (دارك + سماوي/بنفسجي)، وموبايل أولًا.
+   كل الكلاسات بتبدأ بـ ll- عشان مفيش تعارض مع باقي الموقع.
+   ============================================================ */
+
+/* scroll-margin: شريط التقدم الثابت (top:57px + طوله) مايغطيش أول صف
+   لما الصفحة تتزحلق أو حد ينط لتاب — على الموبايل والديسكتوب */
+.ll-wrap { display: block; width: 100%; scroll-margin-top: 200px; }
+.ll-chips { scroll-margin-top: 200px; }
+.ll-card, .ll-grid, .ll-quotes { scroll-margin-top: 200px; }
+
+/* ---------- شرائح المجموعات والمواضيع ---------- */
+.ll-chips {
+  display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.ll-chips::-webkit-scrollbar { display: none; }
+.ll-chip-btn {
+  flex: 0 0 auto; padding: 7px 12px; border-radius: 11px; font: 700 12px var(--font-ar);
+  color: var(--muted); background: rgba(255, 255, 255, .05); border: 1px solid var(--line);
+  transition: color .15s, background .15s, border-color .15s; white-space: nowrap;
+}
+.ll-chip-btn:hover { border-color: var(--line-strong); color: var(--text); }
+.ll-chip-btn.on {
+  color: #eafcff; border-color: rgba(0, 212, 232, .5);
+  background: linear-gradient(180deg, rgba(0, 212, 232, .22), rgba(0, 212, 232, .08));
+  box-shadow: 0 10px 24px -18px rgba(0, 212, 232, .9);
+}
+
+/* ---------- شريط الأدوات: التقدم + مفتاح العرض ---------- */
+.ll-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.ll-tools.only { justify-content: flex-start; }
+.ll-prog { display: flex; align-items: center; gap: 8px; flex: 1 1 180px; min-width: 0; }
+.ll-prog-t { font-size: 11.5px; color: var(--muted-2); white-space: nowrap; }
+.ll-prog-n { font: 600 11px var(--font-mono, monospace); color: var(--muted-2); white-space: nowrap; }
+.ll-line { flex: 1; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .09); overflow: hidden; min-width: 40px; }
+.ll-line i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .25s; }
+.ll-view {
+  display: inline-flex; padding: 3px; gap: 3px; border-radius: 12px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .04);
+}
+.ll-view button {
+  display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px;
+  border-radius: 9px; font: 700 11.5px var(--font-ar); color: var(--muted);
+}
+.ll-view button.on {
+  color: #eafcff; background: linear-gradient(180deg, rgba(0, 212, 232, .22), rgba(0, 212, 232, .08));
+  box-shadow: inset 0 0 0 1px rgba(0, 212, 232, .45);
+}
+.ll-i { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ll-view .ll-i { width: 14px; height: 14px; }
+
+/* ---------- الكارت (A) ---------- */
+.ll-card {
+  position: relative; overflow: hidden; border-radius: var(--radius);
+  padding: 18px 16px 14px; border: 1px solid rgba(255, 255, 255, .13);
+  background: linear-gradient(165deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .03));
+  box-shadow: 0 34px 70px -52px #000, inset 0 1px 0 rgba(255, 255, 255, .12);
+  margin-bottom: 14px;
+}
+.ll-card::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(360px 170px at 100% 0%, rgba(167, 139, 250, .18), transparent 70%),
+              radial-gradient(320px 170px at 0% 100%, rgba(0, 212, 232, .09), transparent 70%);
+}
+.ll-card > * { position: relative; z-index: 1; }
+.ll-card-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.ll-idx { margin-inline-start: auto; font: 600 10.5px var(--font-mono, monospace); color: var(--muted-2); unicode-bidi: isolate; }
+.ll-c { unicode-bidi: isolate; }
+.ll-spell { unicode-bidi: isolate; display: inline-block; font-size: 11.5px; letter-spacing: .02em; }
+
+.ll-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 9px;
+  font: 700 10.5px var(--font-ar); color: var(--muted); background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--line);
+}
+.ll-chip.pos { color: #d8cfff; border-color: rgba(167, 139, 250, .35); background: rgba(124, 58, 237, .16); }
+.ll-chip.lvl { color: #eafcff; border-color: rgba(0, 212, 232, .38); background: rgba(0, 212, 232, .13); }
+.ll-chip.lvl-A2 { color: #d6ffe4; border-color: rgba(74, 222, 128, .4); background: rgba(74, 222, 128, .13); }
+.ll-chip.lvl-B1 { color: #ffe4b8; border-color: rgba(251, 191, 36, .38); background: rgba(251, 191, 36, .12); }
+.ll-chip.lvl-B2 { color: #ffd1d1; border-color: rgba(248, 113, 113, .38); background: rgba(248, 113, 113, .12); }
+
+.ll-word {
+  margin: 12px 0 0; font-family: var(--font-dis); font-weight: 400;
+  font-size: 44px; line-height: 1.03; color: #fff; text-align: right; letter-spacing: -.01em;
+}
+.ll-say { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.ll-ipa { font: 500 13.5px var(--font-mono, monospace); color: #9fe9f4; letter-spacing: .02em; direction: ltr; unicode-bidi: isolate; text-align: start; }
+.ll-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, .3); }
+.ll-say-ar { font-size: 13px; font-weight: 800; color: #cfc7ff; }
+.ll-meaning { margin-top: 10px; font-size: 22px; font-weight: 800; color: #fff; }
+
+.ll-ex {
+  display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 11px 12px;
+  border-radius: 14px; border: 1px solid rgba(255, 255, 255, .09); background: rgba(0, 0, 0, .22);
+}
+.ll-en { margin: 0; font-size: 15px; line-height: 1.6; color: #eaf7ff; direction: ltr; unicode-bidi: isolate; text-align: start; }
+.ll-en.big { font-size: 17px; font-weight: 700; }
+.ll-ar { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+
+.ll-note {
+  display: flex; gap: 9px; margin-top: 11px; padding: 10px 12px; border-radius: 12px;
+  font-size: 12.5px; line-height: 1.9; border: 1px solid rgba(251, 191, 36, .3);
+  background: rgba(251, 191, 36, .09); color: #ffe4b8;
+}
+.ll-note b { color: #ffcf7a; }
+.ll-note.nato { border-color: rgba(167, 139, 250, .32); background: rgba(124, 58, 237, .14); color: #ddd3ff; }
+.ll-note.nato b { color: #cfc0ff; }
+.ll-note .ll-i { flex: 0 0 auto; margin-top: 3px; color: #ffcf7a; }
+.ll-note.nato .ll-i { color: #cfc0ff; }
+
+.ll-acts { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
+.ll-say-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; border-radius: 11px;
+  font: 800 12.5px var(--font-ar); color: var(--muted); border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .04); transition: color .15s, background .15s, border-color .15s;
+}
+.ll-say-btn .ll-i { width: 14px; height: 14px; }
+.ll-say-btn:hover { color: var(--text); border-color: var(--line-strong); }
+.ll-say-btn.main { color: #06121a; background: linear-gradient(180deg, #5ee7f5, var(--accent)); border-color: transparent; }
+.ll-say-btn.ghost { color: #cfc7ff; border-color: rgba(167, 139, 250, .3); background: rgba(124, 58, 237, .12); }
+.ll-say-btn.on { box-shadow: 0 0 0 2px rgba(0, 212, 232, .45) inset; }
+.ll-say-btn.sm { padding: 5px 8px; border-radius: 9px; }
+.ll-save {
+  display: inline-flex; align-items: center; gap: 5px; padding: 9px 13px; border-radius: 11px;
+  font: 800 12.5px var(--font-ar); color: #cfc7ff; border: 1px solid rgba(167, 139, 250, .32);
+  background: rgba(124, 58, 237, .14);
+}
+.ll-save.on { color: #d6ffe4; border-color: rgba(74, 222, 128, .5); background: rgba(74, 222, 128, .14); }
+.ll-save .ll-i { width: 14px; height: 14px; }
+
+.ll-foot {
+  display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.ll-foot-n { font: 600 10.5px var(--font-mono, monospace); color: var(--muted-2); }
+.ll-nav {
+  display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: var(--muted);
+}
+.ll-nav:hover { color: var(--text); border-color: var(--line-strong); }
+.ll-nav.wide { width: auto; padding: 0 12px; gap: 5px; font: 800 12px var(--font-ar); }
+
+/* ---------- شبكة الكروت (B) ---------- */
+.ll-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+.ll-mini {
+  padding: 11px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel);
+}
+.ll-mini:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, .07); }
+.ll-mini-top { display: flex; align-items: center; gap: 7px; }
+.ll-mini-i { margin-inline-start: auto; font: 600 9.5px var(--font-mono, monospace); color: var(--muted-2); }
+.ll-mini-w { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.ll-mini-w b { font-family: var(--font-dis); font-weight: 400; font-size: 23px; color: #fff; }
+.ll-mini-w span { font: 500 11.5px var(--font-mono, monospace); color: var(--accent); direction: ltr; unicode-bidi: isolate; }
+.ll-mini-ar { margin: 2px 0 0; font-size: 13.5px; font-weight: 700; color: var(--text); }
+.ll-mini-ar i { font-style: normal; font-size: 11px; color: var(--muted-2); }
+.ll-mini-ex { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.7; direction: ltr; unicode-bidi: isolate; text-align: start; }
+.ll-mini-note { margin: 7px 0 0; padding-top: 7px; border-top: 1px dashed rgba(255, 255, 255, .1); font-size: 10.5px; line-height: 1.7; color: #e7c99a; }
+.ll-mini-acts { display: flex; align-items: center; gap: 6px; margin-top: 9px; }
+.ll-save-mini {
+  margin-inline-start: auto; padding: 5px 10px; border-radius: 9px; font: 800 11px var(--font-ar);
+  color: var(--muted); border: 1px solid var(--line); background: none;
+}
+.ll-save-mini.on { color: #d6ffe4; border-color: rgba(74, 222, 128, .5); background: rgba(74, 222, 128, .14); }
+
+/* ---------- الجمل ---------- */
+.ll-sent { margin: 12px 0 0; font-size: 21px; font-weight: 700; line-height: 1.5; color: #fff; direction: ltr; unicode-bidi: isolate; text-align: start; }
+.ll-sent-ar { margin: 8px 0 0; font-size: 15px; color: #cfc7ff; line-height: 1.9; }
+.ll-why-box {
+  margin-top: 12px; padding: 11px 13px; border-radius: 13px; font-size: 12.5px; line-height: 1.9;
+  color: #bff4ff; border: 1px solid rgba(0, 212, 232, .24); background: rgba(0, 212, 232, .07);
+}
+.ll-why-box b { color: #eafcff; }
+.ll-quotes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+.ll-quote { padding: 12px 13px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.ll-quote .ll-say-btn.sm { margin-inline-start: auto; }
+.ll-quote .ll-save-mini { display: inline-block; margin-top: 9px; }
+.ll-why { margin: 8px 0 0; font-size: 11px; line-height: 1.8; color: var(--muted-2); }
+
+/* ---------- الجرامر ---------- */
+.ll-gtitle { margin: 12px 0 0; font-size: 19px; font-weight: 900; color: #fff; line-height: 1.5; }
+.ll-rule { margin: 8px 0 0; font-size: 14px; line-height: 2; color: #e7e2ff; }
+.ll-form { display: grid; gap: 6px; margin-top: 12px; }
+.ll-form > div {
+  display: flex; align-items: center; gap: 9px; padding: 8px 11px; border-radius: 11px;
+  background: rgba(0, 0, 0, .24); border: 1px solid rgba(255, 255, 255, .08);
+}
+.ll-form .k { font: 700 11px var(--font-mono, monospace); color: var(--accent); min-width: 20px; }
+.ll-form code { font: 500 11.5px var(--font-mono, monospace); color: #eaf7ff; }
+.ll-exlist { display: grid; gap: 7px; margin-top: 12px; }
+.ll-exrow {
+  display: flex; gap: 9px; align-items: center; padding: 8px 11px; border-radius: 11px;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .07);
+}
+.ll-bad { color: #ffb3b3; }
+.ll-good { color: #b9f7c9; }
+.ll-quiz { margin-top: 14px; padding: 12px; border-radius: 14px; border: 1px dashed rgba(255, 255, 255, .16); background: rgba(0, 0, 0, .18); }
+.ll-quiz h4 { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); }
+.ll-q + .ll-q { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .07); }
+.ll-q-t { margin: 0 0 7px; font-size: 13.5px; color: #eaf7ff; direction: ltr; unicode-bidi: isolate; text-align: start; }
+.ll-opt {
+  display: block; width: 100%; text-align: start; padding: 9px 12px; margin-bottom: 6px;
+  border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04);
+  font-size: 12.5px; color: var(--text); transition: border-color .15s, background .15s;
+}
+.ll-opt:hover { border-color: var(--line-strong); }
+.ll-opt.ok { border-color: rgba(74, 222, 128, .6); background: rgba(74, 222, 128, .16); color: #d6ffe4; }
+.ll-opt.bad { border-color: rgba(248, 113, 113, .55); background: rgba(248, 113, 113, .14); color: #ffd1d1; }
+.ll-fb { margin-top: 4px; font-size: 11.5px; line-height: 1.8; color: #bff4ff; }
+
+/* ---------- الشادوينج ---------- */
+.ll-scene { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+.ll-scene b { color: #bff4ff; }
+.ll-speed { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border-radius: 11px; border: 1px solid var(--line); background: rgba(0, 0, 0, .2); }
+.ll-speed span { font-size: 10.5px; color: var(--muted-2); padding: 0 5px; }
+.ll-speed button { padding: 4px 8px; border-radius: 8px; font: 700 10.5px var(--font-mono, monospace); color: var(--muted); }
+.ll-speed button.on { color: #eafcff; background: rgba(0, 212, 232, .2); box-shadow: inset 0 0 0 1px rgba(0, 212, 232, .45); }
+.ll-lines { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.ll-lines li {
+  display: flex; gap: 9px; align-items: flex-start; padding: 8px 10px; border-radius: 11px;
+  background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .07);
+}
+.ll-lines .ll-en { font-size: 13.5px; }
+.ll-lines .ll-ar { font-size: 11.5px; color: var(--muted-2); margin-top: 2px; }
+.ll-tips { margin-top: 12px; display: grid; gap: 6px; }
+.ll-tips p { display: flex; gap: 7px; align-items: flex-start; margin: 0; font-size: 11.5px; line-height: 1.8; color: #e7c99a; }
+.ll-tips .ll-i { width: 13px; height: 13px; flex: 0 0 auto; margin-top: 3px; color: #ffcf7a; }
+
+/* ---------- أقسام مطوية (مراجع قديمة) ---------- */
+.ll-more {
+  margin: 4px 0 12px; border-radius: 14px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .03); padding: 10px 12px;
+}
+.ll-more > summary {
+  display: flex; align-items: center; gap: 7px; cursor: pointer; font: 800 12.5px var(--font-ar);
+  color: var(--muted); list-style: none;
+}
+.ll-more > summary::-webkit-details-marker { display: none; }
+.ll-more[open] > summary { color: var(--text); margin-bottom: 8px; }
+.ll-idxlist { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 5px; }
+.ll-idxlist li { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.ll-idxlist a { color: #bff4ff; text-decoration: none; }
+.ll-idxlist a:hover { text-decoration: underline; }
+.ll-idxlist i { font-style: normal; font-size: 11px; color: var(--muted-2); }
+.ll-extra { padding: 8px 0; }
+.ll-extra + .ll-extra { border-top: 1px solid rgba(255, 255, 255, .07); }
+.ll-extra h4 { margin: 0 0 4px; font-size: 13px; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.ll-tts {
+  margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 12px; line-height: 1.85;
+  border: 1px solid rgba(251, 191, 36, .35); background: rgba(251, 191, 36, .1); color: #ffe0ad;
+}
+.ll-empty { padding: 26px 14px; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* ---------- شاشة أوسع ---------- */
+@media (min-width: 720px) {
+  .ll-wrap { max-width: 940px; margin-inline: auto; }
+  .ll-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ll-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ll-card { padding: 22px 22px 16px; }
+  .ll-word { font-size: 54px; }
+  .ll-sent { font-size: 24px; }
+  .ll-tools { flex-wrap: nowrap; }
+}
+@media (max-width: 400px) {
+  .ll-word { font-size: 38px; }
+  .ll-meaning { font-size: 19px; }
+  .ll-sent { font-size: 19px; }
+  .ll-acts .ll-say-btn { flex: 1 1 auto; justify-content: center; }
+  .ll-acts .ll-save { flex: 1 1 100%; justify-content: center; }
+}
