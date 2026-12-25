@@ -231,23 +231,34 @@
   .vhsh-sub{font-size:9px}
   .vhsh-arw{width:30px;height:30px;font-size:13px}
   .vhsh-chip{font-size:10.5px;padding:4px 9px}
-  .vhsh-rail{padding-top:26px}
-  .vhsh-track{gap:5px;min-height:186px}
-  .vhsh-bk{width:var(--wm,40px);height:var(--hm,180px)}
-  .vhsh-bk[aria-selected="true"]{transform:translateY(-18px)}
-  .vhsh-sp{padding:8px 0 6px}
-  .vhsh-sp-t{font-size:10px;max-height:calc(100% - 60px)}
+  /* الرف بيخرج من البادينج ويلمس حواف الكارت — كعوب أكتر وقصّة على الحرف */
+  .vhsh-chips{margin-inline:-12px;padding-inline:12px}
+  .vhsh-rail{margin-inline:-12px;padding:30px 12px 0;scroll-snap-type:x proximity}
+  .vhsh-track{gap:6px;min-height:236px}
+  .vhsh-bk{width:var(--wm,56px);height:var(--hm,206px);scroll-snap-align:center}
+  .vhsh-bk[aria-selected="true"]{transform:translateY(-16px)}
+  .vhsh-plank{margin-inline:-12px}
+  .vhsh-sp{padding:9px 0 7px}
+  .vhsh-sp-t{font-size:10.5px;max-height:calc(100% - 56px)}
   .vhsh-sp-a{font-size:7px;max-height:44px}
   .vhsh-spark{font-size:8px}
-  .vhsh-open{grid-template-columns:1fr;gap:12px;margin-top:14px;padding-top:14px;max-width:none}
-  .vhsh-cv{width:100%;height:172px;border-radius:4px 9px 9px 4px;padding:11px 12px 10px}
-  .vhsh-cv-t{font-size:17px;-webkit-line-clamp:3}
-  .vhsh-cv-t.ar{font-size:15px}
-  .vhsh-cv-mark{font-size:9px}
-  .vhsh-cv-a{font-size:9px}
-  .vhsh-meta h3{font-size:16px}
-  .vhsh-note{font-size:12px;-webkit-line-clamp:4}
-  .vhsh-btn{flex:1;justify-content:center;padding:10px 14px;font-size:12px}
+  /* الكتاب المفتوح: غلاف صغير على اليمين والنص جنبه بدل بانر بياخد الشاشة */
+  .vhsh-open{grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;margin-top:14px;padding-top:14px;max-width:none}
+  .vhsh-cv{width:96px;height:134px;border-radius:3px 8px 8px 3px;padding:8px 9px 7px}
+  .vhsh-cv-t{font-size:12px;-webkit-line-clamp:3}
+  .vhsh-cv-t.ar{font-size:11.5px;line-height:1.3}
+  .vhsh-cv-mark{font-size:6.5px;letter-spacing:.1em}
+  .vhsh-cv-fld{display:none}
+  .vhsh-cv-line{margin-top:5px;width:22px}
+  .vhsh-cv-a{font-size:6px;max-width:48px;line-height:1.3}
+  .vhsh-cv-n{font-size:5.5px;letter-spacing:.06em}
+  .vhsh-meta h3{font-size:14.5px}
+  .vhsh-meta .vhsh-by{font-size:8.5px}
+  .vhsh-note{font-size:11px;line-height:1.6;-webkit-line-clamp:3;margin-top:5px}
+  .vhsh-tags{margin-top:7px;gap:4px}
+  .vhsh-tag{font-size:9px;padding:2px 7px}
+  .vhsh-cta{margin-top:9px}
+  .vhsh-btn{flex:0 0 auto;padding:8px 14px;font-size:12px}
 }
 
 @media(prefers-reduced-motion:reduce){

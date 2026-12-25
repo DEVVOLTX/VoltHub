@@ -111,6 +111,33 @@
       '.vht-toast{position:fixed;inset-inline:0;bottom:26px;z-index:120;display:flex;justify-content:center;pointer-events:none}',
       '.vht-toast span{max-width:min(560px,92vw);padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(12,10,30,.96);color:var(--text);font-size:12.5px;line-height:1.7;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s}',
       '.vht-toast.on span{opacity:1;transform:none}',
+      /* ===== كارت الكورس المضغوط + بريفيو المؤسسة (اتجاه ١) ===== */
+      '.vhp-card.vhp-crs{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:11px;padding:9px;border-radius:16px;align-items:stretch}',
+      '.vhp-c-main{display:flex;flex-direction:column;gap:5px;min-width:0;justify-content:center}',
+      '.vhp-c-t{margin:0;font-size:13.5px;font-weight:800;line-height:1.42;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}',
+      '.vhp-c-prov{display:flex;align-items:center;gap:6px;min-width:0;min-height:26px}',
+      '.vhp-c-logo{flex:0 0 auto;width:22px;height:22px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center}',
+      '.vhp-c-logo img{width:100%;height:100%;object-fit:contain;display:block}',
+      '.vhp-c-logo.no{border-style:dashed;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.05)}',
+      '.vhp-c-logo.no i{font-style:normal;font-family:var(--font-ar);font-size:8.5px;font-weight:800;color:#b9b2dc}',
+      '.vhp-c-txt{display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;flex:1 1 auto;text-align:right}',
+      '.vhp-c-nm{font-size:11px;font-weight:700;line-height:1.25;color:#e9e4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}',
+      '.vhp-c-dom{font-family:var(--font-mono);font-size:9px;line-height:1.2;color:#8fa3ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}',
+      '.vhp-c-foot{display:flex;align-items:center;gap:6px;min-width:0;margin-top:1px}',
+      '.vhp-c-chips{display:flex;gap:4px;min-width:0;overflow:hidden;flex:1 1 auto}',
+      '.vhp-c-chips .course-badge{flex:0 0 auto;max-width:96px;font-size:9.5px;padding:1px 7px;line-height:1.7}',
+      '.vhp-c-go{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 10px;border-radius:999px;background:linear-gradient(135deg,#00d4e8,#7dd3fc);color:#04202a;font-family:var(--font-ar);font-size:10.5px;font-weight:800;text-decoration:none}',
+      '.vhp-c-go svg{width:11px;height:11px}',
+      '.vhp-c-cv{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;align-self:center;display:block;box-shadow:0 10px 22px -14px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.10)}',
+      '.vhp-c-cv .cv{position:absolute;inset:0}',
+      '.vhp-c-cv .cv svg{position:absolute;inset:0;width:100%;height:100%}',
+      '.vhp-c-cv .cv-word{display:none}',
+      '@media (min-width:1000px){',
+      '.vhp-c-t{font-size:14.5px;min-height:41px}',
+      '.vhp-c-logo{width:24px;height:24px}',
+      '.vhp-c-nm{font-size:12px}',
+      '.vhp-c-dom{font-size:9.5px}',
+      '}',
       '@media (max-width:820px){',
       '.vhp-grid{grid-template-columns:1fr;gap:12px}',
       '.vhp-body{padding:11px 12px 12px;gap:7px}',
@@ -186,25 +213,45 @@
     });
   }
 
+  /* الكارت المضغوط + بريفيو المؤسسة: غلاف صغير + العنوان + لوجو المزوّد
+     واسمه ودومينه + الشارات + زرار «افتح». الضغط على الكارت بيفتح جوه فولتهب،
+     والزرار بيفتح الموقع الأصلي في تاب جديد. */
   function courseCard(c, f) {
     var kit = window.__vhCourseKit || {};
     var isCert = kit.isCertCourse ? kit.isCertCourse(c) : false;
     var cover = kit.coverArt ? kit.coverArt(c, f, isCert) : '';
-    var tags = kit.priceTags ? kit.priceTags(c.price) : '';
-    var label = /youtube\.com|youtu\.be/.test(c.url || '') ? 'شغّل' : 'افتح';
-    return cardShell({
-      href: c.url,
-      cover: cover,
-      badgeIcon: I.lock, badge: isCert ? 'شهادة احترافية' : 'كورس',
-      countText: '',
-      title: c.name,
-      avatar: String(c.provider || 'ك').trim().charAt(0),
-      meta: c.provider || '',
-      note: c.note,
-      tags: tags,
-      btnIcon: /youtube\.com|youtu\.be/.test(c.url || '') ? I.play : I.open,
-      btnLabel: label
-    });
+    var prov = String(c.provider || '').trim();
+    var lg = kit.logoFor ? kit.logoFor(c) : null;
+    var host = hostOf(c.url || '');
+    var priceTxt = String(c.price || '');
+    var chips = '';
+    if (isCert) chips += '<span class="course-badge kind">شهادة احترافية</span>';
+    chips += kit.priceTags ? kit.priceTags(c.price) : '';
+    if (!isCert) {
+      if (c.cert === 'وسام') chips += '<span class="course-badge gold">وسام</span>';
+      else if (c.cert && !/شهاد/.test(priceTxt)) chips += '<span class="course-badge cert">شهادة</span>';
+    }
+    if (c.level) chips += '<span class="course-badge lvl">' + esc(c.level) + '</span>';
+    var logoHTML = lg
+      ? '<span class="vhp-c-logo"><img src="' + esc(lg.src) + '" alt="' + esc(prov) + '" loading="lazy"></span>'
+      : '<span class="vhp-c-logo no"><i>' + esc(prov.slice(0, 2) || 'ك') + '</i></span>';
+    var yt = /youtube\.com|youtu\.be/.test(c.url || '');
+    return '<article class="vhp-card vhp-crs" data-open="' + esc(c.url) + '" tabindex="0" role="link" aria-label="' + esc(c.name) + '">'
+      + '<span class="vhp-c-main">'
+      + '<h3 class="vhp-c-t" dir="auto">' + esc(c.name) + '</h3>'
+      + '<span class="vhp-c-prov">' + logoHTML
+      + '<span class="vhp-c-txt">'
+      + '<span class="vhp-c-nm" dir="auto">' + esc(prov) + '</span>'
+      + (host ? '<span class="vhp-c-dom" dir="ltr">' + esc(host) + '</span>' : '')
+      + '</span></span>'
+      + '<span class="vhp-c-foot">'
+      + '<span class="vhp-c-chips">' + chips + '</span>'
+      + '<a class="vhp-c-go" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer" data-plain="1" title="افتح الموقع الأصلي">'
+      + (yt ? I.play : I.open) + (yt ? 'شغّل' : 'افتح') + '</a>'
+      + '</span>'
+      + '</span>'
+      + '<span class="vhp-c-cv">' + cover + '</span>'
+      + '</article>';
   }
 
   /* ---------------- رندر التابات ---------------- */
@@ -463,6 +510,18 @@
       if (!w2) location.href = href;
     }
   }
+
+  /* لو أيقونة المزوّد مش موجودة كملف: حروف بدل صورة مكسورة */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.parentNode || !img.parentNode.classList) return;
+    var box = img.parentNode;
+    if (!box.classList.contains('vhp-c-logo')) return;
+    var alt = String(img.getAttribute('alt') || 'ك').trim().slice(0, 2) || 'ك';
+    box.className = 'vhp-c-logo no';
+    box.innerHTML = '<i></i>';
+    box.firstChild.textContent = alt;
+  }, true);
 
   document.addEventListener('click', function (e) {
     var card = e.target.closest && e.target.closest('.vhp-card');

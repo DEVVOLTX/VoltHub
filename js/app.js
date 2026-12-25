@@ -837,7 +837,7 @@
       fields: ['graphic', 'visual', 'uiux', 'photography', 'motion', 'editing', 'photoedit', 'drawing', 'art3d', 'music', 'writing', 'interior', 'fashion'] },
     { id: 'study', en: 'Study & Work', name: 'الدراسة والشغل', icon: 'cap',
       desc: 'منهج البكالوريا مادة مادة، وبيزنس، وتسويق رقمي وريادة أعمال، ولغات، وشغل المكتب.',
-      fields: ['student', 'business', 'marketing', 'freelance', 'softskills', 'languages', 'dialects', 'linkedin', 'office', 'accounting', 'pm', 'sales', 'product', 'science', 'admissions', 'hr', 'translation', 'ecommerce', 'crm', 'logistics'] },
+      fields: ['student', 'business', 'marketing', 'freelance', 'softskills', 'languages', 'dialects', 'linkedin', 'office', 'accounting', 'pm', 'sales', 'product', 'science', 'nature', 'admissions', 'hr', 'translation', 'ecommerce', 'crm', 'logistics'] },
     { id: 'fun', en: 'Entertainment', name: 'الترفيه والهوايات', icon: 'gamepad',
       desc: 'ألعاب الفيديو، الأنمي والمانجا والمانهوا، الطبخ، وجيم وتمرين.',
       fields: ['games', 'anime', 'cooking', 'fitness', 'sport', 'skills'] },
@@ -858,6 +858,23 @@
       if (!cat) return;
       cat.fields = cat.fields || [];
       if (cat.fields.indexOf(fid) === -1) cat.fields.push(fid);
+    });
+
+    /* التصنيفات اللي فيها groups (زي البرمجة والتقنية) المجال مش بيظهر فيها
+       غير لو دخل جروب. الملف بيحط window.VH_EXTRA_FIELD_GROUPS = { fieldId:
+       { cat, id, label } }، وهنا بنضيفه لجروب التصنيف (أو بنعمل الجروب لو مش موجود). */
+    const extraGroups = (typeof window !== 'undefined' && window.VH_EXTRA_FIELD_GROUPS) || {};
+    Object.keys(extraGroups).forEach(function (fid) {
+      const g = extraGroups[fid] || {};
+      const cat = CATEGORIES.filter(function (c) { return c.id === g.cat; })[0];
+      if (!cat || !cat.groups) return;
+      let grp = cat.groups.filter(function (x) { return x.id === g.id; })[0];
+      if (!grp) {
+        grp = { id: g.id, label: g.label || g.id, fields: [] };
+        cat.groups.push(grp);
+      }
+      grp.fields = grp.fields || [];
+      if (grp.fields.indexOf(fid) === -1) grp.fields.push(fid);
     });
   })();
 
@@ -4201,7 +4218,7 @@ body.sx-focus-on{overflow:hidden}
 
     root.innerHTML = feat + (f.id === 'langs'
       ? journeyHTML(f)
-      : f.phases.map((phase, pi) => phaseHTML(f, phase, pi)).join(''));
+      : roadmapPhasesHTML(f));
     const fieldSlot = examFieldSlot(f.id);
     if (fieldSlot) root.insertAdjacentHTML('beforeend', fieldSlot);
 
@@ -4309,7 +4326,33 @@ body.sx-focus-on{overflow:hidden}
         </figure>`;
   }
 
-  function phaseHTML(f, phase, pi) {
+  /* المسارات: مجال واحد ممكن يكون فيه أكتر من مسار (زي «عالم الطبيعة»:
+     حيوانات / نباتات / محيطات). أول مرحلة في مسار جديد بتفتح فاصل
+     باسم المسار، والترقيم بيرجع لأول المسار. رقم المرحلة العام (pi)
+     بيفضل زي ما هو لأن عليه ids المراحل (#stage-N) والاختبارات. */
+  function roadmapPhasesHTML(f) {
+    let out = '', lastTrack = null, local = 0;
+    f.phases.forEach((phase, pi) => {
+      if (phase.track && phase.track !== lastTrack) {
+        lastTrack = phase.track;
+        local = 0;
+        const t = (f.tracks || []).filter(x => x && x.id === phase.track)[0];
+        const label = t ? t.label : phase.track;
+        const mine = f.phases.filter(x => x.track === phase.track);
+        const nSteps = mine.reduce((n, x) => n + ((x.steps || []).length), 0);
+        out += `<div class="trk-head" data-track="${esc(phase.track)}">
+          <span class="trk-k">${esc(label)}</span>
+          <span class="trk-m">${mine.length} مراحل · ${nSteps} خطوة</span>
+          ${phase.trackIntro ? `<p class="trk-intro">${esc(phase.trackIntro)}</p>` : ''}
+        </div>`;
+      }
+      local += 1;
+      out += phaseHTML(f, phase, pi, phase.track ? local : null);
+    });
+    return out;
+  }
+
+  function phaseHTML(f, phase, pi, numLabel) {
     /* الفيديو والقنوات في عمود، والخطوات في عمود تاني جنبه — بدل ما نص
        الكارت يفضل فاضي على الديسكتوب (الـCSS في css/ui-fixes.css) */
     const phVid = phase.video ? `<div class="featured ph-video"><div class="feat-label">فيديو المرحلة</div>${videoCard(phase.video)}</div>` : '';
@@ -4320,7 +4363,7 @@ body.sx-focus-on{overflow:hidden}
     return `
       <section class="phase${phase.accent ? ' ph-accent' : ''}" id="stage-${pi}"${phase.accent ? ` style="--acc:${phase.accent};--accL:${phase.accent}55;--accBg:${phase.accent}1f"` : ''}${(phase.tags && phase.tags.length) ? ` data-ptags="${esc(phase.tags.join(' '))}"` : ''}>
         <div class="phase-head">
-          <span class="phase-num">${pi + 1}</span>
+          <span class="phase-num">${numLabel != null ? numLabel : pi + 1}</span>
           <h3>${esc(phase.title)}</h3>
           <span class="ph-meta">${phase.steps.length} خطوات</span>
         </div>
@@ -5721,6 +5764,33 @@ body.sx-focus-on{overflow:hidden}
     const two = parts.length > 1 ? (parts[0][0] + parts[1][0]) : parts[0].slice(0, 2);
     return two.toUpperCase();
   }
+  /* لوجو المنصة الحقيقي جوه سداسية الغلاف: favicon من دومين الكورس نفسه.
+     اللي ملهوش لوجو عندنا بيفضل بالحروف (HA / FR …) زي الأصل. */
+  const PROVIDER_LOGO = {
+    'cs50.harvard.edu': 'harvard', 'harvard.edu': 'harvard',
+    'freecodecamp.org': 'freecodecamp',
+    'theodinproject.com': 'theodinproject',
+    'javascript.info': 'javascriptinfo',
+    'coursera.org': 'coursera',
+    'youtube.com': 'youtube', 'youtu.be': 'youtube',
+    'oracle.com': 'oracle',
+    'maharatech.gov.eg': 'maharatech',
+    'gdg.community.dev': 'gdg',
+    'routeeg.com': 'route',
+    'satr.tuwaiq.edu.sa': 'satr',
+    'edx.org': 'edx',
+    'skillsbuild.org': 'skillsbuild',
+    'tofas.education': 'tofas',
+    'x.com': 'x', 'twitter.com': 'x',
+    'code.visualstudio.com': 'vscode'
+  };
+  function providerLogo(c) {
+    let host = '';
+    try { host = new URL(String((c && c.url) || ''), location.href).hostname.replace(/^www\./, ''); } catch (e) {}
+    const slug = PROVIDER_LOGO[host] || '';
+    if (!slug) return null;
+    return { src: '/assets/logos/' + slug + (slug === 'route' ? '.svg' : '.png'), slug: slug, host: host };
+  }
   function coverArt(c, f, isCert) {
     const prov = String(c.provider || '').trim() || String((f && f.name) || '');
     const hue = providerHue(prov);
@@ -5749,10 +5819,15 @@ body.sx-focus-on{overflow:hidden}
         <g class="cv-ring" transform="rotate(${rot} ${CX} ${CY})"><path d="${hexPoints(CX, CY, 74)}" class="dash"/><path d="${hexPoints(CX, CY, 63)}"/></g>
         <path class="cv-plate" d="${hexPoints(CX, CY, 48)}"/>`;
     }
+    /* اللوجو الحقيقي مكان الحروف؛ ولو مش موجود عندنا، الحروف زي ما هي */
+    const lg = providerLogo(c);
+    const mark = lg
+      ? `<image class="cv-logo" href="${lg.src}" x="${CX - 27}" y="${CY - 27}" width="54" height="54" preserveAspectRatio="xMidYMid meet"/>`
+      : `<text class="cv-mono" x="${CX}" y="${CY + 12}" text-anchor="middle">${esc(mono)}</text>`;
     return `<span class="cv${isCert ? ' gold' : ''}" style="--cvh:${hue}" aria-hidden="true">
       <svg class="cv-art" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
         ${art}
-        <text class="cv-mono" x="${CX}" y="${CY + 12}" text-anchor="middle">${esc(mono)}</text>
+        ${mark}
       </svg>
       <span class="cv-word">${esc(prov)}</span>
     </span>`;
@@ -5807,7 +5882,7 @@ body.sx-focus-on{overflow:hidden}
   }
 
   /* أدوات كارت الكورس — بيستخدمها js/playlists.js عشان الكورسات تبان بنفس شكل البلايليست */
-  window.__vhCourseKit = { coverArt: coverArt, priceTags: priceTags, providerHue: providerHue, VH_SEAL: VH_SEAL, VH_BOLT: VH_BOLT, isCertCourse: function (c) { return c.kind === 'cert' || (!c.kind && /شهادات احترافية/.test(String(c.group || ''))); } };
+  window.__vhCourseKit = { coverArt: coverArt, priceTags: priceTags, providerHue: providerHue, logoFor: providerLogo, VH_SEAL: VH_SEAL, VH_BOLT: VH_BOLT, isCertCourse: function (c) { return c.kind === 'cert' || (!c.kind && /شهادات احترافية/.test(String(c.group || ''))); } };
 
   /* ---------- برومبتات المجال (البيانات في data/field-prompts.js) ---------- */
   function fieldPrompts(fieldId) {

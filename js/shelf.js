@@ -91,7 +91,7 @@
     var h = 186 + (k % 7) * 8;
     var t = clampTitle(b.t, isAr(b.t) ? 30 : 34);
     return '<button class="vhsh-bk" type="button" role="option" aria-selected="false" data-i="' + i + '"' +
-      ' style="--w:' + w + 'px;--h:' + h + 'px;--wm:' + Math.round(w * 0.78) + 'px;--hm:' + Math.round(h * 0.87) + 'px;' +
+      ' style="--w:' + w + 'px;--h:' + h + 'px;--wm:' + (w + 8) + 'px;--hm:' + h + 'px;' +
       '--c1:' + p[0] + ';--c2:' + p[1] + '" title="' + esc(b.t) + '">' +
       '<span class="vhsh-sp">' +
         '<span class="vhsh-spark">⚡</span>' +

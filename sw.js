@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-24.15';
+const VERSION = '2026-12-25.4';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -66,6 +66,9 @@ const SHELL = [
   './data/skills.js',
   './data/fields-pack-2026-12-24-fundamentals.js',
   './data/fields-pack-2026-12-24-deepen1.js',
+  './data/fields-pack-2026-12-25-xr.js',
+  './data/fields-pack-2026-12-25-gaps.js',
+  './data/fields-pack-2026-12-25-nature.js',
   './data/exams.js',
   './data/proofs.js',
   './data/field-prompts.js',
@@ -93,6 +96,22 @@ const SHELL = [
   './js/tools-extra.js',
   './pages/tools-frame.html',
   './pages/glossary.html',
+  './assets/logos/coursera.png',
+  './assets/logos/edx.png',
+  './assets/logos/freecodecamp.png',
+  './assets/logos/gdg.png',
+  './assets/logos/harvard.png',
+  './assets/logos/javascriptinfo.png',
+  './assets/logos/maharatech.png',
+  './assets/logos/oracle.png',
+  './assets/logos/satr.png',
+  './assets/logos/skillsbuild.png',
+  './assets/logos/theodinproject.png',
+  './assets/logos/tofas.png',
+  './assets/logos/vscode.png',
+  './assets/logos/x.png',
+  './assets/logos/youtube.png',
+  './assets/logos/route.svg',
   './assets/glossary.json',
   './css/tools-lab.css',
   './css/uv-card.css',
