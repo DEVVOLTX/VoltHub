@@ -17,7 +17,7 @@
     "items[].source_url": "لينك المصدر الرسمي (advisory البائع أو NVD)",
     "sources": "مصادر ثابتة بتتعرض تحت القائمة (اختياري — لو مش موجودة بيستخدم اللي في data.js)"
   },
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "source": "CISA KEV + MSRC + The Hacker News + Trail of Bits + GitHub Advisory Database + NVD",
   "items": [
     {
@@ -71,6 +71,19 @@
       "action": "دوّر على تحديث FacileManager الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
       "source_name": "NVD — CVE-2026-159152",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159152"
+    },
+    {
+      "date": "2026-12-24",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-159443",
+      "product": "FacileManager FacileManager",
+      "title": "ثغرة حرجة في FacileManager FacileManager",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: `CWE-89`. الوصف الرسمي: `facileManager before 6.0.11 contains an sql injection vulnerability that allows unauthenticated attackers to inject SQL through POST parameter names in admin-servers.php client registration. Attackers can use the default account key with addserial and update_from_client to read password hashes and SSH private keys via buildconf.php and activate unapproved servers.`",
+      "affected": "المنتجات اللي في بيانات الثغرة: `FacileManager FacileManager`. النسخ المتأثرة: `قبل 6.0.11`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث FacileManager الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-159443",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159443"
     },
     {
       "date": "2026-12-23",
@@ -526,19 +539,6 @@
       "action": "دوّر على تحديث D-Link الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
       "source_name": "NVD — CVE-2026-152163",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152163"
-    },
-    {
-      "date": "2026-12-15",
-      "severity": "عالي",
-      "score": 10,
-      "cve": "CVE-2026-152161",
-      "product": "Netis NC63",
-      "title": "ثغرة حرجة في Netis NC63",
-      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`CWE-77\\` و\\`CWE-78\\`. الوصف الرسمي: \\`A vulnerability was found in Netis NC63 3.0.0.3327. This affects the function tools_set of the file /bin/netis.cgi of the component Ping Traceroute Diagnostic Tool. Performing a manipulation of the argument IpAddr results in os command injection. The attack may be initiated remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.\\`",
-      "affected": "المنتجات اللي في بيانات الثغرة: \\`Netis NC63\\`. النسخ المتأثرة: \\`3.0.0.3327\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث Netis الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-152161",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152161"
     }
   ],
   "sources": [

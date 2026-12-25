@@ -1,161 +1,188 @@
 {
- "_note": "كورسات مجال الأمن السيبراني اللي بتتضاف من ملف لوحدها. التحديث = رفع الملف ده بس، مش محتاج تلمس data.js. الموقع بيقراه أول ما يتفتح ويضيف اللي مش موجود أصلًا في data.js (المطابقة بالرابط أو بالاسم). لو الملف مش موجود أو الـfetch فشل، الكورسات اللي في data.js بتفضل زي ما هي ومفيش أي رسالة خطأ.",
- "_schema": {
-  "updated": "تاريخ آخر تحديث للملف (YYYY-MM-DD)",
-  "courses": "مصفوفة الكورسات، الترتيب هو ترتيب العرض",
-  "courses[].name": "اسم الكورس زي ما هو على المصدر",
-  "courses[].provider": "الجهة اللي بتقدمه",
-  "courses[].url": "لينك الكورس الرسمي (لازم يفتح)",
-  "courses[].price": "مجاني | مدفوع · شهادة | مدفوع · بعضه مجاني",
-  "courses[].cert": "true لو فيه شهادة أو بادج في الآخر",
-  "courses[].note": "سطرين بالعربي: الكورس ده بيديك إيه بالظبط",
-  "courses[].group": "عنوان المجموعة اللي بيتعرض تحتها في التاب (اختياري)"
- },
- "updated": "2026-12-22",
- "courses": [
-  {
-   "name": "Web Security Academy",
-   "provider": "PortSwigger",
-   "url": "https://portswigger.net/web-security",
-   "price": "مجاني",
-   "cert": false,
-   "note": "أقوى مصدر مجاني لثغرات الويب: معمل تفاعلي لكل ثغرة من OWASP Top 10 وشرح خطوة بخطوة. بتبدأ من مستوى Apprentice وتطلع لحد Expert، ومفيش حاجة مدفوعة.",
-   "group": "مجاني · مضاف حديثًا"
+  "_note": "كورسات مجال الأمن السيبراني اللي بتتضاف من ملف لوحدها. التحديث = رفع الملف ده بس، مش محتاج تلمس data.js. الموقع بيقراه أول ما يتفتح ويضيف اللي مش موجود أصلًا في data.js (المطابقة بالرابط أو بالاسم). لو الملف مش موجود أو الـfetch فشل، الكورسات اللي في data.js بتفضل زي ما هي ومفيش أي رسالة خطأ.",
+  "_schema": {
+    "updated": "تاريخ آخر تحديث للملف (YYYY-MM-DD)",
+    "courses": "مصفوفة الكورسات، الترتيب هو ترتيب العرض",
+    "courses[].name": "اسم الكورس زي ما هو على المصدر",
+    "courses[].provider": "الجهة اللي بتقدمه",
+    "courses[].url": "لينك الكورس الرسمي (لازم يفتح)",
+    "courses[].price": "مجاني | مدفوع · شهادة | مدفوع · بعضه مجاني",
+    "courses[].cert": "true لو فيه شهادة أو بادج في الآخر",
+    "courses[].note": "سطرين بالعربي: الكورس ده بيديك إيه بالظبط",
+    "courses[].group": "عنوان المجموعة اللي بيتعرض تحتها في التاب (اختياري)"
   },
-  {
-   "name": "TryHackMe",
-   "provider": "TryHackMe",
-   "url": "https://tryhackme.com/",
-   "price": "مجاني · بعض الغرف باشتراك",
-   "cert": false,
-   "note": "غرف ومهام بتشتغل من المتصفح من غير ما تظبط جهاز. مسار Pre Security للمبتدئ خالص، وبعده Jr Penetration Tester. غرف كتير مجانية والباقي باشتراك.",
-   "group": "مجاني · مضاف حديثًا"
-  },
-  {
-   "name": "Microsoft Learn · مسارات الأمن",
-   "provider": "Microsoft",
-   "url": "https://learn.microsoft.com/en-us/training/",
-   "price": "مجاني",
-   "cert": false,
-   "note": "مسارات الأمن عند مايكروسوفت (SC-900 للأساسيات وبعده SC-200) بشرح مقروء وتمارين على المنصة نفسها، مجاني بالكامل من غير حساب مدفوع.",
-   "group": "مجاني · مضاف حديثًا"
-  },
-  {
-   "name": "OverTheWire · Wargames",
-   "provider": "OverTheWire",
-   "url": "https://overthewire.org/wargames/",
-   "price": "مجاني",
-   "cert": false,
-   "note": "تمارين عملية بالطرفية بالكامل مجانًا. ابدأ بـ Bandit: بياخدك من أول أوامر لينكس لحد ما تتحرك على سيرفر بعيد من غير واجهة، وده أساس أي شغل أمن بعد كده.",
-   "group": "مجاني · مضاف حديثًا"
-  },
-  {
-   "name": "TCM Security Academy",
-   "provider": "TCM Security",
-   "url": "https://academy.tcm-sec.com/",
-   "price": "مدفوع · شهادة",
-   "cert": true,
-   "note": "كورسات عملية في اختبار الاختراق بشهادات بعد امتحان، والمحتوى مكتوب بشكل مباشر للمبتدئ اللي عايز يشتغل في المجال مش بس يتعلم نظري.",
-   "group": "مدفوع · مضاف حديثًا"
-  },
-  {
-   "name": "PentesterLab",
-   "provider": "PentesterLab",
-   "url": "https://pentesterlab.com/",
-   "price": "مدفوع",
-   "cert": false,
-   "note": "تمارين أمن ويب مرتبة من الأساسيات لحد مراجعة الكود (code review)، وكل تمرين على ثغرة واحدة بشكل مركّز. مناسب بعد ما تخلص أساسيات الويب.",
-   "group": "مدفوع · مضاف حديثًا"
-  },
-  {
-   "name": "CS50's Introduction to Cybersecurity",
-   "provider": "Harvard University",
-   "url": "https://cs50.harvard.edu/cybersecurity/",
-   "price": "مجاني",
-   "cert": false,
-   "note": "كورس هارفارد المجاني: التشفير، أمن الويب، أمن الشبكات، والخصوصية، بمحاضرات كاملة وتمارين عملية على النت.",
-   "group": "مجاني · مضاف حديثًا"
-  },
-  {
-   "name": "Introduction to Cybersecurity",
-   "provider": "Cisco Networking Academy",
-   "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
-   "price": "مجاني",
-   "cert": true,
-   "note": "كورس تمهيدي مجاني من Cisco بيغطي أنواع الهجمات ومبادئ الحماية، وفي آخره بادج رقمي من Cisco.",
-   "group": "مجاني · مضاف حديثًا"
-  },
-  {
-   "name": "Describe concepts of security, compliance, and identity (SC-900)",
-   "provider": "Microsoft Learn",
-   "url": "https://learn.microsoft.com/en-us/training/paths/describe-concepts-of-security-compliance-identity/",
-   "price": "مجاني",
-   "cert": false,
-   "note": "مسار تعلّم مجاني من مايكروسوفت في مفاهيم الأمن والهوية والامتثال على Azure، وبيجهّزك لامتحان SC-900 لو قررت تكمل.",
-   "group": "مجاني · مضاف حديثًا"
-  },
-  {
-   "name": "Hack The Box Academy",
-   "provider": "Hack The Box",
-   "url": "https://academy.hackthebox.com/",
-   "price": "مدفوع · بعضه مجاني",
-   "cert": true,
-   "note": "مسارات منظمة بتشرح أساسيات الشبكات واللينكس واختبار الاختراق والدفاع السيبراني بتطبيق عملي في المعامل. النسخة المجانية بتفتح لك دروس البداية (Tier 0) وتقدر تكمل بعدها بالاشتراك، وفيه بادجات وشهادات مهنية.",
-   "group": "الاختراق الأخلاقي والتدريب العملي"
-  },
-  {
-   "name": "LetsDefend",
-   "provider": "LetsDefend",
-   "url": "https://letsdefend.io/",
-   "price": "مدفوع · بعضه مجاني",
-   "cert": true,
-   "note": "بيئة محاكاة بتدربك على شغل محلل الأمن السيبراني (SOC) والتعامل مع تنبيهات الهجمات وتحليل السجلات. الخطة المجانية بتتيح لك عدد محدد من التمارين والدروس شهريًا، والمنصة بتقدم بادجات وشهادات إتمام.",
-   "group": "الدفاع السيبراني (Blue Team)"
-  },
-  {
-   "name": "picoCTF",
-   "provider": "Carnegie Mellon University",
-   "url": "https://picoctf.org/",
-   "price": "مجاني",
-   "cert": false,
-   "note": "منصة مجانية من جامعة كارنيجي ميلون بتعلمك أساسيات أمن الويب والتشفير والهندسة العكسية والتحليل الجنائي عبر تحديات عملية متدرجة. فيها تدريب مفتوح طول السنة عبر picoGym ومبتطلبش أي اشتراكات.",
-   "group": "الأساسيات وتحديات CTF"
-  },
-  {
-   "name": "pwn.college",
-   "provider": "Arizona State University",
-   "url": "https://pwn.college/",
-   "price": "مجاني",
-   "cert": false,
-   "note": "منصة تعليمية مجانية من جامعة ولاية أريزونا بتعلمك أساسيات لينكس والشبكات واستغلال الثغرات بالتطبيق العملي. بتاخدك خطوة بخطوة في تحديات حقيقية من البداية لحد فهم أمن الأنظمة والهندسة العكسية.",
-   "group": "الأساسيات والاختراق"
-  },
-  {
-   "name": "Blue Team Labs Online",
-   "provider": "Security Blue Team",
-   "url": "https://blueteamlabs.online/",
-   "price": "مدفوع · بعضه مجاني",
-   "cert": true,
-   "note": "منصة تدريبات عملية متخصصة في الدفاع السيبراني وتحليل الحوادث واكتشاف الهجمات. الخطة المجانية بتوفرلك تحديات حقيقية في فحص السجلات والملفات الضارة لتطوير مهارات محلل الأمن.",
-   "group": "الدفاع السيبراني"
-  },
-  {
-   "name": "OpenSecurityTraining2",
-   "provider": "OpenSecurityTraining2",
-   "url": "https://ost2.fyi/",
-   "price": "مجاني",
-   "cert": true,
-   "note": "مجموعة كورسات تقنية مجانية في الهندسة العكسية وأمن الأنظمة ولغة التجميع واكتشاف الثغرات. المحتوى مركز على الفهم العميق لكيفية عمل البرامج والأنظمة مع اختبارات وشهادات إتمام.",
-   "group": "أمن الأنظمة والهندسة العكسية"
-  },
-  {
-   "name": "Intro to Machine Learning (Kaggle Learn)",
-   "provider": "Kaggle",
-   "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
-   "price": "مجاني",
-   "cert": true,
-   "note": "كورس مجاني في ٣ ساعات: أول موديل، تقييم الأداء، والـoverfitting — تمارين في المتصفح وشهادة إتمام مجانية.",
-   "group": "مجاني · مضاف حديثًا"
-  }
- ]
+  "updated": "2026-12-25",
+  "courses": [
+    {
+      "name": "Web Security Academy",
+      "provider": "PortSwigger",
+      "url": "https://portswigger.net/web-security",
+      "price": "مجاني",
+      "cert": false,
+      "note": "أقوى مصدر مجاني لثغرات الويب: معمل تفاعلي لكل ثغرة من OWASP Top 10 وشرح خطوة بخطوة. بتبدأ من مستوى Apprentice وتطلع لحد Expert، ومفيش حاجة مدفوعة.",
+      "group": "مجاني · مضاف حديثًا"
+    },
+    {
+      "name": "TryHackMe",
+      "provider": "TryHackMe",
+      "url": "https://tryhackme.com/",
+      "price": "مجاني · بعض الغرف باشتراك",
+      "cert": false,
+      "note": "غرف ومهام بتشتغل من المتصفح من غير ما تظبط جهاز. مسار Pre Security للمبتدئ خالص، وبعده Jr Penetration Tester. غرف كتير مجانية والباقي باشتراك.",
+      "group": "مجاني · مضاف حديثًا"
+    },
+    {
+      "name": "Microsoft Learn · مسارات الأمن",
+      "provider": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/training/",
+      "price": "مجاني",
+      "cert": false,
+      "note": "مسارات الأمن عند مايكروسوفت (SC-900 للأساسيات وبعده SC-200) بشرح مقروء وتمارين على المنصة نفسها، مجاني بالكامل من غير حساب مدفوع.",
+      "group": "مجاني · مضاف حديثًا"
+    },
+    {
+      "name": "OverTheWire · Wargames",
+      "provider": "OverTheWire",
+      "url": "https://overthewire.org/wargames/",
+      "price": "مجاني",
+      "cert": false,
+      "note": "تمارين عملية بالطرفية بالكامل مجانًا. ابدأ بـ Bandit: بياخدك من أول أوامر لينكس لحد ما تتحرك على سيرفر بعيد من غير واجهة، وده أساس أي شغل أمن بعد كده.",
+      "group": "مجاني · مضاف حديثًا"
+    },
+    {
+      "name": "TCM Security Academy",
+      "provider": "TCM Security",
+      "url": "https://academy.tcm-sec.com/",
+      "price": "مدفوع · شهادة",
+      "cert": true,
+      "note": "كورسات عملية في اختبار الاختراق بشهادات بعد امتحان، والمحتوى مكتوب بشكل مباشر للمبتدئ اللي عايز يشتغل في المجال مش بس يتعلم نظري.",
+      "group": "مدفوع · مضاف حديثًا"
+    },
+    {
+      "name": "PentesterLab",
+      "provider": "PentesterLab",
+      "url": "https://pentesterlab.com/",
+      "price": "مدفوع",
+      "cert": false,
+      "note": "تمارين أمن ويب مرتبة من الأساسيات لحد مراجعة الكود (code review)، وكل تمرين على ثغرة واحدة بشكل مركّز. مناسب بعد ما تخلص أساسيات الويب.",
+      "group": "مدفوع · مضاف حديثًا"
+    },
+    {
+      "name": "CS50's Introduction to Cybersecurity",
+      "provider": "Harvard University",
+      "url": "https://cs50.harvard.edu/cybersecurity/",
+      "price": "مجاني",
+      "cert": false,
+      "note": "كورس هارفارد المجاني: التشفير، أمن الويب، أمن الشبكات، والخصوصية، بمحاضرات كاملة وتمارين عملية على النت.",
+      "group": "مجاني · مضاف حديثًا"
+    },
+    {
+      "name": "Introduction to Cybersecurity",
+      "provider": "Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+      "price": "مجاني",
+      "cert": true,
+      "note": "كورس تمهيدي مجاني من Cisco بيغطي أنواع الهجمات ومبادئ الحماية، وفي آخره بادج رقمي من Cisco.",
+      "group": "مجاني · مضاف حديثًا"
+    },
+    {
+      "name": "Describe concepts of security, compliance, and identity (SC-900)",
+      "provider": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/training/paths/describe-concepts-of-security-compliance-identity/",
+      "price": "مجاني",
+      "cert": false,
+      "note": "مسار تعلّم مجاني من مايكروسوفت في مفاهيم الأمن والهوية والامتثال على Azure، وبيجهّزك لامتحان SC-900 لو قررت تكمل.",
+      "group": "مجاني · مضاف حديثًا"
+    },
+    {
+      "name": "Hack The Box Academy",
+      "provider": "Hack The Box",
+      "url": "https://academy.hackthebox.com/",
+      "price": "مدفوع · بعضه مجاني",
+      "cert": true,
+      "note": "مسارات منظمة بتشرح أساسيات الشبكات واللينكس واختبار الاختراق والدفاع السيبراني بتطبيق عملي في المعامل. النسخة المجانية بتفتح لك دروس البداية (Tier 0) وتقدر تكمل بعدها بالاشتراك، وفيه بادجات وشهادات مهنية.",
+      "group": "الاختراق الأخلاقي والتدريب العملي"
+    },
+    {
+      "name": "LetsDefend",
+      "provider": "LetsDefend",
+      "url": "https://letsdefend.io/",
+      "price": "مدفوع · بعضه مجاني",
+      "cert": true,
+      "note": "بيئة محاكاة بتدربك على شغل محلل الأمن السيبراني (SOC) والتعامل مع تنبيهات الهجمات وتحليل السجلات. الخطة المجانية بتتيح لك عدد محدد من التمارين والدروس شهريًا، والمنصة بتقدم بادجات وشهادات إتمام.",
+      "group": "الدفاع السيبراني (Blue Team)"
+    },
+    {
+      "name": "picoCTF",
+      "provider": "Carnegie Mellon University",
+      "url": "https://picoctf.org/",
+      "price": "مجاني",
+      "cert": false,
+      "note": "منصة مجانية من جامعة كارنيجي ميلون بتعلمك أساسيات أمن الويب والتشفير والهندسة العكسية والتحليل الجنائي عبر تحديات عملية متدرجة. فيها تدريب مفتوح طول السنة عبر picoGym ومبتطلبش أي اشتراكات.",
+      "group": "الأساسيات وتحديات CTF"
+    },
+    {
+      "name": "pwn.college",
+      "provider": "Arizona State University",
+      "url": "https://pwn.college/",
+      "price": "مجاني",
+      "cert": false,
+      "note": "منصة تعليمية مجانية من جامعة ولاية أريزونا بتعلمك أساسيات لينكس والشبكات واستغلال الثغرات بالتطبيق العملي. بتاخدك خطوة بخطوة في تحديات حقيقية من البداية لحد فهم أمن الأنظمة والهندسة العكسية.",
+      "group": "الأساسيات والاختراق"
+    },
+    {
+      "name": "Blue Team Labs Online",
+      "provider": "Security Blue Team",
+      "url": "https://blueteamlabs.online/",
+      "price": "مدفوع · بعضه مجاني",
+      "cert": true,
+      "note": "منصة تدريبات عملية متخصصة في الدفاع السيبراني وتحليل الحوادث واكتشاف الهجمات. الخطة المجانية بتوفرلك تحديات حقيقية في فحص السجلات والملفات الضارة لتطوير مهارات محلل الأمن.",
+      "group": "الدفاع السيبراني"
+    },
+    {
+      "name": "OpenSecurityTraining2",
+      "provider": "OpenSecurityTraining2",
+      "url": "https://ost2.fyi/",
+      "price": "مجاني",
+      "cert": true,
+      "note": "مجموعة كورسات تقنية مجانية في الهندسة العكسية وأمن الأنظمة ولغة التجميع واكتشاف الثغرات. المحتوى مركز على الفهم العميق لكيفية عمل البرامج والأنظمة مع اختبارات وشهادات إتمام.",
+      "group": "أمن الأنظمة والهندسة العكسية"
+    },
+    {
+      "name": "Intro to Machine Learning (Kaggle Learn)",
+      "provider": "Kaggle",
+      "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+      "price": "مجاني",
+      "cert": true,
+      "note": "كورس مجاني في ٣ ساعات: أول موديل، تقييم الأداء، والـoverfitting — تمارين في المتصفح وشهادة إتمام مجانية.",
+      "group": "مجاني · مضاف حديثًا"
+    },
+    {
+      "name": "Hacker101",
+      "provider": "HackerOne",
+      "url": "https://www.hacker101.com/",
+      "price": "مجاني",
+      "cert": false,
+      "note": "شروحات فيديو مجانية لأساسيات أمن الويب واكتشاف الثغرات (Bug Bounty). المنصة بتوفر كمان تحديات CTF عملية تطبق فيها على كل ثغرة بتتعلمها.",
+      "group": "الويب واختبار الاختراق"
+    },
+    {
+      "name": "APIsec University",
+      "provider": "APIsec",
+      "url": "https://au.apisec.ai/",
+      "price": "مجاني",
+      "cert": true,
+      "note": "كورسات مجانية متخصصة في أمن واجهات البرمجة (APIs) واختبار اختراقها حسب قائمة OWASP. بتحصل على شهادة وبادج رقمي بعد اجتياز كل كورس.",
+      "group": "الويب واختبار الاختراق"
+    },
+    {
+      "name": "CyberDefenders",
+      "provider": "CyberDefenders",
+      "url": "https://cyberdefenders.org/",
+      "price": "مدفوع · بعضه مجاني",
+      "cert": true,
+      "note": "منصة تدريب عملي للفرق الدفاعية (Blue Team) بتغطي تحليل الحوادث والتحقيق الجنائي الرقمي. بتوفر تحديات مجانية كتير للتطبيق، بجانب مسارات وشهادات مدفوعة.",
+      "group": "الدفاع وتحليل الحوادث"
+    }
+  ]
 }
