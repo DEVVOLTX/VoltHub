@@ -4896,6 +4896,8 @@
           QrSegment.Mode = Mode;
       })(QrSegment = qrcodegen.QrSegment || (qrcodegen.QrSegment = {}));
   })(qrcodegen || (qrcodegen = {}));
+  /* نفس المولّد متاح لبقية الموقع (كارت اللاعب/الشارة) من غير ما نكرّره */
+  try { window.VHQR = qrcodegen; } catch (e) { }
   
   function qr(root) {
     root.appendChild(el(`<div>

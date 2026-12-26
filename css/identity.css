@@ -1,0 +1,747 @@
+/* ============================================================
+   VoltHub — هوية اللاعب (المرحلة ١)
+   كارت اللاعب المصغّر + الكارت الكامل.
+   كل الألوان والفونتات من متغيّرات الموقع نفسها (neo.css / style.css)
+   عشان يفضل جزء من الهوية مش تصميم موازي.
+   ============================================================ */
+
+.vhi-i { width: 18px; height: 18px; flex: none; }
+
+/* ---------- مشترك ---------- */
+.vhi-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 999px; font-size: .86rem; font-weight: 700;
+  color: var(--text); background: rgba(0, 212, 232, .12);
+  border: 1px solid rgba(0, 212, 232, .38); text-decoration: none;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.vhi-btn:hover { background: rgba(0, 212, 232, .2); border-color: rgba(0, 212, 232, .6); }
+.vhi-btn:active { transform: translateY(1px); }
+.vhi-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vhi-btn.ghost { background: rgba(255, 255, 255, .05); border-color: var(--line); color: var(--muted); }
+.vhi-btn.ghost:hover { color: var(--text); border-color: var(--line-strong); background: rgba(255, 255, 255, .08); }
+
+.vhi-xp-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: .74rem; color: var(--muted); }
+.vhi-xp-top b { color: var(--text); font-weight: 800; }
+.vhi-xp-track { height: 9px; border-radius: 999px; margin-top: 7px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+.vhi-xp-track > i {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--purple, #7c3aed), var(--accent, #00d4e8));
+  box-shadow: 0 0 16px rgba(0, 212, 232, .45);
+  transition: width .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- ١) الكارت المصغّر (جوه صفحة الحساب) ---------- */
+.vhi-compact {
+  margin-top: 18px; padding: 18px 18px 16px; border-radius: var(--radius, 20px);
+  background: linear-gradient(165deg, rgba(124, 58, 237, .16), rgba(0, 212, 232, .07) 55%, rgba(255, 255, 255, .03));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow, 0 18px 45px -22px rgba(0, 0, 0, .9));
+}
+.vhi-c-top { display: flex; align-items: center; gap: 13px; }
+.vhi-c-av { width: 54px; height: 54px; border-radius: 16px; overflow: hidden; flex: none;
+  background: rgba(255, 255, 255, .06); border: 1px solid var(--line); display: grid; place-items: center; }
+.vhi-c-avimg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vhi-av-letter { font-weight: 900; font-size: 1.3rem; color: var(--accent); width: 100%; height: 100%; display: grid; place-items: center; }
+.vhi-av-bolt { color: var(--accent); width: 100%; height: 100%; display: grid; place-items: center; }
+.vhi-av-bolt svg { width: 24px; height: 24px; }
+.vhi-c-who { min-width: 0; flex: 1; }
+.vhi-c-name { display: block; font-size: 1.02rem; font-weight: 800; color: var(--text); line-height: 1.35; }
+.vhi-c-sub { display: block; font-size: .74rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vhi-mid { font-family: var(--font-mono, 'JetBrains Mono', monospace); letter-spacing: .06em; color: var(--accent); }
+.vhi-c-lv { text-align: center; flex: none; }
+.vhi-c-lvlab { display: block; font-size: .58rem; letter-spacing: .18em; color: var(--muted-2, #a49ccb); }
+.vhi-c-lv b { display: block; font-family: var(--font-dis, 'Anton', sans-serif); font-size: 1.5rem; line-height: 1; color: var(--text); }
+.vhi-c-rank { display: block; font-size: .64rem; color: var(--accent-2, #a78bfa); margin-top: 2px; }
+
+.vhi-compact .vhi-xp { margin-top: 12px; }
+.vhi-c-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.vhi-ms { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px; text-decoration: none; color: inherit; transition: border-color .15s ease, background .15s ease;
+  border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .06); }
+.vhi-ms svg { width: 15px; height: 15px; color: var(--accent); opacity: .9; }
+.vhi-ms b { font-size: .92rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.vhi-ms span { font-size: .62rem; color: var(--muted-2, #a49ccb); }
+a.vhi-ms:hover { border-color: rgba(0, 212, 232, .45); background: rgba(0, 212, 232, .09); }
+a.vhi-ms:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vhi-c-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+/* ---------- ٢) الكارت الكامل ---------- */
+.vhi-page { padding-bottom: 60px; }
+.vhi-page-head { margin: 14px 0 18px; }
+.vhi-page-title { font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 900; color: var(--text); }
+.vhi-page-sub { margin-top: 8px; font-size: .88rem; line-height: 1.8; color: var(--muted); max-width: 62ch; }
+.vhi-page-foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 18px; }
+.vhi-fine { font-size: .78rem; color: var(--muted-2, #a49ccb); }
+.vhi-page-foot .vhi-fine { flex: 1 1 240px; min-width: 0; }
+.vhi-page-foot .vhi-btn { flex: 0 0 auto; }
+.vhi-xp-to { display: inline-flex; align-items: baseline; gap: 6px; font-size: .72rem; color: var(--muted-2, #a49ccb); }
+.vhi-xp-to i { font-style: normal; }
+.vhi-xp-to b { font-weight: 700; color: var(--muted, #b9b2dc); }
+.vhi-xp-sep { opacity: .55; }
+.vhi-xp-frac { font-variant-numeric: tabular-nums; }
+
+.vhi-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  container-type: inline-size; container-name: vhicard;
+  border-radius: 26px; padding: 20px 20px 16px;
+  border: 1px solid rgba(0, 212, 232, .22);
+  background: #0b0826;
+  box-shadow: 0 26px 60px -30px rgba(0, 0, 0, .95);
+}
+.vhi-card-bg {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(70% 45% at 82% 4%, rgba(124, 58, 237, .55), transparent 62%),
+    radial-gradient(55% 40% at 6% 100%, rgba(0, 212, 232, .16), transparent 62%),
+    linear-gradient(168deg, #16113c 0%, #0b0826 52%, #06040f 100%);
+}
+.vhi-card-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 212, 232, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 232, .05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(75% 65% at 50% 40%, #000 22%, transparent 100%);
+  mask-image: radial-gradient(75% 65% at 50% 40%, #000 22%, transparent 100%);
+}
+
+.vhi-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.vhi-brand { display: inline-flex; align-items: center; gap: 8px; }
+.vhi-bolt { width: 20px; height: 20px; color: var(--accent); fill: currentColor; stroke: none; }
+.vhi-brand b { font-family: var(--font-dis, 'Anton', sans-serif); font-size: .96rem; letter-spacing: .3em; color: var(--text); }
+.vhi-kind {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: .6rem; letter-spacing: .22em;
+  padding: 7px 12px 6px; border-radius: 999px; color: var(--accent);
+  border: 1px solid rgba(0, 212, 232, .34); background: rgba(0, 212, 232, .07);
+}
+
+.vhi-card-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; }
+.vhi-card-art { order: 2; position: relative; display: flex; align-items: flex-end; justify-content: center; height: 260px; }
+/* هالة ناعمة ورا الشخصية — radial-gradient مش drop-shadow،
+   لأن الـdrop-shadow بيتقصّ عند حدود الصندوق فبيبان مستطيل. */
+.vhi-card-art::before {
+  content: ''; position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%);
+  width: min(104%, 460px); height: 82%; pointer-events: none;
+  background: radial-gradient(52% 54% at 50% 58%, rgba(124, 58, 237, .34), rgba(0, 212, 232, .12) 52%, transparent 76%);
+}
+.vhi-card-art img { position: relative; max-height: 100%; max-width: 100%; width: auto; height: auto; display: block;
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); }
+.vhi-card-id { order: 1; min-width: 0; }
+.vhi-eyebrow { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: .62rem; letter-spacing: .24em; color: #7fe9ff; }
+.vhi-name { margin-top: 8px; font-size: clamp(1.7rem, 6.4vw, 2.5rem); font-weight: 900; line-height: 1.25; color: var(--text); }
+.vhi-handle { display: inline-block; margin-top: 4px; font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: .86rem; color: var(--accent); }
+.vhi-lv { display: flex; align-items: center; gap: 14px; margin-top: 14px; max-width: 520px; min-width: 0; }
+.vhi-lv-box { flex: none; display: flex; flex-direction: column; gap: 2px; }
+.vhi-lv-lab { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: .56rem; letter-spacing: .2em; color: var(--muted-2, #a49ccb); }
+.vhi-lv-num { display: flex; align-items: baseline; gap: 8px; }
+.vhi-lv-num b { font-family: var(--font-dis, 'Anton', sans-serif); font-size: 2.5rem; line-height: .9; color: var(--text); }
+.vhi-lv-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.vhi-lv .vhi-xp { flex: 1; min-width: 0; }
+.vhi-rank { font-size: .8rem; font-weight: 700; letter-spacing: .01em; color: #c4b5fd; white-space: nowrap; font-style: normal; }
+/* الأرقام تحت الشريط، وإجمالي الخبرة في سطر لوحده */
+.vhi-xp-nums { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: .72rem; color: var(--muted-2, #a49ccb); }
+.vhi-xp-nums .vhi-xp-frac b { color: var(--text); font-weight: 800; }
+.vhi-xp-total { display: flex; align-items: baseline; gap: 8px; font-size: .72rem; color: var(--muted, #b9b2dc); }
+.vhi-xp-total b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.vhi-card-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.vhi-card-stats .vhi-ms { padding: 9px 3px; }
+.vhi-card-stats .vhi-ms b { font-size: .96rem; }
+.vhi-card-stats .vhi-ms span { font-size: .6rem; }
+.vhi-card-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.vhi-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, .045); border: 1px solid rgba(0, 212, 232, .22); }
+.vhi-chip-ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgba(0, 212, 232, .3), rgba(124, 58, 237, .22));
+  border: 1px solid rgba(0, 212, 232, .34); color: #9beeff; }
+.vhi-chip-ic svg { width: 15px; height: 15px; }
+.vhi-chip-tx { display: flex; flex-direction: column; line-height: 1.25; }
+.vhi-chip-tx b { font-size: .76rem; color: var(--text); font-weight: 700; }
+.vhi-chip-tx i { font-size: .64rem; color: var(--muted-2, #a49ccb); font-style: normal; }
+.vhi-empty { font-size: .8rem; color: var(--muted); line-height: 1.8; padding: 10px 0; }
+
+.vhi-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 16px; padding-top: 13px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.vhi-midbtn { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 8px 12px; border-radius: 10px;
+  background: rgba(0, 212, 232, .08); border: 1px solid rgba(0, 212, 232, .26); color: var(--accent);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: .74rem; letter-spacing: .06em; cursor: pointer;
+  transition: background .18s ease, border-color .18s ease; }
+.vhi-midbtn svg { width: 15px; height: 15px; }
+.vhi-midbtn:hover { background: rgba(0, 212, 232, .16); border-color: rgba(0, 212, 232, .5); }
+.vhi-midbtn.is-copied { border-color: var(--ok, #4ade80); color: var(--ok, #4ade80); }
+.vhi-midbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vhi-set { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: .58rem; letter-spacing: .18em; color: rgba(0, 212, 232, .6); }
+
+/* تدرّج الرتبة: لمسة لون واحدة بتزيد مع المستوى */
+.vhi-card[data-rank="pro"] { border-color: rgba(167, 139, 250, .3); }
+.vhi-card[data-rank="expert"] { border-color: rgba(167, 139, 250, .45); }
+.vhi-card[data-rank="legend"] { border-color: rgba(251, 191, 36, .45); }
+
+/* ---------- شاشات أكبر ---------- */
+@media (min-width: 720px) {
+  .vhi-card { padding: 26px 26px 18px; }
+}
+/* الكارت بيتقاس بعرضه هو، مش بعرض الشاشة — عشان ما يحصلش تداخل
+   لو الكارت اتحط في عمود ضيّق (شبكة، شارة، كوليكتبل) على شاشة كبيرة. */
+@container vhicard (min-width: 700px) {
+  .vhi-card-body { grid-template-columns: minmax(0, 1fr) 280px; align-items: end; gap: 14px; }
+  .vhi-card-art { height: 340px; }
+  .vhi-card-stats { margin-top: 12px; }
+}
+
+@container vhicard (min-width: 1000px) {
+  .vhi-card-body { grid-template-columns: minmax(0, 1fr) 330px; }
+  .vhi-card-art { height: 400px; }
+  .vhi-name { font-size: 2.7rem; }
+}
+
+/* ---------- حركة أقل لو المستخدم طالب كده ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vhi-xp-track > i, .vhi-btn, .vhi-midbtn { transition: none; }
+}
+
+/* ============================================================
+   إضافات المرحلة ١: تبديل العرض، تفاصيل الشارة، المشاركة كصورة
+   ============================================================ */
+
+/* ---------- رأس الصفحة + مفتاح مصغّر/كامل ---------- */
+.vhi-ph-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.vhi-ph-tx { min-width: 0; flex: 1 1 260px; }
+.vhi-viewsw { display: inline-flex; flex: none; padding: 4px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .04); }
+.vhi-viewsw button { font: inherit; font-size: .78rem; font-weight: 800; padding: 7px 15px; border-radius: 999px;
+  border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.vhi-viewsw button[aria-pressed="true"] { background: linear-gradient(160deg, var(--accent), var(--purple)); color: #05030f; }
+.vhi-viewsw button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- الكارت المصغّر في صفحة الكارت ---------- */
+.vhi-host { margin-top: 6px; }
+.vhi-card--compact { padding: 18px 18px 14px; }
+.vhi-cc { position: relative; }
+.vhi-card--compact .vhi-c-name { font-size: 1.12rem; }
+.vhi-card--compact .vhi-xp { margin-top: 14px; }
+.vhi-card--compact .vhi-card-foot { margin-top: 14px; }
+/* طبقة التخصيص (المرحلة ٣): فاضية دلوقتي، وبتترسم ورا المحتوى */
+.vhi-card-deco { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; }
+
+/* ---------- زرار المشاركة ---------- */
+.vhi-share { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 10px;
+  border: 1px solid rgba(0, 212, 232, .34); background: rgba(0, 212, 232, .10); color: var(--accent);
+  font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer; }
+.vhi-share svg { width: 15px; height: 15px; }
+.vhi-share:hover { background: rgba(0, 212, 232, .18); border-color: rgba(0, 212, 232, .6); }
+.vhi-share:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vhi-card-foot { flex-wrap: wrap; }
+
+/* ---------- الشارات بقت أزرار ---------- */
+button.vhi-chip { font: inherit; color: inherit; cursor: pointer; text-align: start; }
+button.vhi-chip:hover { border-color: rgba(0, 212, 232, .5); background: rgba(0, 212, 232, .10); }
+button.vhi-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vhi-chip--more { padding: 9px 14px; font-weight: 800; color: var(--accent); border-style: dashed; }
+
+/* ---------- شيت التفاصيل ---------- */
+.vhi-sheet-wrap { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: flex-end;
+  justify-content: center; background: rgba(4, 3, 12, 0); transition: background .18s ease; }
+.vhi-sheet-wrap.is-open { background: rgba(4, 3, 12, .74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.vhi-sheet { position: relative; width: 100%; max-width: 470px; max-height: 88vh; overflow: auto;
+  padding: 22px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(168deg, #16113c 0%, #0b0826 58%, #06040f 100%);
+  border: 1px solid rgba(255, 255, 255, .10); border-radius: 22px 22px 0 0;
+  transform: translateY(16px); opacity: 0; transition: transform .2s ease, opacity .2s ease; }
+.vhi-sheet-wrap.is-open .vhi-sheet { transform: none; opacity: 1; }
+@media (min-width: 720px) {
+  .vhi-sheet-wrap { align-items: center; padding: 24px; }
+  .vhi-sheet { border-radius: 22px; }
+}
+.vhi-sheet-x { position: absolute; top: 12px; left: 12px; width: 34px; height: 34px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05);
+  color: var(--text); cursor: pointer; }
+.vhi-sheet-x svg { width: 16px; height: 16px; }
+.vhi-sheet-body { position: relative; }
+.vhi-bd-head { display: flex; align-items: center; gap: 12px; padding-left: 46px; }
+.vhi-bd-ic { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 34% 28%, rgba(0, 212, 232, .3), rgba(124, 58, 237, .22));
+  border: 1px solid rgba(0, 212, 232, .34); color: #9beeff; }
+.vhi-bd-ic svg { width: 22px; height: 22px; }
+.vhi-bd-hd { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vhi-bd-name { font-size: 1.05rem; font-weight: 900; color: var(--text); }
+.vhi-bd-sub { font-size: .78rem; color: var(--muted); }
+.vhi-bd-desc { margin: 12px 0 0; font-size: .88rem; line-height: 1.9; color: var(--muted); }
+.vhi-bd-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px;
+  padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .07); font-size: .82rem; color: var(--muted); }
+.vhi-bd-row b { color: var(--text); }
+.vhi-bd-how { margin-top: 12px; }
+.vhi-bd-how span { font-size: .72rem; letter-spacing: .04em; color: var(--muted-2, #a49ccb); }
+.vhi-bd-how p { margin: 4px 0 0; font-size: .84rem; line-height: 1.9; color: var(--text); }
+.vhi-bd-go { margin-top: 16px; width: 100%; justify-content: center; }
+.vhi-bd-list { display: grid; gap: 8px; margin-top: 14px; }
+.vhi-bd-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: start; padding: 9px 12px;
+  border-radius: 14px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .07);
+  color: inherit; font: inherit; cursor: pointer; }
+.vhi-bd-item:hover { border-color: rgba(0, 212, 232, .4); background: rgba(0, 212, 232, .08); }
+
+/* ---------- معاينة الصورة المصدّرة ---------- */
+.vhi-sh-img { width: 100%; height: auto; display: block; margin-top: 14px; border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .10); background: #06040f; }
+.vhi-sh-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.vhi-sh-acts .vhi-btn { justify-content: center; }
+.vhi-sh-wait { margin-top: 16px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+.vhi-sh-wait i { display: block; height: 100%; width: 40%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--purple)); animation: vhiwait 1s linear infinite; }
+@keyframes vhiwait { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) {
+  .vhi-sheet, .vhi-sheet-wrap, .vhi-sh-wait i { transition: none; animation: none; }
+}
+
+/* ---------- كارت تعارض المزامنة (صفحة الحساب) ---------- */
+.vh-cf { margin-bottom: 14px; border-color: rgba(0, 212, 232, .30); padding-top: 24px; scroll-margin-top: 92px; }
+/* العنوان كان بيتقصّ من فوق: الخط العربي العريض بطلع حروفه فوق سطر
+   اللاين-بوكس الضيّق، والباكدج بيقصّ. لاين-هايت واسع + مساحة فوق. */
+.vh-cf-h { font-size: 1.05rem; font-weight: 900; color: var(--text); line-height: 1.55; margin: 2px 0 6px; }
+.vh-cf-sub { font-size: .84rem; line-height: 1.8; color: var(--muted); margin-bottom: 14px; }
+.vh-cf-opts { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.vh-cf-opt { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer;
+  border-radius: 12px; border: 1px solid rgba(255, 255, 255, .10); background: rgba(255, 255, 255, .035); }
+.vh-cf-opt:hover { border-color: rgba(0, 212, 232, .35); }
+.vh-cf-opt.is-on { border-color: var(--accent); background: rgba(0, 212, 232, .08); }
+.vh-cf-opt input { margin: 0; flex: none; appearance: none; -webkit-appearance: none; width: 17px; height: 17px;
+  border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .38); background: transparent; cursor: pointer; }
+.vh-cf-opt input:checked { border-color: var(--accent);
+  background: radial-gradient(circle at 50% 50%, var(--accent) 0 4.5px, transparent 5px); }
+/* سطر واحد لكل اختيار: الاسم + الأرقام اللي هتتحفظ + علامة الافتراضي */
+.vh-cf-line { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
+.vh-cf-line b { font-size: .9rem; font-weight: 800; color: var(--text); }
+.vh-cf-line i { font-style: normal; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.vh-cf-line em { font-style: normal; font-size: .6rem; letter-spacing: .06em; padding: 1px 8px 2px; border-radius: 999px;
+  color: #7fe9ff; border: 1px solid rgba(0, 212, 232, .35); background: rgba(0, 212, 232, .08); }
+.vh-cf-go { width: 100%; }
+
+/* ============================================================
+   المرحلة ٣ — الإطارات (الإطار بيقول إن صاحبه حاجة تانية)
+   الإطار طبقة فوق الخلفية وتحت المحتوى، ومش بيغيّر أي مقاس
+   من مقاسات المحتوى الأساسية.
+   ============================================================ */
+.vhi-frame { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; }
+.vhi-card[data-frame] { padding: 28px 26px 22px; }
+/* كل محتوى الكارت فوق طبقة الإطار — أي كارت، مش بس كارت اللاعب */
+.vhi-card[data-frame] > *:not(.vhi-frame):not(.vhi-card-bg):not(.vhi-card-deco) { position: relative; z-index: 4; }
+
+/* ---------- الشاسيه المعدني: بلاطة معدن حقيقية حوالين الكارت ----------
+   البلاطة هي خلفية الكارت نفسه، وسطح الكارت (.vhi-card-bg) بيتزح لجوه
+   بمقدار الشرائط، فالكارت بيقعد جوه البلاطة ومش بيتقص ولا بيتشدّ.
+   أي كارت بياخد نفس الشاسيه بمجرد: class="vhi-card" data-frame="chassis"
+   + <div class="vhi-card-bg"> + frameChromeHTML(). مفيش أي حاجة خاصة بكارت اللاعب.
+*/
+.vhi-card[data-frame="chassis"] {
+  --pl-t: 34px; --pl-s: 16px; --pl-b: 30px;
+  border: 0; border-radius: 0;
+  padding: calc(var(--pl-t) + 16px) calc(var(--pl-s) + 16px) calc(var(--pl-b) + 12px);
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .035) 0 2px, rgba(0, 0, 0, .035) 2px 4px),
+    linear-gradient(90deg, rgba(255, 255, 255, .22) 0, rgba(255, 255, 255, 0) 4%, rgba(255, 255, 255, 0) 96%, rgba(255, 255, 255, .14) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, .26) 0, rgba(255, 255, 255, 0) 3%, rgba(0, 0, 0, .34) 97%, rgba(0, 0, 0, .55) 100%),
+    linear-gradient(166deg, #9ba7c0 0%, #6f7a95 11%, #464f6a 27%, #2b3149 47%, #414a66 63%, #222738 83%, #5e6885 100%);
+  clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px),
+                     calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px);
+  box-shadow: none;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .55));
+}
+.vhi-card[data-frame="chassis"] .vhi-card-bg {
+  inset: var(--pl-t) var(--pl-s) var(--pl-b);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .92), 0 0 0 2px rgba(0, 212, 232, .10), 0 8px 24px rgba(0, 0, 0, .5);
+}
+
+/* مسامير الأركان */
+.vpl-screw {
+  position: absolute; width: 11px; height: 11px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #d6deee, #808ba1 46%, #363d52 100%);
+  box-shadow: inset 0 0 0 1px rgba(8, 10, 18, .65), 0 1px 0 rgba(255, 255, 255, .22);
+}
+.vpl-screw::after {
+  content: ''; position: absolute; inset: 0; margin: auto; width: 7px; height: 1.5px;
+  border-radius: 1px; background: rgba(14, 17, 26, .72); transform: rotate(-38deg);
+}
+.vpl-screw.tl { top: 6px; left: 6px; }
+.vpl-screw.tr { top: 6px; right: 6px; }
+.vpl-screw.bl { bottom: 6px; left: 6px; }
+.vpl-screw.br { bottom: 6px; right: 6px; }
+
+/* شريط الحالة فوق */
+.vpl-readout {
+  position: absolute; top: 9px; right: 24px; display: inline-flex; align-items: center; gap: 6px;
+  height: 17px; padding: 0 8px; border-radius: 3px;
+  background: linear-gradient(180deg, #0e1a13, #071009);
+  border: 1px solid rgba(74, 222, 128, .45);
+  box-shadow: inset 0 0 8px rgba(74, 222, 128, .18);
+  font-family: var(--font-mono); font-size: 8.5px; font-weight: 800; letter-spacing: .18em; color: #7df7a8;
+}
+.vpl-dot { width: 5px; height: 5px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+.vpl-lights { position: absolute; top: 14px; left: 24px; display: flex; gap: 4px; }
+.vpl-lights i { width: 8px; height: 4px; border-radius: 1px; background: rgba(74, 222, 128, .16); }
+.vpl-lights i:nth-child(-n+3) { background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, .8); }
+
+/* سكة على الجنب */
+.vpl-rail {
+  position: absolute; top: calc(var(--pl-t) + 2px); bottom: calc(var(--pl-b) + 2px); left: 5px; width: 6px;
+  border-radius: 2px; background: linear-gradient(90deg, rgba(0, 0, 0, .42), rgba(255, 255, 255, .08));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35);
+}
+.vpl-rail::after {
+  content: ''; position: absolute; inset: 6px 1px;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .34) 0 1px, transparent 1px 13px);
+}
+
+/* سطر السيريال تحت */
+.vpl-serial {
+  position: absolute; bottom: 10px; left: 24px;
+  font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: .16em;
+  color: rgba(226, 232, 248, .78);
+}
+.vpl-rev {
+  position: absolute; bottom: 10px; right: 24px;
+  font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: .16em;
+  color: rgba(226, 232, 248, .42);
+}
+
+/* ---------- الحالات (layouts): نفس الإطار، محتوى بيترتّب ---------- */
+.vhi-topname { font-size: .95rem; font-weight: 900; color: var(--text); letter-spacing: .02em; }
+.vhi-stars { display: inline-flex; gap: 3px; }
+.vhi-stars i { font-style: normal; font-size: 15px; color: rgba(255, 255, 255, .18); }
+.vhi-stars i.on { color: #ffd166; text-shadow: 0 0 10px rgba(255, 209, 102, .55); }
+
+/* stats: نافذة الرسم + لوحة أرقام جنبها */
+.vhi-ly-stats { grid-template-columns: minmax(0, 1fr) 232px; align-items: stretch; gap: 14px; }
+.vhi-card[data-layout="stats"] .vhi-card-art { height: 100%; min-height: 330px; }
+.vhi-statside {
+  display: flex; flex-direction: column; gap: 12px; padding: 14px 13px;
+  border-radius: 14px; border: 1px solid rgba(255, 255, 255, .09);
+  background: rgba(255, 255, 255, .035);
+}
+.vhi-ss-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.vhi-ss-head span { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .16em; color: var(--muted); }
+.vhi-ss-head b { font-size: 1.1rem; color: var(--text); }
+.vhi-ss-rank { color: var(--accent) !important; font-weight: 800; letter-spacing: 0 !important; font-size: .76rem !important; }
+.vhi-ss-rows { display: flex; flex-direction: column; gap: 9px; }
+.vhi-ss-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: center; }
+.vhi-ss-lab { font-size: .74rem; color: var(--muted); }
+.vhi-ss-val { font-family: var(--font-mono); font-size: .82rem; color: var(--text); }
+.vhi-ss-track { grid-column: 1 / -1; display: block; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.vhi-ss-track b { display: block; height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.vhi-statside .vhi-xp { margin-top: auto; }
+
+/* role: نافذة الرسم + شريط الدور + نجوم */
+.vhi-ly-role { display: flex; flex-direction: column; gap: 12px; }
+.vhi-ly-role .vhi-card-art { order: 0; }
+.vhi-card[data-layout="role"] .vhi-card-art { height: 330px; }
+.vhi-rolebar {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  border-radius: 12px; border: 1px solid rgba(0, 212, 232, .3);
+  background: linear-gradient(90deg, rgba(0, 212, 232, .14), rgba(124, 58, 237, .14));
+}
+.vhi-role-lab { font-family: var(--font-mono); font-size: .6rem; font-weight: 800; letter-spacing: .2em; color: var(--muted); }
+.vhi-role-name { flex: 1; font-size: .92rem; font-weight: 900; color: var(--text); }
+.vhi-rolefoot { display: flex; align-items: center; gap: 14px; }
+.vhi-rolefoot .vhi-xp { flex: 1; }
+.vhi-rolefoot .vhi-rank { display: none; }
+
+@media (max-width: 719px) {
+  .vhi-ly-stats { grid-template-columns: minmax(0, 1fr); }
+  .vhi-card[data-layout="stats"] .vhi-card-art { min-height: 240px; height: 240px; }
+  .vhi-rolefoot { flex-direction: column; align-items: stretch; gap: 8px; }
+}
+
+/* ---------- مصدر الكارت: حساب ولا جهاز ---------- */
+.vhi-src { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font-size: .66rem; font-weight: 800; letter-spacing: .02em;
+  border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05); color: var(--muted); }
+.vhi-src svg { width: 13px; height: 13px; }
+.vhi-c-who .vhi-src { margin-top: 5px; }
+.vhi-src--account { color: #7fe9ff; border-color: rgba(0, 212, 232, .38); background: rgba(0, 212, 232, .10); }
+.vhi-src--syncing { color: var(--muted-2); border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.05); }
+.vhi-src--device { color: #c4b5fd; border-color: rgba(167, 139, 250, .34); background: rgba(167, 139, 250, .10); }
+
+/* ---------- تركيب الكارت: الاسم والرتبة والمستوى والـXP كوحدة واحدة ---------- */
+.vhi-card-id { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.vhi-id-top { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.vhi-id-unit { padding-top: 13px; border-top: 1px solid rgba(255, 255, 255, .10); display: flex; flex-direction: column; gap: 11px; }
+.vhi-id-foot { display: flex; align-items: center; justify-content: flex-start; gap: 10px; flex-wrap: nowrap; min-width: 0; }
+.vhi-id-lab { flex: none; white-space: nowrap; font-size: .66rem; letter-spacing: .02em; color: var(--muted-2); }
+.vhi-id-foot .vhi-mid { font-family: var(--font-mono); font-size: .72rem; color: var(--accent); letter-spacing: .08em;
+  white-space: nowrap; min-width: 0; }
+@container vhicard (max-width: 699px) {
+  .vhi-card-id { gap: 12px; }
+}
+
+/* ============================================================
+   ٢٧ ديسمبر — الاتجاه اللي عمرو اختاره: «فخم هادي»
+   الأساس: معدن مطفي، خطوط شعر ١px بدل الصناديق، الاسم كبير،
+   والمساحة هي اللي شايلة الشكل.
+   المستعار من «جهاز شغّال»: سطر واحد بس — شريط الـXP المقسّم،
+   عشان اللاعب الجديد ما يفتحش على كارت فاضي.
+   ============================================================ */
+
+/* ---------- ١) شريط الـXP: عدّاد ١٤ خانة ---------- */
+.vhi-xp-track {
+  position: relative; height: 10px; border-radius: 2px; margin-top: 8px;
+  background: rgba(255, 255, 255, .045);
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .05);
+  overflow: hidden;
+}
+.vhi-xp-track > i {
+  display: block; height: 100%; border-radius: 0;
+  background: linear-gradient(90deg, var(--purple, #7c3aed), var(--accent, #00d4e8));
+  box-shadow: none;
+  transition: width .7s cubic-bezier(.22, 1, .36, 1);
+}
+/* الفواصل بتترسم فوق الشريط، فوق الفاضي والمليان مع بعض */
+.vhi-xp-track::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg,
+    transparent 0 calc(100% / 14 - 2px),
+    rgba(8, 7, 14, .94) calc(100% / 14 - 2px) calc(100% / 14));
+}
+/* XP = ٠: الخانة الأولى بتتنفّس، فالشريط يبان «مستنّي» مش مكسور */
+.vhi-xp-track.is-empty::before {
+  content: ''; position: absolute; top: 0; bottom: 0; inset-inline-start: 0;
+  width: calc(100% / 14 - 2px);
+  background: rgba(0, 212, 232, .5);
+  animation: vhiXpIdle 3s ease-in-out infinite;
+}
+@keyframes vhiXpIdle { 0%, 100% { opacity: .14; } 50% { opacity: .72; } }
+
+/* طلوع مستوى: الشريط بيكمل لآخره وبعدين ينزل على نسبة المستوى الجديد */
+.vhi-card.is-lvlup .vhi-xp-track > i { box-shadow: 0 0 18px rgba(0, 212, 232, .5); }
+.vhi-card.is-lvlup .vhi-lv-num b { animation: vhiLvlTick .9s ease-out; }
+@keyframes vhiLvlTick {
+  0% { color: #7fe9ff; transform: translateY(-2px); }
+  100% { color: var(--text); transform: none; }
+}
+
+/* ---------- ٢) سطح الكارت: معدن مطفي، مفيش لمعة ---------- */
+.vhi-card[data-view="full"] .vhi-card-bg {
+  background: linear-gradient(172deg, #14131a 0%, #0e0d13 62%, #0a090e 100%);
+}
+.vhi-card[data-view="full"] .vhi-card-bg::after { display: none; } /* شبكة الـ44px اتشالت */
+
+/* البلاطة نفسها: نفس الشاسيه، بس مطفي وداكن بدل الفضي اللامع */
+.vhi-card[data-frame="chassis"] {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .016) 0 2px, rgba(0, 0, 0, .022) 2px 4px),
+    linear-gradient(180deg, rgba(255, 255, 255, .10) 0, rgba(255, 255, 255, 0) 4%, rgba(0, 0, 0, .24) 96%, rgba(0, 0, 0, .42) 100%),
+    linear-gradient(166deg, #3b404c 0%, #2c303a 12%, #23262e 34%, #1b1e24 58%, #252830 78%, #15171c 100%);
+}
+.vhi-card[data-view="full"][data-frame="chassis"] .vhi-card-bg {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .92), 0 0 0 2px rgba(255, 255, 255, .045), 0 10px 26px rgba(0, 0, 0, .55);
+}
+
+/* ---------- ٣) المحتوى: مساحة أكتر، خطوط شعر، الاسم كبير ---------- */
+.vhi-card[data-view="full"] .vhi-card-top { padding-bottom: 14px; }
+.vhi-card[data-view="full"] .vhi-card-body { margin-top: 26px; gap: 44px; align-items: center; min-height: 430px; }
+.vhi-card[data-view="full"] .vhi-card-id { gap: 22px; }
+.vhi-card[data-view="full"] .vhi-id-unit {
+  padding-top: 20px; gap: 16px; border-top-color: rgba(255, 255, 255, .09);
+}
+.vhi-card[data-view="full"] .vhi-name {
+  margin-top: 10px; font-size: clamp(2rem, 3.4vw, 3.5rem); line-height: 1.15; font-weight: 900;
+  letter-spacing: -.01em;
+}
+.vhi-card[data-view="full"] .vhi-handle { margin-top: 6px; font-size: .92rem; color: rgba(0, 212, 232, .85); }
+.vhi-card[data-view="full"] .vhi-eyebrow { color: rgba(127, 233, 255, .72); }
+/* صف المستوى: البلاكة على اليمين، والشريط فوق والأرقام تحته في نفس العمود.
+   على الموبايل بيتقلب: الشريط سطر لوحده، وتحته الأرقام والمستوى في سطر واحد. */
+.vhi-card[data-view="full"] .vhi-lv {
+  display: grid; gap: 8px 20px; align-items: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "box bar" "box nums";
+}
+.vhi-card[data-view="full"] .vhi-lv-box { grid-area: box; align-self: center; }
+.vhi-card[data-view="full"] .vhi-lv-bar { grid-area: bar; }
+.vhi-card[data-view="full"] .vhi-lv-bar .vhi-xp-track { margin-top: 0; }
+.vhi-card[data-view="full"] .vhi-lv-nums {
+  grid-area: nums; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  font-size: .76rem; color: var(--muted-2, #a49ccb);
+}
+.vhi-card[data-view="full"] .vhi-lv-nums .vhi-xp-frac b { color: var(--text); font-weight: 800; }
+.vhi-card[data-view="full"] .vhi-lv-num b { font-size: 3rem; }
+.vhi-card[data-view="full"] .vhi-rank { color: rgba(196, 181, 253, .9); }
+.vhi-card[data-view="full"] .vhi-xp-nums,
+.vhi-card[data-view="full"] .vhi-xp-total { font-size: .76rem; color: var(--muted-2, #a49ccb); }
+
+/* الفن: نافذة واحدة، بتذوب من تحت، مفيش هالة لامعة */
+.vhi-card[data-view="full"] .vhi-card-art { align-items: flex-end; }
+.vhi-card[data-view="full"] .vhi-card-art::before {
+  background: radial-gradient(52% 54% at 50% 58%, rgba(124, 58, 237, .16), transparent 72%);
+}
+/* الصورة بتغطّي نافذتها بدل ما تقعد في النص وتسيب فراغ على جنب —
+   الوجه والإيد المرفوعة فوق فمش بيتقصّوا، والقصة بتحصل من تحت. */
+.vhi-card[data-view="full"] .vhi-card-art img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+}
+
+/* الأرقام الأربعة: سطر واحد بخطوط شعر، مش أربع بلاكات */
+.vhi-card[data-view="full"] .vhi-card-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+  margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .09);
+}
+.vhi-card[data-view="full"] .vhi-card-stats .vhi-ms {
+  background: none; border: 0; border-radius: 0; padding: 0 18px;
+  align-items: flex-start; gap: 4px;
+}
+.vhi-card[data-view="full"] .vhi-card-stats .vhi-ms + .vhi-ms { border-inline-start: 1px solid rgba(255, 255, 255, .09); }
+.vhi-card[data-view="full"] .vhi-card-stats .vhi-ms svg { display: none; }
+.vhi-card[data-view="full"] .vhi-card-stats .vhi-ms b {
+  font-family: var(--font-dis, 'Anton', sans-serif); font-size: 1.5rem; line-height: 1;
+  font-weight: 400; color: var(--text);
+}
+.vhi-card[data-view="full"] .vhi-card-stats .vhi-ms span { font-size: .7rem; color: var(--muted-2, #a49ccb); }
+.vhi-card[data-view="full"] .vhi-card-stats a.vhi-ms:hover { background: rgba(255, 255, 255, .03); border-color: transparent; }
+
+/* الشارات: نص وخط شعري، مفيش حبّات */
+/* الشارات بقة باند لوحده بخط شعري، زي صف الأرقام — مش معلّقة في الفراغ */
+.vhi-card[data-view="full"] .vhi-card-badges {
+  margin-top: 22px; padding-top: 16px; gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, .09);
+}
+.vhi-card[data-view="full"] .vhi-chip {
+  background: none; border: 0; border-radius: 0; padding: 0; gap: 9px;
+  padding-inline-start: 16px; margin-inline-end: 16px;
+  border-inline-start: 1px solid rgba(255, 255, 255, .09);
+}
+.vhi-card[data-view="full"] .vhi-chip:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.vhi-card[data-view="full"] .vhi-chip-ic {
+  width: 22px; height: 22px; background: none; border: 0; color: rgba(127, 233, 255, .8);
+}
+.vhi-card[data-view="full"] .vhi-chip-ic svg { width: 14px; height: 14px; }
+.vhi-card[data-view="full"] button.vhi-chip:hover { background: none; border-color: rgba(0, 212, 232, .45); }
+
+/* الفوتر: نفس الخط الشعري، من غير صناديق */
+.vhi-card[data-view="full"] .vhi-card-foot { margin-top: 22px; padding-top: 16px; border-top-color: rgba(255, 255, 255, .09); }
+.vhi-card[data-view="full"] .vhi-midbtn { background: none; border-color: rgba(255, 255, 255, .12); color: var(--accent); }
+.vhi-card[data-view="full"] .vhi-share { background: none; border-color: rgba(255, 255, 255, .12); }
+
+/* ---------- ٤) الشاشات: نفس الشكل، مقاسات بتكبر مع الكارت ---------- */
+@container vhicard (min-width: 700px) {
+  .vhi-card[data-view="full"] .vhi-card-body { grid-template-columns: minmax(0, 1fr) 300px; }
+  .vhi-card[data-view="full"] .vhi-card-art { height: 420px; }
+}
+@container vhicard (min-width: 1000px) {
+  .vhi-card[data-view="full"] .vhi-card-body { grid-template-columns: minmax(0, 1fr) 330px; gap: 52px; }
+  .vhi-card[data-view="full"] .vhi-card-art { height: 470px; }
+  .vhi-card[data-view="full"] .vhi-name { font-size: 3.5rem; }
+}
+/* الموبايل: ٣٦٠px — الاسم بيرجع لحجمه، والشريط والصف بياخدوا العرض كله */
+@container vhicard (max-width: 699px) {
+  .vhi-card[data-view="full"] .vhi-card-body { margin-top: 16px; gap: 18px; min-height: 0; }
+  .vhi-card[data-view="full"] .vhi-name { font-size: 2rem; }
+  .vhi-card[data-view="full"] .vhi-lv {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "bar bar" "nums box";
+    gap: 9px 12px;
+  }
+  .vhi-card[data-view="full"] .vhi-lv-box { flex-direction: row; align-items: baseline; gap: 7px; }
+  .vhi-card[data-view="full"] .vhi-lv-num { gap: 6px; }
+  .vhi-card[data-view="full"] .vhi-lv-num b { font-size: 1.6rem; }
+  .vhi-card[data-view="full"] .vhi-lv-lab { font-size: .5rem; letter-spacing: .16em; }
+  .vhi-card[data-view="full"] .vhi-rank { font-size: .7rem; }
+  .vhi-card[data-view="full"] .vhi-card-art { height: 300px; }
+  .vhi-card[data-view="full"] .vhi-card-stats { margin-top: 18px; padding-top: 14px; }
+  .vhi-card[data-view="full"] .vhi-card-stats .vhi-ms { padding: 0 10px; }
+  .vhi-card[data-view="full"] .vhi-card-stats .vhi-ms b { font-size: 1.15rem; }
+  .vhi-card[data-view="full"] .vhi-card-stats .vhi-ms span { font-size: .62rem; }
+  .vhi-card[data-view="full"] .vhi-card-badges { row-gap: 12px; }
+  .vhi-card[data-view="full"] .vhi-chip { border-inline-start: 0; padding-inline-start: 0; margin-inline-end: 18px; }
+  .vhi-card[data-view="full"] .vhi-card-badges { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vhi-xp-track > i { transition: none; }
+  .vhi-xp-track.is-empty::before,
+  .vhi-card.is-lvlup .vhi-lv-num b { animation: none; }
+}
+
+/* ============================================================
+   صورة الكارت: صورة حقيقية في نفس النافذة
+   نفس القص والذوبان اللي للشخصية، من غير هالة، وبحافة ضوء رفيعة.
+   مفيش إطار حوالين الصورة — النافذة أصلاً جوه الشاسيه.
+   ============================================================ */
+.vhi-card[data-view="full"] .vhi-art-photo::before { display: none; }  /* مفيش هالة ورا صورة حقيقية */
+
+/* الصورة بتغطّي نافذتها بالكامل (cover) — بس الصورة مصمتة، فحوافها الأربعة
+   بتبان كخط مستطيل جوه الكارت. الشخصية cutout فحوافها بتدوب لوحدها.
+   عشان كده الصورة بتاخد نفس الذوبان: من فوق، من الجناب، ومن تحت. */
+.vhi-card[data-view="full"] .vhi-art-photo img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+/* مفيش خط ضوء على الحافة: الخط الـ1px هو اللي كان بيخليها شبه صورة ملزوقة بإطار.
+   الحواف التلاتة التانية بتغرق في نفس لون الكارت الغامق، فمفيش مستطيل بيبان. */
+.vhi-art-photo::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(6, 4, 14, .60) 0, rgba(6, 4, 14, 0) 9%),
+    linear-gradient(to right, rgba(6, 4, 14, .70) 0, rgba(6, 4, 14, 0) 8%),
+    linear-gradient(to left, rgba(6, 4, 14, .70) 0, rgba(6, 4, 14, 0) 8%);
+}
+/* النسخة الملوّنة — متطفية افتراضيًا، وبتتفتح من العلم بس */
+.vhi-art-photo.is-graded img { filter: saturate(1.08) contrast(1.05) brightness(.96); }
+.vhi-art-photo.is-graded::after {
+  background:
+    radial-gradient(70% 60% at 50% 78%, rgba(0, 212, 232, .10), transparent 72%),
+    linear-gradient(to bottom, rgba(6, 4, 14, .60) 0, rgba(6, 4, 14, 0) 9%),
+    linear-gradient(to right, rgba(6, 4, 14, .70) 0, rgba(6, 4, 14, 0) 8%),
+    linear-gradient(to left, rgba(6, 4, 14, .70) 0, rgba(6, 4, 14, 0) 8%);
+}
+.vhi-art-fb { display: none; }
+.vhi-art-photo.is-fallback img { display: none; }
+.vhi-art-photo.is-fallback .vhi-art-fb { position: absolute; inset: 0; display: grid; place-items: center; }
+.vhi-art-letter {
+  font-family: var(--font-dis, 'Anton', sans-serif); line-height: 1;
+  font-size: clamp(4.5rem, 11vw, 8rem); color: rgba(255, 255, 255, .16);
+}
+.vhi-art-bolt { display: grid; place-items: center; }
+.vhi-art-bolt svg { width: clamp(3rem, 7vw, 4.5rem); height: auto; color: rgba(0, 212, 232, .45); }
+
+/* ---------- الشريط اللي تحت الكارت ---------- */
+.vhi-artbar {
+  margin-top: 16px; padding: 14px 16px; border-radius: 14px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .03);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.vhi-ab-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.vhi-ab-lab { font-size: .74rem; color: var(--muted-2, #a49ccb); margin-inline-end: 4px; }
+.vhi-ab-b {
+  font: inherit; font-size: .8rem; font-weight: 700; padding: 7px 13px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: var(--muted);
+  cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.vhi-ab-b:hover { color: var(--text); border-color: rgba(0, 212, 232, .45); }
+.vhi-ab-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vhi-ab-b.is-on { color: #05030f; border-color: transparent;
+  background: linear-gradient(160deg, var(--accent), var(--purple, #7c3aed)); }
+.vhi-ab-b[disabled] { opacity: .4; cursor: not-allowed; }
+.vhi-ab-b[aria-pressed="true"] { color: #05030f; border-color: transparent;
+  background: linear-gradient(160deg, var(--accent), var(--purple, #7c3aed)); }
+.vhi-ab-n { min-width: 40px; text-align: center; font-size: .95rem; padding: 6px 10px; }
+.vhi-ab-x { color: #fca5a5; border-color: rgba(248, 113, 113, .35); }
+.vhi-ab-x:hover { color: #fecaca; border-color: rgba(248, 113, 113, .6); }
+.vhi-ab-msg { margin: 0; font-size: .76rem; color: #fca5a5; }
+
+/* ============================================================
+   سطر تبديل المعرّف: معرّف الجهاز بقى معرّف الحساب
+   ============================================================ */
+.vhi-idswap {
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  margin-bottom: 14px; padding: 11px 14px; border-radius: 12px;
+  border: 1px solid rgba(0, 212, 232, .28); background: rgba(0, 212, 232, .06);
+  font-size: .82rem; color: var(--muted, #b9b2dc);
+}
+.vhi-idswap-lab { font-weight: 800; color: var(--text, #f2f0ff); }
+.vhi-idswap-old { font-family: var(--font-mono, monospace); color: var(--muted-2, #a49ccb); text-decoration: line-through; }
+.vhi-idswap-new { font-family: var(--font-mono, monospace); color: var(--accent, #00d4e8); font-weight: 700; }
+.vhi-idswap-note { flex: 1 1 100%; font-size: .76rem; line-height: 1.7; color: var(--muted-2, #a49ccb); }

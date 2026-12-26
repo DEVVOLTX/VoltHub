@@ -210,6 +210,8 @@
     const was = !!(progress[fieldId] && progress[fieldId][stepId]);
     if (on) progress[fieldId][stepId] = 1; else delete progress[fieldId][stepId];
     save(K_PROGRESS, progress);
+    /* كارت اللاعب بيقرا من نفس المفتاح ده — بنبلّغه إن فيه تغيير */
+    try { window.dispatchEvent(new CustomEvent('vh:progress')); } catch (e) {}
     if (on !== was) {
       recordStudyDates(fieldId, stepId, on);
       bumpActivity(on ? 1 : -1);
@@ -8543,6 +8545,53 @@ body.sx-focus-on{overflow:hidden}
     if (c) c.addEventListener('click', (e) => { e.preventDefault(); A.cancelRecovery(); });
   }
 
+  /* ---------- تعارض المزامنة: الجهاز فيه تقدم والحساب فيه تقدم تاني ----------
+     سطر واحد لكل اختيار، وفيه أرقام اللي هيتحفظ بس. اللي هيتشال مذكور مرة واحدة
+     فوق، والزرار بيقول الفعل. مفيش حاجة بتتغيّر غير بعد ما المستخدم يختار ويأكد. */
+  function syncConflictHTML(st) {
+    const c = st.conflict || {};
+    const l = c.local || {}, r = c.remote || {};
+    const n = (v) => esc(String(Number(v) || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+    const steps = (v) => (window.VHIdentity && window.VHIdentity.count)
+      ? window.VHIdentity.count(v, 'step') : n(v) + ' خطوة';
+    const line = (label, v, def) => `<span class="vh-cf-line"><b>${label}</b>` +
+      `<i><span dir="ltr">${n(v.xp)} XP</span> · ${steps(v.steps)}</i>` +
+      (def ? '<em>الافتراضي</em>' : '') + '</span>';
+    return `<div class="wrap"><section class="panel vh-cf" id="accConflict">
+      <h2 class="vh-cf-h">أي تقدم تحتفظ بيه؟</h2>
+      <p class="vh-cf-sub">اللي تختاره هيفضل، والتاني هيتمسح. مفيش حاجة اتغيرت قبل ما تأكد.</p>
+      <div class="vh-cf-opts">
+        <label class="vh-cf-opt is-on" data-cf-label="احتفظ بتقدم الحساب">
+          <input type="radio" name="cfPick" value="account" checked>
+          ${line('تقدم الحساب', r, true)}
+        </label>
+        <label class="vh-cf-opt" data-cf-label="احتفظ بتقدم الجهاز">
+          <input type="radio" name="cfPick" value="device">
+          ${line('تقدم الجهاز', l)}
+        </label>
+      </div>
+      <button class="btn vh-cf-go" type="button" id="cfGo">احتفظ بتقدم الحساب</button>
+    </section></div>`;
+  }
+  function bindSyncConflict() {
+    const A = window.VHAuth;
+    const opts = Array.from(document.querySelectorAll('.vh-cf-opt'));
+    const go = document.getElementById('cfGo');
+    opts.forEach((el) => {
+      el.addEventListener('click', () => {
+        opts.forEach((o) => o.classList.remove('is-on'));
+        el.classList.add('is-on');
+        if (go) go.textContent = el.getAttribute('data-cf-label') || go.textContent;
+      });
+    });
+    if (go) go.addEventListener('click', () => {
+      const picked = document.querySelector('input[name="cfPick"]:checked');
+      go.disabled = true;
+      go.textContent = 'لحظة…';
+      A.resolveConflict(picked ? picked.value : 'account');
+    });
+  }
+
   function renderAccount() {
     const A = window.VHAuth;
     if (accOff) { try { accOff(); } catch (e) {} accOff = null; }
@@ -8575,11 +8624,26 @@ body.sx-focus-on{overflow:hidden}
         accNameDraft = null;
         app.innerHTML = accFormHTML(st);
         bindAccForm();
+        /* الزائر ليه كارت كمان: تقدمه محفوظ على الجهاز */
+        if (window.VHIdentity) { try { window.VHIdentity.mountAccount(app); } catch (e) {} }
       }
       else {
         app.innerHTML = accProfileHTML(st);
         bindAccProfile();
         mountCertsCard();
+        /* كارت اللاعب — بيقرا من نفس مفاتيح التقدم، مش نظام جديد */
+        if (window.VHIdentity) { try { window.VHIdentity.mountAccount(app); } catch (e) {} }
+      }
+      /* سطر تبديل المعرّف (جهاز → حساب) بيقعد فوق بانر الدمج، مرة واحدة */
+      const idSwap = (window.VHIdentity && window.VHIdentity.idSwapHTML)
+        ? window.VHIdentity.idSwapHTML() : '';
+      if (idSwap) app.insertAdjacentHTML('afterbegin', `<div class="wrap">${idSwap}</div>`);
+      if (st.conflict) {
+        app.insertAdjacentHTML('afterbegin', syncConflictHTML(st));
+        /* البانر بيترسم فوق، ولو الصفحة كانت متسكرولَة من قبل العنوان
+           بيقعد تحت النافبار العايم. بنرجّع السكرول لفوق مع ظهوره. */
+        try { window.scrollTo(0, 0); } catch (e) {}
+        bindSyncConflict();
       }
       if (keepFocus) {
         const el = document.getElementById('accNameEdit');
@@ -10767,6 +10831,7 @@ body.sx-focus-on{overflow:hidden}
     const keys = Object.keys(x.days).sort();
     while (keys.length > 120) delete x.days[keys.shift()];
     save(K_XP, x);
+    try { window.dispatchEvent(new CustomEvent('vh:xp')); } catch (e) {}
     return x;
   }
 
@@ -11484,6 +11549,8 @@ body.sx-focus-on{overflow:hidden}
       renderCapsule();
     } else if (parts[0] === 'interview') {
       renderInterview();
+    } else if (parts[0] === 'card' && window.VHIdentity) {
+      window.VHIdentity.renderPage(app);
     } else if (parts[0] === 'account') {
       renderAccount();
     } else if (parts[0] === 'favorites') {

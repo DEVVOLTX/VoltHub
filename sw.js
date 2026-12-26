@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-25.4';
+const VERSION = '2026-12-27.17';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -51,6 +51,11 @@ const SHELL = [
   './css/neo-standalone.css',
   './js/supabase-config.js',
   './js/supabase-auth.js',
+  './js/identity.js',
+  './js/cyber-checklist.js',
+  './css/identity.css',
+  './assets/characters/volt-card.webp',
+  './assets/characters/vera-card.webp',
   './fonts/fonts.css',
   './fonts/f0.woff2',
   './fonts/f1.woff2',

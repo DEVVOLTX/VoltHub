@@ -48,6 +48,9 @@
     enabled: !!(URL_BASE && KEY),
     ready: false,
     busy: false,
+    hold: false,       /* ممنوع رفع أي حاجة للسيرفر لحد ما أول مزامنة تحسم */
+    conflict: null,    /* الجهاز فيه تقدم، والحساب فيه تقدم تاني — مستني قرار */
+    owner: 'guest',    /* مين صاحب البيانات اللي على الجهاز */
     user: null,
     meta: {},          /* user_metadata الخام آخر مرة قاريناه — بنبني عليه أي تعديل */
     error: '',
@@ -55,7 +58,8 @@
     lastSync: 0,
     syncing: false,
     needsConfirm: false,
-    recovery: false
+    recovery: false,
+    memberId: null     /* معرّف اللاعب من صف الحساب — مصدره السيرفر مش الجهاز */
   };
   var listeners = [];
   var pushTimer = null;
@@ -70,7 +74,11 @@
         avatar: st.user.avatar || { mode: 'letter', url: '', url2x: '', initial: '؟' }
       } : null,
       error: st.error, note: st.note, lastSync: st.lastSync, needsConfirm: st.needsConfirm,
-      recovery: st.recovery
+      recovery: st.recovery,
+      conflict: st.conflict ? { local: st.conflict.local, remote: st.conflict.remote } : null,
+      owner: ownerGet(),
+      hold: !!st.hold,
+      memberId: st.memberId
     };
   }
   function fail(msg) { st.error = msg; st.note = ''; st.busy = false; emit(); }
@@ -294,6 +302,181 @@
       });
     } finally { st.syncing = false; }
   }
+  /* ---------- صاحب البيانات اللي على الجهاز ----------
+     كل التقدم على الجهاز ليه صاحب واحد: إما «guest» (جهاز من غير حساب)
+     أو user_id. ده اللي بيمنع إن بيانات حساب ترفع على حساب تاني. */
+  var OWNER_KEY = 'volthub.owner.v1';
+  var SNAP_PREFIX = 'volthub.snapshot.';
+
+  function ownerKeyExists() {
+    try { return !!localStorage.getItem(OWNER_KEY); } catch (e) { return false; }
+  }
+  function ownerGet() {
+    try {
+      var v = JSON.parse(localStorage.getItem(OWNER_KEY) || 'null');
+      return (v && v.id) ? String(v.id) : 'guest';
+    } catch (e) { return 'guest'; }
+  }
+  function ownerSet(id) {
+    st.owner = id || 'guest';
+    try { localStorage.setItem(OWNER_KEY, JSON.stringify({ id: st.owner, t: Date.now() })); } catch (e) {}
+  }
+  /* بيمسح مفاتيح التقدم المحلية بس (مش إعدادات الجهاز ولا مفاتيح ثانية) */
+  function clearSynced() {
+    st.syncing = true;
+    try {
+      SYNC_KEYS.forEach(function (k) {
+        try { localStorage.removeItem(k); localStorage.removeItem(k + '.bak'); } catch (e) {}
+      });
+    } finally { st.syncing = false; }
+  }
+  /* نسخة من تقدم الحساب بتتحفظ على الجهاز قبل الخروج، عشان لو رجع
+     من غير نت يلاقي تقدمه زي ما هو */
+  function snapshotSave(uid) {
+    if (!uid) return;
+    try {
+      localStorage.setItem(SNAP_PREFIX + uid, JSON.stringify({ t: Date.now(), data: readLocal() }));
+    } catch (e) {}
+  }
+  function snapshotLoad(uid) {
+    try {
+      var v = JSON.parse(localStorage.getItem(SNAP_PREFIX + uid) || 'null');
+      return (v && v.data) ? v.data : null;
+    } catch (e) { return null; }
+  }
+  /* ---------- معرّف اللاعب: بيتولد مرة واحدة على صف الحساب ----------
+     نفس الحساب = نفس المعرّف على أي جهاز وفي أي دخول. الجهاز بيحتفظ
+     بنسخة محلية عشان الكارت يترسم قبل ما الشبكة ترد، والنسخة بتتشال
+     مع الخروج عشان معرّف حساب ما يفضلش معروض على جهاز زائر. */
+  var MEMBER_KEY = 'volthub.member.account.v1';
+  var SWAP_KEY = 'volthub.idswap.pending.v1';
+  var GUEST_SNAP = 'volthub.guest.snapshot.v1';
+  var M_ID = /^VH-[A-Z0-9]{3,4}-[A-Z0-9]{4}$/;
+  var M_ALPHA = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+
+  function memberCacheGet(uid) {
+    try {
+      var v = JSON.parse(localStorage.getItem(MEMBER_KEY) || 'null');
+      if (v && v.uid === uid && M_ID.test(String(v.id || ''))) return String(v.id);
+    } catch (e) {}
+    return null;
+  }
+  function memberCacheSet(uid, id) {
+    st.memberId = id || null;
+    try {
+      if (id) localStorage.setItem(MEMBER_KEY, JSON.stringify({ uid: uid, id: id, t: Date.now() }));
+      else localStorage.removeItem(MEMBER_KEY);
+    } catch (e) {}
+  }
+  function memberCacheClear() { st.memberId = null; try { localStorage.removeItem(MEMBER_KEY); } catch (e) {} }
+
+  function memberTag(name, email) {
+    /* الاسم الأول (لو لاتيني)، وبعده الجزء اللي قبل @ في الإيميل.
+       الاسم العربي مش بيطلع منه حروف لاتينية، فبنرجع للإيميل. */
+    var srcs = [String(name || ''), String(email || '').split('@')[0] || ''];
+    for (var s = 0; s < srcs.length; s++) {
+      var src = srcs[s], out = '';
+      for (var i = 0; i < src.length && out.length < 3; i++) {
+        var c = src.charAt(i).toUpperCase();
+        if (/[A-Z0-9]/.test(c)) out += c;
+      }
+      if (out) return out;
+    }
+    return 'USR';
+  }
+  function newMemberId(name, email) {
+    var buf = [];
+    try {
+      var u = new Uint8Array(4);
+      (window.crypto || window.msCrypto).getRandomValues(u);
+      for (var i = 0; i < 4; i++) buf.push(u[i]);
+    } catch (e) {
+      for (var j = 0; j < 4; j++) buf.push(Math.floor(Math.random() * 256));
+    }
+    var tail = '';
+    for (var k = 0; k < 4; k++) tail += M_ALPHA[buf[k] % M_ALPHA.length];
+    return 'VH-' + memberTag(name, email) + '-' + tail;
+  }
+
+  /* المعرّف اللي الكارت كان بيعرضه قبل ما نعتمد معرّف الحساب */
+  function shownDeviceId() {
+    try {
+      if (window.VHIdentity && typeof window.VHIdentity.memberId === 'function') return String(window.VHIdentity.memberId() || '');
+    } catch (e) {}
+    return '';
+  }
+  function adoptMember(uid, id) {
+    var clean = String(id || '').toUpperCase();
+    if (!M_ID.test(clean)) return null;
+    var prev = shownDeviceId();
+    var had = memberCacheGet(uid);
+    memberCacheSet(uid, clean);
+    /* التبديل بيحصل مرة واحدة، وبيتقال في سطر واحد جنب بانر الدمج */
+    if (!had && prev && prev !== clean) {
+      try { localStorage.setItem(SWAP_KEY, JSON.stringify({ uid: uid, from: prev, to: clean, t: Date.now() })); } catch (e) {}
+    }
+    emit();
+    return clean;
+  }
+
+  function ensureMemberId() {
+    return withSession().then(function (s) {
+      if (!s || !s.user) return null;
+      var uid = s.user.id;
+      var cached = memberCacheGet(uid);
+      if (cached) { st.memberId = cached; emit(); return cached; }
+      var sel = '/rest/v1/' + TABLE + '?select=member_id&user_id=eq.' + encodeURIComponent(uid);
+      return api(sel, { token: s.access_token }).then(function (rows) {
+        var row = rows && rows[0];
+        if (!row) {
+          var fresh = newMemberId(s.user.name, s.user.email);
+          return api('/rest/v1/' + TABLE + '?on_conflict=user_id', {
+            method: 'POST', token: s.access_token,
+            headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+            body: [{ user_id: uid, data: readLocal(), member_id: fresh, updated_at: new Date().toISOString() }]
+          }).then(function (res) {
+            return adoptMember(uid, (res && res[0] && res[0].member_id) || fresh);
+          });
+        }
+        if (row.member_id) return adoptMember(uid, row.member_id);
+        /* صف قديم من غير معرّف: بنكتبه بشرط إنه لسه فاضي — أول جهاز بيفوز */
+        var want = newMemberId(s.user.name, s.user.email);
+        return api('/rest/v1/' + TABLE + '?user_id=eq.' + encodeURIComponent(uid) + '&member_id=is.null', {
+          method: 'PATCH', token: s.access_token,
+          headers: { Prefer: 'return=representation' },
+          body: { member_id: want }
+        }).then(function (res) {
+          if (res && res[0] && res[0].member_id) return adoptMember(uid, res[0].member_id);
+          return api(sel, { token: s.access_token }).then(function (r2) {
+            return adoptMember(uid, (r2 && r2[0] && r2[0].member_id) || want);
+          });
+        });
+      });
+    }).catch(function () { return null; });   /* الشبكة وقعت: الكارت يفضل على معرّف الجهاز */
+  }
+
+  function guestSnapSave() {
+    try { localStorage.setItem(GUEST_SNAP, JSON.stringify({ t: Date.now(), data: readLocal() })); } catch (e) {}
+  }
+  function guestSnapLoad() {
+    try {
+      var v = JSON.parse(localStorage.getItem(GUEST_SNAP) || 'null');
+      return (v && v.data) ? v.data : null;
+    } catch (e) { return null; }
+  }
+
+  /* ملخص صغير بيتعرض للمستخدم وقت التعارض */
+  function localSummary(map) {
+    var m = map || {};
+    var prog = m['volthub.roadmaps.progress.v1'] || {};
+    var steps = 0;
+    Object.keys(prog).forEach(function (f) {
+      var row = prog[f] || {};
+      steps += Object.keys(row).filter(function (k) { return row[k]; }).length;
+    });
+    return { steps: steps, xp: Number((m['volthub.xp.v1'] || {}).total) || 0 };
+  }
+
   function hasLocal() {
     var d = readLocal();
     return Object.keys(d).some(function (k) {
@@ -307,6 +490,10 @@
   function pushAll() {
     return withSession().then(function (s) {
       if (!s || !s.user) return null;
+      /* مفيش رفع قبل ما أول مزامنة تحسم، ومفيش رفع لبيانات حساب تاني */
+      if (st.hold) return null;
+      var own = ownerGet();
+      if (own !== 'guest' && own !== s.user.id) return null;
       return api('/rest/v1/' + TABLE + '?on_conflict=user_id', {
         method: 'POST',
         token: s.access_token,
@@ -334,29 +521,103 @@
     });
   }
 
-  /* أول دخول: حساب فاضي → نرفع اللي على الجهاز (هجرة مرة واحدة).
-     حساب فيه بيانات → ننزّلها على الجهاز ونعمل reload. */
+  /* ============================================================
+     أول مزامنة بعد الدخول — القاعدة اللي بنمشي عليها:
+     ١) تقدم الجهاز ليه صاحب: «guest» أو حساب معيّن.
+     ٢) حساب جديد فاضي + جهاز فيه شغل الزائر → بنرفع شغل الزائر عليه.
+     ٣) حساب فيه بيانات + جهاز فيه شغل مختلف → مفيش استبدال قبل ما
+        المستخدم يختار (st.conflict)، والافتراضي إن تقدم الحساب هو اللي يفضل.
+     ٤) بيانات حساب تاني على نفس الجهاز مبتترفعش على حساب جديد أبدًا.
+     ============================================================ */
+  /* أول مزامنة بتحسم مين صاحب البيانات، وبعدها بنعتمد معرّف الحساب.
+     المعرّف بيتطلب دايمًا في الآخر، نجحت المزامنة أو فشلت، عشان الكارت
+     ما يفضلش على معرّف الجهاز لمجرد إن الشبكة وقعت. */
   function firstSync() {
-    st.busy = true; emit();
+    return firstSyncCore().then(ensureMemberId, ensureMemberId);
+  }
+
+  function firstSyncCore() {
+    st.busy = true; st.hold = true; st.conflict = null; emit();
     return withSession().then(function (s) {
-      if (!s || !s.user) { st.busy = false; emit(); return; }
-      return api('/rest/v1/' + TABLE + '?select=data&user_id=eq.' + encodeURIComponent(s.user.id), {
+      if (!s || !s.user) { st.busy = false; st.hold = false; emit(); return; }
+      var uid = s.user.id;
+      var owner = ownerGet();
+      /* تقدم الزائر بيتحفظ قبل أي دمج، عشان لو خرج من الحساب يرجع يلاقي
+         شغله اللي كان على الجهاز قبل الدخول — من غير ما يشوف تقدم الحساب. */
+      if (owner === 'guest' && hasLocal()) guestSnapSave();
+      return api('/rest/v1/' + TABLE + '?select=data&user_id=eq.' + encodeURIComponent(uid), {
         token: s.access_token
       }).then(function (rows) {
         var remote = (rows && rows[0] && rows[0].data) || null;
-        var remoteHas = remote && Object.keys(remote).length > 0;
-        if (!remoteHas) {
-          if (!hasLocal()) { ok('حسابك جاهز، ابدأ من أي مسار.'); return; }
-          return pushAll().then(function () { ok('تقدمك اللي على الجهاز اترفع على حسابك.'); });
-        }
-        return pullAll().then(function (applied) {
-          if (applied) {
-            ok('نزّلنا تقدمك من حسابك، الصفحة هتتحدّث.');
+        var remoteHas = !!(remote && Object.keys(remote).length);
+        var localHas = hasLocal();
+
+        /* (٤) الجهاز ده كان عليه حساب تاني */
+        if (owner !== 'guest' && owner !== uid) {
+          var snapForeign = snapshotLoad(uid);
+          if (remoteHas) {
+            writeLocal(remote);
+            ownerSet(uid);
+            st.hold = false; st.busy = false;
+            ok('نزّلنا تقدم حسابك.');
             setTimeout(function () { location.reload(); }, 700);
-          } else { st.busy = false; emit(); }
+            return;
+          }
+          /* الحساب فاضي: منسوّيش بيانات حساب تاني عليه.
+             بنحفظ نسخة من تقدم صاحب الجهاز القديم قبل ما نمسحه. */
+          snapshotSave(owner);
+          clearSynced();
+          ownerSet(uid);
+          if (snapForeign) writeLocal(snapForeign);
+          st.hold = false; st.busy = false;
+          ok('الحساب جاهز. كان على الجهاز تقدم حساب تاني، شلناه من هنا وهو محفوظ على حسابه.');
+          emit();
+          return;
+        }
+
+        /* (٢) حساب فاضي */
+        if (!remoteHas) {
+          if (!localHas) {
+            ownerSet(uid);
+            st.hold = false; st.busy = false;
+            ok('حسابك جاهز، ابدأ من أي مسار.');
+            emit();
+            return;
+          }
+          ownerSet(uid);
+          st.hold = false;
+          return pushAll().then(function () {
+            st.busy = false;
+            ok('تقدمك اللي على الجهاز اترفع على حسابك.');
+            emit();
+          });
+        }
+
+        /* (٣) الحساب فيه بيانات + الزائر عنده شغل تاني.
+           لو الرقمين نفس الرقم مفيش حاجة تتختار — بنكمّل من غير بانر. */
+        if (owner === 'guest' && localHas) {
+          var L = localSummary(readLocal()), R = localSummary(remote);
+          if (L.xp !== R.xp || L.steps !== R.steps) {
+            st.conflict = { local: L, remote: R, at: Date.now() };
+            st.busy = false;
+            st.hold = true;
+            st.note = 'الحساب ده فيه تقدم، والجهاز فيه تقدم تاني. اختار تحتفظ بإيه.';
+            emit();
+            return;
+          }
+        }
+
+        return pullAll().then(function (applied) {
+          ownerSet(uid);
+          st.hold = false; st.busy = false;
+          if (applied) {
+            ok('نزّلنا تقدمك من حسابك.');
+            setTimeout(function () { location.reload(); }, 700);
+          } else { emit(); }
         });
       });
     }).catch(function (e) {
+      st.hold = false; st.busy = false;
       if (e.status === 404 || (e.payload && e.payload.code === 'PGRST205')) {
         fail('جدول user_progress لسه مش موجود في Supabase، محتاج تشغّل الـSQL اللي في README-ACCOUNTS.');
       } else if (e.status === 401 || e.status === 403) {
@@ -367,10 +628,43 @@
     });
   }
 
+  /* قرار المستخدم لما الجهاز والحساب فيهم تقدم مختلف */
+  function resolveConflict(choice) {
+    if (!st.conflict) return Promise.resolve(false);
+    st.busy = true; emit();
+    return withSession().then(function (s) {
+      if (!s || !s.user) { st.busy = false; st.conflict = null; st.hold = false; emit(); return false; }
+      var uid = s.user.id;
+      if (choice === 'device') {
+        ownerSet(uid);
+        st.conflict = null; st.hold = false;
+        return pushAll().then(function () {
+          st.busy = false;
+          ok('رفعنا تقدم الجهاز على حسابك.');
+          setTimeout(function () { location.reload(); }, 700);
+          return true;
+        });
+      }
+      /* الافتراضي: تقدم الحساب هو اللي يفضل، وتقدم الجهاز بيتشال */
+      return pullAll().then(function () {
+        ownerSet(uid);
+        st.conflict = null; st.hold = false; st.busy = false;
+        ok('احتفظنا بتقدم حسابك.');
+        setTimeout(function () { location.reload(); }, 700);
+        return true;
+      });
+    }).catch(function (e) {
+      st.busy = false;
+      fail(arabicError(e.payload, e.status));
+      return false;
+    });
+  }
+
   function schedulePush() {
     if (pushTimer) clearTimeout(pushTimer);
     pushTimer = setTimeout(function () {
       pushTimer = null;
+      if (st.hold) return;
       pushAll().then(function () { emit(); }).catch(function (e) {
         st.error = arabicError(e.payload, e.status); emit();
       });
@@ -435,10 +729,28 @@
         return api('/auth/v1/logout', { method: 'POST', token: s.access_token }).catch(function () {});
       }
     }).then(function () {
+      var uid = st.user && st.user.id;
+      /* بنحفظ نسخة من تقدم الحساب على الجهاز قبل ما نمسح، عشان لو رجع
+         من غير نت يلاقيه. بعد كده الجهاز بيرجع «زائر» نضيف: مفيش حد
+         تاني يشوف تقدم صاحب الحساب. */
+      if (uid) snapshotSave(uid);
       clearSession();
+      clearSynced();
+      /* تقدم الزائر اللي كان قبل الدخول بيرجع للجهاز. تقدم الحساب لأ. */
+      var g = guestSnapLoad();
+      if (g) writeLocal(g);
+      /* معرّف الحساب بيتشال من الجهاز: بعد الخروج الجهاز زائر بمعرّفه المحلي */
+      memberCacheClear();
+      try { localStorage.removeItem(SWAP_KEY); } catch (e) {}
+      try { if (window.VHIdentity && window.VHIdentity.resetMemberId) window.VHIdentity.resetMemberId(); } catch (e) {}
+      ownerSet('guest');
       st.user = null;
       st.meta = {};
-      ok('خرجت من الحساب. تقدمك على الجهاز زي ما هو.');
+      st.conflict = null;
+      st.hold = false;
+      ok('خرجت من الحساب. تقدمك محفوظ على حسابك، والجهاز رجع زي أول مرة.');
+      emit();
+      setTimeout(function () { location.reload(); }, 700);
     });
   }
 
@@ -735,13 +1047,17 @@
     started = true;
     hookStorage();
     if (!st.enabled) return;
-    var cameFromLink = consumeUrlAuth();
+    var cameFromLink = consumeUrlAuth() || linkConsumed;
+    linkConsumed = false;
     var sess = readSession();
     /* الجلسة المحفوظة فيها الاسم والصورة من آخر مرة؛ بنسأل السيرفر برضه
        عشان لو الاسم/الصورة اتغيّروا من جهاز تاني يبانوا هنا. */
     var boot = sess ? loadUser() : Promise.resolve(null);
     boot.then(function () { return withSession(); }).then(function (s) {
       st.user = s && s.user ? s.user : null;
+      /* جلسة محفوظة من قبل ما نضيف «صاحب البيانات»: بنعتبر التقدم اللي
+         على الجهاز بتاع صاحب الجلسة (ده اللي كان بيحصل فعليًا قبل كده) */
+      if (st.user && !ownerKeyExists()) ownerSet(st.user.id);
       st.ready = true;
       if (s) st.lastSync = Date.now();
       emit();
@@ -753,8 +1069,11 @@
     });
   }
 
-  /* بنقرا لينك الإيميل فورًا قبل ما الراوتر يشتغل، عشان ما نلخبطش العنوان. */
-  try { if (st.enabled) consumeUrlAuth(); } catch (e) {}
+  /* بنقرا لينك الإيميل فورًا قبل ما الراوتر يشتغل، عشان ما نلخبطش العنوان.
+     وبنسجّل إن اللينك اتقرا، لأن init() بتتنادى بعد كده والهاش بقى '#/account'
+     — من غير العلامة دي أول مزامنة بعد الدخول مكانت بتحصلش خالص. */
+  var linkConsumed = false;
+  try { if (st.enabled) linkConsumed = consumeUrlAuth(); } catch (e) {}
 
   window.VHAuth = {
     init: init,
@@ -773,6 +1092,18 @@
     setAvatarMode: setAvatarMode,
     uploadAvatar: uploadAvatar,
     resetApp: resetApp,
+    resolveConflict: resolveConflict,
+    owner: ownerGet,
+    memberId: function () { return st.memberId || memberCacheGet(ownerGet()) || ''; },
+    idSwap: function () {
+      try {
+        var v = JSON.parse(localStorage.getItem(SWAP_KEY) || 'null');
+        if (v && v.from && v.to && v.from !== v.to) return { from: String(v.from), to: String(v.to) };
+      } catch (e) {}
+      return null;
+    },
+    ackIdSwap: function () { try { localStorage.removeItem(SWAP_KEY); } catch (e) {} },
+    refreshMemberId: function () { return ensureMemberId(); },
     syncNow: function () {
       st.busy = true; emit();
       return pushAll().then(function () { ok('اتزامن.'); })
