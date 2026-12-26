@@ -17,7 +17,7 @@
     "items[].source_url": "لينك المصدر الرسمي (advisory البائع أو NVD)",
     "sources": "مصادر ثابتة بتتعرض تحت القائمة (اختياري — لو مش موجودة بيستخدم اللي في data.js)"
   },
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "source": "CISA KEV + MSRC + The Hacker News + Trail of Bits + GitHub Advisory Database + NVD",
   "items": [
     {
