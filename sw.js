@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-27.17';
+const VERSION = '2026-12-27.18';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -588,6 +588,11 @@ self.addEventListener('fetch', (event) => {
   /* ملف أدوات الأمن الجديدة: نفس القاعدة — من الشبكة على طول عشان
      إضافة أداة جديدة تبان من غير نسخة جديدة من الموقع */
   if (url.pathname.indexOf('/assets/cyber-tools.json') !== -1) return;
+
+  /* فيد «جديد في فولتهب»: نفس القاعدة — من الشبكة على طول عشان أي سطر
+     جديد في الملف يبان من غير نسخة جديدة من الموقع، وapp.js بيدير الكاش
+     الاحتياطي بنفسه لو النت قطع */
+  if (url.pathname.indexOf('/assets/updates.json') !== -1) return;
 
   /* ملفات PDF والملفات المرفوعة: مبتتخزنش في كاش التطبيق (حجمها كبير ومحتاجينها دايمًا آخر نسخة) */
   if (url.pathname.indexOf('/files/') !== -1 || /\.pdf$/i.test(url.pathname)) return;

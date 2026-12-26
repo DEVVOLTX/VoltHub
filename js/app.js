@@ -12831,24 +12831,26 @@ body.sx-focus-on{overflow:hidden}
   window.addEventListener('load', function () { setTimeout(paint, 200); });
 })();
 /* ============================================================
-   مركز الإشعارات — جرس + عدّاد + بانل (٢١ ديسمبر ٢٠٢٦)
+   مركز الإشعارات — جرس + عدّاد + مركز (٢١ ديسمبر ٢٠٢٦ · تحديث ٢٧ ديسمبر)
    ------------------------------------------------------------
-   • جرس في الهيدر (.vhx-nav-in) وعليه عدّاد الإشعارات اللي لسه مقروءة.
-   • البانل بيتفتح من الجرس: قايمة إشعارات، كل واحد بعنوان وسطر ووقت،
-     ونقطة «مقروء/غير مقروء»، وزرار «علّم الكل مقروء».
-   • الأنواع: محتوى جديد في مجال متابع · فرص وأخبار · خطة النهاردة ·
-     شهادة اتوافقت · مرحلة واقفة من فترة.
-   • المصدر الأساسي: جدول push_notifications في Supabase (نفس جدول
-     الـpush kit). القراءة بـselect=* عشان الملف مايتعلّقش بأسماء أعمدة
-     معيّنة، وبندوّر على العنوان/النص/الوقت/النوع بأكتر من اسم.
-   • من غير حساب، أو من غير نت، أو لو الجدول لسه مش موجود: البانل
-     بيشتغل بقايمة محلية (كاش آخر قراءة + تنبيهات من تقدمه نفسه:
-     خطة النهاردة ومرحلة واقفة) — مش بيبوظ ومش بيفضّي.
-   • المقروء محفوظ على الجهاز في volthub.notifications.v1 بمفتاح لكل
-     إشعار، فمفيش كتابة على السيرفر ومفيش اعتماد على صلاحيات RLS.
-   • الكود ده ملف واحد مع app.js بقسم لوحده (قاعدة أمرو: app.js ملف
-     واحد منظم بأقسام)، ومش بيلزمه أي ملف CSS جديد: الستايل بيتحقن من
-     هنا في <style id="vh-notif-css"> بنفس هوية VoltHub.
+   • المصادر (تلاتة، وبيتجمعوا في قايمة واحدة):
+     ١) إشعارات الأدمن اليدوية — جدول push_notifications في Supabase.
+     ٢) فيد «جديد في فولتهب» — ملف assets/updates.json في الريبو، سطر لكل
+        تحديث. بيتقرا من الشبكة على طول (زي cyber-news.json)، فإضافة سطر
+        بتوصل للناس من غير أي حاجة من الأدمن ومن غير نسخة جديدة من الموقع.
+     ٣) تنبيهات محلية من تقدم المستخدم نفسه (خطة النهاردة · مرحلة واقفة).
+   • البانل: تابين — «الإشعارات» و«الشارات».
+     الإشعارات: شرائح تصنيف بعدّادات (الكل · تحديثات المنصة · محتوى جديد ·
+     فرص وأخبار · تذكيرات · شهادات · الإدارة)، والقايمة متجمّعة باليوم
+     (النهاردة · امبارح · آخر ٧ أيام · أقدم)، وكل إشعار معاه زرار فعله
+     (افتح) بيروح للصفحة اللي بتخصه. اللي لسه مقروءش عليه شارة «جديد».
+     الشارات: مركز شارات من تقدمك الحقيقي (VHIdentity) — المستوى والخبرة
+     والستريك، شاراتك، واللي على الطريق بخط تقدم لكل واحدة.
+   • المقروء محفوظ على الجهاز في volthub.notifications.v1 بمفتاح لكل إشعار
+     (ومنها الفيد)، فمفيش كتابة على السيرفر.
+   • الكود ده قسم جوه app.js (قاعدة أمرو: app.js ملف واحد منظم بأقسام)،
+     ومش بيلزمه ملف CSS جديد: الستايل بيتحقن من هنا في
+     <style id="vh-notif-css"> بنفس هوية VoltHub.
    ============================================================ */
 (function () {
   'use strict';
@@ -12862,7 +12864,8 @@ body.sx-focus-on{overflow:hidden}
   var K_PLAN = 'volthub.plan.v1';
   var K_DATES = 'volthub.roadmaps.dates.v1';
   var K_PROGRESS = 'volthub.roadmaps.progress.v1';
-  var LIMIT = 40;
+  var FEED_URL = 'assets/updates.json';
+  var LIMIT = 60;
   var REFRESH_MS = 60000;
 
   /* ---------- أدوات صغيرة ---------- */
@@ -12886,6 +12889,7 @@ body.sx-focus-on{overflow:hidden}
   }
   function pad2(n) { return String(n).padStart(2, '0'); }
   function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function dayStart(ts) { var d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); }
 
   /* ---------- الحالة ---------- */
   var store = readJSON(K_NOTIF, null);
@@ -12894,24 +12898,42 @@ body.sx-focus-on{overflow:hidden}
   store.cache = Array.isArray(store.cache) ? store.cache : [];
   store.fetched = +store.fetched || 0;
   store.mode = store.mode === 'server' ? 'server' : 'local';
+  store.feed = Array.isArray(store.feed) ? store.feed : [];
+  store.feedAt = +store.feedAt || 0;
+  store.feedMode = store.feedMode === 'server' ? 'server' : 'local';
 
   var open = false;
   var busy = false;
   var lastError = 0;
+  var feedError = 0;
+  var tab = 'feed';       /* feed | badges */
+  var cat = 'all';        /* تصنيف مختار */
 
-  /* ---------- الأنواع ---------- */
+  /* ---------- الأنواع والتصنيفات ---------- */
   var TYPES = {
-    admin: { label: 'رسالة من الإدارة', tone: 'violet' },
-    content: { label: 'محتوى جديد', tone: 'cyan' },
-    news: { label: 'فرص وأخبار', tone: 'amber' },
-    plan: { label: 'خطة', tone: 'violet' },
-    cert: { label: 'شهادة', tone: 'green' },
-    stalled: { label: 'تذكير', tone: 'rose' },
-    other: { label: 'إشعار', tone: 'cyan' }
+    update: { label: 'تحديثات المنصة', tone: 'cyan', icon: 'spark' },
+    admin: { label: 'رسالة من الإدارة', tone: 'violet', icon: 'mail' },
+    content: { label: 'محتوى جديد', tone: 'violet', icon: 'layers' },
+    news: { label: 'فرص وأخبار', tone: 'amber', icon: 'star' },
+    plan: { label: 'خطة', tone: 'rose', icon: 'cal' },
+    cert: { label: 'شهادة', tone: 'green', icon: 'award' },
+    stalled: { label: 'تذكير', tone: 'rose', icon: 'pause' },
+    other: { label: 'إشعار', tone: 'cyan', icon: 'bell' }
   };
+  /* شرائح الفلترة بالترتيب. كل شريحة بتجمع أكتر من نوع لو لازم. */
+  var CATS = [
+    { id: 'all', label: 'الكل', types: null },
+    { id: 'update', label: 'تحديثات المنصة', types: ['update'] },
+    { id: 'content', label: 'محتوى جديد', types: ['content'] },
+    { id: 'news', label: 'فرص وأخبار', types: ['news'] },
+    { id: 'plan', label: 'تذكيرات', types: ['plan', 'stalled'] },
+    { id: 'cert', label: 'شهادات', types: ['cert'] },
+    { id: 'admin', label: 'الإدارة', types: ['admin'] }
+  ];
   var ALIASES = {
+    update: ['update', 'feature', 'release', 'changelog', 'whatsnew', 'whats_new', 'platform', 'tool', 'fix'],
     admin: ['admin', 'announcement', 'broadcast', 'notice', 'system_message'],
-    content: ['content', 'new_content', 'newcontent', 'field', 'roadmap', 'stage', 'step', 'course', 'update', 'material'],
+    content: ['content', 'new_content', 'newcontent', 'field', 'roadmap', 'stage', 'step', 'course', 'material'],
     news: ['news', 'opportunity', 'opportunities', 'job', 'jobs', 'event', 'events', 'report', 'cyber', 'grant'],
     plan: ['plan', 'daily', 'today', 'schedule', 'reminder', 'streak'],
     cert: ['cert', 'certificate', 'certificate_approved', 'cert_approved', 'approval', 'approved'],
@@ -12923,6 +12945,14 @@ body.sx-focus-on{overflow:hidden}
     var k;
     for (k in ALIASES) { if (ALIASES[k].indexOf(s) !== -1) return k; }
     for (k in ALIASES) { if (s.indexOf(k) !== -1) return k; }
+    return 'other';
+  }
+  function catOf(n) {
+    var t = n && n.type;
+    for (var i = 0; i < CATS.length; i++) {
+      var c = CATS[i];
+      if (c.types && c.types.indexOf(t) !== -1) return c.id;
+    }
     return 'other';
   }
 
@@ -12938,7 +12968,6 @@ body.sx-focus-on{overflow:hidden}
     if (!row || typeof row !== 'object') return null;
     var id = String(pick(row, ['id', 'notification_id', 'uuid', 'key', 'code']) || '');
     if (!id) return null;
-    /* لو الجدول فيه عمود مستخدم، منعرضش إشعار حد تاني (RLS بتعمل ده، وده احتياط) */
     var owner = String(pick(row, ['user_id', 'uid', 'recipient', 'recipient_id', 'to_user']) || '');
     /* إشعار مربوط بمستخدم تاني مايتعرضش؛ الإشعار العام (من غير user_id) بيتعرض للكل */
     if (owner && owner !== uid) return null;
@@ -12952,8 +12981,47 @@ body.sx-focus-on{overflow:hidden}
       body: String(pick(row, ['body', 'message', 'text', 'desc', 'description', 'content', 'detail']) || ''),
       url: String(pick(row, ['url', 'link', 'href', 'path', 'target']) || ''),
       ts: ts,
+      src: 'admin',
       local: false
     };
+  }
+
+  /* ---------- تطبيع سطر الفيد ---------- */
+  function normFeed(e) {
+    if (!e || typeof e !== 'object') return null;
+    var id = String(e.id || e.v || e.version || '').trim();
+    if (!id) return null;
+    var ts = Date.parse(e.date || e.ts || e.at || '') || 0;
+    var kind = String(e.kind || e.type || '').toLowerCase();
+    var type;
+    if (kind === 'content' || kind === 'course' || kind === 'stage' || kind === 'field') type = 'content';
+    else if (kind === 'news' || kind === 'opportunity') type = 'news';
+    else if (kind === 'cert' || kind === 'certificate') type = 'cert';
+    else if (kind === 'update' || kind === 'feature' || kind === 'tool' || kind === 'fix') type = 'update';
+    else type = typeOf(kind);
+    return {
+      id: 'feed:' + id,
+      type: type,
+      title: String(e.title || e.name || 'تحديث جديد'),
+      body: String(e.body || e.desc || e.text || ''),
+      url: String(e.url || e.link || ''),
+      ts: ts,
+      src: 'feed',
+      local: false
+    };
+  }
+  function feedFetch() {
+    if (!navigator.onLine) return Promise.reject(new Error('offline'));
+    return fetch(FEED_URL, { cache: 'no-store', credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) { var e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+      return r.json();
+    }).then(function (data) {
+      var raw = Array.isArray(data) ? data : (data && Array.isArray(data.updates) ? data.updates : []);
+      var out = [];
+      raw.forEach(function (e) { var n = normFeed(e); if (n) out.push(n); });
+      out.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+      return out.slice(0, 40);
+    });
   }
 
   /* ---------- إشعارات محلية من حالة المستخدم ---------- */
@@ -12985,6 +13053,7 @@ body.sx-focus-on{overflow:hidden}
       body: stepsTxt + ' في مسار ' + (f ? f.name : plan.fieldId) + (mins ? ' · حوالي ' + mins + ' دقيقة' : ''),
       url: '#/plan',
       ts: Date.now(),
+      src: 'local',
       local: true
     };
   }
@@ -13014,6 +13083,7 @@ body.sx-focus-on{overflow:hidden}
           body: '«' + (ph.title || 'مرحلة') + '» في مسار ' + f.name + (steps.length ? ' · ' + done + '/' + steps.length + ' خطوة' : ''),
           url: '#/f/' + fid + '/roadmap',
           ts: rec.started_at,
+          src: 'local',
           local: true,
           days: days
         });
@@ -13029,9 +13099,17 @@ body.sx-focus-on{overflow:hidden}
     return list;
   }
   function allItems() {
-    var list = (store.cache || []).concat(localItems());
+    var list = (store.cache || []).concat(store.feed || []).concat(localItems());
     list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
     return list.slice(0, LIMIT);
+  }
+  function filtered(list) {
+    if (cat === 'all') return list;
+    return list.filter(function (n) { return catOf(n) === cat; });
+  }
+  function countIn(list, id) {
+    if (id === 'all') return list.length;
+    return list.filter(function (n) { return catOf(n) === id; }).length;
   }
   function unread(list) {
     return (list || allItems()).filter(function (n) { return n && n.id && !store.seen[n.id]; }).length;
@@ -13070,8 +13148,10 @@ body.sx-focus-on{overflow:hidden}
     if (busy) return Promise.resolve();
     var now = Date.now();
     if (!force && now - store.fetched < REFRESH_MS) { paint(); return Promise.resolve(); }
-    busy = true; lastError = 0; paint();
-    return sbFetch().then(function (rows) {
+    busy = true; lastError = 0; feedError = 0; paint();
+
+    /* الأدمن */
+    var adminP = sbFetch().then(function (rows) {
       var me = uid();
       var list = [];
       rows.forEach(function (row) { var n = normRow(row, me); if (n) list.push(n); });
@@ -13079,13 +13159,23 @@ body.sx-focus-on{overflow:hidden}
       store.cache = list.slice(0, LIMIT);
       store.fetched = Date.now();
       store.mode = 'server';
-      writeJSON(K_NOTIF, store);
-      busy = false;
-      paint();
     }).catch(function (e) {
-      busy = false;
       lastError = (e && e.status) || 0;
       store.mode = 'local';
+    });
+
+    /* فيد «جديد في فولتهب» */
+    var feedP = feedFetch().then(function (list) {
+      store.feed = list;
+      store.feedAt = Date.now();
+      store.feedMode = 'server';
+    }).catch(function (e) {
+      feedError = (e && e.status) || -1;
+      store.feedMode = 'local';
+    });
+
+    return Promise.all([adminP, feedP]).then(function () {
+      busy = false;
       writeJSON(K_NOTIF, store);   /* بنفتكر آخر وضع عشان البانل يفضل ثابت بعد الريفريش */
       paint();
     });
@@ -13101,7 +13191,12 @@ body.sx-focus-on{overflow:hidden}
     pause: '<circle cx="12" cy="12" r="8.2"/><path d="M10.2 9.4v5.2M13.8 9.4v5.2"/>',
     mail: '<rect x="3.6" y="5.8" width="16.8" height="12.4" rx="3"/><path d="M4.2 7.4 12 13l7.8-5.6"/>',
     check: '<path d="M5 12.6l4.4 4.2L19 6.6"/>',
-    x: '<path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/>'
+    x: '<path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/>',
+    star: '<path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.8l5.9-.8z"/>',
+    flame: '<path d="M12 3.6c3.2 3.1 5.4 5.6 5.4 8.6a5.4 5.4 0 1 1-10.8 0c0-1.6.7-2.9 1.9-4.2.4 1 1 1.7 1.8 2 .1-2.2.6-4.3 1.7-6.4z"/>',
+    medal: '<circle cx="12" cy="9.6" r="4.4"/><path d="M8.8 13.4 7.4 20.4l4.6-2.1 4.6 2.1-1.4-7"/>',
+    bolt: '<path d="M13 2.8 5.6 13.2h5L10.4 21l7.4-10.4h-5z"/>',
+    arrow: '<path d="M19 12H6.4M11.6 6.4 6 12l5.6 5.6"/>'
   };
   function svg(name, cls) {
     return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
@@ -13129,9 +13224,25 @@ body.sx-focus-on{overflow:hidden}
     var d = new Date(ts);
     return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() + ' · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
+  function bucketOf(ts) {
+    if (!ts) return 'older';
+    var today = dayStart(Date.now());
+    var d = dayStart(ts);
+    if (d >= today) return 'today';
+    if (d >= today - 86400000) return 'yesterday';
+    if (d >= today - 6 * 86400000) return 'week';
+    return 'older';
+  }
+  var BUCKETS = [
+    { id: 'today', label: 'النهاردة' },
+    { id: 'yesterday', label: 'امبارح' },
+    { id: 'week', label: 'آخر ٧ أيام' },
+    { id: 'older', label: 'أقدم' }
+  ];
 
   /* ---------- الـDOM ---------- */
-  var bell = null, panel = null, listEl = null, subEl = null, footEl = null, allBtn = null;
+  var bell = null, panel = null, listEl = null, subEl = null, footEl = null, allBtn = null,
+      tabsEl = null, chipsEl = null;
 
   function css() {
     if (document.getElementById('vh-notif-css')) return;
@@ -13152,7 +13263,7 @@ body.sx-focus-on{overflow:hidden}
       '.vhx-bell.has-unread::after{content:"";position:absolute;inset:-2px;border-radius:14px;',
       'border:1px solid rgba(244,63,94,.45);animation:vhnPing 2.6s ease-out infinite;pointer-events:none}',
       '@keyframes vhnPing{0%{opacity:.85;transform:scale(.92)}70%{opacity:0;transform:scale(1.16)}100%{opacity:0}}',
-      '.vhn-panel{position:fixed;z-index:140;width:min(384px,calc(100vw - 20px));max-height:min(70vh,540px);',
+      '.vhn-panel{position:fixed;z-index:140;width:min(430px,calc(100vw - 20px));max-height:min(80vh,660px);',
       'display:flex;flex-direction:column;overflow:hidden;border-radius:20px;border:1px solid rgba(255,255,255,.14);',
       'background:linear-gradient(180deg,rgba(24,17,56,.97),rgba(11,8,30,.99));color:var(--text,#f2f0ff);',
       'box-shadow:0 44px 90px -34px rgba(0,0,0,.96),inset 0 1px 0 rgba(255,255,255,.12);',
@@ -13162,7 +13273,7 @@ body.sx-focus-on{overflow:hidden}
       '@keyframes vhnIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}',
       '.vhn-panel[hidden]{display:none}',
       '.vhn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;',
-      'padding:14px 16px 12px;border-bottom:1px solid rgba(255,255,255,.09)}',
+      'padding:14px 16px 10px}',
       '.vhn-head b{font-size:15px;font-weight:800;color:#fff;display:block;line-height:1.3}',
       '.vhn-sub{display:block;font-size:11px;color:#a49ccb;margin-top:3px;font-weight:600}',
       '.vhn-all{flex:0 0 auto;height:30px;padding:0 11px;border-radius:999px;cursor:pointer;',
@@ -13176,11 +13287,39 @@ body.sx-focus-on{overflow:hidden}
       'border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#cfcae8;padding:0}',
       '.vhn-x:hover{background:rgba(255,255,255,.1);color:#fff}',
       '.vhn-x svg{width:13px;height:13px}',
-      '.vhn-list{overflow-y:auto;overscroll-behavior:contain;padding:6px;display:flex;flex-direction:column;gap:2px;',
+      /* التابات */
+      '.vhn-tabs{display:flex;gap:6px;padding:0 14px 10px}',
+      '.vhn-tab{flex:1 1 0;min-width:0;height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;',
+      'border-radius:11px;cursor:pointer;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);',
+      'color:#bdb6de;font-family:inherit;font-size:12px;font-weight:800;transition:background .15s,color .15s,border-color .15s}',
+      '.vhn-tab:hover{background:rgba(255,255,255,.08);color:#fff}',
+      '.vhn-tab.is-on{background:linear-gradient(145deg,rgba(124,58,237,.55),rgba(0,212,232,.18));',
+      'border-color:rgba(167,139,250,.55);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}',
+      '.vhn-tab b{font-family:var(--font-mono,"JetBrains Mono",monospace);font-size:10.5px;font-weight:800;',
+      'padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;line-height:1.5}',
+      '.vhn-tab.is-on b{background:rgba(0,0,0,.28)}',
+      /* شرائح التصنيف */
+      '.vhn-chips{display:flex;gap:6px;padding:0 14px 10px;overflow-x:auto;scrollbar-width:none;',
+      'border-bottom:1px solid rgba(255,255,255,.08)}',
+      '.vhn-chips::-webkit-scrollbar{display:none}',
+      '.vhn-chips[hidden]{display:none}',
+      '.vhn-chip{flex:0 0 auto;height:28px;padding:0 10px;border-radius:999px;cursor:pointer;white-space:nowrap;',
+      'border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#bdb6de;',
+      'font-family:inherit;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px}',
+      '.vhn-chip:hover{background:rgba(255,255,255,.09);color:#fff}',
+      '.vhn-chip.is-on{background:rgba(0,212,232,.16);border-color:rgba(0,212,232,.45);color:#9ff2ff}',
+      '.vhn-chip b{font-family:var(--font-mono,"JetBrains Mono",monospace);font-size:10px;font-weight:800;',
+      'padding:0 5px;border-radius:99px;background:rgba(255,255,255,.10);color:inherit;line-height:15px}',
+      '.vhn-chip.is-on b{background:rgba(0,212,232,.22)}',
+      '.vhn-chip[data-empty="1"]{opacity:.42}',
+      /* القايمة */
+      '.vhn-list{overflow-y:auto;overscroll-behavior:contain;padding:8px 8px 10px;display:flex;flex-direction:column;gap:2px;',
       'scrollbar-width:thin;scrollbar-color:rgba(167,139,250,.45) transparent}',
       '.vhn-list::-webkit-scrollbar{width:6px}',
       '.vhn-list::-webkit-scrollbar-thumb{background:rgba(167,139,250,.42);border-radius:99px}',
       '.vhn-list::-webkit-scrollbar-track{background:transparent}',
+      '.vhn-day{display:flex;align-items:center;gap:8px;padding:10px 8px 4px;font-size:10.5px;font-weight:800;color:#8b84b8}',
+      '.vhn-day::after{content:"";flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.10),transparent)}',
       '.vhn-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;width:100%;',
       'text-align:start;padding:10px 10px 11px;border-radius:14px;border:1px solid transparent;background:none;',
       'color:inherit;font-family:inherit;cursor:pointer}',
@@ -13196,13 +13335,22 @@ body.sx-focus-on{overflow:hidden}
       '.vhn-t-green{color:#7ff0b0;border-color:rgba(74,222,128,.34);background:rgba(74,222,128,.12)}',
       '.vhn-t-rose{color:#ff9db1;border-color:rgba(244,63,94,.34);background:rgba(244,63,94,.12)}',
       '.vhn-tx{min-width:0;display:block}',
-      '.vhn-tx b{display:block;font-size:12.8px;font-weight:800;color:#fff;line-height:1.5;',
-      'white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.vhn-tx b{display:flex;align-items:flex-start;gap:6px;font-size:12.8px;font-weight:800;color:#fff;line-height:1.5}',
+      '.vhn-tx b>span{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}',
+      '.vhn-new{flex:0 0 auto;margin-top:2px;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:99px;',
+      'background:linear-gradient(145deg,#00d4e8,#7c3aed);color:#04121a;letter-spacing:.2px}',
       '.vhn-tx i{display:block;font-style:normal;font-size:11.6px;color:#b9b2dc;line-height:1.6;margin-top:2px;',
       'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
-      '.vhn-tx em{display:block;font-style:normal;font-size:10.5px;color:#8b84b8;margin-top:5px;font-weight:700}',
+      '.vhn-tx em{display:flex;align-items:center;gap:6px;font-style:normal;font-size:10.5px;color:#8b84b8;margin-top:5px;font-weight:700}',
+      '.vhn-tx em .vhn-cat{color:#a79ff0}',
       '.vhn-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;background:transparent;flex:0 0 auto}',
       '.vhn-item.is-unread .vhn-dot{background:#00d4e8;box-shadow:0 0 10px rgba(0,212,232,.9)}',
+      '.vhn-go{display:inline-flex;align-items:center;gap:3px;align-self:center;flex:0 0 auto;',
+      'font-size:10.5px;font-weight:800;color:#7ff0ff;padding:4px 8px;border-radius:999px;',
+      'border:1px solid rgba(0,212,232,.28);background:rgba(0,212,232,.08)}',
+      '.vhn-go svg{width:12px;height:12px}',
+      '.vhn-item:hover .vhn-go{background:rgba(0,212,232,.2);color:#fff;border-color:rgba(0,212,232,.5)}',
+      '.vhn-item.no-go .vhn-go{display:none}',
       '.vhn-empty{padding:34px 22px 30px;text-align:center}',
       '.vhn-empty-ico{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;margin:0 auto 12px;',
       'color:#c9b8ff;border:1px solid rgba(167,139,250,.32);background:rgba(124,58,237,.16)}',
@@ -13216,9 +13364,46 @@ body.sx-focus-on{overflow:hidden}
       '.vhn-skel{height:56px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));',
       'background-size:200% 100%;animation:vhnShine 1.1s linear infinite;margin:4px}',
       '@keyframes vhnShine{from{background-position:200% 0}to{background-position:-200% 0}}',
+      /* مركز الشارات */
+      '.vhn-bsum{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;',
+      'margin:4px 6px 10px;padding:12px;border-radius:16px;border:1px solid rgba(167,139,250,.24);',
+      'background:linear-gradient(145deg,rgba(124,58,237,.20),rgba(0,212,232,.07))}',
+      '.vhn-bsum-l{text-align:center;flex:0 0 auto}',
+      '.vhn-bsum-l span{display:block;font-size:9px;font-weight:800;color:#a49ccb;letter-spacing:.6px}',
+      '.vhn-bsum-l b{display:block;font-family:var(--font-mono,"JetBrains Mono",monospace);font-size:18px;color:#fff;line-height:1.3}',
+      '.vhn-bsum-x b{display:block;font-size:11.5px;color:#fff;font-weight:800}',
+      '.vhn-bsum-x i{display:block;font-style:normal;font-size:10px;color:#a49ccb;margin-top:1px;direction:ltr;text-align:start}',
+      '.vhn-prog{height:6px;border-radius:99px;background:rgba(255,255,255,.10);margin-top:6px;overflow:hidden}',
+      '.vhn-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#00d4e8,#a78bfa)}',
+      '.vhn-bsec{display:flex;align-items:center;gap:8px;padding:10px 8px 6px;font-size:11.5px;font-weight:800;color:#fff}',
+      '.vhn-bsec span{font-family:var(--font-mono,"JetBrains Mono",monospace);font-size:10px;font-weight:800;',
+      'padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.10);color:#bdb6de}',
+      '.vhn-bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 6px}',
+      '.vhn-bcard{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;text-align:start;',
+      'padding:10px;border-radius:14px;cursor:pointer;font-family:inherit;',
+      'border:1px solid rgba(167,139,250,.26);background:rgba(124,58,237,.14);color:inherit}',
+      '.vhn-bcard:hover{background:rgba(124,58,237,.24);border-color:rgba(167,139,250,.5)}',
+      '.vhn-bic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;',
+      'border:1px solid rgba(0,212,232,.34);background:rgba(0,212,232,.12);color:#7ff0ff}',
+      '.vhn-bic svg{width:15px;height:15px}',
+      '.vhn-bcard b{display:block;font-size:11.8px;color:#fff;font-weight:800;line-height:1.4}',
+      '.vhn-bcard i{display:block;font-style:normal;font-size:10px;color:#a49ccb;margin-top:1px;',
+      'white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.vhn-goal{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;',
+      'margin:0 6px 8px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.10);',
+      'background:rgba(255,255,255,.04);cursor:pointer;font-family:inherit;color:inherit;text-align:start;width:calc(100% - 12px)}',
+      '.vhn-goal:hover{background:rgba(255,255,255,.08)}',
+      '.vhn-goal b{font-size:11.8px;color:#fff;font-weight:800}',
+      '.vhn-goal i{font-style:normal;font-size:10px;color:#a49ccb;justify-self:end;direction:ltr}',
+      '.vhn-goal .vhn-prog{grid-column:1 / -1;margin-top:2px}',
+      '.vhn-bempty{margin:0 6px;padding:16px 14px;border-radius:14px;border:1px dashed rgba(255,255,255,.16);',
+      'font-size:11.5px;line-height:1.8;color:#a49ccb;text-align:center}',
+      '.vhn-bnote{margin:10px 8px 4px;font-size:10.5px;line-height:1.7;color:#8b84b8}',
+      '@media (min-width:641px){.vhn-chips{flex-wrap:wrap;overflow:visible}}',
       '@media (max-width:640px){.vhx-bell{width:34px;height:34px;border-radius:11px}.vhx-bell svg{width:17px;height:17px}',
-      '.vhn-panel{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-height:74vh;',
-      'border-radius:22px;transform-origin:bottom center}.vhn-x{display:inline-flex}}',
+      '.vhn-panel{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-height:80vh;',
+      'border-radius:22px;transform-origin:bottom center}.vhn-x{display:inline-flex}',
+      '.vhn-go span{display:none}.vhn-bgrid{grid-template-columns:1fr 1fr}}',
       '.vhn-push{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px 12px;border-top:1px solid rgba(255,255,255,.07);background:rgba(124,58,237,.1)}',
       '.vhn-push[hidden]{display:none}',
       '.vhn-push-tx{font-size:11.2px;line-height:1.6;color:#cfc9ec;font-weight:600}',
@@ -13251,38 +13436,169 @@ body.sx-focus-on{overflow:hidden}
   function itemHTML(n) {
     var t = TYPES[n.type] || TYPES.other;
     var seen = !!store.seen[n.id];
-    return '<button class="vhn-item' + (seen ? '' : ' is-unread') + '" type="button" data-id="' + esc(n.id) + '"' +
+    var ico = t.icon || 'layers';
+    return '<button class="vhn-item' + (seen ? '' : ' is-unread') + (n.url ? '' : ' no-go') + '" type="button" data-id="' + esc(n.id) + '"' +
       (n.url ? ' data-url="' + esc(n.url) + '"' : '') + ' title="' + esc(fullTime(n.ts)) + '">' +
-      '<span class="vhn-ico vhn-t-' + t.tone + '">' + svg(n.type === 'admin' ? 'mail' : n.type === 'cert' ? 'award' : n.type === 'plan' ? 'cal' : n.type === 'news' ? 'spark' : n.type === 'stalled' ? 'pause' : 'layers') + '</span>' +
-      '<span class="vhn-tx"><b>' + esc(n.title) + '</b>' +
+      '<span class="vhn-ico vhn-t-' + t.tone + '">' + svg(ico) + '</span>' +
+      '<span class="vhn-tx"><b>' + (seen ? '' : '<em class="vhn-new">جديد</em>') +
+        '<span>' + esc(n.title) + '</span></b>' +
       (n.body ? '<i>' + esc(n.body) + '</i>' : '') +
-      '<em>' + esc(t.label) + (n.ts ? ' · ' + esc(relTime(n.ts)) : '') + '</em></span>' +
-      '<span class="vhn-dot" aria-hidden="true"></span>' +
+      '<em><span class="vhn-cat">' + esc(t.label) + '</span>' +
+        (n.ts ? '<span>·</span><span>' + esc(relTime(n.ts)) + '</span>' : '') +
+        '</em></span>' +
+      '<span class="vhn-go"><span>' + (n.type === 'plan' ? 'كمّل' : n.type === 'stalled' ? 'رجّعها' : 'افتح') + '</span>' + svg('arrow') + '</span>' +
       '</button>';
   }
 
-  function emptyHTML() {
-    return '<div class="vhn-empty"><span class="vhn-empty-ico">' + svg('bell') + '</span>' +
-      '<b>مفيش إشعارات لسه</b>' +
-      '<p>لما يبقى فيه جديد في مجال متابعك، أو خطة النهاردة، أو شهادة اتوافقت — هتلاقيه هنا.</p></div>';
+  function listHTML(list) {
+    if (!list.length) {
+      if (cat !== 'all') {
+        return '<div class="vhn-empty"><span class="vhn-empty-ico">' + svg('layers') + '</span>' +
+          '<b>مفيش حاجة في التصنيف ده</b>' +
+          '<p>جرّب «الكل» — ممكن الجديد يكون في تصنيف تاني.</p></div>';
+      }
+      return '<div class="vhn-empty"><span class="vhn-empty-ico">' + svg('bell') + '</span>' +
+        '<b>مفيش إشعارات لسه</b>' +
+        '<p>لما ينزل جديد في فولتهب، أو يبقى فيه خطة النهاردة، أو شهادة اتوافقت — هتلاقيه هنا.</p></div>';
+    }
+    var out = '', last = '';
+    for (var i = 0; i < list.length; i++) {
+      var b = bucketOf(list[i].ts);
+      if (b !== last) {
+        for (var j = 0; j < BUCKETS.length; j++) {
+          if (BUCKETS[j].id === b) { out += '<div class="vhn-day">' + BUCKETS[j].label + '</div>'; break; }
+        }
+        last = b;
+      }
+      out += itemHTML(list[i]);
+    }
+    return out;
   }
 
+  /* ---------- مركز الشارات ---------- */
+  function badgeIcon(name) {
+    var map = { flame: 'flame', medal: 'medal', star: 'star', bolt: 'bolt', award: 'award', spark: 'spark' };
+    return map[name] || 'star';
+  }
+  function progHTML(pct) {
+    var p = Math.max(0, Math.min(100, Math.round(+pct || 0)));
+    return '<span class="vhn-prog"><i style="width:' + p + '%"></i></span>';
+  }
+  function identityStats() {
+    try {
+      var I = window.VHIdentity;
+      return (I && typeof I.stats === 'function') ? I.stats() : null;
+    } catch (e) { return null; }
+  }
+  function nextGoals(s) {
+    var out = [];
+    var road = '#/';
+    if (s.streak < 7) out.push({ t: 'ستريك ٧ أيام', d: 'شارة الستريك الصغيرة', p: s.streak, n: 7, href: '#/plan' });
+    else if (s.streak < 30) out.push({ t: 'ستريك ٣٠ يوم', d: 'شارة الستريك الكبيرة', p: s.streak, n: 30, href: '#/plan' });
+    if (s.steps < 100) out.push({ t: '١٠٠ خطوة مخلّصة', d: 'أول شارة خطوات', p: s.steps, n: 100, href: road });
+    else if (s.steps < 500) out.push({ t: '٥٠٠ خطوة مخلّصة', d: 'شارة الخطوات الكبيرة', p: s.steps, n: 500, href: road });
+    var earned = s.badges || [];
+    var hasExam = earned.some(function (b) { return b && (b.id === 'exams' || String(b.id).indexOf('fieldexam:') === 0); });
+    if (!hasExam) out.push({ t: 'أول امتحان مرحلة', d: 'بعد ما تخلّص خطوات المرحلة', p: 0, n: 0, href: road });
+    return out.slice(0, 3);
+  }
+  function badgesHTML() {
+    var s = identityStats();
+    if (!s) {
+      return '<div class="vhn-empty"><span class="vhn-empty-ico">' + svg('award') + '</span>' +
+        '<b>الشارات هتظهر هنا</b>' +
+        '<p>مركز الشارات بيقرا تقدمك من المسارات والامتحانات والتحديات.</p></div>';
+    }
+    var earned = Array.isArray(s.badges) ? s.badges : [];
+    var html = '';
+    html += '<div class="vhn-bsum">' +
+      '<div class="vhn-bsum-l"><span>LEVEL</span><b>' + esc(s.level) + '</b></div>' +
+      '<div class="vhn-bsum-x"><b>' + esc(s.xp) + ' XP · ' + esc(s.rankAr || '') + '</b>' +
+        '<i>' + esc(s.xpInto) + ' / ' + esc(s.xpNeed) + ' للمستوى اللي بعده</i>' + progHTML(s.xpPct) + '</div>' +
+      '<div class="vhn-bsum-l"><span>ستريك</span><b>' + esc(s.streak) + '</b></div>' +
+      '</div>';
+
+    html += '<div class="vhn-bsec">شاراتك <span>' + earned.length + '</span></div>';
+    if (!earned.length) {
+      html += '<div class="vhn-bempty">لسه مفيش شارات. أول واحدة قريبة — شوف «على الطريق» تحت.</div>';
+    } else {
+      html += '<div class="vhn-bgrid">' + earned.map(function (b) {
+        return '<button class="vhn-bcard" type="button" data-href="' + esc(b.href || '#/challenges') + '">' +
+          '<span class="vhn-bic">' + svg(badgeIcon(b.icon)) + '</span>' +
+          '<span><b>' + esc(b.ar) + '</b><i>' + esc(b.sub || '') + '</i></span></button>';
+      }).join('') + '</div>';
+    }
+
+    var next = nextGoals(s);
+    html += '<div class="vhn-bsec">على الطريق <span>' + next.length + '</span></div>';
+    html += next.map(function (g) {
+      var pct = g.n ? (g.p / g.n) * 100 : 0;
+      return '<button class="vhn-goal" type="button" data-href="' + esc(g.href) + '">' +
+        '<b>' + esc(g.t) + '</b>' +
+        '<i>' + (g.n ? (g.p + ' / ' + g.n) : 'لسه ما بدأتش') + '</i>' +
+        progHTML(pct) + '</button>';
+    }).join('');
+
+    html += '<div class="vhn-bnote">الشارات بتتحسب من تقدمك الحقيقي — مش بتتاخد بضغطة. اضغط على أي شارة تروح لصفحتها.</div>';
+    return html;
+  }
+
+  /* ---------- رسم البانل ---------- */
   function paintPanel(list) {
     if (!panel) return;
     var n = unread(list);
-    if (subEl) subEl.textContent = n > 0 ? (n + ' غير مقروءة من ' + list.length) : (list.length ? 'كله مقروء' : '');
+    var feedTab = panel.querySelector('[data-tab="feed"]');
+    var badgeTab = panel.querySelector('[data-tab="badges"]');
+    var s = identityStats();
+    if (feedTab) {
+      feedTab.classList.toggle('is-on', tab === 'feed');
+      feedTab.setAttribute('aria-selected', tab === 'feed' ? 'true' : 'false');
+      var fb = feedTab.querySelector('b');
+      if (fb) { fb.textContent = n > 99 ? '99+' : String(n); fb.hidden = n === 0; }
+    }
+    if (badgeTab) {
+      badgeTab.classList.toggle('is-on', tab === 'badges');
+      badgeTab.setAttribute('aria-selected', tab === 'badges' ? 'true' : 'false');
+      var bb = badgeTab.querySelector('b');
+      if (bb) { bb.textContent = String(s && s.badges ? s.badges.length : 0); }
+    }
+    if (subEl) {
+      subEl.textContent = tab === 'badges'
+        ? (s ? (s.badges.length + ' شارة · المستوى ' + s.level) : '')
+        : (n > 0 ? (n + ' غير مقروءة من ' + list.length) : (list.length ? 'كله مقروء' : ''));
+    }
     if (allBtn) {
+      var showAll = tab === 'feed';
+      allBtn.style.display = showAll && list.length ? '' : 'none';
       allBtn.disabled = n === 0;
-      allBtn.style.display = list.length ? '' : 'none';
+    }
+    if (chipsEl) {
+      chipsEl.hidden = tab !== 'feed';
+      if (tab === 'feed') {
+        chipsEl.innerHTML = CATS.map(function (c) {
+          var k = countIn(list, c.id);
+          return '<button class="vhn-chip' + (cat === c.id ? ' is-on' : '') + '" type="button" data-cat="' + c.id + '"' +
+            (k || c.id === 'all' ? '' : ' data-empty="1"') + '>' + esc(c.label) + '<b>' + k + '</b></button>';
+        }).join('');
+      }
     }
     if (listEl) {
-      if (busy && !list.length) listEl.innerHTML = '<div class="vhn-skel"></div><div class="vhn-skel"></div><div class="vhn-skel"></div>';
-      else listEl.innerHTML = list.length ? list.map(itemHTML).join('') : emptyHTML();
+      if (tab === 'badges') {
+        listEl.innerHTML = badgesHTML();
+      } else if (busy && !list.length) {
+        listEl.innerHTML = '<div class="vhn-skel"></div><div class="vhn-skel"></div><div class="vhn-skel"></div>';
+      } else {
+        listEl.innerHTML = listHTML(filtered(list));
+      }
     }
     if (footEl) {
       var txt, cls;
       if (busy) { txt = 'بيحدّث…'; cls = 'vhn-off'; }
-      else if (store.mode === 'server') { txt = 'متزامن مع حسابك' + (store.fetched ? ' · آخر تحديث ' + relTime(store.fetched) : ''); cls = 'vhn-live'; }
+      else if (store.mode === 'server' || store.feedMode === 'server') {
+        txt = 'متزامن' + (store.feedAt ? ' · آخر تحديث ' + relTime(store.feedAt) : '') +
+          (feedError === 404 ? ' · الفيد مش موجود على السيرفر' : '');
+        cls = (store.mode === 'server' && store.feedMode === 'server') ? 'vhn-live' : 'vhn-off';
+      }
       else if (!session()) { txt = 'قايمة محلية · سجّل دخول عشان إشعاراتك تتزامن'; cls = 'vhn-off'; }
       else if (!navigator.onLine) { txt = 'مفيش نت · بتشوف آخر إشعارات محفوظة على جهازك'; cls = 'vhn-off'; }
       else if (lastError === 404) { txt = 'قايمة محلية · جدول الإشعارات لسه مش متظبط'; cls = 'vhn-off'; }
@@ -13355,7 +13671,7 @@ body.sx-focus-on{overflow:hidden}
     var r = bell.getBoundingClientRect();
     var vw = window.innerWidth;
     if (vw <= 640) { panel.style.top = 'auto'; panel.style.left = '8px'; panel.style.right = '8px'; return; }
-    var w = panel.offsetWidth || 384;
+    var w = panel.offsetWidth || 430;
     /* البانل بيطلع من ناحية الجرس (طرفه الأيمن عند طرف الجرس الأيمن)،
        ولو مفيش مساحة على اليمين بيمتد لبرّه من ناحية الشمال. */
     var left = Math.round(r.right - w);
@@ -13412,13 +13728,18 @@ body.sx-focus-on{overflow:hidden}
     panel.className = 'vhn-panel';
     panel.id = 'vhnPanel';
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', 'الإشعارات');
+    panel.setAttribute('aria-label', 'مركز الإشعارات');
     panel.setAttribute('tabindex', '-1');
     panel.hidden = true;
     panel.innerHTML =
-      '<div class="vhn-head"><div class="vhn-head-t"><b>الإشعارات</b><span class="vhn-sub"></span></div>' +
+      '<div class="vhn-head"><div class="vhn-head-t"><b>مركز الإشعارات</b><span class="vhn-sub"></span></div>' +
       '<div class="vhn-head-btns"><button class="vhn-all" type="button">' + svg('check') + '<span>علّم الكل مقروء</span></button>' +
-      '<button class="vhn-x" type="button" aria-label="إغلاق الإشعارات">' + svg('x') + '</button></div></div>' +
+      '<button class="vhn-x" type="button" aria-label="إغلاق">' + svg('x') + '</button></div></div>' +
+      '<div class="vhn-tabs" role="tablist">' +
+        '<button class="vhn-tab is-on" type="button" role="tab" data-tab="feed" aria-selected="true">الإشعارات <b hidden>0</b></button>' +
+        '<button class="vhn-tab" type="button" role="tab" data-tab="badges" aria-selected="false">الشارات <b>0</b></button>' +
+      '</div>' +
+      '<div class="vhn-chips"></div>' +
       '<div class="vhn-list"></div><div class="vhn-push" hidden></div><div class="vhn-foot"></div>';
     document.body.appendChild(panel);
     listEl = panel.querySelector('.vhn-list');
@@ -13426,12 +13747,42 @@ body.sx-focus-on{overflow:hidden}
     footEl = panel.querySelector('.vhn-foot');
     allBtn = panel.querySelector('.vhn-all');
     pushEl = panel.querySelector('.vhn-push');
+    tabsEl = panel.querySelector('.vhn-tabs');
+    chipsEl = panel.querySelector('.vhn-chips');
     if (pushEl) pushEl.addEventListener('click', pushClick);
 
     allBtn.addEventListener('click', function (e) { e.stopPropagation(); markAll(); });
     var xBtn = panel.querySelector('.vhn-x');
     if (xBtn) xBtn.addEventListener('click', function (e) { e.stopPropagation(); closePanel(); });
+
+    tabsEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-tab]') : null;
+      if (!b) return;
+      var t = b.getAttribute('data-tab');
+      if (t === tab) return;
+      tab = t;
+      if (listEl) listEl.scrollTop = 0;
+      paintPanel(allItems());
+    });
+
+    chipsEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-cat]') : null;
+      if (!b) return;
+      var c = b.getAttribute('data-cat');
+      if (c === cat) return;
+      cat = c;
+      if (listEl) listEl.scrollTop = 0;
+      paintPanel(allItems());
+    });
+
     listEl.addEventListener('click', function (e) {
+      /* الشارات: كل واحدة بتروح لصفحتها */
+      var card = e.target.closest ? e.target.closest('[data-href]') : null;
+      if (card) {
+        closePanel();
+        follow(card.getAttribute('data-href'));
+        return;
+      }
       var it = e.target.closest ? e.target.closest('.vhn-item') : null;
       if (!it) return;
       var id = it.getAttribute('data-id');
@@ -13493,6 +13844,9 @@ body.sx-focus-on{overflow:hidden}
     close: closePanel,
     refresh: function () { return refresh(true); },
     count: function () { return unread(allItems()); },
-    items: allItems
+    items: allItems,
+    feed: function () { return (store.feed || []).slice(); },
+    tab: function (t) { if (t === 'feed' || t === 'badges') { tab = t; paintPanel(allItems()); } return tab; },
+    filter: function (c) { if (c) { cat = c; paintPanel(allItems()); } return cat; }
   };
 })();
