@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-27.35';
+const VERSION = '2026-12-27.36';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -15,6 +15,7 @@ const SHELL = [
   './pages/anatomy.html',
   './js/anatomy.js',
   './css/anatomy.css',
+  './js/field-icons.js',
   './js/app.js',
   './js/game-save.js',
   './data/ref.js',

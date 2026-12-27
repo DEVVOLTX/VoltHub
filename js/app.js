@@ -649,8 +649,8 @@
       const p = fieldProgress(f);
       const chg = follows[id].chg;
       return '<div class="fav-wrap">' +
-        '<a class="field-card" href="#/f/' + f.id + '/roadmap">' +
-          '<div class="fc-top"><div class="fc-ico">' + svgIcon(f.icon) + '</div>' +
+        '<a class="field-card" href="#/f/' + f.id + '/roadmap" style="' + fieldVars(f) + '">' +
+          '<div class="fc-top"><div class="fc-ico">' + fieldIcon(f) + '</div>' +
             '<div><h3 class="fc-title">' + esc(f.name) + (chg ? '<span class="fv-new">جديد</span>' : '') + '</h3>' +
             '<div class="fc-en">' + esc(f.en || '') + '</div></div></div>' +
           '<p class="fv-chg' + (chg ? '' : ' dim') + '">' + esc(chg ? followChangeText(chg) : 'مفيش جديد من آخر مرة') + '</p>' +
@@ -680,8 +680,8 @@
       const f = fieldById(id);
       const p = fieldProgress(f);
       return '<div class="fav-wrap">' +
-        '<a class="field-card" href="#/f/' + f.id + '/roadmap">' +
-          '<div class="fc-top"><div class="fc-ico">' + svgIcon(f.icon) + '</div>' +
+        '<a class="field-card" href="#/f/' + f.id + '/roadmap" style="' + fieldVars(f) + '">' +
+          '<div class="fc-top"><div class="fc-ico">' + fieldIcon(f) + '</div>' +
             '<div><h3 class="fc-title">' + esc(f.name) + '</h3>' +
             '<div class="fc-en">' + esc(f.en || '') + '</div></div></div>' +
           '<p class="fc-desc">' + esc(f.tagline || '') + '</p>' +
@@ -1114,9 +1114,9 @@
     }).join('');
     const extra = tnames.length > 5 ? '<span class="vcar-tchip">+' + (tnames.length - 5) + '</span>' : '';
     const p = fieldProgress(f);
-    return '<article class="vcar-prev" id="vcarPrev" style="' + vcarVars(vcarColorOf(f)) + '">' +
+    return '<article class="vcar-prev" id="vcarPrev" style="' + vcarVars(vcarColorOf(f)) + fieldVars(f) + '">' +
       '<div class="vcar-ptop">' +
-        '<div class="vcar-pic">' + svgIcon(f.icon) + '</div>' +
+        '<div class="vcar-pic">' + fieldIcon(f) + '</div>' +
         '<div class="vcar-ptx"><h3>' + esc(f.name) + '</h3><div class="vcar-pen">' + esc(f.en || '') + '</div></div>' +
         (f.level ? '<span class="vcar-pbadge"><i></i>' + esc(f.level) + '</span>' : '') +
       '</div>' +
@@ -1138,8 +1138,8 @@
   }
 
   function vcarCardHTML(f, i) {
-    return '<button type="button" class="vcar-card" data-i="' + i + '" role="option" aria-selected="false" style="' + vcarVars(vcarColorOf(f)) + '">' +
-      '<span class="vcar-cic">' + svgIcon(f.icon) + '</span>' +
+    return '<button type="button" class="vcar-card" data-i="' + i + '" role="option" aria-selected="false" style="' + vcarVars(vcarColorOf(f)) + fieldVars(f) + '">' +
+      '<span class="vcar-cic">' + fieldIcon(f) + '</span>' +
       '<b class="vcar-cname">' + esc(f.name) + '</b>' +
       '<i class="vcar-cen">' + esc(f.en || '') + '</i>' +
       '<span class="vcar-cm"><em>' + (f.phases || []).length + ' مرحلة</em><em>' + vcarStepsN(f) + ' خطوة</em></span>' +
@@ -1170,7 +1170,7 @@
       '</div>' +
       '<div class="vcar-stage">' +
         vcarPrevHTML(list[idx]) +
-        '<div class="vcar-car" style="' + vcarVars(vcarColorOf(list[idx])) + '">' +
+        '<div class="vcar-car" style="' + vcarVars(vcarColorOf(list[idx])) + fieldVars(list[idx]) + '">' +
           '<div class="vcar-carhead"><b>' + list.length + ' مجال</b><span>اسحب بالماوس أو بإيدك، أو استخدم الأسهم</span></div>' +
           '<div class="vcar-railwrap">' +
             '<button type="button" class="vcar-arw vcar-arw-p" data-dir="-1" aria-label="المجال اللي قبله">' + VCAR_CHEV + '</button>' +
@@ -1215,7 +1215,7 @@
     const changed = i !== vcarIdx;
     vcarIdx = i;
     const car = document.querySelector('.vcar-car');
-    if (car) car.setAttribute('style', vcarVars(vcarColorOf(vcarList[i])));
+    if (car) car.setAttribute('style', vcarVars(vcarColorOf(vcarList[i])) + fieldVars(vcarList[i]));
     const pos = document.getElementById('vcarPos');
     if (pos) pos.textContent = String(i + 1);
     const prog = document.getElementById('vcarProg');
@@ -1389,8 +1389,9 @@
       '.vcar-prev{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:20px 22px 18px;border-radius:var(--radius);border:1px solid var(--line);background:radial-gradient(520px 300px at 88% -12%,rgba(0,212,232,.20),transparent 70%),linear-gradient(165deg,var(--panel-2),var(--panel));-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.09);animation:vcarIn .22s ease both}',
       '@keyframes vcarIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}',
       '.vcar-ptop{display:flex;align-items:center;gap:13px}',
-      '.vcar-pic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto;color:#04121a;background:linear-gradient(150deg,var(--vacc,var(--accent)),#4f8cff);box-shadow:0 16px 34px -16px var(--vacc,var(--accent)),inset 0 1px 0 rgba(255,255,255,.45)}',
-      '.vcar-pic svg{width:26px;height:26px}',
+      '.vcar-pic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto;background:linear-gradient(158deg,var(--fc28,rgba(0,212,232,.28)),var(--fc10,rgba(0,212,232,.10)) 48%,rgba(10,7,24,.62));border:1px solid var(--fc32,rgba(0,212,232,.32));box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -8px 14px -10px rgba(0,0,0,.7),0 16px 34px -18px var(--fc70,rgba(0,212,232,.5))}',
+      '.vcar-pic svg{width:30px;height:30px}',
+      '.vcar-pic svg:not(.vf),.vcar-cic svg:not(.vf),.iv-fi svg:not(.vf){fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
       '.vcar-ptx{min-width:0}',
       '.vcar-ptx h3{margin:0;font-size:clamp(20px,1.9vw,27px);font-weight:900;line-height:1.2;color:#fff}',
       '.vcar-pen{font-family:var(--font-dis);font-size:10.5px;letter-spacing:.2em;color:var(--muted-2);margin-top:5px;direction:ltr;text-align:start}',
@@ -1428,10 +1429,10 @@
       '.vcar-rail:focus-visible{box-shadow:inset 0 0 0 2px rgba(0,212,232,.45);border-radius:14px}',
       '.vcar-card{flex:0 0 auto;width:176px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:flex-start;padding:13px 13px 12px;border-radius:17px;text-align:start;cursor:pointer;font-family:inherit;color:inherit;background:linear-gradient(170deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.11);box-shadow:0 22px 44px -30px rgba(0,0,0,.95);transform:scale(.9);opacity:.55;transition:transform .24s ease,opacity .24s ease,border-color .24s ease,box-shadow .24s ease}',
       '.vcar-card.on{transform:scale(1.06);opacity:1;border-color:var(--vaccL,rgba(0,212,232,.6));background:radial-gradient(240px 150px at 80% -20%,var(--vaccBg,rgba(0,212,232,.26)),transparent 70%),linear-gradient(170deg,rgba(255,255,255,.11),rgba(255,255,255,.03));box-shadow:0 30px 60px -30px rgba(0,212,232,.65),inset 0 1px 0 rgba(255,255,255,.2)}',
-      '.vcar-cic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#04121a;background:linear-gradient(150deg,var(--vacc,var(--accent)),#4f8cff);box-shadow:0 12px 24px -14px var(--vacc,var(--accent))}',
-      '.vcar-cic svg{width:19px;height:19px}',
+      '.vcar-cic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(158deg,var(--fc28,rgba(0,212,232,.28)),var(--fc10,rgba(0,212,232,.10)) 48%,rgba(10,7,24,.62));border:1px solid var(--fc32,rgba(0,212,232,.32));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 24px -16px var(--fc70,rgba(0,212,232,.5))}',
+      '.vcar-cic svg{width:22px;height:22px}',
       '.vcar-card.on .vcar-cic{width:44px;height:44px;border-radius:14px}',
-      '.vcar-card.on .vcar-cic svg{width:22px;height:22px}',
+      '.vcar-card.on .vcar-cic svg{width:26px;height:26px}',
       '.vcar-cname{margin-top:10px;font-size:13.5px;font-weight:900;color:#fff;line-height:1.35}',
       '.vcar-card.on .vcar-cname{font-size:15.5px}',
       '.vcar-cen{font-family:var(--font-dis);font-style:normal;font-size:8.5px;letter-spacing:.1em;color:var(--muted-2);margin-top:4px;direction:ltr;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
@@ -1661,6 +1662,23 @@
     const p = (D.icons || {})[name];
     return p || '';
   }
+
+  /* أيقونة المجال الخاصة (js/field-icons.js) — لو الملف مش متحمّل بنرجع للأيقونة القديمة */
+  function fieldIcon(f) {
+    const id = f && typeof f === 'object' ? f.id : f;
+    const s = id && window.VOLTHUB_FIELD_ICONS ? window.VOLTHUB_FIELD_ICONS[id] : '';
+    return s || svgIcon(f && f.icon);
+  }
+
+  /* متغيرات لون المجال للمربع الزجاجي (البليت) — نفس ألوان vcarColorOf */
+  function fieldVars(f) {
+    if (!f) return '';
+    let c;
+    try { c = vcarColorOf(f); } catch (e) { return ''; }
+    const r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
+    const rgba = a => 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+    return '--fc:' + c + ';--fc28:' + rgba(.28) + ';--fc10:' + rgba(.10) + ';--fc32:' + rgba(.32) + ';--fc70:' + rgba(.70) + ';';
+  }
   /* صورة مصغّرة ليوتيوب: i.ytimg.com الأول (نفس الـCDN من غير redirect)،
      ولو فشلت بنجرّب img.youtube.com، ولو فشلت برضه بنشيل الصورة ونسيب
      البلاسهولدر (مفيش أيقونة صورة مكسورة في الواجهة). */
@@ -1735,7 +1753,7 @@
 
   function cardHTML(f) {
     const p = fieldProgress(f);
-    const ico = `<div class="fc-ico">${svgIcon(f.icon)}</div>`;
+    const ico = `<div class="fc-ico">${fieldIcon(f)}</div>`;
     const foot = f.go
       ? `<div class="fc-foot"><span class="fc-go">${esc(f.goLabel || 'افتح ←')}</span></div>`
       : `<div class="fc-bar"><i style="width:${p.pct}%"></i></div>
@@ -1744,7 +1762,7 @@
           <span class="fc-go">افتح المسار ←</span>
         </div>`;
     return `
-      <a class="field-card" href="${f.go || ('#/f/' + f.id + '/roadmap')}">
+      <a class="field-card" href="${f.go || ('#/f/' + f.id + '/roadmap')}" style="${fieldVars(f)}">
         <div class="fc-top">
           ${ico}
           <div>
@@ -1760,7 +1778,7 @@
   function chipHTML(f) {
     return `
             <a class="chip" href="#/f/${f.id}/tools">
-              <span class="chip-ico">${svgIcon(f.icon)}</span><span>${esc(f.name)}</span>
+              <span class="chip-ico">${fieldIcon(f)}</span><span>${esc(f.name)}</span>
               <span class="soon">قريبًا</span>
             </a>`;
   }
@@ -1769,9 +1787,9 @@
   function subCardHTML(f) {
     const p = fieldProgress(f);
     return `
-      <a class="field-card sub" href="#/f/${f.id}/roadmap">
+      <a class="field-card sub" href="#/f/${f.id}/roadmap" style="${fieldVars(f)}">
         <div class="fc-top">
-          <div class="fc-ico">${svgIcon(f.icon)}</div>
+          <div class="fc-ico">${fieldIcon(f)}</div>
           <div>
             <h3 class="fc-title">${esc(f.name)}</h3>
             <div class="fc-en">${esc(f.en || '')}</div>
@@ -4012,7 +4030,7 @@ body.sx-focus-on{overflow:hidden}
     const p = fieldProgress(f);
     const steps = allSteps(f);
     vcolCSS();
-    const ico = `<div class="fh-ico">${svgIcon(f.icon)}</div>`;
+    const ico = `<div class="fh-ico">${fieldIcon(f)}</div>`;
 
     /* التبويبات اللي وراها محتوى فعلي بس — أي تاب فاضي بيتخفي، ويرجع لوحده أول ما المحتوى يوصل */
     const _vids = videosOf(f);
@@ -4074,7 +4092,7 @@ body.sx-focus-on{overflow:hidden}
 
     app.innerHTML = `
       <div class="wrap">
-        <section class="field-head" style="${vcarVars(vcarColorOf(f))}">
+        <section class="field-head" style="${vcarVars(vcarColorOf(f))}${fieldVars(f)}">
           ${vhFieldHead(f, stepId)}
           <div class="fh-top">
             ${ico}
@@ -4097,7 +4115,7 @@ body.sx-focus-on{overflow:hidden}
         </section>
 
         ${steps.length ? `
-        <div class="dock" style="${vcarVars(vcarColorOf(f))}">
+        <div class="dock" style="${vcarVars(vcarColorOf(f))}${fieldVars(f)}">
           <span class="dock-num" id="dockNum"><span dir="ltr">${p.done}/${p.total}</span> خطوة · <span dir="ltr">${p.pct}%</span></span>
           <div class="dock-bar"><i id="dockBar" style="width:${p.pct}%"></i></div>
           <button class="dock-reset" id="resetBtn">تصفير<span> التقدم</span></button>
@@ -4806,7 +4824,7 @@ body.sx-focus-on{overflow:hidden}
     var pr = fieldProgress(f);
     var out = [];
     out.push('<div class="vpan-scrim" id="vpanScrim"></div>');
-    out.push('<aside class="vpan" id="vpanEl" role="dialog" aria-modal="true" aria-label="المسار والمراحل" style="' + vcarVars(vcarColorOf(f)) + '">');
+    out.push('<aside class="vpan" id="vpanEl" role="dialog" aria-modal="true" aria-label="المسار والمراحل" style="' + vcarVars(vcarColorOf(f)) + fieldVars(f) + '">');
     out.push('<span class="vpan-grip" aria-hidden="true"></span>');
     out.push('<div class="vpan-head"><div><div class="vpan-eyebrow">المسار والمراحل</div>');
     out.push('<h2>' + esc(f.name) + '</h2>');
@@ -10866,9 +10884,9 @@ body.sx-focus-on{overflow:hidden}
         const on = days && days[i];
         return `<button class="chal-day ${on ? 'on' : ''}" type="button" data-day="${i}" data-field="${esc(f.id)}" title="${esc(st.title)} · ${CHAL_PTS[i]} نقطة" ${days ? '' : 'disabled'}><span class="chal-day-n">${i + 1}</span><span class="chal-day-p" dir="ltr">${CHAL_PTS[i]}</span></button>`;
       }).join('');
-      return `<article class="chal-card">
+      return `<article class="chal-card" style="${fieldVars(f)}">
         <div class="fc-top">
-          <div class="fc-ico">${svgIcon(f.icon)}</div>
+          <div class="fc-ico">${fieldIcon(f)}</div>
           <div>
             <h3 class="fc-title">${esc(f.name)}</h3>
             <div class="fc-en">تحدي ٧ أيام · خطوة كل يوم</div>
@@ -12041,8 +12059,8 @@ body.sx-focus-on{overflow:hidden}
     const near = list.filter(function (x) { return x.p.pct < 100 && x.p.pct >= 40; });
     const card = function (x) {
       const f = x.f;
-      return '<button class="iv-field" type="button" data-iv-start="' + esc(f.id) + '">' +
-        '<span class="iv-fi">' + svgIcon(f.icon) + '</span>' +
+      return '<button class="iv-field" type="button" data-iv-start="' + esc(f.id) + '" style="' + fieldVars(f) + '">' +
+        '<span class="iv-fi">' + fieldIcon(f) + '</span>' +
         '<span class="iv-fn">' + esc(f.name) + '</span>' +
         '<span class="iv-fp" dir="ltr">' + arDigits(x.p.done) + '/' + arDigits(x.p.total) + ' · ' + arDigits(x.p.pct) + '%</span>' +
         '</button>';
@@ -12238,7 +12256,8 @@ body.sx-focus-on{overflow:hidden}
       '.iv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}',
       '.iv-field{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);font:inherit;text-align:right;cursor:pointer}',
       '.iv-field:hover{border-color:var(--line-strong);background:rgba(255,255,255,.06)}',
-      '.iv-fi{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:rgba(124,92,255,.18)}',
+      '.iv-fi{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:linear-gradient(158deg,var(--fc28,rgba(124,92,255,.18)),var(--fc10,rgba(124,92,255,.06)) 48%,rgba(10,7,24,.5));border:1px solid var(--fc32,rgba(124,92,255,.3))}',
+      '.iv-fi svg{width:19px;height:19px}',
       '.iv-fn{flex:1;font-size:.85rem;font-weight:700;line-height:1.4}',
       '.iv-fp{font-size:.72rem;color:var(--muted);font-weight:700}',
       '.iv-ready{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px}',
