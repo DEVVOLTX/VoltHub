@@ -940,8 +940,298 @@
     });
   }
 
+
   /* ============================================================
-     ١٢) التسجيل في السجل
+     ١٢) فيديو ← صوت   (id: vid2audio)
+     الصوت بيتفكّ من الفيديو بفك تشفير المتصفح نفسه (decodeAudioData)،
+     وبيتحوّل MP3 بمكتبة lamejs المحلية في /libs، أو WAV من غير أي
+     مكتبة. الملف بيتقرا ويتفكّ ويتحوّل كله في المتصفح — مش بيترفع
+     لأي سيرفر، ومش بيمر على أي API.
+     ============================================================ */
+  var MP3_RATES = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000];
+
+  function ensureLame() {
+    return loadScript('/libs/lame.min.js').then(function () {
+      if (!window.lamejs || !window.lamejs.Mp3Encoder) throw new Error('مكتبة MP3 مش اتحمّلت — اتأكد من النت وجرب تاني');
+      return window.lamejs;
+    });
+  }
+  /* ١:٢٣ — مدة الصوت بحروف عربية */
+  function secLabel(sec) {
+    if (!isFinite(sec) || sec < 0) return '—';
+    var m = Math.floor(sec / 60), s = Math.round(sec % 60);
+    if (s === 60) { m += 1; s = 0; }
+    return ar(m) + ':' + (s < 10 ? '٠' : '') + ar(s);
+  }
+  /* lamejs بيقبل ترددات معينة بس، وأقصى bitrate بيقل مع الترددات الواطية */
+  function mp3KbpsFor(rate, want) {
+    if (rate <= 12000) return Math.min(want, 64);
+    if (rate <= 24000) return Math.min(want, 160);
+    return want;
+  }
+  function yieldUI() {
+    return new Promise(function (r) { setTimeout(r, 0); });
+  }
+  /* إعادة تعيين التردد لـ٤٤١٠٠ لو الفيديو مسجّل بتردد مش من قايمة lamejs (٩٦ كيلو مثلًا) */
+  function resampleAudio(audio, rate) {
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OAC) return Promise.reject(new Error('المتصفح ده مش قادر يعيّن ترددات الصوت'));
+    var len = Math.ceil(audio.duration * rate);
+    var ctx = new OAC(audio.numberOfChannels, len, rate);
+    var src = ctx.createBufferSource();
+    src.buffer = audio;
+    src.connect(ctx.destination);
+    src.start();
+    return ctx.startRendering();
+  }
+  function readArrayBuffer(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () { res(fr.result); };
+      fr.onerror = function () { rej(new Error('مش قادر أقرا الملف')); };
+      fr.readAsArrayBuffer(file);
+    });
+  }
+  /* WAV: هيدر ٤٤ بايت + PCM ١٦ بت، مقسّم بلوكات عشان الذاكرة تفضل معقولة */
+  async function wavParts(audio, tick) {
+    var chs = audio.numberOfChannels > 1 ? 2 : 1;
+    var n = audio.length, rate = audio.sampleRate;
+    var dataBytes = n * chs * 2;
+    var head = new Uint8Array(44);
+    var dv = new DataView(head.buffer);
+    function tag(off, s) { for (var k = 0; k < s.length; k++) head[off + k] = s.charCodeAt(k); }
+    tag(0, 'RIFF'); dv.setUint32(4, 36 + dataBytes, true); tag(8, 'WAVE'); tag(12, 'fmt ');
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, chs, true);
+    dv.setUint32(24, rate, true); dv.setUint32(28, rate * chs * 2, true);
+    dv.setUint16(32, chs * 2, true); dv.setUint16(34, 16, true); tag(36, 'data');
+    dv.setUint32(40, dataBytes, true);
+    var parts = [head];
+    var src0 = audio.getChannelData(0);
+    var src1 = chs > 1 ? audio.getChannelData(1) : null;
+    var STEP = 65536;
+    for (var i = 0; i < n; i += STEP) {
+      var len = Math.min(STEP, n - i);
+      var b = new Uint8Array(len * chs * 2);
+      var bdv = new DataView(b.buffer), p = 0;
+      for (var j = 0; j < len; j++) {
+        var s = src0[i + j];
+        if (s > 1) s = 1; else if (s < -1) s = -1;
+        bdv.setInt16(p, s < 0 ? s * 0x8000 : s * 0x7FFF, true); p += 2;
+        if (src1) {
+          var t = src1[i + j];
+          if (t > 1) t = 1; else if (t < -1) t = -1;
+          bdv.setInt16(p, t < 0 ? t * 0x8000 : t * 0x7FFF, true); p += 2;
+        }
+      }
+      parts.push(b);
+      tick((i + len) / n);
+      await yieldUI();
+    }
+    return parts;
+  }
+
+  function vid2audioTool(root) {
+    var box = shell(root,
+      '<div class="ft-drop" data-drop><b>اختار فيديو أو اسحبه هنا</b><span>MP4 · MOV · WebM · M4V — أو صوت لوحده (M4A · MP3 · WAV · OGG)</span><input type="file" accept="video/*,audio/*,.mp4,.mov,.m4v,.webm,.ogv,.mkv,.avi" hidden data-in></div>' +
+      '<div class="ft-list" data-list></div>' +
+      '<div class="ft-card"><div class="ft-row">' +
+        '<label class="ft-lab" style="margin:0">الصيغة</label>' +
+        '<select class="ft-sel" data-fmt><option value="mp3">MP3</option><option value="wav">WAV (بدون ضغط)</option></select>' +
+        '<label class="ft-lab" style="margin:0">الجودة</label>' +
+        '<select class="ft-sel" data-kbps><option value="320">٣٢٠ kbps (أعلى)</option><option value="192" selected>١٩٢ kbps</option><option value="128">١٢٨ kbps</option><option value="96">٩٦ kbps</option></select>' +
+      '</div></div>' +
+      '<div class="ft-row"><button class="ft-btn" data-go disabled>فكّ الصوت ونزّله</button>' +
+        '<button class="ft-btn ghost sm" data-cancel hidden>إلغاء</button>' +
+        '<span class="ft-hint" data-info></span></div>' +
+      '<div class="ft-card" data-prog hidden><div class="ft-lab" data-ptext style="margin-bottom:8px"></div>' +
+        '<div style="height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><div data-pbar style="height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#a855f7);transition:width .15s"></div></div></div>' +
+      '<div data-out></div>' +
+      '<p class="ft-hint">الفيديو بيفضل على جهازك — مفيش رفع. المتصفح بيفكّ MP4 وM4V وMOV وMKV (بصوت AAC أو Opus) وWebM وOGG، وأي ملف صوت لوحده (M4A · MP3 · WAV · OGG). اللي مش بيمشي: AVI وFLV وWMV، والفيديو اللي صوته AC3 أو DTS أو WMA.</p>'
+    );
+
+    var drop = box.querySelector('[data-drop]');
+    var input = box.querySelector('[data-in]');
+    var list = box.querySelector('[data-list]');
+    var go = box.querySelector('[data-go]');
+    var cancel = box.querySelector('[data-cancel]');
+    var info = box.querySelector('[data-info]');
+    var fmtSel = box.querySelector('[data-fmt]');
+    var kbpsSel = box.querySelector('[data-kbps]');
+    var prog = box.querySelector('[data-prog]');
+    var ptext = box.querySelector('[data-ptext]');
+    var pbar = box.querySelector('[data-pbar]');
+    var out = box.querySelector('[data-out]');
+    var file = null, busy = false, cancelled = false, playerUrl = null;
+
+    function setProg(frac, text) {
+      prog.hidden = false;
+      ptext.textContent = text;
+      pbar.style.width = Math.max(2, Math.min(100, Math.round(frac * 100))) + '%';
+    }
+    function render() {
+      if (!file) { list.innerHTML = ''; go.disabled = true; info.textContent = ''; return; }
+      list.innerHTML = '<div class="ft-item"><span class="nm" dir="ltr">' + esc(file.name) + '</span>' +
+        '<span class="sz">' + fmtBytes(file.size) + '</span>' +
+        '<button class="ft-x" data-del title="شيل">✕</button></div>';
+      go.disabled = false;
+      go.textContent = 'فكّ الصوت ونزّله';
+      info.textContent = '';
+    }
+    function pick(f) {
+      if (busy) return;
+      if (!f) return;
+      file = f;
+      out.innerHTML = '';
+      prog.hidden = true;
+      pbar.style.width = '0%';
+      var m = box.querySelector('.ft-msg.err');
+      if (m) m.remove();
+      render();
+    }
+
+    drop.addEventListener('click', function () { if (!busy) input.click(); });
+    input.addEventListener('change', function () { pick(input.files && input.files[0]); input.value = ''; });
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+    });
+    drop.addEventListener('drop', function (e) {
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) pick(e.dataTransfer.files[0]);
+    });
+    list.addEventListener('click', function (e) {
+      if (e.target.getAttribute && e.target.getAttribute('data-del') !== null && !busy) {
+        file = null; out.innerHTML = ''; prog.hidden = true; render();
+      }
+    });
+    fmtSel.addEventListener('change', function () {
+      kbpsSel.disabled = fmtSel.value !== 'mp3';
+    });
+    cancel.addEventListener('click', function () { cancelled = true; cancel.disabled = true; });
+
+    go.addEventListener('click', async function () {
+      if (!file || busy) return;
+      busy = true; cancelled = false;
+      go.disabled = true;
+      go.innerHTML = '<span class="ft-spin"></span>بيفكّ الصوت…';
+      cancel.hidden = false; cancel.disabled = false;
+      out.innerHTML = '';
+      var fmt = fmtSel.value;
+      kbpsSel.disabled = fmt !== 'mp3';
+      var started = Date.now();
+      try {
+        setProg(0, 'بيقرا الملف…');
+        var raw = await readArrayBuffer(file);
+
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) throw new Error('المتصفح ده مش بيدعم فك صوت الفيديو');
+        var ctx = new AC();
+        setProg(0, 'بيفكّ الصوت من الفيديو…');
+        var audio;
+        try {
+          audio = await ctx.decodeAudioData(raw);
+        } catch (e) {
+          try { ctx.close(); } catch (e2) {}
+          throw new Error('المتصفح مش قادر يفكّ صوت الملف ده — غالبًا صوته AC3 أو DTS أو WMA، أو الفيديو في حاوية AVI أو FLV أو WMV. حوّله MP4 بصوت AAC (أو WebM) وجرّب تاني.');
+        }
+        try { ctx.close(); } catch (e) {}
+        raw = null;
+
+        var dur = audio.duration, rate = audio.sampleRate;
+        var chs = audio.numberOfChannels > 1 ? 2 : 1;
+        if (cancelled) throw new Error('اتلغى');
+
+        if (fmt === 'mp3' && MP3_RATES.indexOf(rate) === -1) {
+          setProg(0, 'بيعيّن ترددات الصوت لـ٤٤١٠٠…');
+          audio = await resampleAudio(audio, 44100);
+          rate = audio.sampleRate;
+          chs = audio.numberOfChannels > 1 ? 2 : 1;
+        }
+
+        var parts, kbps = 0, type, ext;
+        if (fmt === 'mp3') {
+          var lame = await ensureLame();
+          kbps = mp3KbpsFor(rate, +kbpsSel.value);
+          var enc = new lame.Mp3Encoder(chs, rate, kbps);
+          parts = [];
+          var n = audio.length;
+          var src0 = audio.getChannelData(0);
+          var src1 = chs > 1 ? audio.getChannelData(1) : null;
+          var BLOCK = 1152, l16 = new Int16Array(BLOCK), r16 = chs > 1 ? new Int16Array(BLOCK) : null;
+          var i = 0, lastTick = 0;
+          setProg(0, 'بيحوّل MP3…');
+          while (i < n) {
+            if (cancelled) throw new Error('اتلغى');
+            var len = Math.min(BLOCK, n - i);
+            for (var j = 0; j < len; j++) {
+              var s = src0[i + j];
+              if (s > 1) s = 1; else if (s < -1) s = -1;
+              l16[j] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+              if (r16) {
+                var t = src1[i + j];
+                if (t > 1) t = 1; else if (t < -1) t = -1;
+                r16[j] = t < 0 ? t * 0x8000 : t * 0x7FFF;
+              }
+            }
+            var lb = len === BLOCK ? l16 : l16.subarray(0, len);
+            var rb = r16 ? (len === BLOCK ? r16 : r16.subarray(0, len)) : null;
+            var chunk = rb ? enc.encodeBuffer(lb, rb) : enc.encodeBuffer(lb);
+            if (chunk && chunk.length) parts.push(chunk);
+            i += BLOCK;
+            if (i - lastTick >= BLOCK * 120) {
+              lastTick = i;
+              setProg(i / n, 'بيحوّل MP3… ' + ar(Math.round(i / n * 100)) + '٪');
+              await yieldUI();
+            }
+          }
+          var tail = enc.flush();
+          if (tail && tail.length) parts.push(tail);
+          type = 'audio/mpeg'; ext = '.mp3';
+        } else {
+          parts = await wavParts(audio, function (f) {
+            setProg(f, 'بيكتب WAV… ' + ar(Math.round(f * 100)) + '٪');
+          });
+          type = 'audio/wav'; ext = '.wav';
+        }
+        if (cancelled) throw new Error('اتلغى');
+
+        var blob = new Blob(parts, { type: type });
+        parts = null;
+        var base = String(file.name || 'audio').replace(/\.[^.]+$/, '') || 'audio';
+        var outName = base + ext;
+        download(blob, outName);
+        setProg(1, 'خلص — ' + fmtBytes(blob.size) + ' في ' + secLabel((Date.now() - started) / 1000));
+
+        if (playerUrl) { try { URL.revokeObjectURL(playerUrl); } catch (e) {} }
+        playerUrl = URL.createObjectURL(blob);
+        out.innerHTML = '<div class="ft-card">' +
+          '<div class="ft-kv"><span>الملف</span><b dir="ltr">' + esc(outName) + '</b></div>' +
+          '<div class="ft-kv"><span>الحجم</span><b>' + fmtBytes(blob.size) + '</b></div>' +
+          '<div class="ft-kv"><span>المدة</span><b>' + secLabel(dur) + '</b></div>' +
+          '<div class="ft-kv"><span>الصوت</span><b>' + (chs > 1 ? 'ستيريو' : 'مونو') + ' · ' + ar(rate) + ' هرتز' + (kbps ? ' · ' + ar(kbps) + ' kbps' : '') + '</b></div>' +
+          '<audio controls preload="metadata" src="' + playerUrl + '" style="width:100%;margin-top:10px"></audio>' +
+          '<div class="ft-row" style="margin-top:8px"><button class="ft-btn ghost sm" data-again>نزّل تاني</button></div>' +
+          '</div>';
+        out.querySelector('[data-again]').addEventListener('click', function () { download(blob, outName); });
+        toast('الصوت جاهز');
+      } catch (e) {
+        prog.hidden = true;
+        if (String(e && e.message) === 'اتلغى') { info.textContent = 'اتلغى — مفيش ملف اتنزّل.'; }
+        else fail(box, e);
+      } finally {
+        busy = false;
+        cancel.hidden = true;
+        go.disabled = !file;
+        go.textContent = file ? 'فكّ تاني' : 'فكّ الصوت ونزّله';
+      }
+    });
+
+    render();
+  }
+
+  /* ============================================================
+     ١٣) التسجيل في السجل
      ============================================================ */
   var TOOLS = {
     img2pdf: img2pdfTool,
@@ -951,7 +1241,8 @@
     pdfcompress: pdfcompressTool,
     zip: zipTool,
     yamlenv: yamlenvTool,
-    sqlfmt: sqlfmtTool
+    sqlfmt: sqlfmtTool,
+    vid2audio: vid2audioTool
   };
 
   var META = {
@@ -962,7 +1253,8 @@
     pdfcompress: { title: 'ضغط PDF', icon: '🗜️', desc: 'قلّل حجم PDF مصوّر بجودة تختارها، ومقارنة قبل وبعد' },
     zip: { title: 'ZIP ضغط وفك', icon: '🗂️', desc: 'اعمل أرشيف من ملفاتك أو افتح أرشيف واختار اللي تنزّله' },
     yamlenv: { title: 'YAML/.env ↔ JSON', icon: '🔁', desc: 'حوّل بين YAML وملفات .env وJSON في الاتجاهين' },
-    sqlfmt: { title: 'منسّق SQL', icon: '🧾', desc: 'رتّب استعلام SQL على أسطر واضحة بدون ما تلمس النصوص' }
+    sqlfmt: { title: 'منسّق SQL', icon: '🧾', desc: 'رتّب استعلام SQL على أسطر واضحة بدون ما تلمس النصوص' },
+    vid2audio: { title: 'فيديو ← صوت', icon: '🎬', desc: 'فكّ صوت أي فيديو ونزّله MP3 أو WAV — كله على جهازك' }
   };
 
   Object.keys(META).forEach(function (id) { T.meta[id] = META[id]; });
