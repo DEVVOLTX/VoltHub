@@ -83,12 +83,20 @@
   }
 
   /* ---------- السجل من السيرفر ---------- */
-  function fetchRecord(code) {
+  /* opts.prefetch: طلب بدأ في <head> في صفحة التحقق قبل ما الملفات تنزل
+     (شوف pages/verify.html) — بنستعمله بدل ما نعمل نفس الطلب تاني،
+     بشرط إنه لنفس الكود. أي شكل تاني بيرجع للطلب العادي. */
+  function fetchRecord(code, opts) {
+    opts = opts || {};
     var s = session();
     var url = API_RECORD + (API_RECORD.indexOf('?') === -1 ? '?' : '&') + 'code=' + encodeURIComponent(String(code || ''));
     var headers = { accept: 'application/json' };
     if (s && s.token) headers.authorization = 'Bearer ' + s.token;
-    return fetch(url, { headers: headers, cache: 'no-store' })
+    var pre = opts.prefetch;
+    var req = (pre && pre.p && typeof pre.p.then === 'function' && String(pre.code || '') === String(code || '').toUpperCase())
+      ? pre.p
+      : fetch(url, { headers: headers, cache: 'no-store' });
+    return req
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; });
       })
@@ -103,27 +111,12 @@
   }
 
   /* ---------- لينكدإن ---------- */
-  /* زرار «أضف للبروفايل» الرسمي: startTask=CERTIFICATION_NAME + بيانات الشهادة.
-     الاسم والجهة والسنة والشهر والرابط والكود — كلهم من السجل نفسه. */
+  /* لينك فورم «Add to Profile» الرسمي. البناء نفسه في js/cert.js
+     (VoltCert.linkedInUrl) عشان صفحة الشهادة تستعمله من غير الملف ده،
+     والسيرفر بيبعته جاهز كمان في linkedin_url. */
   function linkedInUrl(rec) {
-    if (!rec) return '';
-    var d = String(rec.issued_on || '').match(/^(\d{4})-(\d{2})/);
-    var year = d ? d[1] : String(new Date().getFullYear());
-    var month = d ? String(parseInt(d[2], 10)) : String(new Date().getMonth() + 1);
-    var unit = (rec.unit && rec.unit.name) || '';
-    var stage = rec.stage && rec.stage.index && rec.stage.total
-      ? ' — المرحلة ' + arDigits(rec.stage.index) + ' من ' + arDigits(rec.stage.total)
-      : '';
-    var params = [
-      'startTask=CERTIFICATION_NAME',
-      'name=' + encodeURIComponent(unit + stage),
-      'organizationName=' + encodeURIComponent('VoltHub'),
-      'issueYear=' + encodeURIComponent(year),
-      'issueMonth=' + encodeURIComponent(month),
-      'certUrl=' + encodeURIComponent(rec.verify_url || ''),
-      'certId=' + encodeURIComponent(rec.code || '')
-    ];
-    return 'https://www.linkedin.com/profile/add?' + params.join('&');
+    if (window.VoltCert && window.VoltCert.linkedInUrl) return window.VoltCert.linkedInUrl(rec);
+    return '';
   }
 
   /* ---------- إحصاءات السجل ---------- */

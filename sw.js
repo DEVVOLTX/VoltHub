@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-27.31';
+const VERSION = '2026-12-27.35';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -16,6 +16,7 @@ const SHELL = [
   './js/anatomy.js',
   './css/anatomy.css',
   './js/app.js',
+  './js/game-save.js',
   './data/ref.js',
   './data/langpack-2026-12-23-causative.js',
   './js/voltguide.js',
@@ -97,6 +98,12 @@ const SHELL = [
   './js/ui-prompts.js',
   './js/slider-confirm.js',
   './js/cert-record.js',
+  './js/cert.js',
+  './js/cert-a4.js',
+  './css/cert-a4.css',
+  './pages/certificate.html',
+  './pages/request.html',
+  './pages/verify.html',
   './js/general-prompts.js',
   './js/suggest.js',
   './js/push.js',

@@ -286,6 +286,32 @@ const bind = (id, fn) => { const b = document.getElementById(id); b.addEventList
 bind('bFire', v => { firing = v; }); bind('bJump', v => { jumpHeld = v; }); bind('bSwap', v => { if (v) swapNext(); });
 
 const el = id => document.getElementById(id);
+
+/* ---------- سجل اللاعب ----------
+   بيتحفظ على الجهاز، ولو اللاعب داخل بحساب بيترفع مع باقي نتايج
+   الألعاب عن طريق js/game-save.js. */
+const K_STATS = 'volthub.royale.stats.v1';
+let STATS = (() => {
+  try {
+    const o = JSON.parse(localStorage.getItem(K_STATS) || 'null');
+    if (!o || typeof o !== 'object') return { m: 0, w: 0, bp: 0, bk: 0, tk: 0 };
+    return { m: +o.m || 0, w: +o.w || 0, bp: +o.bp || 0, bk: +o.bk || 0, tk: +o.tk || 0 };
+  } catch (e) { return { m: 0, w: 0, bp: 0, bk: 0, tk: 0 }; }
+})();
+function saveStats() { try { localStorage.setItem(K_STATS, JSON.stringify(STATS)); } catch (e) {} }
+function recordMatch(place) {
+  STATS.m += 1;
+  if (place === 1) STATS.w += 1;
+  if (!STATS.bp || place < STATS.bp) STATS.bp = place;
+  if (P.kills > STATS.bk) STATS.bk = P.kills;
+  STATS.tk += P.kills;
+  saveStats();
+}
+function recordLine() {
+  if (!STATS.m) return '';
+  return 'أحسن مركز: #' + (STATS.bp || '-') + ' · انتصارات: ' + STATS.w + ' · ماتشات: ' + STATS.m;
+}
+try { if (STATS.m) { const r = el('result'); r.hidden = false; r.textContent = recordLine(); } } catch (e) {}
 function hudGun() { const W = WEAPONS[P.cur]; el('gname').textContent = W.n; el('gammo').textContent = P.ammo[P.cur] === Infinity ? '∞' : P.ammo[P.cur]; }
 function flash(k) { const v = el('vig'); v.className = k === 'zone' ? 'zone' : ''; v.style.opacity = k === 'zone' ? '0.5' : '0.9'; clearTimeout(flash.t); flash.t = setTimeout(() => { v.style.opacity = '0'; }, 180); }
 const viewmodel = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.09, 0.4), new THREE.MeshLambertMaterial({ color: 0x23203a }));
@@ -356,7 +382,9 @@ function endGame(win) {
   over = true; playing = false; firing = false;
   if (document.exitPointerLock) document.exitPointerLock();
   const place = win ? 1 : aliveCount() + 1;
-  setTimeout(() => showMenu(win ? 'فزت! 🏆' : 'خلصت الجولة', win ? 'VICTORY' : 'ELIMINATED', win ? 'آخر واحد واقف على الجزيرة.' : 'اتقضي عليك. جرّب تاني وخلّي بالك من الدايرة.', 'المركز #' + place + ' · إقصاءات: ' + P.kills, 'العب تاني'), win ? 400 : 900);
+  recordMatch(place);
+  const line = 'المركز #' + place + ' · إقصاءات: ' + P.kills + (recordLine() ? ' · ' + recordLine() : '');
+  setTimeout(() => showMenu(win ? 'فزت! 🏆' : 'خلصت الجولة', win ? 'VICTORY' : 'ELIMINATED', win ? 'آخر واحد واقف على الجزيرة.' : 'اتقضي عليك. جرّب تاني وخلّي بالك من الدايرة.', line, 'العب تاني'), win ? 400 : 900);
 }
 function reset() {
   over = false; zoneReset(); spawnCrates(); feedEl.innerHTML = '';

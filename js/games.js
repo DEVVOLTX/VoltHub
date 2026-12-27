@@ -241,7 +241,7 @@
         '</div>' +
         '<div class="arc-chips" id="arcChips">' + chips + '</div>' +
         '<div class="arc-grid" id="arcGrid">' + GAMES.map(cardHTML).join('') + '</div>' +
-        '<p class="gm-note">⚡ كل الألعاب بتشتغل من غير إنترنت، وأعلى نتيجة بتتحفظ على جهازك.</p>' +
+        '<p class="gm-note">⚡ كل الألعاب بتشتغل من غير إنترنت، وأعلى نتيجة بتتحفظ على جهازك — ولو داخل بحساب بتتزامن معاه.</p>' +
       '</div>';
 
     var grid = document.getElementById('arcGrid');

@@ -36,6 +36,16 @@ module.exports = async function handler(req, res) {
     status: row.status,
     code: row.code || null,
     verify_url: row.code ? L.SITE + '/v/' + row.code : null,
+    /* لينك «أضفها على LinkedIn» جاهز من السيرفر — نفس الدالة اللي
+       /api/cert بيستخدمها، فصفحة الطلب مش محتاجة تبنيه بنفسها. */
+    linkedin_url: row.code
+      ? L.linkedInUrl({
+          code: row.code,
+          unit_name: row.unit_name,
+          issued_on: String(row.reviewed_at || row.created_at || '').slice(0, 10),
+          verify_url: L.SITE + '/v/' + row.code
+        })
+      : null,
     unit_name: row.unit_name,
     unit_type: row.unit_type,
     created_at: row.created_at,

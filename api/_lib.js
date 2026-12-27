@@ -192,6 +192,37 @@ function sanitizeProjects(list) {
   return list.map(sanitizeProject).filter(Boolean).slice(0, MAX_PROJECTS);
 }
 
+/* زرار «أضفها على LinkedIn»: لينك فورم Add to Profile الرسمي بتاع لينكدإن
+   (https://addtoprofile.linkedin.com) بيتعبّى بالاسم والجهة والشهر والسنة
+   ولينك التحقق وكود الشهادة. المكان الوحيد اللي بيتبني فيه اللينك ده هو هنا،
+   فالإيميل وصفحة التحقق وصفحة الشهادة كلهم بياخدوا نفس اللينك بالظبط.
+   organizationName مش organizationId: VoltHub لسه مالوش صفحة على لينكدإن،
+   ولينكدإن بيرفض الاتنين مع بعض. */
+function linkedInUrl(f) {
+  const x = f || {};
+  const code = String(x.code || '').toUpperCase().trim();
+  if (!code) return '';
+  const unit = String(x.unit_name || '').trim();
+  const idx = intIn(x.stage_index, 0, 500, 0);
+  const tot = intIn(x.stages_total, 0, 500, 0);
+  const name = unit + (idx && tot ? ' — المرحلة ' + idx + ' من ' + tot : '');
+  const m = String(x.issued_on || '').match(/^(\d{4})-(\d{2})/);
+  const now = new Date();
+  const year = m ? Number(m[1]) : now.getUTCFullYear();
+  const month = m ? Math.min(12, Math.max(1, Number(m[2]))) : now.getUTCMonth() + 1;
+  const certUrl = String(x.verify_url || (SITE + '/v/' + code));
+  const params = [
+    'startTask=CERTIFICATION_NAME',
+    'name=' + encodeURIComponent(name),
+    'organizationName=' + encodeURIComponent('VoltHub'),
+    'issueYear=' + year,
+    'issueMonth=' + month,
+    'certUrl=' + encodeURIComponent(certUrl),
+    'certId=' + encodeURIComponent(code)
+  ];
+  return 'https://www.linkedin.com/profile/add?' + params.join('&');
+}
+
 /* الشكل العام اللي بيرجع للصفحة. مفيش إيميل ولا أي بيانات خاصة هنا. */
 function publicRecord(row) {
   const r = row || {};
@@ -215,7 +246,15 @@ function publicRecord(row) {
     projects: sanitizeProjects(r.projects),
     owner: { bound: !!r.holder_email },
     integrity: integrity,
-    fingerprint: fresh.slice(0, 16).toUpperCase()
+    fingerprint: fresh.slice(0, 16).toUpperCase(),
+    linkedin_url: linkedInUrl({
+      code: r.code,
+      unit_name: r.unit_name,
+      stage_index: r.stage_index,
+      stages_total: r.stages_total,
+      issued_on: r.issued_on,
+      verify_url: SITE + '/v/' + String(r.code || '')
+    })
   };
 }
 
@@ -445,7 +484,7 @@ module.exports = {
   authed, clientIp, rateLimit, sb, issueCertificate,
   MAX_EXAMS, MAX_PROJECTS, intIn, isoOrNull,
   sanitizeRecordSnapshot, recordHash, sanitizeProject, sanitizeProjects,
-  publicRecord, userFromToken, bearer,
+  publicRecord, userFromToken, bearer, linkedInUrl,
   MIN_SECRET_LEN, strongSecret, secretStatus, plain, audit,
   NOTICE_TITLE_MAX, NOTICE_BODY_MAX, NOTICE_TYPES, sanitizeNotice,
   noticeFingerprint, notifyInsert, resolveUser

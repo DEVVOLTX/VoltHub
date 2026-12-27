@@ -93,12 +93,26 @@ module.exports = async function handler(req, res) {
   }
 
   const verify_url = L.SITE + '/v/' + code;
+  /* تاريخ الإصدار: اللي جاي من صفحة الأدمن لو اتبعت، وإلا النهارده (الإيميل
+     بيتبعت وقت الموافقة، فالنهارده هو يوم الإصدار في الحالة العادية). */
+  const issued_on = /^\d{4}-\d{2}-\d{2}$/.test(String(body.issued_on || ''))
+    ? String(body.issued_on)
+    : new Date().toISOString().slice(0, 10);
+  /* لينك «أضفها على LinkedIn» — نفس الدالة اللي السيرفر بيبعتها في
+     /api/cert (L.linkedInUrl)، فاللي في الإيميل هو اللي في صفحة التحقق بالظبط. */
+  const linkedin_url = L.linkedInUrl({
+    code: code,
+    unit_name: unit_name,
+    issued_on: issued_on,
+    verify_url: verify_url
+  });
   const subject = 'شهادة إتمام ' + unit_name + ' من VoltHub';
   const text =
     'أهلاً ' + holder_name + '،\n\n' +
     'شهادة إتمام ' + unit_name + ' جاهزة. الصورة مرفقة مع الإيميل ده.\n\n' +
     'كود الشهادة: ' + code + '\n' +
-    'لينك التحقق: ' + verify_url + '\n\n' +
+    'لينك التحقق: ' + verify_url + '\n' +
+    'أضف الشهادة على LinkedIn: ' + linkedin_url + '\n\n' +
     'أي حد يقدر يتأكد من الشهادة من اللينك ده.\n' +
     'VoltHub';
   const html =
@@ -114,6 +128,8 @@ module.exports = async function handler(req, res) {
       : '') +
     '<p><a href="' + escapeHtml(verify_url) + '" style="color:#0a7d8c">اتأكد من الشهادة من هنا</a><br>' +
     '<span style="font-size:13px;color:#5a7078;direction:ltr;display:inline-block">' + escapeHtml(verify_url) + '</span></p>' +
+    '<p style="margin:22px 0 8px"><a href="' + escapeHtml(linkedin_url) + '" style="display:inline-block;background:#0a66c2;color:#ffffff;font-weight:700;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:10px">أضف الشهادة على LinkedIn</a></p>' +
+    '<p style="margin:0 0 14px;font-size:12px;color:#5a7078;line-height:1.8">الزرار بيفتح فورم لينكدإن الرسمي «Add to Profile» ومعاه اسم الشهادة والجهة وتاريخ الإصدار ولينك التحقق — بتراجعه وتضغط حفظ.</p>' +
     '<p style="font-size:13px;color:#5a7078">الملف المرفق صورة الشهادة كاملة، فيها كود QR بيوصل لنفس صفحة التحقق.</p>' +
     '<p style="font-size:13px;color:#5a7078">VoltHub</p>' +
     '</div>';

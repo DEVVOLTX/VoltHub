@@ -4,6 +4,34 @@
 <script src="../js/landscape.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <script>
+      /* طلب السجل بيبدأ من هنا، بالتوازي مع تنزيل ملفات الصفحة — مش بعدها.
+         نفس الطلب اللي js/cert-record.js بيعمله بالظبط، فالصفحة بتستلمه جاهز
+         بدل ما تستنى الملفات تنزل الأول. لو أي حاجة فشلت، الصفحة بترجع
+         للطلب العادي من غير ما تحس. */
+      (function () {
+        try {
+          var path = location.pathname.replace(/\/+$/, "");
+          var m = path.match(/\/(?:verify|v)\/([^\/]+)$/i);
+          var code = m ? decodeURIComponent(m[1]) : new URLSearchParams(location.search).get("code") || "";
+          code = String(code || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+          if (!code) return;
+          var headers = { accept: "application/json" };
+          try {
+            var raw = localStorage.getItem("volthub.auth.v1");
+            if (raw) {
+              var p = JSON.parse(raw);
+              if (p && p.__volthub === 2) p = p.data;
+              if (p && p.access_token) headers.authorization = "Bearer " + p.access_token;
+            }
+          } catch (e) {}
+          window.__VH_PREFETCH = {
+            code: code,
+            p: fetch("/api/cert?r=record&code=" + encodeURIComponent(code), { headers: headers, cache: "no-store" })
+          };
+        } catch (e) {}
+      })();
+    </script>
     <title>تحقق من شهادة — VoltHub</title>
     <meta name="description" content="شهادة VoltHub موثّقة بكود فريد. افتح اللينك تشوف اسم صاحب الشهادة والمجال والمرحلة اللي خلّصها، وتبدأ نفس المسار." />
     <meta name="theme-color" content="#0b0826" />
@@ -369,7 +397,7 @@
         line-height: 1.7;
       }
       .vrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      .vrow #dlPng { grid-column: 1 / -1; }
+      .vstate p.fine { margin-top: 6px; font-size: 11.5px; opacity: 0.9; }
       .vghost {
         display: flex;
         align-items: center;
@@ -476,6 +504,60 @@
         text-align: center;
         line-height: 1.7;
       }
+      /* ---------- بلوك «الشهادة دي بتاعتك؟» + السجل المطوي ---------- */
+      .vacts {
+        margin-top: 16px;
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+      }
+      .vacts-h {
+        margin: 0 0 10px;
+        font-family: "Cairo", sans-serif;
+        font-weight: 900;
+        font-size: 13px;
+        color: #e6dcff;
+        text-align: center;
+      }
+      .vacts .vrow { margin-top: 10px; }
+      .vrec, .vtech {
+        margin-top: 16px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        overflow: hidden;
+      }
+      .vrec > summary, .vtech > summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 13px 15px;
+        cursor: pointer;
+        list-style: none;
+        font-family: "Cairo", sans-serif;
+        font-weight: 900;
+        font-size: 13.5px;
+        color: #e6dcff;
+      }
+      .vrec > summary::-webkit-details-marker, .vtech > summary::-webkit-details-marker { display: none; }
+      .vrec > summary em, .vtech > summary em {
+        font-style: normal;
+        font-size: 11px;
+        font-weight: 700;
+        color: #a79dcf;
+      }
+      .vrec > summary::after, .vtech > summary::after {
+        content: "▾";
+        font-size: 12px;
+        color: #a78bfa;
+        transition: transform 0.15s ease;
+      }
+      .vrec[open] > summary::after, .vtech[open] > summary::after { transform: rotate(180deg); }
+      .vrec > #recHost { padding: 0 12px 14px; }
+      .vtech > p { margin: 0; padding: 0 15px 10px; font-size: 11.5px; line-height: 1.85; color: #a79dcf; }
+      .vtech .vfoot { margin: 0; padding: 0 15px 14px; justify-content: flex-start; }
       .vwarn {
         display: flex;
         align-items: flex-start;
@@ -571,25 +653,26 @@
       <div id="body"></div>
 
       <p class="vhint" id="hint">
-        الكود بيتحقق منه على السيرفر، مش صورة ومش رقم في اللينك. والصفحة دي بتعرض
-        السجل الكامل: الاسم والمجال والمرحلة، ساعات المذاكرة، نتيجة كل امتحان
-        مرحلة، المشاريع وتقييم الـAI ليها، وتاريخ الإصدار وحالة الشهادة.
+        الصفحة دي بتتحقق من الشهادة على السيرفر — الكود مش صورة ومش رقم في اللينك.
+        تحت الشهادة فيه سجل التعلّم الكامل (الامتحانات والمشاريع) وتفاصيل التحقق.
       </p>
     </div>
 
     <script src="/js/supabase-config.js"></script>
     <script src="/js/cert.js"></script>
     <script src="/js/cert-record.js"></script>
-    <script src="/data/proofs.js"></script>
-    <script src="/js/proofs.js"></script>
     <script>
       (function () {
         var statusEl = document.getElementById("status");
         var bodyEl = document.getElementById("body");
         var hintEl = document.getElementById("hint");
+        var HINT_DEFAULT = hintEl ? hintEl.textContent : "";
         var curRec = null;
         var curRecord = null;
         var V = window.VoltCert;
+
+        var LI_SVG =
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 22 10.9 22 14.3V21h-4v-6c0-1.6-.6-2.7-2-2.7-1.2 0-1.9.8-2.2 1.6-.1.3-.13.7-.13 1.1V21H9z"/></svg>';
 
         function esc(t) {
           return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
@@ -617,11 +700,37 @@
           } catch (e) {}
         }
 
-        function stateHTML(kind, icon, title, sub) {
+        function stateHTML(kind, icon, title, sub, extra) {
           return (
             '<div class="vstate ' + kind + '"><div class="ico">' + icon + "</div>" +
-            '<div class="txt"><h1>' + title + "</h1><p>" + sub + "</p></div></div>"
+            '<div class="txt"><h1>' + title + "</h1><p>" + sub + "</p>" +
+            (extra ? '<p class="fine">' + extra + "</p>" : "") +
+            "</div></div>"
           );
+        }
+
+        function arNum(n) {
+          return String(n == null ? "" : n).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[c]; });
+        }
+
+        function copyText(text, done) {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, fallback);
+              return;
+            }
+          } catch (e) {}
+          fallback();
+          function fallback() {
+            var t = document.createElement("textarea");
+            t.value = text;
+            t.setAttribute("readonly", "");
+            t.style.position = "fixed";
+            t.style.opacity = "0";
+            document.body.appendChild(t);
+            try { t.select(); document.execCommand("copy"); done(); } catch (e) {}
+            setTimeout(function () { t.remove(); }, 500);
+          }
         }
 
         function showWaiting() {
@@ -641,6 +750,8 @@
               : "اللينك مش فيه كود شهادة."
           );
           hintEl.hidden = false;
+          hintEl.textContent =
+            "التحقق بيحصل على السيرفر من سجل شهادات VoltHub. لو الكود مش موجود، يمكن الشهادة اتلغت أو الكود متكتبش صح.";
           bodyEl.innerHTML =
             '<div class="vbad">' +
             '<div class="try">' +
@@ -669,20 +780,9 @@
         }
 
         function showGood(r) {
-          /* الشكل اللي جاي من /api/record بيتحوّل لشكل الشهادة القديم
-             عشان رسم الكارت وتحميل الصورة يفضلوا زي ما هما. */
-          var rec = V.fromRow({
-            code: r.code,
-            holder_name: (r.holder && r.holder.name) || "",
-            holder_latin: (r.holder && r.holder.latin) || "",
-            unit_type: (r.unit && r.unit.type) || "",
-            unit_name: (r.unit && r.unit.name) || "",
-            unit_sub: (r.unit && r.unit.sub) || "",
-            issued_on: r.issued_on,
-            field_id: (r.field && r.field.id) || "",
-            stage_index: (r.stage && r.stage.index) || 0,
-            stages_total: (r.stage && r.stage.total) || 0
-          });
+          /* شكل /api/cert (السيرفر) → شكل الشهادة اللي الصفحة بترسمه.
+             التحويل في js/cert.js (fromRecord) عشان صفحة الشهادة تستعمله كمان. */
+          var rec = V.fromRecord(r);
           if (!rec) { showBad(""); return; }
           curRec = rec;
           curRecord = r;
@@ -692,23 +792,21 @@
           var shortLink = V.shortUrl(rec.id).replace(/^https?:\/\//, "");
           document.title = V.titleOf(rec) + " — VoltHub";
 
-          var pct = d.index && d.total ? Math.round((d.index / d.total) * 100) : 0;
           var dateTxt = rec.dateAr || V.fmtDateAr(rec.iso) || rec.date;
-          var prog =
-            d.index && d.total
-              ? '<div class="vprog"><div class="vpt"><span>المرحلة <b>' +
-                esc(d.index) +
-                "</b> من " +
-                esc(d.total) +
-                "</span><span>" +
-                pct +
-                "%</span></div>" +
-                '<div class="vpb"><i style="width:' + pct + '%"></i></div></div>'
-              : "";
+          var whatTxt = d.stage
+            ? (d.field && d.field !== d.stage ? d.field + " · " + d.stage : d.stage)
+            : d.field || rec.unit;
+          var factsLine =
+            "صادرة لـ <b>" + esc(rec.name) + "</b> — " + esc(whatTxt) + " · " + esc(dateTxt);
 
-          var unitHTML = d.stage
-            ? (d.field && d.field !== d.stage ? '<span class="fld">' + esc(d.field) + "</span>" : "") + esc(d.stage)
-            : esc(d.field || rec.unit);
+          /* الشهادة اللي جوه الإطار (pages/certificate) بتاخد السجل من هنا بدل ما
+             تعمل طلب تاني للسيرفر — الورقة بتظهر مع أول رسم للصفحة. */
+          try {
+            sessionStorage.setItem(
+              "volthub.cert.handoff.v1",
+              JSON.stringify({ code: rec.id, at: Date.now(), r: r })
+            );
+          } catch (e) {}
 
           var suspended = String(r.status || "active") !== "active";
           var tampered = r.integrity === "mismatch";
@@ -730,16 +828,19 @@
             statusEl.innerHTML = stateHTML(
               "", "✓",
               "شهادة صحيحة",
-              "مسجّلة في سجل VoltHub، وبياناتها جاية من السيرفر. الشهادة دي اتصدرت قبل ما بصمة السجل تتفعّل، فمفيش بصمة أصلية بتتقارن."
+              factsLine,
+              "مسجّلة في سجل VoltHub وبياناتها جاية من السيرفر. الشهادة دي اتصدرت قبل ما بصمة السجل تتفعّل، فمفيش بصمة أصلية بتتقارن."
             );
           } else {
             statusEl.innerHTML = stateHTML(
               "", "✓",
               "شهادة صحيحة",
+              factsLine,
               "مسجّلة في سجل VoltHub، وبياناتها مطابقة للبصمة اللي اتحفظت وقت الإصدار."
             );
           }
           hintEl.hidden = false;
+          hintEl.textContent = HINT_DEFAULT;
 
           var warn = tampered
             ? '<div class="vwarn"><b>تحذير:</b> في اختلاف بين بصمة السجل والبيانات المعروضة. الصفحة بتقرا من السيرفر، فالاختلاف معناه إن الصف نفسه اتغيّر بعد الإصدار.</div>'
@@ -752,26 +853,49 @@
             "<span>مصدر البيانات: <code>/api/cert</code></span>" +
             "</div>";
 
+          var liUrl = r.linkedin_url || (V.linkedInUrl ? V.linkedInUrl(rec) : "");
+
+          var recSummary = "";
+          try {
+            var st = window.VHRecord.stats(r);
+            var bits = [];
+            if (st.exams) bits.push(arNum(st.exams) + " امتحان");
+            if (st.projects) bits.push(arNum(st.projects) + " مشروع");
+            recSummary = bits.length ? bits.join(" · ") : "لسه مفيش امتحانات مسجّلة";
+          } catch (e) {}
+
           bodyEl.innerHTML =
             warn +
-            /* الشهادة نفسها: النسخة الجديدة (A4) مدمجة هنا. مفيش نسخة تانية معاها. */
+            /* الشهادة نفسها: النسخة A4 مدمجة هنا. تحت منها الإجراءات والسجل. */
             '<div class="vcertframe"><iframe id="certFrame" title="شهادة ' + esc(rec.name) + '" ' +
             'src="/pages/certificate?code=' + encodeURIComponent(rec.id) + '&amp;embed=1" scrolling="no" loading="lazy"></iframe></div>' +
             '<a class="vshort" href="/v/' + esc(rec.id) + '">' + esc(shortLink) + "</a>" +
-            '<div id="recHost"></div>' +
-            foot +
-            '<div class="vactions">' +
-            '<a class="vli" href="' + esc(window.VHRecord ? window.VHRecord.linkedInUrl(r) : "#") + '" target="_blank" rel="noopener noreferrer">' +
-            '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 22 10.9 22 14.3V21h-4v-6c0-1.6-.6-2.7-2-2.7-1.2 0-1.9.8-2.2 1.6-.1.3-.13.7-.13 1.1V21H9z"/></svg>' +
-            "<span>أضف الشهادة على LinkedIn</span></a>" +
-            '<p class="vli-note">بتفتح صفحة لينكدإن الرسمية «Add to Profile» بالاسم والجهة والشهر والسنة ولينك التحقق — مش بتضيف حاجة لوحدها.</p>' +
+            '<div class="vacts">' +
+            '<div class="vacts-h">الشهادة دي بتاعتك؟</div>' +
+            (liUrl
+              ? '<a class="vli" id="liBtn" href="' + esc(liUrl) + '" target="_blank" rel="noopener noreferrer">' +
+                LI_SVG +
+                "<span>أضف الشهادة على LinkedIn</span></a>" +
+                '<p class="vli-note">بتفتح صفحة لينكدإن الرسمية «Add to Profile» ومعاها اسم الشهادة والجهة والشهر والسنة ولينك التحقق — بتراجعها وتضغط حفظ.</p>'
+              : "") +
+            '<div class="vrow">' +
+            '<button class="vghost" type="button" id="copyBtn">انسخ لينك التحقق</button>' +
+            '<button class="vghost" type="button" id="shareBtn">شارك الشهادة</button>' +
+            '<a class="vghost vopen" href="/pages/certificate?code=' + encodeURIComponent(rec.id) + '">افتح الشهادة كاملة</a>' +
+            '<button class="vghost" type="button" id="dlPng">تنزيل PNG</button>' +
+            "</div>" +
+            "</div>" +
             '<a class="vcta" href="' + esc(href) + '"><span>اعمل زي ' + esc(rec.name) + '</span><span class="arw">←</span></a>' +
             '<p class="vcta-note">نفس المجال من الأول، خطوة بخطوة، مجانًا.</p>' +
-            '<div class="vrow">' +
-            '<button class="vghost" type="button" id="dlPng">تنزيل الشهادة (PNG)</button>' +
-            '<a class="vghost vopen" href="/pages/certificate?code=' + encodeURIComponent(rec.id) + '">افتح الشهادة في صفحة كاملة</a>' +
-            '<button class="vghost" type="button" id="copyBtn">انسخ لينك الشهادة</button>' +
-            "</div></div>";
+            '<details class="vrec" id="recDetails">' +
+            '<summary><span>سجل التعلّم الكامل</span><em>' + esc(recSummary) + "</em></summary>" +
+            '<div id="recHost"></div>' +
+            "</details>" +
+            '<details class="vtech">' +
+            '<summary><span>تفاصيل التحقق</span><em>' + esc(r.code) + "</em></summary>" +
+            "<p>الكود بيتحقق منه على السيرفر من سجل شهادات VoltHub، والصفحة بتقارن بصمة السجل بالبصمة اللي اتحفظت وقت الإصدار. أي حد عنده اللينك يقدر يعيد نفس التحقق.</p>" +
+            foot +
+            "</details>";
 
           /* ارتفاع الإطار = مقاس الشهادة نفسه (A4 بالعرض 297×210)، فالورقة بتتملى بالظبط */
           var fr = document.getElementById("certFrame");
@@ -788,13 +912,16 @@
             window.addEventListener("resize", syncFrame);
           }
 
-          /* سجل التعلّم: بيترسم من نفس البيانات اللي فوق (اللي جاية من السيرفر) */
+          /* سجل التعلّم: بيترسم من نفس البيانات اللي فوق (اللي جاية من السيرفر).
+             مطوي افتراضيًا للزائر، ومفتوح لصاحب الشهادة. */
           try {
             if (window.VHRecord) window.VHRecord.mount(document.getElementById("recHost"), r, {});
           } catch (e) {
             var host = document.getElementById("recHost");
             if (host) host.innerHTML = "";
           }
+          var det = document.getElementById("recDetails");
+          if (det && r.viewer && r.viewer.is_owner) det.open = true;
 
           /* تنزيل الشهادة: بيستخدم نفس محرّك التصدير اللي في صفحة A4
              (جوه الإطار، نفس الأصل) — فاللي بيتنزّل هو اللي على الشاشة. */
@@ -820,26 +947,29 @@
 
           var cp = document.getElementById("copyBtn");
           if (cp) cp.addEventListener("click", function () {
+            copyText(V.shortUrl(rec.id), function () {
+              cp.textContent = "اتنسخ ✓";
+              setTimeout(function () { cp.textContent = "انسخ لينك التحقق"; }, 1800);
+            });
+          });
+
+          /* المشاركة: شيت المشاركة بتاع الموبايل لو موجود، وإلا نسخ اللينك */
+          var sh = document.getElementById("shareBtn");
+          if (sh) sh.addEventListener("click", function () {
             var url = V.shortUrl(rec.id);
             var done = function () {
-              cp.textContent = "اتنسخ ✓";
-              setTimeout(function () { cp.textContent = "انسخ لينك الشهادة"; }, 1800);
+              sh.textContent = "اتفتح ✓";
+              setTimeout(function () { sh.textContent = "شارك الشهادة"; }, 1800);
             };
-            try {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(url).then(done, fallback);
-              } else fallback();
-            } catch (e) { fallback(); }
-            function fallback() {
-              var t = document.createElement("textarea");
-              t.value = url;
-              t.setAttribute("readonly", "");
-              t.style.position = "fixed";
-              t.style.opacity = "0";
-              document.body.appendChild(t);
-              try { t.select(); document.execCommand("copy"); done(); } catch (e) {}
-              setTimeout(function () { t.remove(); }, 500);
+            if (navigator.share) {
+              navigator.share({
+                title: V.titleOf(rec) + " — VoltHub",
+                text: V.shareText ? V.shareText(rec) : "",
+                url: url
+              }).then(done).catch(function () {});
+              return;
             }
+            copyText(url, done);
           });
         }
 
@@ -849,7 +979,7 @@
           if (!code) { showBad(""); return; }
           showWaiting();
           if (!window.VHRecord) { showBad(code); return; }
-          window.VHRecord.fetchRecord(code).then(function (r) {
+          window.VHRecord.fetchRecord(code, { prefetch: window.__VH_PREFETCH }).then(function (r) {
             if (r && r.ok) showGood(r);
             else showBad(code);
           }).catch(function (err) {

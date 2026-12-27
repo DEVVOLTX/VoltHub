@@ -2752,7 +2752,7 @@
     var n = isField ? FIELD_N : STAGE_N;
     items = items.slice(0, n).map(function (it) {
       var opts = it.o.map(function (t, i) { return { t: t, correct: i === 0 }; });
-      return { q: it.q, s: it.s, st: it.st, ex: it.ex || '', opts: shuffle(opts) };
+      return { id: it.id, q: it.q, s: it.s, st: it.st, ex: it.ex || '', opts: shuffle(opts) };
     });
     S = {
       fieldId: fieldId,
@@ -2847,6 +2847,9 @@
           ? 'نجحت. ' + (isField ? 'شهادة المسار الكامل اتفتحت.' : 'شهادة المرحلة دي اتفتحت.') + ' تقدر تطلبها من صفحة اطلب شهادتك.'
           : 'محتاج ' + ar(pass) + ' صح عشان تنجح. شوف تحت إيه اللي غلط، واقرا الإجابة الصح، وجرّب تاني — المحاولات مفتوحة.') + '</p>' +
         '</div>' +
+        (S.answers.some(function (a, i) { return a != null && !S.items[i].opts[a].correct; })
+          ? '<p class="xr-hint">الأسئلة اللي غلطت فيها اتسجّلت في «اختبرني في اللي غلطت فيه» — هترجعلك للمراجعة بعد ٣ أيام وبعد أسبوع.</p>'
+          : '') +
         '<div class="xh-review">' + S.items.map(function (item, i) {
           var a = S.answers[i];
           var right = a != null && item.opts[a].correct;
@@ -2886,6 +2889,7 @@
       return n + (a != null && S.items[i].opts[a].correct ? 1 : 0);
     }, 0);
     saveResult(S.fieldId, isField ? 'field' : 'stage', S.pi, score, S.total);
+    captureSession(S);
     S.done = true;
     renderModal();
     fireChange();
@@ -5366,6 +5370,425 @@ bankMerge("dialects", { field: [
     });
   })();
 
+  /* ============================================================
+     «اختبرني في اللي غلطت فيه» — مراجعة الأخطاء
+     ------------------------------------------------------------
+     أي سؤال بيغلط فيه المتعلّم في اختبار مرحلة أو اختبار مجال بيتسجّل
+     هنا، وبيرجعله تلقائيًا: أول مرة بعد ٣ أيام من الغلطة، وتاني مرة بعد
+     أسبوع من نفس الغلطة. لو غلط فيه تاني وقت المراجعة، الدورة بتبدأ من
+     أولها (٣ أيام وبعدها أسبوع)، ولو جاوبه صح في المرتين بيخرج من الطابور.
+     التخزين: volthub.exams.wrong.v1 — بنفس مظروف باقي المفاتيح عشان
+     يتزامن مع الحساب زي نتايج الاختبارات.
+     ============================================================ */
+  var K_WRONG = 'volthub.exams.wrong.v1';
+  var DAY_MS = 24 * 60 * 60 * 1000;
+  var REVIEW_GAP = [3 * DAY_MS, 7 * DAY_MS];   /* بعد ٣ أيام، وبعد أسبوع */
+  var WRONG_MAX = 300;                         /* أقصى عدد أسئلة في الطابور */
+  var REVIEW_PER_SESSION = 20;                 /* أقصى عدد أسئلة في جلسة مراجعة */
+  var MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+    'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  /* ---------- التخزين ---------- */
+  function loadWrong() {
+    var empty = { v: 1, items: {} };
+    var raw = null;
+    try { raw = localStorage.getItem(K_WRONG); } catch (e) { return empty; }
+    if (!raw) return empty;
+    var p = null;
+    try { p = JSON.parse(raw); } catch (e) { return empty; }
+    if (p && typeof p === 'object' && p.__volthub === 2) p = p.data;
+    if (!p || typeof p !== 'object') return empty;
+    if (!p.items || typeof p.items !== 'object') p.items = {};
+    return p;
+  }
+  function saveWrong(all) {
+    try {
+      localStorage.setItem(K_WRONG, JSON.stringify({ __volthub: 2, t: Date.now(), data: all }));
+      return true;
+    } catch (e) { return false; }
+  }
+  function wrongKey(fieldId, id) { return String(fieldId) + '|' + String(id); }
+  function wrongDueAt(it) {
+    var ck = Math.max(0, Math.min(REVIEW_GAP.length - 1, (it && it.ck) || 0));
+    return (+(it && it.t) || 0) + REVIEW_GAP[ck];
+  }
+  function wrongQueue() {
+    var all = loadWrong(), out = [];
+    Object.keys(all.items).forEach(function (k) {
+      var it = all.items[k];
+      if (!it || !it.q || (it.ck || 0) >= REVIEW_GAP.length) return;
+      out.push(it);
+    });
+    out.sort(function (a, b) { return wrongDueAt(a) - wrongDueAt(b); });
+    return out;
+  }
+  function wrongDue(now) {
+    now = now || Date.now();
+    return wrongQueue().filter(function (it) { return wrongDueAt(it) <= now; });
+  }
+
+  /* شرح السؤال: المحرّك مش شايله مع الجلسة، فبنجيبه من البنك نفسه بالـid */
+  function bankExplanation(fieldId, qid) {
+    var b = fieldBank(fieldId);
+    if (!b) return '';
+    var m = /^s(\d+)#(\d+)$/.exec(String(qid));
+    if (m) {
+      var arr = (b.stages || {})[m[1]];
+      var q = arr && arr[+m[2]];
+      return (q && q[3]) || '';
+    }
+    var mf = /^f#(\d+)$/.exec(String(qid));
+    if (mf) {
+      var qf = (b.field || [])[+mf[1]];
+      return (qf && qf[3]) || '';
+    }
+    return '';
+  }
+
+  function pruneWrong(all) {
+    var keys = Object.keys(all.items);
+    if (keys.length <= WRONG_MAX) return;
+    keys.sort(function (a, b) {
+      var A = all.items[a], B = all.items[b];
+      var doneA = (A.ck || 0) >= REVIEW_GAP.length ? 0 : 1;   /* اللي خلّص مراجعته الأول */
+      var doneB = (B.ck || 0) >= REVIEW_GAP.length ? 0 : 1;
+      if (doneA !== doneB) return doneA - doneB;
+      return (+A.t || 0) - (+B.t || 0);                        /* وبعدها الأقدم */
+    });
+    keys.slice(0, keys.length - WRONG_MAX).forEach(function (k) { delete all.items[k]; });
+  }
+
+  function wrongChanged() {
+    try { window.dispatchEvent(new CustomEvent('vhexamwrongchange')); } catch (e) {}
+  }
+
+  /* تسجيل غلطة واحدة (أو إعادة تصفير الدورة لو السؤال رجع واتغلط فيه تاني) */
+  function noteWrong(fieldId, kind, pi, item, wrongText) {
+    if (!item || !item.q || !item.id) return null;
+    var all = loadWrong();
+    var key = wrongKey(fieldId, item.id);
+    var prev = all.items[key];
+    var opts = item.opts || [];
+    var ci = 0, i;
+    for (i = 0; i < opts.length; i++) { if (opts[i] && opts[i].correct) { ci = i; break; } }
+    all.items[key] = {
+      f: fieldId,
+      k: kind === 'field' ? 'field' : 'stage',
+      p: (pi == null || pi === 'f' ? null : +pi),
+      id: item.id,
+      q: item.q,
+      o: opts.map(function (o) { return o && o.t; }),
+      ci: ci,
+      ex: item.ex || bankExplanation(fieldId, item.id),
+      w: wrongText || '',
+      t: Date.now(),
+      ck: 0,
+      n: ((prev && prev.n) || 0) + 1
+    };
+    pruneWrong(all);
+    saveWrong(all);
+    wrongChanged();
+    return all.items[key];
+  }
+
+  /* بعد أي اختبار: كل سؤال اتجاوب غلط بيتسجّل في طابور المراجعة */
+  function captureSession(sess) {
+    if (!sess || !sess.items || !sess.items.length) return 0;
+    if (sess.kind === 'review') return 0;
+    var n = 0;
+    sess.items.forEach(function (item, i) {
+      var a = sess.answers ? sess.answers[i] : null;
+      if (a == null) return;
+      var opt = item.opts && item.opts[a];
+      if (!opt || opt.correct) return;
+      noteWrong(sess.fieldId, sess.kind, sess.pi, item, opt.t);
+      n++;
+    });
+    return n;
+  }
+
+  /* ---------- كارت الرئيسية ---------- */
+  function qWord(n) {
+    n = +n || 0;
+    if (n === 1) return 'سؤال واحد';
+    if (n === 2) return 'سؤالين';
+    return ar(n) + ' أسئلة';
+  }
+  function startOfDay(d) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  }
+  function fmtWhen(ts) {
+    if (!ts) return '';
+    var d = new Date(ts);
+    var days = Math.round((startOfDay(d) - startOfDay(new Date())) / DAY_MS);
+    if (days <= 0) return 'النهارده';
+    if (days === 1) return 'بكرة';
+    if (days === 2) return 'بعد يومين';
+    if (days <= 10) return 'بعد ' + ar(days) + ' أيام';
+    return 'يوم ' + ar(d.getDate()) + ' ' + MONTHS_AR[d.getMonth()];
+  }
+
+  function ensureReviewCSS() {
+    if (document.getElementById('xrCSS')) return;
+    var st = document.createElement('style');
+    st.id = 'xrCSS';
+    st.textContent = [
+      '.xr-card{margin:16px 0 4px;padding:16px 16px 14px;border-radius:20px;border:1px solid rgba(0,212,232,.26);background:linear-gradient(160deg,rgba(0,212,232,.10),rgba(255,255,255,.02));box-shadow:var(--shadow)}',
+      '.xr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}',
+      '.xr-title{margin:0;font-size:1.06rem;color:var(--text);display:flex;align-items:center;gap:8px}',
+      '.xr-sub{margin:0;font-size:.8rem;color:var(--muted);line-height:1.75}',
+      '.xr-badge{flex:none;font-weight:800;font-size:.78rem;padding:5px 11px;border-radius:999px;color:#ffd0d0;background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.38)}',
+      '.xr-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}',
+      '.xr-btn{font:inherit;font-weight:800;font-size:.92rem;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;color:#04161b;background:linear-gradient(135deg,#00d4e8,#39e58c);box-shadow:0 10px 24px -16px rgba(0,212,232,.9);transition:transform .12s}',
+      '.xr-btn:active{transform:translateY(1px)}',
+      '.xr-next{font-size:.76rem;color:var(--muted);line-height:1.7}',
+      '.xr-hint{margin:10px 0 0;font-size:.76rem;color:var(--muted);line-height:1.8}',
+      '.xr-why{display:block;margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(0,212,232,.07);border-right:3px solid rgba(0,212,232,.55);font-size:12.5px;line-height:1.85;color:#bcd7e2}',
+      '.xr-sum{display:flex;flex-direction:column;gap:8px;margin-top:14px}',
+      '.xr-li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.75;padding:9px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}',
+      '.xr-li.ok{border-color:rgba(57,229,140,.35)}',
+      '.xr-li.no{border-color:rgba(255,107,107,.35)}',
+      '.xr-li .k{flex:none;font-weight:800}',
+      '.xr-li.ok .k{color:#7cf0b3}',
+      '.xr-li.no .k{color:#ffb3b3}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function reviewCardHTML() {
+    var q = wrongQueue();
+    if (!q.length) return '';
+    var now = Date.now();
+    var due = q.filter(function (it) { return wrongDueAt(it) <= now; });
+    var nextAt = 0;
+    q.forEach(function (it) {
+      var d = wrongDueAt(it);
+      if (d > now && (!nextAt || d < nextAt)) nextAt = d;
+    });
+    var sig = q.length + ':' + due.length + ':' + nextAt;
+    var sub = due.length
+      ? (due.length === 1
+        ? 'سؤال واحد غلطت فيه في اختباراتك — مستني مراجعة دلوقتي.'
+        : qWord(due.length) + ' غلطت فيهم في اختباراتك — مستنية مراجعة دلوقتي.')
+      : ('مفيش حاجة مستنية النهارده — أقرب مراجعة ' + fmtWhen(nextAt) + '.');
+    var btn = due.length
+      ? '<button class="xr-btn" type="button" data-xr-open>ابدأ المراجعة</button>'
+      : '';
+    var extra = (due.length && q.length > due.length)
+      ? ('وكمان ' + qWord(q.length - due.length) + ' في الطابور بعد كده')
+      : (due.length ? '' : (qWord(q.length) + ' في الطابور'));
+    return '<section class="xr-card" id="xrHome" data-sig="' + sig + '">' +
+      '<div class="xr-head"><h2 class="xr-title">اختبرني في اللي غلطت فيه</h2>' +
+      '<span class="xr-badge">' + (due.length ? (due.length === 1 ? 'سؤال مستني' : ar(due.length) + ' مستنية') : (q.length === 1 ? 'سؤال' : ar(q.length) + ' أسئلة')) + '</span></div>' +
+      '<p class="xr-sub">' + sub + '</p>' +
+      (btn ? '<div class="xr-row">' + btn + (extra ? '<span class="xr-next">' + extra + '</span>' : '') + '</div>' : '') +
+      '<p class="xr-hint">كل سؤال غلطت فيه بيرجعلك بعد ٣ أيام، وبعدها بعد أسبوع — لحد ما تجاوبه صح في المرتين.</p>' +
+      '</section>';
+  }
+
+  function mountReviewCard() {
+    var host = document.getElementById('questHome');
+    var card = document.getElementById('xrHome');
+    if (!host) { if (card && card.parentNode) card.parentNode.removeChild(card); return; }
+    ensureReviewCSS();
+    var html = reviewCardHTML();
+    if (!html) { if (card && card.parentNode) card.parentNode.removeChild(card); return; }
+    var sig = (html.match(/data-sig="([^"]*)"/) || [])[1] || '';
+    if (card && card.getAttribute('data-sig') === sig) return;
+    if (card && card.parentNode) card.parentNode.removeChild(card);
+    host.insertAdjacentHTML('afterend', html);
+  }
+
+  /* ---------- جلسة المراجعة ---------- */
+  var RV = null;
+
+  function makePerm(it) {
+    var a = [], i;
+    for (i = 0; i < ((it && it.o) || []).length; i++) a.push(i);
+    return shuffle(a);
+  }
+
+  function openReview() {
+    var due = wrongDue();
+    if (!due.length) return null;
+    RV = {
+      list: due.slice(0, REVIEW_PER_SESSION),
+      idx: 0, sel: null, graded: false, right: 0, log: [], done: false, perm: null
+    };
+    RV.perm = makePerm(RV.list[0]);
+    renderReview();
+    return RV;
+  }
+
+  function closeReview() {
+    var ov = document.getElementById('xrOverlay');
+    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    RV = null;
+    mountReviewCard();
+  }
+
+  function reviewPick(oi) {
+    if (!RV || RV.done || RV.graded) return;
+    var it = RV.list[RV.idx];
+    RV.sel = oi;
+    RV.graded = true;
+    var right = oi === it.ci;
+    var all = loadWrong();
+    var key = wrongKey(it.f, it.id);
+    var cur = all.items[key];
+    if (cur) {
+      if (right) {
+        cur.ck = Math.min(REVIEW_GAP.length, (cur.ck || 0) + 1);
+      } else {
+        cur.t = Date.now();
+        cur.ck = 0;
+        cur.n = (cur.n || 1) + 1;
+        cur.w = it.o[oi] || '';
+      }
+      all.items[key] = cur;
+      saveWrong(all);
+      it.ck = cur.ck; it.t = cur.t; it.n = cur.n;
+    }
+    if (right) RV.right++;
+    RV.log.push({ ok: right, q: it.q });
+    wrongChanged();
+    renderReview();
+  }
+
+  function reviewNext() {
+    if (!RV || !RV.graded) return;
+    if (RV.idx + 1 < RV.list.length) {
+      RV.idx++;
+      RV.sel = null;
+      RV.graded = false;
+      RV.perm = makePerm(RV.list[RV.idx]);
+      renderReview();
+      return;
+    }
+    RV.done = true;
+    renderReview();
+    mountReviewCard();
+  }
+
+  function renderReview() {
+    if (!RV) return;
+    ensureCSS();
+    ensureReviewCSS();
+    var ov = document.getElementById('xrOverlay');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.className = 'xh-ov';
+      ov.id = 'xrOverlay';
+      ov.setAttribute('role', 'dialog');
+      ov.setAttribute('aria-modal', 'true');
+      document.body.appendChild(ov);
+      ov.addEventListener('click', function (e) { if (e.target === ov) closeReview(); });
+    }
+    var html = '<div class="xh-modal">' +
+      '<div class="xh-mhead"><div><b>اختبرني في اللي غلطت فيه</b>' +
+      '<small>' + qWord(RV.list.length) + ' · مراجعة الأخطاء</small></div>' +
+      '<button class="xh-x" type="button" data-xr-close aria-label="إغلاق">✕</button></div>';
+
+    if (!RV.done) {
+      var it = RV.list[RV.idx];
+      var pct = Math.round(RV.idx / RV.list.length * 100);
+      var bits = [fieldName(it.f)];
+      if (it.k === 'stage') {
+        var info = phaseInfo(it.f, it.p);
+        if (info && info.title) bits.push(info.title);
+      } else {
+        bits.push('اختبار المجال');
+      }
+      html += '<div class="xh-body">' +
+        '<div class="xh-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<span class="xh-tag">' + esc(bits.join(' · ')) + '</span>' +
+        '<p class="xh-q">' + esc(it.q) + '</p>' +
+        RV.perm.map(function (oi, pos) {
+          var cls = 'xh-opt';
+          if (RV.graded) {
+            if (oi === it.ci) cls += ' right';
+            else if (RV.sel === oi) cls += ' wrong';
+          } else if (RV.sel === oi) {
+            cls += ' on';
+          }
+          return '<button class="' + cls + '" type="button" data-xr-opt="' + oi + '"' +
+            (RV.graded ? ' disabled' : '') + '>' +
+            '<span class="k">' + ar(pos + 1) + '</span><span>' + esc(it.o[oi]) + '</span></button>';
+        }).join('') +
+        (RV.graded
+          ? '<div class="xr-why">' +
+            (RV.sel === it.ci ? '✔ إجابتك صح.' : '✕ إجابتك غلط — الصح: ' + esc(it.o[it.ci]) + '.') +
+            (it.ex ? '<br>' + esc(it.ex) : '') + '</div>'
+          : '') +
+        '</div>' +
+        '<div class="xh-foot"><span class="xh-count">' + ar(RV.idx + 1) + ' / ' + ar(RV.list.length) + '</span>' +
+        (RV.graded
+          ? '<button class="xh-btn" type="button" data-xr-next>' +
+            (RV.idx + 1 === RV.list.length ? 'خلّص واعرف النتيجة' : 'السؤال اللي بعده') + '</button>'
+          : '<span class="xh-count">اختار إجابة</span>') +
+        '</div>';
+    } else {
+      var total = RV.log.length, right = RV.right;
+      var left = wrongQueue().length;
+      var allRight = right === total;
+      html += '<div class="xh-body">' +
+        '<div class="xh-res">' +
+        '<div class="xh-score ' + (allRight ? 'ok' : 'no') + '" dir="ltr">' + ar(right) + ' / ' + ar(total) + '</div>' +
+        '<p>' + (allRight
+          ? 'جاوبت كلهم صح — الأسئلة دي خرجت من طابور المراجعة.'
+          : 'اللي غلطت فيه تاني رجع للطابور من أول وجديد، وهيرجعلك بعد ٣ أيام.') + '</p>' +
+        '</div>' +
+        '<div class="xr-sum">' + RV.log.map(function (r) {
+          return '<div class="xr-li ' + (r.ok ? 'ok' : 'no') + '"><span class="k">' +
+            (r.ok ? '✔' : '✕') + '</span><span>' + esc(r.q) + '</span></div>';
+        }).join('') + '</div>' +
+        '<p class="xr-hint">' + (left
+          ? ('باقي ' + qWord(left) + ' في طابور المراجعة.')
+          : 'طابور المراجعة فاضي دلوقتي.') + '</p>' +
+        '</div>' +
+        '<div class="xh-foot"><span class="xh-count">مراجعة الأخطاء</span>' +
+        '<button class="xh-btn" type="button" data-xr-close>تمام</button></div>';
+    }
+    html += '</div>';
+    ov.innerHTML = html;
+  }
+
+  /* ---------- الأحداث والتشغيل ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-xr-open]')) {
+      e.preventDefault();
+      openReview();
+      return;
+    }
+    if (!RV) return;
+    if (t.closest('[data-xr-close]')) { closeReview(); return; }
+    var opt = t.closest('[data-xr-opt]');
+    if (opt) { reviewPick(+opt.getAttribute('data-xr-opt')); return; }
+    if (t.closest('[data-xr-next]')) { reviewNext(); return; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && RV) closeReview();
+  });
+
+  function bootReview() {
+    mountReviewCard();
+    if (window.MutationObserver) {
+      var pend = false;
+      new MutationObserver(function () {
+        if (pend) return;
+        pend = true;
+        setTimeout(function () { pend = false; mountReviewCard(); }, 80);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    window.addEventListener('hashchange', function () { setTimeout(mountReviewCard, 60); });
+    window.addEventListener('vhexamwrongchange', function () { setTimeout(mountReviewCard, 0); });
+    [200, 700, 1500, 2600].forEach(function (ms) { setTimeout(mountReviewCard, ms); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootReview);
+  else bootReview();
+
   window.VOLTHUB_EXAMS = {
     STAGE_N: STAGE_N, STAGE_PASS: STAGE_PASS, FIELD_N: FIELD_N, FIELD_PASS: FIELD_PASS,
     hasStage: hasStage,
@@ -5378,6 +5801,12 @@ bankMerge("dialects", { field: [
     fieldPassed: fieldPassed,
     open: function (fieldId, pi) { return open(fieldId, pi); },
     onChange: onChange,
+    /* «اختبرني في اللي غلطت فيه» */
+    wrongQueue: wrongQueue,
+    wrongDue: wrongDue,
+    wrongDueAt: wrongDueAt,
+    openReview: function () { return openReview(); },
+    wrongStorageKey: K_WRONG,
     /* تقرير جاهز يتحفظ مع طلب الشهادة */
     report: function (fieldId, kind, pi) {
       var r = kind === 'field' ? fieldResult(fieldId) : stageResult(fieldId, pi);
@@ -5793,7 +6222,7 @@ bankMerge("dialects", { field: [
     var n = isField ? FIELD_N : STAGE_N;
     items = items.slice(0, n).map(function (it) {
       var opts = it.o.map(function (t, i) { return { t: t, correct: i === 0 }; });
-      return { q: it.q, s: it.s, st: it.st, opts: shuffle(opts) };
+      return { id: it.id, q: it.q, s: it.s, st: it.st, opts: shuffle(opts) };
     });
     S = {
       fieldId: fieldId,
@@ -5883,11 +6312,14 @@ bankMerge("dialects", { field: [
       var ok = score >= pass;
       html += '<div class="xh-body">' +
         '<div class="xh-res">' +
-        '<div class="xh-score ' + (ok ? 'ok' : 'no') + '">' + ar(score) + '/' + ar(S.total) + '</div>' +
+        '<div class="xh-score ' + (ok ? 'ok' : 'no') + '" dir="ltr">' + ar(score) + ' / ' + ar(S.total) + '</div>' +
         '<p>' + (ok
           ? 'نجحت. ' + (isField ? 'شهادة المسار الكامل اتفتحت.' : 'شهادة المرحلة دي اتفتحت.') + ' تقدر تطلبها من صفحة اطلب شهادتك.'
           : 'محتاج ' + ar(pass) + ' صح عشان تنجح. شوف تحت إيه اللي غلط، واقرا الإجابة الصح، وجرّب تاني — المحاولات مفتوحة.') + '</p>' +
         '</div>' +
+        (S.answers.some(function (a, i) { return a != null && !S.items[i].opts[a].correct; })
+          ? '<p class="xr-hint">الأسئلة اللي غلطت فيها اتسجّلت في «اختبرني في اللي غلطت فيه» — هترجعلك للمراجعة بعد ٣ أيام وبعد أسبوع.</p>'
+          : '') +
         '<div class="xh-review">' + S.items.map(function (item, i) {
           var a = S.answers[i];
           var right = a != null && item.opts[a].correct;
@@ -5926,6 +6358,7 @@ bankMerge("dialects", { field: [
       return n + (a != null && S.items[i].opts[a].correct ? 1 : 0);
     }, 0);
     saveResult(S.fieldId, isField ? 'field' : 'stage', S.pi, score, S.total);
+    captureSession(S);
     S.done = true;
     renderModal();
     fireChange();
@@ -6412,6 +6845,279 @@ bankMerge("dialects", { field: [
     });
     window.__examAnswerOrderFixed = fixed;
     window.__examAnswerOrderBanks = banks;
+  })();
+
+  /* ============================================================
+     سد فجوات المحتوى — ٢٨ ديسمبر ٢٠٢٦
+     بنوك المراحل اللي كانت من غير امتحان في ٣ مجالات:
+     أساسيات الكمبيوتر · مهارات · الطالب (البكالوريا المصرية).
+     كل سؤال مكتوب من خطوات مرحلته نفسها، والإجابة الصح أول
+     عنصر والمحرّك بيخلط الاختيارات وقت العرض. النجاح ٤ من ٥.
+     المراحل بتتحدد بالعنوان مش بالرقم، فلو ترتيب المراحل اتغيّر
+     السؤال بيروح لمرحلته الصح لوحده.
+     ============================================================ */
+  (function () {
+    function addByTitle(fid, byTitle) {
+      var f = ((window.VOLTHUB_DATA || {}).fields || []).filter(function (x) { return x && x.id === fid; })[0];
+      if (!f) return;
+      var stages = {};
+      Object.keys(byTitle).forEach(function (title) {
+        var pi = -1;
+        (f.phases || []).forEach(function (p, i) { if (p && p.title === title) pi = i; });
+        if (pi < 0) return;
+        var key = String(pi);
+        var cur = ((BANK[fid] || {}).stages || {})[key] || [];
+        if (cur.length >= 5) return;
+        stages[key] = byTitle[title].map(function (q) { return Array.isArray(q) ? q : [q.q, [q.a].concat(q.w), q.s, q.ex]; });
+      });
+      if (Object.keys(stages).length) bankMerge(fid, { stages: stages });
+    }
+    addByTitle("computerbasics", {
+      "جوه الجهاز": [
+        ["الرام (RAM) بتعمل إيه بالظبط؟", ["ذاكرة مؤقتة بيمسح محتواها لما الجهاز يقفل", "بتخزّن ملفاتك بشكل دائم", "بترسم الصورة على الشاشة", "بتزوّد سرعة الإنترنت"], 0, "الرام شغل مؤقت، والتخزين هو اللي بيحفظ. أشهر لبس عند المبتدئين."],
+        ["عايز الويندوز والبرامج تفتح أسرع، أنهي قطعة تغييرها بيفرق أكتر؟", ["ترقية التخزين لـSSD", "كارت شاشة أقوى", "مزود قدرة أكبر", "كيس أوسع"], 2, "المرحلة بتقول إن SSD بيفرق في السرعة أكتر من المعالج نفسه."],
+        ["وظيفة نظام التشغيل الأساسية إيه؟", ["وسيط بين العتاد والبرامج ويدير الموارد", "بيحفظ الملفات على الهارد", "بيوصل الكهرباء للقطع", "بيبرد المعالج"], 1, "من غير نظام تشغيل الجهاز قطعة حديد، وكل البرامج بتتكلم مع العتاد من خلاله."],
+        ["لوحة الأم (Motherboard) وظيفتها إيه؟", ["بتربط القطع ببعض وتخليها تتكلم", "بتخزّن الملفات", "بتشغّل الشاشة", "بتولّد الكهرباء"], 0, "المعالج والذاكرة والتخزين بيركبوا عليها وهي اللي بتربطهم."],
+        ["٨ جيجا رام تكفي مين؟", ["الشغل العادي: تصفح وملفات وأوفيس", "الألعاب الثقيلة بأعلى إعدادات", "مونتاج فيديو 4K", "تشغيل سيرفرات"], 2, "المرحلة بتحدد ٨ جيجا كحد أدنى للشغل العادي، والاستخدام هو اللي بيحدد الباقي."],
+        ["قبل ما تشتري جهاز، أول حاجة تحددها إيه؟", ["الاستخدام الفعلي اللي هتعمله", "أقصى سعر في السوق", "أشهر ماركة", "شكل الكيس"], 2, "الاستخدام بيحدد المواصفات، وشراء الأقوى بلا حاجة بيضيع فلوس."]
+      ],
+      "ويندوز": [
+        ["المسار C:\\Users\\Ali\\Documents بيدل على إيه؟", ["مكان المجلد جوه جهازك", "نوع الملف", "اسم البرنامج", "حجم الملف"], 1, "المسار بيدل على المكان، والامتداد بيدل على النوع."],
+        ["ملف امتداده .exe معناه إيه؟", ["ملف برنامج قابل للتشغيل", "صورة", "مستند نص", "فيديو"], 1, "الامتداد بيدل على النوع، و.exe ملف تنفيذي."],
+        ["الفرق بين «نسخ» و«اختصار» إيه؟", ["النسخ بياخد صورة من الملف، والاختصار لينك بيشاور عليه", "الاتنين نفس الحاجة", "الاختصار بينقل الملف من مكانه", "النسخ بيمسح الأصل"], 1, "الاختصار مش ملف حقيقي، ولو مسحت الأصل الاختصار بيبوظ."],
+        ["تنزّل برنامج جديد منين؟", ["من الموقع الرسمي للمطوّر", "من أول نتيجة إعلان في جوجل", "من جروب تليجرام", "من مواقع الكراك"], 2, "التثبيت من المصدر الرسمي بيقلل البرمجيات الضارة."],
+        ["إزالة برنامج من الإعدادات بتأثر على ملفاتك الشخصية؟", ["لأ، بتشيل البرنامج بس", "أيوه بتمسح كل حاجة", "بتمسح الصور بس", "بتفرمت الهارد"], 2, "الإزالة النظيفة بتحرر مساحة وبتحافظ على ملفاتك."],
+        ["عايز تلاقي إعداد معين في ويندوز بسرعة؟", ["تكتب اسمه في خانة البحث جوه الإعدادات", "تدور في كل صفحة لوحدك", "تعمل ريستارت", "تفتح الطرفية"], 0, "البحث جوه الإعدادات بيوفر وقت كل مرة."]
+      ],
+      "الملفات والنسخ": [
+        ["هيكل مجلدات ثابت (مشاريع / صور / مستندات / تحميلات) بيفيد في إيه؟", ["بتلاقي الملف بسرعة بدل ما تدور", "بيزوّد مساحة الهارد", "بيسرّع الإنترنت", "بيحمي من الفيروسات"], 0, "التنظيم بيوفر ساعات بحث على المدى الطويل."],
+        ["اسم الملف بيبدأ بتاريخ زي 2026-12-11-تقرير بيفيد ليه؟", ["الترتيب بيبقى منطقي والبحث أسهل", "بيصغّر حجم الملف", "بيخلي الملف مستخبي", "بيشغّل الملف تلقائي"], 0, "التسمية الموحدة بتخلي البحث أسرع."],
+        ["قاعدة ٣-٢-١ في النسخ الاحتياطي معناها إيه؟", ["٣ نسخ على وسيطين مختلفين، وواحدة برّه الجهاز", "٣ نسخ على نفس الهارد", "نسخة واحدة على ٣ أجهزة", "٣ نسخ في نفس المجلد"], 1, "التنويع في الوسيط هو اللي بيحميك من تلف الجهاز نفسه."],
+        ["إمتى تتأكد إن نسختك الاحتياطية شغالة؟", ["لما تجرّب استرجاع ملف منها فعلًا", "لما تنقلها لهارد تاني", "لما تسمّي المجلد backup", "لما ترفعها على جروب"], 1, "النسخة اللي ما اتجربتش استرجاعها مش مضمونة."],
+        ["نسختين على نفس الهارد الخارجي بيحميوك من إيه؟", ["مش بيحميوك من تلف الهارد نفسه", "من سرقة اللابتوب", "من الفيروسات", "من الحريق"], 1, "لو الوسيط واحد، تلفه بيضيع النسختين مع بعض."]
+      ],
+      "الطرفية": [
+        ["الطرفية إيه؟", ["نافذة بتكتب فيها أوامر بدل ما تدوس", "برنامج تحميل", "لعبة", "لوحة مفاتيح افتراضية"], 0, "واجهة نصية بتنفّذ أوامر مباشرة، وأسرع من النقر في مهام كتير."],
+        ["أمر cd بيعمل إيه؟", ["بينقلك لمجلد تاني", "بيعرض الملفات", "بينشئ مجلد", "بيحذف ملف"], 1, "cd اختصار change directory، يعني تنقّل."],
+        ["أمر mkdir بيعمل إيه؟", ["بينشئ مجلد جديد", "بيحذف مجلد", "بيعرض المسار", "بينسخ ملف"], 1, "mkdir يعني make directory."],
+        ["الأمر بيتنفّذ فين؟", ["في المجلد الحالي اللي انت واقف فيه", "في C:\\ دايماً", "في سطح المكتب", "في مجلد النظام"], 0, "معرفة المجلد الحالي هي أول شرط لفهم نتيجة أي أمر."],
+        ["رسالة «الملف مش موجود» والملف موجود فعلًا، أشهر سبب إيه؟", ["انت في مجلد تاني والمسار نسبي", "الهارد باظ", "الملف اتقفل", "الويندوز محتاج تحديث"], 2, "المسار النسبي بيتبني على مكانك الحالي."],
+        ["المسار المطلق بيبدأ منين؟", ["من جذر القرص C:\\", "من المجلد اللي انت فيه", "من سطح المكتب", "من مجلد المستخدم"], 2, "المطلق بيبدأ من الجذر، والنسبي من مكانك الحالي."]
+      ],
+      "الإنترنت": [
+        ["أفضل صيغة بحث عن معلومة؟", ["كلمات مفتاحية محددة + اسم الموقع", "جملة طويلة بالعامية", "كلمة واحدة بس", "سؤال كامل بالإنجليزي"], 0, "البحث بمصطلح دقيق بيوفر وقت، والتحقق من المصدر بيمنع معلومة مغلوطة."],
+        ["الإشارة المرجعية (Bookmark) بتعمل إيه؟", ["بتحفظ الصفحة ترجع لها بسرعة", "بتحمّل الصفحة على جهازك", "بتخفي الصفحة", "بتترجم الصفحة"], 0, "حفظ الصفحات المتكررة بيوفر كتابة الرابط كل مرة."],
+        ["رسالة فيها مرفق من مرسل مجهول وتستعجلك تفتحه؟", ["متفتحهوش واتأكد من المرسل الأول", "افتحه بسرعة", "ابعته لأصحابك", "حمّله على فلاشة"], 1, "المرفقات من مصادر مجهولة أشهر ناقل للبرمجيات الضارة."],
+        ["تنزيل برنامج: تختار منين؟", ["من موقعه الرسمي", "من روابط الإعلانات", "من مواقع التحميل المجمّعة", "من مرفق إيميل"], 1, "روابط الإعلانات بتودّي على نسخ معدّلة أو برمجيات إضافية."],
+        ["ليه تتحقق من المصدر قبل ما تعتمد على معلومة؟", ["عشان المصدر المجهول بيضلل والمعلومة الغلط بتتكرر", "عشان النت يبقى أسرع", "عشان التصفح يبقى أرخص", "عشان تحفظ الصفحة"], 0, "التحقق من المصدر جزء من البحث الصح مش زيادة."]
+      ],
+      "الحماية": [
+        ["كلمة السر القوية شكلها إيه؟", ["طويلة ومختلفة لكل حساب + مدير كلمات سر", "اسمك وتاريخ ميلادك", "٨ حروف متسلسلة", "نفس الكلمة في كل حساباتك"], 0, "كلمة طويلة وفريدة لكل حساب بتغطي أغلب الحالات."],
+        ["المصادقة الثنائية (2FA) بتحمي إمتى؟", ["لما كلمة السر تنكشف، الكود التاني بيمنع الدخول", "بتحمي من الفيروسات", "بتسرّع الدخول", "بتشفّر الملفات"], 0, "الثنائية طبقة تانية فوق كلمة السر، مش بديل عنها."],
+        ["أنهي واحدة علامة احتيال؟", ["استعجال وطلب كود أو بيانات بنكية", "فاتورة متوقعة من مرسل معروف", "تحديث نظام من إعداداته", "إشعار من البنك تروح الفرع"], 1, "الاستعجال وطلب البيانات هما علامتي الاحتيال الأساسيتين."],
+        ["«برنامج تسريع» أو «كراك» جاي من رابط مجهول؟", ["أغلبهم برمجيات خبيثة", "بيسرّعوا الجهاز فعلًا", "قانونيين ومجانيين", "بيحلوا مشاكل الحرارة"], 1, "الكراك والتسريع من أشهر قنوات البرمجيات الخبيثة."],
+        ["مدير كلمات السر بيفيد في إيه؟", ["بيولّد ويحفظ كلمة مختلفة لكل حساب فمتكررهاش", "بيخلي كلمة السر واحدة للكل", "بيحفظ الصور", "بيبطّئ الدخول"], 0, "ده اللي بيخلي «كلمة فريدة لكل حساب» قابلة للتنفيذ."]
+      ],
+      "تجميع PC: التوافق والتركيب": [
+        ["المعالج لازم يطابق إيه في اللوحة الأم؟", ["المقبس (Socket) زي AM5 أو LGA1700", "اسم الماركة بس", "حجم الكيس", "نوع الهارد"], 0, "مقبس مختلف معناه القطعة مش بتركب أصلًا."],
+        ["قبل ما تشتري رام، تتأكد من إيه؟", ["إن اللوحة بتدعم موديل DDR بتاعها", "لون الرام", "عدد المرواح", "شكل الكيس"], 0, "موديل DDR مختلف مش بيشتغل على لوحة مش داعماه."],
+        ["مزود القدرة (PSU) المناسب بيتحدد إزاي؟", ["يكفي كارت الشاشة + المعالج + هامش ٢٠٪", "أقل رقم على العلبة", "الأرخص في السوق", "نفس قدرة أي جهاز تاني"], 0, "مزود ضعيف بيقفل الجهاز تحت الضغط وممكن يحرق قطع."],
+        ["الترتيب الصح في التركيب؟", ["المعالج والمبرد والرام على اللوحة قبل ما تدخل الصندوق", "اللوحة جوه الصندوق الأول وبعدها المعالج", "كارت الشاشة الأول", "الهارد الأول"], 1, "التركيب برّه الصندوق بيوفر مساحة ووقت."],
+        ["الجهاز بيعمل إعادة تشغيل تحت الضغط، تراجع إيه الأول؟", ["القدرة (مزود الطاقة) والحرارة", "كارت الشاشة", "السماعات", "نظام التشغيل"], 2, "المرحلة بتقول راجع القدرة والحرارة قبل أي حاجة."],
+        ["الكهرباء الساكنة قبل ما تلمس القطع؟", ["المس حديد الصندوق عشان تفضّي الاستاتيك", "اغسل إيدك بمية", "شغّل الجهاز الأول", "البس جوانتي قماش"], 0, "الاستاتيك من أشهر أسباب تلف القطع من غير ما تحس."],
+        ["نسيت المعجون الحراري بين المعالج والمبرد؟", ["الحرارة بتعلى والمعالج بيبطّئ نفسه", "مفيش أي مشكلة", "الجهاز مش بيقلع", "الصوت بيبقى أعلى"], 1, "المعجون ناقل حراري، من غيره التبريد بيضعف."]
+      ],
+      "الصوت والسماعات: إزاي تختار": [
+        ["السماعة العظمية مناسبة إمتى؟", ["الرياضة والشارع عشان تسمع المحيط", "العزل الكامل في الطيارة", "المونتاج الصوتي", "المكالمات في مكان صاخب"], 0, "العظمية مش بتقفل قناة الأذن، فبتسمع المحيط، بس الصوت أضعف ومفيش باس."],
+        ["عزل الضوضاء (ANC) بيشتغل أكتر على إيه؟", ["ضوضاء مستمرة زي الطيارة والمروحة", "كلام الناس والموسيقى", "أصوات مفاجئة", "كل الأصوات بنفس القوة"], 1, "الـANC بيبني موجة معاكسة للضوضاء المستمرة، وأثره أقل على الأصوات المفاجئة."],
+        ["عشان الكودك يشتغل لازم إيه؟", ["الجهاز والسماعة يدعموا نفس الكودك", "أي سماعة مع أي موبايل", "السماعة تبقى غالية", "البلوتوث يبقى ٥"], 1, "لو مش مشترك بيرجعوا للكودك الأساسي."],
+        ["بتسجل صوت وبتلعب وأقل تأخير مهم، تختار إيه؟", ["سلكي أو وضع Low Latency", "TWS أرخص", "عظمية", "أي لاسلكي"], 2, "السلكي مفيش فيه تأخير ولا شحن."],
+        ["ميزانية محدودة وأعلى جودة مقابل السعر؟", ["in-ear سلكي", "gaming لاسلكي", "over-ear فخم", "عظمية"], 3, "بنفس السعر، السلكي بيدي جودة أعلى من اللاسلكي."],
+        ["وضع Transparency بيعمل إيه؟", ["بيسيبك تسمع المحيط من غير ما تشيل السماعة", "بيلغي كل الصوت", "بيزوّد الباس", "بيشحن السماعة"], 1, "مفيد في الشارع والمكالمات السريعة."]
+      ],
+      "المشروع + الامتحان": [
+        ["المشروع بيكلّفك بإيه؟", ["تنظيم المجلدات + نسخة احتياطية + 2FA + ٥ أوامر طرفية، وتصوير قبل/بعد", "شراء جهاز جديد", "تثبيت لينكس", "عمل فورمات"], 0, "المشروع بيجمع التنظيم والحماية في نتيجة ملموسة واحدة."],
+        ["ليه تصوّر قبل وبعد؟", ["دليل إن الشغل اتعمل فعلًا", "عشان تنشره", "عشان تحفظ مساحة", "عشان الامتحان بس"], 0, "الدليل الملموس هو الفرق بين «نظّفت» و«هعمل»."],
+        ["تأثير إيكيا (Norton وMochon وAriely، ٢٠١٢) معناه إيه؟", ["الناس بتقيّم اللي صنعته بإيدها أعلى من نفس الحاجة الجاهزة", "الناس بتفضّل الأرخص", "الشغل اليدوي أبطأ", "الجاهز أدق"], 0, "عشان كده المشروع العملي بيثبّت التعلم أسرع."],
+        ["أنهي ترتيب منطقي لتنفيذ المشروع؟", ["نظّف وسمّي المجلدات، بعدها النسخة الاحتياطية، بعدها 2FA، بعدها أوامر الطرفية", "ابدأ بالطرفية وبعدها امسح كل حاجة", "اعمل 2FA وبعدها افرمت", "خد النسخة بعد الحذف"], 0, "النسخة الاحتياطية بتتعمل قبل أي خطوة فيها خطر."],
+        ["إيه اللي يعتبر دليل إن نسختك الاحتياطية شغالة؟", ["إنك رجّعت ملف منها فعلًا", "إنك عملت مجلد اسمه Backup", "إنك نسختها مرتين على نفس الهارد", "إنك قفلت الجهاز"], 0, "الاسترجاع الفعلي هو الاختبار الوحيد المقنع."]
+      ]
+    });
+    addByTitle("skills", {
+      "كروت إنتل: تير ليست": [
+        ["التصنيف في المرحلة دي محسوب إزاي؟", ["من نسبة الكارت في عمود 1080p Ultra في جدول Tom's Hardware", "من رأي فريق المنصة", "من سعر الكارت", "من عدد منافذ الشاشة"], 0, "المرحلة بتقول التصنيف محسوب من أرقام المصدر مش من رأي."],
+        ["مستوى Top في التير ليست معناه إيه؟", ["٧٥٪ أو أكتر من أداء أسرع كارت في السوق", "من ٥٥٪ لـ٧٥٪", "من ٤٠٪ لـ٥٥٪", "أقل من ٣٠٪"], 0, "المستويات: Top ٧٥٪+، Good ٥٥–٧٥٪، Normal ٤٠–٥٥٪، Bad ٣٠–٤٠٪، Not buy أقل من ٣٠٪."],
+        ["«Not buy» في المرحلة معناها إيه؟", ["أداء أقل من ٣٠٪، مش حكم على الكارت نفسه", "الكارت بايظ", "الكارت ممنوع من الشركة", "الكارت مش موجود في مصر"], 0, "المرحلة بتوضح إن النسب أداء خام مش سعر ولا حكم."],
+        ["كروت إنتل الحالية واقفة في أنهي مستوى في الجدول؟", ["Bad", "Top", "Good", "Normal"], 1, "B580 بنسبة 35.1% وB570 بنسبة 31.1%، والجيل كله بيخدم أسفل السوق."],
+        ["ليه كروت Arc A-series مش موجودة في القايمة؟", ["أرقامها على اختبار أقدم ومقياس مختلف فالمقارنة مش عادلة", "لأنها اتوقفت عن التصنيع", "لأنها مش كروت شاشة", "لأنها أغلى من كل الكروت"], 2, "المرحلة بتسيبهم برّه بدل ما تخمّن مستواهم."],
+        ["B580 بيتعادل مع أنهي كروت حسب ملاحظات المصدر؟", ["RTX 3060 Ti و4060", "RTX 5090", "RX 7900 XTX", "RTX 4090"], 4, "المصدر شايفه لسه كارت اقتصادي في نفس مستوى الكروت دي."]
+      ],
+      "كروت AMD: تير ليست": [
+        ["RX 9070 XT واقف في أنهي مستوى؟", ["Top بنسبة 76.9%", "Good", "Normal", "Bad"], 1, "أعلى كارت في جيل RDNA 4 في الجدول."],
+        ["RX 7900 XTX في الجدول عند كام؟", ["79.3% وفي مستوى Top", "48.2% وفي Normal", "34.3% وفي Bad", "25.5% وفي Not buy"], 2, "أعلى نسبة لـAMD في الجدول."],
+        ["RX 6600 واقف فين؟", ["Not buy بنسبة 25.5%", "Top", "Good", "Normal"], 3, "أقل كارت في الجدول الحالي."],
+        ["المصدر شايف RX 9070 أحسن قيمة في أنهي دقة؟", ["دقة 1440p", "1080p", "4K", "الشغل المكتبي"], 5, "ده من ملاحظات المصدر على كروت AMD."],
+        ["الجدول المستخدم بيقيس إيه بالظبط؟", ["Rasterization بدقة 1080p Ultra من غير DLSS وFSR وXeSS", "Ray Tracing بس", "4K بالـupscaling", "اختبارات اصطناعية بس"], 4, "ترتيب الـRay Tracing جدول تاني في نفس الصفحة."],
+        ["النسب في التير ليست بتعبّر عن إيه؟", ["أداء خام مش سعر", "سعر مقابل أداء", "شعبية الكارت", "استهلاك الكهرباء"], 0, "المرحلة بتفرّق بين الأداء والقيمة مقابل السعر."],
+        ["ليه RX 7600 XT اتحطت في Bad مع الـ7600؟", ["رقمها في عمود 1080p مش متسق فاتحسبت على عمود 1440p", "لأنها أضعف كارت في الجدول", "لأنها مش موجودة في الجدول", "لأنها أغلى من 7900 XTX"], 4, "المرحلة بتشرح سبب الاختيار ده بصراحة."]
+      ],
+      "مهارة تنظيم الانفعال": [
+        ["أول ١٠ ثواني من الانفعال بيحصل إيه في الجسم؟", ["المخ يلتقط تهديدًا والجسم يضخ هرمونات الضغط فالنَفَس والنبض يعلى والتفكير يضيق", "الجسم بيهدى والتفكير بيصفى", "الذاكرة بتقوى والتركيز بيزيد", "النوم بييجي على طول"], 0, "الجسم في اللحظة دي في وضع حماية، مش في وضع قرار."],
+        ["ليه مش مفيد تاخد قرار كبير وانت في قمة الانفعال؟", ["التفكير بيضيق فالقرار بيطلع غلط", "لأنك بتفكر أسرع", "لأن الوقت بيجري", "لأن الناس مش هتسمعك"], 0, "اللي بيفيد إنك تعرف إن الموجة بتنزل فتبطّئ بدل ما تقرر."],
+        ["تسمية الانفعال بدقة بتفيد في إيه؟", ["بتقلل حدته وبتوضح إيه اللي محتاجه فعلًا", "بتخليك تتجنب الناس", "بتنهي الموقف فورًا", "بتمنع الإحساس تمامًا"], 1, "الغضب محتاج رد مختلف عن الخجل، والقلق مختلف عن الإحباط."],
+        ["إعادة التقييم (تغيير تفسير الحدث) أهميتها إيه؟", ["بتوفر عليك معركة كاملة لأنها نقطة تدخل بدري", "بتأجل الانفعال وبس", "بتخفي الانفعال", "مش بتفرق عن الكتم"], 2, "كل نقطة تدخل بدري أرخص من اللي بعدها."],
+        ["خطة الدقايق الأولى بتقول تعمل إيه؟", ["نفس بطيء وحركة وتأجيل أي رسالة أو قرار ٢٠ دقيقة", "رد فوري عشان تخلص", "تجاهل الإحساس وكمّل", "افتح موبايلك عشان تتشتت"], 3, "الانفعال بيمر، واللي بيفضل هو اللي عملته وانت فيه."],
+        ["إمتى تكون المهارة مش كفاية؟", ["لما الانفعالات تخرّب شغلك وعلاقاتك أو توصل لنوبات هلع", "لما تحس بغضب مرة في الشهر", "لما تنام متأخر", "لما تتخانق مع صاحبك مرة واحدة"], 4, "المهارات بتساعد في اليوم، لكنها مش بتشخّص ومش بتعالج."]
+      ],
+      "مهارة وضع الحدود": [
+        ["الحد الحقيقي بيتكلم عن إيه؟", ["عن سلوكك انت، مش أمر للطرف التاني", "عن اللي لازم الطرف التاني يعمله", "عن عقوبة للطرف التاني", "عن رأيك في الناس"], 0, "«مش هرد على مكالمات بعد ١١» حد، و«لازم تبطّل تكلمني» محاولة تحكم."],
+        ["جملة بتبدأ بـ«لازم انت...» بتعتبر إيه؟", ["محاولة تحكم مش حد", "حد واضح", "طلب مؤدب", "تعبير عن قيمة"], 0, "الحد لازم يكون معاه حاجة تقدر تنفّذها انت."],
+        ["صيغة الرفض اللي بتشتغل؟", ["قصيرة وواضحة ومن غير اعتذار مطوّل", "طويلة وفيها تبرير لكل تفصيلة", "اعتذار متكرر وشرح مفصل", "سكوت من غير رد"], 2, "الاعتذار المتكرر بيقول إن طلبك مش حق."],
+        ["ليه التبرير الطويل مشكلة؟", ["بيفتح باب للتفاوض", "بيخلي الرفض أوضح", "بيحل المشكلة أسرع", "بيخلي الطرف التاني يفهم أكتر"], 2, "القصر بيحسم، والبديل الواحد لو احتجت تكفي."],
+        ["الذنب بعد أول حد، إيه المعيار الصح؟", ["هل الحد بيحمي حاجة محتاجة حماية، مش إحساسك في اللحظة", "لازم تحس براحة فورًا", "لو حسيت بذنب يبقى الحد غلط", "المعيار هو رضا الناس"], 3, "التراجع في نفس اليوم بيعلّم الطرف التاني إن الحد تفاوض."],
+        ["الحد اللي مش بيتنفّذ بيتحول لإيه؟", ["تهديد فاضي والناس بتتعلم إنه غير جدي", "حد أقوى", "طلب مهذب", "اتفاق واضح"], 4, "الناس بتتعلم من اللي بيحصل مش من الجملة."]
+      ],
+      "مهارة تأجيل الإشباع": [
+        ["إعادة تحليل تجربة المارشميلو سنة ٢٠١٨ لقت إيه؟", ["الارتباط نص حجمه الأصلي وبيصغر لتلت لما يتحسب وضع الأسرة والقدرة المعرفية", "الارتباط اتأكد زي ما هو", "مفيش ارتباط خالص", "الأطفال الأذكى بس هما اللي استنوا"], 0, "القدرة على الانتظار بتكبر في بيئة موثوقة، مش موهبة نادرة."],
+        ["Present bias معناه إيه؟", ["المكافأة القريبة بتبان أكبر من اللي بعد شهر", "الذاكرة بتضعف مع الوقت", "الناس بتفضّل المكافأة الكبيرة دايمًا", "الإرادة ثابتة ومش بتتغير"], 1, "ده ميل في المخ مش عيب فيك، والتصميم البيئي بيقلل أثره."],
+        ["بدل ما تحارب ميل المخ للمكافأة القريبة، تعمل إيه؟", ["تغيّر المسافة: المفيد في متناول إيدك والمشتت محتاج خطوة زيادة", "تعتمد على إرادتك لوحدها", "تحرم نفسك من كل مكافأة", "تستنى لحد ما تزهق"], 1, "كل خطوة زيادة بتشتري وقت قرار."],
+        ["الالتزام المسبق إيه؟", ["قرار بتاخده وانت هادي وبيمنعك بعدين", "وعد للآخرين بس", "خطة طويلة معقدة", "عقاب للنفس"], 2, "زي تحويل الفلوس أول الشهر أو الاتفاق على موعد مع صاحبك."],
+        ["أصعب جزء في أي حاجة والبداية تتعمل إزاي؟", ["أول ١٠ دقايق، فقلل الهدف لحد ما يبقى مستحيل ترفضه", "آخر ١٠ دقايق، فابدأ بالجزء الصعب", "الساعة الأولى كاملة من أول مرة", "التخطيط بدل التنفيذ"], 2, "البداية الصغيرة بتكسر المقاومة، وبعدها بتكمّل."],
+        ["الحكم على انتظامك يكون إزاي؟", ["بعدد أيام الأسبوع اللي عملت فيها اللي قلت عليه", "بمزاجك يوم الجمعة", "بعدد الساعات بس", "برأي الناس فيك"], 3, "المزاج بيتقلب، والقياس الأسبوعي بيدي صورة صادقة."]
+      ],
+      "ملاحظة أفكارك دون تصديقها": [
+        ["الفكرة اللي بتجيلك في دماغك تعتبر إيه؟", ["حدث بيحصل من غير إذنك، مش تقرير صح عن نفسك", "حقيقة عن شخصيتك", "أمر لازم تنفذه", "دليل على فشلك"], 0, "دماغك بيطلّع أفكار زي ما القلب بينبض."],
+        ["إزاي تزوّد مسافة بينك وبين الفكرة؟", ["تقول «عندي فكرة بتقول إني هفشل» بدل «أنا هفشل»", "تجادل الفكرة لحد ما تقتنع", "تحاول متفكرش خالص", "تشتت نفسك بأي حاجة"], 0, "المسافة الصغيرة في الكلام هي المهارة كلها."],
+        ["ليه تسمية النمط (تهويل، قراءة أفكار، تعميم) أنفع من الجدال؟", ["التسمية بتفك قبضة الدماغ، والجدال بيدي الفكرة منصة ويقوّيها", "لأن الجدال بياخد وقت أطول", "لأن التسمية بتلغي الفكرة", "لأن الجدال بيخليك أهدى"], 1, "«ده تهويل» أرخص وأسرع من نقاش طويل."],
+        ["سجل الأفكار فيه أنهي أربع خانات؟", ["الموقف، الفكرة، الدليل مع وضد، وفكرة بديلة أصدق", "التاريخ، الوقت، المكان، الشخص", "الفكرة، السبب، العقاب، المكافأة", "الشعور، الحدث، النتيجة، الخطة"], 2, "البديل لازم يبقى أصدق مش أحلى."],
+        ["هدف سجل الأفكار إيه؟", ["تفكير أدق مش تفكير إيجابي", "تفكير إيجابي دايمًا", "إلغاء الأفكار السلبية", "تسجيل كل حاجة طول اليوم"], 2, "ورقة واحدة في اليوم بتكفي."],
+        ["الفرق بين ملاحظة وتفكير زايد إيه؟", ["الملاحظة بتخلص لخطوة عملية، والتفكير الزايد بيلف في نفس الدايرة", "الملاحظة أطول دايمًا", "التفكير الزايد مفيد أكتر", "مفيش فرق بينهم"], 3, "لو مفيش خطوة، ده تفكير مش مراجعة."],
+        ["الخط الأحمر في المرحلة إيه؟", ["أفكار إيذاء لنفسك أو لغيرك محتاجة مساعدة فورية مش تحليل", "تفكير كتير في المستقبل", "القلق قبل الامتحان", "الحزن في يوم وحش"], 4, "ده مش فشل في المهارة، ده وقت متخصص."]
+      ],
+      "استعادة نفسك": [
+        ["علامات إنك بعيد عن نفسك إيه؟", ["تعب مستمر وفقدان اهتمام بحاجات كنت بتحبها وإحساس إن الأيام بتعدي", "نوم كتير في الويكند", "حماس زيادة عن اللزوم", "تخطيط مفصل للمستقبل"], 0, "العلامات دي إشارة مراجعة، مش حكم على نفسك."],
+        ["العلامات دي تعتبر إيه؟", ["إشارة لمراجعة اللي بتعمله، مش تشخيص", "تشخيص لمرض", "دليل على الكسل", "حكم نهائي على شخصيتك"], 0, "التشخيص بيحتاج مختصًا، مش حكمًا ذاتيًا."],
+        ["القيم بتستخدمها إزاي كبوصلة؟", ["تكتب ٥ قيم وتقيّم من ١ لـ١٠ انت عايشها الأسبوع اللي فات، والفرق هو خريطة التغيير", "تكتب ٢٠ قيمة وتختار واحدة", "تسأل الناس عن قيمك", "تختار قيمة من قايمة جاهزة وتعيشها"], 1, "الفرق بين الرقمين هو اللي محتاج يتغير، من غير لوم."],
+        ["الأساسيات اللي أي خطة بتقف عليها؟", ["نوم في نفس الميعاد وحركة كل يوم وأكل حقيقي وشمس وهوا", "مكملات وتمارين تنفس بس", "روتين صحي فخم", "ساعات شغل أطول"], 2, "لو واحد فيهم ناقص، أي خطة تانية هتبقى أصعب من اللازم."],
+        ["ليه تعمل حاجة ملهاش استخدام؟", ["بترجّع إحساس «أنا» مش «اللي بيعمله»", "بتزوّد دخلك", "بتحسن سيرتك", "بتحل مشاكل النوم"], 3, "حدد لها موعد ثابت وإلا هتفضل آخر الأولويات."],
+        ["أسبوعين أو أكتر من فقدان الاهتمام بكل حاجة معناهم إيه؟", ["إشارة إن حد متخصص يشوفك", "كسل مؤقت", "دلع", "حاجة هتعدي لوحدها"], 4, "التدخل المبكر بيقصّر الطريق."]
+      ],
+      "البقاء وحدك": [
+        ["الفرق بين الوحدة والعزلة إيه؟", ["الوحدة إحساس بنقص اتصال، والعزلة وقت بتختاره لنفسك", "الاتنين نفس الحاجة", "الوحدة اختيار والعزلة شعور", "الوحدة للكبار والعزلة للصغيرين"], 0, "الخلط بينهم بيخلي الناس تهرب من أي وقت لوحدها."],
+        ["ينفع تحس بوحدة وانت وسط ناس؟", ["أيوه، الوحدة إحساس مش عدد الناس حواليك", "لأ، لازم تكون لوحدك", "لأ، الوحدة بتتقاس بالعدد", "أيوه بس في البيت"], 0, "تقدر تكون وسط ناس وتحس بوحدة، وتقدر تكون لوحدك ومرتاح."],
+        ["تبدأ وقت لوحدك من غير شاشة إزاي؟", ["١٥ دقيقة وتزوّد ٥ دقايق كل أسبوع", "ساعة كاملة من أول يوم", "يوم كامل مرة واحدة", "لحد ما تحس براحة"], 1, "الضيق في الأول طبيعي لأن دماغك متعوّد على إدخال مستمر."],
+        ["ليه تحدد حاجة تعملها في الوقت اللي لوحدك؟", ["الفراغ الكامل بيتحول بسهولة لتصفح أو تفكير دايرة", "عشان تنجز شغل أكتر", "عشان متحسش بالوقت", "عشان تنام أسرع"], 2, "اختار حاجة واحدة بس للفترة الجاية."],
+        ["لو الوحدة مش اختيارك، الخطوة العملية إيه؟", ["خطة اتصال أسبوعية بسيطة، ولو مفيش تبدأ بمكان فيه ناس بيعملوا نفس الحاجة اللي بتحبها", "تستنى حد يبعتلك الأول", "تقلل كلامك مع الناس", "تشغل الشاشة على طول"], 3, "المبادرة الصغيرة بتكسر دورة العزلة."]
+      ],
+      "الإدراك والحواس": [
+        ["علاقة الحواس بالإدراك إيه؟", ["الحواس بتستقبل والإدراك بيفسّر، والمخ بيكمل الناقص", "الإدراك تصوير مباشر للواقع", "الحواس بتفسّر والإدراك بيستقبل", "مفيش فرق بينهم"], 0, "المخ بيفترض إن الضوء جاي من فوق وبيستخدم الخلفية عشان يقدّر الحجم."],
+        ["الوهم البصري بيظهر ليه؟", ["لما التفسير اللي بيشتغل عادة يبقى غلط في الموقف ده", "لأن العين بايظة", "لأن الضوء ضعيف", "لأن المخ بيكسل"], 0, "الوهم دليل إن المخ بيفسّر، مش عيب في عينك."],
+        ["مثال على الوهم الهندسي في المرحلة؟", ["خطين متساويين بيبانوا مختلفين زي مولر-لاير وبونزو", "صورة ساكنة بتبان بتتحرك", "المزهرية والوشين", "القرد المخفي"], 1, "كل نوع وهم بيكشف حاجة مختلفة في طريقة معالجة مخك."],
+        ["تجربة القرد الشهيرة بتوضح إيه؟", ["التركيز على مهمة بيخليك تفوّت حاجة واضحة قدامك", "القردة بتغش في التجربة", "الانتباه بيسجل كل حاجة", "العين بتكدب دايمًا"], 2, "ده اللي بيتفسر بيه إنك تفوّت غلطة في كود بتراجعه للمرة العاشرة."],
+        ["في المراجعة، لما الموضوع مهم، تعتمد على إيه؟", ["تقيس وتراجع وتسأل حد تاني، مش «شوفت بعيني»", "إحساسك الداخلي", "مراجعة سريعة مرة واحدة", "ذاكرتك"], 3, "الانتباه انتقائي، فالثقة الزايدة في الملاحظة بتضلل."]
+      ]
+    });
+    addByTitle("student", {
+      "التاريخ — الوحدات الست (٢٤ درس)": [
+        ["المياه الإقليمية للدولة بتوصل لكام ميل حسب الدرس الأول؟", ["١٢ ميل", "٦ أميال", "٢٤ ميل", "٥٠ ميل"], 0, "الحيز الجغرافي في أركان الدولة فيه اليابس والمياه الإقليمية ١٢ ميل والمجال الجوي."],
+        ["العلاقة بين ضعف الداخل والأطماع الخارجية إيه؟", ["طردية: كل ما الداخل يضعف الأطماع الخارجية تزيد", "عكسية: الأطماع بتقل لما الداخل يضعف", "مفيش علاقة بينهم", "الأطماع بتيجي من غير سبب داخلي"], 1, "ده محور الوحدة الأولى اللي عليه أسئلة التقييم الختامي."],
+        ["مين فك رموز حجر رشيد؟", ["شامبليون", "دارسي", "كارتر", "بيتري"], 2, "حجر رشيد اتكشف مع وصف مصر، وشامبليون هو اللي فك رموزه."],
+        ["سياسة الاحتلال الفرنسي في مصر مشيت إزاي؟", ["قرّبت الأول بالمنشورات والعلماء والمجمع العلمي، وبعدها قمعت في ثورتي القاهرة", "قمعت من أول يوم وبعدها اعتذرت", "سلّمت الحكم للمصريين", "اعتمدت على التجارة بس"], 2, "الدرس بيربط بين صورتي الاحتلال: التودد والقمع."],
+        ["خطة المراجعة المقترحة في المرحلة على كام يوم؟", ["٦ أيام", "٣ أيام", "١٠ أيام", "١٤ يوم"], 4, "يومان للوحدة الأولى ويومان للثانية ويوم لأسئلة التقييم ويوم للمراجعة."],
+        ["استقلال مصر رجع بإيه حسب الدرس؟", ["الجلاء سنة ١٩٥٤ والتأميم سنة ١٩٥٦", "معاهدة ١٩٣٦", "ثورة ١٩١٩", "حرب ١٩٤٨"], 3, "محمد علي موّل ذاتيًا فاقترب من الاستقلال، وإسماعيل موّل بالديون فجاب التبعية."]
+      ],
+      "اللغة العربية": [
+        ["العربي في البكالوريا بكام درجة من إجمالي كام؟", ["١٠٠ درجة من ٦٠٠", "١٠٠ درجة من ٥٠٠", "٥٠ درجة من ٦٠٠", "١٥٠ درجة من ٦٠٠"], 0, "العربي مادة مشتركة، ومعه الإنجليزي بنفس الوزن."],
+        ["أسئلة امتحان العربي بتيجي منين؟", ["من الكتاب المدرسي حصرًا", "من مذكرات خارجية", "من أي كتاب في السوق", "من بنك أسئلة الوزارة بس"], 0, "معرفة ده بيحدد المذاكرة على إيه."],
+        ["الأسماء الخمسة بتترفع وتنصب وتُجر بإيه؟", ["ترفع بالواو وتنصب بالألف وتُجر بالياء بشرط الإضافة لغير ياء المتكلم", "ترفع بالضمة وتنصب بالفتحة وتُجر بالكسرة", "ترفع بالألف وتُجر بالواو", "تُجر بالياء في كل الحالات بلا شرط"], 1, "أب وأخ وحم وفو وذو، والشرط هو الإضافة لغير ياء المتكلم."],
+        ["الاسم الممنوع من الصرف بيتجر بإيه؟", ["بالفتحة بدل الكسرة ومن غير تنوين", "بالكسرة مع التنوين", "بالياء", "بالضمة"], 2, "الممنوع من الصرف اسم مُنع من التنوين."],
+        ["النعت بيتبع المنعوت في إيه؟", ["التذكير والتأنيث والإفراد والتثنية والجمع والنكرة والمعرفة والإعراب", "الإعراب بس", "المعنى بس", "ترتيبه في الجملة"], 3, "ده الفرق الأساسي بين النعت والبدل في الدرس."],
+        ["«كفاح طيبة» لمين؟", ["نجيب محفوظ", "توفيق الحكيم", "عبد الرحمن الشرقاوي", "جمال الغيطاني"], 4, "كتاب القصة فيه ١٠ أعمال لعشرة كُتّاب."],
+        ["البلاغة في فهرس كتاب الوزارة؟", ["مش موجودة في الفهرس، وفيديوهاتها مكمّلة مش منهج رسمي", "موجودة في الفهرس", "منهج أساسي في كل وحدة", "محذوفة نهائيًا من المنهج"], 37, "المرحلة بتنبّه إن الامتحان من الكتاب حصرًا."]
+      ],
+      "اللغة الإنجليزية": [
+        ["منهج الإنجليزي مبني على كام وحدة؟", ["١٠ وحدات مبنية على ١٠ مفاهيم", "٥ وحدات", "١٢ وحدة", "٢٠ وحدة"], 0, "كل وحدة بتفتح بسؤال مفتوح Driving Inquiry Question."],
+        ["كل وحدة فيها كام قسم وكام موضوع؟", ["قسمان، وكل قسم فيه موضوعان يعني ٤٠ موضوع في المنهج", "٣ أقسام في كل وحدة", "قسم واحد فيه ٤ موضوعات", "٤ أقسام في كل وحدة"], 0, "١٠ وحدات × ٤ موضوعات = ٤٠ موضوع، مع ٥ مراجعات A–E."],
+        ["مراحل نموذج JRE+ بالترتيب؟", ["Justification ثم Reasoning ثم Evidence ثم Reflect and Act", "Reading ثم Writing ثم Listening ثم Speaking", "Plan ثم Draft ثم Publish ثم Review", "Review ثم Test ثم Retest"], 1, "نفس منطق أسئلة «دلّل» و«حلّل»، وأسئلة المقالي مبنية عليه."],
+        ["التقييم موزع على أنهي ٤ مهارات؟", ["Reading وListening وSpeaking وWriting", "Grammar وVocabulary وSpelling وPunctuation", "Reading وWriting بس", "Listening وSpeaking بس"], 4, "التدريب المتوازن على الأربعة بيرفع المجموع."],
+        ["جرامر Unit 4 إيه؟", ["Present Perfect", "Reported Speech", "Gerunds & Infinitives", "used to / would"], 53, "كل وحدة ليها قاعدة محددة في صفحة أهداف الوحدة."],
+        ["جرامر Unit 6 إيه؟", ["Reported Speech", "Present Perfect", "Passive Voice", "Conditionals"], 55, "Unit 1 فيه Participial phrases وRelative clauses وConditionals."],
+        ["Unit 8 اسمه إيه؟", ["Pathways to Progress", "Echoes of the Past", "Behind the Buy", "Circles of Belonging"], 36, "Unit 8 مفهومه Identity Across Time."],
+        ["المراجعات التجميعية في المنهج كام؟", ["٥ مراجعات A–E", "٣ مراجعات", "١٠ مراجعات", "مراجعة واحدة"], 0, "كل مراجعة بتجمع الوحدتين اللي قبلها."]
+      ],
+      "البرمجة والذكاء الاصطناعي": [
+        ["المادة كام درس وكام فصل وكام صفحة؟", ["٢٣ درس في ٧ فصول و١٧٢ صفحة", "١٥ درس في ٥ فصول", "٣٠ درس في ١٠ فصول", "٢٣ درس في ٥ فصول"], 0, "المادة على ترمين، والجزء الأكبر فيها تطبيقي."],
+        ["المادة اختيارية بديل إيه؟", ["بديل الكيمياء في مسار الهندسة وعلوم الحاسب", "بديل الفيزياء", "بديل الرياضيات", "بديل الثقافة المالية"], 0, "الطالب بيختار بينها وبين الكيمياء."],
+        ["الفصل ٧ بيتكلم عن إيه؟", ["التعلم الآلي والشبكات العصبية ونماذج اللغة الكبيرة", "تطبيقات الويب", "البيانات والتحليل", "الأمن السيبراني"], 4, "الفصل ده بيربط المادة بفصل الذكاء الاصطناعي والتمويل في الثقافة المالية."],
+        ["الفصل ٥ بيتكلم عن إيه؟", ["جمع البيانات وتنقيتها والبيانات المفتوحة وواجهات API", "المغناطيسية والحث", "التشفير والمصادقة", "تصميم الوسائط"], 3, "الفصل ٦ بعده عن الاستدلال الإحصائي وتحليل الانحدار."],
+        ["قاموس المصطلحات فيه كام مصطلح؟", ["٢٤٢ مصطلحًا بالإنجليزية والعربية", "١٠٠ مصطلح", "٥٠٠ مصطلح", "٦٠ مصطلحًا"], 5, "مرتبة حسب الوحدات مع جدول للمصطلحات المتلخبطة."],
+        ["ليه قاموس المصطلحات مهم لطلاب مدارس اللغات؟", ["لأن الامتحان ممكن ييجي بمصطلح من أي نسخة", "لأنه بيزوّد الدرجات تلقائيًا", "لأنه بيغني عن الكتاب", "لأنه مقرر رسمي من الوزارة"], 5, "النسخ المختلفة بتستخدم مصطلحات مختلفة لنفس المفهوم."]
+      ],
+      "الثقافة المالية": [
+        ["الثقافة المالية مادة إيه؟", ["مقررة على كل مسارات البكالوريا بس مش بتدخل المجموع", "اختيارية ومش بتدخل المجموع", "اختيارية وبتدخل المجموع", "مقررة وبتدخل المجموع"], 0, "حصتين أسبوعيًا و٥٠ ساعة دراسية و١٠٠ درجة."],
+        ["عيوب المقايضة اللي خلّت النقود تظهر إيه؟", ["صعوبة مقارنة قيمة السلع، وشرط التوافق المزدوج في الرغبات، وسلع ما تنفعش تتخزن", "سهولة النقل وثبات القيمة", "توفر الفكة وثبات الأسعار", "وجود البنوك والائتمان"], 2, "المقايضة كانت بتفشل في الحالات دي، فظهرت النقود."],
+        ["التمويل بينقل المال من مين لمين؟", ["من اللي عنده فائض للي عنده عجز", "من الحكومة للبنوك بس", "من المستثمرين للشركات بس", "من الأغنياء للفقراء كصدقة"], 3, "ده تعريف التمويل في الدرس الثاني."],
+        ["التمويل المباشر شكله إيه؟", ["المنشأة تجيب فلوس من المستثمرين بإصدار أسهم (ملكية) أو سندات (دين)", "قرض من بنك", "منحة حكومية", "بيع أصول ثابتة"], 3, "التمويل غير المباشر بيمشي عن طريق وسيط مالي زي البنك."],
+        ["السعر بيتحدد إزاي؟", ["بتفاعل العرض والطلب عند نقطة التوازن", "بقرار الحكومة", "بتكلفة الإنتاج بس", "بسعر المنافسين"], 4, "لو السعر أعلى من التوازن يبقى فيه فائض عرض والسعر يميل ينخفض."],
+        ["لو السعر أقل من نقطة التوازن؟", ["فيه فائض طلب والسعر يميل يرتفع", "فيه فائض عرض والسعر ينخفض", "السوق بيسيب السعر زي ما هو", "الطلب بيقل"], 4, "حالة الاتزان هي اللي بتخلي الكمية المطلوبة = الكمية المعروضة."],
+        ["شروط وجوب الزكاة في المال؟", ["الإسلام وبلوغ النصاب (٨٥ جرام من الذهب) وحوَلان الحول", "٥٠ جرامًا من الذهب وحول واحد", "أي مبلغ يفضل سنة", "٢٠٠ جرام من الذهب"], 5, "الزكاة فريضة مش تبرع، والزروع والثمار ليها حكم مختلف في الحول."],
+        ["الفرق بين الأجر النقدي والحقيقي إيه؟", ["النقدي هو المبلغ اللي بتقبضه، والحقيقي هو قيمته بعد تعديل التضخم", "النقدي بعد الضرايب والحقيقي قبلها", "الاتنين نفس الحاجة", "الحقيقي هو المبلغ المكتوب في العقد"], 9, "الأجر الحقيقي بيقولك بتشتري بيه قد إيه فعلًا."],
+        ["الفايدة المركبة بتتحسب على إيه؟", ["أصل المال والفوايد اللي اتحققت قبله", "أصل المال وحده", "الفوايد وحدها", "الدخل الشهري"], 13, "الفايدة البسيطة بتتحسب على أصل المال وحده."],
+        ["التنويع في الاستثمار أنواعه إيه؟", ["بين أصول مختلفة، وجغرافي بين الدول، وزمني على دفعات", "بين أسهم بس", "زمني بس", "بين بنوك مختلفة بس"], 24, "التنويع بيقلل الخطر بدل ما تحط كل فلوسك في أصل واحد."],
+        ["مثال على التكاليف الثابتة؟", ["الإيجار والتأمين", "الخامات", "أجور العمالة بالساعة", "الشحن"], 19, "التكاليف المتغيرة بتزيد وتنقص بحسب الإنتاج أو المبيعات."]
+      ],
+      "الفيزياء": [
+        ["الفيزياء في البكالوريا بديل إيه؟", ["بديل الرياضيات في مسار الطب وعلوم الحياة", "بديل الكيمياء", "بديل البرمجة", "بديل الثقافة المالية"], 0, "المادة بـ١٠٠ درجة، والمنهج ٤٥ درس في ٣٢٨ صفحة."],
+        ["طاقة الفوتون بتساوي إيه؟", ["ثابت بلانك × التردد (E = hf)", "ثابت بلانك ÷ التردد", "الكتلة × السرعة", "الشغل ÷ الزمن"], 7, "من الفصل الخامس: الطبيعة الكمية للضوء والمادة."],
+        ["طول موجة دي برولي للجسيم بيتحسب إزاي؟", ["ثابت بلانك ÷ كمية التحرك (λ = h/p)", "كمية التحرك ÷ ثابت بلانك", "التردد × الطول الموجي", "الطاقة ÷ الكتلة"], 7, "موجات المادة آخر درس في الفصل الخامس."],
+        ["قانون كيرشوف الأول بيقول إيه؟", ["مجموع التيارات الداخلة لأي نقطة تفرع يساوي مجموع التيارات الخارجة منها", "المجموع الجبري لفروق الجهد حوالين مسار مغلق = صفر", "التيار بيتوزع بالتساوي على المقاومات", "الجهد ثابت في كل الدائرة"], 5, "الأول مبني على حفظ الشحنة، والتاني على حفظ الطاقة."],
+        ["قانون كيرشوف التاني بيقول إيه؟", ["المجموع الجبري لفروق الجهد حوالين أي مسار مغلق = صفر", "التيارات الداخلة = الخارجة", "المقاومة الكلية = مجموع المقاومات", "القدرة = الجهد × التيار"], 5, "ده اللي بيستخدم في حل الدوائر المركبة."],
+        ["قانون كولوم بيتكلم عن إيه؟", ["القوة بين شحنتين بتتناسب طرديًا مع حاصل ضربهما وعكسيًا مع مربع المسافة", "التيار في موصل", "المجال المغناطيسي الناتج عن تيار", "السعة الحرارية المولية"], 4, "أول درس في الكهرباء الساكنة."],
+        ["لو ضاعفت سعة الاهتزازة، إيه اللي بيتغير؟", ["حدود الحركة بتتغير، والتوقيت ما بيتغيرش", "التوقيت بيقل للنص", "التردد بيزيد", "الطاقة بتقل"], 53, "قاعدة التريك في آخر المرحلة: السعة بتحرّك حدود الحركة مش توقيتها."],
+        ["الحث الكهرومغناطيسي بيحصل إمتى؟", ["لما يتغير المجال المغناطيسي اللي بيمر على موصل", "لما التيار يبقى ثابت", "لما المقاومة تزيد", "لما الجهد يبقى صفر"], 6, "من الفصل الرابع: المغناطيسية والحث الكهرومغناطيسي."]
+      ],
+      "الكيمياء": [
+        ["الكيمياء في البكالوريا بديل إيه؟", ["بديل البرمجة والذكاء الاصطناعي في مسار الهندسة وعلوم الحاسب", "بديل الفيزياء", "بديل الرياضيات", "بديل الثقافة المالية"], 0, "الطالب بيختار واحدة من الاتنين."],
+        ["منهج الكيمياء كام درس وكام فصل؟", ["٥٢ درس في ٤ فصول", "٢٣ درس في ٧ فصول", "٤٥ درس في ٥ فصول", "٣٠ درس في ٣ فصول"], 0, "٢٦ درس في كل جزء، و٢٩٤ صفحة."],
+        ["قانون هس بيفيد في إيه؟", ["حساب تغير الإنثالبي الكلي لتفاعل من خطوات وسيطة", "حساب الضغط الجزئي", "قياس سرعة التفاعل", "حساب عدد المولات"], 2, "تغير الإنثالبي بيعتمد على الحالة الابتدائية والنهائية مش على المسار."],
+        ["الفصل الأول في الكيمياء اسمه إيه؟", ["حالات المادة", "المركبات العضوية", "المواد غير العضوية", "التغير والاتزان في المادة"], 1, "فيه تغيرات الحالة وضغط البخار ومخطط الطور وقوانين الغازات."],
+        ["الهيدروجين والغازات النبيلة والهالوجينات في أنهي فصل؟", ["الفصل الثالث: المواد غير العضوية", "الفصل الأول: حالات المادة", "الفصل الثاني: التغير والاتزان", "الفصل الرابع: المركبات العضوية"], 3, "الفصل الثالث في الجزء الثاني من الكتاب."],
+        ["الفصل الرابع بيتكلم عن إيه؟", ["المركبات العضوية والروابط التساهمية والهيدروكربونات", "الغازات والحرارة", "الخلايا الكهروكيميائية", "الهالوجينات ومركباتها"], 4, "فيه تحديد الصيغ البنائية والهيدروكربونات المشبعة وغير المشبعة."]
+      ],
+      "الرياضيات — ٨ فصول (١٧٧ بند)": [
+        ["منهج الرياضيات كام فصل وكام بند؟", ["٨ فصول و١٧٧ بندًا", "٥ فصول و١٠٠ بند", "١٠ فصول و٢٠٠ بند", "٤ فصول و٦٠ بندًا"], 0, "٤ فصول في الجزء الأول و٤ في التاني."],
+        ["الفرق بين المتتابعة الحسابية والهندسية؟", ["الحسابية بفرق ثابت والهندسية بنسبة ثابتة", "الحسابية بنسبة والهندسية بفرق", "الاتنين بفرق ثابت", "مفيش فرق بينهم"], 1, "تحديد النوع أول خطوة في أي مسألة متتابعات."],
+        ["العدد التخيلي i مربع (i²) بيساوي كام؟", ["‏-١", "١", "i", "صفر"], 2, "العدد المركب له جزء حقيقي وجزء تخيلي."],
+        ["اللوغاريتم إيه؟", ["عملية عكسية للأس", "عملية عكسية للجذر", "نوع من المتتابعات", "مشتقة دالة الأس"], 5, "قواعد اللوغاريتم بتسهّل حل المعادلات الأسية."],
+        ["المشتقة والتكامل بيعبّروا عن إيه؟", ["المشتقة معدل التغير، والتكامل تجميع", "المشتقة تجميع، والتكامل معدل التغير", "الاتنين مساحة الشكل", "الاتنين الحد الأقصى للدالة"], 6, "الربط بينهم هو أساس حساب التفاضل والتكامل."],
+        ["الاستدلال الإحصائي بيعمل إيه؟", ["بيستنتج عن مجتمع من عينة", "بيحسب المتوسط الحسابي بس", "بيوصف العينة بس", "بيتحقق من صحة البيانات"], 7, "درجة الثقة في الاستدلال بتعتمد على العينة."],
+        ["البرهان الجبري معناه إيه؟", ["استنتاج منطقي من معطيات معروفة، وكل خطوة فيه مبررة", "حساب سريع للنتيجة", "تخمين الحل والتأكد منه", "تجربة أرقام لحد ما تظبط"], 0, "البرهان مش حساب، هو استدلال."]
+      ],
+      "الجيولوجيا — مجال عام (مش مقرر بكالوريا)": [
+        ["إزاي عرفنا تركيب الأرض من جوه؟", ["من سلوك موجات الزلازل وسرعتها", "من حفر عميقة للقشرة", "من صور الأقمار الصناعية", "من البراكين بس"], 0, "الموجات بتتغير سرعتها واتجاهها عند حدود الطبقات."],
+        ["الصفائح التكتونية بتتحرك بسرعة إيه؟", ["سنتيمترات في السنة", "كيلومترات في السنة", "متر في اليوم", "ثابتة مش بتتحرك"], 1, "الحركة البطيئة دي هي اللي بتكوّن الجبال والبراكين والزلازل."],
+        ["عند حدود التباعد بين الصفائح بيحصل إيه؟", ["بتطلع مادة من جوه الأرض وتتكوّن قشرة جديدة", "صفيحة بتغرق تحت التانية", "الصفيحتان بتزحلق جانبيًا بس", "مفيش نشاط"], 1, "عند التقارب واحدة بتغرق وبتطلع جبال وبراكين."],
+        ["الفرق بين قوة الزلزال وشدته؟", ["القوة رقم واحد للزلزال، والشدة تأثيره في مكان معين", "القوة تأثيره في مكان والشدة رقمه", "الاتنين نفس الرقم", "الشدة بتتقاس للزلازل الصغيرة بس"], 2, "الشدة بتختلف من مكان لمكان حسب المسافة ونوع الأرض والمباني."],
+        ["الصخور النارية بتتكوّن إزاي؟", ["من مادة منصهرة بردت", "من فتات اترصّ واتلحّم", "من صخور قديمة اتغيرت بحرارة وضغط", "من ترسبات بحرية"], 3, "الرسوبية من الفتات، والمتحولة من صخور اتغيرت."],
+        ["الفرق بين التعرية والترسيب؟", ["التعرية نقل الفتات، والترسيب تركه في مكان تاني", "الاتنين نفس الحاجة", "التعرية تركه والترسيب نقله", "التعرية بتكوّن الصخور النارية"], 4, "الأنهار بتعمل وديان ودلتا، والرياح كثبان، والجليد ركام."]
+      ],
+      "الفلك — مجال عام (مش مقرر بكالوريا)": [
+        ["ليه النجوم بتبان بتتحرك في السماء في الليل؟", ["بسبب دوران الأرض حول محورها", "لأن النجوم بتلف حوالينا في يوم", "بسبب دوران القمر", "بسبب الغلاف الجوي"], 0, "الحركة الظاهرية ناتجة عن دوران الأرض مش عن دوران السماء."],
+        ["سبب الفصول الأربعة إيه؟", ["ميل محور الأرض", "قرب الأرض من الشمس وبُعدها", "سرعة دوران الأرض", "تغير حجم الشمس"], 0, "النص الشمالي بياخد شمس أكتر في الصيف والعكس في الشتاء."],
+        ["الكواكب الصخرية القريبة في المجموعة الشمسية؟", ["عطارد والزهرة والأرض والمريخ", "المشتري وزحل", "أورانوس ونبتون", "الأرض والمريخ بس"], 1, "العملاقة الغازية والجليدية بعيدة: المشتري وزحل وأورانوس ونبتون."],
+        ["السبب الأساسي للمد والجزر؟", ["جذب القمر", "جذب الشمس", "دوران الأرض", "الرياح"], 2, "القمر أقرب فجذبه أقوى تأثيرًا على مياه الأرض."],
+        ["ليه أطوار القمر بتتغير خلال الشهر؟", ["لأن الإضاءة بتيجي من الشمس وبنشوف الجزء المضيء منه", "لأن القمر بيتغير شكله", "لأن الأرض بتغطيه", "لأن الغلاف الجوي بيحجبه"], 2, "القمر نفسه مش بينور، هو بيعكس ضوء الشمس."],
+        ["الدليل الأساسي على إن الكون بيتوسع؟", ["الانزياح الأحمر في ضوء المجرات البعيدة", "الانزياح الأزرق في ضوء المجرات", "درجة حرارة الشمس", "عدد المجرات في السماء"], 4, "الانزياح الأحمر أساس فكرة إن الكون كان أكثف وأسخن في الماضي."],
+        ["النجم اللي كتلته شبه كتلة الشمس بيموت إزاي؟", ["بيتحول لقزم أبيض", "بيبقى ثقب أسود", "بينفجر سوبرنوفا", "بيبقى نجم نيوتروني"], 3, "النجوم الضخمة هي اللي بتنفجر وبتسيب بقايا مختلفة."]
+      ],
+      "المنح الدراسية — مجال عام": [
+        ["قبل ما تدور على منحة بعينها تبدأ بإيه؟", ["بالأساس: يعني إيه منحة، وأنواعها، والأخطاء الشائعة", "بجمع أكبر عدد من الشهادات", "بالتقديم على أكبر عدد من المنح", "بكتابة مقال واحد تستخدمه في كل حاجة"], 0, "الفهم الأول بيرتب اللي بعده."],
+        ["المنحة بيتنافس عليها المتقدمين على إيه؟", ["معايير واضحة", "الحظ", "اللي يقدم الأول بس", "التوصيات بس"], 0, "معرفة المعايير بتخليك تشتغل على اللي بيفرق."],
+        ["إيه اللي بيفرق في التقديم حسب المرحلة؟", ["التقديم المبكر والملف المنظم", "طول المقال", "عدد المنح اللي قدمت لها", "اسم الجامعة بس"], 0, "ملف كويس متأخر بيخسر مكانه لملف منظم بدري."],
+        ["فيديو المرحلة كام دقيقة وبأي لغة؟", ["٥ دقايق بالعربي", "ساعة بالإنجليزي", "١٠ دقايق بالإنجليزي", "٣ دقايق بالعربي"], 0, "قصير ومفيد كأول خطوة."],
+        ["إمتى تتفرج على المرحلة دي؟", ["كأول خطوة قبل التقديم على أي منحة", "بعد القبول", "بعد كتابة المقال", "وقت المقابلة"], 0, "الترتيب الصح بيوفر وقت ومجهود."]
+      ]
+    });
   })();
 
   /* ---------- اللي برّه بيستخدمه ---------- */

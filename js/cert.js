@@ -368,6 +368,65 @@
     rec.longUrl = VERIFY_BASE + c;
     return rec;
   }
+
+  /* شكل /api/cert?r=record (اللي جاي من السيرفر) → نفس شكل fromRow.
+     المكان الوحيد للتحويل ده، فصفحة التحقق وصفحة الشهادة بيتفقوا على نفس الحقول. */
+  function fromRecord(api) {
+    if (!api || typeof api !== 'object') return null;
+    var holder = api.holder || {};
+    var unit = api.unit || {};
+    var stage = api.stage || {};
+    var field = api.field || {};
+    return fromRow({
+      code: api.code,
+      holder_name: holder.name || '',
+      holder_latin: holder.latin || '',
+      unit_type: unit.type || '',
+      unit_name: unit.name || '',
+      unit_sub: unit.sub || '',
+      issued_on: api.issued_on,
+      field_id: field.id || '',
+      stage_index: stage.index || 0,
+      stages_total: stage.total || 0
+    });
+  }
+
+  /* لينك «أضفها على LinkedIn»: السيرفر بيبعته جاهز في linkedin_url
+     (api/_lib.js linkedInUrl) وده المصدر الأساسي. لو الرقم مش موجود
+     (سجل قديم أو صفحة بتقرا من Supabase مباشرة) بنبنيه هنا بنفس القواعد. */
+  function linkedInUrl(rec) {
+    if (!rec) return '';
+    if (rec.linkedin_url) return String(rec.linkedin_url);
+    var code = normalizeCode(rec.code || rec.id || '');
+    if (!code) return '';
+    var unit = String(rec.unit || rec.unit_name || '').trim();
+    var idx = Number(rec.stageIndex || (rec.stage && rec.stage.index) || 0);
+    var tot = Number(rec.stagesTotal || (rec.stage && rec.stage.total) || 0);
+    var name = unit + (idx && tot ? ' — المرحلة ' + idx + ' من ' + tot : '');
+    var m = String(rec.iso || rec.issued_on || '').match(/^(\d{4})-(\d{2})/);
+    var now = new Date();
+    var year = m ? parseInt(m[1], 10) : now.getFullYear();
+    var month = m ? Math.min(12, Math.max(1, parseInt(m[2], 10))) : now.getMonth() + 1;
+    var url = String(rec.verifyUrl || rec.verify_url || (SHORT_BASE + code));
+    return 'https://www.linkedin.com/profile/add?' + [
+      'startTask=CERTIFICATION_NAME',
+      'name=' + encodeURIComponent(name),
+      'organizationName=' + encodeURIComponent('VoltHub'),
+      'issueYear=' + year,
+      'issueMonth=' + month,
+      'certUrl=' + encodeURIComponent(url),
+      'certId=' + encodeURIComponent(code)
+    ].join('&');
+  }
+
+  /* سطر المشاركة (واتساب/تيليجرام/نسخ): اسم الشهادة والجهة بس، من غير بيانات صاحبها */
+  function shareText(rec) {
+    if (!rec) return 'شهادة موثّقة على VoltHub';
+    var unit = String(rec.unit || '');
+    var d = describe(rec);
+    var stage = d.stage ? ' · ' + d.stage : '';
+    return 'شهادة إتمام ' + (unit ? '«' + unit + '»' + stage + ' ' : '') + 'على VoltHub — موثّقة وبتتحقق أونلاين';
+  }
   // بيرجع الشهادة من السيرفر. الأول بيجرّب verify_certificate_v2 (بترجّع كمان
   // رقم المجال والمرحلة عشان زرار «اعمل زي فلان»)، ولو الدالة دي لسه مش متعملة في
   // Supabase بيرجع لـverify_certificate القديمة. الأكواد المدمجة بتتقبل بس لو demo: true
@@ -1074,6 +1133,9 @@
     lookup: lookup,
     lookupAsync: lookupAsync,
     fromRow: fromRow,
+    fromRecord: fromRecord,
+    linkedInUrl: linkedInUrl,
+    shareText: shareText,
     fmtDate: fmtDate,
     fmtDateAr: fmtDateAr,
     sbReady: sbReady,

@@ -226,6 +226,36 @@
     if (t) t.textContent = 'شهادة إتمام VoltHub · ' + (rec.unit || '');
     var sub = document.getElementById('subText');
     if (sub) sub.textContent = 'اضغط اطبع / احفظ PDF — نفس الشكل بالظبط على الورق.';
+    wireActions(rec);
+  }
+
+  /* زرارين بيظهروا بس لما تكون الشهادة حقيقية (مش نموذج المعاينة):
+     «أضفها على LinkedIn» و«صفحة التحقق». اللينك الأول هو فورم لينكدإن الرسمي
+     اللي js/cert.js بيبنيه من بيانات الشهادة نفسها. */
+  function wireActions(rec) {
+    if (!rec) return;
+    var li = document.getElementById('liBtn');
+    var url = rec.linkedin_url || (window.VoltCert && window.VoltCert.linkedInUrl ? window.VoltCert.linkedInUrl(rec) : '');
+    if (li && url) { li.href = url; li.hidden = false; }
+    var vb = document.getElementById('verifyBtn');
+    if (vb) {
+      vb.href = rec.verifyUrl || (window.VoltCert ? window.VoltCert.verifyUrl(rec.id) : '/v/' + encodeURIComponent(rec.id || ''));
+      vb.hidden = false;
+    }
+  }
+
+  /* السجل اللي صفحة التحقق (/v/CODE) جابته من السيرفر — بناخده من sessionStorage
+     بدل ما نعمل طلب تاني لنفس الشهادة. لو مش موجود أو قديم، بنقرا عادي. */
+  function handoff(wantCode) {
+    try {
+      var raw = sessionStorage.getItem('volthub.cert.handoff.v1');
+      if (!raw) return null;
+      var h = JSON.parse(raw);
+      if (!h || !h.r || !h.at) return null;
+      if (Date.now() - Number(h.at) > 5 * 60 * 1000) return null;
+      if (String(h.code || '').toUpperCase() !== String(wantCode || '').toUpperCase()) return null;
+      return h.r;
+    } catch (e) { return null; }
   }
 
   /* الكود مش موجود: مبنعرضش شهادة نموذج باسم حد تاني — بنقول الحقيقة وبنعرض البدائل */
@@ -257,10 +287,19 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   if (code && window.VoltCert) {
-    window.VoltCert.lookupAsync(code, function (rec) {
-      if (rec) { fill(rec); fit(); markReal(rec); }
-      else { showMissing(); }
-    });
+    var pre = handoff(code);
+    var recPre = pre ? window.VoltCert.fromRecord(pre) : null;
+    if (recPre) {
+      /* الصفحة اتفتحت من /v/CODE: السجل جاهز، مفيش طلب شبكة تاني */
+      fill(recPre);
+      fit();
+      markReal(recPre);
+    } else {
+      window.VoltCert.lookupAsync(code, function (rec) {
+        if (rec) { fill(rec); fit(); markReal(rec); }
+        else { showMissing(); }
+      });
+    }
   }
 
   window.VoltCertA4 = { fill: fill, fit: fit, verifyId: verifyId, unitEn: unitEn, FIELD_EN: FIELD_EN };

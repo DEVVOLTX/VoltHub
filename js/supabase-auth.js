@@ -28,6 +28,7 @@
     'volthub.roadmaps.dates.v1',
     'volthub.roadmaps.challenges.v1',
     'volthub.roadmaps.exams.v1',
+    'volthub.exams.wrong.v1',
     'volthub.roadmaps.favorites.v1',
     'volthub.roadmaps.notes.v1',
     'volthub.roadmaps.recent.v1',
@@ -39,7 +40,8 @@
     'volthub.roadmaps.follows.v1',
     'volthub.roadmaps.archived.v1',
     'volthub.quest.v1',
-    'volthub.xp.v1'
+    'volthub.xp.v1',
+    'volthub.games.v1'
   ];
   var KEEP_ON_RESET = ['volthub.ai.settings.v1'];
   var ENVELOPE = '__volthub';
@@ -736,6 +738,9 @@
       if (uid) snapshotSave(uid);
       clearSession();
       clearSynced();
+      /* نتايج الألعاب بتتحفظ في البلوب، بس مفاتيحها الخام على الجهاز
+         لازم تتمسح كمان، وإلا اللي يدخل بعدك يشوف نتايجك. */
+      try { if (window.VHGameSave && window.VHGameSave.clearAll) window.VHGameSave.clearAll(); } catch (e) {}
       /* تقدم الزائر اللي كان قبل الدخول بيرجع للجهاز. تقدم الحساب لأ. */
       var g = guestSnapLoad();
       if (g) writeLocal(g);
@@ -980,6 +985,9 @@
         } catch (e) {}
       });
     } catch (e) {}
+    /* المفاتيح الخام للألعاب (vh.snake.best، bestScore، highscores…)
+       مش بتبدأ بـvolthub. فبتتمسح من هنا. */
+    try { if (window.VHGameSave && window.VHGameSave.clearAll) window.VHGameSave.clearAll(); } catch (e) {}
     var remote = Promise.resolve();
     if (st.user) {
       remote = withSession().then(function (s) {

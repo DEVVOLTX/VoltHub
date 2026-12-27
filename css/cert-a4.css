@@ -60,12 +60,21 @@ body.vh-certpage{
   text-decoration:none;
 }
 .vh-cp-btn:hover{background:rgba(255,255,255,.12)}
+/* الزرارين الجداد بيظهروا بالجافاسكريبت لما تكون الشهادة حقيقية بس */
+.vh-cp-btn[hidden]{display:none !important}
 .vh-cp-btn.primary{
   border-color:transparent;
   background:linear-gradient(160deg,#a78bfa,#7c3aed 60%,#6d28d9);
   box-shadow:0 16px 36px -20px rgba(124,58,237,.95);
 }
 .vh-cp-btn.primary:hover{background:linear-gradient(160deg,#b9a2ff,#8b5cf6 60%,#7c3aed)}
+/* زرار «أضفها على LinkedIn»: لون لينكدإن الرسمي — بيبان إنه حاجة تانية غير الطباعة */
+.vh-cp-btn.li{
+  border-color:rgba(120,190,255,.45);
+  background:linear-gradient(135deg,#0a66c2,#07539c);
+  box-shadow:0 16px 36px -22px rgba(10,102,194,.95);
+}
+.vh-cp-btn.li:hover{background:linear-gradient(135deg,#1176d4,#0a66c2)}
 .vh-cp-hint{display:none}
 .vh-cp-note{
   width:100%;max-width:1240px;margin:0;
