@@ -3900,6 +3900,9 @@ body.sx-focus-on{overflow:hidden}
       '.spec-card .sc-dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px -1px var(--accGlow)}',
       '.spec-card .sc-t{font-size:14px;font-weight:700;color:var(--text)}',
       '.spec-card .sc-m{font-size:11px;color:var(--muted-2);font-family:var(--font-mono)}',
+      /* شارة المرحلة (بحثية / تجريبية …): بتظهر جنب اسم المرحلة في كارت الاختيار وفي هيدر المرحلة */
+      '.ph-badge,.sc-badge{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;font:700 10px/1.7 var(--font-mono);color:#f6c453;background:rgba(246,196,83,.14);border:1px solid rgba(246,196,83,.45);vertical-align:middle;white-space:nowrap}',
+      '.phase-head h3 .ph-badge{font-size:10.5px}',
       '.spec-card:hover{transform:translateY(-2px);border-color:var(--accL);background:linear-gradient(150deg,var(--accBg),rgba(255,255,255,.03) 65%);box-shadow:0 16px 38px -18px var(--accGlow)}',
       '.spec-card.lf-off{display:none!important}',
       '.phase.flash-stage{animation:stageFlash 1.1s ease}',
@@ -4377,7 +4380,7 @@ body.sx-focus-on{overflow:hidden}
       <section class="phase${phase.accent ? ' ph-accent' : ''}" id="stage-${pi}"${phase.accent ? ` style="--acc:${phase.accent};--accL:${phase.accent}55;--accBg:${phase.accent}1f"` : ''}${(phase.tags && phase.tags.length) ? ` data-ptags="${esc(phase.tags.join(' '))}"` : ''}>
         <div class="phase-head">
           <span class="phase-num">${numLabel != null ? numLabel : pi + 1}</span>
-          <h3>${esc(phase.title)}</h3>
+          <h3>${esc(phase.title)}${phase.badge ? ` <span class="ph-badge">${esc(phase.badge)}</span>` : ''}</h3>
           <span class="ph-meta">${phase.steps.length} خطوات</span>
         </div>
         ${phase.note ? `<p class="phase-note">${esc(phase.note)}</p>` : ''}
@@ -4399,7 +4402,7 @@ body.sx-focus-on{overflow:hidden}
       const st = ph.accent ? ` style="--acc:${ph.accent};--accL:${ph.accent}55;--accBg:${ph.accent}1f;--accGlow:${ph.accent}aa"` : '';
       return `<button class="spec-card" type="button" data-goto="${pi}"${tags}${st}>
         <span class="sc-dot" aria-hidden="true"></span>
-        <span class="sc-t">${esc(ph.title)}</span>
+        <span class="sc-t">${esc(ph.title)}${ph.badge ? ` <span class="sc-badge">${esc(ph.badge)}</span>` : ''}</span>
         <span class="sc-m">${ph.steps.length} ${stepsWord(ph.steps.length)}</span>
       </button>`;
     }).join('');
