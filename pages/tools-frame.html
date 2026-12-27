@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../css/pixelfx.css">
 <link rel="stylesheet" href="../css/holo.css">
 <link rel="stylesheet" href="../css/tools-shell.css">
+<link rel="stylesheet" href="../css/tools-merge.css">
 <link rel="stylesheet" href="../css/anatomy.css">
 <link rel="stylesheet" href="../css/heartfx.css">
 <style>
@@ -31,13 +32,16 @@
 <div id="root"><div class="boot">بيفتح…</div></div>
 <script src="../js/search-norm.js"></script>
 <script src="../js/tool-shell.js"></script>
+<script src="../js/tools-merge.js"></script>
 <script>
 (function () {
   'use strict';
   var params = new URLSearchParams(location.search);
   var id = params.get('id') || '';
   var chunk = params.get('c') || '';
+  var mode = params.get('mode') || '';
   var root = document.getElementById('root');
+  var MERGE = window.VOLTHUB_MERGE || null;
 
   /* نقول للأب ارتفاع المحتوى الحقيقي، عشان الشيت ياخد قد الأداة بالظبط */
   function reportH() {
@@ -65,20 +69,61 @@
   }
   if (!id) { fail('مفيش أداة محددة.'); return; }
 
+  /* لينك قديم؟ #/t/pdfmerge مثلاً — بنحوّله للأداة المدموجة ووضعها */
+  if (MERGE && !MERGE.tools[id] && MERGE.resolve) {
+    var r0 = MERGE.resolve(id);
+    if (r0) { id = r0.id; if (!mode) mode = r0.mode; chunk = ''; }
+  }
+  var merged = MERGE && MERGE.tools[id] ? MERGE.tools[id] : null;
+  if (merged && !chunk) chunk = merged.k;
+  if (!chunk) chunk = 'tools';
+
+  /* ملفات الكود: 'tools' هي الحزمة الافتراضية، والباقي ملف لكل نوع.
+     الأداة المدموجة ممكن تحتاج أكتر من ملف، فبنحمّلهم بالترتيب مرة واحدة. */
+  var CHUNK = {
+    tools: ['../js/tools.js', '../js/tools-lab.js', '../js/tools-loaders.js', '../js/pixelfx.js', '../js/heartfx.js', '../js/holo.js'],
+    extra: ['../js/tools-extra.js'],
+    files: ['../js/tools-files.js'],
+    city: ['../js/tools.js', '../js/tools-city.js'],
+    anatomy: ['../js/tools.js', '../js/anatomy.js']
+  };
+  var chunks = String(chunk).split(',').filter(Boolean);
+  function plan(list) {
+    var seq = [];
+    function add(f) { if (seq.indexOf(f) < 0) seq.push(f); }
+    function need(c) { return list.indexOf(c) > -1; }
+    if (need('tools') || need('city') || need('anatomy')) add('../js/tools.js');
+    if (need('tools')) ['../js/tools-lab.js', '../js/tools-loaders.js', '../js/pixelfx.js', '../js/heartfx.js', '../js/holo.js'].forEach(add);
+    if (need('extra')) add('../js/tools-extra.js');
+    if (need('files')) add('../js/tools-files.js');
+    if (need('city')) add('../js/tools-city.js');
+    if (need('anatomy')) add('../js/anatomy.js');
+    return seq;
+  }
+  function loadSeq(list) {
+    return list.reduce(function (p, src) { return p.then(function () { return load(src); }); }, Promise.resolve(true));
+  }
+
   /* سجل مبدئي، عشان tools-files.js يسجّل نفسه عليه */
   window.VOLTHUB_TOOLS = window.VOLTHUB_TOOLS || { meta: {}, mount: function () { return false; } };
 
-  var boot = chunk === 'anatomy'
-    ? load('../js/tools.js').then(function () { return load('../js/anatomy.js'); })
-    : chunk === 'extra'
-    ? load('../js/tools-extra.js')
-    : chunk === 'files'
-      ? load('../js/tools-files.js')
-      : chunk === 'city'
-        ? load('../js/tools.js').then(function () { return load('../js/tools-city.js'); })
-        : load('../js/tools.js').then(function () { return load('../js/tools-lab.js'); }).then(function () { return load('../js/tools-loaders.js'); }).then(function () { return load('../js/pixelfx.js'); }).then(function () { return load('../js/heartfx.js'); }).then(function () { return load('../js/holo.js'); });
+  loadSeq(plan(chunks)).then(function () {
+    /* ---------- أداة مدموجة: تاب بار + أوضاع بتتفتح بالطلب ---------- */
+    if (merged) {
+      document.title = merged.t + ' — VoltHub';
+      while (root.firstChild) root.removeChild(root.firstChild);
+      var host = document.createElement('div');
+      host.className = 'tool-body vhm-host';
+      root.appendChild(host);
+      var okM = false;
+      try { okM = MERGE.mount(id, host, mode); }
+      catch (e) { fail('الأداة وقعت وهي بتفتح: ' + (e && e.message ? e.message : e)); return; }
+      if (!okM) { fail('مش قادر أفتح الأداة.'); return; }
+      setTimeout(reportH, 60); setTimeout(reportH, 400);
+      return;
+    }
 
-  boot.then(function () {
+    /* ---------- أداة قديمة/مفردة: نفس المسار القديم بالظبط ---------- */
     var T = window.VOLTHUB_TOOLS;
     if (!T || !T.meta || !T.meta[id]) { fail('الأداة دي مش موجودة.'); return; }
     document.title = (T.meta[id].title || 'أداة') + ' — VoltHub';

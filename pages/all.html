@@ -57,7 +57,8 @@
   .mini{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:13px;
     border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:.8rem;cursor:pointer;max-width:230px}
   .mini:hover{border-color:var(--acc);background:rgba(168,85,247,.10)}
-  .mini .ic{font-size:1.05rem;line-height:1}
+  .mini .ic{font-size:1.05rem;line-height:1;display:grid;place-items:center}
+  .mini .ic svg{width:20px;height:20px;display:block}
   .mini .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* ---------- أقسام وكروت ---------- */
   section.cat{margin:22px 0}
@@ -85,6 +86,9 @@
   .star:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
   .star:hover{color:#ffd166}
   .star.on{color:#ffd166}
+  .badges{grid-area:badge;display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+  .badge.modes{background:rgba(168,85,247,.16);color:#d8b4fe;border-color:rgba(168,85,247,.35)}
+  .cat.pin{margin:2px 0 10px}
   .empty{text-align:center;color:var(--dim);padding:44px 0;font-size:.9rem}
   /* ---------- الشيت ---------- */
   .sheet{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-end;justify-content:center}
@@ -99,7 +103,8 @@
   .sheet .hd .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:1.15rem;
     background:linear-gradient(135deg,rgba(124,58,237,.4),rgba(168,85,247,.2));border:1px solid rgba(168,85,247,.3)}
   .sheet .hd h2{margin:0;font-size:.98rem;font-weight:800}
-  .sheet .hd p{margin:1px 0 0;font-size:.72rem;color:var(--dim);line-height:1.5}
+  .sheet .hd p{margin:1px 0 0;font-size:.72rem;color:var(--dim);line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .sheet .x{margin-inline-start:auto;background:transparent;border:1px solid var(--line);color:var(--dim);
     width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;flex:none}
   .sheet .x:hover{color:#fff;border-color:var(--acc)}
@@ -128,6 +133,7 @@
   </header>
 
   <main id="main">
+    <div id="pin"></div>
     <div id="rails"></div>
     <div id="sections"></div>
     <div class="empty" id="empty" hidden>مفيش أداة بالاسم ده — جرّب كلمة تانية.</div>
@@ -159,6 +165,7 @@
 
 <script src="../js/search-norm.js"></script>
 <script src="../js/tools-meta.js"></script>
+<script src="../js/tools-merge.js"></script>
 <script src="../js/icons.js"></script>
 <script src="../js/icons-holo.js"></script>
 <script>
@@ -166,6 +173,9 @@
   'use strict';
 
   var META = window.VOLTHUB_TOOLS_META || {};
+  var MERGE = window.VOLTHUB_MERGE || null;
+  /* ترحيل المفضلة وآخر ما فتحت والعدّاد من أسماء الأدوات القديمة */
+  if (MERGE && MERGE.migrate) { try { MERGE.migrate(); } catch (e) {} }
   var STATS = window.VOLTHUB_STATS || {};
   var CATS = [
     { id: 'student', label: 'طالب' },
@@ -197,7 +207,14 @@
     'sql': 'sql قاعدة بيانات استعلام',
     'سيوله': 'فلوس مرتب راتب',
     'وظيفه': 'سيرة ذاتية cv شغل',
-    'cv': 'سيرة ذاتية وظيفة'
+    'cv': 'سيرة ذاتية وظيفة',
+    'قسط': 'تقسيط قرض سداد',
+    'تقسيط': 'تقسيط قرض',
+    'اقساط': 'تقسيط قرض',
+    'سبرايت': 'بكسل مؤثرات إفكتات',
+    'sprite': 'بكسل مؤثرات إفكتات',
+    'شهادة': 'شهادات ملف',
+    'سبورة': 'مخطط فلو'
   };
 
   /* التطبيع الموحّد بتاع الموقع كله (js/search-norm.js) */
@@ -210,11 +227,14 @@
       t: m.t || id,
       i: m.i || '•',
       d: m.d || '',
-      c: CAT_LABEL[m.c] ? m.c : 'tech',
+      c: m.c === 'pinned' ? 'pinned' : (CAT_LABEL[m.c] ? m.c : 'tech'),
       k: m.k || '',
+      g: m.g || '',
+      n: m.n || 0,
       l: !!m.l,
       nt: norm(m.t || id),
-      nd: norm(m.d || '')
+      nd: norm(m.d || ''),
+      nk: norm((m.m || []).join(' '))
     };
   }).sort(function (a, b) { return a.t.localeCompare(b.t, 'ar'); });
 
@@ -285,13 +305,19 @@
       '<span class="nm">' + esc(t.t) + '</span>' +
       '<button type="button" class="star' + (isFav(t.id) ? ' on' : '') + '" data-fav="' + t.id + '" aria-label="مفضلة" title="مفضلة">' + (isFav(t.id) ? '★' : '☆') + '</button>' +
       '<span class="ds">' + esc(t.d) + '</span>' +
-      (t.l ? '<span class="badge lnk">روابط</span>' : (t.c === 'files' ? '<span class="badge">ملف</span>' : '')) +
+      '<span class="badges">' +
+        (t.n > 1 ? '<span class="badge modes">' + ar(t.n) + ' أوضاع</span>' : '') +
+        (t.l ? '<span class="badge lnk">روابط</span>' : (t.c === 'files' ? '<span class="badge">ملف</span>' : '')) +
+      '</span>' +
       '</div>';
   }
   /* أيقونة الأداة: أيقونة VoltHub المرسومة لو موجودة، وإلا الإيموجي القديم */
   function ico(t) {
     var I = window.VoltHubIcons;
-    if (I && I.has && I.has(t.id)) return I.svg(t.id, 26);
+    if (I && I.has) {
+      if (t.g && I.has(t.g)) return I.svg(t.g, 26);
+      if (I.has(t.id)) return I.svg(t.id, 26);
+    }
     return t.i;
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -300,21 +326,28 @@
     if (!q) return true;
     if (t.nt.indexOf(q) !== -1) return true;
     if (q.length > 2 && t.nd.indexOf(q) !== -1) return true;
+    if (t.nk && t.nk.indexOf(q) !== -1) return true;
     var syn = SYN[q];
-    if (syn && (t.nt + ' ' + t.nd).indexOf(norm(syn).split(' ')[0]) !== -1) return true;
+    if (syn && (t.nt + ' ' + t.nd + ' ' + (t.nk || '')).indexOf(norm(syn).split(' ')[0]) !== -1) return true;
     return false;
   }
 
   function render() {
     var raw = String(state.q || '').trim();
     var q = norm(raw);
+    /* الحاسبة مثبتة فوق كل الأقسام: أداة بتتفتح أكتر من غيرها */
+    var pinEl = document.getElementById('pin');
+    var pinT = BY_ID['calculator'];
+    pinEl.innerHTML = (!raw && pinT)
+      ? '<section class="cat pin"><div class="cat-head"><h2>الأساسيات</h2><span>أكتر أداة بتتفتح</span></div><div class="grid">' + cardHTML(pinT) + '</div></section>'
+      : '';
     var hitIds = null;
     if (raw) {
       /* البحث الموحّد: تطبيع ← احتياطي ق↔ك ← رجوع للحرف */
       /* نفس قاعدة البحث القديمة: الوصف بيتفحص لو الاستعلام ٣ حروف أو أكتر */
       var hayFn = q.length > 2
-        ? function (t) { return t.t + ' ' + t.d; }
-        : function (t) { return t.t; };
+        ? function (t) { return t.t + ' ' + t.d + ' ' + (t.nk || ''); }
+        : function (t) { return t.t + ' ' + (t.nk || ''); };
       var res = VHNorm.filter(ALL, raw, hayFn);
       hitIds = {};
       res.items.forEach(function (t) { hitIds[t.id] = 1; });
@@ -325,7 +358,7 @@
         if (synFirst) {
           ALL.forEach(function (t) {
             if (hitIds[t.id]) return;
-            if ((t.nt + ' ' + t.nd).indexOf(synFirst) !== -1) hitIds[t.id] = 1;
+            if ((t.nt + ' ' + t.nd + ' ' + (t.nk || '')).indexOf(synFirst) !== -1) hitIds[t.id] = 1;
           });
         }
       }
@@ -349,7 +382,7 @@
     return '<div class="rail"><h2>' + title + '</h2><div class="rail-scroll">' +
       ids.map(function (id) {
         var t = BY_ID[id];
-        return '<button class="mini" type="button" data-id="' + id + '"><span class="ic">' + t.i + '</span><span class="nm">' + esc(t.t) + '</span></button>';
+        return '<button class="mini" type="button" data-id="' + id + '"><span class="ic">' + ico(t) + '</span><span class="nm">' + esc(t.t) + '</span></button>';
       }).join('') + '</div></div>';
   }
 
@@ -373,24 +406,39 @@
   var shLoad = document.getElementById('shLoad');
   var current = null;
 
-  function open(id, pushHash) {
+  function modeLabel(id, mode) {
+    var mt = MERGE && MERGE.tools ? MERGE.tools[id] : null;
+    if (!mt || !mode) return '';
+    for (var i = 0; i < mt.modes.length; i++) if (mt.modes[i].id === mode) return mt.modes[i].t;
+    return '';
+  }
+  function open(id, pushHash, mode) {
+    /* لينك قديم لأداة اتدمجت: #/t/pdfmerge ← pdf + وضع دمج */
+    if (!BY_ID[id] && MERGE && MERGE.resolve) {
+      var rr = MERGE.resolve(id);
+      if (rr) { mode = mode || rr.mode; id = rr.id; }
+    }
     var t = BY_ID[id];
     if (!t) return;
+    mode = mode || '';
     current = id;
+    var mlab = modeLabel(id, mode);
     shTitle.textContent = t.t;
-    shDesc.textContent = t.d;
+    shDesc.textContent = t.d + (mlab ? ' · ' + mlab : '');
     /* أيقونة SVG بتتحط كـHTML، والإيموجي القديم زي ما هو */
-    if (String(t.i || '').trim().charAt(0) === '<') shIco.innerHTML = t.i; else shIco.textContent = t.i;
+    if (t.g && window.VoltHubIcons && window.VoltHubIcons.has(t.g)) shIco.innerHTML = window.VoltHubIcons.svg(t.g, 24);
+    else if (String(t.i || '').trim().charAt(0) === '<') shIco.innerHTML = t.i; else shIco.textContent = t.i;
     shLoad.hidden = false;
     shLoad.textContent = 'بيفتح…';
     frameH = 240;
     frame.style.height = '240px';
-    frame.src = 'tools-frame.html?id=' + encodeURIComponent(id) + (t.k ? '&c=' + t.k : '');
+    frame.src = 'tools-frame.html?id=' + encodeURIComponent(id) + (t.k ? '&c=' + encodeURIComponent(t.k) : '') + (mode ? '&mode=' + encodeURIComponent(mode) : '');
     sheet.hidden = false;
     document.body.style.overflow = 'hidden';
     touch(id);
-    if (pushHash !== false && location.hash !== '#/t/' + id) {
-      try { history.pushState(null, '', '#/t/' + id); } catch (e) { location.hash = '#/t/' + id; }
+    var want = '#/t/' + id + (mode ? '?mode=' + encodeURIComponent(mode) : '');
+    if (pushHash !== false && location.hash !== want) {
+      try { history.pushState(null, '', want); } catch (e) { location.hash = want; }
     }
     document.getElementById('shX').focus();
   }
@@ -434,6 +482,16 @@
       ro.observe(frame.contentDocument.body);
     } catch (e) {}
   }
+  /* الأداة المدموجة بتقولنا الوضع اللي اتفتح، عشان العنوان واللينك يتابعوه */
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.vhMode !== 1 || !current || d.id !== current) return;
+    var mt = MERGE && MERGE.tools ? MERGE.tools[current] : null;
+    if (!mt) return;
+    var lab = modeLabel(current, d.mode);
+    shDesc.textContent = (BY_ID[current] ? BY_ID[current].d : '') + (lab ? ' · ' + lab : '');
+    try { history.replaceState(null, '', '#/t/' + current + '?mode=' + encodeURIComponent(d.mode)); } catch (err) {}
+  });
   window.addEventListener('message', function (e) {
     if (!e.data || e.data.vhFrame !== 1) return;
     if (sheet.hidden) return;
@@ -487,8 +545,22 @@
   });
 
   function fromHash() {
-    var m = (location.hash || '').match(/^#\/t\/([a-z0-9_]+)/i);
-    if (m && BY_ID[m[1]]) { open(m[1], false); return; }
+    var m = (location.hash || '').match(/^#\/t\/([a-z0-9_-]+)(?:\?mode=([a-z0-9_-]+))?/i);
+    if (m) {
+      var hid = m[1], hmode = m[2] || '';
+      if (!BY_ID[hid] && MERGE && MERGE.resolve) {
+        var rr = MERGE.resolve(hid);
+        if (rr) { hmode = hmode || rr.mode; hid = rr.id; }
+      }
+      if (BY_ID[hid]) {
+        open(hid, false, hmode);
+        /* لينك قديم: نخلي العنوان هو اسم الأداة المدموجة عشان المشاركة تبقى صح */
+        if (hid !== m[1]) {
+          try { history.replaceState(null, '', '#/t/' + hid + (hmode ? '?mode=' + encodeURIComponent(hmode) : '')); } catch (err) {}
+        }
+        return;
+      }
+    }
     if (!sheet.hidden) close();
   }
   window.addEventListener('hashchange', fromHash);

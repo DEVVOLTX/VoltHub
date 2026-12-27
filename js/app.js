@@ -7009,7 +7009,10 @@ body.sx-focus-on{overflow:hidden}
     const nCourses = sum(fields.map(f => (f.courses || []).length));
     const nBooks = sum(fields.map(f => (f.books || []).length));
     const nFieldTools = sum(fields.map(f => (f.tools || []).length));
-    const nSiteTools = (T && T.meta) ? Object.keys(T.meta).length : null;
+    /* عدد أدوات صفحة «كل الأدوات» = 43 أداة مدموجة (أوضاعها جواها)،
+       مش عدد الدوال في tools.js — الاتنين بيتلخبطوا في الإحصائيات */
+    const nSiteTools = (window.VOLTHUB_TOOLS_META && Object.keys(window.VOLTHUB_TOOLS_META).length)
+      || ((T && T.meta) ? Object.keys(T.meta).length : null);
     const nTemplates = D.templates ? Object.keys(D.templates).length : null;
     const nCreators = statsCreators(fields);
 

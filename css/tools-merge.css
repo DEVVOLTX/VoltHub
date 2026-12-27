@@ -1,0 +1,35 @@
+/* ============================================================
+   VoltHub — tools-merge.css
+   تاب بار الأداة المدموجة: تابات نصّية بخط سفلي، مش أزرار —
+   عشان تبان طبقة تنقّل فوق أزرار الأداة نفسها (ضغط/فك/نزّل…).
+   ============================================================ */
+.vhm { display: block; }
+.vhm-tabs {
+  display: flex; gap: 2px; overflow-x: auto; padding: 0; margin: 0 0 14px;
+  position: sticky; top: 0; z-index: 5;
+  background: #0c0819;
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.vhm-tabs::-webkit-scrollbar { display: none; }
+.vhm-tab {
+  flex: 0 0 auto; font: inherit; font-size: .82rem; font-weight: 600; line-height: 1.25;
+  padding: 9px 12px 10px; border: 0; background: transparent; cursor: pointer; white-space: nowrap;
+  color: rgba(234, 231, 247, .62); border-bottom: 2px solid transparent; margin-bottom: -1px;
+  border-radius: 9px 9px 0 0; transition: .15s;
+}
+.vhm-tab:hover { color: #fff; background: rgba(168, 85, 247, .09); }
+.vhm-tab.on {
+  color: #fff; font-weight: 700; border-bottom-color: #a855f7;
+  background: linear-gradient(180deg, rgba(168, 85, 247, .18), rgba(168, 85, 247, 0));
+}
+.vhm-tab:focus-visible { outline: 2px solid #a855f7; outline-offset: -2px; }
+.vhm-panel[hidden] { display: none; }
+.vhm-err { color: #ffb4b4; font-size: .82rem; margin: 0; }
+/* على الديسكتوب الشيت واسع: خلي التابات تلتف بدل ما تتقطع */
+@media (min-width: 760px) {
+  .vhm-tabs { flex-wrap: wrap; overflow: visible; }
+}
+@media (max-width: 520px) {
+  .vhm-tab { font-size: .78rem; padding: 8px 10px 9px; }
+}
