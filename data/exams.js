@@ -6342,5 +6342,77 @@ bankMerge("dialects", { field: [
     bankMerge('ai', obj);
   })();
 
+  /* ---------- ٢٧ ديسمبر ٢٠٢٦: تصحيح ترتيب الإجابات في بنوك مكتوبة بنظام تاني ----------
+     المحرّك بيعتبر أول اختيار هو الصح دايمًا (correct: i === 0)، والاختيارات بتتخلط
+     وقت العرض. بنوك كتير اتكتبت في دفعات ١٦–٢٤ ديسمبر بنظام مختلف: الإجابة الصح
+     متحطة في الخانة اللي رقمها = الرقم التالت في السؤال، فكان الامتحان بيصحّح غلط.
+     البلوك ده بينقل الإجابة الصح للخانة الأولى في كل سؤال من البنوك دي.
+     البنوك اللي فيها أسئلة بالنظامين (eng-bio:0 وeng-bio:1) ليها استثناءات بالرقم.
+     شغّال مرة واحدة بس، ولو الملف اتحمّل تاني مش بيعمل حاجة. */
+  (function () {
+    if (window.__examAnswerOrderFixed) return;
+    var BANKS = [
+      'computerbasics:9',
+      'cyber:16', 'cyber:40', 'cyber:41', 'cyber:43', 'cyber:44',
+      'motion:2', 'games:10',
+      'crm:0', 'crm:1', 'crm:2', 'crm:3', 'crm:4', 'crm:5',
+      'automation:0', 'automation:1', 'automation:2', 'automation:3', 'automation:4', 'automation:5', 'automation:6',
+      'claude:0', 'claude:1', 'claude:2', 'claude:3', 'claude:4', 'claude:5',
+      'xr:0', 'xr:1', 'xr:2', 'xr:3', 'xr:4', 'xr:5',
+      'linkedin:0', 'linkedin:1', 'linkedin:2', 'linkedin:3', 'linkedin:4', 'linkedin:5',
+      'german:0', 'german:1', 'german:2', 'german:3', 'german:4', 'german:5',
+      'spanish:0', 'spanish:1', 'spanish:2', 'spanish:3', 'spanish:4', 'spanish:5',
+      'ai:22', 'student:11', 'automech:5',
+      'eng-bio:0', 'eng-bio:1', 'eng-bio:2', 'eng-bio:3', 'eng-elec:4'
+    ];
+    /* أسئلة في البنوك دي مكتوبة بالنظام الصح أصلًا (الإجابة أول خانة) — بتتساب زي ما هي */
+    var SKIP = { 'eng-bio:0': [3, 4], 'eng-bio:1': [3, 4] };
+    var fixed = 0, banks = 0;
+    BANKS.forEach(function (key) {
+      var p = key.split(':');
+      var b = BANK[p[0]];
+      if (!b || !b.stages) return;
+      var arr = b.stages[p[1]];
+      if (!arr || !arr.length) return;
+      if (b.__orderFixed && b.__orderFixed[p[1]]) return;
+      if (!b.__orderFixed) b.__orderFixed = {};
+      b.__orderFixed[p[1]] = true;
+      var skip = SKIP[key] || [];
+      arr.forEach(function (q, i) {
+        if (!q || !q[1] || skip.indexOf(i) >= 0) return;
+        var k = q[2];
+        if (typeof k !== 'number' || k < 1 || k > 3) return;
+        var opts = q[1];
+        if (!opts || opts.length < 4) return;
+        var right = opts.splice(k, 1)[0];
+        if (right == null) return;
+        opts.unshift(right);
+        fixed++;
+      });
+      banks++;
+    });
+    /* نفس المشكلة في بنوك امتحان المجال (أسئلة بلا مرحلة أو معاها رقم) */
+    Object.keys(BANK).forEach(function (fid) {
+      var b = BANK[fid];
+      if (!b || !b.field || !b.field.length) return;
+      if (b.__fieldOrderFixed) return;
+      b.__fieldOrderFixed = true;
+      b.field.forEach(function (q) {
+        if (!q || !q[1]) return;
+        var k = q[2];
+        if (typeof k !== 'number' || k < 1 || k > 3) return;
+        var opts = q[1];
+        if (!opts || opts.length < 4) return;
+        var right = opts.splice(k, 1)[0];
+        if (right == null) return;
+        opts.unshift(right);
+        fixed++;
+      });
+      banks++;
+    });
+    window.__examAnswerOrderFixed = fixed;
+    window.__examAnswerOrderBanks = banks;
+  })();
+
   /* ---------- اللي برّه بيستخدمه ---------- */
 })();
