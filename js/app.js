@@ -977,8 +977,10 @@
   let vcarWired = false;
 
   function vcarAllFields() {
+    /* كل مجالات الموقع في الكاروسيل — بما فيها المجالات المرجعية اللي مالهاش
+       مراحل (زي «اللهجات»)، عشان العدد هنا يساوي عدد المجالات في الهيرو بالظبط. */
     return (D.fields || []).filter(function (f) {
-      return !f.soon && !f.ref && (f.phases || []).length;
+      return !f.soon && ((f.phases || []).length || f.ref);
     });
   }
   function vcarFields() {
@@ -1121,16 +1123,18 @@
         (f.level ? '<span class="vcar-pbadge"><i></i>' + esc(f.level) + '</span>' : '') +
       '</div>' +
       '<p class="vcar-ptag">' + esc(f.tagline || '') + '</p>' +
-      '<div class="vcar-pstats">' +
-        '<div><b dir="ltr">' + (f.phases || []).length + '</b><span>مرحلة</span></div>' +
-        '<div><b dir="ltr">' + vcarStepsN(f) + '</b><span>خطوة</span></div>' +
-        '<div><b dir="ltr">' + (f.courses || []).length + '</b><span>كورس</span></div>' +
-        '<div><b dir="ltr">' + (f.books || []).length + '</b><span>كتاب</span></div>' +
-      '</div>' +
+      ((f.phases || []).length
+        ? '<div class="vcar-pstats">' +
+            '<div><b dir="ltr">' + (f.phases || []).length + '</b><span>مرحلة</span></div>' +
+            '<div><b dir="ltr">' + vcarStepsN(f) + '</b><span>خطوة</span></div>' +
+            '<div><b dir="ltr">' + (f.courses || []).length + '</b><span>كورس</span></div>' +
+            '<div><b dir="ltr">' + (f.books || []).length + '</b><span>كتاب</span></div>' +
+          '</div>'
+        : '<p class="vcar-ptag" style="margin-top:12px"><b style="color:#fff">مرجع سريع</b> — جداول ومقارنات جاهزة، من غير مراحل ولا امتحانات.</p>') +
       (tools ? '<div class="vcar-ptools"><span class="vcar-plb">أدوات المجال</span>' + tools + extra + '</div>' : '') +
       (nodes ? '<div class="vcar-ppath"><div class="vcar-pph"><b>الخريطة في سطر</b><span>أول ' + Math.min(5, mk.marks.length) + ' مراحل</span></div><div class="vcar-pline">' + nodes + '</div></div>' : '') +
       '<div class="vcar-pcta">' +
-        '<a class="btn" href="#/f/' + f.id + '/roadmap">افتح المسار كامل</a>' +
+        '<a class="btn" href="' + (f.go || ('#/f/' + f.id + '/roadmap')) + '">' + (f.go ? 'افتح الخريطة' : 'افتح المسار كامل') + '</a>' +
         '<a class="btn ghost" href="#/f/' + f.id + '/tools">أدوات المجال</a>' +
         (p.done ? '<span class="vcar-pnote">وقفت عند ' + p.done + ' من ' + p.total + ' خطوة</span>' : '') +
       '</div>' +
@@ -1142,7 +1146,9 @@
       '<span class="vcar-cic">' + fieldIcon(f) + '</span>' +
       '<b class="vcar-cname">' + esc(f.name) + '</b>' +
       '<i class="vcar-cen">' + esc(f.en || '') + '</i>' +
-      '<span class="vcar-cm"><em>' + (f.phases || []).length + ' مرحلة</em><em>' + vcarStepsN(f) + ' خطوة</em></span>' +
+      '<span class="vcar-cm">' + ((f.phases || []).length
+        ? '<em>' + (f.phases || []).length + ' مرحلة</em><em>' + vcarStepsN(f) + ' خطوة</em>'
+        : '<em>مرجع سريع</em>') + '</span>' +
     '</button>';
   }
 
@@ -1273,12 +1279,7 @@
     if (vhiStarted) return;
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', vhIntroOnce); return; }
     vhiStarted = true;
-    try {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var K = 'volthub.intro.v1';
-      if (localStorage.getItem(K) === '1') return;
-      localStorage.setItem(K, '1');
-    } catch (e) { return; }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     try {
       vhiCSS();
       var el = document.createElement('div');
