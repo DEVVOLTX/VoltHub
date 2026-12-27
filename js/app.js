@@ -3481,7 +3481,7 @@ body.sx-focus-on{overflow:hidden}
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
-    tab = ['roadmap', 'extensions', 'videos', 'playlists', 'courses', 'books', 'library', 'summary', 'prompts', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes', 'vocab', 'words', 'sentences', 'grammar', 'listening', 'shadowing', 'podcasts', 'speaking', 'writing', 'formats', 'quiz'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    tab = ['roadmap', 'extensions', 'videos', 'playlists', 'courses', 'books', 'library', 'summary', 'prompts', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes', 'vocab', 'words', 'sentences', 'grammar', 'listening', 'shadowing', 'annexes', 'podcasts', 'speaking', 'writing', 'formats', 'quiz'].indexOf(tab) !== -1 ? tab : 'roadmap';
     /* لينكات قديمة: #/f/<id>/library بقت بتفتح تاب الكتب */
     if (tab === 'library') tab = 'books';
     const p = fieldProgress(f);
@@ -3502,15 +3502,19 @@ body.sx-focus-on{overflow:hidden}
     const _ownNote = !!(notes[f.id] || '').trim();
     const TOOLS_ICO = tabIco('tools');
     const _sum = (arr) => arr.reduce((s, x) => s + ((x.items || []).length), 0);
+    const _labN = (k) => (_lab && _lab[k] && _lab[k].length) ? _lab[k].length : 0;
+    /* «ملاحق» مش مصفوفة زي باقي التابات: جواها sections */
+    const _labSec = () => (_lab && _lab.annexes && _lab.annexes.sections && _lab.annexes.sections.length) ? _lab.annexes.sections.length : 0;
     const _tabEntries = {
       roadmap: { id: 'roadmap', label: 'المسار', ico: tabIco('roadmap'), n: steps.length, show: steps.length > 0 },
       extensions: { id: 'extensions', label: 'إضافات VS Code', ico: '<span class="ico">&lt;/&gt;</span>', n: (f.vscodeExtensions && f.vscodeExtensions.groups || []).reduce((sum, group) => sum + group.items.length, 0), show: f.id === 'programming' && !!f.vscodeExtensions },
-      words: { id: 'words', label: 'كلمات', ico: tabIco('vocab'), n: _lab ? _lab.words.length : 0, show: !!_lab },
+      words: { id: 'words', label: 'كلمات', ico: tabIco('vocab'), n: _labN('words'), show: _labN('words') > 0 },
       vocab: { id: 'vocab', label: 'كلمات وجمل', ico: tabIco('vocab'), n: (_lang && _lang.vocab) ? _lang.vocab.sets.length + _lang.vocab.phrases.length : 0, show: !!(_lang && _lang.vocab) && !_lab },
-      sentences: { id: 'sentences', label: 'جمل', ico: tabIco('sentences'), n: _lab ? _lab.sentences.length : ((_lang && _lang.sentences) ? _sum(_lang.sentences.sections) : 0), show: !!(_lang && _lang.sentences) || !!_lab },
-      grammar: { id: 'grammar', label: 'جرامر', ico: tabIco('grammar'), n: _lab ? _lab.grammar.length : ((_lang && _lang.grammar) ? _lang.grammar.topics.length : 0), show: !!(_lang && _lang.grammar) || !!_lab },
+      sentences: { id: 'sentences', label: 'جمل', ico: tabIco('sentences'), n: _labN('sentences') || ((_lang && _lang.sentences) ? _sum(_lang.sentences.sections) : 0), show: _labN('sentences') > 0 || !!(_lang && _lang.sentences) },
+      grammar: { id: 'grammar', label: 'جرامر', ico: tabIco('grammar'), n: _labN('grammar') || ((_lang && _lang.grammar) ? _lang.grammar.topics.length : 0), show: _labN('grammar') > 0 || !!(_lang && _lang.grammar) },
       listening: { id: 'listening', label: 'استماع', ico: tabIco('listening'), n: (_lang && _lang.listening) ? _sum(_lang.listening.levels) : 0, show: !!(_lang && _lang.listening) },
-      shadowing: { id: 'shadowing', label: 'شادوينج', ico: tabIco('shadowing'), n: _lab ? _lab.shadowing.length : ((_lang && _lang.shadowing) ? _lang.shadowing.clips.length + _lang.shadowing.scripts.length : 0), show: !!(_lang && _lang.shadowing) || !!_lab },
+      shadowing: { id: 'shadowing', label: 'شادوينج', ico: tabIco('shadowing'), n: _labN('shadowing') || ((_lang && _lang.shadowing) ? _lang.shadowing.clips.length + _lang.shadowing.scripts.length : 0), show: _labN('shadowing') > 0 || !!(_lang && _lang.shadowing) },
+      annexes: { id: 'annexes', label: 'ملاحق', ico: tabIco('notes'), n: _labSec(), show: _labSec() > 0 },
       podcasts: { id: 'podcasts', label: 'بودكاست', ico: tabIco('podcasts'), n: (_lang && _lang.podcasts) ? _lang.podcasts.items.length : 0, show: !!(_lang && _lang.podcasts) },
       speaking: { id: 'speaking', label: 'محادثة', ico: tabIco('speaking'), n: (_lang && _lang.speaking) ? _sum(_lang.speaking.prompts) : 0, show: !!(_lang && _lang.speaking) },
       writing: { id: 'writing', label: 'كتابة', ico: tabIco('writing'), n: (_lang && _lang.writing) ? _lang.writing.types.length : 0, show: !!(_lang && _lang.writing) },
@@ -3531,8 +3535,8 @@ body.sx-focus-on{overflow:hidden}
       opportunities: { id: 'opportunities', label: 'فرص', ico: tabIco('opportunities'), n: (_lang && _lang.opportunities) ? _lang.opportunities.items.length : 0, show: f.id === 'cyber' || !!(_lang && _lang.opportunities) }
     };
     /* ترتيب تابات اللغة زي ما عمرو طلبه بالحرف: المسار · كلمات وجمل · جرامر · استماع · شادوينج · بودكاست · محادثة · كتابة · صيغ · ملاحظات · كورسات · كتب · فرص، وبعدها أي تاب تاني فيه محتوى */
-    const _tabOrder = _lang
-      ? ['roadmap', 'words', 'vocab', 'sentences', 'grammar', 'listening', 'shadowing', 'podcasts', 'speaking', 'writing', 'formats', 'quiz', 'notes', 'courses', 'books', 'opportunities', 'videos', 'playlists', 'creators', 'summary', 'prompts', 'tools', 'templates', 'files', 'extensions', 'news']
+    const _tabOrder = (_lang || _lab)
+      ? ['roadmap', 'words', 'vocab', 'sentences', 'grammar', 'listening', 'shadowing', 'annexes', 'podcasts', 'speaking', 'writing', 'formats', 'quiz', 'notes', 'courses', 'books', 'opportunities', 'videos', 'playlists', 'creators', 'summary', 'prompts', 'tools', 'templates', 'files', 'extensions', 'news']
       : ['roadmap', 'extensions', 'videos', 'playlists', 'courses', 'books', 'summary', 'prompts', 'tools', 'templates', 'files', 'notes', 'creators', 'news', 'opportunities'];
     const tabList = _tabOrder.map(function (id) { return _tabEntries[id]; }).filter(function (t) { return t && t.show; });
     const visibleTabs = tabList.filter(t => t.show);
@@ -3730,12 +3734,13 @@ body.sx-focus-on{overflow:hidden}
     else if (tab === 'prompts') renderFieldPrompts(body, f);
     else if (tab === 'news') renderNews(body, f);
     else if (tab === 'opportunities') { if (_lang) renderLangOpportunities(body, f); else renderOpportunities(body, f); }
-    else if (tab === 'words') { if (_lab) window.VHLangLab.render(body, f, 'words'); }
+    else if (tab === 'words') { if (_labN('words')) window.VHLangLab.render(body, f, 'words'); }
     else if (tab === 'vocab') renderLangVocab(body, f);
-    else if (tab === 'sentences') { if (_lab) window.VHLangLab.render(body, f, 'sentences'); else renderLangSentences(body, f); }
-    else if (tab === 'grammar') { if (_lab) window.VHLangLab.render(body, f, 'grammar'); else renderLangGrammar(body, f); }
+    else if (tab === 'sentences') { if (_labN('sentences')) window.VHLangLab.render(body, f, 'sentences'); else renderLangSentences(body, f); }
+    else if (tab === 'grammar') { if (_labN('grammar')) window.VHLangLab.render(body, f, 'grammar'); else renderLangGrammar(body, f); }
     else if (tab === 'listening') renderLangListening(body, f);
-    else if (tab === 'shadowing') { if (_lab) window.VHLangLab.render(body, f, 'shadowing'); else renderLangShadowing(body, f); }
+    else if (tab === 'shadowing') { if (_labN('shadowing')) window.VHLangLab.render(body, f, 'shadowing'); else renderLangShadowing(body, f); }
+    else if (tab === 'annexes') { if (_labSec()) window.VHLangLab.render(body, f, 'annexes'); }
     else if (tab === 'podcasts') renderLangPodcasts(body, f);
     else if (tab === 'speaking') renderLangSpeaking(body, f);
     else if (tab === 'writing') renderLangWriting(body, f);
@@ -4280,9 +4285,15 @@ body.sx-focus-on{overflow:hidden}
   }
 
   /* ---------- بوابة اختبار المرحلة/المجال (exams.js) ---------- */
+  /* المجال المرجعي (f.ref، زي «اللهجات») مش مسار تعليمي — الكارت بيودّي على صفحة
+     مرجعية، فمفيش «اختبار مجال» يتعرض له. باقي الحقول زي ما هي بالظبط. */
+  const isRefField = (fid) => {
+    const f = (D && D.fields) ? D.fields.find(x => x.id === fid) : null;
+    return !!(f && f.ref);
+  };
   const examSlot = (fid, pi) => (window.VOLTHUB_EXAMS && window.VOLTHUB_EXAMS.hasStage(fid, pi))
     ? `<div class="xh-slot" data-xslot="${fid}:${pi}">${window.VOLTHUB_EXAMS.stageHTML(fid, pi)}</div>` : '';
-  const examFieldSlot = (fid) => (window.VOLTHUB_EXAMS && window.VOLTHUB_EXAMS.hasField(fid))
+  const examFieldSlot = (fid) => (!isRefField(fid) && window.VOLTHUB_EXAMS && window.VOLTHUB_EXAMS.hasField(fid))
     ? `<div class="xh-slot" data-xslot="${fid}:f">${window.VOLTHUB_EXAMS.fieldHTML(fid)}</div>` : '';
 
   /* ---------- قسم مرحلة واحدة ---------- */
@@ -4509,7 +4520,8 @@ body.sx-focus-on{overflow:hidden}
 
   function explainHTML(ex) {
     if (!ex) return '';
-    const lines = (ex.lines || []).filter(Boolean);
+    /* بعض الحزم بتبعت الشرح سطر واحد كنص مش مصفوفة — بنلَفّه بدل ما الرسم يقع */
+    const lines = (Array.isArray(ex.lines) ? ex.lines : (ex.lines ? [ex.lines] : [])).filter(Boolean);
     const e = ex.ex || {};
     const body = e.code
       ? `<pre class="sx-code"><code>${esc(e.code)}</code></pre>`
@@ -6597,16 +6609,28 @@ body.sx-focus-on{overflow:hidden}
 
   /* ---------- تاب أخبار وثغرات (مجال الأمن السيبراني) ---------- */
   /* القسم بيقرا assets/cyber-news.json أول ما يتفتح — مش من data.js.
-     التحديث بعد كده = رفع ملف الـjson لوحده. الملف مش في precache الـsw
-     عشان التحديث يبان على طول، ولو الـfetch فشل بنجيب آخر نسخة من الكاش. */
+     الملف دلوقتي أرشيف كامل: كل ثغرة/خبر بتاريخه، ومفيش عنصر بيتمسح.
+     الواجهة بتفلتر بالسنين (من years في الملف) وبتحمّل الأقدم شوية بشوية. */
   const NEWS_URL = '/assets/cyber-news.json';
-  const NEWS_CACHE = 'vh-news-v1';
+  const NEWS_CACHE = 'vh-news-v2';
+  const NEWS_PAGE = 24;
+  const NEWS_FIRST = 10;
   const NEWS_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   const newsDate = (iso) => {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
     if (!m) return String(iso || '');
     const d = parseInt(m[3], 10), mo = NEWS_MONTHS[parseInt(m[2], 10) - 1];
     return mo ? (d + ' ' + mo + ' ' + m[1]) : String(iso);
+  };
+  const newsMonth = (iso) => {
+    const m = /^(\d{4})-(\d{2})/.exec(String(iso || ''));
+    if (!m) return '';
+    const mo = NEWS_MONTHS[parseInt(m[2], 10) - 1];
+    return mo ? (mo + ' ' + m[1]) : '';
+  };
+  const newsYearOf = (iso) => {
+    const m = /^(\d{4})/.exec(String(iso || ''));
+    return m ? m[1] : '';
   };
   /* أي كلمة إنجليزي بين علامتين ` باك تيك بتطلع معزولة LTR جوه النص العربي */
   function newsFmt(v) {
@@ -6643,18 +6667,22 @@ body.sx-focus-on{overflow:hidden}
       +   (it.source_url ? '<a class="res" style="margin-top:8px;display:inline-block" href="' + esc(it.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.source_name || 'المصدر الرسمي') + ' ←</a>' : '')
       + '</article>';
   }
+
   function renderNews(root, f) {
     const N = D.cyberNews || {};
-    const fallbackSources = (N.sources || []);
-    root.innerHTML = `
-      <section class="courses-block">
-        <div class="sec-head"><h2>آخر الثغرات والأخبار</h2><p id="newsState">بيتم التحميل…</p><div class="rule"></div></div>
-        <div id="newsGrid" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))"></div>
-      </section>
-      <section class="books-block" id="newsSources"></section>`;
+    root.innerHTML = ''
+      + '<section class="courses-block">'
+      +   '<div class="sec-head"><h2>آخر الثغرات والأخبار</h2><p id="newsState">بيتم التحميل…</p><div class="rule"></div></div>'
+      +   '<div id="newsYears" class="news-years" style="display:none"></div>'
+      +   '<div id="newsGrid" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))"></div>'
+      +   '<div id="newsMore" class="news-more"></div>'
+      + '</section>'
+      + '<section class="books-block" id="newsSources"></section>';
 
     const grid = document.getElementById('newsGrid');
     const state = document.getElementById('newsState');
+    const yearsBox = document.getElementById('newsYears');
+    const moreBox = document.getElementById('newsMore');
     const srcBox = document.getElementById('newsSources');
     if (!grid || !state) return;
 
@@ -6671,24 +6699,109 @@ body.sx-focus-on{overflow:hidden}
             </article>`).join('')}
         </div>`;
     };
-    drawSources(fallbackSources);
 
     const empty = () => {
       state.textContent = 'التحديث القادم قريب';
+      if (yearsBox) yearsBox.style.display = 'none';
+      if (moreBox) moreBox.innerHTML = '';
       grid.innerHTML = '<div dir="rtl" style="grid-column:1/-1;border:1px dashed rgba(128,128,128,.35);border-radius:14px;padding:24px 18px;text-align:center">'
         + '<div style="font-size:.88rem;opacity:.8;line-height:1.9">القسم بيقرا ملف الأخبار أول ما يتفتح — أول ما ينزل تحديث جديد هيظهر هنا لوحده.</div>'
         + '</div>';
     };
 
+    /* كل الحالة بتاعة العرض في مكان واحد */
+    let items = [], years = [], cur = '', shown = NEWS_FIRST;
+    /* لينك مباشر لسنة: #/f/cyber/news/2020 */
+    const wantYear = (/^#\/f\/[^/]+\/news\/(\d{4})\b/.exec(location.hash || '') || [])[1] || '';
+
+    const yearsOf = (list, declared) => {
+      if (Array.isArray(declared) && declared.length) {
+        return declared
+          .map(y => ({ year: String(y.year), count: Number(y.count) || 0 }))
+          .filter(y => /^\d{4}$/.test(y.year))
+          .sort((a, b) => b.year.localeCompare(a.year));
+      }
+      const m = new Map();
+      list.forEach(it => {
+        const y = newsYearOf(it.date);
+        if (y) m.set(y, (m.get(y) || 0) + 1);
+      });
+      return Array.from(m.entries()).sort((a, b) => b[0].localeCompare(a[0])).map(e => ({ year: e[0], count: e[1] }));
+    };
+
+    const inYear = (it, y) => !y || y === 'all' || newsYearOf(it.date) === y;
+
+    const paintYears = () => {
+      if (!yearsBox) return;
+      if (years.length < 2) { yearsBox.style.display = 'none'; return; }
+      yearsBox.style.display = '';
+      const chip = (y, label, count, on) => ''
+        + '<button type="button" class="chip news-year' + (on ? ' on' : '') + '" data-year="' + y + '">'
+        + label + '<b>' + count + '</b></button>';
+      yearsBox.innerHTML = years.map(y => chip(y.year, '<span dir="ltr" style="unicode-bidi:isolate">' + y.year + '</span>', y.count, cur === y.year)).join('')
+        + chip('all', 'كل السنين', items.length, cur === 'all');
+      Array.prototype.forEach.call(yearsBox.querySelectorAll('.news-year'), (btn) => {
+        btn.addEventListener('click', () => {
+          const y = btn.getAttribute('data-year');
+          if (y === cur) return;
+          cur = y;
+          shown = NEWS_FIRST;
+          paintYears();
+          paintGrid();
+        });
+      });
+    };
+
+    const paintGrid = () => {
+      const list = items.filter(it => inYear(it, cur));
+      if (!list.length) { empty(); return; }
+      const page = list.slice(0, shown);
+      const monthCount = new Map();
+      list.forEach(it => {
+        const k = newsMonth(it.date);
+        if (k) monthCount.set(k, (monthCount.get(k) || 0) + 1);
+      });
+      let out = '', last = '';
+      page.forEach(it => {
+        const k = newsMonth(it.date);
+        if (k && k !== last) {
+          last = k;
+          out += '<div class="news-month"><b>' + esc(k) + '</b><i></i><span>' + (monthCount.get(k) || 0) + '</span></div>';
+        }
+        out += newsCard(it);
+      });
+      grid.innerHTML = out;
+      if (moreBox) {
+        if (shown < list.length) {
+          moreBox.innerHTML = '<button type="button" class="btn ghost" id="newsMoreBtn">اعرض الباقي ('
+            + (list.length - shown) + ') · ' + shown + ' من ' + list.length + '</button>';
+          const b = document.getElementById('newsMoreBtn');
+          if (b) b.addEventListener('click', () => { shown += NEWS_PAGE; paintGrid(); });
+        } else {
+          moreBox.innerHTML = list.length > NEWS_PAGE
+            ? '<span style="font-size:12.5px;opacity:.6">وصلت لآخر ' + list.length + ' · مفيش أقدم من كده</span>'
+            : '';
+        }
+      }
+    };
+
     const paint = (j, fromCache) => {
-      const items = ((j && j.items) || []).filter(it => it && it.title).slice(0, 10);
+      items = ((j && j.items) || []).filter(it => it && it.title && it.date);
+      items.sort((a, b) => String(b.date).localeCompare(String(a.date)));
       if (!items.length) { empty(); return; }
-      grid.innerHTML = items.map(newsCard).join('');
+      years = yearsOf(items, j.years);
+      const newest = years[0] ? years[0].year : '';
+      const oldest = years.length ? years[years.length - 1].year : '';
+      cur = wantYear && years.some(y => y.year === wantYear) ? wantYear : (years.length ? newest : 'all');
+      shown = NEWS_FIRST;
+      paintYears();
+      paintGrid();
       const stamp = j.updated ? newsDate(j.updated) : '';
-      const n = items.length;
-      const word = n === 1 ? 'ثغرة' : n === 2 ? 'ثغرتين' : n <= 10 ? 'ثغرات' : 'ثغرة';
-      state.textContent = (stamp ? 'آخر تحديث ' + stamp + ' · ' : '') + n + ' ' + word
-        + (j.source ? ' · ' + j.source : '') + (fromCache ? ' · من الكاش (مفيش نت)' : '');
+      state.textContent = (stamp ? 'آخر تحديث ' + stamp + ' · ' : '')
+        + items.length + ' ثغرة وخبر محفوظين'
+        + (oldest && newest && oldest !== newest ? ' من ' + oldest + ' لـ ' + newest : '')
+        + (j.source ? ' · ' + j.source : '')
+        + (fromCache ? ' · من الكاش (مفيش نت)' : '');
       if (j.sources && j.sources.length) drawSources(j.sources);
     };
 
@@ -7226,7 +7339,7 @@ body.sx-focus-on{overflow:hidden}
         const f = (aiCtx && aiCtx.field) || (rr && rr.f) || D.fields[0];
         if (!f) return;
         el.hidden = true;
-        const hasField = !!(window.VOLTHUB_EXAMS && window.VOLTHUB_EXAMS.hasField && window.VOLTHUB_EXAMS.hasField(f.id));
+        const hasField = !isRefField(f.id) && !!(window.VOLTHUB_EXAMS && window.VOLTHUB_EXAMS.hasField && window.VOLTHUB_EXAMS.hasField(f.id));
         const slot = f.id + ':' + (hasField ? 'f' : '0');
         location.hash = '#/f/' + f.id + '/roadmap';
         setTimeout(() => {
@@ -7629,7 +7742,7 @@ body.sx-focus-on{overflow:hidden}
     bResume.title = bResume.disabled ? 'مفيش خطوة جاهزة دلوقتي' : ('روح لـ«' + (c.step.title || '') + '»');
 
     const stageOk = !!(c && c.f && c.pi >= 0 && ex && ex.hasStage && ex.hasStage(c.f.id, c.pi));
-    const fieldOk = !!(c && c.f && ex && ex.hasField && ex.hasField(c.f.id));
+    const fieldOk = !!(c && c.f && !isRefField(c.f.id) && ex && ex.hasField && ex.hasField(c.f.id));
     bExam.disabled = !stageOk;
 
     if (stageOk) {
@@ -10304,9 +10417,13 @@ body.sx-focus-on{overflow:hidden}
     { id: 'bios', title: 'أوامر وBIOS', sub: 'أوامر Run، ومفاتيح Boot Menu و BIOS/UEFI، وبيانات الموبايل',
       ids: ['run-commands', 'boot-bios-keys', 'phone-ids'] },
     { id: 'shell', title: 'طرفية', sub: 'المهمة الواحدة بأمر CMD وPowerShell ولينكس', ids: ['shell-commands'] },
-    { id: 'dialect', title: 'لهجات', sub: 'الكلمة الواحدة بكل لهجة، جنب بعضها',
+    /* جداول اللهجات بتيجي من data/dialects-pack-2026-12-26.js — أي جدول جديد
+       بيدخل هنا بالـid، وإلا بيروح لمجموعة «مراجع تانية». */
+    { id: 'dialect', title: 'لهجات', sub: 'الكلمة الواحدة بكل لهجة (١٣ لهجة)، جنب بعضها',
       ids: ['dialects-how-to', 'dialects-now', 'dialects-why', 'dialects-where', 'dialects-how',
-            'dialects-from-where', 'dialects-who'] }
+            'dialects-from-where', 'dialects-who', 'dialects-thing', 'dialects-when', 'dialects-howmuch',
+            'dialects-want', 'dialects-good', 'dialects-much', 'dialects-greet', 'dialects-neg',
+            'dialects-tomorrow', 'dialects-money'] }
   ];
   const QR_WIDE_MIN = 20; /* الكروت اللي عندها ٢٠ صف أو أكتر بتاخد عرض كامل لوحدها */
   const QR_INTRO = 'جداول مرجعية تفتحها وقت الحاجة، خمس مجموعات: اختصارات ويندوز وتقييم أداء الجهاز، و٢٠ اختصار Excel، وأوامر Run ومفاتيح Boot Menu و BIOS/UEFI وبيانات الموبايل (IMEI وMAC)، وأوامر الطرفية CMD وPowerShell ولينكس، والكلمة الواحدة بكل لهجة عربية جنب بعضها. نص حقيقي — ابحث فيه، وانسخ منه.';
@@ -10525,14 +10642,11 @@ body.sx-focus-on{overflow:hidden}
         '</div></details>';
     };
 
-    /* امتحان مجال «اللهجات»: المجال ده كارت مرجعي بيفتح الجداول مباشرة (go: '#/quickrefs')،
-       فمفيش له صفحة مجال — يعني مكان كارت الاختبار هنا، جوه مجموعة اللهجات نفسها. */
-    const qrFieldExam = () => {
-      const ex = window.VOLTHUB_EXAMS;
-      if (!ex || !ex.hasField || !ex.hasField('dialects')) return '';
-      return '<div class="xh-slot" data-xslot="dialects:f" style="grid-column:1/-1;margin-top:14px">' +
-        ex.fieldHTML('dialects') + '</div>';
-    };
+    /* المجال المرجعي ملهوش «اختبار مجال» (شوف isRefField فوق). مكان الكارت القديم
+       بقى لينك لصفحة «خريطة اللهجات» اللي فيها التحويل الكامل — الجداول هنا مكانها. */
+    const qrRefLink = () => '<a href="#/dialects" style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(0,212,232,.12),rgba(124,58,237,.14));color:var(--text);text-decoration:none;font-weight:700;font-size:.9rem;line-height:1.7">' +
+      '<span>عايز تحوّل جملة كاملة بين لهجتين؟ افتح «خريطة اللهجات» — ٢٢ دولة ومحوّل</span>' +
+      '<span aria-hidden="true" style="font-size:1.1rem">←</span></a>';
 
     const groupsHtml = groups.map((g, gi) => {
       const gRows = g.items.reduce((a, r) => a + (r.rows || []).length, 0);
@@ -10550,7 +10664,7 @@ body.sx-focus-on{overflow:hidden}
         '<div class="qr-gbody">' + g.items.map((r) => {
           const isWide = (r.rows || []).length >= QR_WIDE_MIN || r.id === stretch;
           return cardHtml(r, isWide);
-        }).join('') + (g.id === 'dialect' ? qrFieldExam() : '') + '</div>' +
+        }).join('') + (g.id === 'dialect' ? qrRefLink() : '') + '</div>' +
       '</section>';
     }).join('');
 
@@ -11524,6 +11638,9 @@ body.sx-focus-on{overflow:hidden}
     } else if (parts[0] === 'idioms') {
       /* #/idioms = صفحة تعبيرات الإنجليزي (pages/idioms) */
       location.replace('/pages/idioms'); return;
+    } else if (parts[0] === 'dialects') {
+      /* #/dialects = خريطة اللهجات والمحوّل (pages/dialects) */
+      location.replace('/pages/dialects'); return;
     } else if (parts[0] === 'glossary') {
       /* #/glossary = نفس صفحة المسرد المستقلة (pages/glossary) */
       location.replace('/pages/glossary'); return;

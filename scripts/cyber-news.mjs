@@ -15,7 +15,7 @@
  *   NVD_API_KEY       مفتاح NVD (بيخلّي الطلبات أسرع؛ لو مش موجود السكربت بيمشي بالrate limit العادي)
  *   NVD_WINDOW_HOURS  قد إيه لفوق نبص في NVD بالساعات (افتراضي 48)
  *   MIN_SCORE         أقل درجة CVSS نقبلها من NVD (افتراضي 7)
- *   MAX_ITEMS         أقصى عدد عناصر في الملف (افتراضي 40)
+ *   MAX_ITEMS         سقف اختياري لعدد العناصر (افتراضي 0 = مفيش سقف ومفيش حذف خالص)
  *   MAX_NEW_KEV       أقصى عناصر جديدة من KEV في التشغيلة الواحدة (افتراضي 6)
  *   MAX_NEW_NVD       أقصى عناصر جديدة من NVD في التشغيلة الواحدة (افتراضي 8)
  *   SORT_ORDER        importance (افتراضي: درجة CVSS تنازلي ← KEV ← الأحدث)
@@ -24,9 +24,14 @@
  *   RESCORE=1         يراجع درجة CVSS لكل عنصر موجود من NVD ويصححها
  *   MAX_SCORE_LOOKUPS أقصى استعلامات درجات في التشغيلة (افتراضي 10)
  *   DRY_RUN=1         يطبع النتيجة من غير ما يكتب الملف
+ *   BACKFILL=1        وضع الملء التاريخي: بيضيف كتالوج KEV كله وبيكمّل السنين الناقصة من NVD
+ *   BACKFILL_YEARS    السنين اللي يتعمل لها ملء من NVD (افتراضي 2020 لحد السنة الحالية)
+ *   MIN_PER_YEAR      أقل عدد عناصر مقبول في السنة قبل ما نلجأ لـNVD (افتراضي 25)
+ *   NVD_PER_YEAR      أقصى عدد ثغرات تتضاف لكل سنة في الملء (افتراضي 60)
  */
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 
 /* ------------------------------- الإعدادات ------------------------------- */
@@ -39,16 +44,23 @@ const FILE = path.resolve(process.env.CYBER_NEWS_FILE || 'assets/cyber-news.json
 const NVD_API_KEY = (process.env.NVD_API_KEY || '').trim();
 const NVD_WINDOW_HOURS = intEnv('NVD_WINDOW_HOURS', 48);
 const MIN_SCORE = numEnv('MIN_SCORE', 7);
-const MAX_ITEMS = Math.max(1, intEnv('MAX_ITEMS', 40));
+const MAX_ITEMS = intEnv('MAX_ITEMS', 0); // 0 = مفيش سقف: مفيش عنصر بيتمسح
 const MAX_NEW_KEV = intEnv('MAX_NEW_KEV', 6);
 const MAX_NEW_NVD = intEnv('MAX_NEW_NVD', 8);
-const SORT_ORDER = (process.env.SORT_ORDER || 'importance').trim();
+const SORT_ORDER = (process.env.SORT_ORDER || 'date').trim();
 const PINNED = (process.env.CYBER_NEWS_PINNED || '')
   .split(',')
   .map((x) => x.trim().toUpperCase())
   .filter(Boolean);
 const RESCORE = process.env.RESCORE === '1';
 const DRY_RUN = process.env.DRY_RUN === '1';
+const BACKFILL = process.env.BACKFILL === '1';
+const BACKFILL_YEARS = (process.env.BACKFILL_YEARS || '')
+  .split(',')
+  .map((x) => parseInt(x.trim(), 10))
+  .filter((y) => Number.isFinite(y) && y >= 1999);
+const MIN_PER_YEAR = intEnv('MIN_PER_YEAR', 25);
+const NVD_PER_YEAR = intEnv('NVD_PER_YEAR', 60);
 const EN_MAX = 520; // أقصى طول للوصف الإنجليزي المقتبس
 
 function intEnv(name, fallback) {
@@ -106,6 +118,23 @@ async function fetchJson(url, { tries = 4, backoff = 8000, label = url } = {}) {
     }
   }
   throw lastErr;
+}
+
+/* كاش لردود NVD: الطلب الواحد بياخد وقت، والملء التاريخي بيكمّل من حيث وقف
+   لو التشغيلة اتقطعت. الكاش محلي بس (مش بيتكتب في الريبو). */
+const NVD_CACHE_DIR = path.resolve(process.env.NVD_CACHE_DIR || '.cache/nvd');
+
+async function fetchNvdCached(url, opts) {
+  const file = path.join(NVD_CACHE_DIR, createHash('sha1').update(url).digest('hex') + '.json');
+  try {
+    return JSON.parse(await readFile(file, 'utf8'));
+  } catch {}
+  const data = await fetchJson(url, opts);
+  try {
+    await mkdir(NVD_CACHE_DIR, { recursive: true });
+    await writeFile(file, JSON.stringify(data), 'utf8');
+  } catch {}
+  return data;
 }
 
 /* ------------------------------ قراءة الملف ------------------------------ */
@@ -227,10 +256,13 @@ function productsOf(cve) {
     const vendor = pretty(c.vendor);
     const prod = pretty(c.product);
     if (!prod) continue;
+    // قيم NVD الفاضية (n/a و unknown) مش أسماء منتجات
+    if (/^(n\/?a|na|none|unknown|null|-|\?)$/i.test(prod)) continue;
+    if (/^(n\/?a|na|none|unknown|null|-|\?)$/i.test(vendor)) continue;
     // «Acronis Acronis Backup» → «Acronis Backup»
-    const label = prod.toLowerCase().startsWith(vendor.toLowerCase() + ' ')
-      ? prod
-      : [vendor, prod].filter(Boolean).join(' ');
+    const pl = prod.toLowerCase();
+    const vl = vendor.toLowerCase();
+    const label = pl === vl || pl.startsWith(vl + ' ') ? prod : [vendor, prod].filter(Boolean).join(' ');
     const k = label.toLowerCase();
     if (!label || seen.has(k)) continue;
     seen.add(k);
@@ -274,7 +306,7 @@ function englishDesc(cve) {
   return clip(d ? d.value : '', EN_MAX);
 }
 
-function nvdItem(cve, knownExploited) {
+function nvdItem(cve, knownExploited, compact) {
   const id = cve.id;
   const cvss = cvssOf(cve);
   const score = cvss ? cvss.score : null;
@@ -282,7 +314,7 @@ function nvdItem(cve, knownExploited) {
 
   const products = productsOf(cve);
   const versions = versionsOf(cve);
-  const product = products[0]?.label || 'منتج مش محدد';
+  const product = products[0]?.label || '';
   const sev = sevOf(score);
   const sevWord = sev === 'عالي' ? 'حرجة' : sev === 'متوسط' ? 'متوسطة' : 'خطيرة';
   const cwes = cweOf(cve);
@@ -305,18 +337,23 @@ function nvdItem(cve, knownExploited) {
     severity: sev || 'عالي',
     score: typeof score === 'number' ? score : null,
     cve: id,
+    kind: 'vuln',
     product,
-    title:
-      (knownExploited ? 'ثغرة مستغلة فعليًا في ' : `ثغرة ${sevWord} في `) + product,
+    title: product
+      ? (knownExploited ? 'ثغرة مستغلة فعليًا في ' : `ثغرة ${sevWord} في `) + product
+      : `ثغرة ${sevWord} — التفاصيل في الوصف الرسمي`,
     problem:
       `NVD سجلتها بدرجة ${score == null ? 'من غير درجة' : score + ' من 10'}` +
       (cvss && cvss.severity ? ` (${cvss.severity})` : '') +
       (cwes.length ? `، نوع المشكلة: ${cwes.map((c) => '`' + c + '`').join(' و')}` : '') +
       `. الوصف الرسمي: \`${desc}\``,
-    affected: affectedParts.join(' '),
-    action:
-      `دوّر على تحديث ${vendors.join(' / ') || 'المورّد'} الرسمي ونزّله أول ما ينزل. ` +
-      'لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.',
+    affected: compact
+      ? (labels.length ? `المنتجات المتأثرة: ${labels.slice(0, 2).map((l) => '`' + l + '`').join(' و')}.` : '')
+      : affectedParts.join(' '),
+    action: compact
+      ? `نزّل تحديث ${vendors.join(' / ') || 'المورّد'} الرسمي.`
+      : `دوّر على تحديث ${vendors.join(' / ') || 'المورّد'} الرسمي ونزّله أول ما ينزل. ` +
+        'لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.',
     source_name: `NVD — ${id}`,
     source_url: `https://nvd.nist.gov/vuln/detail/${id}`,
   };
@@ -336,34 +373,38 @@ function actionLine(required) {
   return `المطلوب رسميًا من CISA: \`${clip(text, 200)}\`.`;
 }
 
-function kevItem(v, score) {
+function kevItem(v, score, compact) {
   const vendor = String(v.vendorProject || '').trim();
   const product = String(v.product || '').trim();
   const full = product && product !== 'Multiple Products' ? `${vendor} ${product}` : vendor;
   const ransom = String(v.knownRansomwareCampaignUse || '').toLowerCase() === 'known';
   const due = v.dueDate ? ` (CISA حددت آخر ميعاد للجهات الفيدرالية: ${v.dueDate})` : '';
   const sev = sevOf(score) || 'عالي';
+  const cwes = (v.cwes || []).map((c) => '`' + c + '`').join(' و');
 
   return {
     date: dayOf(v.dateAdded),
     severity: sev,
     score: typeof score === 'number' ? score : null,
     cve: v.cveID,
+    kind: 'vuln',
     product: full,
     title: `${full}: ثغرة بتتستغل فعلًا في الهجوم`,
     problem:
       `CISA ضافت \`${v.cveID}\` لكتالوج الثغرات المستغلة فعلًا (KEV)` +
       (ransom ? '، والثغرة مستخدمة في حملات فدية معروفة' : '') +
-      `. الوصف الرسمي: \`${clip(v.shortDescription, EN_MAX)}\``,
-    affected:
-      `أي جهاز أو خدمة شغّالة بـ${full}` +
-      (v.cwes && v.cwes.length ? ` (المشكلة من نوع ${v.cwes.map((c) => '`' + c + '`').join(' و')})` : '') +
-      '. النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.',
-    action:
-      `نزّل تحديث ${vendor || 'المورّد'} الرسمي${due}. ${actionLine(v.requiredAction)}` +
-      (ransom
-        ? ' وافترض إن الجهاز ممكن يكون متاخد بالفعل: دوّر على آثار دخول، مش بس نزّل الباتش.'
-        : ''),
+      `. الوصف الرسمي: \`${clip(v.shortDescription, compact ? 200 : EN_MAX)}\``,
+    affected: compact
+      ? `أي جهاز أو خدمة شغّالة بـ${full}${cwes ? ` (${cwes})` : ''}.`
+      : `أي جهاز أو خدمة شغّالة بـ${full}` +
+        (cwes ? ` (المشكلة من نوع ${cwes})` : '') +
+        '. النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.',
+    action: compact
+      ? `نزّل تحديث ${vendor || 'المورّد'} الرسمي${due}.`
+      : `نزّل تحديث ${vendor || 'المورّد'} الرسمي${due}. ${actionLine(v.requiredAction)}` +
+        (ransom
+          ? ' وافترض إن الجهاز ممكن يكون متاخد بالفعل: دوّر على آثار دخول، مش بس نزّل الباتش.'
+          : ''),
     source_name: `CISA KEV — ${v.cveID}`,
     source_url: `https://nvd.nist.gov/vuln/detail/${v.cveID}`,
   };
@@ -388,11 +429,12 @@ function sortItems(items, kevSet) {
   if (SORT_ORDER === 'keep') return items;
   const copy = items.slice();
   const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));
+  const byScore0 = (a, b) => scoreOf(b) - scoreOf(a);
   if (SORT_ORDER === 'date') {
-    copy.sort(byDate);
+    copy.sort((a, b) => byDate(a, b) || byScore0(a, b));
     return copy;
   }
-  const byScore = (a, b) => scoreOf(b) - scoreOf(a);
+  const byScore = byScore0;
   const byTier = (a, b) => tierOf(a, kevSet) - tierOf(b, kevSet);
 
   if (SORT_ORDER === 'kev') {
@@ -420,6 +462,19 @@ function sortItems(items, kevSet) {
   return copy;
 }
 
+/** عدد العناصر في كل سنة — الواجهة بتستخدمها في فلتر السنين */
+function yearsOf(items) {
+  const m = new Map();
+  for (const it of items) {
+    const y = dayOf(it.date).slice(0, 4);
+    if (!/^\d{4}$/.test(y)) continue;
+    m.set(y, (m.get(y) || 0) + 1);
+  }
+  return [...m.entries()]
+    .sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([year, count]) => ({ year: Number(year), count }));
+}
+
 /* --------------------------------- main --------------------------------- */
 
 async function main() {
@@ -432,7 +487,9 @@ async function main() {
   /* 1) CISA KEV */
   let kevList = [];
   try {
-    const kev = await fetchJson(KEV_URL, { label: 'CISA KEV' });
+    const kev = BACKFILL
+      ? await fetchNvdCached(KEV_URL, { label: 'CISA KEV' })
+      : await fetchJson(KEV_URL, { label: 'CISA KEV' });
     kevList = Array.isArray(kev.vulnerabilities) ? kev.vulnerabilities : [];
     log(`KEV: ${kevList.length} ثغرة في الكتالوج (آخر تحديث ${kev.dateReleased || '؟'})`);
   } catch (err) {
@@ -443,8 +500,8 @@ async function main() {
   const newKev = kevList
     .filter((v) => v.cveID && !known.has(String(v.cveID).toUpperCase()))
     .sort((a, b) => String(b.dateAdded || '').localeCompare(String(a.dateAdded || '')))
-    .slice(0, MAX_NEW_KEV);
-  log(`KEV جديد: ${newKev.length}${newKev.length ? ' — ' + newKev.map((v) => v.cveID).join(', ') : ''}`);
+    .slice(0, BACKFILL ? kevList.length : MAX_NEW_KEV);
+  log(`KEV جديد: ${newKev.length}${newKev.length ? ' — ' + newKev.slice(0, 8).map((v) => v.cveID).join(', ') + (newKev.length > 8 ? ' …' : '') : ''}`);
 
   /* 2) NVD: آخر 24-48 ساعة، CVSS >= MIN_SCORE */
   const now = new Date();
@@ -455,7 +512,7 @@ async function main() {
 
   const nvdById = new Map();
   let nvdOk = 0;
-  for (const sev of ['CRITICAL', 'HIGH']) {
+  for (const sev of BACKFILL ? [] : ['CRITICAL', 'HIGH']) {
     try {
       const url = `${NVD_API}?${range}&cvssV3Severity=${sev}&noRejected&resultsPerPage=2000`;
       const res = await fetchJson(url, { label: `NVD ${sev}`, tries: 3, backoff: 5000 });
@@ -489,13 +546,77 @@ async function main() {
     .slice(0, MAX_NEW_NVD);
   log(`NVD جديد (CVSS >= ${MIN_SCORE}): ${candidates.length}`);
 
+  /* 2b) BACKFILL: كمّل السنين اللي الأرشيف فيها ناقص، من NVD.
+     ده بيتشغّل بإيد بأمر واحد (BACKFILL=1 node scripts/cyber-news.mjs)، مش في الـAction اليومي. */
+  const extraNvd = [];
+  if (BACKFILL) {
+    /* عدد العناصر اللي هتبقى في كل سنة بعد ما KEV كله يتضاف — مش الموجود دلوقتي بس،
+       عشان مانجيبش من NVD سنة KEV مغطيها أصلًا */
+    const perYear = new Map();
+    const bump = (d) => {
+      const y = dayOf(d).slice(0, 4);
+      if (y) perYear.set(y, (perYear.get(y) || 0) + 1);
+    };
+    for (const it of data.items) bump(it.date);
+    for (const v of newKev) bump(v.dateAdded);
+    const nowYear = new Date().getUTCFullYear();
+    const wantYears = BACKFILL_YEARS.length
+      ? BACKFILL_YEARS
+      : Array.from({ length: Math.max(1, nowYear - 2019) }, (_, i) => 2020 + i);
+    const bfPause = NVD_API_KEY ? 900 : 6500;
+    for (const y of wantYears) {
+      const have = perYear.get(String(y)) || 0;
+      if (have >= MIN_PER_YEAR) {
+        log(`سنة ${y}: فيها ${have} عنصر — مش محتاجة ملء`);
+        continue;
+      }
+      const found = new Map();
+      for (const sev of ['CRITICAL', 'HIGH']) {
+        if (sev === 'HIGH' && found.size >= 20) break;
+        for (let d = 0; d < 366; d += 120) {
+          const a = new Date(Date.UTC(y, 0, 1 + d));
+          const b = new Date(Date.UTC(y, 0, 1 + Math.min(d + 119, 366)));
+          const url = `${NVD_API}?pubStartDate=${stamp(a)}&pubEndDate=${stamp(b)}&cvssV3Severity=${sev}&noRejected&resultsPerPage=2000`;
+          try {
+            const res = await fetchNvdCached(url, { label: `NVD ${y} ${sev}`, tries: 2, backoff: 6000 });
+            for (const v of res.vulnerabilities || []) {
+              const cve = v.cve || {};
+              if (!cve.id || cve.vulnStatus === 'Rejected') continue;
+              if (!String(cve.id).startsWith(`CVE-${y}-`)) continue;
+              if (known.has(String(cve.id).toUpperCase())) continue;
+              const cv = cvssOf(cve);
+              if (!cv || cv.score < MIN_SCORE) continue;
+              if (!found.has(cve.id)) found.set(cve.id, cve);
+            }
+            log(`NVD ${y} ${sev} (${a.toISOString().slice(0, 10)} → ${b.toISOString().slice(0, 10)}): ${found.size} مرشح`);
+          } catch (err) {
+            log(`تحذير: NVD ${y} ${sev} فشل (${err.message}) — هنكمّل`);
+          }
+          await sleep(bfPause);
+        }
+      }
+      const pick = [...found.values()]
+        .sort(
+          (a, b) =>
+            (cvssOf(b)?.score ?? 0) - (cvssOf(a)?.score ?? 0) ||
+            String(b.published || '').localeCompare(String(a.published || ''))
+        )
+        .slice(0, NVD_PER_YEAR);
+      for (const cve of pick) {
+        const it = nvdItem(cve, kevSet.has(String(cve.id).toUpperCase()), true);
+        if (it) extraNvd.push(it);
+      }
+      log(`سنة ${y}: اتضاف ${pick.length} من NVD`);
+    }
+  }
+
   /* 3) درجات CVSS للـKEV الجديد اللي مش جوه نتايج NVD */
   const scoreCache = new Map();
   for (const cve of nvdById.values()) {
     const cv = cvssOf(cve);
     if (cv) scoreCache.set(cve.id.toUpperCase(), cv.score);
   }
-  const MAX_LOOKUPS = intEnv('MAX_SCORE_LOOKUPS', RESCORE ? 40 : 10);
+  const MAX_LOOKUPS = BACKFILL ? 0 : intEnv('MAX_SCORE_LOOKUPS', RESCORE ? 40 : 10);
   let lookups = 0;
 
   async function lookupScore(id) {
@@ -528,12 +649,13 @@ async function main() {
   /* 4) بناء العناصر الجديدة */
   const added = [];
   for (const v of newKev) {
-    added.push(kevItem(v, scoreCache.get(String(v.cveID).toUpperCase())));
+    added.push(kevItem(v, scoreCache.get(String(v.cveID).toUpperCase()), BACKFILL));
   }
   for (const cve of candidates) {
     const it = nvdItem(cve, kevSet.has(String(cve.id).toUpperCase()));
     if (it) added.push(it);
   }
+  for (const it of extraNvd) added.push(it);
 
   /* 4b) تكميل/تصحيح درجة CVSS للعناصر الموجودة:
      - أي عنصر معاه CVE واحد ودرجته فاضية بنجيبها من NVD (لو متاحة).
@@ -543,7 +665,7 @@ async function main() {
   // الأقل درجة الأول (واللي من غير درجة قبلهم)، عشان لو السقف قصّر نكون صلّحنا الأهم
   const rescoreQueue = data.items
     .map((it, idx) => ({ it, idx }))
-    .filter(({ it }) => cvesOf(it).length === 1)
+    .filter(({ it }) => cvesOf(it).length === 1 && it.manual !== true)
     .sort((a, b) => scoreOf(a.it) - scoreOf(b.it));
   for (const { it } of rescoreQueue) {
     const ids = cvesOf(it);
@@ -560,7 +682,7 @@ async function main() {
       cv = await lookupScore(id);
     }
     if (cv === undefined) {
-      log(`وصلنا سقف الاستعلامات (${MAX_LOOKUPS}) — الباقي في التشغيلة الجاية`);
+      if (!BACKFILL) log(`وصلنا سقف الاستعلامات (${MAX_LOOKUPS}) — الباقي في التشغيلة الجاية`);
       break;
     }
     if (!cv) {
@@ -576,21 +698,28 @@ async function main() {
   }
   if (fixed) log(`تصحّحت ${fixed} درجة`);
 
-  /* 5) الدمج: القديم زي ما هو + الجديد، من غير تكرار */
-  const seen = new Set(known);
+  /* 5) الدمج: القديم زي ما هو + الجديد، من غير تكرار (بـCVE أو بلينك المصدر) */
+  const seenCve = new Set(known);
+  const seenUrl = new Set(
+    data.items.map((it) => String(it.source_url || '').trim()).filter(Boolean)
+  );
   const fresh = [];
   for (const it of added) {
-    const key = String(it.cve).toUpperCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const key = String(it.cve || '').toUpperCase();
+    const url = String(it.source_url || '').trim();
+    if (key && seenCve.has(key)) continue;
+    if (url && seenUrl.has(url)) continue;
+    if (key) seenCve.add(key);
+    if (url) seenUrl.add(url);
     fresh.push(it);
   }
 
+  /* مفيش حذف: كل العناصر القديمة بتفضل بتاريخها، والجديد بيتضاف معاها */
   let items = sortItems(data.items.concat(fresh), kevSet);
-  if (items.length > MAX_ITEMS) {
+  if (MAX_ITEMS > 0 && items.length > MAX_ITEMS) {
     const dropped = items.length - MAX_ITEMS;
     items = items.slice(0, MAX_ITEMS);
-    log(`قصّينا ${dropped} عنصر قديم عشان السقف ${MAX_ITEMS}`);
+    log(`قصّينا ${dropped} عنصر قديم عشان السقف اليدوي ${MAX_ITEMS} (الافتراضي مفيش سقف)`);
   }
 
   const orderChanged = JSON.stringify(items) !== JSON.stringify(data.items);
@@ -605,13 +734,17 @@ async function main() {
     ...data,
     updated: fresh.length ? todayUTC() : data.updated,
     source: ensureSources(data.source),
+    years: yearsOf(items),
     items,
   };
-  // نخلي سطر الشرح في _schema متوافق مع السقف الفعلي
-  if (next._schema && typeof next._schema.items === 'string') {
+  // شرح الـschema بيتحدّث مع الشكل الجديد (أرشيف كامل + فلتر سنين)
+  if (next._schema && typeof next._schema === 'object') {
     next._schema = {
       ...next._schema,
-      items: next._schema.items.replace(/(من\s*\d+\s*لـ\s*)\d+/, `$1${MAX_ITEMS}`),
+      items: 'كل الثغرات والأخبار المحفوظة، الأحدث الأول. مفيش سقف ومفيش حذف: أي عنصر بيتضاف بيفضل في الملف بتاريخه',
+      years: 'مصفوفة [{year, count}] بعدد عناصر كل سنة، الأحدث أولاً — الواجهة بتستخدمها في فلتر السنين',
+      'items[].kind': 'vuln (ثغرة بـCVE) أو news (خبر من غير CVE)',
+      'items[].manual': 'true للعناصر المضافة بإيدنا — السكربت بيمررها زي ما هي ومبيعدّلهاش',
     };
   }
   const out = JSON.stringify(next, null, 2) + '\n';

@@ -22,6 +22,11 @@
       "permanent": true
     },
     {
+      "source": "/dialects",
+      "destination": "/pages/dialects",
+      "permanent": true
+    },
+    {
       "source": "/automation",
       "destination": "/pages/automation",
       "permanent": true

@@ -11523,6 +11523,7 @@ https://api.example.com/v1
     ],
     'backend': [
       { name: 'Meta Back-End Developer Professional Certificate', provider: 'Coursera', url: 'https://www.coursera.org/professional-certificates/meta-back-end-developer', price: 'مجاني · شهادة مدفوعة', cert: true, group: 'مجاني · شهادة مدفوعة', note: 'شهادة Coursera · مشمول في Coursera Plus بـ$59/شهر، أو اشتراك الكورس من $49 لـ$79/شهر (أسعار صفحة Coursera وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
+      { name: 'Firebase & Supabase with Flutter — Complete Guide', provider: 'أسامة الجندي', url: 'https://usamaelgendy.com/courses/firebase-supabase-with-flutter/', price: 'مدفوع · ٥٩٩ جنيه', cert: true, group: 'مدفوع · عربي', note: 'كورس عربي متقدم: ٢٢ ساعة و١١٠ درس في الـAuthentication وPostgreSQL وFirestore وRealtime وCloud Functions وPush Notifications على تطبيق Flutter حقيقي — ٥٩٩ جنيه (كان ١,٣٠٠) ووصول مدى الحياة وشهادة إتمام. سعر الصفحة وقت الفحص ٢٧ ديسمبر ٢٠٢٦' },
     ],
     'apidesign': [
       { name: 'API Development and Architecture', provider: 'Coursera', url: 'https://www.coursera.org/specializations/api-development-and-architecture', price: 'مجاني · شهادة مدفوعة', cert: true, group: 'مجاني · شهادة مدفوعة', note: 'شهادة Coursera · مشمول في Coursera Plus بـ$59/شهر، أو اشتراك الكورس من $49 لـ$79/شهر (أسعار صفحة Coursera وقت الفحص ٤ ديسمبر ٢٠٢٦)' },
@@ -15902,7 +15903,8 @@ https://api.example.com/v1
       { name: 'Flutter — مسار التعلّم الرسمي', provider: 'Flutter', url: 'https://docs.flutter.dev/learn/pathway', price: 'مجاني', cert: false, note: 'الدليل الرسمي مرتب كمسار: من التثبيت للواجهات والحالة والنشر.', group: 'مجاني' },
       { name: 'Dart language tour', provider: 'Dart', url: 'https://dart.dev/language', price: 'مجاني', cert: false, note: 'المرجع الرسمي للغة — ترجعله وأنت بتكتب، مش تقرا منه مرة وتنسى.', group: 'مجاني' },
       { name: 'Flutter testing & debugging', provider: 'Flutter', url: 'https://docs.flutter.dev/testing', price: 'مجاني', cert: false, note: 'إزاي تكتب اختبارات وتستخدم أدوات التشخيص قبل ما تنشر.', group: 'مجاني' },
-      { name: 'Firebase for Flutter', provider: 'Google', url: 'https://firebase.google.com/docs/flutter/setup', price: 'مجاني', cert: false, note: 'ربط التطبيق بـ Firebase: مصادقة وقاعدة بيانات وإشعارات — أسرع طريق لتطبيق فيه حسابات.', group: 'مجاني' }
+      { name: 'Firebase for Flutter', provider: 'Google', url: 'https://firebase.google.com/docs/flutter/setup', price: 'مجاني', cert: false, note: 'ربط التطبيق بـ Firebase: مصادقة وقاعدة بيانات وإشعارات — أسرع طريق لتطبيق فيه حسابات.', group: 'مجاني' },
+      { name: 'مسار مطور Flutter + الـ AI بالعربي', provider: 'أسامة الجندي', url: 'https://usamaelgendy.com/flutter-roadmap-ai/', price: 'مدفوع · ٢٤٩٩ جنيه', cert: true, group: 'مدفوع · عربي', note: 'باقة ٦ كورسات في مسار واحد: Dart وFlutter وGit وClean Architecture وFirebase & Supabase وCode Smarter With AI — ١٣٣ ساعة فيديو بالعربي، وصول مدى الحياة وشهادة إتمام لكل كورس. ٢,٤٩٩ جنيه سعر الصفحة وقت الفحص ٢٧ ديسمبر ٢٠٢٦' },
     ],
     books: [
       { title: 'Flutter in Action', author: 'Eric Windmill', url: 'https://www.manning.com/books/flutter-in-action', note: 'شرح عملي لبناء تطبيقات Flutter كاملة: الواجهات، الحالة، والبيانات. مدفوع.', free: false },
@@ -16535,8 +16537,12 @@ https://api.example.com/v1
 
 
   /* ============================================================
-     ١٠٨) اللهجات — كارت بيفتح مرجع الجداول مباشرة
-     المرجع نفسه في VOLTHUB_DATA.quickRefs (جداول dialects-*).
+     ١٠٨) اللهجات — كارت بيفتح «خريطة اللهجات» (pages/dialects)
+     الصفحة فيها خريطة الدول العربية الـ٢٢ ومحوّل بين اللهجات.
+     جداول المقارنة (كلمة بكلمة) فاضلة في VOLTHUB_DATA.quickRefs
+     (جداول dialects-*) وبتتفتح من جوه الصفحة نفسها.
+     ref: true معناها مجال مرجعي — مفيش له امتحان مجال (شوف
+     examFieldSlot في app.js).
      ============================================================ */
 
   NEWFIELD({
@@ -16544,9 +16550,10 @@ https://api.example.com/v1
     name: 'اللهجات',
     en: 'Arabic Dialects',
     icon: 'pen',
-    go: '#/quickrefs',
-    goLabel: 'افتح جداول المقارنة ←',
-    tagline: 'مرجع مقارنة اللهجات العربية: نفس الكلمة والمعنى في اللهجات التسعة جانب بعض — جداول بتفتحها وقت الحاجة.',
+    ref: true,
+    go: '#/dialects',
+    goLabel: 'افتح خريطة اللهجات ←',
+    tagline: 'مرجع مقارنة اللهجات العربية: نفس الكلمة والمعنى في اللهجات جانب بعض، ومحوّل بياخد جملة ويرجّعها بلهجة تانية.',
     level: 'مرجع — مش مسار تعليمي',
     duration: 'مرجع سريع',
     tools: ['json'],
@@ -21307,6 +21314,42 @@ window.VOLTHUB_DATA.quickRefs = {
       note: 'أدوات اتأكدنا إن موقعها الرسمي شغال. الأسعار بتتغير كل شوية، فمكتوب نوع الخطة بس (مجاني / فيه خطة مجانية / مدفوع) من غير أرقام. الترتيب مش تفضيل.',
       steps: steps
     });
+  });
+})();
+
+/* ===== الإسباني: كود الحزمة في langTabs (LABS['es']) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  if (!D) return;
+  D.langTabs = D.langTabs || {};
+  D.langTabs.spanish = D.langTabs.spanish || {};
+  D.langTabs.spanish.meta = D.langTabs.spanish.meta || { name: 'الإسبانية' };
+  D.langTabs.spanish.meta.code = 'es';
+})();
+
+/* ===== أداة AI إضافية: AnimCut (نص → فيديو شرح) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'ai'; })[0];
+  if (!f || f.__animcut) return;
+  f.__animcut = true;
+  var g = (f.phases || []).filter(function (p) { return p.title === 'أدوات AI — فيديو'; })[0];
+  if (!g || !g.steps) return;
+  var pi = f.phases.indexOf(g);
+  g.steps.push({
+    title: 'AnimCut',
+    desc: 'اللي بيعمله: بيحوّل نص أو سكربت لفيديو شرح متحرك جوّه المتصفح — ١٣ ستايل جاهز (لوح أبيض، ستيك فيجر، خرائط 3D، شارت ريس، كوزموس…) وتصدير 1080p أو 720p MP4/WebM من غير علامة مائية ومن غير تسجيل. · الخطة: التصدير 1080p/720p مجاني، و4K 60fps وAlpha/الشاشة الخضراء والتعليق الصوتي بالـAI مدفوعين (كريدت من $9.90 أو اشتراك).',
+    time: 'أداة',
+    explain: { lines: [
+      'اتأكدنا منه بنفسنا: صدّرنا فيديو 1080p كامل من غير حساب، والملف نزل من غير أي علامة مائية — والموقع نفسه مكتوب فيه إن التصدير المجاني 1080p و720p بلا واترمارك.',
+      'بيشتغل كله في المتصفح: السكربت بيتقسم مشاهد، وتقدر تعدّل كل مشهد، وتختار 16:9 ليوتيوب أو 9:16 للريلز والشورتس.',
+      'سيب التاب مفتوح لحد ما التحميل يخلص — الرندر بيحصل جوّه الصفحة، وفيديو ٢٤ ثانية بجودة 1080p خد حوالي ٢٥ ثانية.',
+      'اللي مش في المجاني: التعليق الصوتي بالـAI، و4K 60fps، وAlpha/الشاشة الخضراء، وBrand Kit. و«AI Director» اللي بيكتب السكربت من فكرة عنده حد مجاني (٢ في اليوم).',
+      'الفيديوهات اللي تصدّرها ملكك وتقدر تحطها على يوتيوب أو تيك توك أو تسلّمها لعميل.'
+    ] },
+    links: [{ name: 'الموقع الرسمي', url: 'https://animcut.com' }],
+    id: 'ai:dp-animcut',
+    fieldId: 'ai', phaseTitle: g.title, phaseIndex: pi, order: g.steps.length
   });
 })();
 
@@ -59086,4 +59129,504 @@ window.VOLTHUB_DATA.langTabs = {
     });
   });
   D.memes.intro = 'ميه وخمستاشر ميم من عالم البرمجة والمذاكرة، كل واحد وراه حقيقة بتتقال بضحكة. دوس على أي صورة تشوفها بحجمها الكامل.';
+})();
+
+/* ===== دفعة ٢٦ ديسمبر — ميم «البرمجة واعرة» (هوية فولتهب) ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  if (!D.memes || !D.memes.items) return;
+  if (D.memes.__batch99) return;
+  D.memes.__batch99 = true;
+  /* [رقم الملف، الوسم، العنوان، الكابشن] — الصورة في assets/memes/meme-109.jpg بمقاس 1080×1080 */
+  var M = [
+      ['109', 'البرمجة', 'البرمجة طلعت واعرة جوي', 'أول أسبوع برمجة... والكيبورد بياخد الضرب بدل ما الكود يشتغل.'],
+  ];
+  M.forEach(function (m) {
+    D.memes.items.push({
+      src: '/assets/memes/meme-' + m[0] + '.jpg',
+      w: 1080, h: 1080,
+      tag: m[1], title: m[2], caption: m[3]
+    });
+  });
+  D.memes.intro = 'مية وستاشر ميم من عالم البرمجة والمذاكرة، كل واحد وراه حقيقة بتتقال بضحكة. دوس على أي صورة تشوفها بحجمها الكامل.';
+})();
+
+/* ===== الأمن السيبراني: DFE (قريب) في تاب الكورسات + قائمة EHE الحقيقية ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'cyber'; })[0];
+  if (!f || f.__dfeCourse) return;
+  f.__dfeCourse = true;
+
+  /* ١) قائمة EHE الحقيقية (١٨ فيديو) على خطوة «بعد NDE: EHE و DFE» */
+  var ph = null;
+  (f.phases || []).forEach(function (p) { if (p.title === 'شهادة NDE — خطة المذاكرة') ph = p; });
+  if (ph && ph.steps) {
+    ph.steps.forEach(function (st) {
+      if (!st || st.title !== 'بعد NDE: EHE و DFE') return;
+      if (!st.links) st.links = [];
+      var has = st.links.some(function (l) { return l && l.url === 'https://www.youtube.com/playlist?list=PLHC9YifV9dVE'; });
+      if (!has) st.links.unshift({ name: 'EHE بالعربي — القائمة الكاملة (١٨ فيديو)', url: 'https://www.youtube.com/playlist?list=PLHC9YifV9dVE' });
+    });
+  }
+
+  /* ٢) DFE كورس «قريب» في تاب الكورسات — مش خطوة في المسار لأنه لسه مش منشور */
+  f.courses = f.courses || [];
+  var exists = f.courses.some(function (c) { return c && /Digital Forensics Essentials/i.test(c.name || ''); });
+  if (exists) return;
+  f.courses.unshift({
+    name: 'Digital Forensics Essentials (DFE) — بالعربي · قريب',
+    provider: 'أحمد المشايخ · EC-Council',
+    url: 'https://www.youtube.com/@ahmadal-mashaikh9421/playlists',
+    price: 'قريب',
+    cert: false,
+    group: 'قريب · مش منشور',
+    note: 'معلَن على قناة أحمد المشايخ ولسه جاري التجهيز — مش منشور لحد ٢٧ ديسمبر ٢٠٢٦، ومفيش تاريخ نزول معلن (القناة فيها EHE ١٨ فيديو وNDE ٢٤ فيديو شغالين، ومفيش DFE). الـ١٢ موديول المعلنة: أساسيات التحليل الجنائي · عملية التحقيق · الأقراص وأنظمة الملفات · الاستحواذ والنسخ · مواجهة تقنيات مضادة للتحليل · تحليل ويندوز · لينكس وماك · تحليل الشبكات · هجمات الويب · الدارك ويب · جرائم الإيميل · البرمجيات الخبيثة. المتابعة من قوائم القناة.'
+  });
+})();
+
+/* ===== الذكاء الاصطناعي: مسار «مهندس الذكاء الاصطناعي» — الخطوات الناقصة ===== */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'ai'; })[0];
+  if (!f || f.__aiEngineer) return;
+  f.__aiEngineer = true;
+
+  /* كل المصادر دي موجودة أصلاً في المنصة — مفيش لينك جديد مش متأكد منه */
+  var L = {
+    pyTut: 'https://docs.python.org/3/tutorial/',
+    pyDoc: 'https://www.python.org/doc/',
+    neetcode: 'https://www.neetcode.io/',
+    khanCS: 'https://www.khanacademy.org/computing/computer-science',
+    khanCalc: 'https://www.khanacademy.org/math/calculus-1',
+    mml: 'https://mml-book.github.io/',
+    gitBook: 'https://git-scm.com/book/en/v2',
+    ghStart: 'https://docs.github.com/en/get-started',
+    sqlbolt: 'https://sqlbolt.com/',
+    sqlKaggle: 'https://www.kaggle.com/learn/intro-to-sql',
+    pgDocs: 'https://www.postgresql.org/docs/',
+    skUser: 'https://scikit-learn.org/stable/user_guide.html',
+    skClus: 'https://scikit-learn.org/stable/modules/clustering.html',
+    skEval: 'https://scikit-learn.org/stable/modules/model_evaluation.html',
+    skCV: 'https://scikit-learn.org/stable/modules/cross_validation.html',
+    skPre: 'https://scikit-learn.org/stable/modules/preprocessing.html',
+    skGrid: 'https://scikit-learn.org/stable/modules/grid_search.html',
+    islr: 'https://www.statlearning.com/',
+    torch: 'https://pytorch.org/tutorials/beginner/basics/intro.html',
+    tfPlay: 'https://playground.tensorflow.org/',
+    hf: 'https://huggingface.co/docs/transformers/index',
+    hfCourse: 'https://huggingface.co/learn/llm-course',
+    hfPeft: 'https://huggingface.co/docs/peft',
+    oaiEmb: 'https://developers.openai.com/api/docs/guides/embeddings',
+    oaiDocs: 'https://platform.openai.com/docs',
+    oaiCook: 'https://cookbook.openai.com/',
+    oaiAcad: 'https://academy.openai.com/public/courses/ai-foundations-juzjs',
+    lc: 'https://python.langchain.com/docs/tutorials/',
+    lcRag: 'https://python.langchain.com/docs/tutorials/rag/',
+    mcp: 'https://modelcontextprotocol.io/',
+    sbert: 'https://www.sbert.net/',
+    pinecone: 'https://www.pinecone.io/learn/retrieval-augmented-generation/',
+    ragas: 'https://docs.ragas.io/',
+    streamlit: 'https://docs.streamlit.io/',
+    docker: 'https://docs.docker.com/get-started/',
+    dockerfile: 'https://docs.docker.com/reference/dockerfile/',
+    gha: 'https://docs.github.com/en/actions/quickstart',
+    viz: 'https://www.kaggle.com/learn/data-visualization',
+    clean: 'https://www.kaggle.com/learn/data-cleaning'
+  };
+  function ln(name, url) { return { name: name, url: url }; }
+
+  var PLAN = {
+    'الأساس: رياضة وبايثون': [
+      {
+        id: 'ai:dp-oop', title: 'OOP وبنية الكود في بايثون', time: 'أسبوعين',
+        desc: 'كلاسات وكائنات ووراثة، تقسيم الكود على ملفات وموديولات، والملفات والأخطاء (try/except). ده الفرق بين سكريبت ٢٠ سطر ومشروع بيكبر.',
+        links: [ln('Python — الدليل الرسمي', L.pyTut), ln('Python — التوثيق', L.pyDoc)],
+        explain: { lines: [
+          'الكلاس = بيانات + السلوك اللي بيشتغل عليها. لو لقيت نفسك بتكرر dict فيه نفس المفاتيح في مكانين، ده كلاس مستني يتكتب.',
+          'الوراثة استخدمها بحساب: قاعدة «لو فيه is-a» — موديل BERT هو موديل، فبيرث من كلاس موديل. لو العلاقة has-a يبقى composition أنضف.',
+          'الملفات: افتح بـwith عشان الملف يتقفل حتى لو حصل خطأ. والأخطاء: except على نوع محدد، ومتعملش except: لوحده — ده بيخفي الباج.',
+          'الوحدات: كل حاجة ليها علاقة في ملف، والملف بيبقى موديول بيتعمله import. مشروع AI سليم = data/ وmodels/ وtraining/ وapi/ من أول يوم.'
+        ] }
+      },
+      {
+        id: 'ai:dp-algo', title: 'هياكل البيانات والخوارزميات', time: 'شهر',
+        desc: 'قوائم وقواميس ومجموعات، وBig-O، والبحث والترتيب والاسترجاع. مش للانترفيو بس: اختيار الـdict بدل الـlist في مكان صح بيوفر دقايق في معالجة داتا.',
+        links: [ln('NeetCode — خريطة المسائل', L.neetcode), ln('Khan — Computer Science', L.khanCS)],
+        explain: { lines: [
+          'اعرف تكلفة العمليات: البحث في list بـO(n)، في dict بـO(1) تقريبًا. أي كود بيلف على داتا كبيرة هيتحسن أول ما تغيّر الهيكل.',
+          'المسائل مش الهدف — الهدف إنك تشوف النمط: هل ده عدّ (dict) ولا ترتيب (sort) ولا نافذة متحركة (two pointers)?',
+          'طبّقها على داتا حقيقية: نظّف CSV بـpandas، وبعدها اعمل نفس الحاجة بـdict عادي وقارن الوقت.'
+        ] }
+      },
+      {
+        id: 'ai:dp-calc', title: 'التفاضل والتكامل والتدرجات', time: '٣ أسابيع',
+        desc: 'المشتقة معناها «إزاي المخرج بيتغير لما المدخل يتغير»، والتدرج هو المشتقة في أكتر من اتجاه — وده بالحرف اللي الـbackpropagation بيحسبه.',
+        links: [ln('Khan — Calculus 1', L.khanCalc), ln('Mathematics for ML (مجاني)', L.mml)],
+        explain: { lines: [
+          'اللي محتاجه فعليًا: مشتقة دالة، قاعدة السلسلة، والمشتقات الجزئية. الباقي بتيجي مع التدريب.',
+          'قاعدة السلسلة هي الـbackprop: الخطأ بيتوزع على الطبقات بضرب المشتقات ورا بعض.',
+          'التدرج (gradient) اتجاه أسرع زيادة؛ التدريب بيمشي في عكسه (ناقص معدل التعلم × التدرج). جرّبها بإيدك على دالة بسيطة قبل أي موديل.'
+        ] }
+      },
+      {
+        id: 'ai:dp-git', title: 'Git وGitHub — نسخة من شغلك كل خطوة', time: 'أسبوع',
+        desc: 'commit وbranch وmerge وpull request، و.gitignore عشان الداتا والمفاتيح ما تدخلش الريبو. من غير Git، أي تجربة في التدريب بتضيع.',
+        links: [ln('Pro Git (مجاني)', L.gitBook), ln('GitHub — ابدأ', L.ghStart)]
+      },
+      {
+        id: 'ai:dp-sql', title: 'SQL — تقرا من قاعدة بيانات', time: 'أسبوعين',
+        desc: 'select وwhere وjoin وgroup by، وفرق المعاملة (transaction) عن الملف. أي شغل AI حقيقي بياناته جاية من قاعدة، مش من Excel.',
+        links: [ln('SQLBolt — تمارين تفاعلية', L.sqlbolt), ln('Kaggle — Intro to SQL', L.sqlKaggle), ln('PostgreSQL — التوثيق', L.pgDocs)]
+      }
+    ],
+
+    'تعلم الآلة': [
+      {
+        id: 'ai:dp-kmeans', title: 'غير خاضع للإشراف: K-Means وتجميع', time: 'أسبوعين',
+        desc: 'لما مفيش labels: التجميع بيلاقي مجموعات متشابهة لوحده. K-Means أشهرها، وجنبها DBSCAN لما المجموعات مش كروية.',
+        links: [ln('scikit-learn — Clustering', L.skClus), ln('scikit-learn — User Guide', L.skUser)],
+        explain: { lines: [
+          'اختار k مش بالذوق: جرّب مجموعة قيم وارسم elbow أو silhouette.',
+          'K-Means بيفترض مجموعات كروية ومتقاربة الحجم — لو الداتا مش كده، DBSCAN أو GMM أنسب.',
+          'التجميع مفيد كخطوة قبل التصنيف: وسوم المجموعات بتتحول لخصائص بتدخل الموديل.'
+        ] }
+      },
+      {
+        id: 'ai:dp-trees', title: 'أشجار القرار والغابة العشوائية', time: 'أسبوعين',
+        desc: 'أشهر موديلات الداتا الجدولية وأكترها فوزًا في المسابقات: الشجرة بتقسم على أسئلة، والغابة بتحسّنها بتبديل عشوائي وتصويت.',
+        links: [ln('scikit-learn — User Guide', L.skUser), ln('ISLR — كتاب مجاني', L.islr)],
+        explain: { lines: [
+          'الشجرة الواحدة بتـoverfit بسرعة؛ الغابة (Random Forest) وXGBoost بيقللوا ده بـbagging وboosting.',
+          'أهم ميزة عملية: feature importance — تعرف أنهي عمود هو اللي بيفسر النتيجة.',
+          'الداتا الجدولية غالبًا XGBoost/LightGBM بيكسبوا الشبكات العصبية — جرّبهم قبل أي حاجة معقدة.'
+        ] }
+      },
+      {
+        id: 'ai:dp-eval', title: 'تقييم النماذج وهندسة الخصائص', time: 'أسبوعين',
+        desc: 'train/test وcross-validation، ودقة مش كفاية: precision وrecall وF1 وROC-AUC، ومصفوفة الالتباس. وهندسة الخصائص: تحويل العمود الخام لمعلومة.',
+        links: [ln('scikit-learn — Model evaluation', L.skEval), ln('scikit-learn — Cross-validation', L.skCV), ln('scikit-learn — Preprocessing', L.skPre), ln('scikit-learn — Grid search', L.skGrid)],
+        explain: { lines: [
+          'دقة ٩٥٪ على داتا فيها ٥٪ إيجابي معناها إن الموديل بيقول «لأ» على طول — مفيش تعلم.',
+          'اختار المقياس من المشكلة: تشخيص مرض = recall أهم؛ فلتر سبام = precision أهم.',
+          'الـleakage أخطر غلطة: أي معلومة من المستقبل أو من عمود الهدف بتدخل التدريب بتخلي النتيجة في الاختبار وهم.',
+          'هندسة الخصائص: تاريخ → يوم أسبوع وشهر؛ نص → طول وعدد كلمات؛ رقم → log لو التوزيع ملتوي.'
+        ] }
+      }
+    ],
+
+    'التعلم العميق': [
+      {
+        id: 'ai:dp-cnn', title: 'CNN — الرؤية بالالتفاف', time: '٣ أسابيع',
+        desc: 'فلتر صغير بيمشي على الصورة ويلقط الأنماط المحلية (حواف → أشكال → كائنات). أقل بارامترات من الشبكة المتصلة وبيشتغل أحسن على الصور.',
+        links: [ln('PyTorch — Basics', L.torch), ln('TensorFlow — Playground', L.tfPlay)],
+        explain: { lines: [
+          'الالتفاف (convolution) = فلتر بيتشارك في كل الصورة، فالبارامترات قليلة والترجمة المكانية محفوظة.',
+          'pooling بيقلل الأبعاد؛ والتتابع المعتاد conv → activation → pool بيتكرر وبعده fully connected.',
+          'جرّب TensorFlow Playground الأول (في المتصفح) عشان تشوف حدود القرار بتتغير مع الطبقات — بعدها انتقل لـPyTorch.'
+        ] }
+      },
+      {
+        id: 'ai:dp-rnn', title: 'RNN وLSTM والسلاسل الزمنية', time: 'أسبوعين',
+        desc: 'بيانات ليها ترتيب: نص، صوت، أسعار. الـRNN بيمرر الحالة من خطوة للتانية، والـLSTM بيحل النسيان بالبوابات — والاتنين أساس فهم المحوّلات بعدهم.',
+        links: [ln('PyTorch — Basics', L.torch), ln('Mathematics for ML', L.mml)]
+      }
+    ],
+
+    'LLMs والوكلاء': [
+      {
+        id: 'ai:dp-tokens', title: 'Tokenization وEmbeddings — إزاي النص بيبقى أرقام', time: 'أسبوع',
+        desc: 'النص بيتقطع tokens، كل token بيبقى متجه، والمتشابهات بتقرب من بعض. من هنا بتيجي التكلفة (بالحاسبة على الـtokens) والبحث الدلالي والـRAG.',
+        links: [ln('OpenAI — Embeddings', L.oaiEmb), ln('Hugging Face — Transformers', L.hf)],
+        explain: { lines: [
+          'الـtoken مش كلمة: «الذكاء» ممكن تبقى أكتر من token، والإنجليزي بيتقطع أقل من العربي — فالتكلفة والطول بيتحسبوا بالـtokens.',
+          'الـembedding متجه في مساحة معنى: cosine similarity بين اتنين بيقيس قربهم الدلالي مش تطابق الحروف.',
+          'نفس الموديل لازم يستخدم في التضمين والبحث، وإلا المتجهات مش في نفس المساحة والنتايج تبقى عشوائية.'
+        ] }
+      },
+      {
+        id: 'ai:dp-openai-api', title: 'OpenAI API: مخرجات مهيكلة واستدعاء دوال', time: 'أسبوعين',
+        desc: 'تستدعي الموديل من كود، وتجبره يرجّع JSON بشكل ثابت، وتخليه ينادي دوالك (function calling) — ده اللي بيحوّل الشات بوت لتطبيق.',
+        links: [ln('OpenAI — Platform Docs', L.oaiDocs), ln('OpenAI — Cookbook', L.oaiCook), ln('OpenAI Academy', L.oaiAcad)],
+        explain: { lines: [
+          'المفتاح على السيرفر بس — أي مفتاح في الواجهة بيتقرا من DevTools ويتحسب على حسابك.',
+          'المخرجات المهيكلة (JSON schema) بتوفر parsing هش؛ عرّف الشكل واطلب التحقق، وخد بالك من الأخطاء وأعد المحاولة.',
+          'function calling: عرّف الدالة بوصف وبارامترات، والموديل بيرجّع اسم الدالة والوسائط، وكودك هو اللي بينفذها — مش الموديل.'
+        ] }
+      },
+      {
+        id: 'ai:dp-multiagent', title: 'وكلاء متعددون وذاكرة وتخطيط', time: '٣ أسابيع',
+        desc: 'وكيل واحد بيخلص مهمة؛ فريق وكلاء بيقسمها: مخطط ومنفّذ وناقد. والذاكرة (قصيرة وطويلة) هي اللي بتخلي الوكيل ميكررش الغلط.',
+        links: [ln('LangChain — Tutorials', L.lc), ln('MCP', L.mcp), ln('Hugging Face — LLM Course', L.hfCourse)]
+      }
+    ],
+
+    'تشغيل ونشر': [
+      {
+        id: 'ai:dp-fastapi', title: 'FastAPI: خدمة للموديل بترد على طلبات', time: 'أسبوعين',
+        desc: 'الموديل جوه notebook مش منتج. FastAPI بيعمل endpoint بياخد JSON ويرجّع نتيجة، وواجهة صغيرة بـStreamlit للعرض السريع.',
+        links: [ln('Streamlit — Docs', L.streamlit), ln('OpenAI — Cookbook (أمثلة API)', L.oaiCook)],
+        explain: { lines: [
+          'الشكل المعتاد: POST /predict بياخد الحقول، السيرفر بينادي الموديل ويرجّع JSON. التحقق من المدخلات جزء من الـendpoint مش زيادة.',
+          'حمّل الموديل مرة واحدة عند تشغيل السيرفر (startup)، مش مع كل طلب.',
+          'Streamlit للعرض والتجربة بسرعة؛ FastAPI لما تحتاج API حقيقي يدخل عليه تطبيق تاني.'
+        ] }
+      },
+      {
+        id: 'ai:dp-docker', title: 'Docker وCI/CD ومراقبة', time: 'أسبوعين',
+        desc: 'الـDockerfile بيخلي المشروع يشتغل بنفس الشكل على أي جهاز، وGitHub Actions بتبني وتختبر مع كل push، والمراقبة بتقولك الموديل بيرد ولا بيقع.',
+        links: [ln('Docker — ابدأ', L.docker), ln('Dockerfile reference', L.dockerfile), ln('GitHub Actions — Quickstart', L.gha)],
+        explain: { lines: [
+          'الفرق بين «شغال على جهازي» و«شغال» هو البيئة: نسخة بايثون والمكتبات. الـimage بتحفظ الاتنين.',
+          'CI بيمنع الرجوع لورا: اختبارات + lint مع كل push، والنشر بعد ما الاختبارات تعدي.',
+          'المراقبة: سجّل زمن الرد والأخطاء وعدد الطلبات. الموديل اللي بيبطأ أو بيرجّع فاضي لازم تنبيه، مش اكتشاف من المستخدم.'
+        ] }
+      }
+    ],
+
+    'ابنِ ودرّب AI بنفسك': [
+      {
+        id: 'ai:dp-vectordb', title: 'قواعد بيانات متجهة: FAISS وChroma وQdrant', time: 'أسبوعين',
+        desc: 'تخزين التضمينات والبحث فيها بأقرب جيران: FAISS محلي وسريع، Chroma بسيط للبداية، Qdrant وPinecone خدمات جاهزة. ودي الطبقة اللي الـRAG كله واقف عليها.',
+        links: [ln('Pinecone — دليل RAG', L.pinecone), ln('SentenceTransformers', L.sbert)],
+        explain: { lines: [
+          'القاعدة المتجهة مش بديل عن الداتابيس: بتخزن المتجه + metadata (المصدر، الصفحة، التاريخ) وترجّع أقرب K نتائج.',
+          'الاختيار: FAISS لو كل حاجة محلية وثابتة، Chroma للتجارب، Qdrant/Pinecone لو محتاج خدمة بتكبر وبتتحدث لحظيًا.',
+          'التقطيع (chunking) أهم من المكتبة: مقطع كبير بيضيع الدقة، وصغير بيقطع المعنى. جرّب مقاسات واتفرج على النتايج.'
+        ] }
+      },
+      {
+        id: 'ai:dp-hybrid', title: 'بحث هجين وإعادة ترتيب (Hybrid + Rerank)', time: 'أسبوع',
+        desc: 'البحث الدلالي لوحده بيضيع الأسماء والأرقام؛ البحث بالكلمات لوحده بيضيع المعنى. الدمج بينهم + إعادة ترتيب بـreranker بيرفع دقة الـRAG بوضوح.',
+        links: [ln('Pinecone — دليل RAG', L.pinecone), ln('Ragas — تقييم RAG', L.ragas)],
+        explain: { lines: [
+          'Hybrid = BM25 (كلمات) + متجهات (معنى)، والنتايج بتتدمج بـReciprocal Rank Fusion.',
+          'Reranker موديل صغير بيرتب أول ٥٠ نتيجة بترتيب أدق — أرخص من إنك تكبر عدد النتائج اللي بتتحط في الـprompt.',
+          'قيّم قبل وبعد: نفس الأسئلة على نفس الداتا، وقارن هل الإجابة الصح بقت في السياق.'
+        ] }
+      },
+      {
+        id: 'ai:dp-cv-analyzer', title: 'مشروع: محلل سير ذاتية بالـAI', time: 'أسبوعين',
+        desc: 'مشروع متوسط بيقفل المسار: ترفع CV (PDF) → استخراج النص → مقارنته بوصف وظيفة → تقرير نقاط القوة والناقص بصيغة JSON ثابتة، مع واجهة Streamlit.',
+        links: [ln('OpenAI — Cookbook', L.oaiCook), ln('Streamlit — Docs', L.streamlit)],
+        explain: { lines: [
+          'الخطوات: استخراج نص الـPDF → تقسيم أقسام → prompt بمخرجات مهيكلة (مهارات، خبرة، فجوات) → عرض التقرير.',
+          'خلي المخرجات JSON بمخطط ثابت، وتحقق منها في الكود — ده اللي يخلي المشروع منتج مش تجربة.',
+          'متنساش حدود الخصوصية: بيانات السير الذاتية حساسة، فمتخزنهاش من غير إذن ولا تبعتش تفاصيلها لموديل بره من غير ما تقول.'
+        ] }
+      }
+    ]
+  };
+
+  Object.keys(PLAN).forEach(function (title) {
+    var ph = null;
+    (f.phases || []).forEach(function (p) { if (p.title === title) ph = p; });
+    if (!ph || !ph.steps) return;
+    var pi = f.phases.indexOf(ph);
+    PLAN[title].forEach(function (d) {
+      if (ph.steps.some(function (s) { return s && s.id === d.id; })) return;
+      var step = {
+        title: d.title,
+        desc: d.desc,
+        time: d.time,
+        links: d.links,
+        id: d.id,
+        fieldId: 'ai',
+        phaseTitle: ph.title,
+        phaseIndex: pi,
+        order: ph.steps.length
+      };
+      if (d.explain) step.explain = d.explain;
+      ph.steps.push(step);
+    });
+  });
+})();
+
+/* ===== الذكاء الاصطناعي: مرحلة «إنتاج أنمي بالـAI — من فكرة لحلقة» =====
+   المصدر: فيديو Nekhely Academy — «صنعت مسلسل أنمي من داخل ChatGPT باستخدام Kling 4.5»
+   https://youtu.be/7I6IJR1oa4s (١٩:٢٩ · منشور ٢٧ ديسمبر ٢٠٢٦)
+   الفيديو مصدر للفكرة والترتيب بس — الشرح والصياغة والمصادر من عندنا، ومفيش نص منقول منه.
+   ملاحظة أمانة: الفيديو إعلان مدفوع لـ Higgsfield، والخطوات نفسها ماشية على أي ستوديو
+   صورة-لفيديو (Kling / Runway / Luma) — مفيش أداة واحدة إجبارية.
+   كل اللينكات اتفتحت واتأكد منها ٢٧ ديسمبر ٢٠٢٦.
+   المرحلة بتتزاد في آخر المجال (مش في النص) عشان مفاتيح مراحل exams.js القديمة ما تتحركش. */
+(function () {
+  var D = window.VOLTHUB_DATA;
+  var f = (D.fields || []).filter(function (x) { return x.id === 'ai'; })[0];
+  if (!f || f.__aiAnime) return;
+  f.__aiAnime = true;
+  f.phases = f.phases || [];
+
+  var T = 'إنتاج أنمي بالـAI — من فكرة لحلقة';
+  if (f.phases.some(function (p) { return p && p.title === T; })) return;
+  var idx = f.phases.length;
+
+  var ph = {
+    title: T,
+    note: 'مسار إنتاج كامل: فكرة في سطر بتتحول لحلقة أنمي أصلية — سكربت مقسّم مشاهد، شيت مرجعي لكل شخصية، أماكن بنفس الستايل، مشاهد متحركة، ثبات الشخصية بين المشاهد، حوار ياباني، صوت ومونتاج، وتصدير. المرحلة دي تطبيقية: بتستخدم اللي اتعلمته في المجال (برومبت + موديلات) على مشروع بيخلص بحلقة تتحط على يوتيوب.',
+    video: {
+      id: '7I6IJR1oa4s',
+      title: 'صنعت مسلسل أنمي من داخل ChatGPT باستخدام Kling 4.5',
+      channel: 'Nekhely Academy',
+      lang: 'ar'
+    },
+    steps: [
+      {
+        title: 'من الفكرة لسكربت مقسّم مشاهد',
+        desc: 'ابدأ بجملة واحدة: مين البطل، إيه القاعدة الغريبة اللي بتحكم عالمه، وإيه المفاجأة. بعدها حوّلها لسكربت مقسّم ٥–٦ مشاهد، وكل مشهد ليه مدة بالثواني وحركة كاميرا وسطر حوار. قاعدة صارمة: مفيش توليد فيديو قبل ما توافق على السكربت على الورق.',
+        time: 'أسبوع',
+        explain: { lines: [
+          'الفيلم كله بيتولد من جملة واحدة. مثال من الفيديو اللي المرحلة دي مبنية على فكرته: عالم ظاهرة غريبة بتفصل ظل الإنسان عنه ويبقى كائن مستقل — من الجملة دي طلعت الحلقة وشخصياتها.',
+          'الحلقة القصيرة أسهل: ٦ مشاهد × ١٠–١٥ ثانية = دقيقة ونص. الحلقة الطويلة بتضاعف احتمالات اختلاف الشخصية وبتاكل كريدت أكتر بكتير في المراجعة.',
+          'كل مشهد يتكتب في سطر واحد فيه أربع حاجات: المكان، اللي بيحصل، حركة الكاميرا (قريب/واسع/تتبع)، والسطر اللي بيتقال. اللي مش مكتوب مش هيتولد صح.',
+          'اطلب من الموديل المسودة، وبعدها عدّل بإيدك: منطق القصة، إيقاع الحلقة، والحوار. الموديل بيقترح، وانت اللي بتقرر — وده الفرق بين حلقة وحلقة باينة إنها مولّدة.',
+          'حط السكربت في ملف واحد (أو Project جوه أداة الشات) وارجع له في كل مشهد. الملف ده هو المرجع الوحيد لبقية المرحلة.'
+        ], ex: {
+          label: 'شكل طلب السكربت',
+          code: 'الفكرة: [جملة واحدة عن العالم + القاعدة + المفاجأة]\nالمطلوب: سكربت حلقة ٩٠ ثانية مقسّم ٦ مشاهد.\nكل مشهد: (١) المكان (٢) اللي بيحصل (٣) حركة الكاميرا (٤) السطر اللي بيتقال.\nمفيش توليد فيديو قبل ما أوافق على السكربت.',
+          note: 'الطلب ده بيرجّع خطة على الورق بس. التوليد خطوة لوحدها بعد الموافقة.'
+        } },
+        links: [
+          { name: 'ChatGPT', url: 'https://chatgpt.com/' },
+          { name: 'Storyboard — إزاي تخطط المشاهد', url: 'https://www.studiobinder.com/blog/what-is-a-storyboard/' }
+        ]
+      },
+      {
+        title: 'شيت الشخصية: الوصف الثابت والورقة المرجعية',
+        desc: 'قبل أي مشهد، كل شخصية بتاخد ورقة (Character Sheet): الاسم، السن، الشعر، لون العين، اللبس، الطول، تعبيرات الوجه، وزوايا من أمام وجانب وظهر. الورقة دي بتتحول لصورة مرجعية بتستخدمها في كل مشهد بعد كده.',
+        time: 'أسبوع',
+        explain: { lines: [
+          'البرومبت الثابت للشخصية هو جملة واحدة طويلة فيها كل التفاصيل: السن، الشعر، العين، اللبس، البنية، والمزاج. نفس الجملة بتتكرر في كل مشهد حرفيًا — مش بمعناها، بنفس الكلمات.',
+          'اطلب ورقة واحدة فيها: صورة كاملة + ٣ زوايا + ٥ تعبيرات وجه + تفاصيل اللبس. الورقة دي بتوفر عليك عشرات التوليدات، وبتبقى المرجع اللي بترفعها في كل مشهد.',
+          'حدد لوحة ألوان الشخصية (٢–٣ ألوان أساسية) واكتبها في الوصف. في المشهد الواسع، اللون هو اللي بيعرّفك مين ده.',
+          'خزّن لكل شخصية: الورقة + الوصف + اسم الصوت اللي هيتكلم بيه (من خطوة الحوار). كل ده في مكان واحد بترجع له.',
+          'الشخصيات الثانوية بتاخد نفس المعاملة. أي شخصية بتظهر في مشهدين لازم يكون ليها ورقة، وإلا هتختلف.'
+        ], ex: {
+          label: 'شكل الوصف الثابت',
+          code: 'character: Kyle — 23 سنة، شعر أسود قصير، عيون ذهبية، جاكيت رمادي فاتح فوق تيشيرت أسود، بنية نحيفة، هادي وبارد.\nstyle: anime, clean lines, cool palette (رمادي · أزرق · ذهبي)',
+          note: 'السطرين دول هما اللي بيتكرروا في كل برومبت. أي تعديل فيهم = شخصية تانية.'
+        } },
+        links: [
+          { name: 'Kling AI', url: 'https://klingai.com/' },
+          { name: 'Higgsfield — استوديو الأنمي (اللي الفيديو بيستخدمه)', url: 'https://higgsfield.ai/' }
+        ]
+      },
+      {
+        title: 'بناء الأماكن والخلفيات بنفس الستايل',
+        desc: 'المكان هو اللي بيمنع المشاهد إنها تبان من عوالم مختلفة. ابدأ بصورتين مرجعيتين (شكل المدينة، ومزاج مشاهد القتال)، اختار ستايل واحد من اختيارات الموديل وثبته، وبعدها ولّد المكان من كذا زاوية بنفس الباليت والإضاءة.',
+        time: 'أسبوع',
+        explain: { lines: [
+          'ارفع صورتين مرجعيتين قبل أي برومبت: واحدة لشكل المدينة وواحدة لمزاج المشاهد. الموديل بيقرا منهم الستايل بدل ما يخترع من الصفر، والنتيجة بتقرب من اللي في دماغك من أول مرة.',
+          'لو الأداة عرضت أكتر من اختيار ستايل، اختار واحد واكتب اسمه في البرومبت بعد كده. التنقل بين ستايلين في نفس الحلقة هو أسرع طريقة لشكل غير احترافي.',
+          'ولّد المكان من ٣–٤ زوايا (واسع، متوسط، قريب من الأرض). هتحتاجهم كمشاهد مختلفة، ووجودهم جاهز بيخلي توليد المشهد أسرع وأرخص.',
+          'سجّل في ملف المشروع: الباليت، نوع الإضاءة (شمس منخفضة · نيون ليلي · ضوء قمر)، وأسلوب الخطوط. أي مشهد جديد بيرجع للملف ده قبل ما يتولد.',
+          'الخلفية مش ديكور: المكان الغلط بيخلي المشهد يبان مفبرك حتى لو الشخصية مضبوطة.'
+        ] },
+        links: [
+          { name: 'Kling AI', url: 'https://klingai.com/' },
+          { name: 'Higgsfield', url: 'https://higgsfield.ai/' }
+        ]
+      },
+      {
+        title: 'تحريك المشاهد: من صورة لفيديو',
+        desc: 'كل مشهد بيتولد من صورة (أول فريم) + وصف حركة قصير. المقطع الواحد بيطلع ثواني معدودة، فالمشهد الطويل بيتقسم لقطات. الأول جرّب بجودة منخفضة، وبعد ما توافق على الشكل والحركة اطلع للجودة النهائية.',
+        time: 'أسبوعين',
+        explain: { lines: [
+          'قاعدة أول فريم: مشهد نضيف = صورة أول فريم صح + وصف حركة قصير. وصف الحركة يقول: مين بيتحرك، فين، والكاميرا بتعمل إيه.',
+          'حركة واحدة لكل لقطة. لو طلبت حركتين في نفس المقطع (مشي + باب بيتفتح) النتيجة بتتشوه، والتصحيح بياكل وقت وكريدت.',
+          'جرّب بجودة ٤٨٠p الأول: بتشوف الشكل والحركة والستايل قبل ما تصرف على النسخة النهائية. ده مش بخل — ده ترتيب شغل، لأن التصحيح في الأول أرخص بكتير من التصحيح في الآخر.',
+          'الكريدت بيتحسب لكل توليد في الأدوات المدفوعة (Higgsfield وKling فيهم كريدت بالاشتراك). خطة الاختبار الرخيص → الموافقة → الجودة العالية هي اللي بتخلي المشروع يكمل لآخره.',
+          'سجّل لكل مشهد: البرومبت، الموديل اللي استخدمته، والصورة المرجعية. لو احتجت تعيد توليده بعد يومين هتلاقي نفس الإعدادات.',
+          'أدوات بديلة بنفس الفكرة: Runway وLuma Dream Machine. الخطوات واحدة، والفرق في السعر والجودة.'
+        ] },
+        links: [
+          { name: 'Kling AI', url: 'https://klingai.com/' },
+          { name: 'Runway', url: 'https://runwayml.com/' },
+          { name: 'Luma Dream Machine', url: 'https://lumalabs.ai/dream-machine' }
+        ]
+      },
+      {
+        title: 'ثبات الشخصية بين المشاهد (أهم خطوة)',
+        desc: 'أكتر حاجة بتوقع المشاريع: نفس الشخصية بتطلع بشكل مختلف في كل مشهد. الثبات مش ضربة حظ، ده إجراء: ورقة مرجعية + وصف ثابت + seed + مراجعة مشهد بمشهد قبل ما تعدّي.',
+        time: 'أسبوعين',
+        explain: { lines: [
+          'المرجع: كل توليد بياخد صورة الشخصية المرجعية (الورقة) كـreference، مش وصف نصي بس. الوصف لوحده مش كفاية لأن الموديل بيقرأه بشكل مختلف كل مرة.',
+          'الوصف الثابت: نفس الجملة حرفيًا في كل برومبت. لو غيّرت «جاكيت رمادي فاتح» لـ«معطف رمادي» الوش واللبس بيتغيروا معاها.',
+          'الـseed: لو الأداة بتدعم تثبيت الـseed، ثبته لنفس الشخصية. ده بيقلل التغيير العشوائي وبيخلي إعادة التوليد أقرب للنسخة اللي عجبتك.',
+          'المراجعة: اتفرج على كل مشهد لوحده قبل ما تعدّي، ودوّر على الوش، لون العين، اللبس، الطول، والظل. أي اختلاف = إعادة توليد، أو تصحيح بالقص لو الغلط في حتة صغيرة.',
+          'مثال حقيقي من الفيديو اللي المرحلة دي مبنية على فكرته: القصة كلها إن البطل ملوش ظل — وفي مشهد الكاميرا بعدت فبان ظل تحت رجليه. المراجعة مشهد بمشهد هي اللي كشفت الغلط، واتصلح من غير كريدت زيادة.',
+          'الثبات بيمتد للمكان كمان: نفس الباليت ونفس الإضاءة، وإلا المشهدين هيبانوا من مسلسلين مختلفين.'
+        ], ex: {
+          label: 'شيك ليست المراجعة لكل مشهد',
+          text: 'الوش · لون العين · اللبس · الطول · الظل · الباليت · حركة الكاميرا · هل الحركة طبيعية؟ · هل فيه إيد أو رجل أو وش متشوه؟ · هل المشهد بيوصل اللي مكتوب في السكربت؟ لو أي بند غلط، متعدّيش المشهد.'
+        } },
+        links: [
+          { name: 'Kling AI', url: 'https://klingai.com/' },
+          { name: 'Runway', url: 'https://runwayml.com/' }
+        ]
+      },
+      {
+        title: 'الحوار الياباني: النص والترجمة والصوت',
+        desc: 'الحوار بيتكتب ياباني محكي طبيعي (مش ترجمة حرفية من العربي)، ومعاه ترجمة بتظهر على الشاشة. الصوت بيتولد بـTTS ياباني أو بيتسجل بصوت حقيقي، والترجمة بتطلع كسبتايتل.',
+        time: 'أسبوع',
+        explain: { lines: [
+          'اكتب الحوار بالعربي الأول (المعنى والإحساس)، وبعدها خلي الموديل يترجمه لياباني محكي. اطلب مع الترجمة نسخة قراءة روماجي عشان تراجع النطق بنفسك قبل التوليد.',
+          'النبرة أهم من الترجمة الحرفية: سؤال زي «مين انت؟» في أنمي بيتقال بجملة قصيرة ووقفة، مش بجملة كاملة مؤدبة. اطلب من الموديل نسختين (رسمية وعامية) واختار اللي يمشي مع الشخصية.',
+          'الصوت: TTS ياباني بيدي جودة عالية بسرعة (ElevenLabs وغيره)، أو صوت حقيقي لو عايز تمثيل. جرّب ٢–٣ أصوات، واختار صوت ثابت لكل شخصية واكتبه في ملفها.',
+          'مزامنة الشفايف بالكامل صعبة مع الفيديو المولّد. الحل العملي: في اللقطات اللي فيها كلام، خلّي الكاميرا مش قريبة أوي على الوش، أو غطّي بزاوية وحركة. الحوار بيوصل بالصوت والترجمة، مش بحركة الشفايف.',
+          'السبتايتل: لو محتاج توقيت دقيق، استخدم Whisper على الصوت النهائي وطلّع الترجمة من وقته بدل ما تظبطها بإيدك.',
+          'الترجمة العربية للعرض: خليها قصيرة (سطر واحد في المرة) عشان تتقري على الموبايل.'
+        ] },
+        links: [
+          { name: 'ElevenLabs — توثيق الصوت', url: 'https://elevenlabs.io/docs/overview/intro' },
+          { name: 'Whisper — تفريغ وتوقيت', url: 'https://github.com/openai/whisper' }
+        ]
+      },
+      {
+        title: 'المؤثرات الصوتية والمونتاج',
+        desc: 'المشهد بيكمل بصوته: خطوات، رياح، قطع سيف، ضربة — ومعاهم موسيقى واحدة للحلقة. المونتاج هو اللي بيخفي عيوب التوليد ويضبط الإيقاع.',
+        time: 'أسبوعين',
+        explain: { lines: [
+          'كل حركة في الشاشة محتاجة صوت (SFX). مكتبات مجانية زي Freesound كفاية للبداية — راجع ترخيص كل ملف قبل الاستخدام التجاري، في ملفات محتاجة ذكر المصدر.',
+          'موسيقى واحدة للحلقة (theme) + طبقة أهدى للمشاهد الهادية. تغيير الموسيقى كل مشهد بيكسر الإحساس ويخلي الحلقة تبان مجموعة مقاطع مش حلقة.',
+          'المونتاج: اقطع على الحركة، وخلّي مدة اللقطة على قد اللي بيحصل فيها. اللقطة اللي ملهاش جديد تتقص حتى لو شكلها حلو.',
+          'عيوب التوليد بتختفي بالقطع: وش غريب في آخر فريم؟ اقطعه. إيد متشوهة؟ قص قبلها. ده أرخص من إعادة التوليد.',
+          'DaVinci Resolve مجاني وكفاية (مونتاج + صوت + ألوان)، وCapCut أسرع لو الشغل بسيط وعايز تخلص.',
+          'اتفرج على الحلقة كاملة بالسماعات مرة، ومرة على الموبايل: الموبايل بيكشف أي مشكلة في الصوت أو الترجمة.'
+        ] },
+        links: [
+          { name: 'Freesound — مؤثرات صوتية', url: 'https://freesound.org/' },
+          { name: 'DaVinci Resolve', url: 'https://www.blackmagicdesign.com/products/davinciresolve' },
+          { name: 'CapCut', url: 'https://www.capcut.com/' }
+        ]
+      },
+      {
+        title: 'تصدير الحلقة ونشرها',
+        desc: 'التصدير النهائي بدقة عالية، مقاس حسب المنصة، ومراجعة أخيرة للصوت والحقوق قبل النشر. ومعاه أرشيف المشروع (سكربت + شيتات + برومبتات) عشان الحلقة التانية تبقى أسرع بكتير.',
+        time: 'أسبوع',
+        explain: { lines: [
+          'المقاس: ١٦:٩ ليوتيوب (١٩٢٠×١٠٨٠) و٩:١٦ للريلز والشورتس. اعمل نسختين من نفس الحلقة بدل ما تقص من النسخة الأفقية.',
+          'إعدادات يوتيوب الموصى بيها: H.264، من ٢٤ لـ٣٠ فريم في الثانية، وصوت AAC بمعدل ٣٨٤kbps — دي توصيات يوتيوب الرسمية، وأي حاجة أعلى منها مش هتفرق في الجودة.',
+          'الحقوق: الشخصيات والقصة من تأليفك. متستخدمش شخصيات أنمي موجودة أو تصميم من مسلسل معروف — الأسلوب مش محمي، الشخصية محمية.',
+          'اكتب في الوصف إن الحلقة اتعملت بأدوات AI. ده مش عيب، وده اللي بيحميك من اتهام إنك بتدّعي شغل مش بتاعك.',
+          'الأرشيف: احفظ السكربت والشيتات والبرومبتات في فولدر واحد. الحلقة التانية بتبدأ من نص الشغل، وده اللي بيخلي المشروع يكمل.',
+          'قيس النتيجة: كام واحد كمل الحلقة للآخر، وكام تعليق سأل عن التكملة. الرقم ده هو اللي يقولك تعمل حلقة تانية ولا لأ.'
+        ] },
+        links: [
+          { name: 'YouTube — إعدادات الرفع الموصى بيها', url: 'https://support.google.com/youtube/answer/1722171' },
+          { name: 'DaVinci Resolve', url: 'https://www.blackmagicdesign.com/products/davinciresolve' }
+        ]
+      }
+    ]
+  };
+
+  ph.steps.forEach(function (st, si) {
+    st.id = 'ai:g' + idx + ':' + si;
+    st.fieldId = 'ai';
+    st.phaseTitle = ph.title;
+    st.phaseIndex = idx;
+    st.order = idx * 100 + si;
+  });
+
+  f.phases.push(ph);
 })();

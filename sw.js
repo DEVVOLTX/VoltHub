@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-27.18';
+const VERSION = '2026-12-27.27';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -78,6 +78,10 @@ const SHELL = [
   './data/proofs.js',
   './data/field-prompts.js',
   './data/langpack-2026-12-23-german-sentences.js',
+  './data/langpack-2026-12-27-de-a1.js',
+  './data/langpack-2026-12-27-es-a1.js',
+  './data/langpack-2026-12-27-fr.js',
+  './data/langpack-2026-12-27-fr-lab.js',
   './data/langpack-2026-12-24-langlab.js',
   './data/langpack-2026-12-24-langlab-legacy.js',
   './js/langlab.js',
@@ -466,7 +470,13 @@ const SHELL = [
   './data/pack-2026-12-23-cyber.js',
   './js/fileicons.js',
   './js/fileicons-mount.js',
-  './pages/tools-frame.html'
+  './pages/tools-frame.html',
+  './pages/dialects.html',
+  './css/dialects.css',
+  './js/dialects.js',
+  './data/dialects-pack-2026-12-26.js',
+  './data/summaries-english-tenses.js',
+  './data/summaries-networks-devices.js'
 ];
 
 self.addEventListener('install', (event) => {
