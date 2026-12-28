@@ -37,7 +37,7 @@
   function counter(a, b) { return '<span dir="ltr" class="ll-c">' + a + ' / ' + b + '</span>'; }
   /* العربي RTL وجواه إنجليزي: بنعزل المقاطع اللاتينية بـbdi
      عشان النقطة والأقواس مايقفزوش لأول السطر */
-  var LAT = /[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9'’\-]*(?:[ \/\+][A-Za-zÀ-ÿ0-9'’\-]+)*/g;
+  var LAT = /[A-Za-zÀ-ÿ\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\u1100-\u11FF][A-Za-zÀ-ÿ0-9'’\-\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\u1100-\u11FF]*(?:[ \/\+][A-Za-zÀ-ÿ0-9'’\-\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\u1100-\u11FF]+)*/g;
   function fmt(v) {
     var t = String(v == null ? '' : v), out = '', last = 0, m;
     LAT.lastIndex = 0;
@@ -515,7 +515,8 @@
       seen[k] = 1;
       out.push({ w: w, ar: x.ar || '', pos: x.pos || '', say: x.say || '' });
     });
-    out.sort(function (a, b) { return a.w.toLowerCase().localeCompare(b.w.toLowerCase(), 'fr'); });
+    var _loc = (L.meta && L.meta.sortLocale) || 'fr';
+    out.sort(function (a, b) { return a.w.toLowerCase().localeCompare(b.w.toLowerCase(), _loc); });
     return out;
   }
   /* جملة فيها أقواس [..] بتتحول لخانات المستخدم يغيّرها */

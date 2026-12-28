@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-27.36';
+const VERSION = '2026-12-28.38';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -15,6 +15,9 @@ const SHELL = [
   './pages/anatomy.html',
   './js/anatomy.js',
   './css/anatomy.css',
+  './pages/text-animations.html',
+  './js/text-animations.js',
+  './css/text-animations.css',
   './js/field-icons.js',
   './js/app.js',
   './js/game-save.js',
@@ -84,6 +87,10 @@ const SHELL = [
   './data/langpack-2026-12-27-es-a1.js',
   './data/langpack-2026-12-27-fr.js',
   './data/langpack-2026-12-27-fr-lab.js',
+  './data/langpack-2026-12-28-ja.js',
+  './data/langpack-2026-12-28-ja-lab.js',
+  './data/langpack-2026-12-28-ko.js',
+  './data/langpack-2026-12-28-ko-lab.js',
   './data/langpack-2026-12-24-langlab.js',
   './data/langpack-2026-12-24-langlab-legacy.js',
   './js/langlab.js',

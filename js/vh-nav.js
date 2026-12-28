@@ -33,7 +33,8 @@
     plan: '<rect x="3.6" y="5.4" width="16.8" height="15" rx="3"/><path d="M8 3.4v3.6M16 3.4v3.6M3.6 10.2h16.8"/>',
     chal: '<path d="M8 4h8v4.6a4 4 0 0 1-8 0z"/><path d="M8 5.8H5.6a2.5 2.5 0 0 0 2.5 2.5M16 5.8h2.4a2.5 2.5 0 0 1-2.5 2.5M12 12.6V16M9.2 19.8h5.6"/>',
     about: '<circle cx="12" cy="12" r="8.2"/><path d="M12 11.2v5.2M12 8.1h.01"/>',
-    cert: '<circle cx="12" cy="9.4" r="4.4"/><path d="M8.7 13.2 7.2 20.4l4.8-2.1 4.8 2.1-1.5-7.2"/>'
+    cert: '<circle cx="12" cy="9.4" r="4.4"/><path d="M8.7 13.2 7.2 20.4l4.8-2.1 4.8 2.1-1.5-7.2"/>',
+    text: '<path d="M4 7h9M4 12h15M4 17h6"/><path d="M18.6 6.4 20 7.8l-1.4 1.4"/>'
   };
 
   function svg(name, cls) {
@@ -63,6 +64,7 @@
       { href: BASE + 'index.html#/quickrefs', label: 'مراجع سريعة', ico: 'refs', k: 'quickrefs' },
       { href: BASE + 'index.html#/dl', label: 'مدير التحميل', ico: 'dl', k: 'dl' },
       { href: BASE + 'pages/playground.html', label: 'محرر', ico: 'editor', k: 'editor' },
+      { href: BASE + 'pages/text-animations.html', label: 'حركات النص', ico: 'text', k: 'textanim' },
       { href: BASE + 'pages/request.html', label: 'اطلب شهادتك', ico: 'cert', k: 'certs' },
       { href: BASE + 'index.html#/about', label: 'من أنا', ico: 'about', k: 'about' }
     ] }

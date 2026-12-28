@@ -72,6 +72,11 @@
       "permanent": true
     },
     {
+      "source": "/text-animations",
+      "destination": "/pages/text-animations",
+      "permanent": true
+    },
+    {
       "source": "/verify",
       "destination": "/pages/verify",
       "permanent": true

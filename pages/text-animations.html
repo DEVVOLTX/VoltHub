@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script src="../js/landscape.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>٢٠ حركة نص — جاليري حركات بتشتغل وبكود جاهز للنسخ | VoltHub ⚡</title>
+<meta name="description" content="عشرين حركة نص جاهزة في VoltHub: كل حركة شغالة قدامك على كلمة، وبزرار ينسخ لك الكود (HTML + CSS + JS) تحطه في موقعك. بدون مكتبات، وبتشتغل على الموبايل، وبتحترم تقليل الحركة.">
+<meta name="theme-color" content="#06040f">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volt-hub-tau.vercel.app/pages/text-animations">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="VoltHub">
+<meta property="og:title" content="٢٠ حركة نص — جاليري حركات بكود جاهز للنسخ | VoltHub">
+<meta property="og:description" content="عشرين حركة نص شغالة قدامك على كلمة، وكل واحدة بكود HTML + CSS + JS جاهز للنسخ. بدون مكتبات.">
+<meta property="og:url" content="https://volt-hub-tau.vercel.app/pages/text-animations">
+<meta property="og:image" content="https://volt-hub-tau.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/vh-nav.css">
+<link rel="stylesheet" href="../css/text-animations.css">
+</head>
+<body>
+
+<div id="vhNavMount" data-active="textanim"></div>
+
+<div class="wrap">
+  <nav class="crumb" aria-label="مسار الصفحة">
+    <a href="../index.html">الرئيسية</a>
+    <span class="sep">/</span>
+    <a href="../pages/all.html">كل الأدوات</a>
+    <span class="sep">/</span>
+    <span>حركات النص</span>
+  </nav>
+
+  <header class="hero">
+    <span class="kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><path d="M18.4 5.6l1.6 1.6-1.6 1.6"/></svg>
+      الأدوات · حركات النص
+    </span>
+    <h1>٢٠ حركة نص، كل واحدة <em>بتشتغل</em> وبكود جاهز للنسخ</h1>
+    <p>كل حركة في الجاليري شغالة على كلمة قدامك دلوقتي. غيّر الكلمة من الشريط فوق، دوس على أي حركة تشوفها كبيرة وتاخد كودها، وزرار النسخ بيجيب لك HTML + CSS + JS بنفس اللي شغال هنا بالظبط — تحطه في أي صفحة في VoltHub وتمشي. مفيش مكتبات ولا كود منقول.</p>
+    <div class="hero-stats">
+      <span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg><b>٢٠</b> حركة</span>
+      <span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.6H6.4A1.8 1.8 0 0 0 4.6 6.4v11.2a1.8 1.8 0 0 0 1.8 1.8H9"/><path d="M15 4.6h2.6a1.8 1.8 0 0 1 1.8 1.8v11.2a1.8 1.8 0 0 1-1.8 1.8H15"/></svg>كود جاهز للنسخ</span>
+      <span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 4.6 7.4v5.2c0 4.2 3.1 7 7.4 8.2 4.3-1.2 7.4-4 7.4-8.2V7.4z"/><path d="M9 12.2l2.2 2.2 4-4.2"/></svg>بدون مكتبات</span>
+      <span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6v9l5 3"/><circle cx="12" cy="12" r="8.4"/></svg>بتحترم تقليل الحركة</span>
+    </div>
+  </header>
+
+  <div class="bar">
+    <span class="bar-lbl">الكلمة</span>
+    <input class="bar-in" id="taSample" type="text" placeholder="اكتب أي كلمة… (افتراضي: كلمة كل حركة)" autocomplete="off" aria-label="الكلمة اللي بتتجرب عليها الحركات" maxlength="28">
+    <input class="bar-in" id="taSearch" type="search" placeholder="دوّر على حركة… تايب، جليتش، موجة" autocomplete="off" aria-label="بحث في الحركات" style="flex:0 1 220px">
+    <button class="bar-btn" id="taPlay" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg> وقّف الحركة</button>
+    <button class="bar-btn" id="taAgain" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.4A8 8 0 1 0 18 16"/><path d="M20 4.6v6.8h-6.6"/></svg> أعد التشغيل</button>
+    <span class="bar-hint">دوس على أي حركة تفتحها كبيرة وتاخد كودها</span>
+  </div>
+
+  <div class="layout">
+    <aside class="index-box" aria-label="قائمة الحركات">
+      <div class="index-h"><b>الأسماء المرقّمة</b><span id="taCount">٢٠ من ٢٠</span></div>
+      <ol class="ta-index" id="taIndex"></ol>
+      <div class="empty" id="taIndexEmpty" hidden>مفيش حركة بالاسم ده — جرّب كلمة تانية.</div>
+    </aside>
+
+    <section aria-label="جاليري الحركات">
+      <div class="grid" id="taGrid"></div>
+      <p class="foot">
+        <b>الكود اللي بتاخده هو الكود اللي شغال.</b> كل حركة CSS خالص، أو CSS + شوية JS صغيرة بتقسم الكلمة لحروف.
+        لو النص عربي، الحركات اللي بتقسم حروف بتحوّلها لكلمات عشان الحروف تفضل متوصلة صح.
+        وكل حركة فيها سطر <code style="direction:ltr;display:inline-block">prefers-reduced-motion</code> بيسيب النص ساكن للناس اللي بتقفل الحركة في نظامها.
+      </p>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="taModal" hidden>
+  <div class="modal-bg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="تفاصيل الحركة"></div>
+</div>
+
+<div class="toast" id="taToast" role="status" aria-live="polite"></div>
+
+<script src="../js/vh-nav.js"></script>
+<script src="../js/text-animations.js"></script>
+</body>
+</html>
