@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!--
+  VoltHub — التشريح ثلاثي الأبعاد: منطقة الرقبة
+  =====================================================================
+  • نفس الست أنظمة (هيكل · عضلات · أعضاء · أعصاب · شرايين · أوردة) على موديل تشريح حقيقي.
+  • الميشات: BodyParts3D (CC BY 4.0) للعظام/العضلات/الأعضاء/الأوعية،
+    وZ-Anatomy (CC BY-SA 4.0) للأعصاب — لأن BodyParts3D مافيهوش أعصاب محيطية.
+  • التحميل طبقة طبقة: كل طبقة ملف GLB لوحدها في data/.
+  • three.js r128 + GLTFLoader محليين في js/ — مفيش CDN.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التشريح ثلاثي الأبعاد — منطقة الرقبة | VoltHub ⚡</title>
+<meta name="description" content="موديل تشريح ثلاثي الأبعاد لمنطقة الرقبة: فقرات C1–C7، عضلات، أعصاب، شرايين وأوردة — بأسماء عربية وإنجليزية ووظيفة كل جزء.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06040f">
+<link rel="preload" href="fonts/font1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/font3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/anatomy3d.css">
+</head>
+<body>
+
+
+<header class="top">
+  <div class="top-in">
+    <span class="brand">
+      <span class="b"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 2 5 14h6l-1 8 9-12.5h-6z" fill="#fff"/></svg></span>
+      VoltHub
+    </span>
+    <span class="crumb"><b>الرئيسية</b><i>/</i><b>الدكتور</b><i>/</i><span>التشريح ثلاثي الأبعاد</span></span>
+    <span class="top-sp"></span>
+    <span class="tag">بناء محلي · مش مرفوعة على الموقع</span>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="head">
+    <div>
+      <h1>التشريح ثلاثي الأبعاد — منطقة الرقبة</h1>
+      <p>الست أنظمة كاملة على موديل تشريح حقيقي: فقرات C1–C7 و T1 والأقراص، عضلات الرقبة، الحنجرة والقصبة والمريء، الضفيرة العضدية والأعصاب القحفية، وشرايين وأوردة الرقبة. دوس على أي جزء يفتح لك اسمه ووظيفته.</p>
+      <p class="sub2"><b>اللي زاد عن النسخة الحالية:</b> موديل تشريح حقيقي من BodyParts3D بدل الأشكال البدائية<i>·</i>104 جزء باسمه ووظيفته<i>·</i>تحميل الطبقات واحد واحد</p>
+    </div>
+    <div class="head-chips">
+      <span class="chip"><b>8</b> فقرات · C1–T1</span>
+      <span class="chip"><b>6</b> أنظمة</span>
+      <span class="chip"><b>104</b> جزء</span>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- ================= المسرح ================= -->
+    <section class="stage" id="stage" aria-label="موديل العمود الفقري العنقي">
+
+      <div class="viewport" id="viewport">
+        <canvas id="gl"></canvas>
+
+        <!-- مسطرة المستويات -->
+        <div class="ruler" id="ruler" aria-hidden="true"></div>
+        <div class="stage-load" id="loadNote" role="status"></div>
+
+        <!-- الجزء المحدد -->
+        <div class="sel-chip" aria-live="polite">
+          <span class="d"></span>
+          <span class="t">العمود الفقري العنقي (C1 – C7)</span>
+          <span class="n">— من 104</span>
+        </div>
+
+        <!-- لوحة الطبقات -->
+        <aside class="panel" id="panel" aria-label="طبقات العرض">
+          <div class="panel-h">
+            <b>طبقات العرض</b>
+            <button class="mini" id="resetLayers" type="button">الأساسي</button>
+          </div>
+          <div id="layerRows"></div>
+          <div class="panel-sep"></div>
+          <div class="viewrow">
+            <span class="nm">الخلف<em>بتشوف الموديل من ورا</em></span>
+            <button class="sw" id="backBtn" type="button" aria-pressed="true" aria-label="العرض من الخلف"></button>
+          </div>
+          <p class="hint">الأعضاء قدام العمود · الشرايين والأوردة جوه العضلات — اقفل العضلات أو حوّل للمنظر الأمامي.</p>
+        </aside>
+
+        <!-- أزرار الموديل -->
+        <div class="ctrls" role="group" aria-label="أدوات الموديل">
+          <button data-act="in" type="button" aria-label="تكبير">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.6v5.8M7.6 10.5h5.8"/></svg>
+          </button>
+          <button data-act="out" type="button" aria-label="تصغير">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.6 10.5h5.8"/></svg>
+          </button>
+          <button data-act="reset" type="button" aria-label="رجّع الزاوية">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.6 10a7.5 7.5 0 1 1 1.6 6"/></svg>
+          </button>
+          <button data-act="spin" type="button" aria-label="لف تلقائي" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="8.4" ry="3.6"/><path d="M12 3.6c2.6 0 4.7 3.8 4.7 8.4S14.6 20.4 12 20.4 7.3 16.6 7.3 12 9.4 3.6 12 3.6z"/></svg>
+          </button>
+          <button data-act="full" type="button" aria-label="ملء الشاشة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
+
+        <button class="layers-fab" id="layersFab" type="button" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4 20 8l-8 4.6L4 8z"/><path d="M4 12.4 12 17l8-4.6"/><path d="M4 16.6 12 21.2l8-4.6"/></svg>
+          الطبقات
+        </button>
+        <div class="sheet-back" id="sheetBack"></div>
+      </div>
+
+      <!-- شريط معلومات المنطقة -->
+      <div class="infobar">
+        <svg class="glyph" viewBox="0 0 40 48" fill="none" aria-hidden="true">
+          <g fill="#e9edff" opacity=".92">
+            <rect x="14" y="2.5" width="12" height="6" rx="2.4"/>
+            <rect x="13" y="10.5" width="14" height="6" rx="2.6"/>
+            <rect x="13.5" y="18.5" width="13" height="6" rx="2.6"/>
+            <rect x="14" y="26.5" width="12" height="6" rx="2.4"/>
+            <rect x="14.5" y="34.5" width="11" height="6" rx="2.2"/>
+            <rect x="16" y="42" width="8" height="4.5" rx="2"/>
+          </g>
+          <g fill="#a78bfa" opacity=".85">
+            <rect x="6.5" y="11.5" width="5" height="4" rx="1.6"/>
+            <rect x="28.5" y="11.5" width="5" height="4" rx="1.6"/>
+            <rect x="6" y="19.5" width="5.5" height="4" rx="1.6"/>
+            <rect x="28.5" y="19.5" width="5.5" height="4" rx="1.6"/>
+            <rect x="7" y="27.5" width="5" height="4" rx="1.6"/>
+            <rect x="28" y="27.5" width="5" height="4" rx="1.6"/>
+          </g>
+        </svg>
+        <div class="txt">
+          <b>معلومات المنطقة:</b><span class="rn">العمود الفقري العنقي (C1 – C7)</span>
+          <p>7 فقرات عنقية + T1 · 6 أقراص · 39 عضلة · 20 عصب · 18 وعاء دموي — الرقبة بتحمل وزن الرأس (~5 كجم)، وأكبر جزء من حركتها بتيجي من أول فقرتين.</p>
+        </div>
+        <span class="cnt" id="layerCount"><b>3</b> من 6 أنظمة ظاهرة</span>
+      </div>
+
+    </section>
+
+    <!-- ================= العمود الجانبي ================= -->
+    <aside class="side">
+      <div class="card sel-card" id="selCard"></div>
+
+      <div class="card">
+        <div class="card-h"><b>قطع المنطقة</b><span>104</span></div>
+        <div class="plist" id="plist"></div>
+      </div>
+
+      <div class="card credit">
+        <div class="card-h"><b>مصدر البيانات والترخيص</b><span>CC BY 4.0</span></div>
+        <p class="fn" style="direction:ltr;text-align:start;font-size:.72rem;line-height:1.75">
+          BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+        </p>
+        <p class="fn" style="font-size:.72rem;line-height:1.75;margin-top:6px">
+          العظام والعضلات والأعضاء والشرايين والأوردة من BodyParts3D (DBCLS، اليابان) — ترخيص CC BY 4.0.
+          الأعصاب من Z-Anatomy (CC BY-SA 4.0) المبنية على BodyParts3D، لأن BodyParts3D نفسه ما فيهوش أعصاب محيطية.
+        </p>
+        <p class="fn" style="font-size:.7rem;line-height:1.7;margin-top:6px;color:rgba(242,240,255,.55)">
+          الموديل لرجل بالغ؛ مفيش نسخة أنثى من BodyParts3D. الأربطة والمفاصل: البيانات فيها أربطة الحنجرة واللامي بس، من غير أربطة العمود العنقي.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+
+<script src="js/three.min.js"></script>
+<script src="js/GLTFLoader.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/anatomy3d.js"></script>
+</body>
+</html>
