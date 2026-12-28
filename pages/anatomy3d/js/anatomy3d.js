@@ -53,25 +53,95 @@
   var model = new T.Group();
   rig.add(model); scene.add(rig);
 
-  scene.add(new T.HemisphereLight(0x8f7dff, 0x0a0618, 0.34));
-  var key = new T.DirectionalLight(0xffffff, 1.05); key.position.set(4.5, 7, 8); scene.add(key);
-  var fill2 = new T.DirectionalLight(0xbfa9ff, 0.32); fill2.position.set(-7, 1, 4); scene.add(fill2);
-  var rim = new T.DirectionalLight(0x8b5cf6, 0.65); rim.position.set(-5.5, 2.5, -6); scene.add(rim);
-  var fill = new T.DirectionalLight(0x00d4e8, 0.30); fill.position.set(4.5, -3.5, -2.5); scene.add(fill);
+  /* environment: PMREM built from three's procedural room, no external HDR */
+  if (T.RoomEnvironment && T.PMREMGenerator) {
+    var pmrem = new T.PMREMGenerator(renderer);
+    pmrem.compileCubemapShader();
+    var envRT = pmrem.fromScene(new T.RoomEnvironment(), 0.04);
+    scene.environment = envRT.texture;
+    pmrem.dispose();
+  }
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.74;
 
+  scene.add(new T.HemisphereLight(0x9d8cff, 0x0a0618, 0.12));
+  var key = new T.DirectionalLight(0xfff4e6, 1.35); key.position.set(4.5, 7, 8); scene.add(key);
+  var fill2 = new T.DirectionalLight(0xbfa9ff, 0.22); fill2.position.set(-7, 1, 4); scene.add(fill2);
+  var rim = new T.DirectionalLight(0x8b5cf6, 0.35); rim.position.set(-5.5, 2.5, -6); scene.add(rim);
+  var fill = new T.DirectionalLight(0x00d4e8, 0.18); fill.position.set(4.5, -3.5, -2.5); scene.add(fill);
+
+  var PALETTE = {
+    bone:     { color: '#a89b80', rough: 0.68, metal: 0.0 },
+    disc:     { color: '#9fb0cd', rough: 0.78, metal: 0.0 },
+    muscles:  { color: '#7d3836', rough: 0.58, metal: 0.02, coat: 0.08 },
+    organs:   { color: '#c4835a', rough: 0.58, metal: 0.0 },
+    nerves:   { color: '#d8bd5c', rough: 0.48, metal: 0.0 },
+    arteries: { color: '#c0333c', rough: 0.40, metal: 0.0 },
+    veins:    { color: '#5668cc', rough: 0.40, metal: 0.0 }
+  };
+  function paletteFor(p) {
+    if (p.layer === 'skeleton') return (p.id.charAt(0) === 'd') ? PALETTE.disc : PALETTE.bone;
+    return PALETTE[p.layer] || PALETTE.bone;
+  }
+  function addRim(m) {
+    m.userData.uRim = { value: 0 };
+    m.onBeforeCompile = function (shader) {
+      shader.uniforms.uRim = m.userData.uRim;
+      shader.fragmentShader = 'uniform float uRim;\n' + shader.fragmentShader;
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <emissivemap_fragment>',
+        '#include <emissivemap_fragment>\n' +
+        '  float rimF = pow(1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0), 2.2);\n' +
+        '  totalEmissiveRadiance += vec3(0.62, 0.48, 1.0) * rimF * uRim;'
+      );
+    };
+    m.needsUpdate = true;
+  }
   function partMat(p) {
-    var col = LCOL[p.layer] || '#ffffff';
-    if (p.id.charAt(0) === 'd' && p.layer === 'skeleton') col = '#8ba3d6';
-    var m = new T.MeshStandardMaterial({
-      color: new T.Color(col),
-      roughness: p.layer === 'muscles' ? 0.86 : (p.layer === 'nerves' ? 0.52 : 0.46),
-      metalness: p.layer === 'muscles' ? 0.0 : 0.06
-    });
+    var pal = paletteFor(p);
+    var m;
+    if (pal.coat) {
+      m = new T.MeshPhysicalMaterial({ color: new T.Color(pal.color), roughness: pal.rough, metalness: pal.metal });
+      m.clearcoat = pal.coat; m.clearcoatRoughness = 0.55;
+    } else {
+      m = new T.MeshStandardMaterial({ color: new T.Color(pal.color), roughness: pal.rough, metalness: pal.metal });
+    }
+    if (p.layer === 'muscles') { var j = 0.60 + 0.17 * ((PARTS.indexOf(p) * 37 % 11) / 10); m.color.multiplyScalar(j); }
+    m.envMapIntensity = p.layer === 'muscles' ? 0.24 : (p.layer === 'skeleton' ? 0.30 : 0.50);
     if (p.layer === 'nerves' || p.layer === 'veins' || p.layer === 'arteries') m.side = T.DoubleSide;
-    if (p.layer === 'muscles') { m.roughness = 0.9; m.flatShading = false; }
+    addRim(m);
     return m;
   }
   PARTS.forEach(function (p) { p.mat = partMat(p); });
+
+  /* ------------------------------------------------------- contact shadow */
+  var shadowMesh = null;
+  function makeShadowTexture() {
+    var c = document.createElement('canvas'); c.width = c.height = 256;
+    var g = c.getContext('2d');
+    var grd = g.createRadialGradient(128, 128, 6, 128, 128, 126);
+    grd.addColorStop(0, 'rgba(0,0,0,0.62)');
+    grd.addColorStop(0.45, 'rgba(0,0,0,0.28)');
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+    var t = new T.CanvasTexture(c);
+    if ('encoding' in t) t.encoding = T.sRGBEncoding;
+    return t;
+  }
+  shadowMesh = new T.Mesh(
+    new T.PlaneGeometry(1, 1),
+    new T.MeshBasicMaterial({ map: makeShadowTexture(), transparent: true, depthWrite: false, opacity: 0.9 })
+  );
+  shadowMesh.rotation.x = -Math.PI / 2;
+  shadowMesh.renderOrder = -1;
+  scene.add(shadowMesh);
+
+  function placeShadow() {
+    if (!shadowMesh) return;
+    var d = Math.max(viewSize.x, viewSize.z) * 1.35;
+    shadowMesh.scale.set(d, d, 1);
+    shadowMesh.position.set(viewCentre.x, viewCentre.y - viewSize.y / 2 - 0.15, viewCentre.z);
+  }
 
   /* --------------------------------------------------------- layer groups */
   var GROUPS = {};
@@ -152,7 +222,7 @@
     camera.aspect = w / h;
     var vFov = camera.fov * Math.PI / 180;
     var narrow = w < 520;
-    var halfH = viewSize.y / 2 * (narrow ? 1.14 : 1.22);
+    var halfH = viewSize.y / 2 * (narrow ? 1.20 : 1.34);
     var halfW = (narrow ? (viewSize.x + viewSize.z) / 2 * 0.88 : Math.max(viewSize.x, viewSize.z * 0.8) / 2 * 1.10);
     var dV = halfH / Math.tan(vFov / 2);
     var hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
@@ -172,7 +242,7 @@
     var w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    computeView(); fit(); applyCamera();
+    computeView(); fit(); applyCamera(); placeShadow();
   }
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
   window.addEventListener('resize', resize);
@@ -197,7 +267,7 @@
     });
     rowsEl.appendChild(row);
   });
-  function refit() { computeView(); fit(); applyCamera(); }
+  function refit() { computeView(); fit(); applyCamera(); placeShadow(); }
   function updateCount() {
     var vis = LAYERS.filter(function (l) { return GROUPS[l.id].visible; }).length;
     cntEl.innerHTML = '<b>' + vis + '</b> من ' + LAYERS.length + ' أنظمة ظاهرة';
@@ -249,9 +319,10 @@
 
   function paint(p) {
     if (!p) return;
-    if (p === selected) { p.mat.emissive.setHex(0x7c3aed); p.mat.emissiveIntensity = 0.9; }
-    else if (p === hovered) { p.mat.emissive.setHex(0xa78bfa); p.mat.emissiveIntensity = 0.38; }
-    else { p.mat.emissive.setHex(0x000000); p.mat.emissiveIntensity = 0; }
+    var u = p.mat.userData.uRim;
+    if (p === selected) { if (u) u.value = 0.85; p.mat.emissive.setHex(0x140d2e); p.mat.emissiveIntensity = 0.22; }
+    else if (p === hovered) { if (u) u.value = 0.45; p.mat.emissive.setHex(0x120c26); p.mat.emissiveIntensity = 0.25; }
+    else { if (u) u.value = 0; p.mat.emissive.setHex(0x000000); p.mat.emissiveIntensity = 0; }
   }
 
   var chipDot = document.querySelector('.sel-chip .d');
