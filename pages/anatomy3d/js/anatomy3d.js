@@ -30,6 +30,53 @@
   var LCOL = {};
   LAYERS.forEach(function (l) { LCOL[l.id] = l.color; });
 
+  /* ------------------------------------------- مجموعات العضلات */
+  var MGROUPS = [
+    { id: 'all',       name: 'كل العضلات' },
+    { id: 'anterior',  name: 'أمامية' },
+    { id: 'posterior', name: 'خلفية' },
+    { id: 'lateral',   name: 'جانبية' }
+  ];
+  var MGROUP_OF = {
+    /* أمامية: عضلات قدامية وعميقة وعضلات فوق وتحت اللامية والبلعوم */
+    long_cap:'anterior', long_colli:'anterior', rect_ant:'anterior',
+    digastric:'anterior', stylohyoid:'anterior', mylohyoid:'anterior', geniohyoid:'anterior',
+    genioglossus:'anterior', hyoglossus:'anterior',
+    omohyoid:'anterior', sternohyoid:'anterior', sternothyroid:'anterior', thyrohyoid:'anterior',
+    const_sup:'anterior', const_mid:'anterior', const_inf:'anterior',
+    /* خلفية: سطحية وعميقة وأسفل القذالي */
+    trap:'posterior', splenius_cap:'posterior', splenius_cer:'posterior',
+    semi_cap:'posterior', semi_cer:'posterior', longiss_cap:'posterior', longiss_cer:'posterior',
+    iliocost_cer:'posterior', rcp_major:'posterior', rcp_minor:'posterior',
+    obl_sup:'posterior', obl_inf:'posterior', rot_cerv:'posterior', intersp_cerv:'posterior',
+    /* جانبية: قدامية جانبية والمائلة والأخمعية */
+    scm:'lateral', platysma:'lateral', lev_scap:'lateral',
+    scal_ant:'lateral', scal_med:'lateral', scal_post:'lateral',
+    rect_lat:'lateral', intertrans_cerv:'lateral', stylopharyngeus:'lateral'
+  };
+  /* الخلفية متقسّمة كمان لسطحية وعميقة — ده اللي بيمنع شكل «القماش المطبق» */
+  var MDEPTH_OF = {
+    trap:'superficial', splenius_cap:'superficial', splenius_cer:'superficial',
+    semi_cap:'deep', semi_cer:'deep', longiss_cap:'deep', longiss_cer:'deep',
+    iliocost_cer:'deep', rcp_major:'deep', rcp_minor:'deep',
+    obl_sup:'deep', obl_inf:'deep', rot_cerv:'deep', intersp_cerv:'deep'
+  };
+  var MDEPTHS = [
+    { id: 'all',         name: 'كل الخلفية' },
+    { id: 'superficial', name: 'سطحية' },
+    { id: 'deep',        name: 'عميقة' }
+  ];
+  var muscleGroup = 'all';
+  var muscleDepth = 'all';
+  function partVisible(p) {
+    var g = GROUPS[p.layer];
+    if (!g || !g.visible) return false;
+    if (p.layer !== 'muscles') return true;
+    if (muscleGroup !== 'all' && MGROUP_OF[p.id] !== muscleGroup) return false;
+    if (muscleGroup === 'posterior' && muscleDepth !== 'all' && MDEPTH_OF[p.id] !== muscleDepth) return false;
+    return true;
+  }
+
   var PARTS = window.VH_PARTS || [];
   var REGION = window.VH_REGION || { min: [-18, -16, -26], max: [18, 16, 26] };
   var byId = {};
@@ -170,7 +217,7 @@
     if (loading[id]) { loading[id].push(cb); return; }
     loading[id] = cb ? [cb] : [];
     if (loadNote) setNote('بيحمّل ' + layerName(id) + '…');
-    loader.load('data/layer-' + id + '.glb', function (gltf) {
+    loader.load('/pages/anatomy3d/data/layer-' + id + '.glb', function (gltf) {
       var group = GROUPS[id];
       gltf.scene.traverse(function (o) {
         if (!o.isMesh) return;
@@ -180,6 +227,7 @@
         mesh.userData.partId = p.id;
         p.meshes.push(mesh);
         group.add(mesh);
+        mesh.visible = partVisible(p);
         pickables.push(mesh);
       });
       loaded[id] = true;
@@ -202,7 +250,7 @@
   function computeView() {
     var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
     PARTS.forEach(function (p) {
-      if (!GROUPS[p.layer].visible || FIT_SKIP[p.id]) return;
+      if (!partVisible(p) || FIT_SKIP[p.id]) return;
       var b = p.b;
       for (var i = 0; i < 3; i++) { if (b[i] < mn[i]) mn[i] = b[i]; if (b[i + 3] > mx[i]) mx[i] = b[i + 3]; }
     });
@@ -252,6 +300,7 @@
   /* --------------------------------------------------------------- layers */
   var rowsEl = document.getElementById('layerRows');
   var cntEl = document.getElementById('layerCount');
+  var muscleRowEl = null, muscleGrpEl = null, muscleDepthEl = null;
   LAYERS.forEach(function (l) {
     var row = document.createElement('label');
     row.className = 'lrow' + (l.on ? ' on' : '');
@@ -261,12 +310,89 @@
     row.querySelector('input').addEventListener('change', function (e) {
       GROUPS[l.id].visible = e.target.checked;
       row.classList.toggle('on', e.target.checked);
-      if (e.target.checked) loadLayer(l.id);
+      if (muscleGrpEl && l.id === 'muscles') muscleGrpEl.hidden = !e.target.checked;
+      if (muscleDepthEl && l.id === 'muscles') muscleDepthEl.hidden = !(e.target.checked && muscleGroup === 'posterior');
+      if (e.target.checked) loadLayer(l.id, l.id === 'muscles' ? function () { setMuscleGroup(muscleGroup); } : undefined);
       if (!e.target.checked && selected && selected.layer === l.id) select(null);
       updateCount(); refit();
     });
     rowsEl.appendChild(row);
+    if (l.id === 'muscles') {
+      var mg = document.createElement('div');
+      mg.className = 'mgrp'; mg.id = 'mgrp';
+      mg.hidden = !l.on;
+      MGROUPS.forEach(function (g) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'mchip' + (g.id === muscleGroup ? ' on' : '');
+        b.setAttribute('data-g', g.id); b.textContent = g.name;
+        b.setAttribute('aria-pressed', String(g.id === muscleGroup));
+        b.addEventListener('click', function () { setMuscleGroup(g.id); });
+        mg.appendChild(b);
+      });
+      rowsEl.appendChild(mg);
+      muscleRowEl = row; muscleGrpEl = mg;
+
+      var md = document.createElement('div');
+      md.className = 'mgrp sub'; md.id = 'mgdepth';
+      md.hidden = true;
+      MDEPTHS.forEach(function (g) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'mchip' + (g.id === muscleDepth ? ' on' : '');
+        b.setAttribute('data-d', g.id); b.textContent = g.name;
+        b.setAttribute('aria-pressed', String(g.id === muscleDepth));
+        b.addEventListener('click', function () { setMuscleDepth(g.id); });
+        md.appendChild(b);
+      });
+      rowsEl.appendChild(md);
+      muscleDepthEl = md;
+    }
   });
+
+  function setMuscleGroup(id) {
+    muscleGroup = id;
+    /* الخلفية بتبدأ بالطبقة العميقة، لأن السطحية لوحدها شريحة واحدة */
+    if (id === 'posterior') { if (muscleDepth === 'all') muscleDepth = 'deep'; }
+    else if (muscleDepth !== 'all') { muscleDepth = 'all'; }
+    if (muscleDepthEl) {
+      muscleDepthEl.hidden = !(id === 'posterior' && GROUPS.muscles.visible);
+      Array.prototype.forEach.call(muscleDepthEl.children, function (b) {
+        var on = b.getAttribute('data-d') === muscleDepth;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+      });
+    }
+    if (muscleGrpEl) {
+      Array.prototype.forEach.call(muscleGrpEl.children, function (b) {
+        var on = b.getAttribute('data-g') === id;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+    }
+    applyMuscleVis();
+    if (selected && selected.layer === 'muscles' && !partVisible(selected)) select(null);
+    /* الزاوية اللي بتقرأ أحسن لكل مجموعة */
+    if (id === 'anterior') { backView = false; if (backBtn) backBtn.setAttribute('aria-pressed', 'false'); targetYaw = 0.78; }
+    else if (id === 'posterior') { backView = true; if (backBtn) backBtn.setAttribute('aria-pressed', 'true'); targetYaw = Math.PI - 0.78; }
+    refit();
+  }
+  function applyMuscleVis() {
+    PARTS.forEach(function (p) {
+      if (p.layer !== 'muscles') return;
+      var vis = partVisible(p);
+      p.meshes.forEach(function (m) { m.visible = vis; });
+    });
+  }
+  function setMuscleDepth(id) {
+    muscleDepth = id;
+    if (muscleDepthEl) {
+      Array.prototype.forEach.call(muscleDepthEl.children, function (b) {
+        var on = b.getAttribute('data-d') === id;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+      });
+    }
+    applyMuscleVis();
+    if (selected && selected.layer === 'muscles' && !partVisible(selected)) select(null);
+    refit();
+  }
   function refit() { computeView(); fit(); applyCamera(); placeShadow(); }
   function updateCount() {
     var vis = LAYERS.filter(function (l) { return GROUPS[l.id].visible; }).length;
@@ -417,7 +543,7 @@
     var hits = ray.intersectObjects(pickables, false);
     for (var i = 0; i < hits.length; i++) {
       var p = byId[hits[i].object.userData.partId];
-      if (p && GROUPS[p.layer].visible) return p;
+      if (p && partVisible(p)) return p;
     }
     return null;
   }
@@ -492,6 +618,8 @@
       inputs[i].closest('.lrow').classList.toggle('on', defaults[i]);
       if (defaults[i]) loadLayer(l.id);
     });
+    if (muscleGrpEl) muscleGrpEl.hidden = !GROUPS.muscles.visible;
+    setMuscleGroup('all');
     updateCount(); refit();
     if (selected && !GROUPS[selected.layer].visible) select(null);
   });
