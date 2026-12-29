@@ -21,7 +21,7 @@
   /* ---------------------------------------------------------------- data */
   var LAYERS = [
     { id: 'skeleton', name: 'الهيكل العظمي', color: '#e9edff', on: true },
-    { id: 'muscles',  name: 'العضلات',        color: '#e05a80', on: false },
+    { id: 'muscles',  name: 'العضلات',        color: '#e05a80', on: true },
     { id: 'organs',   name: 'الأعضاء الداخلية', color: '#f2994a', on: false },
     { id: 'nerves',   name: 'الجهاز العصبي',  color: '#f5d34a', on: true },
     { id: 'arteries', name: 'الشرايين',       color: '#ff3d5f', on: false },
@@ -66,8 +66,9 @@
     { id: 'superficial', name: 'سطحية' },
     { id: 'deep',        name: 'عميقة' }
   ];
-  var muscleGroup = 'all';
-  var muscleDepth = 'all';
+  var DEF_GROUP = 'posterior', DEF_DEPTH = 'all';
+  var muscleGroup = DEF_GROUP;
+  var muscleDepth = DEF_DEPTH;
   function partVisible(p) {
     var g = GROUPS[p.layer];
     if (!g || !g.visible) return false;
@@ -115,17 +116,21 @@
   var key = new T.DirectionalLight(0xfff4e6, 1.35); key.position.set(4.5, 7, 8); scene.add(key);
   var fill2 = new T.DirectionalLight(0xbfa9ff, 0.22); fill2.position.set(-7, 1, 4); scene.add(fill2);
   var rim = new T.DirectionalLight(0x8b5cf6, 0.35); rim.position.set(-5.5, 2.5, -6); scene.add(rim);
-  var fill = new T.DirectionalLight(0x00d4e8, 0.18); fill.position.set(4.5, -3.5, -2.5); scene.add(fill);
+  var fill = new T.DirectionalLight(0x8a7bff, 0.16); fill.position.set(4.5, -3.5, -2.5); scene.add(fill);
 
   var PALETTE = {
-    bone:     { color: '#a89b80', rough: 0.68, metal: 0.0 },
+    bone:     { color: '#d9cbaa', rough: 0.90, metal: 0.0 },
     disc:     { color: '#9fb0cd', rough: 0.78, metal: 0.0 },
-    muscles:  { color: '#7d3836', rough: 0.58, metal: 0.02, coat: 0.08 },
+    muscles:  { color: '#8d3b34', rough: 0.62, metal: 0.02, coat: 0.10 },
     organs:   { color: '#c4835a', rough: 0.58, metal: 0.0 },
     nerves:   { color: '#d8bd5c', rough: 0.48, metal: 0.0 },
     arteries: { color: '#c0333c', rough: 0.40, metal: 0.0 },
     veins:    { color: '#5668cc', rough: 0.40, metal: 0.0 }
   };
+  /* قبة الجمجمة: عظام مش في قايمة الـ104، بتترسم كسياق للشكل بس (مش قابلة للاختيار) */
+  var CONTEXT_MAT = new T.MeshStandardMaterial({ color: new T.Color('#cfc09f'), roughness: 0.93, metalness: 0.0 });
+  CONTEXT_MAT.envMapIntensity = 0.05;
+
   function paletteFor(p) {
     if (p.layer === 'skeleton') return (p.id.charAt(0) === 'd') ? PALETTE.disc : PALETTE.bone;
     return PALETTE[p.layer] || PALETTE.bone;
@@ -153,9 +158,10 @@
     } else {
       m = new T.MeshStandardMaterial({ color: new T.Color(pal.color), roughness: pal.rough, metalness: pal.metal });
     }
-    if (p.layer === 'muscles') { var j = 0.60 + 0.17 * ((PARTS.indexOf(p) * 37 % 11) / 10); m.color.multiplyScalar(j); }
-    m.envMapIntensity = p.layer === 'muscles' ? 0.24 : (p.layer === 'skeleton' ? 0.30 : 0.50);
+    if (p.layer === 'muscles') { var j = 0.72 + 0.20 * ((PARTS.indexOf(p) * 37 % 11) / 10); m.color.multiplyScalar(j); }
+    m.envMapIntensity = p.layer === 'muscles' ? 0.10 : (p.layer === 'skeleton' ? 0.06 : 0.50);
     if (p.layer === 'nerves' || p.layer === 'veins' || p.layer === 'arteries') m.side = T.DoubleSide;
+    if (p.layer === 'nerves') { m.transparent = true; m.opacity = 0.82; m.depthWrite = true; }
     addRim(m);
     return m;
   }
@@ -201,6 +207,22 @@
   var ray = new T.Raycaster();
   var ndc = new T.Vector2();
 
+  /* الأعصاب اللي بتطلع بره حدود الرقبة (فروع الضفيرة) بتتقص عند الصندوق ده */
+  var NERVE_BOX = new T.Box3(new T.Vector3(-7.5, -9.5, -12.0), new T.Vector3(7.5, 15.0, 5.5));
+  function trimToBox(mesh) {
+    var g = mesh.geometry, idx = g.index, pos = g.attributes.position;
+    if (!idx || !pos) return;
+    var keep = [];
+    var a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), m = new T.Vector3();
+    for (var i = 0; i < idx.count; i += 3) {
+      var i0 = idx.getX(i), i1 = idx.getX(i + 1), i2 = idx.getX(i + 2);
+      a.fromBufferAttribute(pos, i0); b.fromBufferAttribute(pos, i1); c.fromBufferAttribute(pos, i2);
+      m.copy(a).add(b).add(c).multiplyScalar(1 / 3);
+      if (NERVE_BOX.containsPoint(m)) keep.push(i0, i1, i2);
+    }
+    g.setIndex(keep);
+  }
+
   /* ------------------------------------------------------------- loading */
   var loader = new T.GLTFLoader();
   var loaded = {}, loading = {};
@@ -222,8 +244,17 @@
       gltf.scene.traverse(function (o) {
         if (!o.isMesh) return;
         var p = byId[o.name];
-        if (!p) return;
+        if (!p) {
+          if (o.name.indexOf('cran_') === 0) {
+            var cm = new T.Mesh(o.geometry, CONTEXT_MAT);
+            cm.userData.context = true;
+            cm.renderOrder = -1;
+            group.add(cm);
+          }
+          return;
+        }
         var mesh = new T.Mesh(o.geometry, p.mat);
+        if (p.layer === 'nerves') trimToBox(mesh);
         mesh.userData.partId = p.id;
         p.meshes.push(mesh);
         group.add(mesh);
@@ -246,6 +277,8 @@
   var viewSize = new T.Vector3(1, 1, 1);
   var viewCentre = new T.Vector3(0, 0, 0);
 
+  /* قبة الجمجمة (جبهي · جداري · وتدي) في نفس إحداثيات parts.js — عشان الكادر ياخدها */
+  var EXTRA_FIT = { min: [-7.6, 4.8, 6.6], max: [7.5, 20.9, 26.2] };
   var FIT_SKIP = { n_br_post: 1, n_br_lat: 1, n_br_med: 1, n_med: 1, n_uln: 1, n_rad: 1, n_ax: 1, n_supraclav: 1, n_cn11: 1 };
   function computeView() {
     var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
@@ -255,6 +288,12 @@
       for (var i = 0; i < 3; i++) { if (b[i] < mn[i]) mn[i] = b[i]; if (b[i + 3] > mx[i]) mx[i] = b[i + 3]; }
     });
     if (mn[0] > mx[0]) { mn = REGION.min.slice(); mx = REGION.max.slice(); }
+    if (GROUPS.skeleton && GROUPS.skeleton.visible) {
+      for (var i = 0; i < 3; i++) {
+        if (EXTRA_FIT.min[i] < mn[i]) mn[i] = EXTRA_FIT.min[i];
+        if (EXTRA_FIT.max[i] > mx[i]) mx[i] = EXTRA_FIT.max[i];
+      }
+    }
     viewSize.set(mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]);
     viewCentre.set((mx[0] + mn[0]) / 2, (mx[1] + mn[1]) / 2, (mx[2] + mn[2]) / 2);
   }
@@ -334,7 +373,7 @@
 
       var md = document.createElement('div');
       md.className = 'mgrp sub'; md.id = 'mgdepth';
-      md.hidden = true;
+      md.hidden = !(l.on && muscleGroup === 'posterior');
       MDEPTHS.forEach(function (g) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'mchip' + (g.id === muscleDepth ? ' on' : '');
@@ -619,7 +658,8 @@
       if (defaults[i]) loadLayer(l.id);
     });
     if (muscleGrpEl) muscleGrpEl.hidden = !GROUPS.muscles.visible;
-    setMuscleGroup('all');
+    muscleDepth = DEF_DEPTH;
+    setMuscleGroup(DEF_GROUP);
     updateCount(); refit();
     if (selected && !GROUPS[selected.layer].visible) select(null);
   });
@@ -650,6 +690,6 @@
   /* ------------------------------------------------------------- kickoff */
   LAYERS.forEach(function (l) { if (l.on) loadLayer(l.id); });
   updateCount();
-  select('c4');
+  select(null);
   requestAnimationFrame(frame);
 })();
