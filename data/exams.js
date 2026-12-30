@@ -2643,72 +2643,9 @@
     return String(n).replace(/\d/g, function (d) { return AR_DIGITS[+d]; });
   }
 
-  /* ---------- CSS ---------- */
-  function ensureCSS() {
-    if (document.getElementById('examCSS')) return;
-    var st = document.createElement('style');
-    st.id = 'examCSS';
-    st.textContent = [
-      '.xh-gate{margin:14px 2px 4px;padding:14px 15px;border-radius:16px;background:linear-gradient(160deg,rgba(0,212,232,.10),rgba(255,255,255,.03));border:1px solid rgba(0,212,232,.28);display:flex;flex-direction:column;gap:10px}',
-      '.xh-gate.done{background:linear-gradient(160deg,rgba(57,229,140,.12),rgba(255,255,255,.03));border-color:rgba(57,229,140,.4)}',
-      '.xh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}',
-      '.xh-top b{font-size:14.5px;color:#eafcff}',
-      '.xh-top .xh-meta{font-size:11.5px;color:#8fd9e6;font-family:"JetBrains Mono",monospace;direction:ltr}',
-      '.xh-note{margin:0;font-size:12.5px;line-height:1.85;color:#9dbcc6}',
-      '.xh-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}',
-      '.xh-btn{font-family:inherit;font-weight:800;font-size:13px;border:0;border-radius:11px;padding:9px 15px;cursor:pointer;color:#04161b;background:linear-gradient(135deg,#00d4e8,#39e58c);box-shadow:0 10px 24px -16px rgba(0,212,232,.9)}',
-      '.xh-btn.ghost{background:rgba(255,255,255,.06);color:#cfe3ea;border:1px solid rgba(255,255,255,.14);box-shadow:none}',
-      '.xh-btn:disabled{opacity:.5;cursor:not-allowed}',
-      '.xh-ok{font-size:12.5px;color:#7cf0b3;font-weight:700}',
-      '.xh-bad{font-size:12.5px;color:#ffb3b3;font-weight:700}',
-      '.xh-rv .why{display:block;margin-top:6px;padding:7px 10px;border-radius:9px;background:rgba(0,212,232,.07);border-right:3px solid rgba(0,212,232,.55);font-size:12.5px;line-height:1.8;color:#bcd7e2}',
-      /* المودال */
-      '.xh-ov{position:fixed;inset:0;z-index:9999;background:rgba(3,7,10,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:0}',
-      '@media(min-width:640px){.xh-ov{align-items:center;padding:24px}}',
-      '.xh-modal{width:100%;max-width:600px;max-height:94vh;overflow:auto;background:#08131a;border:1px solid rgba(0,212,232,.3);border-radius:20px 20px 0 0;box-shadow:0 -30px 80px -40px #000;color:#e9f5f8;font-family:"Cairo","Noto Sans Arabic",sans-serif}',
-      '@media(min-width:640px){.xh-modal{border-radius:20px}}',
-      '.xh-mhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:#08131a;border-bottom:1px solid rgba(255,255,255,.08)}',
-      '.xh-mhead b{font-size:14px}',
-      '.xh-mhead small{display:block;font-size:11px;color:#7c96a1;margin-top:3px}',
-      '.xh-x{background:transparent;border:1px solid rgba(255,255,255,.14);color:#9dbcc6;border-radius:9px;width:30px;height:30px;font-size:15px;cursor:pointer;line-height:1}',
-      '.xh-body{padding:16px}',
-      '.xh-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}',
-      '.xh-bar i{display:block;height:100%;background:linear-gradient(90deg,#00d4e8,#39e58c);transition:width .25s}',
-      '.xh-q{font-size:15px;line-height:1.85;margin:0 0 14px;font-weight:700}',
-      '.xh-tag{display:inline-block;font-size:10.5px;font-family:"JetBrains Mono",monospace;color:#8fd9e6;background:rgba(0,212,232,.1);border:1px solid rgba(0,212,232,.28);border-radius:7px;padding:2px 7px;margin-bottom:9px;direction:ltr}',
-      '.xh-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;font-family:inherit;font-size:13.5px;line-height:1.7;color:#dbeaf0;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s}',
-      '.xh-opt:hover{border-color:rgba(0,212,232,.45);background:rgba(0,212,232,.08)}',
-      '.xh-opt .k{flex-shrink:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(255,255,255,.08);color:#9dbcc6}',
-      '.xh-opt.on{border-color:#00d4e8;background:rgba(0,212,232,.14)}',
-      '.xh-opt.on .k{background:#00d4e8;color:#04161b}',
-      '.xh-opt.right{border-color:#39e58c;background:rgba(57,229,140,.12)}',
-      '.xh-opt.right .k{background:#39e58c;color:#04161b}',
-      '.xh-opt.wrong{border-color:#ff6b6b;background:rgba(255,107,107,.1)}',
-      '.xh-opt.wrong .k{background:#ff6b6b;color:#1a0505}',
-      '.xh-opt:disabled{cursor:default}',
-      '.xh-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);position:sticky;bottom:0;background:#08131a}',
-      '.xh-count{font-size:11.5px;color:#7c96a1;font-family:"JetBrains Mono",monospace;direction:ltr}',
-      '.xh-res{text-align:center;padding:6px 0 12px}',
-      '.xh-score{font-size:40px;font-weight:900;line-height:1.1;direction:ltr;font-family:"Anton",Impact,sans-serif;letter-spacing:1px}',
-      '.xh-score.ok{color:#39e58c}',
-      '.xh-score.no{color:#ff8f8f}',
-      '.xh-res p{font-size:13px;color:#9dbcc6;line-height:1.85;margin:8px 0 0}',
-      '.xh-review{margin-top:14px;display:flex;flex-direction:column;gap:10px}',
-      '.xh-rv{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 12px;background:rgba(255,255,255,.03)}',
-      '.xh-rv.bad{border-color:rgba(255,107,107,.4)}',
-      '.xh-rv.good{border-color:rgba(57,229,140,.35)}',
-      '.xh-rv b{display:block;font-size:13px;line-height:1.75;margin-bottom:7px;font-weight:700}',
-      '.xh-rv span{display:block;font-size:12px;line-height:1.75}',
-      '.xh-rv .no{color:#ffb3b3}',
-      '.xh-rv .yes{color:#7cf0b3}'
-    ].join('\n');
-    document.head.appendChild(st);
-  }
-
   /* ---------- كارت البوابة ---------- */
   function stageHTML(fieldId, pi) {
     if (!hasStage(fieldId, pi)) return '';
-    ensureCSS();
     var r = stageResult(fieldId, pi);
     var passed = !!(r && r.best >= STAGE_PASS);
     var meta = passed
@@ -2726,7 +2663,6 @@
 
   function fieldHTML(fieldId) {
     if (!hasField(fieldId)) return '';
-    ensureCSS();
     var r = fieldResult(fieldId);
     var passed = !!(r && r.best >= FIELD_PASS);
     var meta = passed
@@ -2743,7 +2679,22 @@
   }
 
   /* ---------- المحرّك ---------- */
-  var S = null; // الجلسة الحالية
+  /* ============================================================
+     الواجهة — تصميم D4: شريط المحطات + ورقة الامتحان + كارت بيقلب + تقرير.
+     الستايل في css/exam.css (كل الكلاسات vx-). الملف ده بيعمل الماركب بس.
+     المرحلة: تصحيح فوري بعد كل سؤال. المجال: التصحيح مقفول لحد التسليم.
+     ============================================================ */
+  var STAGE_TIME = 600;    /* ١٠ دقايق لامتحان المرحلة */
+  var FIELD_TIME = 1500;   /* ٢٥ دقيقة لامتحان المجال */
+  var KEYS = ['أ', 'ب', 'ج', 'د'];
+  var S = null;            /* الجلسة الحالية */
+  var timerId = null;
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function mmss(sec) {
+    sec = Math.max(0, Math.round(sec));
+    return ar(pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60));
+  }
 
   function open(fieldId, pi) {
     var isField = pi === 'f' || pi === 'field';
@@ -2754,6 +2705,7 @@
       var opts = it.o.map(function (t, i) { return { t: t, correct: i === 0 }; });
       return { id: it.id, q: it.q, s: it.s, st: it.st, ex: it.ex || '', opts: shuffle(opts) };
     });
+    stopTimer();
     S = {
       fieldId: fieldId,
       kind: isField ? 'field' : 'stage',
@@ -2762,9 +2714,22 @@
       total: items.length,
       idx: 0,
       answers: new Array(items.length).fill(null),
-      done: false
+      corrected: new Array(items.length).fill(false),
+      mode: 'q',                 /* q · flip · result */
+      limit: isField ? FIELD_TIME : STAGE_TIME,
+      left: isField ? FIELD_TIME : STAGE_TIME,
+      deadline: 0,
+      timedOut: false,
+      warnSubmit: false,
+      sheet: false,
+      done: false,
+      saved: null,
+      startedAt: Date.now()
     };
-    renderModal();
+    S.deadline = Date.now() + S.limit * 1000;
+    mountOverlay();
+    render();
+    startTimer();
     return S;
   }
 
@@ -2787,88 +2752,393 @@
     listeners.forEach(function (fn) { try { fn(); } catch (e) {} });
   }
 
-  function stepLabel(it) {
-    if (it.s == null) return 'المجال كامل';
-    var info = phaseInfo(S.fieldId, it.st);
-    if (!info) return '';
-    return info.steps[it.s] || '';
-  }
+  /* ---------- الشاشة ---------- */
+  function overlay() { return document.getElementById('vxExamOverlay'); }
 
-  function renderModal() {
-    ensureCSS();
-    var ov = document.getElementById('xhOverlay');
+  function mountOverlay() {
+    var ov = overlay();
     if (!ov) {
       ov = document.createElement('div');
-      ov.className = 'xh-ov';
-      ov.id = 'xhOverlay';
+      ov.className = 'vx-ov';
+      ov.id = 'vxExamOverlay';
       ov.setAttribute('role', 'dialog');
       ov.setAttribute('aria-modal', 'true');
       document.body.appendChild(ov);
-      ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S) close(); });
     }
+    document.documentElement.classList.add('vx-lock');
+  }
+
+  function unmountOverlay() {
+    stopTimer();
+    var ov = overlay();
+    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    document.documentElement.classList.remove('vx-lock');
+  }
+
+  function close() {
+    unmountOverlay();
+    S = null;
+  }
+
+  /* ---------- العداد ---------- */
+  function startTimer() {
+    stopTimer();
+    timerId = setInterval(function () {
+      if (!S || S.mode === 'result') { stopTimer(); return; }
+      var left = Math.max(0, Math.round((S.deadline - Date.now()) / 1000));
+      if (left === S.left) return;
+      S.left = left;
+      paintTimer();
+      if (left <= 0) { stopTimer(); submitAnswers(true); }
+    }, 500);
+  }
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+  function timeFrac() { return S && S.limit ? Math.max(0, Math.min(1, S.left / S.limit)) : 0; }
+
+  function paintTimer() {
+    var ov = overlay();
+    if (!ov || !S) return;
+    var txt = mmss(S.left);
+    var els = ov.querySelectorAll('[data-vx-time]');
+    for (var i = 0; i < els.length; i++) els[i].textContent = txt;
+    var ring = ov.querySelector('[data-vx-ring]');
+    if (ring) {
+      var c = +ring.getAttribute('data-circ') || 0;
+      ring.setAttribute('stroke-dashoffset', (c * (1 - timeFrac())).toFixed(1));
+    }
+    ov.classList.toggle('vx-low', S.left <= 60 && S.mode !== 'result');
+  }
+
+  /* ---------- الحالة والماركب ---------- */
+  function statusOf(i) {
+    if (S.kind === 'field') return S.answers[i] != null ? 'done' : (i === S.idx ? 'now' : '');
+    if (S.corrected[i]) {
+      var a = S.answers[i];
+      return (a != null && S.items[i].opts[a] && S.items[i].opts[a].correct) ? 'done' : 'bad';
+    }
+    return i === S.idx ? 'now' : '';
+  }
+
+  /* شريط المحطات بيوضّح المكان الأول، والقايمة بتوضّح حالة السؤال */
+  function railStatus(i) {
+    if (S.kind === 'field' && i === S.idx) return 'now';
+    return statusOf(i);
+  }
+
+  function canGo(i) {
+    if (i === S.idx) return true;
+    if (S.kind === 'field') return true;
+    return !!S.corrected[i];
+  }
+
+  function stepTitle(it) {
+    if (!it || it.s == null) return '';
+    var info = phaseInfo(S.fieldId, it.st);
+    return (info && info.steps && info.steps[it.s]) || '';
+  }
+
+  function phasesCount(fieldId) {
+    var flds = (window.VOLTHUB_DATA && window.VOLTHUB_DATA.fields) || [];
+    for (var i = 0; i < flds.length; i++) if (flds[i].id === fieldId) return (flds[i].phases || []).length;
+    return 0;
+  }
+
+  function ringSVG(frac, size, sw, color, label, circAttr) {
+    var r = (size - sw) / 2, C = 2 * Math.PI * r;
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="' + sw + '"/>' +
+      '<circle class="vx-prog"' + (circAttr ? ' data-vx-ring data-circ="' + C.toFixed(1) + '"' : '') +
+      ' cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + sw +
+      '" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - frac)).toFixed(1) + '"/>' +
+      '</svg>' + (label ? '<span class="vx-t" data-vx-time>' + label + '</span>' : '');
+  }
+
+  function clockSVG() {
+    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
+  }
+
+  function lockSVG() {
+    return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+  }
+
+  function primaryHTML() {
     var isField = S.kind === 'field';
-    var title = isField ? 'اختبار المجال — ' + fieldName(S.fieldId)
-      : 'اختبار المرحلة — ' + ((phaseInfo(S.fieldId, S.pi) || {}).title || '');
-    var sub = isField ? (ar(FIELD_N) + ' سؤال · النجاح ' + ar(FIELD_PASS))
-      : (ar(STAGE_N) + ' أسئلة · النجاح ' + ar(STAGE_PASS));
-
-    var html = '<div class="xh-modal">' +
-      '<div class="xh-mhead"><div><b>' + esc(title) + '</b><small>' + sub + '</small></div>' +
-      '<button class="xh-x" type="button" data-xh-close aria-label="إغلاق">✕</button></div>';
-
-    if (!S.done) {
-      var it = S.items[S.idx];
-      var pct = Math.round((S.idx) / S.total * 100);
-      html += '<div class="xh-body">' +
-        '<div class="xh-bar"><i style="width:' + pct + '%"></i></div>' +
-        (stepLabel(it) ? '<span class="xh-tag">' + esc(stepLabel(it)) + '</span>' : '') +
-        '<p class="xh-q">' + esc(it.q) + '</p>' +
-        it.opts.map(function (o, i) {
-          var on = S.answers[S.idx] === i;
-          return '<button class="xh-opt' + (on ? ' on' : '') + '" type="button" data-xh-opt="' + i + '">' +
-            '<span class="k">' + ar(i + 1) + '</span><span>' + esc(o.t) + '</span></button>';
-        }).join('') +
-        '</div>' +
-        '<div class="xh-foot">' +
-        '<span class="xh-count">' + ar(S.idx + 1) + ' / ' + ar(S.total) + '</span>' +
-        '<button class="xh-btn" type="button" data-xh-next ' + (S.answers[S.idx] == null ? 'disabled' : '') + '>' +
-        (S.idx + 1 === S.total ? 'خلّص واعرف النتيجة' : 'السؤال اللي بعده') + '</button></div>';
-    } else {
-      var score = S.answers.reduce(function (n, a, i) {
-        return n + (a != null && S.items[i].opts[a].correct ? 1 : 0);
-      }, 0);
-      var pass = isField ? FIELD_PASS : STAGE_PASS;
-      var ok = score >= pass;
-      html += '<div class="xh-body">' +
-        '<div class="xh-res">' +
-        '<div class="xh-score ' + (ok ? 'ok' : 'no') + '" dir="ltr">' + ar(score) + ' / ' + ar(S.total) + '</div>' +
-        '<p>' + (ok
-          ? 'نجحت. ' + (isField ? 'شهادة المسار الكامل اتفتحت.' : 'شهادة المرحلة دي اتفتحت.') + ' تقدر تطلبها من صفحة اطلب شهادتك.'
-          : 'محتاج ' + ar(pass) + ' صح عشان تنجح. شوف تحت إيه اللي غلط، واقرا الإجابة الصح، وجرّب تاني — المحاولات مفتوحة.') + '</p>' +
-        '</div>' +
-        (S.answers.some(function (a, i) { return a != null && !S.items[i].opts[a].correct; })
-          ? '<p class="xr-hint">الأسئلة اللي غلطت فيها اتسجّلت في «اختبرني في اللي غلطت فيه» — هترجعلك للمراجعة بعد ٣ أيام وبعد أسبوع.</p>'
-          : '') +
-        '<div class="xh-review">' + S.items.map(function (item, i) {
-          var a = S.answers[i];
-          var right = a != null && item.opts[a].correct;
-          var correctText = item.opts.filter(function (o) { return o.correct; })[0].t;
-          return '<div class="xh-rv ' + (right ? 'good' : 'bad') + '">' +
-            '<b>' + ar(i + 1) + '. ' + esc(item.q) + '</b>' +
-            (right ? '<span class="yes">✔ إجابتك صح</span>'
-              : '<span class="no">✕ إجابتك: ' + esc(a == null ? 'مفيش إجابة' : item.opts[a].t) + '</span>' +
-                '<span class="yes">✔ الصح: ' + esc(correctText) + '</span>') +
-            (item.ex ? '<span class="why">' + esc(item.ex) + '</span>' : '') +
-            '</div>';
-        }).join('') + '</div>' +
-        '</div>' +
-        '<div class="xh-foot"><span class="xh-count">' + (ok ? 'نجحت' : 'لسه') + '</span>' +
-        '<div class="xh-row"><button class="xh-btn ghost" type="button" data-xh-retry>جرّب تاني</button>' +
-        '<button class="xh-btn" type="button" data-xh-close>تمام</button></div></div>';
+    var sel = S.answers[S.idx];
+    if (!isField) {
+      if (!S.corrected[S.idx]) {
+        return '<button class="vx-btn" type="button" data-vx-confirm data-xh-next' + (sel == null ? ' disabled' : '') + '>أكد الإجابة ←</button>';
+      }
+      return '<button class="vx-btn" type="button" data-vx-next>' +
+        (S.idx + 1 === S.total ? 'خلّص واعرف النتيجة' : 'السؤال اللي بعده ←') + '</button>';
     }
-    html += '</div>';
-    ov.innerHTML = html;
+    if (S.idx + 1 === S.total) {
+      return '<button class="vx-btn" type="button" data-vx-submit' + (sel == null ? ' disabled' : '') + '>سلّم الورقة</button>';
+    }
+    return '<button class="vx-btn" type="button" data-vx-next data-xh-next' + (sel == null ? ' disabled' : '') + '>السؤال اللي بعده ←</button>';
+  }
+
+  function railHTML() {
+    var many = S.total > 8;
+    var pct = S.total > 1 ? (S.idx / (S.total - 1)) * 100 : 0;
+    var h = '<div class="vx-rail' + (many ? ' many' : '') + '">' +
+      '<div class="vx-track"></div><div class="vx-fill" style="width:calc(' + pct.toFixed(1) + '% - 0px)"></div>' +
+      '<div class="vx-steps">';
+    for (var i = 0; i < S.total; i++) {
+      var st = railStatus(i);
+      var mark = st === 'done' ? '✓' : (st === 'bad' ? '✕' : ar(i + 1));
+      h += '<button type="button" class="vx-st ' + st + '" data-vx-goto="' + i + '"' +
+        (canGo(i) ? '' : ' disabled') + ' aria-label="سؤال ' + ar(i + 1) + '">' +
+        '<span class="vx-dot">' + mark + '</span>' +
+        (many && st !== 'now' ? '' : '<span class="vx-lb">سؤال ' + ar(i + 1) + '</span>') +
+        '</button>';
+    }
+    return h + '</div></div>';
+  }
+
+  function mrailHTML() {
+    var many = S.total > 8;
+    var h = '<div class="vx-mrail' + (many ? ' many' : '') + '">';
+    for (var i = 0; i < S.total; i++) {
+      var st = railStatus(i);
+      var mark = st === 'done' ? '✓' : (st === 'bad' ? '✕' : ar(i + 1));
+      h += '<button type="button" class="vx-p ' + st + '" data-vx-goto="' + i + '"' + (canGo(i) ? '' : ' disabled') + '>' + mark + '</button>';
+    }
+    return h + '<span class="vx-cnt vx-mono">' + ar(S.idx + 1) + ' / ' + ar(S.total) + '</span></div>';
+  }
+
+  function listHTML(inSheet) {
+    var h = '';
+    for (var i = 0; i < S.total; i++) {
+      var st = statusOf(i);
+      var cls = (st === 'done' ? 'done' : (st === 'bad' ? 'bad' : '')) + (i === S.idx ? ' now' : '');
+      var mark = st === 'done' ? '✓' : (st === 'bad' ? '✕' : (st === 'now' ? '•' : '—'));
+      var ok = canGo(i);
+      h += '<li class="' + cls + (ok ? '' : ' lock') + '"' + (ok ? ' data-vx-goto="' + i + '"' : '') + '>' +
+        '<span class="vx-n">' + ar(i + 1) + '</span><span class="vx-t">' + esc(S.items[i].q) + '</span><span class="vx-s">' + mark + '</span></li>';
+    }
+    return h;
+  }
+
+  function submitLabel() {
+    var left = S.answers.filter(function (a) { return a == null; }).length;
+    return left ? 'سلّم الورقة (' + ar(left) + ' فاضل)' : 'سلّم الورقة';
+  }
+
+  function paperHTML() {
+    var isField = S.kind === 'field';
+    var many = S.total > 8;
+    var h = '<aside class="vx-paper' + (many ? ' many' : '') + '">' +
+      '<h3>ورقة الامتحان</h3>' +
+      '<p class="vx-sub">النجاح ' + ar(isField ? FIELD_PASS : STAGE_PASS) + ' من ' + ar(S.total) + ' · ' + ar(S.total) + ' أسئلة</p>' +
+      '<div class="vx-ptime">' + clockSVG() + '<div><b class="vx-mono" data-vx-time>' + mmss(S.left) + '</b><span>الوقت المتبقي</span></div></div>' +
+      '<ul class="vx-qlist">' + listHTML(false) + '</ul>' +
+      '<button class="vx-btn' + (isField ? ' locked' : '') + '" type="button" data-vx-submit>' + submitLabel() + '</button>' +
+      '<p class="vx-note">' + (isField ? 'الورقة بتتسلّم مرة واحدة. التصحيح والتقرير بعد التسليم.' : 'بتقدر ترجع لأي سؤال قبل ما تسلّم.') + '</p>' +
+      (S.warnSubmit ? '<p class="vx-warn">' + warnText() + '</p>' : '') +
+      '</aside>';
+    return h;
+  }
+
+  function warnText() {
+    var left = S.answers.filter(function (a) { return a == null; }).length;
+    return 'لسه فيه ' + ar(left) + ' سؤال من غير إجابة. اضغط «' + submitLabel() + '» تاني لو عايز تسلّم كده.';
+  }
+
+  function frontHTML(it) {
+    var isField = S.kind === 'field';
+    var sel = S.answers[S.idx];
+    var corr = S.corrected[S.idx];
+    var opts = it.opts.map(function (o, i) {
+      var cls = '';
+      if (corr) {
+        if (o.correct) cls = ' right';
+        else if (i === sel) cls = ' wrong';
+      } else if (i === sel) cls = ' sel';
+      return '<button type="button" class="vx-opt' + cls + '" data-vx-opt="' + i + '"' + (corr ? ' disabled' : '') + '>' +
+        '<span class="vx-rd"></span><span class="vx-tx">' + esc(o.t) + '</span></button>';
+    }).join('');
+
+    var tag = stepTitle(it);
+    var h = '<div class="vx-card vx-front">' +
+      '<div class="vx-chead">' +
+        '<div class="vx-tring">' + ringSVG(timeFrac(), 64, 5, '#22e0f0', mmss(S.left), true) + '</div>' +
+        '<div class="vx-mid"><b>السؤال ' + ar(S.idx + 1) + ' من ' + ar(S.total) + '</b><span>الوقت المتبقي · اختر إجابة واحدة</span></div>' +
+        '<div class="vx-tags">' +
+          (tag ? '<span class="vx-tag">' + esc(tag) + '</span>' : '') +
+          (isField ? '<span class="vx-tag gray">امتحان المجال</span>' : '') +
+        '</div>' +
+      '</div>' +
+      '<h2 class="vx-q">' + esc(it.q) + '</h2>' +
+      '<div class="vx-opts">' + opts + '</div>';
+
+    if (isField) {
+      h += '<div class="vx-lockline">' + lockSVG() + '<span>التصحيح مقفول لحد ما تسلّم الورقة — راجع إجاباتك في القايمة قبل التسليم.</span></div>';
+      var answered = S.answers.filter(function (a) { return a != null; }).length;
+      h += '<div class="vx-cfoot"><span class="vx-tip">' + ar(answered) + ' من ' + ar(S.total) + ' اتسجلوا</span>' + primaryHTML() + '</div>';
+    } else {
+      h += '<div class="vx-cfoot"><span class="vx-tip">هتشوف الصح والشرح بعد ما تأكد</span>' + primaryHTML() + '</div>';
+    }
+    return h + '</div>';
+  }
+
+  function backHTML(it) {
+    var a = S.answers[S.idx];
+    var ok = a != null && it.opts[a] && it.opts[a].correct;
+    var ci = 0;
+    for (var i = 0; i < it.opts.length; i++) if (it.opts[i].correct) { ci = i; break; }
+    var correctText = it.opts[ci].t;
+    return '<div class="vx-card vx-back">' +
+      '<div class="vx-verdict"><span class="vx-vc ' + (ok ? 'yes' : 'no') + '">' + (ok ? '✓' : '✕') + '</span>' +
+        '<h3>' + (ok ? 'صح عليك' : 'غلط') +
+        '<small>الإجابة الصح: ' + KEYS[ci] + ' · ' + esc(correctText) + '</small></h3></div>' +
+      '<div class="vx-correct"><b>' + (ok ? 'إجابتك — صح' : 'الإجابة الصح') + '</b>' + esc(correctText) + '</div>' +
+      (it.ex ? '<p class="vx-why"><b>ليه؟</b> ' + esc(it.ex) + '</p>' : '') +
+      '<div class="vx-cfoot"><span class="vx-tip">' + (ok ? 'محطة عدت ✓' : 'اتسجّلت في ورقتك') + '</span>' + primaryHTML() + '</div>' +
+      '</div>';
+  }
+
+  function cardHTML() {
+    var isField = S.kind === 'field';
+    var it = S.items[S.idx];
+    return '<div class="vx-cw">' +
+      (isField ? '' : '<div class="vx-ghost g1"></div><div class="vx-ghost g2"></div>') +
+      frontHTML(it) + (isField ? '' : backHTML(it)) + '</div>';
+  }
+
+  function headHTML(title, crumb, chips) {
+    return '<div class="vx-head"><div class="vx-crumbs">' + crumb + '</div>' +
+      '<div class="vx-headrow"><div><h1 class="vx-h1">' + title + '</h1><div class="vx-chips">' + chips + '</div></div>' +
+      '<button class="vx-x" type="button" data-vx-close aria-label="إغلاق">✕</button></div></div>';
+  }
+
+  function examHTML() {
+    var isField = S.kind === 'field';
+    var info = isField ? null : phaseInfo(S.fieldId, S.pi);
+    var stageTitle = (info && info.title) || '';
+    var title = isField ? 'امتحان المجال' : 'امتحان المرحلة';
+    var crumb = '<b>' + esc(fieldName(S.fieldId)) + '</b><span>·</span><span>' + (isField ? 'امتحان المجال' : esc(stageTitle || 'امتحان المرحلة')) + '</span>';
+    var chips = isField
+      ? '<span class="vx-chip">' + ar(S.total) + ' سؤال</span>' +
+        '<span class="vx-chip ok">النجاح ' + ar(FIELD_PASS) + ' من ' + ar(S.total) + '</span>' +
+        '<span class="vx-chip">الوقت ' + ar(Math.round(FIELD_TIME / 60)) + ':٠٠</span>' +
+        '<span class="vx-chip lock">التصحيح بعد التسليم</span>'
+      : '<span class="vx-chip">' + ar(S.total) + ' أسئلة</span>' +
+        '<span class="vx-chip ok">النجاح ' + ar(STAGE_PASS) + ' من ' + ar(S.total) + '</span>' +
+        '<span class="vx-chip">الوقت ' + ar(Math.round(STAGE_TIME / 60)) + ':٠٠</span>' +
+        '<span class="vx-chip">المرحلة ' + ar(S.pi + 1) + ' من ' + ar(phasesCount(S.fieldId)) + '</span>';
+
+    var h = '<div class="vxd">' + headHTML(title, crumb, chips) +
+      '<div class="vx-desk"><div class="vx-main">' + railHTML() + mrailHTML() + cardHTML() + '</div>' + paperHTML() + '</div>' +
+      '<div class="vx-mbar"><button class="vx-btn ghost" type="button" data-vx-sheet>قايمة الأسئلة</button>' + primaryHTML() + '</div>' +
+      '<div class="vx-sheetwrap" data-vx-sheetwrap><div class="vx-sheetcard' + (S.total > 8 ? ' many' : '') + '">' +
+        '<div class="vx-shhead"><b>أسئلتك</b><span class="vx-mono">' + ar(S.idx + 1) + ' من ' + ar(S.total) + '</span>' +
+        '<button class="vx-x" type="button" data-vx-sheetx aria-label="إغلاق">✕</button></div>' +
+        '<ul class="vx-qlist">' + listHTML(true) + '</ul>' +
+        '<button class="vx-btn" type="button" data-vx-submit>' + submitLabel() + '</button>' +
+      '</div></div></div>';
+    return h;
+  }
+
+  function scoreOf() {
+    return S.answers.reduce(function (n, a, i) {
+      return n + (a != null && S.items[i].opts[a] && S.items[i].opts[a].correct ? 1 : 0);
+    }, 0);
+  }
+
+  function resultHTML() {
+    var isField = S.kind === 'field';
+    var score = scoreOf();
+    var pass = isField ? FIELD_PASS : STAGE_PASS;
+    var ok = score >= pass;
+    var elapsed = Math.max(0, S.limit - S.left);
+    var tries = (S.saved && S.saved.tries) || 1;
+    var elapsedTxt = mmss(elapsed);
+    var rows = '';
+    for (var i = 0; i < S.total; i++) {
+      var a = S.answers[i];
+      var right = a != null && S.items[i].opts[a] && S.items[i].opts[a].correct;
+      rows += '<tr' + (right ? '' : ' class="rowbad"') + '>' +
+        '<td class="vx-idx">' + ar(i + 1) + '</td>' +
+        '<td class="vx-qt">' + esc(S.items[i].q) + '</td>' +
+        '<td class="vx-ans">' + (a == null ? 'مفيش إجابة' : esc(S.items[i].opts[a].t)) + '</td>' +
+        '<td class="vx-stt"><span class="vx-pillst ' + (right ? 'ok' : 'no') + '">' + (right ? 'صح' : 'غلط') + '</span></td></tr>';
+    }
+    var wrong = S.total - score;
+    var title = isField ? 'تقرير امتحان المجال' : 'نتيجة امتحان المرحلة';
+    var crumb = '<b>' + esc(fieldName(S.fieldId)) + '</b><span>·</span><span>' + (isField ? 'امتحان المجال' : esc(((phaseInfo(S.fieldId, S.pi) || {}).title) || 'امتحان المرحلة')) + '</span>';
+    var chips = '<span class="vx-chip">' + ar(S.total) + ' أسئلة</span>' +
+      '<span class="vx-chip ok">النجاح ' + ar(pass) + ' من ' + ar(S.total) + '</span>' +
+      '<span class="vx-chip">الوقت اللي أخدته ' + elapsedTxt + '</span>' +
+      (S.timedOut ? '<span class="vx-chip low">الوقت خلص</span>' : '');
+
+    var acts = '';
+    if (ok) {
+      acts += '<a class="vx-btn" href="/request">اطلب شهادتك</a>';
+      acts += '<button class="vx-btn ghost" type="button" data-vx-retry>اختبر تاني</button>';
+    } else {
+      acts += '<button class="vx-btn" type="button" data-vx-retry>جرّب تاني</button>';
+    }
+    acts += '<button class="vx-btn ghost" type="button" data-vx-print>طباعة التقرير</button>' +
+      '<button class="vx-btn ghost" type="button" data-vx-close>تمام</button>';
+
+    var note = wrong
+      ? '<p class="vx-note-line">الأسئلة اللي غلطت فيها اتسجّلت في «اختبرني في اللي غلطت فيه» — هترجعلك للمراجعة بعد ٣ أيام وبعد أسبوع.</p>'
+      : '';
+
+    return '<div class="vx-head"><div class="vx-crumbs">' + crumb + '</div>' +
+      '<div class="vx-headrow"><div><h1 class="vx-h1">' + title + '</h1><div class="vx-chips">' + chips + '</div></div>' +
+      '<button class="vx-x" type="button" data-vx-close aria-label="إغلاق">✕</button></div></div>' +
+      '<div class="vx-res' + (S.total > 8 ? ' tight' : '') + '">' +
+      '<div class="vx-resbar' + (ok ? '' : ' bad') + '">' +
+        '<div class="vx-ring">' + ringSVG(S.total ? score / S.total : 0, 78, 7, ok ? '#4ade80' : '#ff6b6b', '', false) +
+          '<span class="vx-n">' + ar(score) + '/' + ar(S.total) + '</span></div>' +
+        '<div class="vx-txt"><h2>' + (ok ? 'نجحت — ' + ar(score) + ' من ' + ar(S.total) : 'لسه — ' + ar(score) + ' من ' + ar(S.total)) + '</h2>' +
+          '<p>' + (ok
+            ? (isField ? 'شهادة المسار الكامل اتفتحت. تقدر تطلبها من صفحة اطلب شهادتك.' : 'شهادة المرحلة دي اتفتحت. التقرير تحت بالتصحيح.')
+            : ('محتاج ' + ar(pass) + ' من ' + ar(S.total) + '. راجع الأسئلة الغلط وحاول تاني — المحاولات مفتوحة.')) +
+          (S.timedOut ? ' الوقت خلص والورقة اتسلّمت لوحدها.' : '') + '</p></div>' +
+        '<div class="vx-acts">' + acts + '</div>' +
+      '</div>' +
+      '<table class="vx-tbl' + (S.total > 8 ? ' many' : '') + '"><thead><tr><th>#</th><th>السؤال</th><th>إجابتك</th><th>الحالة</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="vx-stats">' +
+        '<div class="vx-stat"><b>' + ar(wrong) + '</b><span>أسئلة غلط</span></div>' +
+        '<div class="vx-stat"><b>' + elapsedTxt + '</b><span>الوقت اللي أخدته</span></div>' +
+        '<div class="vx-stat"><b>' + ar(tries) + '</b><span>المحاولة</span></div>' +
+      '</div>' + note + '</div>';
+  }
+
+  function render() {
+    var ov = overlay();
+    if (!ov || !S) return;
+    ov.innerHTML = (S.mode === 'result') ? resultHTML() : examHTML();
+    if (S.mode === 'flip') {
+      var w = ov.querySelector('.vx-cw');
+      if (w) requestAnimationFrame(function () { w.classList.add('flip'); });
+    }
+    if (S.sheet) {
+      var sh = ov.querySelector('.vx-sheetwrap');
+      if (sh) sh.classList.add('on');
+    }
+    paintTimer();
+    scrollNow();
+  }
+
+  function scrollNow() {
+    var ov = overlay();
+    if (!ov) return;
+    var a = ov.querySelector('.vx-mrail .vx-p.now');
+    if (a && a.scrollIntoView) { try { a.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
+    var b = ov.querySelector('.vx-sheetcard .vx-qlist li.now');
+    if (b && b.scrollIntoView) { try { b.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+  }
+
+  function toggleSheet(on) {
+    S.sheet = !!on;
+    var ov = overlay();
+    if (!ov) return;
+    var sh = ov.querySelector('.vx-sheetwrap');
+    if (sh) sh.classList.toggle('on', S.sheet);
   }
 
   function esc(s) {
@@ -2877,21 +3147,19 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  function close() {
-    var ov = document.getElementById('xhOverlay');
-    if (ov) ov.parentNode.removeChild(ov);
-    S = null;
-  }
-
-  function submitAnswers() {
+  function submitAnswers(timedOut) {
+    if (!S || S.mode === 'result') return null;
     var isField = S.kind === 'field';
-    var score = S.answers.reduce(function (n, a, i) {
-      return n + (a != null && S.items[i].opts[a].correct ? 1 : 0);
-    }, 0);
-    saveResult(S.fieldId, isField ? 'field' : 'stage', S.pi, score, S.total);
+    var score = scoreOf();
+    var r = saveResult(S.fieldId, isField ? 'field' : 'stage', S.pi, score, S.total);
     captureSession(S);
+    stopTimer();
+    S.saved = r;
+    S.timedOut = !!timedOut;
     S.done = true;
-    renderModal();
+    S.mode = 'result';
+    S.sheet = false;
+    render();
     fireChange();
     return { score: score, total: S.total, passed: score >= (isField ? FIELD_PASS : STAGE_PASS) };
   }
@@ -2910,25 +3178,76 @@
     }
     if (!S) return;
 
-    if (t.closest('[data-xh-close]')) { close(); return; }
+    if (t.closest('[data-vx-close]')) { close(); return; }
 
-    var opt = t.closest('[data-xh-opt]');
-    if (opt) {
-      S.answers[S.idx] = +opt.getAttribute('data-xh-opt');
-      renderModal();
-      return;
-    }
-    if (t.closest('[data-xh-next]')) {
-      if (S.answers[S.idx] == null) return;
-      if (S.idx + 1 < S.total) { S.idx++; renderModal(); }
-      else submitAnswers();
-      return;
-    }
-    if (t.closest('[data-xh-retry]')) {
+    if (t.closest('[data-vx-retry]')) {
       var fid = S.fieldId, pi = S.kind === 'field' ? 'f' : S.pi;
       close();
       open(fid, pi);
       return;
+    }
+    if (t.closest('[data-vx-print]')) { try { window.print(); } catch (err) {} return; }
+
+    if (S.mode === 'result') return;
+
+    var sheetX = t.closest('[data-vx-sheetx]');
+    if (sheetX) { toggleSheet(false); return; }
+    var wrap = t.closest('[data-vx-sheetwrap]');
+    if (wrap && t === wrap) { toggleSheet(false); return; }
+    if (t.closest('[data-vx-sheet]')) { toggleSheet(true); return; }
+
+    var opt = t.closest('[data-vx-opt]');
+    if (opt) {
+      if (S.corrected[S.idx]) return;
+      S.answers[S.idx] = +opt.getAttribute('data-vx-opt');
+      S.warnSubmit = false;
+      render();
+      return;
+    }
+    if (t.closest('[data-vx-confirm]')) {
+      if (S.answers[S.idx] == null) return;
+      S.corrected[S.idx] = true;
+      S.mode = 'flip';
+      render();
+      return;
+    }
+    if (t.closest('[data-vx-next]')) {
+      if (S.answers[S.idx] == null) return;
+      if (S.idx + 1 < S.total) {
+        S.idx++;
+        S.mode = S.corrected[S.idx] ? 'flip' : 'q';
+        S.warnSubmit = false;
+        S.sheet = false;
+        render();
+      } else if (S.kind === 'stage') {
+        submitAnswers(false);
+      }
+      return;
+    }
+    if (t.closest('[data-vx-submit]')) {
+      var left = S.answers.filter(function (a) { return a == null; }).length;
+      if (left && !S.warnSubmit) { S.warnSubmit = true; render(); return; }
+      submitAnswers(false);
+      return;
+    }
+    var go = t.closest('[data-vx-goto]');
+    if (go) {
+      var gi = +go.getAttribute('data-vx-goto');
+      if (!canGo(gi)) return;
+      S.idx = gi;
+      S.mode = S.corrected[gi] ? 'flip' : 'q';
+      S.warnSubmit = false;
+      S.sheet = false;
+      render();
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!S) return;
+    if (e.key === 'Escape') {
+      if (S.sheet) { toggleSheet(false); return; }
+      if (S.mode === 'result') close();
     }
   });
 
@@ -5672,7 +5991,6 @@ bankMerge("dialects", { field: [
 
   function renderReview() {
     if (!RV) return;
-    ensureCSS();
     ensureReviewCSS();
     var ov = document.getElementById('xrOverlay');
     if (!ov) {
@@ -5941,466 +6259,6 @@ bankMerge("dialects", { field: [
   ];
 
   /* ---------- بنك الأسئلة ---------- */
-  function fieldBank(fieldId) { return BANK[fieldId] || null; }
-  function hasStage(fieldId, pi) {
-    var b = fieldBank(fieldId);
-    return !!(b && b.stages && b.stages[String(pi)] && b.stages[String(pi)].length);
-  }
-  function hasField(fieldId) {
-    var b = fieldBank(fieldId);
-    return !!(b && (b.field && b.field.length));
-  }
-
-  /* أسئلة المرحلة مع رقم الخطوة جوه المرحلة */
-  function stagePool(fieldId, pi) {
-    var b = fieldBank(fieldId);
-    if (!b || !b.stages) return [];
-    var arr = b.stages[String(pi)] || [];
-    return arr.map(function (it, i) {
-      return { q: it[0], o: it[1], st: pi, s: it[2] == null ? null : it[2], id: 's' + pi + '#' + i };
-    });
-  }
-
-  /* كل أسئلة المجال (للاختبار الشامل) */
-  function fieldPool(fieldId) {
-    var b = fieldBank(fieldId);
-    if (!b) return [];
-    var out = [];
-    Object.keys(b.stages || {}).forEach(function (pi) {
-      stagePool(fieldId, +pi).forEach(function (it) { out.push(it); });
-    });
-    (b.field || []).forEach(function (it, i) {
-      out.push({ q: it[0], o: it[1], st: null, s: null, id: 'f#' + i });
-    });
-    return out;
-  }
-
-  /* ---------- الحالة المحفوظة ---------- */
-  function stageKey(pi) { return 's' + pi; }
-
-  function stageResult(fieldId, pi) {
-    var all = loadExams();
-    var f = all[fieldId];
-    if (!f || !f.stages) return null;
-    return f.stages[stageKey(pi)] || null;
-  }
-  function fieldResult(fieldId) {
-    var all = loadExams();
-    var f = all[fieldId];
-    return f && f.field ? f.field : null;
-  }
-  function stagePassed(fieldId, pi) {
-    var r = stageResult(fieldId, pi);
-    return !!(r && r.best >= STAGE_PASS);
-  }
-  function fieldPassed(fieldId) {
-    var r = fieldResult(fieldId);
-    return !!(r && r.best >= FIELD_PASS);
-  }
-
-  function saveResult(fieldId, kind, pi, score, total) {
-    var all = loadExams();
-    var f = all[fieldId] || (all[fieldId] = { stages: {} });
-    if (!f.stages) f.stages = {};
-    var key = kind === 'field' ? 'field' : stageKey(pi);
-    var box = kind === 'field' ? f : f.stages;
-    var prev = box[key] || { best: 0, tries: 0 };
-    box[key] = {
-      best: Math.max(prev.best || 0, score),
-      last: score,
-      total: total,
-      tries: (prev.tries || 0) + 1,
-      at: new Date().toISOString()
-    };
-    saveExams(all);
-    return box[key];
-  }
-
-  /* ---------- السحب: عشوائي، وبيفضّل لغات المرحلة اللي المتعلّم خلّصها ---------- */
-  function shuffle(a) {
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
-
-  function completedSteps(fieldId, pi) {
-    var prog = readProgress()[fieldId] || {};
-    var b = fieldBank(fieldId);
-    var phase = null;
-    var flds = (window.VOLTHUB_DATA && window.VOLTHUB_DATA.fields) || [];
-    for (var i = 0; i < flds.length; i++) {
-      if (flds[i].id === fieldId) { phase = (flds[i].phases || [])[pi] || null; break; }
-    }
-    if (!phase) return {};
-    var done = {};
-    (phase.steps || []).forEach(function (s, si) { if (prog[s.id]) done[si] = true; });
-    return done;
-  }
-
-  /* بناخد سؤال واحد من كل لغة الأول، وبعدين نكرر لو الناقص أقل من المطلوب */
-  function stratified(pool, n) {
-    var byStep = {};
-    pool.forEach(function (it) {
-      var k = it.s == null ? 'x' : String(it.s);
-      (byStep[k] || (byStep[k] = [])).push(it);
-    });
-    var groups = shuffle(Object.keys(byStep).map(function (k) { return shuffle(byStep[k].slice()); }));
-    var picked = [];
-    var round = 0, guard = 0;
-    while (picked.length < n && guard++ < 200) {
-      var added = false;
-      for (var g = 0; g < groups.length && picked.length < n; g++) {
-        if (groups[g][round]) { picked.push(groups[g][round]); added = true; }
-      }
-      if (!added) break;
-      round++;
-    }
-    return picked;
-  }
-
-  function drawStage(fieldId, pi) {
-    var pool = stagePool(fieldId, pi);
-    if (!pool.length) return [];
-    var done = completedSteps(fieldId, pi);
-    var mine = pool.filter(function (it) { return it.s != null && done[it.s]; });
-    if (mine.length >= STAGE_N) pool = mine;
-    else if (mine.length) pool = mine.concat(pool.filter(function (it) { return mine.indexOf(it) === -1; }));
-    return stratified(pool, STAGE_N);
-  }
-
-  function drawField(fieldId) {
-    var b = fieldBank(fieldId);
-    if (!b) return [];
-    var stages = Object.keys(b.stages || {});
-    var picked = [];
-    /* ١٢ سؤال من ١٢ مرحلة مختلفة + ٣ أسئلة قرار عامة على المجال */
-    var order = shuffle(stages.slice());
-    for (var i = 0; i < order.length && picked.length < 12; i++) {
-      var one = shuffle(stagePool(fieldId, +order[i]).slice())[0];
-      if (one) picked.push(one);
-    }
-    var general = shuffle((b.field || []).map(function (it, k) {
-      return { q: it[0], o: it[1], st: null, s: null, id: 'f#' + k };
-    }));
-    for (var j = 0; j < general.length && picked.length < FIELD_N; j++) picked.push(general[j]);
-    /* لو المجال لسه صغير: نكمّل من باقي أسئلة المراحل */
-    if (picked.length < FIELD_N) {
-      var rest = shuffle(fieldPool(fieldId).filter(function (it) { return picked.indexOf(it) === -1; }));
-      for (var r = 0; r < rest.length && picked.length < FIELD_N; r++) picked.push(rest[r]);
-    }
-    return picked.slice(0, FIELD_N);
-  }
-
-  /* ---------- أسماء للمصدر ---------- */
-  function fieldName(fieldId) {
-    var flds = (window.VOLTHUB_DATA && window.VOLTHUB_DATA.fields) || [];
-    for (var i = 0; i < flds.length; i++) if (flds[i].id === fieldId) return flds[i].name;
-    return fieldId;
-  }
-  function phaseInfo(fieldId, pi) {
-    var flds = (window.VOLTHUB_DATA && window.VOLTHUB_DATA.fields) || [];
-    for (var i = 0; i < flds.length; i++) {
-      if (flds[i].id !== fieldId) continue;
-      var ph = (flds[i].phases || [])[pi];
-      if (ph) return { title: ph.title, steps: (ph.steps || []).map(function (s) { return s.title; }) };
-    }
-    return null;
-  }
-
-  var AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  function ar(n) {
-    return String(n).replace(/\d/g, function (d) { return AR_DIGITS[+d]; });
-  }
-
-  /* ---------- CSS ---------- */
-  function ensureCSS() {
-    if (document.getElementById('examCSS')) return;
-    var st = document.createElement('style');
-    st.id = 'examCSS';
-    st.textContent = [
-      '.xh-gate{margin:14px 2px 4px;padding:14px 15px;border-radius:16px;background:linear-gradient(160deg,rgba(0,212,232,.10),rgba(255,255,255,.03));border:1px solid rgba(0,212,232,.28);display:flex;flex-direction:column;gap:10px}',
-      '.xh-gate.done{background:linear-gradient(160deg,rgba(57,229,140,.12),rgba(255,255,255,.03));border-color:rgba(57,229,140,.4)}',
-      '.xh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}',
-      '.xh-top b{font-size:14.5px;color:#eafcff}',
-      '.xh-top .xh-meta{font-size:11.5px;color:#8fd9e6;font-family:"JetBrains Mono",monospace;direction:ltr}',
-      '.xh-note{margin:0;font-size:12.5px;line-height:1.85;color:#9dbcc6}',
-      '.xh-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}',
-      '.xh-btn{font-family:inherit;font-weight:800;font-size:13px;border:0;border-radius:11px;padding:9px 15px;cursor:pointer;color:#04161b;background:linear-gradient(135deg,#00d4e8,#39e58c);box-shadow:0 10px 24px -16px rgba(0,212,232,.9)}',
-      '.xh-btn.ghost{background:rgba(255,255,255,.06);color:#cfe3ea;border:1px solid rgba(255,255,255,.14);box-shadow:none}',
-      '.xh-btn:disabled{opacity:.5;cursor:not-allowed}',
-      '.xh-ok{font-size:12.5px;color:#7cf0b3;font-weight:700}',
-      '.xh-bad{font-size:12.5px;color:#ffb3b3;font-weight:700}',
-      /* المودال */
-      '.xh-ov{position:fixed;inset:0;z-index:9999;background:rgba(3,7,10,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:0}',
-      '@media(min-width:640px){.xh-ov{align-items:center;padding:24px}}',
-      '.xh-modal{width:100%;max-width:600px;max-height:94vh;overflow:auto;background:#08131a;border:1px solid rgba(0,212,232,.3);border-radius:20px 20px 0 0;box-shadow:0 -30px 80px -40px #000;color:#e9f5f8;font-family:"Cairo","Noto Sans Arabic",sans-serif}',
-      '@media(min-width:640px){.xh-modal{border-radius:20px}}',
-      '.xh-mhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:#08131a;border-bottom:1px solid rgba(255,255,255,.08)}',
-      '.xh-mhead b{font-size:14px}',
-      '.xh-mhead small{display:block;font-size:11px;color:#7c96a1;margin-top:3px}',
-      '.xh-x{background:transparent;border:1px solid rgba(255,255,255,.14);color:#9dbcc6;border-radius:9px;width:30px;height:30px;font-size:15px;cursor:pointer;line-height:1}',
-      '.xh-body{padding:16px}',
-      '.xh-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}',
-      '.xh-bar i{display:block;height:100%;background:linear-gradient(90deg,#00d4e8,#39e58c);transition:width .25s}',
-      '.xh-q{font-size:15px;line-height:1.85;margin:0 0 14px;font-weight:700}',
-      '.xh-tag{display:inline-block;font-size:10.5px;font-family:"JetBrains Mono",monospace;color:#8fd9e6;background:rgba(0,212,232,.1);border:1px solid rgba(0,212,232,.28);border-radius:7px;padding:2px 7px;margin-bottom:9px;direction:ltr}',
-      '.xh-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;font-family:inherit;font-size:13.5px;line-height:1.7;color:#dbeaf0;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s}',
-      '.xh-opt:hover{border-color:rgba(0,212,232,.45);background:rgba(0,212,232,.08)}',
-      '.xh-opt .k{flex-shrink:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(255,255,255,.08);color:#9dbcc6}',
-      '.xh-opt.on{border-color:#00d4e8;background:rgba(0,212,232,.14)}',
-      '.xh-opt.on .k{background:#00d4e8;color:#04161b}',
-      '.xh-opt.right{border-color:#39e58c;background:rgba(57,229,140,.12)}',
-      '.xh-opt.right .k{background:#39e58c;color:#04161b}',
-      '.xh-opt.wrong{border-color:#ff6b6b;background:rgba(255,107,107,.1)}',
-      '.xh-opt.wrong .k{background:#ff6b6b;color:#1a0505}',
-      '.xh-opt:disabled{cursor:default}',
-      '.xh-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);position:sticky;bottom:0;background:#08131a}',
-      '.xh-count{font-size:11.5px;color:#7c96a1;font-family:"JetBrains Mono",monospace;direction:ltr}',
-      '.xh-res{text-align:center;padding:6px 0 12px}',
-      '.xh-score{font-size:40px;font-weight:900;line-height:1.1;direction:ltr;font-family:"Anton",Impact,sans-serif;letter-spacing:1px}',
-      '.xh-score.ok{color:#39e58c}',
-      '.xh-score.no{color:#ff8f8f}',
-      '.xh-res p{font-size:13px;color:#9dbcc6;line-height:1.85;margin:8px 0 0}',
-      '.xh-review{margin-top:14px;display:flex;flex-direction:column;gap:10px}',
-      '.xh-rv{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 12px;background:rgba(255,255,255,.03)}',
-      '.xh-rv.bad{border-color:rgba(255,107,107,.4)}',
-      '.xh-rv.good{border-color:rgba(57,229,140,.35)}',
-      '.xh-rv b{display:block;font-size:13px;line-height:1.75;margin-bottom:7px;font-weight:700}',
-      '.xh-rv span{display:block;font-size:12px;line-height:1.75}',
-      '.xh-rv .no{color:#ffb3b3}',
-      '.xh-rv .yes{color:#7cf0b3}'
-    ].join('\n');
-    document.head.appendChild(st);
-  }
-
-  /* ---------- كارت البوابة ---------- */
-  function stageHTML(fieldId, pi) {
-    if (!hasStage(fieldId, pi)) return '';
-    ensureCSS();
-    var r = stageResult(fieldId, pi);
-    var passed = !!(r && r.best >= STAGE_PASS);
-    var meta = passed
-      ? 'أعلى نتيجة ' + ar(r.best) + '/' + ar(STAGE_N)
-      : (r && r.tries ? 'آخر محاولة ' + ar(r.last) + '/' + ar(STAGE_N) + ' · النجاح ' + ar(STAGE_PASS) : 'النجاح ' + ar(STAGE_PASS) + ' من ' + ar(STAGE_N));
-    return '<div class="xh-gate' + (passed ? ' done' : '') + '">' +
-      '<div class="xh-top"><b>' + (passed ? '✔ اختبار المرحلة — نجحت' : '🎯 اختبار المرحلة') + '</b>' +
-      '<span class="xh-meta">' + meta + '</span></div>' +
-      '<p class="xh-note">' + (passed
-        ? 'الشهادة مفتوحة: تقدر تطلب شهادة المرحلة من صفحة <a href="/request" style="color:#8fd9e6">اطلب شهادتك</a>.'
-        : ar(STAGE_N) + ' أسئلة على محتوى المرحلة دي بالذات. لازم تجيب ' + ar(STAGE_PASS) + ' صح عشان شهادة المرحلة تتفتح.') + '</p>' +
-      '<div class="xh-row"><button class="xh-btn' + (passed ? ' ghost' : '') + '" type="button" data-exam-open="' + fieldId + ':' + pi + '">' +
-      (passed ? 'اختبر تاني' : (r && r.tries ? 'جرّب تاني' : 'ابدأ الاختبار')) + '</button></div></div>';
-  }
-
-  function fieldHTML(fieldId) {
-    if (!hasField(fieldId)) return '';
-    ensureCSS();
-    var r = fieldResult(fieldId);
-    var passed = !!(r && r.best >= FIELD_PASS);
-    var meta = passed
-      ? 'أعلى نتيجة ' + ar(r.best) + '/' + ar(FIELD_N)
-      : (r && r.tries ? 'آخر محاولة ' + ar(r.last) + '/' + ar(FIELD_N) + ' · النجاح ' + ar(FIELD_PASS) : 'النجاح ' + ar(FIELD_PASS) + ' من ' + ar(FIELD_N));
-    return '<div class="xh-gate' + (passed ? ' done' : '') + '" style="margin-top:22px">' +
-      '<div class="xh-top"><b>' + (passed ? '✔ اختبار المجال — نجحت' : '🏁 اختبار المجال كامل') + '</b>' +
-      '<span class="xh-meta">' + meta + '</span></div>' +
-      '<p class="xh-note">' + (passed
-        ? 'شهادة المسار الكامل مفتوحة من صفحة <a href="/request" style="color:#8fd9e6">اطلب شهادتك</a>.'
-        : ar(FIELD_N) + ' سؤال على كل المجال — مراحل مختلفة عشان يتأكد إنك شايف الصورة كاملة، مش لغة واحدة. لازم ' + ar(FIELD_PASS) + ' صح.') + '</p>' +
-      '<div class="xh-row"><button class="xh-btn' + (passed ? ' ghost' : '') + '" type="button" data-exam-open="' + fieldId + ':f">' +
-      (passed ? 'اختبر تاني' : (r && r.tries ? 'جرّب تاني' : 'ابدأ اختبار المجال')) + '</button></div></div>';
-  }
-
-  /* ---------- المحرّك ---------- */
-  var S = null; // الجلسة الحالية
-
-  function open(fieldId, pi) {
-    var isField = pi === 'f' || pi === 'field';
-    var items = isField ? drawField(fieldId) : drawStage(fieldId, +pi);
-    if (!items.length) return null;
-    var n = isField ? FIELD_N : STAGE_N;
-    items = items.slice(0, n).map(function (it) {
-      var opts = it.o.map(function (t, i) { return { t: t, correct: i === 0 }; });
-      return { id: it.id, q: it.q, s: it.s, st: it.st, opts: shuffle(opts) };
-    });
-    S = {
-      fieldId: fieldId,
-      kind: isField ? 'field' : 'stage',
-      pi: isField ? null : +pi,
-      items: items,
-      total: items.length,
-      idx: 0,
-      answers: new Array(items.length).fill(null),
-      done: false
-    };
-    renderModal();
-    return S;
-  }
-
-  var listeners = [];
-  function onChange(fn) { if (typeof fn === 'function') listeners.push(fn); }
-
-  /* بوابات الاختبار اللي في الصفحة بتتعاد رسمها بعد أي محاولة */
-  function refreshSlots() {
-    var slots = document.querySelectorAll('[data-xslot]');
-    for (var i = 0; i < slots.length; i++) {
-      var parts = String(slots[i].getAttribute('data-xslot')).split(':');
-      try {
-        slots[i].innerHTML = parts[1] === 'f' ? fieldHTML(parts[0]) : stageHTML(parts[0], +parts[1]);
-      } catch (e) { /* بوابة واحدة باظت مش هتوقف الصفحة */ }
-    }
-  }
-
-  function fireChange() {
-    refreshSlots();
-    listeners.forEach(function (fn) { try { fn(); } catch (e) {} });
-  }
-
-  function stepLabel(it) {
-    if (it.s == null) return 'المجال كامل';
-    var info = phaseInfo(S.fieldId, it.st);
-    if (!info) return '';
-    return info.steps[it.s] || '';
-  }
-
-  function renderModal() {
-    ensureCSS();
-    var ov = document.getElementById('xhOverlay');
-    if (!ov) {
-      ov = document.createElement('div');
-      ov.className = 'xh-ov';
-      ov.id = 'xhOverlay';
-      ov.setAttribute('role', 'dialog');
-      ov.setAttribute('aria-modal', 'true');
-      document.body.appendChild(ov);
-      ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S) close(); });
-    }
-    var isField = S.kind === 'field';
-    var title = isField ? 'اختبار المجال — ' + fieldName(S.fieldId)
-      : 'اختبار المرحلة — ' + ((phaseInfo(S.fieldId, S.pi) || {}).title || '');
-    var sub = isField ? (ar(FIELD_N) + ' سؤال · النجاح ' + ar(FIELD_PASS))
-      : (ar(STAGE_N) + ' أسئلة · النجاح ' + ar(STAGE_PASS));
-
-    var html = '<div class="xh-modal">' +
-      '<div class="xh-mhead"><div><b>' + esc(title) + '</b><small>' + sub + '</small></div>' +
-      '<button class="xh-x" type="button" data-xh-close aria-label="إغلاق">✕</button></div>';
-
-    if (!S.done) {
-      var it = S.items[S.idx];
-      var pct = Math.round((S.idx) / S.total * 100);
-      html += '<div class="xh-body">' +
-        '<div class="xh-bar"><i style="width:' + pct + '%"></i></div>' +
-        (stepLabel(it) ? '<span class="xh-tag">' + esc(stepLabel(it)) + '</span>' : '') +
-        '<p class="xh-q">' + esc(it.q) + '</p>' +
-        it.opts.map(function (o, i) {
-          var on = S.answers[S.idx] === i;
-          return '<button class="xh-opt' + (on ? ' on' : '') + '" type="button" data-xh-opt="' + i + '">' +
-            '<span class="k">' + ar(i + 1) + '</span><span>' + esc(o.t) + '</span></button>';
-        }).join('') +
-        '</div>' +
-        '<div class="xh-foot">' +
-        '<span class="xh-count">' + ar(S.idx + 1) + ' / ' + ar(S.total) + '</span>' +
-        '<button class="xh-btn" type="button" data-xh-next ' + (S.answers[S.idx] == null ? 'disabled' : '') + '>' +
-        (S.idx + 1 === S.total ? 'خلّص واعرف النتيجة' : 'السؤال اللي بعده') + '</button></div>';
-    } else {
-      var score = S.answers.reduce(function (n, a, i) {
-        return n + (a != null && S.items[i].opts[a].correct ? 1 : 0);
-      }, 0);
-      var pass = isField ? FIELD_PASS : STAGE_PASS;
-      var ok = score >= pass;
-      html += '<div class="xh-body">' +
-        '<div class="xh-res">' +
-        '<div class="xh-score ' + (ok ? 'ok' : 'no') + '" dir="ltr">' + ar(score) + ' / ' + ar(S.total) + '</div>' +
-        '<p>' + (ok
-          ? 'نجحت. ' + (isField ? 'شهادة المسار الكامل اتفتحت.' : 'شهادة المرحلة دي اتفتحت.') + ' تقدر تطلبها من صفحة اطلب شهادتك.'
-          : 'محتاج ' + ar(pass) + ' صح عشان تنجح. شوف تحت إيه اللي غلط، واقرا الإجابة الصح، وجرّب تاني — المحاولات مفتوحة.') + '</p>' +
-        '</div>' +
-        (S.answers.some(function (a, i) { return a != null && !S.items[i].opts[a].correct; })
-          ? '<p class="xr-hint">الأسئلة اللي غلطت فيها اتسجّلت في «اختبرني في اللي غلطت فيه» — هترجعلك للمراجعة بعد ٣ أيام وبعد أسبوع.</p>'
-          : '') +
-        '<div class="xh-review">' + S.items.map(function (item, i) {
-          var a = S.answers[i];
-          var right = a != null && item.opts[a].correct;
-          var correctText = item.opts.filter(function (o) { return o.correct; })[0].t;
-          return '<div class="xh-rv ' + (right ? 'good' : 'bad') + '">' +
-            '<b>' + ar(i + 1) + '. ' + esc(item.q) + '</b>' +
-            (right ? '<span class="yes">✔ إجابتك صح</span>'
-              : '<span class="no">✕ إجابتك: ' + esc(a == null ? 'مفيش إجابة' : item.opts[a].t) + '</span>' +
-                '<span class="yes">✔ الصح: ' + esc(correctText) + '</span>') +
-            '</div>';
-        }).join('') + '</div>' +
-        '</div>' +
-        '<div class="xh-foot"><span class="xh-count">' + (ok ? 'نجحت' : 'لسه') + '</span>' +
-        '<div class="xh-row"><button class="xh-btn ghost" type="button" data-xh-retry>جرّب تاني</button>' +
-        '<button class="xh-btn" type="button" data-xh-close>تمام</button></div></div>';
-    }
-    html += '</div>';
-    ov.innerHTML = html;
-  }
-
-  function esc(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-
-  function close() {
-    var ov = document.getElementById('xhOverlay');
-    if (ov) ov.parentNode.removeChild(ov);
-    S = null;
-  }
-
-  function submitAnswers() {
-    var isField = S.kind === 'field';
-    var score = S.answers.reduce(function (n, a, i) {
-      return n + (a != null && S.items[i].opts[a].correct ? 1 : 0);
-    }, 0);
-    saveResult(S.fieldId, isField ? 'field' : 'stage', S.pi, score, S.total);
-    captureSession(S);
-    S.done = true;
-    renderModal();
-    fireChange();
-    return { score: score, total: S.total, passed: score >= (isField ? FIELD_PASS : STAGE_PASS) };
-  }
-
-  /* أي زر [data-exam-open="langs:2"] في الصفحة بيفتح الاختبار */
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-
-    var openBtn = t.closest('[data-exam-open]');
-    if (openBtn) {
-      var parts = String(openBtn.getAttribute('data-exam-open')).split(':');
-      e.preventDefault();
-      open(parts[0], parts[1] === 'f' ? 'f' : +parts[1]);
-      return;
-    }
-    if (!S) return;
-
-    if (t.closest('[data-xh-close]')) { close(); return; }
-
-    var opt = t.closest('[data-xh-opt]');
-    if (opt) {
-      S.answers[S.idx] = +opt.getAttribute('data-xh-opt');
-      renderModal();
-      return;
-    }
-    if (t.closest('[data-xh-next]')) {
-      if (S.answers[S.idx] == null) return;
-      if (S.idx + 1 < S.total) { S.idx++; renderModal(); }
-      else submitAnswers();
-      return;
-    }
-    if (t.closest('[data-xh-retry]')) {
-      var fid = S.fieldId, pi = S.kind === 'field' ? 'f' : S.pi;
-      close();
-      open(fid, pi);
-      return;
-    }
-  });
-
   /* امتحان مرحلة «ابني وكيلك الذكي على واتساب» — ديسمبر ٢٠٢٦ */
   if (!BANK['ai']) BANK['ai'] = { stages: {}, field: [] };
   if (!BANK['ai'].stages) BANK['ai'].stages = {};
