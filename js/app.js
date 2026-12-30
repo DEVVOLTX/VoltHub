@@ -3938,6 +3938,12 @@ body.sx-focus-on{overflow:hidden}
       </section>`).join('')}</div>`;
   }
 
+  /* تاب الأُطر والمكتبات: البيانات في data/frameworks.js والعرض في js/frameworks.js */
+  function renderFrameworks(root, f) {
+    if (window.VHFrameworks) { window.VHFrameworks.render(root, f); return; }
+    root.innerHTML = '<div class="vhf-empty">المكتبة لسه بتحمّل… حدّث الصفحة.</div>';
+  }
+
   function renderVscodeExtensions(root, f) {
     const data = f.vscodeExtensions || {};
     const groups = data.groups || [];
@@ -4141,7 +4147,7 @@ body.sx-focus-on{overflow:hidden}
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
-    tab = ['roadmap', 'extensions', 'videos', 'playlists', 'courses', 'books', 'library', 'summary', 'prompts', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes', 'vocab', 'words', 'sentences', 'grammar', 'listening', 'shadowing', 'annexes', 'podcasts', 'speaking', 'writing', 'formats', 'quiz'].indexOf(tab) !== -1 ? tab : 'roadmap';
+    tab = ['roadmap', 'extensions', 'frameworks', 'videos', 'playlists', 'courses', 'books', 'library', 'summary', 'prompts', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes', 'vocab', 'words', 'sentences', 'grammar', 'listening', 'shadowing', 'annexes', 'podcasts', 'speaking', 'writing', 'formats', 'quiz'].indexOf(tab) !== -1 ? tab : 'roadmap';
     /* لينكات قديمة: #/f/<id>/library بقت بتفتح تاب الكتب */
     if (tab === 'library') tab = 'books';
     const p = fieldProgress(f);
@@ -4169,6 +4175,7 @@ body.sx-focus-on{overflow:hidden}
     const _tabEntries = {
       roadmap: { id: 'roadmap', label: 'المسار', ico: tabIco('roadmap'), n: steps.length, show: steps.length > 0 },
       extensions: { id: 'extensions', label: 'إضافات VS Code', ico: '<span class="ico">&lt;/&gt;</span>', n: (f.vscodeExtensions && f.vscodeExtensions.groups || []).reduce((sum, group) => sum + group.items.length, 0), show: f.id === 'programming' && !!f.vscodeExtensions },
+      frameworks: { id: 'frameworks', label: 'الأُطر والمكتبات', ico: '<span class="ico">▤</span>', n: (window.VH_FRAMEWORKS ? window.VH_FRAMEWORKS.total : 0), show: f.id === 'programming' && !!window.VH_FRAMEWORKS },
       words: { id: 'words', label: 'كلمات', ico: tabIco('vocab'), n: _labN('words'), show: _labN('words') > 0 },
       vocab: { id: 'vocab', label: 'كلمات وجمل', ico: tabIco('vocab'), n: (_lang && _lang.vocab) ? _lang.vocab.sets.length + _lang.vocab.phrases.length : 0, show: !!(_lang && _lang.vocab) && !_lab },
       sentences: { id: 'sentences', label: 'جمل', ico: tabIco('sentences'), n: _labN('sentences') || ((_lang && _lang.sentences) ? _sum(_lang.sentences.sections) : 0), show: _labN('sentences') > 0 || !!(_lang && _lang.sentences) },
@@ -4198,7 +4205,7 @@ body.sx-focus-on{overflow:hidden}
     /* ترتيب تابات اللغة زي ما عمرو طلبه بالحرف: المسار · كلمات وجمل · جرامر · استماع · شادوينج · بودكاست · محادثة · كتابة · صيغ · ملاحظات · كورسات · كتب · فرص، وبعدها أي تاب تاني فيه محتوى */
     const _tabOrder = (_lang || _lab)
       ? ['roadmap', 'words', 'vocab', 'sentences', 'grammar', 'listening', 'shadowing', 'annexes', 'podcasts', 'speaking', 'writing', 'formats', 'quiz', 'notes', 'courses', 'books', 'opportunities', 'videos', 'playlists', 'creators', 'summary', 'prompts', 'tools', 'templates', 'files', 'extensions', 'news']
-      : ['roadmap', 'extensions', 'videos', 'playlists', 'courses', 'books', 'summary', 'prompts', 'tools', 'templates', 'files', 'notes', 'creators', 'news', 'opportunities'];
+      : ['roadmap', 'extensions', 'frameworks', 'videos', 'playlists', 'courses', 'books', 'summary', 'prompts', 'tools', 'templates', 'files', 'notes', 'creators', 'news', 'opportunities'];
     const tabList = _tabOrder.map(function (id) { return _tabEntries[id]; }).filter(function (t) { return t && t.show; });
     const visibleTabs = tabList.filter(t => t.show);
     if (visibleTabs.length && !visibleTabs.some(t => t.id === tab)) tab = visibleTabs[0].id;
@@ -4463,6 +4470,7 @@ body.sx-focus-on{overflow:hidden}
       renderRoadmap(body, f, stepId);
       if (f.id === 'langs') mountToday(f);
     } else if (tab === 'extensions') renderVscodeExtensions(body, f);
+    else if (tab === 'frameworks') renderFrameworks(body, f);
     else if (tab === 'videos') renderVideos(body, f);
     else if (tab === 'playlists') { if (window.VHPlaylists) window.VHPlaylists.render(body, f); }
     else if (tab === 'courses') renderCourses(body, f);
@@ -8450,7 +8458,7 @@ body.sx-focus-on{overflow:hidden}
   const FAB_PAD = 8;      /* مسافة أمان من حواف الشاشة */
   const FAB_LONG = 550;   /* مدة الضغطة المطوّلة */
   const FAB_SLOP = 6;     /* أقل حركة بتتحسب سحب مش ضغطة */
-  const FAB_TABS = ['roadmap', 'extensions', 'videos', 'playlists', 'courses', 'books', 'library', 'summary',
+  const FAB_TABS = ['roadmap', 'extensions', 'frameworks', 'videos', 'playlists', 'courses', 'books', 'library', 'summary',
     'prompts', 'news', 'opportunities', 'creators', 'tools', 'templates', 'files', 'notes'];
 
   let fabEl = null, fabBub = null, fabDrag = null, fabLP = 0, fabGuard = 0, fabBubOpen = false;
@@ -10447,7 +10455,7 @@ body.sx-focus-on{overflow:hidden}
       const f = fieldById(parts[1]);
       if (f) {
         const st = allSteps(f);
-        const tabs = { roadmap: 'المسار', videos: 'فيديوهات', playlists: 'بلايليست', courses: 'كورسات', books: 'كتب', library: 'كتب', summary: 'الملخصات', prompts: 'برومبتات', creators: 'صنّاع المحتوى', tools: 'أدوات', templates: 'قوالب', files: 'ملفات', notes: 'ملاحظات', news: 'أخبار وثغرات' };
+        const tabs = { roadmap: 'المسار', videos: 'فيديوهات', playlists: 'بلايليست', courses: 'كورسات', books: 'كتب', library: 'كتب', summary: 'الملخصات', prompts: 'برومبتات', creators: 'صنّاع المحتوى', tools: 'أدوات', templates: 'قوالب', files: 'ملفات', notes: 'ملاحظات', news: 'أخبار وثغرات', frameworks: 'الأُطر والمكتبات' };
         const tabName = tabs[parts[2]] || 'المسار';
         crumbField = f;
         crumbTab = parts[2] ? tabName : '';
