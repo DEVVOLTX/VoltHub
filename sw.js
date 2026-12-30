@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-30.16';
+const VERSION = '2026-12-30.17';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -145,6 +145,7 @@ const SHELL = [
   './css/tools-merge.css',
   './css/uv-card.css',
   './css/frameworks.css',
+  './css/news.css',
   './data/frameworks.js',
   './js/frameworks.js',
   './css/exam.css',

@@ -7537,204 +7537,349 @@ body.sx-focus-on{overflow:hidden}
       + '</section>';
   }
 
-  /* ---------- تاب أخبار وثغرات (مجال الأمن السيبراني) ---------- */
-  /* القسم بيقرا assets/cyber-news.json أول ما يتفتح — مش من data.js.
-     الملف دلوقتي أرشيف كامل: كل ثغرة/خبر بتاريخه، ومفيش عنصر بيتمسح.
-     الواجهة بتفلتر بالسنين (من years في الملف) وبتحمّل الأقدم شوية بشوية. */
+  /* ---------- تاب أخبار وثغرات — «أرشيف» ---------- */
+  /* بيقرا assets/cyber-news.json زي الأول (نفس الشكل، مفيش تغيير في الملف).
+     الشكل: جدول كثيف بالشهور + بانل تفاصيل جنبه (على الموبايل bottom sheet).
+     القصة المتكررة (نفس المنتج + نفس اليوم + نفس النوع) = صف واحد، وأرقام الـ CVE كلها في البانل.
+     الوصف الإنجليزي مش جوه الصفحة — سطر عربي واحد، والتفاصيل الكاملة في لينك المصدر. */
   const NEWS_URL = '/assets/cyber-news.json';
-  const NEWS_CACHE = 'vh-news-v2';
-  const NEWS_PAGE = 24;
-  const NEWS_FIRST = 10;
-  const NEWS_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-  const newsDate = (iso) => {
+  const NEWS_CACHE = 'vh-news-v3';
+  const NEWS_FIRST = 50;
+  const NEWS_PAGE = 50;
+  const NW_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const NW_CWE = {
+    'CWE-77': 'تنفيذ أوامر', 'CWE-78': 'تنفيذ أوامر عن بُعد', 'CWE-88': 'تنفيذ أوامر',
+    'CWE-94': 'تنفيذ كود', 'CWE-95': 'تنفيذ كود', 'CWE-502': 'كود غير موثوق',
+    'CWE-89': 'حقن SQL', 'CWE-79': 'حقن XSS', 'CWE-611': 'XXE', 'CWE-918': 'SSRF',
+    'CWE-22': 'تلاعب في مسارات الملفات', 'CWE-23': 'تلاعب في مسارات الملفات', 'CWE-73': 'تلاعب في مسارات الملفات',
+    'CWE-285': 'تخطّي صلاحيات', 'CWE-862': 'غياب تحقق صلاحيات', 'CWE-863': 'تخطّي صلاحيات',
+    'CWE-288': 'تخطّي تسجيل الدخول', 'CWE-287': 'تخطّي تحقق الهوية', 'CWE-306': 'دخول من غير باسورد',
+    'CWE-259': 'باسورد ثابت في الكود', 'CWE-798': 'باسورد ثابت في الكود', 'CWE-321': 'مفتاح تشفير ثابت',
+    'CWE-200': 'تسريب بيانات', 'CWE-209': 'تسريب معلومات', 'CWE-532': 'تسريب في السجلات',
+    'CWE-640': 'استعادة باسورد ضعيفة', 'CWE-352': 'CSRF', 'CWE-434': 'رفع ملفات خطيرة',
+    'CWE-119': 'تجاوز حدود الذاكرة', 'CWE-787': 'تجاوز حدود الذاكرة', 'CWE-416': 'استخدام بعد التحرير',
+    'CWE-476': 'انهيار بسبب قيمة فاضية', 'CWE-125': 'قراءة خارج حدود الذاكرة'
+  };
+  const nwDate = (iso) => {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
     if (!m) return String(iso || '');
-    const d = parseInt(m[3], 10), mo = NEWS_MONTHS[parseInt(m[2], 10) - 1];
-    return mo ? (d + ' ' + mo + ' ' + m[1]) : String(iso);
+    const mo = NW_MONTHS[parseInt(m[2], 10) - 1];
+    return mo ? (parseInt(m[3], 10) + ' ' + mo + ' ' + m[1]) : String(iso);
   };
-  const newsMonth = (iso) => {
+  const nwShort = (iso) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    const mo = NW_MONTHS[parseInt(m[2], 10) - 1];
+    return mo ? (parseInt(m[3], 10) + ' ' + mo) : String(iso);
+  };
+  const nwMonth = (iso) => {
     const m = /^(\d{4})-(\d{2})/.exec(String(iso || ''));
     if (!m) return '';
-    const mo = NEWS_MONTHS[parseInt(m[2], 10) - 1];
+    const mo = NW_MONTHS[parseInt(m[2], 10) - 1];
     return mo ? (mo + ' ' + m[1]) : '';
   };
-  const newsYearOf = (iso) => {
-    const m = /^(\d{4})/.exec(String(iso || ''));
-    return m ? m[1] : '';
-  };
-  /* أي كلمة إنجليزي بين علامتين ` باك تيك بتطلع معزولة LTR جوه النص العربي */
-  function newsFmt(v) {
+  const nwYearOf = (iso) => (/^(\d{4})/.exec(String(iso || '')) || [])[1] || '';
+  function nwFmt(v) {
     return String(v == null ? '' : v).split('`').map(function (part, i) {
-      return i % 2
-        ? '<span dir="ltr" style="unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;opacity:.95">' + esc(part) + '</span>'
-        : esc(part);
+      return i % 2 ? '<span dir="ltr" class="nw-mono">' + esc(part) + '</span>' : esc(part);
     }).join('');
   }
-  const NEWS_SEV = { 'عالي': '#ff4d6d', 'متوسط': '#ffd166', 'منخفض': '#7bd88f' };
-  function newsCard(it) {
-    const sev = String(it.severity || '').trim();
-    const color = NEWS_SEV[sev] || 'rgba(128,128,128,.75)';
-    const badge = sev
-      ? '<span dir="rtl" style="background:' + color + ';color:#0b0e14;font-weight:700;font-size:.72rem;padding:3px 9px;border-radius:999px;white-space:nowrap">' + esc(sev)
-        + (it.score ? ' <span dir="ltr" style="unicode-bidi:isolate;opacity:.85">' + esc(String(it.score)) + '</span>' : '') + '</span>'
-      : '';
-    const line = (label, val) => val
-      ? '<p style="margin:0 0 5px;font-size:.86rem;line-height:1.85;opacity:.92"><b style="opacity:.72;font-weight:600">' + label + ':</b> ' + newsFmt(val) + '</p>'
-      : '';
-    return ''
-      + '<article dir="rtl" style="border:1px solid rgba(128,128,128,.22);border-radius:14px;padding:14px 16px;background:rgba(128,128,128,.05);min-width:0;overflow-wrap:anywhere">'
-      +   '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
-      +     '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + badge
-      +       (it.date ? '<span style="font-size:.72rem;opacity:.65">' + esc(newsDate(it.date)) + '</span>' : '')
-      +       (it.cve ? '<span dir="ltr" style="unicode-bidi:isolate;font-size:.72rem;opacity:.85;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">' + esc(it.cve) + '</span>' : '')
-      +     '</div>'
-      +     (it.product ? '<span style="font-size:.72rem;opacity:.62;text-align:end">' + esc(it.product) + '</span>' : '')
-      +   '</div>'
-      +   '<h3 style="margin:9px 0 7px;font-size:1rem;line-height:1.65">' + newsFmt(it.title) + '</h3>'
-      +   line('إيه المشكلة', it.problem)
-      +   line('مين متأثر', it.affected)
-      +   line('تعمل إيه', it.action)
-      +   (it.source_url ? '<a class="res" style="margin-top:8px;display:inline-block" href="' + esc(it.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.source_name || 'المصدر الرسمي') + ' ←</a>' : '')
-      + '</article>';
+  const nwCwes = (it) => (String(it.problem || '') + ' ' + String(it.title || '') + ' ' + String(it.affected || '')).match(/CWE-\d+/g) || [];
+  function nwProd(it) {
+    const p = String(it.product || '').trim();
+    if (p) return p;
+    const m = /\b(?:in|for)\s+([A-Z][\w.@'\/-]*(?:\s+[A-Z][\w.@'\/-]*){0,3})\s+(?:up to|before|versions?|through|at|prior)\b/.exec(String(it.problem || ''));
+    if (m && m[1] && m[1].length < 60) return m[1];
+    return it.cve ? String(it.cve) : 'ثغرة NVD';
   }
+  function nwType(it) {
+    if (it.kind === 'news') return 'خبر';
+    const list = nwCwes(it);
+    for (let i = 0; i < list.length; i++) if (NW_CWE[list[i]]) return NW_CWE[list[i]];
+    return 'ثغرة';
+  }
+  function nwLine(it) {
+    const given = it.line || it.summary || it.one_liner;
+    if (given) return String(given);
+    const t = nwType(it);
+    if (t !== 'ثغرة' && t !== 'خبر') return t;
+    const ar = String(it.problem || '').split('الوصف الرسمي')[0]
+      .replace(/`[^`]*`/g, ' ')
+      .replace(/NVD سجلتها بدرجة [\d.]+ من 10 \((?:CRITICAL|HIGH|MEDIUM|LOW)\)\.?/g, ' ')
+      .replace(/(?:نوع المشكلة|النسخ المتأثرة|المنتجات المتأثرة)\s*:?/g, ' ')
+      .replace(/[.،,]+\s*$/, '')
+      .replace(/\s+/g, ' ')
+      .replace(/^[\s،,]+|[\s،,]+$/g, '')
+      .replace(/\s+و$/, '')
+      .trim();
+    if (((ar.match(/[\u0621-\u064A]/g) || []).length) >= 3) return ar;
+    return 'ثغرة في ' + nwProd(it);
+  }
+  function nwWhy(it) {
+    const out = [];
+    const sc = Number(it.score) || 0;
+    const kev = it.kev === true || /KEV|مستغلة فعلًا/.test(String(it.title || '') + String(it.problem || ''));
+    if (kev) out.push('مستغلة فعلًا في الهجوم');
+    if (sc >= 9.8) out.push('أقصى درجة خطورة');
+    else if (sc >= 9) out.push('خطورة عالية جدًا');
+    else if (sc >= 7) out.push('خطورة عالية');
+    if (!out.length) {
+      const t = nwType(it);
+      if (t) out.push(t);
+    }
+    return out.join(' · ');
+  }
+  const nwSevCls = (sev) => sev === 'متوسط' ? 'mid' : (sev === 'منخفض' ? 'low' : 'high');
+  const nwKey = (it) => String(nwProd(it) || '').toLowerCase().replace(/\s+/g, ' ').trim()
+    + '|' + String(it.date || '') + '|' + nwType(it);
+  const nwIsKev = (it) => it.kev === true || /KEV|مستغلة فعلًا/.test(String(it.title || '') + String(it.problem || ''));
+  const nwSrcName = (it) => String(it.source_name || 'المصدر').split('—')[0].trim();
 
   function renderNews(root, f) {
-    const N = D.cyberNews || {};
     root.innerHTML = ''
-      + '<section class="courses-block">'
-      +   '<div class="sec-head"><h2>آخر الثغرات والأخبار</h2><p id="newsState">بيتم التحميل…</p><div class="rule"></div></div>'
-      +   '<div id="newsYears" class="news-years" style="display:none"></div>'
-      +   '<div id="newsGrid" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))"></div>'
-      +   '<div id="newsMore" class="news-more"></div>'
+      + '<section class="courses-block nw-shell">'
+      +   '<div class="sec-head"><h2>أرشيف الثغرات والأخبار</h2><p id="nwState">بيتم التحميل…</p><div class="rule"></div></div>'
+      +   '<div class="nw-arch">'
+      +     '<section class="nw-panel">'
+      +       '<div id="nwBar" class="nw-bar"></div>'
+      +       '<div id="nwTable" class="nw-table"></div>'
+      +       '<div id="nwMore" class="nw-more"></div>'
+      +     '</section>'
+      +     '<div class="nw-side">'
+      +       '<aside class="nw-panel nw-det" id="nwDet"></aside>'
+      +       '<aside class="nw-panel nw-srcs" id="nwSources"></aside>'
+      +     '</div>'
+      +   '</div>'
       + '</section>'
-      + '<section class="books-block" id="newsSources"></section>';
+      + '<div class="nw-scrim" id="nwScrim"></div>';
 
-    const grid = document.getElementById('newsGrid');
-    const state = document.getElementById('newsState');
-    const yearsBox = document.getElementById('newsYears');
-    const moreBox = document.getElementById('newsMore');
-    const srcBox = document.getElementById('newsSources');
-    if (!grid || !state) return;
+    const barEl = document.getElementById('nwBar');
+    const tableEl = document.getElementById('nwTable');
+    const moreEl = document.getElementById('nwMore');
+    const stateEl = document.getElementById('nwState');
+    const detEl = document.getElementById('nwDet');
+    const srcEl = document.getElementById('nwSources');
+    const scrimEl = document.getElementById('nwScrim');
+    if (!tableEl || !detEl) return;
 
-    const drawSources = (sources) => {
-      if (!srcBox || !sources || !sources.length) return;
-      srcBox.innerHTML = `
-        <div class="sec-head"><h2>مصادر تتابع منها</h2><p>${sources.length} مصدر رسمي · بتتفتح من الموقع الرسمي</p><div class="rule"></div></div>
-        <div class="book-list">
-          ${sources.map(s => `
-            <article class="book">
-              <div class="book-head"><h3>${esc(s.name)}</h3></div>
-              <p>${esc(s.note || '')}</p>
-              <a class="res" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">افتح المصدر</a>
-            </article>`).join('')}
-        </div>`;
+    let ALL = [], GROUPS = [], YEARS = [], SEL = '';
+    let shown = NEWS_FIRST;
+    const F = { q: '', sev: 'all', kev: false, year: '' };
+    const hash = location.hash || '';
+    const qIndex = hash.indexOf('?');
+    const params = new URLSearchParams(qIndex >= 0 ? hash.slice(qIndex + 1) : '');
+    if (params.get('q')) F.q = params.get('q');
+    const yearFromHash = (/^#\/f\/[^/]+\/news\/(\d{4})\b/.exec(hash) || [])[1] || '';
+    if (yearFromHash) F.year = yearFromHash;
+    const wantOpen = params.get('open') || '';
+    let sheetOpen = params.get('sheet') === '1';
+
+    const openSheet = (on) => {
+      sheetOpen = on;
+      detEl.classList.toggle('expanded', on);
+      if (scrimEl) scrimEl.classList.toggle('on', on);
     };
+    if (scrimEl) scrimEl.addEventListener('click', () => openSheet(false));
 
-    const empty = () => {
-      state.textContent = 'التحديث القادم قريب';
-      if (yearsBox) yearsBox.style.display = 'none';
-      if (moreBox) moreBox.innerHTML = '';
-      grid.innerHTML = '<div dir="rtl" style="grid-column:1/-1;border:1px dashed rgba(128,128,128,.35);border-radius:14px;padding:24px 18px;text-align:center">'
-        + '<div style="font-size:.88rem;opacity:.8;line-height:1.9">القسم بيقرا ملف الأخبار أول ما يتفتح — أول ما ينزل تحديث جديد هيظهر هنا لوحده.</div>'
-        + '</div>';
-    };
+    const chip = (key, label, count, on) => ''
+      + '<button type="button" class="nw-chip' + (on ? ' on' : '') + '" data-f="' + key + '">'
+      + esc(label) + (count != null ? '<b>' + count + '</b>' : '') + '</button>';
 
-    /* كل الحالة بتاعة العرض في مكان واحد */
-    let items = [], years = [], cur = '', shown = NEWS_FIRST;
-    /* لينك مباشر لسنة: #/f/cyber/news/2020 */
-    const wantYear = (/^#\/f\/[^/]+\/news\/(\d{4})\b/.exec(location.hash || '') || [])[1] || '';
-
-    const yearsOf = (list, declared) => {
-      if (Array.isArray(declared) && declared.length) {
-        return declared
-          .map(y => ({ year: String(y.year), count: Number(y.count) || 0 }))
-          .filter(y => /^\d{4}$/.test(y.year))
-          .sort((a, b) => b.year.localeCompare(a.year));
-      }
-      const m = new Map();
-      list.forEach(it => {
-        const y = newsYearOf(it.date);
-        if (y) m.set(y, (m.get(y) || 0) + 1);
-      });
-      return Array.from(m.entries()).sort((a, b) => b[0].localeCompare(a[0])).map(e => ({ year: e[0], count: e[1] }));
-    };
-
-    const inYear = (it, y) => !y || y === 'all' || newsYearOf(it.date) === y;
-
-    const paintYears = () => {
-      if (!yearsBox) return;
-      if (years.length < 2) { yearsBox.style.display = 'none'; return; }
-      yearsBox.style.display = '';
-      const chip = (y, label, count, on) => ''
-        + '<button type="button" class="chip news-year' + (on ? ' on' : '') + '" data-year="' + y + '">'
-        + label + '<b>' + count + '</b></button>';
-      yearsBox.innerHTML = years.map(y => chip(y.year, '<span dir="ltr" style="unicode-bidi:isolate">' + y.year + '</span>', y.count, cur === y.year)).join('')
-        + chip('all', 'كل السنين', items.length, cur === 'all');
-      Array.prototype.forEach.call(yearsBox.querySelectorAll('.news-year'), (btn) => {
+    const paintBar = () => {
+      const sevCount = { 'عالي': 0, 'متوسط': 0, 'منخفض': 0 };
+      GROUPS.forEach(g => { if (sevCount[g.main.severity] != null) sevCount[g.main.severity]++; });
+      let years = '<option value="">كل السنين</option>';
+      YEARS.forEach(y => { years += '<option value="' + y.year + '"' + (F.year === y.year ? ' selected' : '') + '>' + y.year + ' (' + y.count + ')</option>'; });
+      barEl.innerHTML = ''
+        + '<label class="nw-search"><span>⌕</span><input id="nwQ" type="search" placeholder="دوّر: منتج، رقم CVE، نوع المشكلة…" value="' + esc(F.q) + '"></label>'
+        + '<div class="nw-seg">'
+        +   chip('all', 'الكل', GROUPS.length, F.sev === 'all')
+        +   chip('عالي', 'عالي', sevCount['عالي'], F.sev === 'عالي')
+        +   chip('متوسط', 'متوسط', sevCount['متوسط'], F.sev === 'متوسط')
+        +   (sevCount['منخفض'] ? chip('منخفض', 'منخفض', sevCount['منخفض'], F.sev === 'منخفض') : '')
+        + '</div>'
+        + chip('kev', 'KEV فقط', null, F.kev)
+        + '<select id="nwYear" class="nw-year" aria-label="فلتر السنة">' + years + '</select>';
+      const q = document.getElementById('nwQ');
+      if (q) q.addEventListener('input', () => { F.q = q.value.trim(); shown = NEWS_FIRST; paintTable(); });
+      Array.prototype.forEach.call(barEl.querySelectorAll('.nw-chip[data-f]'), (btn) => {
         btn.addEventListener('click', () => {
-          const y = btn.getAttribute('data-year');
-          if (y === cur) return;
-          cur = y;
+          const k = btn.getAttribute('data-f');
+          if (k === 'kev') F.kev = !F.kev; else F.sev = k;
           shown = NEWS_FIRST;
-          paintYears();
-          paintGrid();
+          paintBar();
+          paintTable();
         });
       });
+      const sel = document.getElementById('nwYear');
+      if (sel) sel.addEventListener('change', () => { F.year = sel.value; shown = NEWS_FIRST; paintTable(); });
     };
 
-    const paintGrid = () => {
-      const list = items.filter(it => inYear(it, cur));
-      if (!list.length) { empty(); return; }
-      const page = list.slice(0, shown);
-      const monthCount = new Map();
-      list.forEach(it => {
-        const k = newsMonth(it.date);
-        if (k) monthCount.set(k, (monthCount.get(k) || 0) + 1);
-      });
-      let out = '', last = '';
-      page.forEach(it => {
-        const k = newsMonth(it.date);
-        if (k && k !== last) {
-          last = k;
-          out += '<div class="news-month"><b>' + esc(k) + '</b><i></i><span>' + (monthCount.get(k) || 0) + '</span></div>';
-        }
-        out += newsCard(it);
-      });
-      grid.innerHTML = out;
-      if (moreBox) {
-        if (shown < list.length) {
-          moreBox.innerHTML = '<button type="button" class="btn ghost" id="newsMoreBtn">اعرض الباقي ('
-            + (list.length - shown) + ') · ' + shown + ' من ' + list.length + '</button>';
-          const b = document.getElementById('newsMoreBtn');
-          if (b) b.addEventListener('click', () => { shown += NEWS_PAGE; paintGrid(); });
-        } else {
-          moreBox.innerHTML = list.length > NEWS_PAGE
-            ? '<span style="font-size:12.5px;opacity:.6">وصلت لآخر ' + list.length + ' · مفيش أقدم من كده</span>'
-            : '';
-        }
+    const matches = (it) => {
+      if (F.sev !== 'all' && it.severity !== F.sev) return false;
+      if (F.kev && !nwIsKev(it)) return false;
+      if (F.year && nwYearOf(it.date) !== F.year) return false;
+      if (F.q) {
+        const q = F.q.toLowerCase();
+        const hay = (String(it.product || '') + ' ' + String(it.cve || '') + ' ' + String(it.title || '') + ' '
+          + String(it.problem || '') + ' ' + String(it.affected || '') + ' ' + (it.cves || []).join(' ')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
       }
+      return true;
+    };
+
+    const detail = (g) => {
+      if (!g) { detEl.innerHTML = ''; return; }
+      const it = g.main;
+      const ids = g.items.map(x => x.cve).filter(Boolean);
+      const cwe = nwCwes(it).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4);
+      detEl.innerHTML = ''
+        + '<div class="nw-det-head">'
+        +   '<div class="nw-k">الثغرة المختارة</div>'
+        +   '<div class="nw-det-meta">'
+        +     '<span class="nw-sev ' + nwSevCls(it.severity) + '">' + esc(it.severity || 'ثغرة') + ' · ' + (Number(it.score) || '—') + '</span>'
+        +     (nwIsKev(it) ? '<span class="nw-tag kev">مستغلة فعلًا</span>' : '')
+        +     '<span class="nw-date">' + esc(nwDate(it.date)) + '</span>'
+        +   '</div>'
+        +   '<h3>' + esc(nwProd(it)) + '</h3>'
+        +   '<p class="nw-det-line">' + esc(nwLine(it)) + '</p>'
+        + '</div>'
+        + '<div class="nw-det-body">'
+        +   (ids.length > 1 ? '<div class="nw-cves">'
+        +       ids.map((id, i) => '<div class="nw-cve-row"><span class="nw-mono" dir="ltr">' + esc(id) + '</span><em>' + (i === 0 ? 'الأحدث' : 'نفس القصة') + '</em></div>').join('')
+        +       '<div class="nw-cves-note">' + ids.length + ' ثغرة لنفس المنتج ونفس اليوم — بيتعرضوا كسطر واحد.</div>'
+        +     '</div>' : '')
+        +   (nwWhy(it) ? '<div class="nw-f"><b>ليه يهمك</b>' + esc(nwWhy(it)) + '</div>' : '')
+        +   (it.affected ? '<div class="nw-f"><b>مين متأثر</b>' + nwFmt(it.affected) + '</div>' : '')
+        +   (it.action ? '<div class="nw-f"><b>تعمل إيه</b>' + nwFmt(it.action) + '</div>' : '')
+        +   (cwe.length ? '<div class="nw-tags">' + cwe.map(c => '<span class="nw-tag nw-mono" dir="ltr">' + esc(c) + '</span>').join('') + '</div>' : '')
+        + '</div>'
+        + '<div class="nw-det-foot">'
+        +   (it.source_url ? '<a class="nw-btn" href="' + esc(it.source_url) + '" target="_blank" rel="noopener noreferrer">افتح ' + esc(nwSrcName(it)) + ' ←</a>' : '')
+        +   '<span class="nw-hint">الوصف الإنجليزي الكامل مش جوه الكارت — في صفحة المصدر.</span>'
+        + '</div>';
+      const head = detEl.querySelector('.nw-det-head');
+      if (head) head.addEventListener('click', () => { if (window.matchMedia('(max-width:980px)').matches) openSheet(!sheetOpen); });
+    };
+
+    const paintTable = () => {
+      const filtered = GROUPS.filter(g => g.items.some(matches));
+      if (!filtered.length) {
+        tableEl.innerHTML = '<div class="nw-empty"><b>مفيش نتيجة للفلتر ده</b>'
+          + '<span>جرّب اسم المنتج بالإنجليزي، أو رقم CVE، أو شيل الفلاتر.</span>'
+          + '<button type="button" class="nw-chip" id="nwReset">امسح الفلاتر</button></div>';
+        moreEl.innerHTML = '';
+        detail(null);
+        const rs = document.getElementById('nwReset');
+        if (rs) rs.addEventListener('click', () => {
+          F.q = ''; F.sev = 'all'; F.kev = false; F.year = ''; shown = NEWS_FIRST;
+          paintBar(); paintTable();
+        });
+        return;
+      }
+      if (!filtered.some(g => g.key === SEL)) SEL = filtered[0].key;
+      const page = filtered.slice(0, shown);
+      let out = '<div class="nw-th"><span>الخطورة</span><span>الثغرة</span><span>الوسوم</span><span>التاريخ</span><span>المعرّف</span></div>';
+      let lastMonth = '';
+      page.forEach(g => {
+        const it = g.main;
+        const m = nwMonth(it.date);
+        if (m && m !== lastMonth) {
+          lastMonth = m;
+          const n = filtered.filter(x => nwMonth(x.main.date) === m).length;
+          out += '<div class="nw-month"><b>' + esc(m) + '</b><i></i><span>' + n + '</span></div>';
+        }
+        const dup = g.items.length;
+        out += '<div class="nw-tr ' + nwSevCls(it.severity) + (g.key === SEL ? ' sel' : '') + '" data-key="' + esc(g.key) + '">'
+          + '<span class="nw-c1"><i></i><b>' + (Number(it.score) || '—') + '</b></span>'
+          + '<span class="nw-c2"><span class="nw-prod">' + esc(nwProd(it)) + '</span><small>' + esc(nwLine(it)) + '</small></span>'
+          + '<span class="nw-c3">'
+          +   (nwIsKev(it) ? '<span class="nw-tag kev">KEV</span>' : '')
+          +   (nwType(it) !== 'ثغرة' && nwType(it) !== 'خبر' && nwLine(it) !== nwType(it) ? '<span class="nw-tag">' + esc(nwType(it)) + '</span>' : '')
+          +   (dup > 1 ? '<span class="nw-dup">+' + (dup - 1) + '</span>' : '')
+          + '</span>'
+          + '<span class="nw-c4">' + esc(nwShort(it.date)) + '</span>'
+          + '<span class="nw-c5 nw-mono" dir="ltr">' + esc(String(it.cve || '').replace(/^CVE-/, '')) + '</span>'
+          + '</div>';
+      });
+      tableEl.innerHTML = out;
+      Array.prototype.forEach.call(tableEl.querySelectorAll('.nw-tr'), (row) => {
+        row.addEventListener('click', () => {
+          SEL = row.getAttribute('data-key');
+          Array.prototype.forEach.call(tableEl.querySelectorAll('.nw-tr'), r => r.classList.remove('sel'));
+          row.classList.add('sel');
+          const g = GROUPS.filter(x => x.key === SEL)[0];
+          detail(g);
+          if (window.matchMedia('(max-width:980px)').matches) openSheet(true);
+        });
+      });
+      moreEl.innerHTML = shown < filtered.length
+        ? '<button type="button" class="nw-more-btn" id="nwMoreBtn">اعرض ' + Math.min(NEWS_PAGE, filtered.length - shown) + ' كمان · ' + shown + ' من ' + filtered.length + '</button>'
+        : '<span class="nw-end">وصلت لآخر ' + filtered.length + ' · مفيش أقدم من كده</span>';
+      const mb = document.getElementById('nwMoreBtn');
+      if (mb) mb.addEventListener('click', () => { shown += NEWS_PAGE; paintTable(); });
+      detail(GROUPS.filter(x => x.key === SEL)[0]);
+    };
+
+    const paintSources = (sources) => {
+      const list = (sources && sources.length) ? sources : [
+        { name: 'CISA KEV', note: 'الثغرات المستغلة فعلًا', url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog' },
+        { name: 'NVD', note: 'درجات CVSS والوصف الرسمي', url: 'https://nvd.nist.gov/' },
+        { name: 'MSRC', note: 'تحديثات مايكروسوفت', url: 'https://msrc.microsoft.com/update-guide' },
+        { name: 'The Hacker News', note: 'أخبار الهجمات', url: 'https://thehackernews.com/' },
+        { name: 'GitHub Advisory', note: 'حزم ومكتبات', url: 'https://github.com/advisories' }
+      ];
+      srcEl.innerHTML = '<div class="nw-srcs-head">مصادر بتتابع منها</div>'
+        + list.map(s => '<a class="nw-src-row" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">'
+          + '<span>' + esc(s.name) + '</span><small>' + esc(s.note || '') + '</small><em>↗</em></a>').join('');
     };
 
     const paint = (j, fromCache) => {
-      items = ((j && j.items) || []).filter(it => it && it.title && it.date);
-      items.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-      if (!items.length) { empty(); return; }
-      years = yearsOf(items, j.years);
-      const newest = years[0] ? years[0].year : '';
-      const oldest = years.length ? years[years.length - 1].year : '';
-      cur = wantYear && years.some(y => y.year === wantYear) ? wantYear : (years.length ? newest : 'all');
-      shown = NEWS_FIRST;
-      paintYears();
-      paintGrid();
-      const stamp = j.updated ? newsDate(j.updated) : '';
-      state.textContent = (stamp ? 'آخر تحديث ' + stamp + ' · ' : '')
-        + items.length + ' ثغرة وخبر محفوظين'
-        + (oldest && newest && oldest !== newest ? ' من ' + oldest + ' لـ ' + newest : '')
+      const raw = ((j && j.items) || []).filter(it => it && (it.title || it.product) && it.date);
+      if (!raw.length) {
+        stateEl.textContent = 'التحديث القادم قريب';
+        tableEl.innerHTML = '<div class="nw-empty"><b>القسم بيقرا ملف الأخبار أول ما يتفتح</b>'
+          + '<span>أول ما ينزل تحديث جديد هيظهر هنا لوحده.</span></div>';
+        return;
+      }
+      raw.sort((a, b) => String(b.date).localeCompare(String(a.date)) || (Number(b.score) || 0) - (Number(a.score) || 0));
+      ALL = raw;
+      const map = new Map();
+      raw.forEach(it => {
+        const k = nwKey(it);
+        if (!map.has(k)) map.set(k, { key: k, main: it, items: [it] });
+        else {
+          const g = map.get(k);
+          g.items.push(it);
+          if ((Number(it.score) || 0) > (Number(g.main.score) || 0)) g.main = it;
+        }
+      });
+      GROUPS = Array.from(map.values());
+      const yearMap = new Map();
+      GROUPS.forEach(g => { const y = nwYearOf(g.main.date); if (y) yearMap.set(y, (yearMap.get(y) || 0) + 1); });
+      YEARS = Array.from(yearMap.entries()).map(e => ({ year: e[0], count: e[1] }))
+        .filter(y => /^\d{4}$/.test(y.year))
+        .sort((a, b) => b.year.localeCompare(a.year));
+      if (F.year && !YEARS.some(y => y.year === F.year)) F.year = '';
+      const oldest = YEARS.length ? YEARS[YEARS.length - 1].year : '';
+      stateEl.textContent = (j.updated ? 'آخر تحديث ' + nwDate(j.updated) + ' · ' : '')
+        + raw.length + ' ثغرة وخبر محفوظين'
+        + (oldest && YEARS[0] && oldest !== YEARS[0].year ? ' من ' + oldest + ' لـ ' + YEARS[0].year : '')
+        + ' · ' + GROUPS.length + ' قصة'
         + (j.source ? ' · ' + j.source : '')
         + (fromCache ? ' · من الكاش (مفيش نت)' : '');
-      if (j.sources && j.sources.length) drawSources(j.sources);
+      if (wantOpen) {
+        const hit = GROUPS.filter(g => g.items.some(x => String(x.cve || '').toUpperCase() === wantOpen.toUpperCase()))[0];
+        if (hit) SEL = hit.key;
+      }
+      paintBar();
+      paintTable();
+      paintSources(j.sources);
+      if (wantOpen && sheetOpen) openSheet(true);
     };
 
+    tableEl.innerHTML = '<div class="nw-sk-wrap">'
+      + Array.from({ length: 8 }).map(() => '<div class="nw-sk"><span></span><b></b><i></i></div>').join('') + '</div>';
     const fromCache = () => (window.caches
       ? caches.match(NEWS_URL, { ignoreSearch: true }).then(r => (r ? r.json() : null)).catch(() => null)
       : Promise.resolve(null));

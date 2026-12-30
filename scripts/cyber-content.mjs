@@ -218,6 +218,62 @@ const TARGETS = [
       return it.text && it.text.length >= 25;
     },
   },
+  {
+    key: 'tools',
+    file: 'assets/cyber-tools.json',
+    arrayKey: 'tools',
+    cap: intEnv('AI_CAP_TOOLS', 12),
+    nameField: 'title',
+    urlFields: [],
+    linksField: 'links',
+    prepend: true,
+    brief:
+      'أدوات أمن سيبراني حقيقية ومفتوحة المصدر أو مجانية (ماسحات، تحليل، مراقبة، جنائيات، OSINT، تأمين سحابة)، وكل أداة ليها مستودع أو صفحة رسمية',
+    schema: S('OBJECT', {
+      properties: {
+        title: S('STRING', { description: 'اسم الأداة زي ما هو' }),
+        time: S('STRING', { description: 'سطر قصير: أداة جديدة أو أداة معروفة' }),
+        desc: S('STRING', { description: 'سطرين بالعربي: الأداة بتعمل إيه ومين يستخدمها' }),
+        lines: S('ARRAY', {
+          items: S('STRING'),
+          description: '٣ سطور عربية قصيرة: بتشتغل إزاي، أهم أمر أو استخدام، وتحذير الاستخدام المسؤول',
+        }),
+        links: S('ARRAY', {
+          items: S('OBJECT', {
+            properties: {
+              name: S('STRING', { description: 'اسم اللينك زي ما بيتعرض' }),
+              url: S('STRING', { description: 'لينك المستودع أو الصفحة الرسمية' }),
+            },
+            required: ['name', 'url'],
+          }),
+        }),
+      },
+      required: ['title', 'time', 'desc', 'lines', 'links'],
+    }),
+    normalize(it) {
+      const links = (Array.isArray(it.links) ? it.links : [])
+        .map((l) => ({
+          name: clean(l && l.name, 60) || 'اللينك الرسمي',
+          url: clean(l && l.url, 400),
+        }))
+        .filter((l) => /^https?:\/\//i.test(l.url))
+        .slice(0, 2);
+      const lines = (Array.isArray(it.lines) ? it.lines : [])
+        .map((x) => clean(x, 220))
+        .filter(Boolean)
+        .slice(0, 3);
+      return {
+        title: clean(it.title, 90),
+        time: clean(it.time, 60) || 'أداة',
+        desc: clean(it.desc, 420),
+        lines,
+        links,
+      };
+    },
+    valid(it) {
+      return Boolean(it.title && it.desc && it.links.length);
+    },
+  },
 ];
 
 /* ------------------------------ أدوات نصية ------------------------------ */
@@ -490,6 +546,32 @@ function daysSince(iso) {
   return Math.floor((Date.parse(TODAY + 'T00:00:00Z') - t) / 86400000);
 }
 
+/* كل لينكات العنصر: حقول بسيطة + لينكات جوه links[] (زي ملف الأدوات) */
+function allUrls(target, it) {
+  const out = [];
+  for (const f of target.urlFields || []) if (it[f]) out.push(normUrl(it[f]));
+  if (target.linksField) {
+    for (const l of Array.isArray(it[target.linksField]) ? it[target.linksField] : []) {
+      if (l && l.url) out.push(normUrl(l.url));
+    }
+  }
+  return out.filter(Boolean);
+}
+
+/* أماكن اللينكات في العنصر — عشان الفحص يقدر يصلّح اللينك بعد التحويلات */
+function linkSlots(target, it) {
+  const slots = [];
+  for (const f of target.urlFields || []) {
+    if (it[f]) slots.push({ get: () => it[f], set: (v) => { it[f] = v; } });
+  }
+  if (target.linksField) {
+    for (const l of Array.isArray(it[target.linksField]) ? it[target.linksField] : []) {
+      if (l && l.url) slots.push({ get: () => l.url, set: (v) => { l.url = v; } });
+    }
+  }
+  return slots;
+}
+
 async function processTarget(target, proposals) {
   const raw = await readFile(target.file, 'utf8');
   const data = JSON.parse(raw);
@@ -536,7 +618,7 @@ async function processTarget(target, proposals) {
   }
 
   /* 2) تنظيف + منع التكرار */
-  const seenUrls = new Set(list.flatMap((it) => target.urlFields.map((f) => normUrl(it[f]))).filter(Boolean));
+  const seenUrls = new Set(list.flatMap((it) => allUrls(target, it)));
   const seenNames = new Set(list.map((it) => normText(it[target.nameField])).filter(Boolean));
 
   const candidates = [];
@@ -553,7 +635,7 @@ async function processTarget(target, proposals) {
       log(`${label}: مكرر بالاسم — ${clean(it[target.nameField], 60)}`);
       continue;
     }
-    const urls = target.urlFields.map((f) => normUrl(it[f])).filter(Boolean);
+    const urls = allUrls(target, it);
     if (urls.some((u) => seenUrls.has(u))) {
       log(`${label}: مكرر باللينك — ${clean(it[target.nameField], 60)}`);
       continue;
@@ -566,18 +648,19 @@ async function processTarget(target, proposals) {
   /* 3) التحقق الإلزامي من كل لينك */
   const verified = [];
   for (const it of candidates) {
-    const urlFields = target.urlFields.filter((f) => it[f]);
+    const slots = linkSlots(target, it);
     let allOk = true;
-    for (const f of urlFields) {
-      const res = await checkUrl(it[f]);
+    for (const slot of slots) {
+      const url = slot.get();
+      const res = await checkUrl(url);
       if (!res.ok) {
-        log(`${label}: ✗ ${clean(it[target.nameField], 60)} — ${it[f]} (${res.reason})`);
+        log(`${label}: ✗ ${clean(it[target.nameField], 60)} — ${url} (${res.reason})`);
         allOk = false;
         break;
       }
       const match = pageMatches(res.body, it[target.nameField]);
       if (!match.ok) {
-        log(`${label}: ✗ ${clean(it[target.nameField], 60)} — ${match.reason} (${it[f]})`);
+        log(`${label}: ✗ ${clean(it[target.nameField], 60)} — ${match.reason} (${url})`);
         allOk = false;
         break;
       }
@@ -585,7 +668,7 @@ async function processTarget(target, proposals) {
         `${label}: ✓ ${clean(it[target.nameField], 60)} — ${res.status}` +
           (match.weak ? ' (صفحة JS، اتأكدنا من الحالة بس)' : '')
       );
-      it[f] = res.finalUrl || it[f];
+      slot.set(res.finalUrl || url);
       await sleep(600);
     }
     if (allOk) verified.push(it);
@@ -598,7 +681,7 @@ async function processTarget(target, proposals) {
   }
 
   /* 4) الكتابة */
-  data[target.arrayKey] = list.concat(verified);
+  data[target.arrayKey] = target.prepend ? verified.concat(list) : list.concat(verified);
   data.updated = TODAY;
   const out = JSON.stringify(data, null, 2) + '\n';
   if (out === raw) {
