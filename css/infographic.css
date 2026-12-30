@@ -1,0 +1,197 @@
+/* ============================================================
+   VoltHub — قالب الإنفوجرافيك العلمي
+   كل الألوان والخطوط من متغيّرات الموقع نفسها (neo.css / style.css)
+   عشان الإنفوجرافيك يبقى جزء من الهوية مش تصميم موازي.
+   المقاس الثابت: 1080 × 1350 (4:5)
+   ============================================================ */
+
+:root{
+  --bg:#06040f;
+  --bg-2:#0b0826;
+  --accent:#00d4e8;
+  --accent-2:#a78bfa;
+  --purple:#7c3aed;
+  --text:#f2f0ff;
+  --muted:#b9b2dc;
+  --muted-2:#a49ccb;
+  --ok:#4ade80;
+  --warn:#fbbf24;
+  --line:rgba(255,255,255,.12);
+  --line-strong:rgba(255,255,255,.2);
+  --radius:20px;
+  --font-ar:'Cairo','Noto Sans Arabic',sans-serif;
+  --font-dis:'Anton','Cairo',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+
+@page{ size:1080px 1350px; margin:0 }
+html,body{margin:0;padding:0;background:var(--bg)}
+body{ -webkit-font-smoothing:antialiased }
+
+.poster{
+  position:relative; overflow:hidden; box-sizing:border-box;
+  width:1080px; height:1350px; padding:34px 44px 0;
+  display:flex; flex-direction:column;
+  color:var(--text); font-family:var(--font-ar);
+  background:
+    radial-gradient(820px 560px at 90% -14%, rgba(124,58,237,.58), transparent 64%),
+    radial-gradient(700px 480px at 4% 106%, rgba(0,212,232,.17), transparent 66%),
+    linear-gradient(180deg,#070517 0%,#0b0826 40%,#150b33 74%,#1c0f42 100%);
+}
+/* شبكة خفيفة زي خلفية الموقع */
+.poster::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size:68px 68px;
+  mask-image:radial-gradient(120% 90% at 50% 30%, #000 40%, transparent 100%);
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 30%, #000 40%, transparent 100%);
+}
+/* حرف فولتهب العملاق الباهت في الخلفية */
+.poster::after{
+  content:"فولت هب"; position:absolute; inset-inline-end:-60px; top:1010px;
+  font-family:var(--font-dis); font-size:230px; line-height:1; color:#fff; opacity:.016;
+  pointer-events:none; white-space:nowrap; letter-spacing:-6px;
+}
+.poster > *{ position:relative; z-index:1 }
+
+/* ---------- الهيدر ---------- */
+.p-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:18px }
+.brand{ display:flex; align-items:center; gap:12px }
+.mark{
+  width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
+  background:linear-gradient(145deg,#a78bfa,#7c3aed);
+  box-shadow:0 0 28px rgba(124,58,237,.75), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.mark svg{ width:23px; height:23px }
+.word{ font-family:var(--font-dis); font-size:28px; letter-spacing:.01em; line-height:1 }
+.word span{ color:var(--accent) }
+.tag{
+  font-family:var(--font-mono); font-size:13.5px; letter-spacing:.1em;
+  color:var(--muted); border:1px solid var(--line-strong); border-radius:999px;
+  padding:9px 18px; background:rgba(255,255,255,.055);
+}
+
+/* ---------- العنوان ---------- */
+.p-title{
+  margin:0; font-size:53px; font-weight:900; line-height:1.22; letter-spacing:-.6px;
+}
+.p-title em{ font-style:normal; color:var(--accent) }
+.p-sub{
+  margin:14px 0 0; font-size:21px; font-weight:500; line-height:1.65; color:var(--muted);
+  max-width:920px;
+}
+
+/* ---------- الأقسام ---------- */
+.sec{ margin-top:14px }
+.sec-head{ display:flex; align-items:center; gap:10px; margin-bottom:9px }
+.sec-num{
+  font-family:var(--font-mono); font-size:12px; color:#0b0826; font-weight:700;
+  background:linear-gradient(145deg,#a78bfa,#7c3aed); border-radius:7px; padding:3px 8px;
+}
+.sec-title{ font-size:19px; font-weight:800; color:var(--text) }
+.sec-line{ flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent) }
+
+.panel{
+  border-radius:var(--radius); border:1px solid var(--line);
+  background:linear-gradient(165deg,rgba(124,58,237,.17),rgba(0,212,232,.06) 58%,rgba(255,255,255,.03));
+  box-shadow:0 24px 60px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+/* ---------- الهيرو: رسمة اللهب ---------- */
+.hero{ display:flex; align-items:center; gap:24px; padding:14px 24px 14px 20px; height:284px }
+.hero-art{ flex:0 0 262px; height:252px; display:grid; place-items:center; position:relative }
+.hero-art svg{ height:252px; width:auto; filter:drop-shadow(0 0 46px rgba(251,146,60,.3)) }
+.legend{ flex:1; display:flex; flex-direction:column; gap:9px }
+.leg{ display:flex; align-items:flex-start; gap:12px }
+.leg-n{
+  flex:0 0 26px; width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
+  font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0b0826;
+  background:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.12);
+}
+.leg-t{ font-size:17px; line-height:1.42 }
+.leg-t b{ font-weight:800; color:#fff }
+.leg-t span{ color:var(--muted); font-weight:500 }
+
+/* ---------- مقياس الحرارة ---------- */
+.scale{ padding:16px 24px 14px }
+.scale-bar{
+  height:30px; border-radius:999px; position:relative; overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16), 0 0 34px -10px rgba(251,191,36,.5);
+  background:linear-gradient(to left,
+    #4a0d0d 0%, #7f1d1d 9%, #b91c1c 20%, #ea580c 36%, #f59e0b 54%,
+    #facc15 68%, #fef3c7 84%, #ffffff 100%);
+}
+.scale-ticks{ display:flex; justify-content:space-between; margin-top:9px }
+.tick{ display:flex; flex-direction:column; align-items:center; gap:3px; width:112px }
+.tick .num{ font-family:var(--font-mono); font-size:16px; font-weight:700; color:#fff; letter-spacing:-.02em }
+.tick .lbl{ font-size:14.5px; color:var(--muted); font-weight:600 }
+.scale-note{
+  margin-top:11px; font-size:15px; line-height:1.55; color:var(--muted-2);
+  border-inline-start:2px solid rgba(0,212,232,.55); padding-inline-start:12px;
+}
+.scale-note b{ color:#9fe9f2; font-weight:700 }
+
+/* ---------- كروت الوقود ---------- */
+.fuels{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px }
+.fuel{
+  display:flex; align-items:center; gap:11px; padding:10px 13px; border-radius:14px;
+  border:1px solid var(--line); background:rgba(255,255,255,.045);
+}
+.sw{
+  flex:0 0 34px; width:34px; height:34px; border-radius:11px; position:relative;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), 0 0 22px -4px currentColor;
+}
+.fuel-t{ min-width:0 }
+.fuel-name{ font-size:16.5px; font-weight:800; color:#fff; line-height:1.25; white-space:nowrap }
+.fuel-col{ font-size:14.5px; color:var(--muted); line-height:1.35; white-space:nowrap }
+
+/* ---------- خرافة / حقيقة ---------- */
+.myth{ padding:13px 20px; display:flex; flex-direction:column; gap:8px }
+.row{ display:flex; align-items:flex-start; gap:12px }
+.badge{
+  flex:0 0 auto; font-size:13px; font-weight:800; border-radius:8px; padding:4px 11px; margin-top:2px;
+}
+.badge.m{ color:#fecaca; background:rgba(248,113,113,.16); border:1px solid rgba(248,113,113,.42) }
+.badge.f{ color:#bbf7d0; background:rgba(74,222,128,.14); border:1px solid rgba(74,222,128,.4) }
+.row p{ margin:0; font-size:15.5px; line-height:1.5; color:var(--muted) }
+.row p b{ color:#fff; font-weight:700 }
+.row .q{ color:#e7e2ff; font-weight:600 }
+
+/* ---------- الفوتر ---------- */
+.p-foot{
+  margin-top:auto; padding:12px 0 16px; display:flex; align-items:center; justify-content:space-between;
+  border-top:1px solid var(--line); gap:16px;
+}
+.p-foot .src{ font-size:13px; color:var(--muted-2); line-height:1.45; max-width:760px }
+.p-foot .url{
+  font-family:var(--font-mono); font-size:14px; color:var(--accent); letter-spacing:.02em; white-space:nowrap;
+}
+
+/* ---------- وضع «قالب» (شرح الأماكن) ---------- */
+.slot{
+  position:relative; border:1.5px dashed rgba(0,212,232,.45); border-radius:16px;
+  background:rgba(0,212,232,.045);
+}
+.slot-key{
+  position:absolute; inset-inline-start:14px; top:-11px;
+  font-family:var(--font-mono); font-size:12px; letter-spacing:.06em; color:#9fe9f2;
+  background:#0d0929; padding:1px 9px; border-radius:6px; border:1px solid rgba(0,212,232,.35);
+}
+.slot-txt{ font-size:15px; color:var(--muted); line-height:1.5 }
+
+.badge.w{ color:#fde68a; background:rgba(251,191,36,.14); border:1px solid rgba(251,191,36,.4) }
+
+.ltr{ white-space:nowrap; unicode-bidi:isolate }
+
+/* ---------- صفحة العرض (تصغير البوستر على الموبايل) ---------- */
+body.ig-page{ margin:0; padding:0; background:#06040f; display:block; min-height:0 }
+.ig-wrap{ display:flex; justify-content:center; align-items:flex-start; padding:8px 0 24px; overflow:hidden }
+.ig-wrap .poster{ transform-origin:top center; flex:none }
+@media print{
+  @page{ size:1080px 1350px; margin:0 }
+  body.ig-page{ background:#06040f }
+  .ig-wrap{ padding:0 }
+  .ig-wrap .poster{ transform:none !important }
+}

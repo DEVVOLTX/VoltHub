@@ -1,0 +1,212 @@
+/* ============================================================
+   VoltHub — تذكيرات (٣٠ ديسمبر ٢٠٢٦)
+   صفحة «لا تترك… فتحرم» — ٤ آيات بهوية VoltHub.
+   نفس متغيرات neo (خلفية كحلي→بنفسجي، كروت زجاجية، Cairo)،
+   وخط «Amiri Quran» لنص الآيات بس.
+   ============================================================ */
+
+@font-face{
+  font-family:'Amiri Quran';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url(../fonts/amiri-quran.woff2) format('woff2');
+}
+
+.rem-body{
+  --rem-line:rgba(255,255,255,.12);
+  --rem-line-2:rgba(255,255,255,.2);
+  --rem-purple:#a78bfa;
+  --rem-cyan:#22d3ee;
+  --rem-text:#f2f0ff;
+  --rem-muted:#b9b2dc;
+  margin:0;
+  min-height:100vh;
+  color:var(--rem-text);
+  font-family:'Cairo','Noto Sans Arabic',system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 700px at 50% 108%, rgba(124,58,237,.45), transparent 62%),
+    radial-gradient(760px 520px at 86% 90%, rgba(0,212,232,.14), transparent 66%),
+    radial-gradient(900px 620px at 6% -8%, rgba(76,29,149,.40), transparent 62%),
+    linear-gradient(180deg,#070517 0%,#0b0826 40%,#150b33 74%,#1c0f42 100%);
+  background-attachment:scroll;
+  -webkit-font-smoothing:antialiased;
+}
+html.rem-root{background:#06040f}
+.rem-body *{box-sizing:border-box}
+
+.rem-wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+
+/* ---------- المسار فوق ---------- */
+.rem-crumb{display:flex;align-items:center;gap:8px;padding:16px 2px 6px;font-size:.82rem;color:var(--rem-muted)}
+.rem-crumb a{color:var(--rem-muted);text-decoration:none}
+.rem-crumb a:hover{color:var(--rem-cyan)}
+.rem-crumb .sep{opacity:.45}
+.rem-crumb .now{color:#e7e2ff;font-weight:700}
+
+/* ---------- الهيدر ---------- */
+.rem-hero{position:relative;padding:26px 0 30px}
+.rem-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:99px;
+  font-size:.78rem;font-weight:800;letter-spacing:.02em;
+  color:#d8d2ff;background:rgba(167,139,250,.13);
+  border:1px solid rgba(167,139,250,.34);
+}
+.rem-kicker svg{width:15px;height:15px}
+.rem-h1{
+  margin:16px 0 10px;
+  font-size:clamp(2.1rem,6vw,3.5rem);
+  font-weight:900;line-height:1.25;letter-spacing:-.01em;
+  background:linear-gradient(120deg,#ffffff 8%,#d6c9ff 46%,#7ce8f5 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.rem-lead{margin:0;max-width:70ch;font-size:1.02rem;line-height:2.05;color:#d9d4f2}
+.rem-chips{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:18px}
+.rem-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 13px;border-radius:99px;font-size:.78rem;font-weight:700;
+  color:#cfc9ee;background:rgba(255,255,255,.05);
+  border:1px solid var(--rem-line);
+}
+.rem-chip i{width:6px;height:6px;border-radius:50%;background:var(--rem-cyan);display:inline-block}
+.rem-chip.p i{background:var(--rem-purple)}
+
+/* ---------- الشبكة ---------- */
+.rem-grid{
+  display:grid;gap:18px;
+  grid-template-columns:repeat(auto-fit,minmax(430px,1fr));
+  margin-top:8px;
+}
+
+/* ---------- الكارت ---------- */
+.rem-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:22px 22px 20px;
+  border-radius:26px;
+  border:1px solid var(--rem-line);
+  background:linear-gradient(158deg,rgba(255,255,255,.085),rgba(255,255,255,.028) 62%,rgba(124,58,237,.10));
+  box-shadow:0 26px 60px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.10);
+}
+/* زخرفة إسلامية هندسية (نجمة ثمانية) خفيفة ورا الكارت */
+.rem-card::before{
+  content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23a78bfa' stroke-width='1'%3E%3Crect x='34' y='34' width='52' height='52'/%3E%3Crect x='34' y='34' width='52' height='52' transform='rotate(45 60 60)'/%3E%3Cpath d='M0 0h34v34M120 0H86v34M0 120h34V86M120 120H86V86'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:120px 120px;
+  opacity:.14;
+  -webkit-mask-image:radial-gradient(120% 90% at 100% 0%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(120% 90% at 100% 0%,#000 0%,transparent 72%);
+}
+/* هالة بنفسجية/سماوية */
+.rem-card::after{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  inset-block-start:-70px;inset-inline-end:-60px;width:220px;height:220px;
+  background:radial-gradient(circle,rgba(167,139,250,.34),transparent 68%);
+}
+
+.rem-top{display:flex;align-items:flex-start;gap:12px}
+.rem-num{
+  flex:0 0 auto;width:40px;height:40px;border-radius:13px;
+  display:grid;place-items:center;
+  font-size:1rem;font-weight:900;color:#e9e2ff;
+  background:linear-gradient(150deg,rgba(124,58,237,.55),rgba(0,212,232,.22));
+  border:1px solid rgba(167,139,250,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+}
+.rem-h{margin:2px 0 0;font-size:1.22rem;font-weight:900;line-height:1.55;color:#fff}
+.rem-h em{font-style:normal;background:linear-gradient(100deg,#c4b5fd,#7ce8f5);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- نص الآية ---------- */
+.rem-verse{
+  position:relative;isolation:isolate;margin:16px 0 0;
+  padding:22px 20px 20px;
+  border-radius:18px;
+  border:1px solid rgba(167,139,250,.34);
+  background-color:rgba(124,58,237,.14);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23c4b5fd' stroke-width='1'%3E%3Crect x='4.5' y='4.5' width='7' height='7'/%3E%3Crect x='4.5' y='4.5' width='7' height='7' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23c4b5fd' stroke-width='1'%3E%3Crect x='4.5' y='4.5' width='7' height='7'/%3E%3Crect x='4.5' y='4.5' width='7' height='7' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23c4b5fd' stroke-width='1'%3E%3Crect x='4.5' y='4.5' width='7' height='7'/%3E%3Crect x='4.5' y='4.5' width='7' height='7' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23c4b5fd' stroke-width='1'%3E%3Crect x='4.5' y='4.5' width='7' height='7'/%3E%3Crect x='4.5' y='4.5' width='7' height='7' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg,rgba(124,58,237,.22),rgba(0,212,232,.05));
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+  background-position:9px 9px,calc(100% - 9px) 9px,9px calc(100% - 9px),calc(100% - 9px) calc(100% - 9px),0 0;
+  background-size:15px 15px,15px 15px,15px 15px,15px 15px,100% 100%;
+  font-family:'Amiri Quran','Cairo',serif;
+  font-size:1.42rem;line-height:2.35;
+  text-align:center;color:#fdfbff;
+  text-wrap:balance;
+}
+/* نجمة ثمانية خفيفة ورا نص الآية */
+.rem-verse::before{
+  content:'';position:absolute;z-index:0;inset-block-start:50%;inset-inline-start:50%;
+  width:190px;height:190px;transform:translate(-50%,-50%);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='none' stroke='%23a78bfa' stroke-width='1.2'%3E%3Crect x='55' y='55' width='80' height='80'/%3E%3Crect x='55' y='55' width='80' height='80' transform='rotate(45 95 95)'/%3E%3Ccircle cx='95' cy='95' r='30'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:contain;background-repeat:no-repeat;
+  opacity:.13;pointer-events:none;
+}
+.rem-vtxt{position:relative;z-index:1}
+.rem-verse .br{
+  font-family:'Cairo',sans-serif;font-size:1.3rem;
+  color:var(--rem-cyan);opacity:.9;
+  margin:0 6px;vertical-align:-2px;
+}
+.rem-verse .br.p{color:var(--rem-purple)}
+
+/* ---------- المصدر ---------- */
+.rem-src{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:14px;font-size:.86rem;color:var(--rem-muted);
+}
+.rem-src .ref{display:inline-flex;align-items:center;gap:7px}
+.rem-src .ref svg{width:15px;height:15px;color:var(--rem-purple)}
+.rem-src b{color:#eae5ff;font-weight:800}
+.rem-src a{
+  margin-inline-start:auto;
+  padding:5px 13px;border-radius:99px;
+  font-size:.76rem;font-weight:700;text-decoration:none;
+  color:#9fe9f6;background:rgba(34,211,238,.09);
+  border:1px solid rgba(34,211,238,.32);
+}
+.rem-src a:hover{background:rgba(34,211,238,.18);color:#d6f7ff}
+
+.rem-note{margin:12px 2px 0;font-size:.9rem;line-height:1.95;color:#d7d1f0}
+
+.rem-copy{
+  margin-inline-start:auto;flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:99px;cursor:pointer;
+  font:inherit;font-size:.74rem;font-weight:700;
+  color:var(--rem-muted);background:rgba(255,255,255,.05);
+  border:1px solid var(--rem-line);
+  transition:color .18s,background .18s,border-color .18s;
+}
+.rem-copy:hover{color:#fff;background:rgba(255,255,255,.1);border-color:var(--rem-line-2)}
+.rem-copy.done{color:#0a1020;background:#7ce8f5;border-color:#7ce8f5}
+.rem-copy svg{width:13px;height:13px}
+
+/* ---------- ملاحظة أسفل الصفحة ---------- */
+.rem-foot{
+  margin:26px 0 0;padding:16px 18px;border-radius:18px;
+  border:1px dashed rgba(167,139,250,.34);
+  background:rgba(124,58,237,.08);
+  font-size:.86rem;line-height:1.95;color:#cfc8ec;
+}
+.rem-foot b{color:#f0ecff}
+
+.rem-pagefoot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:34px;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.08);
+  font-size:.8rem;color:var(--rem-muted);
+}
+.rem-pagefoot .credit{display:inline-flex;align-items:center;gap:6px}
+.rem-pagefoot .credit svg{width:14px;height:14px}
+
+@media (max-width:560px){
+  .rem-grid{grid-template-columns:1fr}
+  .rem-card{padding:18px 16px 16px;border-radius:22px}
+  .rem-verse{font-size:1.24rem;line-height:2.2;padding:16px 12px}
+  .rem-h{font-size:1.08rem}
+  .rem-src a{margin-inline-start:0}
+}

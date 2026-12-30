@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-30.9';
+const VERSION = '2026-12-30.10';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -504,7 +504,15 @@ const SHELL = [
   './js/dialects.js',
   './data/dialects-pack-2026-12-26.js',
   './data/summaries-english-tenses.js',
-  './data/summaries-networks-devices.js'
+  './data/summaries-networks-devices.js',
+  './pages/reminders.html',
+  './css/reminders.css',
+  './fonts/amiri-quran.woff2',
+  './data/pack-2026-12-30-reminders.js',
+  './pages/infographic.html',
+  './css/infographic.css',
+  './assets/infographics/fire-colors.png',
+  './assets/infographics/template-guide.png'
 ];
 
 self.addEventListener('install', (event) => {
