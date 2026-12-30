@@ -4064,6 +4064,80 @@ body.sx-focus-on{overflow:hidden}
     document.head.appendChild(st);
   }
 
+  /* ---------- الاتجاه ج «المحطات» ----------
+     كل رقم في رأس صفحة المجال بيتحسب من الداتا نفسها (f.phases / الخطوات)،
+     مش من نص مكتوب باليد، عشان الهيرو والتقدم ما يتناقضوش أبدًا. */
+
+  /* الخطوة الجاية = أول خطوة مش متعلّمة في ترتيب المراحل */
+  function vhcNext(f) {
+    const pr = progress[f.id] || {};
+    const phases = f.phases || [];
+    let n = 0;
+    for (let pi = 0; pi < phases.length; pi++) {
+      const st = phases[pi].steps || [];
+      for (let si = 0; si < st.length; si++) {
+        n += 1;
+        if (!pr[st[si].id]) return { step: st[si], n: n, pi: pi, phase: phases[pi] };
+      }
+    }
+    return null;
+  }
+
+  /* بعض المجالات في data.js مدة ها مكتوبة باليد كملخص («٦ مراحل · ١٨ خطوة»)
+     وبتقدم عن الداتا لما خطوة تتضاف. الأرقام بقت محسوبة، فبنشيل الملخص ده
+     ونسيب المدة الحقيقية بس (زي «من ٨ لـ ١٤ شهر»). */
+  function vhcRealDuration(f) {
+    const d = String(f.duration || '').trim();
+    if (!d) return '';
+    if (/^[٠-٩0-9]+\s*مراحل?\s*[·\-–|]/.test(d)) return '';
+    if (/^[٠-٩0-9]+\s*مراحل?$/.test(d)) return '';
+    return d;
+  }
+
+  /* أرقام الهيرو: المراحل والخطوات دايمًا، وبعدهم أقرب رقمين ليهم معنى في المجال */
+  function vhcStats(f, extra) {
+    const phases = f.phases || [];
+    const steps = allSteps(f);
+    const out = [
+      { n: phases.length, l: phases.length === 1 ? 'مرحلة' : 'مراحل' },
+      { n: steps.length, l: steps.length === 1 ? 'خطوة' : 'خطوات' }
+    ];
+    const lab = (window.VHLangLab && window.VHLangLab.of) ? window.VHLangLab.of(f) : null;
+    const labN = (k) => (lab && lab[k] && lab[k].length) ? lab[k].length : 0;
+    const cand = [];
+    if (labN('words')) cand.push({ n: labN('words'), l: 'كلمة' });
+    if (labN('sentences')) cand.push({ n: labN('sentences'), l: 'جملة' });
+    if (!cand.length) {
+      [
+        { n: (f.courses || []).length, l: 'كورس' },
+        { n: (extra && typeof extra.books === 'number') ? extra.books : (f.books || []).length, l: 'كتاب' },
+        { n: (f.tools || []).length, l: 'أداة' },
+        { n: (f.templates || []).length, l: 'قالب' },
+        { n: (f.creators || []).length, l: 'صانع' }
+      ].forEach(function (x) { if (x.n > 0 && cand.length < 2) cand.push(x); });
+    }
+    return out.concat(cand).slice(0, 4);
+  }
+
+  /* خريطة المحطات: محطة لكل مرحلة، «أنت هنا» على أول مرحلة لسه ما خلصتش */
+  function vhcStationsHTML(f) {
+    const pr = progress[f.id] || {};
+    let curSet = false;
+    return (f.phases || []).map(function (ph, pi) {
+      const st = ph.steps || [];
+      const done = st.filter(function (s) { return pr[s.id]; }).length;
+      const full = st.length > 0 && done === st.length;
+      const cur = !full && !curSet;
+      if (cur) curSet = true;
+      return '<button class="vhc-sta' + (full ? ' done' : '') + (cur ? ' on' : '') + '" type="button" data-sta="' + pi + '">'
+        + (cur ? '<span class="vhc-here">أنت هنا</span>' : '')
+        + '<b>' + (pi + 1) + '</b>'
+        + '<span class="vhc-sta-nm">' + esc(ph.title) + '</span>'
+        + '<span class="vhc-sta-sm">' + st.length + ' ' + stepsWord(st.length) + (done ? ' · ' + done + ' خلصت' : '') + '</span>'
+        + '</button>';
+    }).join('');
+  }
+
   function renderField(fieldId, tab, stepId) {
     const f = fieldById(fieldId);
     if (!f) { location.hash = '#/'; return; }
@@ -4133,36 +4207,76 @@ body.sx-focus-on{overflow:hidden}
             ${t.ico} ${t.label}${t.n ? ` <span class="count">${t.n}</span>` : ''}
           </button>`).join('') + `</nav><button class="tabs-next" type="button" aria-label="تابات تانية" title="تابات تانية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button></div>`;
 
+    /* ---------- الاتجاه ج «المحطات»: كل رقم محسوب من الداتا، مفيش نص مكتوب باليد ---------- */
+    const _pr = progress[f.id] || {};
+    const _nx = vhcNext(f);
+    const _stats = vhcStats(f, { books: _nBooks });
+    const _dur = vhcRealDuration(f);
+    const _sub = [f.level, _dur].filter(Boolean).join(' · ');
+    const _eb = String(f.en || (catOf(f.id) && catOf(f.id).name) || 'VOLTHUB')
+      .replace(/\s*[\u0028\uFF08]([^)\uFF09]*)[\u0029\uFF09]\s*/, ' · $1')
+      .replace(/[\u2013\u2014]/g, ' → ');
+    const _nPh = (f.phases || []).length;
+    const _ctaLabel = !_nx ? 'خلصت المسار كله' : (p.done === 0 ? 'ابدأ الخطوة ' + _nx.n : 'كمّل الخطوة ' + _nx.n);
+    const _ctaSub = _nx ? (_nx.step.title + ' · ' + _nx.phase.title) : 'كل الخطوات مكتملة';
+    const _chipMax = window.innerWidth >= 1024 ? visibleTabs.length : 8;
+    const _extraN = Math.max(0, visibleTabs.length - _chipMax);
+    const _chipsHTML = visibleTabs.map(function (t, i) {
+      const extra = i >= _chipMax;
+      return '<button class="tab vhc-chip' + (tab === t.id ? ' active' : '') + (extra ? ' vhc-extra' : '') + '" type="button" data-tab="' + t.id + '"' + (extra ? ' hidden' : '') + '>'
+        + esc(t.label) + (t.n ? ' <i>' + t.n + '</i>' : '') + '</button>';
+    }).join('');
+
     app.innerHTML = `
-      <div class="wrap">
-        <section class="field-head" style="${vcarVars(vcarColorOf(f))}${fieldVars(f)}">
+      <div class="wrap vhc">
+        <section class="field-head vhc-head" style="${vcarVars(vcarColorOf(f))}${fieldVars(f)}">
           ${vhFieldHead(f, stepId)}
-          <div class="fh-top">
-            ${ico}
-            <div>
-              <h1 class="fh-title">${esc(f.name)}</h1>
-              <p class="fh-sub">${esc(f.tagline)}</p>
+          <div class="vhc-hero">
+            <div class="vhc-hero-main">
+              <div class="vhc-eb" dir="ltr">${esc(_eb)}</div>
+              <h1 class="fh-title vhc-h1">${esc(f.name)}</h1>
+              ${_sub ? `<p class="vhc-sub">${esc(_sub)}</p>` : ''}
+              <p class="vhc-desc">${esc(f.tagline)}</p>
+              <div class="vhc-stats" style="grid-template-columns:repeat(${_stats.length},minmax(0,1fr))">${_stats.map(function (x) { return `<div><b dir="ltr">${x.n}</b><span>${esc(x.l)}</span></div>`; }).join('')}</div>
             </div>
-          </div>
-          <div class="fh-meta">
-            ${f.level ? `<span class="meta-pill">المستوى: ${esc(f.level)}</span>` : ''}
-            ${f.duration ? `<span class="meta-pill">المدة: ${esc(f.duration)}</span>` : ''}
-            <span class="meta-pill">خطوات: <b>${steps.length || '—'}</b></span>
-            <span class="meta-pill">قوالب: <b>${(f.templates || []).length}</b></span>
-            <span class="meta-pill">أدوات: <b>${(f.tools || []).length}</b></span>
-            <button class="meta-pill fh-share" type="button" id="sharePlan" style="cursor:pointer;font:inherit;color:inherit;background:transparent">صوّر الخطة PNG</button>
-            <button class="meta-pill" type="button" id="favField" style="cursor:pointer;font:inherit;color:inherit;background:transparent">${favHas('field:' + f.id) ? '★ في المفضلة' : '☆ احفظ المسار'}</button>
-            <button class="meta-pill fh-follow ${isFollowing(f.id) ? 'on' : ''}" type="button" id="followField" aria-pressed="${isFollowing(f.id) ? 'true' : 'false'}" style="cursor:pointer;font:inherit;color:inherit;background:transparent">${isFollowing(f.id) ? '✓ إلغاء المتابعة' : '+ تابع'}</button>
-            <button class="meta-pill" type="button" id="archiveField" style="cursor:pointer;font:inherit;color:inherit;background:transparent">${isArchived(f.id) ? '↩ استرجاع من الأرشيف' : 'أرشفة'}</button>
+            <div class="vhc-side">
+              ${steps.length ? `<button class="vhc-cta${_nx ? '' : ' is-done'}" type="button" id="vhStart">
+                <span class="vhc-cta-txt"><b>${_ctaLabel}</b><small>${esc(_ctaSub)}</small></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+              </button>` : ''}
+              <div class="vhc-acts">
+                <button class="vhc-act" type="button" id="sharePlan">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4 4 3 3-2 4 3"/></svg>
+                  <span class="vhc-act-t">صوّر الخطة</span>
+                </button>
+                <button class="vhc-act" type="button" id="favField" aria-pressed="${favHas('field:' + f.id) ? 'true' : 'false'}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 20l1.1-6L3.4 9.8l6-.8L12 3.5Z"/></svg>
+                  <span class="vhc-act-t">${favHas('field:' + f.id) ? 'محفوظ' : 'احفظ'}</span>
+                </button>
+                <button class="vhc-act vhc-follow${isFollowing(f.id) ? ' on' : ''}" type="button" id="followField" aria-pressed="${isFollowing(f.id) ? 'true' : 'false'}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+                  <span class="vhc-act-t">${isFollowing(f.id) ? 'بتتابع' : 'تابع'}</span>
+                </button>
+                <button class="vhc-act" type="button" id="archiveField">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/></svg>
+                  <span class="vhc-act-t">${isArchived(f.id) ? 'استرجاع' : 'أرشفة'}</span>
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
         ${steps.length ? `
-        <div class="dock" style="${vcarVars(vcarColorOf(f))}${fieldVars(f)}">
-          <span class="dock-num" id="dockNum"><span dir="ltr">${p.done}/${p.total}</span> خطوة · <span dir="ltr">${p.pct}%</span></span>
-          <div class="dock-bar"><i id="dockBar" style="width:${p.pct}%"></i></div>
-          <button class="dock-reset" id="resetBtn">تصفير<span> التقدم</span></button>
-        </div>` : ''}
+        <section class="vhc-mapwrap" style="${vcarVars(vcarColorOf(f))}${fieldVars(f)}">
+          <div class="vhc-lab"><h2>خريطة المحطات</h2><span class="vhc-ln"></span><span class="vhc-hint">${_nPh} ${_nPh === 1 ? 'محطة' : 'محطات'}</span></div>
+          <div class="vhc-maphead">
+            <span id="dockNum"><span dir="ltr">${p.done}</span> من <span dir="ltr">${p.total}</span> خطوة</span>
+            <span><b id="dockPct" dir="ltr">${p.pct}%</b> خلصت</span>
+            <button class="vhc-reset" type="button" id="resetBtn">تصفير</button>
+          </div>
+          <div class="vhc-pbar"><i id="dockBar" style="width:${p.pct}%"></i></div>
+          <div class="vhc-stations" id="vhcStations">${vhcStationsHTML(f)}</div>
+        </section>` : ''}
 
         ${(() => {
           const kids = childFieldsOf(f.id).filter(k => !catOf(k.id) && !isArchived(k.id));
@@ -4174,7 +4288,13 @@ body.sx-focus-on{overflow:hidden}
           </section>`;
         })()}
 
-        ${tabsHTML}
+        <section class="vhc-panel">
+          <div class="vhc-lab"><h2>المحتوى</h2><span class="vhc-ln"></span><span class="vhc-hint">${visibleTabs.length} نوع</span></div>
+          <div class="vhc-chips" id="vhcChips">
+            ${_chipsHTML}
+            ${_extraN ? `<button class="vhc-chip vhc-more" type="button" id="vhcMore" aria-expanded="false">+${_extraN} نوع</button>` : ''}
+          </div>
+        </section>
 
         <div id="tabBody"></div>
       </div>`;
@@ -4254,23 +4374,54 @@ body.sx-focus-on{overflow:hidden}
     const shareBtn = document.getElementById('sharePlan');
     if (shareBtn) shareBtn.addEventListener('click', () => exportPlanImage(f));
 
+    /* «ابدأ/كمّل الخطوة» — بيفتح الخطوة الجاية نفسها، ولو المسار خلص بينزل للمراحل */
+    const startBtn = document.getElementById('vhStart');
+    if (startBtn) startBtn.addEventListener('click', () => {
+      const nx = vhcNext(f);
+      if (nx) { location.hash = '#/f/' + f.id + '/roadmap/' + encodeURIComponent(nx.step.id); return; }
+      const first = document.querySelector('#tabBody .phase');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    /* المحطات: الضغط بينقلك للمرحلة (نفس لينك stage-N القديم) */
+    const stationsEl = document.getElementById('vhcStations');
+    if (stationsEl) stationsEl.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-sta]') : null;
+      if (!b) return;
+      location.hash = '#/f/' + f.id + '/stage-' + b.dataset.sta;
+    });
+
+    /* شيبس المحتوى: «+N نوع» بيفتح باقي الأنواع */
+    const moreBtn = document.getElementById('vhcMore');
+    if (moreBtn) moreBtn.addEventListener('click', () => {
+      const open = moreBtn.getAttribute('aria-expanded') === 'true';
+      moreBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      document.querySelectorAll('.vhc-chip.vhc-extra').forEach(el => { el.hidden = open; });
+      moreBtn.textContent = open ? ('+' + _extraN + ' نوع') : 'أقل';
+    });
+
     const favFieldBtn = document.getElementById('favField');
     if (favFieldBtn) favFieldBtn.addEventListener('click', () => {
       const on = favToggle({ k: 'field:' + f.id, t: f.name, s: 'مسار · ' + steps.length + ' خطوة', h: '#/f/' + f.id + '/roadmap' });
-      favFieldBtn.textContent = on ? '★ في المفضلة' : '☆ احفظ المسار';
+      const fl = favFieldBtn.querySelector('.vhc-act-t');
+      if (fl) fl.textContent = on ? 'محفوظ' : 'احفظ';
+      else favFieldBtn.textContent = on ? '★ في المفضلة' : '☆ احفظ المسار';
+      favFieldBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
     const followBtn = document.getElementById('followField');
     if (followBtn) followBtn.addEventListener('click', () => {
       if (isFollowing(f.id)) {
         unfollowField(f.id);
-        followBtn.textContent = '+ تابع';
+        const tl = followBtn.querySelector('.vhc-act-t');
+        if (tl) tl.textContent = 'تابع'; else followBtn.textContent = '+ تابع';
         followBtn.classList.remove('on');
         followBtn.setAttribute('aria-pressed', 'false');
         toast('اتلغت متابعة ' + f.name);
       } else {
         followField(f);
-        followBtn.textContent = '✓ إلغاء المتابعة';
+        const tl2 = followBtn.querySelector('.vhc-act-t');
+        if (tl2) tl2.textContent = 'بتتابع'; else followBtn.textContent = '✓ إلغاء المتابعة';
         followBtn.classList.add('on');
         followBtn.setAttribute('aria-pressed', 'true');
         toast('بتتابع ' + f.name + ' — هنقولك أول ما يتضاف جديد');
@@ -5394,8 +5545,22 @@ body.sx-focus-on{overflow:hidden}
     const p = fieldProgress(f);
     const num = document.getElementById('dockNum');
     const bar = document.getElementById('dockBar');
-    if (num) num.innerHTML = `<span dir="ltr">${p.done}/${p.total}</span> خطوة · <span dir="ltr">${p.pct}%</span>`;
+    const pctEl = document.getElementById('dockPct');
+    if (num) num.innerHTML = '<span dir="ltr">' + p.done + '</span> من <span dir="ltr">' + p.total + '</span> خطوة';
+    if (pctEl) pctEl.textContent = p.pct + '%';
     if (bar) bar.style.width = p.pct + '%';
+    /* المحطات والزرار الرئيسي بيتحدّثوا مع كل علامة — من غير إعادة رسم الصفحة */
+    const stEl = document.getElementById('vhcStations');
+    if (stEl) stEl.innerHTML = vhcStationsHTML(f);
+    const sb = document.getElementById('vhStart');
+    if (sb) {
+      const nx = vhcNext(f);
+      const lbl = sb.querySelector('.vhc-cta-txt b');
+      const sm = sb.querySelector('.vhc-cta-txt small');
+      if (lbl) lbl.textContent = !nx ? 'خلصت المسار كله' : (p.done === 0 ? 'ابدأ الخطوة ' + nx.n : 'كمّل الخطوة ' + nx.n);
+      if (sm) sm.textContent = nx ? (nx.step.title + ' · ' + nx.phase.title) : 'كل الخطوات مكتملة';
+      sb.classList.toggle('is-done', !nx);
+    }
     if (p.done === p.total && p.total > 0) toast('خلصت مسار ' + f.name + ' كله ⚡');
   }
 

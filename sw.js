@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-30.4';
+const VERSION = '2026-12-30.9';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -113,6 +113,7 @@ const SHELL = [
   './pages/request.html',
   './pages/verify.html',
   './js/general-prompts.js',
+  './js/general-prompts-loaders.js',
   './js/suggest.js',
   './js/push.js',
   './js/tools-meta.js',

@@ -686,3 +686,217 @@ select option{background:#141033;color:#f2f0ff}
   .lspec-st{font-size:9.5px;padding:4px 8px}
   .lspec-xl .lspec-g{font-size:120px}
 }
+
+/* ============================================================
+   صفحة المجال — الاتجاه ج «المحطات»  (2026-12-30)
+   ------------------------------------------------------------
+   رأس تحريري (عنوان كبير + أرقام محسوبة من الداتا)، زرار واحد
+   أساسي «ابدأ/كمّل الخطوة»، خريطة محطات أفقية فيها «أنت هنا»،
+   وشيبس المحتوى بدل شريط التابات.
+
+   القواعد هنا كلها scoped تحت .vhc (الـwrap بتاع صفحة المجال)
+   عشان ماتلمسش أي صفحة تانية. الأرقام والألوان من متغيّرات الموقع
+   (--vacc لون المجال، --accent سماوي، --muted-2 …).
+   ============================================================ */
+
+/* ---------- الرأس ---------- */
+.wrap.vhc{padding-bottom:56px}
+.vhc .field-head.vhc-head{padding:2px 0 0;background:none;border:0;box-shadow:none}
+.vhc-hero{display:block;margin-top:12px}
+.vhc-eb{
+  direction:ltr;text-align:right;font-family:var(--font-dis);font-size:9.5px;
+  letter-spacing:.24em;color:var(--vacc,#f7c321);text-transform:uppercase;opacity:.95;
+}
+.vhc .vhc-h1{
+  font-size:clamp(30px,9vw,40px);font-weight:900;letter-spacing:-1.2px;line-height:1.1;
+  margin:8px 0 0;
+}
+.vhc-sub{font-size:12.5px;font-weight:600;color:var(--muted-2);margin-top:9px}
+.vhc-desc{font-size:13px;line-height:1.95;color:var(--muted);margin-top:10px;max-width:46ch}
+
+.vhc-stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-top:16px;padding:11px 0;
+  border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);
+}
+.vhc-stats>div{text-align:center;border-inline-start:1px solid rgba(255,255,255,.08);padding:0 2px}
+.vhc-stats>div:first-child{border-inline-start:0}
+.vhc-stats b{display:block;font-family:var(--font-dis);font-weight:400;font-size:24px;line-height:1;color:#fff}
+.vhc-stats span{display:block;font-size:9.5px;color:var(--muted-2);margin-top:5px}
+
+/* ---------- الزرار الأساسي + الأربعة الصغيرة ---------- */
+.vhc-side{margin-top:15px}
+.vhc-cta{
+  display:flex;align-items:center;gap:11px;width:100%;padding:12px 14px;border-radius:16px;
+  border:0;cursor:pointer;text-align:start;
+  background:linear-gradient(120deg,#6cf3ff,#00d4e8 58%,#39a8ff);color:#04141a;
+  box-shadow:0 18px 40px -18px rgba(0,212,232,.85),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .15s,box-shadow .15s;
+}
+.vhc-cta:active{transform:translateY(1px)}
+.vhc-cta.is-done{background:linear-gradient(120deg,rgba(74,222,128,.9),rgba(0,212,232,.75));}
+.vhc-cta-txt{flex:1;min-width:0}
+.vhc-cta-txt b{display:block;font-size:14px;font-weight:900;line-height:1.3}
+.vhc-cta-txt small{display:block;font-size:10.5px;font-weight:600;opacity:.72;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vhc-cta>svg{width:17px;height:17px;flex:none;fill:none;stroke:#04141a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+.vhc-acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+.vhc-act{
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;
+  border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--muted);font-family:inherit;font-size:9.5px;font-weight:600;cursor:pointer;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.vhc-act svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vhc-act:hover,.vhc-act:focus-visible{border-color:var(--vaccL,rgba(255,255,255,.24));color:var(--text)}
+.vhc-act.vhc-follow.on{color:var(--accent);border-color:rgba(0,212,232,.45);background:rgba(0,212,232,.1)}
+
+/* ---------- عنوان قسم ---------- */
+.vhc-lab{display:flex;align-items:center;gap:9px;margin:26px 0 10px}
+.vhc-lab h2{font-size:13px;font-weight:800;letter-spacing:.02em;margin:0;color:var(--text)}
+.vhc-ln{flex:1;height:1px;background:linear-gradient(to left,rgba(255,255,255,.16),transparent)}
+.vhc-hint{font-size:10px;color:var(--muted-2);white-space:nowrap}
+
+/* ---------- خريطة المحطات ---------- */
+.vhc-mapwrap{margin-top:2px}
+.vhc-maphead{display:flex;align-items:baseline;justify-content:space-between;font-size:10.5px;color:var(--muted-2)}
+.vhc-maphead b{font-family:var(--font-dis);font-weight:400;font-size:13px;color:var(--text)}
+.vhc-pbar{height:5px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:7px;overflow:hidden}
+.vhc-pbar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--purple),var(--accent));transition:width .35s}
+
+.vhc-stations{position:relative;display:flex;gap:9px;overflow-x:auto;padding:20px 0 6px;scrollbar-width:none}
+.vhc-stations::-webkit-scrollbar{display:none}
+.vhc-stations::before{
+  content:"";position:absolute;top:44px;inset-inline:0;height:2px;pointer-events:none;
+  background:repeating-linear-gradient(to left,rgba(255,255,255,.22) 0 6px,transparent 6px 12px);
+}
+.vhc-sta{
+  position:relative;z-index:1;flex:none;width:104px;padding:11px 10px 10px;border-radius:15px;
+  text-align:start;cursor:pointer;font-family:inherit;color:inherit;
+  background-color:#0c0922;
+  background-image:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,0));
+  border:1px solid rgba(255,255,255,.1);
+  transition:border-color .15s,transform .15s,box-shadow .15s;
+}
+.vhc-sta:hover{border-color:rgba(255,255,255,.26);transform:translateY(-1px)}
+.vhc-sta b{display:block;font-family:var(--font-dis);font-weight:400;font-size:21px;line-height:1;color:var(--muted-2)}
+.vhc-sta-nm{display:block;font-size:11.5px;font-weight:700;margin-top:7px;line-height:1.35;min-height:31px}
+.vhc-sta-sm{display:block;font-size:9px;color:var(--muted-2);margin-top:5px}
+.vhc-sta.on{
+  background-image:linear-gradient(170deg,var(--vaccBg,rgba(247,195,33,.22)),rgba(255,255,255,0));
+  border-color:var(--vaccL,rgba(247,195,33,.6));
+  box-shadow:0 16px 34px -22px var(--vacc,var(--accent));
+}
+.vhc-sta.on b{color:var(--vacc,#f7c321)}
+.vhc-sta.on .vhc-sta-nm{color:#fff}
+.vhc-sta.done b{color:var(--ok)}
+.vhc-here{
+  position:absolute;top:-9px;inset-inline-start:10px;font-size:8.5px;font-weight:800;color:#241a02;
+  background:linear-gradient(120deg,#fbdf87,var(--vacc,#f7c321));padding:2px 7px;border-radius:99px;
+}
+.vhc-reset{
+  margin-top:10px;padding:5px 11px;border-radius:9px;border:1px solid var(--line);
+  background:transparent;color:var(--muted-2);font-family:inherit;font-size:11px;cursor:pointer;
+}
+.vhc-reset:hover{border-color:#ff6b6b55;color:#ff9a9a}
+
+/* ---------- شيبس المحتوى ---------- */
+.vhc-panel{margin-top:2px;padding:12px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(255,255,255,.035)}
+.vhc-chips{display:flex;flex-wrap:wrap;gap:7px}
+.vhc .vhc-chip{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:10px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-family:inherit;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.vhc .vhc-chip:hover{color:var(--text);border-color:rgba(255,255,255,.24)}
+.vhc .vhc-chip i{font-style:normal;font-family:var(--font-dis);font-size:10px;color:var(--muted-2)}
+.vhc .vhc-chip.active{
+  background:linear-gradient(120deg,rgba(0,212,232,.92),rgba(0,212,232,.66));
+  color:#04141a;font-weight:800;border-color:transparent;
+}
+.vhc .vhc-chip.active i{color:rgba(4,20,26,.7)}
+.vhc .vhc-more{border-style:dashed;color:var(--accent);background:transparent;font-weight:700}
+.vhc-chip[hidden]{display:none!important}
+
+/* ---------- المراحل: شارة رقم بلون المجال ---------- */
+.vhc .phase{
+  background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  border:1px solid var(--line);border-radius:18px;padding:4px 6px 10px;margin-bottom:12px;
+}
+.vhc .phase-num{
+  width:38px;height:38px;border-radius:12px;flex-shrink:0;
+  display:grid;place-items:center;
+  font-family:var(--font-dis);font-size:17px;color:#241a02;
+  background:linear-gradient(160deg,#fff4cf,var(--vacc,#f7c321) 62%,#b08a1e);
+  border:0;box-shadow:0 12px 26px -16px var(--vacc,var(--accent));
+}
+.vhc .phase.vhfc-done .phase-num{background:linear-gradient(160deg,#b9f8cf,#4ade80 62%,#16803f);color:#04220f}
+.vhc .phase .vhfc-head{padding:11px 10px}
+.vhc .phase .vhfc-t{font-size:15.5px;font-weight:800}
+.vhc .phase .vhfc-m{font-size:10.5px}
+/* شريط المراحل الملتصق بتاع الاتجاه ٤ اتشال — خريطة المحطات فوق بتقوم بالمهمة */
+.vhc .vhfc-bar{display:none!important}
+
+/* ---------- ديسكتوب ---------- */
+@media (min-width:1024px){
+  .vhc-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;margin-top:22px}
+  .vhc .vhc-h1{font-size:clamp(44px,4.6vw,60px);letter-spacing:-2px}
+  .vhc-sub{font-size:14px;margin-top:10px}
+  .vhc-desc{font-size:14.5px;max-width:60ch;margin-top:12px}
+  .vhc-stats{margin-top:22px;padding:14px 0;max-width:640px}
+  .vhc-stats b{font-size:30px}
+  .vhc-stats span{font-size:11px}
+  .vhc-side{margin-top:0;padding:16px 16px 14px;border-radius:20px;
+    background:rgba(255,255,255,.045);border:1px solid var(--line);
+    box-shadow:0 24px 60px -40px #000}
+  .vhc-side::before{content:"الخطوة الجاية";display:block;font-size:10.5px;letter-spacing:.1em;color:var(--muted-2);margin-bottom:10px}
+  .vhc-cta{padding:16px 18px}
+  .vhc-cta-txt b{font-size:16px}
+  .vhc-cta-txt small{font-size:11.5px}
+  .vhc-acts{gap:8px;margin-top:10px}
+  .vhc-act{flex-direction:row;gap:6px;font-size:11px;padding:10px 8px}
+  .vhc-lab{margin:34px 0 12px}
+  .vhc-lab h2{font-size:14px}
+  /* الديسكتوب: المحطات بتتقسم على العرض، ولو المجال عنده محطات كتير (زي الأمن
+     السيبراني ٤٦) الشريط بيتزحلق أفقيًا بدل ما يمدّ الصفحة */
+  .vhc-stations{overflow-x:auto;gap:12px}
+  .vhc-sta{width:auto;flex:1 1 0;min-width:132px;padding:14px 14px 13px}
+  .vhc-sta b{font-size:24px}
+  .vhc-sta-nm{font-size:13px;min-height:0}
+  .vhc-sta-sm{font-size:10px}
+  .vhc-panel{padding:16px}
+  .vhc .vhc-chip{height:34px;font-size:12px}
+  .vhc .phase .vhfc-t{font-size:17px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .vhc-cta,.vhc-sta,.vhc-pbar i{transition:none!important}
+}
+
+/* أدوات المسار (بانل المراحل + طريقة العرض) — شكل خفيف تحت الشيبس */
+.vhc .vpan-bar{margin:10px 0 8px;padding:8px 10px;border-radius:14px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.vhc .vpan-open{height:32px;padding:0 12px;font-size:11.5px;font-weight:700;
+  color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}
+.vhc .vpan-open svg{width:14px;height:14px}
+.vhc .vpan-bhint{font-size:10.5px}
+.vhc .sk-bar{margin:0 0 12px}
+.vhc .sk-lbl,.vhc .sk-hint{font-size:10.5px}
+.vhc .sk-tab{font-size:11.5px;padding:6px 13px}
+
+/* تصفير التقدم بقى سطر صغير جوه رأس الخريطة */
+.vhc .vhc-maphead{align-items:center}
+.vhc .vhc-reset{margin:0;padding:3px 9px;font-size:10.5px;line-height:1.6;
+  border-color:rgba(255,255,255,.1);color:rgba(164,156,203,.8)}
+/* مؤشر إن فيه محطات كمان على الشمال (سكرول) */
+@media (max-width:1023px){
+  .vhc-stations{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent);
+    mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent)}
+}
+/* سطر أدوات المسار بدون صندوق تقيل */
+.vhc .vpan-bar{background:none;border:0;padding:0;margin:8px 0 10px}
+.vhc .vpan-open{height:30px;padding:0 11px;border-radius:9px;font-size:11px}
