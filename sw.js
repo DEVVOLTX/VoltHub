@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-29.2';
+const VERSION = '2026-12-30.2';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -482,6 +482,16 @@ const SHELL = [
   './css/idioms.css',
   './js/idioms.js',
   './data/idioms.js',
+  './pages/professional-emails.html',
+  './css/professional-emails.css',
+  './js/professional-emails.js',
+  './data/professional-emails.js',
+  './data/pack-2026-12-30-email.js',
+  './pages/design-styles.html',
+  './css/design-styles.css',
+  './js/design-styles.js',
+  './data/design-styles.js',
+  './fonts/ds-hand.woff2',
   './js/playlists.js',
   './data/playlists-2026-12-23.js',
   './data/pack-2026-12-23-cyber.js',
