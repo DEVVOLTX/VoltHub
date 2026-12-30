@@ -1805,6 +1805,48 @@
       </a>`;
   }
 
+  /* ============================================================
+     التخصصات جوه «اللغات» — «بينتو المحطات» (ديسمبر ٣٠)
+     كارت لكل لغة بحجم مختلف حسب طول مسارها، وجوه كل كارت محطاته
+     الحقيقية (f.phases) وأول محطة معلّمة «تبدأ من هنا».
+     مستخدم في مجال اللغات بس — باقي المجالات لسه على subCardHTML.
+     ============================================================ */
+  const LSPEC_GLYPH = { english: 'Aa', german: 'ü', spanish: 'ñ', french: 'é', japanese: 'あ', korean: '한' };
+
+  function langSpecCard(f, size, parent) {
+    const p = fieldProgress(f);
+    const stages = (Array.isArray(f.outline) && f.outline.length
+      ? f.outline
+      : (f.phases || []).map(function (ph) { return ph && ph.title; })).filter(Boolean);
+    const glyph = LSPEC_GLYPH[f.id] || String(f.en || f.name || '').trim().charAt(0);
+    const cjk = /[\u3040-\u30ff\uac00-\ud7af]/.test(glyph) ? ' is-cjk' : '';
+    return `
+      <a class="lspec-card lspec-${size}" href="#/f/${f.id}/roadmap" style="${fieldVars(parent || f)}">
+        <span class="lspec-g${cjk}" aria-hidden="true">${esc(glyph)}</span>
+        <span class="lspec-hd">
+          <b class="lspec-name">${esc(f.name)}</b>
+          <i class="lspec-en">${esc(f.en || '')}</i>
+        </span>
+        ${stages.length ? `<span class="lspec-mark">تبدأ من هنا</span>
+        <span class="lspec-stops">${stages.map(function (t, i) {
+          return `<span class="lspec-st${i === 0 ? ' first' : ''}">${esc(t)}</span>`;
+        }).join('')}</span>` : ''}
+        <span class="lspec-ft"><b>${p.total}</b> خطوة <span class="lspec-go">افتح ←</span></span>
+      </a>`;
+  }
+
+  function langSpecsHTML(kids, parent) {
+    /* الأطول الأول، وأحجام الكروت على ترتيب الطول: أطول مسار عريض وكبير،
+       اللي بعده عمودين، الرابع عريض، والباقي كروت صغيرة. */
+    const sorted = kids.slice().sort(function (a, b) {
+      return fieldProgress(b).total - fieldProgress(a).total;
+    });
+    return `<div class="lspec-grid">${sorted.map(function (k, i) {
+      const size = i === 0 ? 'xl' : i <= 2 ? 'lg' : i === 3 ? 'md' : 'sm';
+      return langSpecCard(k, size, parent);
+    }).join('')}</div>`;
+  }
+
   /* التخصصات اللي بتتعرض جوه المجال الأب: أي مجال الأب فيه خطوة بتشاور على #/f/<id>/ (نفس منطق parentFieldOf) */
   function childFieldsOf(fieldId) {
     const f = fieldById(fieldId);
@@ -4125,9 +4167,10 @@ body.sx-focus-on{overflow:hidden}
         ${(() => {
           const kids = childFieldsOf(f.id).filter(k => !catOf(k.id) && !isArchived(k.id));
           if (!kids.length) return '';
-          return `<section class="subs">
+          const lspec = f.id === 'languages';
+          return `<section class="subs${lspec ? ' subs-lspec' : ''}">
             <div class="cg-head"><h3>التخصصات جوه ${esc(f.name)}</h3><span class="cg-n">${kids.length} تخصص</span><i></i></div>
-            <div class="subgrid">${kids.map(subCardHTML).join('')}</div>
+            ${lspec ? langSpecsHTML(kids, f) : `<div class="subgrid">${kids.map(subCardHTML).join('')}</div>`}
           </section>`;
         })()}
 

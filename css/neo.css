@@ -635,3 +635,54 @@ select option{background:#141033;color:#f2f0ff}
     min-height:36px;display:flex;align-items:center;font-size:13px;padding:4px 9px;
   }
 }
+
+/* ============================================================
+   التخصصات جوه «اللغات» — «بينتو المحطات» (2026-12-30)
+   كروت بأحجام مختلفة حسب طول المسار + محطات المسار الحقيقية.
+   بتتستخدم في مجال اللغات بس (section.subs-lspec).
+   ============================================================ */
+.subs-lspec .lspec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lspec-card{position:relative;display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:inherit;
+  padding:11px 12px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.022) 60%);
+  box-shadow:0 26px 52px -40px #000,inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.lspec-card:hover,.lspec-card:focus-visible{transform:translateY(-2px);border-color:var(--line-strong);
+  box-shadow:0 30px 60px -34px #000,inset 0 1px 0 rgba(255,255,255,.16)}
+.lspec-card::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:2px;width:56%;
+  background:linear-gradient(90deg,var(--fc),transparent);opacity:.9}
+.lspec-xl{grid-column:span 2;min-height:206px}
+.lspec-lg{min-height:196px}
+.lspec-md{grid-column:span 2;min-height:176px}
+.lspec-sm{min-height:168px}
+.lspec-g{position:absolute;top:-14px;left:-8px;font-family:var(--font-dis),sans-serif;font-size:64px;line-height:1;
+  color:var(--fc10);pointer-events:none;user-select:none}
+.lspec-g.is-cjk{font-family:'Noto Sans JP','Noto Sans KR','Droid Sans Fallback','Noto Sans Arabic',sans-serif;font-size:56px}
+.lspec-xl .lspec-g{font-size:96px;top:-20px;left:0}
+.lspec-hd{position:relative;z-index:1;display:block}
+.lspec-name{display:block;font-size:15px;font-weight:900;line-height:1.15}
+.lspec-en{display:block;font-size:9.5px;color:var(--muted-2);margin-top:3px;line-height:1.35}
+.lspec-mark{position:relative;z-index:1;display:flex;align-items:center;gap:5px;margin-top:10px;
+  font-size:9px;font-weight:800;color:var(--fc70)}
+.lspec-mark::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--fc);box-shadow:0 0 8px var(--fc)}
+.lspec-mark::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--fc28),transparent)}
+.lspec-stops{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.lspec-st{font-size:9px;font-weight:700;color:var(--muted);padding:3px 7px;border-radius:7px;white-space:nowrap;
+  background:rgba(255,255,255,.055);border:1px solid var(--line)}
+.lspec-lg .lspec-st,.lspec-sm .lspec-st{font-size:8px;padding:1px 5px}
+.lspec-st.first{color:#1a1206;font-weight:800;background:var(--fc);border-color:var(--fc)}
+.lspec-ft{position:relative;z-index:1;margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:5px;
+  font-size:10px;color:var(--muted-2)}
+.lspec-ft b{font-size:15px;font-weight:900;color:var(--fc)}
+.lspec-go{margin-inline-start:auto;font-size:10.5px;font-weight:800;color:var(--fc70)}
+@media(min-width:860px){
+  .subs-lspec .lspec-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .lspec-card{padding:14px}
+  .lspec-name{font-size:17px}
+  .lspec-xl{min-height:206px}
+  .lspec-lg{min-height:206px}
+  .lspec-md{min-height:186px}
+  .lspec-sm{min-height:186px}
+  .lspec-st{font-size:9.5px;padding:4px 8px}
+  .lspec-xl .lspec-g{font-size:120px}
+}
