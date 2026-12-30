@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قالب: أجزاء المنتج — VoltHub</title>
+<meta name="description" content="قالب صفحة «أجزاء المنتج»: رسم متفكك بهوية فولتهب + أرقام على القطع + قايمة مرقّمة تحتها. الكالآوتس تتحول لقايمة على الموبايل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/parts.css">
+</head>
+<body class="pp-page">
+
+<!-- ══════════ الهيدر: بدّل الشيب بس (نوع المنتج) ══════════ -->
+<header class="pp-head">
+  <a class="pp-brand" href="/" aria-label="فولتهب">
+    <span class="pp-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 2 5 13.2h5.1L9.6 22 19 10.4h-5.4L13.5 2Z" fill="#fff"/></svg></span>
+    <span class="pp-word">فولت<span>هب</span></span>
+  </a>
+  <span class="pp-chip">TEMPLATE · EXPLODED VIEW</span>
+</header>
+
+<main class="pp-main">
+  <!-- ══════════ سلوت ١: العنوان + سطر الوصف ══════════ -->
+  <h1 class="pp-title">قالب: <em>أجزاء المنتج</em></h1>
+  <p class="pp-sub">ده القالب اللي بتتبني عليه أي صفحة «أجزاء المنتج»: رسم متفكك من الأول SVG، كل قطعة مرقّمة على الرسم، وتحتيه قايمة مرقّمة بنفس الأرقام فيها الاسم والوظيفة والمقاس. على الموبايل الكالآوتس بتختفي والرسم بيتقرّب، والقايمة هي اللي بتحكي.</p>
+
+  <div class="pp-sec-h"><span class="pp-sec-n">01</span><span class="pp-sec-t">الرسم المتفكك</span><span class="pp-sec-l"></span></div>
+  <section class="pp-stage">
+    <!-- ══════════ سلوت ٢: الـSVG ══════════
+         · الرسم inline SVG واحد، مفيش صور من بره ومفيش iframe.
+         · viewBox ثابت 0 0 1500 830 للديسكتوب، والكالآوتس جوه <g class="pv-cal">.
+         · الأرقام على القطع: دايرة بيضا + رقم، وبتفضل ظاهرة على الموبايل. -->
+    <svg id="pv-svg" viewBox="0 0 1500 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="قالب رسم متفكك: ستة أجزاء مرقّمة فوق بعض"><g transform="translate(0,-16)"><polygon points="960,640 1003.2,615.7 1003.2,637.7 960,662" fill="#191922" stroke="#7c7c92" stroke-width="1.4" stroke-linejoin="round"/><rect x="400" y="640" width="560" height="22" rx="3" fill="#24242e" stroke="#7c7c92" stroke-width="1.4"/><polygon points="400,640 443.2,615.7 1003.2,615.7 960,640" fill="#3d3d4b" stroke="#7c7c92" stroke-width="1.4" stroke-linejoin="round"/><circle cx="440" cy="651" r="5" fill="#0c0c11" stroke="#6b6b7b"/><circle cx="920" cy="651" r="5" fill="#0c0c11" stroke="#6b6b7b"/><text x="680" y="656" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="13" fill="#9aa0b4" letter-spacing="1">BASE</text><polygon points="930,545 970.0,522.5 970.0,548.5 930,571" fill="#131a28" stroke="#7c7c92" stroke-width="1.4" stroke-linejoin="round"/><rect x="430" y="545" width="500" height="26" rx="3" fill="#1b2436" stroke="#7c7c92" stroke-width="1.4"/><polygon points="430,545 470.0,522.5 970.0,522.5 930,545" fill="#2c3a55" stroke="#7c7c92" stroke-width="1.4" stroke-linejoin="round"/><text x="680" y="564" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="13" fill="#9aa0b4" letter-spacing="1">FRAME</text><polygon points="870,430 900.4,412.9 900.4,486.9 870,504" fill="#16203f" stroke="#00d4e8" stroke-width="1.4" stroke-linejoin="round"/><rect x="470" y="430" width="400" height="74" rx="3" fill="#1d2a55" stroke="#00d4e8" stroke-width="1.4"/><polygon points="470,430 500.4,412.9 900.4,412.9 870,430" fill="#31427f" stroke="#00d4e8" stroke-width="1.4" stroke-linejoin="round"/><rect x="496" y="468" width="24" height="10" rx="2" fill="#4b4b66"/><rect x="536" y="468" width="24" height="10" rx="2" fill="#4b4b66"/><rect x="576" y="468" width="24" height="10" rx="2" fill="#4b4b66"/><rect x="616" y="468" width="24" height="10" rx="2" fill="#4b4b66"/><rect x="690" y="450" width="88" height="36" rx="4" fill="#2b2b3d" stroke="#7f7fa8" stroke-width=".9"/><text x="734" y="474" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="13" fill="#c7d2fe" letter-spacing="1">MCU</text><text x="580" y="496" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="13" fill="#a9e9f3" letter-spacing="1">BOARD</text><polygon points="830,330 854.0,316.5 854.0,380.5 830,394" fill="#29123f" stroke="#00d4e8" stroke-width="1.4" stroke-linejoin="round"/><rect x="510" y="330" width="320" height="64" rx="3" fill="#3a1a55" stroke="#00d4e8" stroke-width="1.4"/><polygon points="510,330 534.0,316.5 854.0,316.5 830,330" fill="#5a2b83" stroke="#00d4e8" stroke-width="1.4" stroke-linejoin="round"/><text x="670" y="370" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="14" fill="#f0c9ff" letter-spacing="1">MODULE</text><path d="M830 342 L884 296" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/><circle cx="888" cy="292" r="11" fill="none" stroke="#22d3ee" stroke-width="4"/><polygon points="850,250 870.8,238.3 870.8,278.3 850,290" fill="#0c2a31" stroke="#4ade80" stroke-width="1.4" stroke-linejoin="round"/><rect x="490" y="250" width="360" height="40" rx="3" fill="#123f47" stroke="#4ade80" stroke-width="1.4"/><polygon points="490,250 510.8,238.3 870.8,238.3 850,250" fill="#1d606c" stroke="#4ade80" stroke-width="1.4" stroke-linejoin="round"/><path d="M490 250 q180 -54 360 0" fill="none" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 6" opacity=".75"/><text x="670" y="276" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="13" fill="#bbf7d0" letter-spacing="1">COVER</text><path d="M644 158 v32 a26 10.4 0 0 0 52 0 v-32 z" fill="#3b4a63" stroke="#00d4e8" stroke-width="1.5"/><ellipse cx="670" cy="158" rx="26" ry="10.4" fill="#93a9c7" stroke="#00d4e8" stroke-width="1.5"/><path d="M670 190 q0 30 0 46" fill="none" stroke="rgba(34,211,238,.45)" stroke-width="2" stroke-dasharray="5 6"/><text x="670" y="140" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="12" fill="#9fe9f2" letter-spacing="1">SCREW</text><line x1="675" y1="236" x2="675" y2="250" stroke="rgba(167,139,250,.42)" stroke-width="2" stroke-dasharray="6 7"/><line x1="675" y1="290" x2="675" y2="330" stroke="rgba(167,139,250,.42)" stroke-width="2" stroke-dasharray="6 7"/><line x1="675" y1="394" x2="675" y2="430" stroke="rgba(167,139,250,.42)" stroke-width="2" stroke-dasharray="6 7"/><line x1="675" y1="504" x2="675" y2="545" stroke="rgba(167,139,250,.42)" stroke-width="2" stroke-dasharray="6 7"/><line x1="675" y1="571" x2="675" y2="640" stroke="rgba(167,139,250,.42)" stroke-width="2" stroke-dasharray="6 7"/><circle cx="712" cy="158" r="20" fill="#ffffff" stroke="rgba(0,0,0,.3)"/><text x="712" y="165" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="21" font-weight="700" fill="#0b0826">6</text><circle cx="852" cy="268" r="20" fill="#ffffff" stroke="rgba(0,0,0,.3)"/><text x="852" y="275" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="21" font-weight="700" fill="#0b0826">5</text><circle cx="832" cy="362" r="20" fill="#ffffff" stroke="rgba(0,0,0,.3)"/><text x="832" y="369" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="21" font-weight="700" fill="#0b0826">4</text><circle cx="872" cy="466" r="20" fill="#ffffff" stroke="rgba(0,0,0,.3)"/><text x="872" y="473" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="21" font-weight="700" fill="#0b0826">3</text><circle cx="932" cy="556" r="20" fill="#ffffff" stroke="rgba(0,0,0,.3)"/><text x="932" y="563" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="21" font-weight="700" fill="#0b0826">2</text><circle cx="962" cy="650" r="20" fill="#ffffff" stroke="rgba(0,0,0,.3)"/><text x="962" y="657" text-anchor="middle" direction="ltr" font-family="JetBrains Mono, monospace" font-size="21" font-weight="700" fill="#0b0826">1</text><g class="pv-cal"><polyline points="1236,158 712,158" fill="none" stroke="rgba(0,212,232,.45)" stroke-width="1.6" stroke-dasharray="5 5"/><text x="1240" y="166" text-anchor="end" direction="rtl" font-family="Cairo, sans-serif" font-size="24" font-weight="700" fill="#e9e4ff">اسم الجزء 6</text><polyline points="1236,268 852,268" fill="none" stroke="rgba(0,212,232,.45)" stroke-width="1.6" stroke-dasharray="5 5"/><text x="1240" y="276" text-anchor="end" direction="rtl" font-family="Cairo, sans-serif" font-size="24" font-weight="700" fill="#e9e4ff">اسم الجزء 5</text><polyline points="1236,362 832,362" fill="none" stroke="rgba(0,212,232,.45)" stroke-width="1.6" stroke-dasharray="5 5"/><text x="1240" y="370" text-anchor="end" direction="rtl" font-family="Cairo, sans-serif" font-size="24" font-weight="700" fill="#e9e4ff">اسم الجزء 4</text><polyline points="1236,466 872,466" fill="none" stroke="rgba(0,212,232,.45)" stroke-width="1.6" stroke-dasharray="5 5"/><text x="1240" y="474" text-anchor="end" direction="rtl" font-family="Cairo, sans-serif" font-size="24" font-weight="700" fill="#e9e4ff">اسم الجزء 3</text><polyline points="1236,556 932,556" fill="none" stroke="rgba(0,212,232,.45)" stroke-width="1.6" stroke-dasharray="5 5"/><text x="1240" y="564" text-anchor="end" direction="rtl" font-family="Cairo, sans-serif" font-size="24" font-weight="700" fill="#e9e4ff">اسم الجزء 2</text><polyline points="1236,650 962,650" fill="none" stroke="rgba(0,212,232,.45)" stroke-width="1.6" stroke-dasharray="5 5"/><text x="1240" y="658" text-anchor="end" direction="rtl" font-family="Cairo, sans-serif" font-size="24" font-weight="700" fill="#e9e4ff">اسم الجزء 1</text></g></g></svg>
+    <p class="pp-hint">الأرقام على القطع هي نفس أرقام القايمة تحت. على الموبايل الكالآوتس بتتحول لقايمة مرقّمة، والرسم بيتقرّب على القطع نفسها.</p>
+  </section>
+
+  <div class="pp-sec-h"><span class="pp-sec-n">02</span><span class="pp-sec-t">المفتاح: كل قطعة ووظيفتها</span><span class="pp-sec-l"></span></div>
+  <!-- ══════════ سلوت ٣: القايمة المرقّمة ══════════
+       · ترتيب الـ<ol> هو ترتيب الأرقام على الرسم بالظبط.
+       · كل بند: <b>الاسم</b> + <p>جملة وظيفة</p> + <span class="spec">المقاس</span>.
+       · الـspec دايماً dir="ltr" عشان اللاتيني ميتقلبش. -->
+  <ol class="pp-key">
+    <li><span class="n">1</span><div>
+      <b>القطعة السفلية</b>
+      <p>سطر واحد: بتعمل إيه، وفين بتركب، وليه موجودة. من غير كلام حشو.</p>
+      <span class="spec" dir="ltr">SPEC · 00 mm</span>
+    </div></li>
+    <li><span class="n">2</span><div>
+      <b>الهيكل</b>
+      <p>سطر واحد: بتعمل إيه، وفين بتركب، وليه موجودة. من غير كلام حشو.</p>
+      <span class="spec" dir="ltr">SPEC · 00 mm</span>
+    </div></li>
+    <li><span class="n">3</span><div>
+      <b>لوحة التحكم</b>
+      <p>سطر واحد: بتعمل إيه، وفين بتركب، وليه موجودة. من غير كلام حشو.</p>
+      <span class="spec" dir="ltr">SPEC · 00 mm</span>
+    </div></li>
+    <li><span class="n">4</span><div>
+      <b>الوحدة الرئيسية</b>
+      <p>سطر واحد: بتعمل إيه، وفين بتركب، وليه موجودة. من غير كلام حشو.</p>
+      <span class="spec" dir="ltr">SPEC · 00 mm</span>
+    </div></li>
+    <li><span class="n">5</span><div>
+      <b>الغطاء</b>
+      <p>سطر واحد: بتعمل إيه، وفين بتركب، وليه موجودة. من غير كلام حشو.</p>
+      <span class="spec" dir="ltr">SPEC · 00 mm</span>
+    </div></li>
+    <li><span class="n">6</span><div>
+      <b>وصلة التثبيت</b>
+      <p>سطر واحد: بتعمل إيه، وفين بتركب، وليه موجودة. من غير كلام حشو.</p>
+      <span class="spec" dir="ltr">SPEC · 00 mm</span>
+    </div></li>
+  </ol>
+
+  <aside class="pp-note"><b>ليه الأرقام على الرسم والقايمة تحته؟</b> الكالآوتس على الرسم بتكدس النص فوق الرسم وتخرب الشكل على الموبايل. الأرقام بتفضل صغيرة وواضحة، والقايمة تحت بتدي مساحة لسطرين تلاتة لكل قطعة من غير ما تلمس الرسم.</aside>
+
+  <div class="pp-sec-h"><span class="pp-sec-n">03</span><span class="pp-sec-t">طريقة الاستخدام</span><span class="pp-sec-l"></span></div>
+  <ol class="pp-key">
+    <li><span class="n">1</span><div><b>انسخ الصفحة</b><p>خد <code>pages/parts-drone.html</code> كمرجع حقيقي، أو انسخ الملف ده، وغيّر اسمه لاسم المنتج: <code>pages/parts-&lt;product&gt;.html</code>.</p><span class="spec" dir="ltr">pages/parts-*.html</span></div></li>
+    <li><span class="n">2</span><div><b>بدّل الرسم</b><p>الـSVG جوه <code>&lt;section class="pp-stage"&gt;</code>. حافظ على <code>id="pv-svg"</code> وعلى <code>&lt;g class="pv-cal"&gt;</code> حوالين الكالآوتس، وعلى دايرة بيضا + رقم لكل قطعة.</p><span class="spec" dir="ltr">inline SVG · viewBox 1500×830</span></div></li>
+    <li><span class="n">3</span><div><b>املأ القايمة</b><p>بند لكل قطعة بنفس ترتيب الأرقام: اسم، جملة وظيفة، ومقاس. لو زوّدت قطعة، زوّد رقم على الرسم وزوّد بند في نفس المكان.</p><span class="spec" dir="ltr">ol.pp-key</span></div></li>
+    <li><span class="n">4</span><div><b>راجع على ٣٩٠ و ١٤٤٠</b><p>افتح الصفحة على عرض ٣٩٠: الكالآوتس لازم تختفي والأرقام تفضل باينة. وعلى ١٤٤٠: الكالآوتس تلزق في مكانها على يمين وشمال الرسم.</p><span class="spec" dir="ltr">390 · 1440</span></div></li>
+  </ol>
+</main>
+
+<footer class="pp-foot">
+  <span class="src">الرسومات من الأول SVG بهوية فولتهب — مفيش أي صورة أو أصل من مراجع برّه. لو المصدر العلمي اتذكر، بيتكتب هنا مع الرابط.</span>
+  <span class="url" dir="ltr">volt-hub-tau.vercel.app</span>
+</footer>
+
+<script>
+/* على الموبايل بنقرّب على الرسم ونشيل هوامش الكالآوتس (اللي بتبقى قايمة تحت) */
+(function(){
+  var s = document.getElementById('pv-svg');
+  if(!s) return;
+  var full = '0 0 1500 740', tight = '392 108 606 556';
+  function fit(){ s.setAttribute('viewBox', window.innerWidth <= 860 ? tight : full); }
+  window.addEventListener('resize', fit); fit();
+})();
+</script>
+</body>
+</html>

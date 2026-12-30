@@ -1,0 +1,133 @@
+/* ============================================================
+   VoltHub — صفحات «أجزاء المنتج» (Exploded view)
+   الهوية من متغيّرات الموقع نفسها (neo.css / style.css)
+   الملف ده بيخدم pages/parts-drone.html وأي صفحة أجزاء تانية.
+   ============================================================ */
+
+:root{
+  --bg:#06040f;
+  --bg-2:#0b0826;
+  --accent:#00d4e8;
+  --accent-2:#a78bfa;
+  --purple:#7c3aed;
+  --text:#f2f0ff;
+  --muted:#b9b2dc;
+  --muted-2:#a49ccb;
+  --line:rgba(255,255,255,.12);
+  --line-strong:rgba(255,255,255,.2);
+  --radius:20px;
+  --font-ar:'Cairo','Noto Sans Arabic',sans-serif;
+  --font-dis:'Anton','Cairo',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+
+*{box-sizing:border-box}
+html{background:#06040f}
+body.pp-page{
+  margin:0; padding:0; color:var(--text); font-family:var(--font-ar);
+  background:
+    radial-gradient(900px 620px at 88% -10%, rgba(124,58,237,.45), transparent 62%),
+    radial-gradient(760px 520px at 4% 4%, rgba(0,212,232,.12), transparent 60%),
+    linear-gradient(180deg,#070517 0%,#0b0826 42%,#120a2c 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+.pp-page a{color:inherit}
+
+/* ---------- الهيدر ---------- */
+.pp-head{
+  max-width:1180px; margin:0 auto; padding:18px 20px 0;
+  display:flex; align-items:center; gap:14px;
+}
+.pp-brand{ display:flex; align-items:center; gap:10px; text-decoration:none }
+.pp-mark{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#a78bfa,#7c3aed);
+  box-shadow:0 0 24px rgba(124,58,237,.7), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.pp-mark svg{width:19px;height:19px}
+.pp-word{ font-family:var(--font-dis); font-size:21px; letter-spacing:.01em }
+.pp-word span{ color:var(--accent) }
+.pp-chip{
+  margin-inline-start:auto; font-family:var(--font-mono); font-size:11.5px; letter-spacing:.1em;
+  color:var(--muted); border:1px solid var(--line-strong); border-radius:999px; padding:7px 14px;
+  background:rgba(255,255,255,.05); white-space:nowrap;
+}
+
+/* ---------- المحتوى ---------- */
+.pp-main{ max-width:1180px; margin:0 auto; padding:26px 20px 40px }
+.pp-title{ margin:0; font-size:clamp(1.6rem,4.6vw,2.5rem); font-weight:900; line-height:1.25; letter-spacing:-.5px }
+.pp-title em{ font-style:normal; color:var(--accent) }
+.pp-sub{ margin:10px 0 0; font-size:clamp(.9rem,2.6vw,1rem); line-height:1.8; color:var(--muted); max-width:70ch }
+
+.pp-sec-h{ display:flex; align-items:center; gap:10px; margin:26px 0 12px }
+.pp-sec-n{
+  font-family:var(--font-mono); font-size:11px; font-weight:700; color:#0b0826;
+  background:linear-gradient(145deg,#a78bfa,#7c3aed); border-radius:7px; padding:3px 8px;
+}
+.pp-sec-t{ font-size:1.02rem; font-weight:800 }
+.pp-sec-l{ flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent) }
+
+/* ---------- لوحة الرسم ---------- */
+.pp-stage{
+  position:relative; border-radius:var(--radius); border:1px solid var(--line);
+  background:linear-gradient(165deg,rgba(124,58,237,.16),rgba(0,212,232,.05) 58%,rgba(255,255,255,.03));
+  box-shadow:0 26px 60px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.07);
+  padding:10px 12px 6px; overflow:hidden;
+}
+.pp-stage svg{ display:block; width:100%; height:auto; max-height:78vh }
+.pp-hint{ margin:2px 4px 6px; font-size:.76rem; color:var(--muted-2); text-align:center }
+
+/* ---------- المفتاح ---------- */
+.pp-key{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0; padding:0; list-style:none }
+.pp-key li{
+  display:flex; gap:12px; align-items:flex-start;
+  border:1px solid var(--line); border-radius:16px; padding:13px 15px;
+  background:rgba(255,255,255,.04);
+}
+.pp-key .n{
+  flex:0 0 28px; width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+  background:#fff; color:#0b0826; font-family:var(--font-mono); font-size:14px; font-weight:700;
+}
+.pp-key b{ display:block; font-size:.98rem; font-weight:800; color:#fff; margin-bottom:3px }
+.pp-key p{ margin:0; font-size:.86rem; line-height:1.65; color:var(--muted) }
+.pp-key .spec{
+  display:inline-block; margin-top:7px; font-family:var(--font-mono); font-size:11px; letter-spacing:.02em;
+  color:#9fe9f2; border:1px solid rgba(0,212,232,.32); background:rgba(0,212,232,.09);
+  border-radius:7px; padding:2px 8px;
+}
+
+/* ---------- ملاحظة ---------- */
+.lat{ direction:ltr; unicode-bidi:isolate; white-space:nowrap; }
+
+.pp-key code, .pp-note code{
+  font-family:var(--font-mono); font-size:.8em; direction:ltr; unicode-bidi:embed;
+  display:inline-block; background:rgba(0,212,232,.10); border:1px solid rgba(0,212,232,.22);
+  border-radius:5px; padding:1px 6px; color:#9fe9f2; line-height:1.5;
+}
+
+.pp-note{
+  margin-top:16px; border-radius:16px; padding:14px 18px;
+  border:1px solid rgba(167,139,250,.3); background:rgba(124,58,237,.12);
+  font-size:.88rem; line-height:1.75; color:var(--muted);
+}
+.pp-note b{ color:#fff }
+
+/* ---------- الفوتر ---------- */
+.pp-foot{
+  max-width:1180px; margin:0 auto; padding:18px 20px 40px; display:flex; gap:14px;
+  align-items:center; justify-content:space-between; flex-wrap:wrap;
+  border-top:1px solid var(--line);
+}
+.pp-foot .src{ font-size:.78rem; color:var(--muted-2); line-height:1.6; max-width:74ch }
+.pp-foot .url{ font-family:var(--font-mono); font-size:.8rem; color:var(--accent); white-space:nowrap }
+
+/* ---------- موبايل ---------- */
+@media (max-width:860px){
+  .pp-key{ grid-template-columns:1fr }
+  .pp-stage svg{ max-height:none }
+  /* الكالآوتس تختفي، والأرقام على الأجزاء + القايمة تحت هي اللي بتحكي */
+  .pp-stage svg .pv-cal{ display:none }
+  .pp-stage{ padding:4px 2px 0 }
+  .pp-hint{ font-size:.72rem; padding:0 6px }
+}

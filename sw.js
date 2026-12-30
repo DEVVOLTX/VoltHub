@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-30.12';
+const VERSION = '2026-12-30.13';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -511,6 +511,9 @@ const SHELL = [
   './fonts/amiri-quran.woff2',
   './data/pack-2026-12-30-reminders.js',
   './pages/infographic.html',
+  './pages/parts-drone.html',
+  './pages/parts-template.html',
+  './css/parts.css',
   './css/infographic.css',
   './assets/infographics/fire-colors.png',
   './assets/infographics/template-guide.png'

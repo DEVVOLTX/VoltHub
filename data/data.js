@@ -42563,7 +42563,7 @@ window.VOLTHUB_DATA.library = {
   "icon": "route",
   "tagline": "من فهم مكونات الطايرة وأول طيران آمن، للتصوير الجوي اللي بيتباع، لبناء FPV بيدك — مع القانون المصري من الأول مش بعد المشكلة.",
   "level": "من الصفر",
-  "duration": "٥ مراحل · ١٥ خطوة",
+  "duration": "٥ مراحل · ١٦ خطوة",
   "tools": [
    "calculator",
    "converter",
@@ -42844,6 +42844,26 @@ window.VOLTHUB_DATA.library = {
       "phaseTitle": "بناء FPV من الصفر",
       "phaseIndex": 3,
       "order": 2
+     },
+     {
+      "title": "أجزاء الدرون في رسم متفكك",
+      "desc": "صفحة واحدة فيها الطايرة مفكوكة: كل قطعة في مكانها في الستاك، مرقّمة على الرسم، وتحتيه قايمة بنفس الأرقام فيها اسم القطعة ووظيفتها والمقاس. استخدمها كمرجع بصري قبل ما تشتري: تعرف إيه اللي بيركب على إيه، وإيه اللي لازم يكون متوافق في الفولت والأمبير والمقاس.",
+      "time": "ساعة",
+      "links": [
+       {
+        "name": "افتح الرسم المتفكك ←",
+        "url": "/pages/parts-drone.html"
+       },
+       {
+        "name": "flymod.net — مكونات FPV",
+        "url": "https://flymod.net/en/txt/fpv-drone-parts"
+       }
+      ],
+      "id": "drones:3:3",
+      "fieldId": "drones",
+      "phaseTitle": "بناء FPV من الصفر",
+      "phaseIndex": 3,
+      "order": 3
      }
     ],
     "video": {
