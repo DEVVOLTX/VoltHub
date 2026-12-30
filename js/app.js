@@ -5514,7 +5514,7 @@ body.sx-focus-on{overflow:hidden}
             </div>` : ''}
             ${s.parts && s.parts.length ? partsHTML(s.parts) : ''}
             ${s.preview ? previewHTML(s.preview) : ''}
-            ${s.img ? `<figure class="s-stepimg" style="margin:12px 0 0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden;background:rgba(128,128,128,.05)"><img src="${esc(s.img.src)}" alt="${esc(s.img.alt || '')}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">${s.img.caption ? `<figcaption style="padding:8px 12px;font-size:.78rem;opacity:.72;line-height:1.6">${esc(s.img.caption)}</figcaption>` : ''}</figure>` : ''}
+            ${stepImgHTML(s.img)}
             ${s.video ? videoCard(s.video) : ''}
             ${s.yt && s.yt.length ? chansHTML(s.yt) : ''}
             ${s.kit && s.kit.length ? kitHTML(s.kit) : ''}
@@ -5529,6 +5529,21 @@ body.sx-focus-on{overflow:hidden}
           </div>
         </div>
       </article>`;
+  }
+
+  /* صورة جوه الخطوة: أبعاد معروفة (مفيش قفزة في التخطيط)، lazy، وبتفتح بالحجم الكامل */
+  function stepImgHTML(img) {
+    if (!img || !img.src) return '';
+    const w = Number(img.w) || 0, h = Number(img.h) || 0;
+    const portrait = w && h && h > w;
+    const dims = (w && h) ? ` width="${w}" height="${h}"` : '';
+    const fit = portrait ? ';max-width:min(100%,520px);margin-inline:auto' : '';
+    return `<figure class="s-stepimg" style="margin:12px 0 0;border:1px solid rgba(128,128,128,.25);border-radius:12px;overflow:hidden;background:rgba(128,128,128,.05)">`
+      + `<a href="${esc(img.src)}" target="_blank" rel="noopener noreferrer" style="display:block">`
+      + `<img src="${esc(img.src)}" alt="${esc(img.alt || '')}"${dims} loading="lazy" decoding="async" style="display:block;width:100%;height:auto${fit}">`
+      + `</a>`
+      + (img.caption ? `<figcaption style="padding:8px 12px;font-size:.78rem;opacity:.72;line-height:1.6">${esc(img.caption)}</figcaption>` : '')
+      + `</figure>`;
   }
 
   const KIT_LABEL = { ide: '🖥 محرر / IDE', rt: '⚙️ تشغيل / كومبايلر', pkg: '📦 مدير حزم', play: '🌐 تجربة في المتصفح' };
