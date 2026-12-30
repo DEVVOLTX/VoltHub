@@ -1,16 +1,23 @@
 name: تحديث محتوى فولتهب
 
-# بيحدّث ٥ ملفات بس، ولو مفيش تغيير مبيعملش commit:
+# بيحدّث ٦ ملفات بس، ولو مفيش تغيير مبيعملش commit:
 #   assets/cyber-news.json          ← CISA KEV + NVD (من غير أي مفتاح)
 #   assets/cyber-opportunities.json ← Gemini + تحقق من كل لينك
 #   assets/cyber-courses.json       ← Gemini + تحقق من كل لينك
 #   assets/cyber-books.json         ← Gemini + تحقق من كل لينك
 #   assets/cyber-notes.json         ← Gemini + تحقق من كل لينك
+#   assets/cyber-tools.json         ← Gemini + تحقق من كل لينك
+#
+# سكربت الثغرات بيدمج ومبيمسحش: أي عنصر موجود بيفضل مكانه (خصوصًا الأخبار
+# المكتوبة بإيدينا اللي من غير CVE)، والترتيب بالأهمية: المثبّت ← الأخبار
+# اليدوية الجديدة ← KEV الحديث ← NVD ← أرشيف KEV.
 
 on:
   schedule:
-    # كل يوم 04:23 UTC = 06:23 صباحًا بتوقيت القاهرة
-    - cron: '23 4 * * *'
+    # 19:00 UTC = 9 مساءً بتوقيت القاهرة. جيت‌هب في الواقع بيأخّر التشغيلات
+    # المجدولة ٧-٩ ساعات، فالتشغيلة بتحصل عمليًا 02:00-04:00 UTC
+    # = 04:00-06:00 صباحًا بتوقيت القاهرة (قبل الفجر).
+    - cron: '0 19 * * *'
   # زرار تشغيل يدوي من تاب Actions
   workflow_dispatch:
 
@@ -42,18 +49,28 @@ jobs:
           # أكواد CVE تتحط فوق القايمة بالترتيب (مفصولة بفاصلة). سيبها فاضية لو
           # عايز الترتيب بالدرجة بس. iis2bleed مثبّت هنا لأنه مش في KEV ودرجته 7.5.
           CYBER_NEWS_PINNED: 'CVE-2026-145705'
+          # الترتيب بالأهمية مش بالتاريخ
+          SORT_ORDER: importance
+          # 0 = مفيش سقف ومفيش قصّ: الأرشيف كله بيفضل (الملف حوالي ١.٥ ميجا)
+          MAX_ITEMS: '0'
+          RECENT_KEV_DAYS: '30'
+          EDITORIAL_DAYS: '14'
         run: node scripts/cyber-news.mjs
 
       - name: تحديث الفرص والكورسات والكتب والملاحظات (Gemini)
-        # لو الـsecret مش موجود، السكربت بيعدّي بهدوء من غير ما يفشل الـAction
+        # لو الـsecret مش موجود، السكربت مش بيفشّل الـAction بس بيسجّل تحذير
+        # واضح في صفحة التشغيلة (Summary + ::warning::)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # كل يوم بدل كل 3 أيام، وعنصر واحد متحقق كفاية عشان الملف يتكتب
+          AI_MIN_DAYS_BETWEEN_RUNS: '1'
+          AI_MIN_NEW: '1'
         run: node scripts/cyber-content.mjs
 
       - name: commit وpush لو فيه تغيير بس
         run: |
           set -euo pipefail
-          FILES="assets/cyber-news.json assets/cyber-opportunities.json assets/cyber-courses.json assets/cyber-books.json assets/cyber-notes.json"
+          FILES="assets/cyber-news.json assets/cyber-opportunities.json assets/cyber-courses.json assets/cyber-books.json assets/cyber-notes.json assets/cyber-tools.json"
           if git diff --quiet -- $FILES; then
             echo "مفيش تغيير — مش هنعمل commit"
             exit 0
