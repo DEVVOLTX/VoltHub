@@ -12341,6 +12341,9 @@ body.sx-focus-on{overflow:hidden}
     } else if (parts[0] === 'idioms') {
       /* #/idioms = صفحة تعبيرات الإنجليزي (pages/idioms) */
       location.replace('/pages/idioms'); return;
+    } else if (parts[0] === 'professional-emails') {
+      /* #/professional-emails = صفحة إيميلات مهنية (pages/professional-emails) */
+      location.replace('/pages/professional-emails'); return;
     } else if (parts[0] === 'dialects') {
       /* #/dialects = خريطة اللهجات والمحوّل (pages/dialects) */
       location.replace('/pages/dialects'); return;
