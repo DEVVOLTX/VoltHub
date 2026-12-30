@@ -47,7 +47,11 @@ const MIN_SCORE = numEnv('MIN_SCORE', 7);
 const MAX_ITEMS = intEnv('MAX_ITEMS', 0); // 0 = مفيش سقف: مفيش عنصر بيتمسح
 const MAX_NEW_KEV = intEnv('MAX_NEW_KEV', 6);
 const MAX_NEW_NVD = intEnv('MAX_NEW_NVD', 8);
-const SORT_ORDER = (process.env.SORT_ORDER || 'date').trim();
+const SORT_ORDER = (process.env.SORT_ORDER || 'importance').trim();
+/* KEV أحدث من كده بيعتبر «حديث» ويقعد فوق الأرشيف */
+const RECENT_KEV_DAYS = intEnv('RECENT_KEV_DAYS', 30);
+/* الأخبار اليدوية أحدث من كده بتقعد فوق الثغرات */
+const EDITORIAL_DAYS = intEnv('EDITORIAL_DAYS', 14);
 const PINNED = (process.env.CYBER_NEWS_PINNED || '')
   .split(',')
   .map((x) => x.trim().toUpperCase())
@@ -301,9 +305,68 @@ function cweOf(cve) {
   return [...new Set(list)].slice(0, 2);
 }
 
-function englishDesc(cve) {
-  const d = (cve.descriptions || []).find((x) => x.lang === 'en');
-  return clip(d ? d.value : '', EN_MAX);
+/* قاموس أنواع الثغرات: كود CWE ← سطر عربي قصير. مفيش أي إنجليزي في الكارت. */
+const CWE_AR = {
+  'CWE-20': 'تحقق إدخال ناقص',
+  'CWE-22': 'خروج من المسار (Path Traversal)',
+  'CWE-74': 'حقن عام',
+  'CWE-77': 'حقن أوامر',
+  'CWE-78': 'حقن أوامر نظام',
+  'CWE-79': 'حقن سكربت في الصفحة (XSS)',
+  'CWE-89': 'حقن SQL',
+  'CWE-94': 'تنفيذ كود',
+  'CWE-116': 'ترميز مخرجات غلط',
+  'CWE-119': 'كتابة خارج حدود المخزن',
+  'CWE-121': 'تجاوز مخزن على الـstack',
+  'CWE-122': 'تجاوز مخزن على الـheap',
+  'CWE-125': 'قراءة خارج حدود المخزن',
+  'CWE-190': 'تجاوز عددي',
+  'CWE-200': 'كشف بيانات',
+  'CWE-269': 'إدارة صلاحيات غلط',
+  'CWE-284': 'تحكم وصول غلط',
+  'CWE-287': 'ضعف في المصادقة',
+  'CWE-295': 'تحقق شهادة غلط',
+  'CWE-306': 'غياب المصادقة',
+  'CWE-319': 'نقل بيانات بدون تشفير',
+  'CWE-327': 'تشفير ضعيف',
+  'CWE-330': 'أرقام عشوائية ضعيفة',
+  'CWE-352': 'تزوير طلب (CSRF)',
+  'CWE-400': 'استهلاك موارد غير محدود',
+  'CWE-416': 'استخدام بعد التحرير',
+  'CWE-427': 'تحميل كود من مسار غير آمن',
+  'CWE-434': 'رفع ملفات خطرة',
+  'CWE-444': 'تهريب طلبات HTTP',
+  'CWE-476': 'مؤشر فاضي (NULL)',
+  'CWE-502': 'فك تسلسل بيانات غير موثوق',
+  'CWE-522': 'بيانات دخول محمية بشكل ضعيف',
+  'CWE-532': 'بيانات حساسة في اللوجات',
+  'CWE-601': 'تحويل مفتوح',
+  'CWE-611': 'قراءة ملفات خارجية (XXE)',
+  'CWE-640': 'استرجاع كلمة سر غير آمن',
+  'CWE-668': 'تعرّض مورد',
+  'CWE-732': 'صلاحيات ملفات غلط',
+  'CWE-787': 'كتابة خارج الحدود',
+  'CWE-798': 'كلمات سر مضمّنة في الكود',
+  'CWE-843': 'خلط أنواع (Type Confusion)',
+  'CWE-862': 'غياب التحقق من الصلاحية',
+  'CWE-863': 'تحقق صلاحية غلط',
+  'CWE-908': 'استخدام قيمة غير مهيّأة',
+  'CWE-918': 'تزوير طلب من السيرفر (SSRF)',
+  'CWE-1321': 'تلويث prototype',
+  'CWE-1333': 'تعبير نمطي بطيء (ReDoS)',
+  'CWE-NVD-NOINFO': 'نوع المشكلة مش محدد في السجل',
+  'CWE-NVD-OTHER': 'نوع المشكلة مش محدد في السجل',
+};
+
+const cweArOne = (code) => CWE_AR[String(code || '').trim().toUpperCase()] || 'ثغرة برمجية';
+
+/** سطر عربي قصير لنوع المشكلة من أكواد CWE — من غير أي إنجليزي */
+function cweArabic(codes) {
+  const list = (Array.isArray(codes) ? codes : [])
+  .map((c) => cweArOne(c))
+  .filter((v) => v && v !== 'ثغرة برمجية');
+  const uniq = [...new Set(list)].slice(0, 2);
+  return uniq.length ? uniq.join(' و ') : 'ثغرة برمجية';
 }
 
 function nvdItem(cve, knownExploited, compact) {
@@ -318,44 +381,45 @@ function nvdItem(cve, knownExploited, compact) {
   const sev = sevOf(score);
   const sevWord = sev === 'عالي' ? 'حرجة' : sev === 'متوسط' ? 'متوسطة' : 'خطيرة';
   const cwes = cweOf(cve);
-  const desc = englishDesc(cve);
+  const kindAr = cweArabic(cwes);
   const vendors = [...new Set(products.map((p) => p.vendor).filter(Boolean))].slice(0, 2);
 
   const labels = products.map((p) => p.label);
   const affectedParts = [];
   if (labels.length) {
-    const shown = labels.slice(0, 3).map((l) => '`' + l + '`').join(' و');
-    affectedParts.push(
-      `المنتجات اللي في بيانات الثغرة: ${shown}` + (labels.length > 3 ? ' وغيرها.' : '.')
-    );
+  const shown = labels.slice(0, 3).map((l) => '`' + l + '`').join(' و');
+  affectedParts.push(
+  `المنتجات اللي في بيانات الثغرة: ${shown}` + (labels.length > 3 ? ' وغيرها.' : '.')
+  );
   }
   if (versions.length) affectedParts.push(`النسخ المتأثرة: ${versions.map((v) => '`' + v + '`').join(' و')}.`);
   affectedParts.push('راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.');
 
   return {
-    date: dayOf(cve.published),
-    severity: sev || 'عالي',
-    score: typeof score === 'number' ? score : null,
-    cve: id,
-    kind: 'vuln',
-    product,
-    title: product
-      ? (knownExploited ? 'ثغرة مستغلة فعليًا في ' : `ثغرة ${sevWord} في `) + product
-      : `ثغرة ${sevWord} — التفاصيل في الوصف الرسمي`,
-    problem:
-      `NVD سجلتها بدرجة ${score == null ? 'من غير درجة' : score + ' من 10'}` +
-      (cvss && cvss.severity ? ` (${cvss.severity})` : '') +
-      (cwes.length ? `، نوع المشكلة: ${cwes.map((c) => '`' + c + '`').join(' و')}` : '') +
-      `. الوصف الرسمي: \`${desc}\``,
-    affected: compact
-      ? (labels.length ? `المنتجات المتأثرة: ${labels.slice(0, 2).map((l) => '`' + l + '`').join(' و')}.` : '')
-      : affectedParts.join(' '),
-    action: compact
-      ? `نزّل تحديث ${vendors.join(' / ') || 'المورّد'} الرسمي.`
-      : `دوّر على تحديث ${vendors.join(' / ') || 'المورّد'} الرسمي ونزّله أول ما ينزل. ` +
-        'لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.',
-    source_name: `NVD — ${id}`,
-    source_url: `https://nvd.nist.gov/vuln/detail/${id}`,
+  date: dayOf(cve.published),
+  severity: sev || 'عالي',
+  score: typeof score === 'number' ? score : null,
+  cve: id,
+  kind: 'vuln',
+  product,
+  title: product
+  ? (knownExploited ? 'ثغرة مستغلة فعليًا في ' : `ثغرة ${sevWord} في `) + product
+  : `ثغرة ${sevWord} — التفاصيل في صفحة الثغرة`,
+  problem:
+  `NVD سجلتها بدرجة ${score == null ? 'من غير درجة' : score + ' من 10'}` +
+  (cvss && cvss.severity ? ` (${cvss.severity})` : '') +
+  `، نوع المشكلة: ${kindAr}.` +
+  (product ? ` بتضرب ${product} تحديدًا،` : '') +
+  ' والتفاصيل الكاملة على صفحة الثغرة.',
+  affected: compact
+  ? (labels.length ? `المنتجات المتأثرة: ${labels.slice(0, 2).map((l) => '`' + l + '`').join(' و')}.` : '')
+  : affectedParts.join(' '),
+  action: compact
+  ? `نزّل تحديث ${vendors.join(' / ') || 'المورّد'} الرسمي.`
+  : `دوّر على تحديث ${vendors.join(' / ') || 'المورّد'} الرسمي ونزّله أول ما ينزل. ` +
+  'لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.',
+  source_name: `NVD — ${id}`,
+  source_url: `https://nvd.nist.gov/vuln/detail/${id}`,
   };
 }
 
@@ -364,13 +428,8 @@ function nvdItem(cve, knownExploited, compact) {
 /* CISA بتكرر نفس الجملة العامة في أغلب العناصر — مش محتاجة تتحط إنجليزي كل مرة */
 const BOILERPLATE_ACTION = /^apply (mitigations|updates) (in accordance with vendor instructions|per vendor instructions)/i;
 
-function actionLine(required) {
-  const text = String(required || '').trim();
-  if (!text) return 'ولو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد.';
-  if (BOILERPLATE_ACTION.test(text) || text.length > 260) {
-    return 'لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.';
-  }
-  return `المطلوب رسميًا من CISA: \`${clip(text, 200)}\`.`;
+function actionLine() {
+  return 'اعتمد على تحديث المورّد أو الحل المؤقت اللي بيحدده، وراجع التحذير الرسمي قبل ما تعتمد عليه.';
 }
 
 function kevItem(v, score, compact) {
@@ -380,33 +439,32 @@ function kevItem(v, score, compact) {
   const ransom = String(v.knownRansomwareCampaignUse || '').toLowerCase() === 'known';
   const due = v.dueDate ? ` (CISA حددت آخر ميعاد للجهات الفيدرالية: ${v.dueDate})` : '';
   const sev = sevOf(score) || 'عالي';
-  const cwes = (v.cwes || []).map((c) => '`' + c + '`').join(' و');
+  const kindAr = cweArabic((v.cwes || []).map((c) => String(c)));
 
   return {
-    date: dayOf(v.dateAdded),
-    severity: sev,
-    score: typeof score === 'number' ? score : null,
-    cve: v.cveID,
-    kind: 'vuln',
-    product: full,
-    title: `${full}: ثغرة بتتستغل فعلًا في الهجوم`,
-    problem:
-      `CISA ضافت \`${v.cveID}\` لكتالوج الثغرات المستغلة فعلًا (KEV)` +
-      (ransom ? '، والثغرة مستخدمة في حملات فدية معروفة' : '') +
-      `. الوصف الرسمي: \`${clip(v.shortDescription, compact ? 200 : EN_MAX)}\``,
-    affected: compact
-      ? `أي جهاز أو خدمة شغّالة بـ${full}${cwes ? ` (${cwes})` : ''}.`
-      : `أي جهاز أو خدمة شغّالة بـ${full}` +
-        (cwes ? ` (المشكلة من نوع ${cwes})` : '') +
-        '. النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.',
-    action: compact
-      ? `نزّل تحديث ${vendor || 'المورّد'} الرسمي${due}.`
-      : `نزّل تحديث ${vendor || 'المورّد'} الرسمي${due}. ${actionLine(v.requiredAction)}` +
-        (ransom
-          ? ' وافترض إن الجهاز ممكن يكون متاخد بالفعل: دوّر على آثار دخول، مش بس نزّل الباتش.'
-          : ''),
-    source_name: `CISA KEV — ${v.cveID}`,
-    source_url: `https://nvd.nist.gov/vuln/detail/${v.cveID}`,
+  date: dayOf(v.dateAdded),
+  severity: sev,
+  score: typeof score === 'number' ? score : null,
+  cve: v.cveID,
+  kind: 'vuln',
+  product: full,
+  title: `${full}: ثغرة بتتستغل فعلًا في الهجوم`,
+  problem:
+  `CISA ضافت \`${v.cveID}\` لكتالوج الثغرات المستغلة فعلًا (KEV)` +
+  (ransom ? '، والثغرة مستخدمة في حملات فدية معروفة' : '') +
+  `، نوع المشكلة: ${kindAr}.` +
+  ' التفاصيل الكاملة في تحذير المورّد وصفحة الثغرة.',
+  affected: compact
+  ? `أي جهاز أو خدمة شغّالة بـ${full}.`
+  : `أي جهاز أو خدمة شغّالة بـ${full}. النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.`,
+  action: compact
+  ? `نزّل تحديث ${vendor || 'المورّد'} الرسمي${due}.`
+  : `نزّل تحديث ${vendor || 'المورّد'} الرسمي${due}. ${actionLine()}` +
+  (ransom
+  ? ' وافترض إن الجهاز ممكن يكون متاخد بالفعل: دوّر على آثار دخول، مش بس نزّل الباتش.'
+  : ''),
+  source_name: `CISA KEV — ${v.cveID}`,
+  source_url: `https://nvd.nist.gov/vuln/detail/${v.cveID}`,
   };
 }
 
@@ -425,39 +483,46 @@ function tierOf(it, kevSet) {
   return 2;
 }
 
+/** ترتيب الأهمية: 0 مثبّت · 1 خبر يدوي جديد · 2 KEV حديث · 3 NVD/يدوي قديم · 4 أرشيف KEV */
+function rankOf(it, kevSet) {
+  const cves = cvesOf(it);
+  if (cves.some((c) => PINNED.includes(c))) return 0;
+  const src = String(it.source_name || '');
+  const isKev = cves.some((c) => kevSet.has(c)) || /^CISA KEV/i.test(src);
+  const isNvd = /^NVD\b/i.test(src);
+  const t = Date.parse(String(it.date || '') + 'T00:00:00Z');
+  const days = Number.isFinite(t) ? Math.floor((Date.parse(todayUTC() + 'T00:00:00Z') - t) / 86400000) : 9999;
+  if (it.manual === true || !cves.length) return days <= EDITORIAL_DAYS ? 1 : 3;
+  if (isKev) return days <= RECENT_KEV_DAYS ? 2 : 4;
+  return isNvd ? 3 : 3;
+}
+
 function sortItems(items, kevSet) {
   if (SORT_ORDER === 'keep') return items;
   const copy = items.slice();
   const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));
-  const byScore0 = (a, b) => scoreOf(b) - scoreOf(a);
+  const byScore = (a, b) => scoreOf(b) - scoreOf(a);
   if (SORT_ORDER === 'date') {
-    copy.sort((a, b) => byDate(a, b) || byScore0(a, b));
-    return copy;
+  copy.sort((a, b) => byDate(a, b) || byScore(a, b));
+  return copy;
   }
-  const byScore = byScore0;
   const byTier = (a, b) => tierOf(a, kevSet) - tierOf(b, kevSet);
-
   if (SORT_ORDER === 'kev') {
-    // المستغل فعلًا فوق الأول، وبعده الأعلى درجة
-    copy.sort((a, b) => byTier(a, b) || byScore(a, b) || byDate(a, b));
-    return copy;
+  copy.sort((a, b) => byTier(a, b) || byScore(a, b) || byDate(a, b));
+  return copy;
   }
-
-  // importance (افتراضي): مثبَّت ← درجة CVSS تنازلي ← KEV قبل غيره ← الأحدث
+  /* importance (افتراضي): مثبّت ← خبر يدوي جديد ← KEV حديث ← NVD/يدوي قديم ← أرشيف KEV */
   copy.sort((a, b) => {
-    const ta = tierOf(a, kevSet);
-    const tb = tierOf(b, kevSet);
-    if (ta === 0 && tb === 0) {
-      const ia = PINNED.findIndex((p) => cvesOf(a).includes(p));
-      const ib = PINNED.findIndex((p) => cvesOf(b).includes(p));
-      if (ia !== ib) return ia - ib;
-    }
-    if ((ta === 0) !== (tb === 0)) return ta === 0 ? -1 : 1;
-    const d = byScore(a, b);
-    if (d) return d;
-    const t = byTier(a, b);
-    if (t) return t;
-    return byDate(a, b);
+  const ra = rankOf(a, kevSet);
+  const rb = rankOf(b, kevSet);
+  if (ra !== rb) return ra - rb;
+  if (ra === 0) {
+  const ia = PINNED.findIndex((p) => cvesOf(a).includes(p));
+  const ib = PINNED.findIndex((p) => cvesOf(b).includes(p));
+  if (ia !== ib) return ia - ib;
+  }
+  if (ra === 1 || ra === 2 || ra === 4) return byDate(a, b) || byScore(a, b);
+  return byScore(a, b) || byDate(a, b);
   });
   return copy;
 }
@@ -473,6 +538,77 @@ function yearsOf(items) {
   return [...m.entries()]
     .sort((a, b) => b[0].localeCompare(a[0]))
     .map(([year, count]) => ({ year: Number(year), count }));
+}
+
+/* ------------------- تنضيف النص العربي وتوحيد القصة ------------------- */
+
+/* أي مقطع بين باك تيك طويل (وصف إنجليزي) بيتشال من الكارت — اللينك بيحمل التفاصيل */
+function stripEnglishClause(text) {
+  let s = String(text == null ? '' : text);
+  s = s.replace(/`[^`]{60,}`/g, ' ');
+  s = s.replace(/الوصف الرسمي:\s*/g, ' ');
+  s = s.replace(/المطلوب رسميًا من CISA:\s*/g, ' ');
+  s = s.replace(/\s{2,}/g, ' ').replace(/\s+([.،])/g, '$1').trim();
+  return s;
+}
+
+/* لو فضل جوه النص مقطع إنجليزي طويل (مش بين باك تيك) بنشيله */
+const EN_PARA = /[A-Za-z][A-Za-z0-9 ,.;:'"()/_-]{70,}/;
+
+function sanitizeItem(it) {
+  const out = { ...it };
+  for (const f of ['problem', 'affected', 'action', 'title']) {
+  if (typeof out[f] !== 'string') continue;
+  let s = stripEnglishClause(out[f]);
+  if (EN_PARA.test(s)) s = s.replace(EN_PARA, ' ').replace(/\s{2,}/g, ' ').trim();
+  s = s.replace(/`(CWE-[0-9A-Za-z-]+)`/g, (m, c) => cweArOne(c));
+  s = s.replace(/\bCWE-[0-9A-Za-z-]+\b/g, (c) => cweArOne(c));
+  out[f] = s;
+  }
+  if (typeof out.problem === 'string' && !/[\u0600-\u06FF]/.test(out.problem)) {
+  out.problem = `ثغرة في ${out.product || 'المنتج'}، التفاصيل الكاملة في صفحة الثغرة.`;
+  }
+  return out;
+}
+
+/* ------------------------- توحيد القصة (مش كل CVE) ------------------------- */
+
+const normTxt = (s) => String(s == null ? '' : s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+/* مفتاح القصة: نفس المنتج + نفس نوع المشكلة + نفس اليوم + نفس الخطورة = كارت واحد.
+  KEV مش داخل التوحيد: كل CVE في الكتالوج إدخال رسمي مستقل. */
+function storyKey(it) {
+  if (it.manual === true) return '';
+  if (!/^NVD\b/i.test(String(it.source_name || ''))) return '';
+  const cwe = (String(it.problem || '').match(/CWE-[0-9A-Za-z-]+/g) || [])
+  .map((c) => c.toUpperCase())
+  .sort()
+  .join(',');
+  return [normTxt(it.product), cwe, String(it.date || ''), String(it.severity || '')].join('|');
+}
+
+/* نحتفظ بالأعلى خطورة، وبعدها الأحدث، وبعدها أحدث رقم CVE */
+function pickBetter(a, b) {
+  const sa = scoreOf(a);
+  const sb = scoreOf(b);
+  if (sa !== sb) return sb > sa ? b : a;
+  const da = String(a.date || '');
+  const db = String(b.date || '');
+  if (da !== db) return db > da ? b : a;
+  return String(b.cve || '') > String(a.cve || '') ? b : a;
+}
+
+function dedupeStories(items) {
+  const at = new Map();
+  const out = [];
+  for (const it of items) {
+  const k = storyKey(it);
+  if (!k) { out.push(it); continue; }
+  const i = at.get(k);
+  if (i === undefined) { at.set(k, out.length); out.push(it); continue; }
+  out[i] = pickBetter(out[i], it);
+  }
+  return out;
 }
 
 /* --------------------------------- main --------------------------------- */
@@ -715,13 +851,20 @@ async function main() {
   }
 
   /* مفيش حذف: كل العناصر القديمة بتفضل بتاريخها، والجديد بيتضاف معاها */
-  let items = sortItems(data.items.concat(fresh), kevSet);
-  if (MAX_ITEMS > 0 && items.length > MAX_ITEMS) {
-    const dropped = items.length - MAX_ITEMS;
-    items = items.slice(0, MAX_ITEMS);
-    log(`قصّينا ${dropped} عنصر قديم عشان السقف اليدوي ${MAX_ITEMS} (الافتراضي مفيش سقف)`);
+  const merged = data.items.concat(fresh);
+  const uniq = dedupeStories(merged);
+  if (uniq.length !== merged.length) {
+    log(`اتشال ${merged.length - uniq.length} كارت مكرر (نفس المنتج ونفس نوع المشكلة في نفس اليوم)`);
   }
-
+  let items = sortItems(uniq.map(sanitizeItem), kevSet);
+  if (MAX_ITEMS > 0 && items.length > MAX_ITEMS) {
+    const keep = items.filter((it) => rankOf(it, kevSet) <= 2);
+    const rest = items.filter((it) => rankOf(it, kevSet) > 2);
+    const room = Math.max(0, MAX_ITEMS - keep.length);
+    const before = items.length;
+    items = sortItems(keep.concat(rest.slice(0, room)), kevSet);
+    log(`قصّينا ${before - items.length} من الأرشيف عشان السقف ${MAX_ITEMS} (المثبّت وأحدث KEV واليدوي محميين)`);
+  }
   const orderChanged = JSON.stringify(items) !== JSON.stringify(data.items);
   if (!fresh.length && !fixed && !orderChanged) {
     log('مفيش جديد ومفيش تصحيح ولا تغيير في الترتيب — الملف زي ما هو');

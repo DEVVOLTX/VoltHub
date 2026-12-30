@@ -23,7 +23,7 @@
  *            cyber-books.json · cyber-notes.json
  */
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, appendFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const API_ROOT = 'https://generativelanguage.googleapis.com/v1beta/models';
@@ -46,6 +46,27 @@ function intEnv(name, fallback) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log('[cyber-content]', ...a);
+/* ملاحظات بتظهر في صفحة الـAction (مش بتفشّل التشغيلة، بس مش بتختفي في اللوج) */
+const STEP_SUMMARY = process.env.GITHUB_STEP_SUMMARY || '';
+const marks = [];
+const mark = (msg) => {
+  marks.push(String(msg));
+  console.log('::warning::' + msg);
+};
+async function writeSummary(lines) {
+  if (!STEP_SUMMARY) return;
+  const body = [
+    '## تحديث محتوى AI (فرص · كورسات · كتب · ملاحظات)',
+    '',
+    `- GEMINI_API_KEY: ${KEY ? 'موجود' : 'مش موجود'}`,
+    ...lines,
+  ].join('\n');
+  try {
+    await appendFile(STEP_SUMMARY, body + '\n', 'utf8');
+  } catch {
+    /* مفيش داعي نفشّل التشغيلة عشان سطر ملخص */
+  }
+}
 const clean = (v, max = 400) =>
   String(v == null ? '' : v)
     .replace(/\s+/g, ' ')
@@ -292,7 +313,7 @@ const normText = (s) =>
 
 const SHORTENERS = new Set([
   'bit.ly', 't.co', 'tinyurl.com', 'goo.gl', 'linktr.ee', 'cutt.ly', 'rb.gy',
-  'shorturl.at', 'is.gd', 'ow.ly', 'lnkd.in', 'forms.gle', 'buff.ly', 'rebrand.ly',
+  'shorturl.at', 'is.gd', 'ow.ly', 'lnkd.in', 'buff.ly', 'rebrand.ly',
 ]);
 
 /** بيرجع {ok, reason, status, finalUrl, body} */
@@ -483,6 +504,7 @@ async function processTarget(target, proposals) {
   const room = target.cap - list.length;
   if (room < MIN_NEW) {
     log(`${label}: وصل للسقف (${list.length}/${target.cap}) — مفيش إضافة`);
+    mark(`${label}: وصل للسقف (${list.length}/${target.cap}) — لازم سقف أكبر أو عناصر أقل`);
     return { changed: false };
   }
   const need = Math.min(MAX_NEW, room);
@@ -492,6 +514,7 @@ async function processTarget(target, proposals) {
   if (!proposed) {
     if (!KEY) {
       log(`${label}: مفيش GEMINI_API_KEY — بنعدّي`);
+      mark(`${label}: مفيش GEMINI_API_KEY — الملف مش بيتحدّث`);
       return { changed: false, skipped: true };
     }
     try {
@@ -502,11 +525,13 @@ async function processTarget(target, proposals) {
       );
     } catch (err) {
       log(`${label}: نداء الموديل فشل (${err.message}) — بنعدّي من غير ما نفشل الـAction`);
+      mark(`${label}: نداء الموديل فشل — ${clean(err.message, 160)}`);
       return { changed: false };
     }
   }
   if (!Array.isArray(proposed) || !proposed.length) {
     log(`${label}: الموديل رجّع صفر عناصر`);
+    mark(`${label}: الموديل رجّع صفر عناصر`);
     return { changed: false };
   }
 
@@ -568,6 +593,7 @@ async function processTarget(target, proposals) {
 
   if (verified.length < MIN_NEW) {
     log(`${label}: متحقق ${verified.length} من ${MIN_NEW} — الملف مش هيتكتب`);
+    mark(`${label}: اترفض ${candidates.length - verified.length} من ${candidates.length} في فحص اللينكات — متحقق ${verified.length} من ${MIN_NEW}`);
     return { changed: false, verified: verified.length };
   }
 
@@ -591,6 +617,8 @@ async function processTarget(target, proposals) {
 async function main() {
   if (!KEY && !FIXTURE) {
     log('مفيش GEMINI_API_KEY — بنعدّي الفرص والكورسات والكتب والملاحظات. الثغرات بس اللي هتتحدّث.');
+    mark('مفيش GEMINI_API_KEY في سيكرتس الريبو — الفرص والكورسات والكتب والملاحظات مش بتتحدّث خالص');
+    await writeSummary(['- النتيجة: التشغيلة اتخطّت بالكامل']);
     console.log('AI=skipped (no key)');
     return;
   }
@@ -613,6 +641,7 @@ async function main() {
       summary.push(`${target.key}=err`);
     }
   }
+  await writeSummary(summary.map((x) => '- ' + x).concat(marks.map((m) => '- ⚠️ ' + m)));
   console.log(`AI=${changed ? 'changed' : 'none'} ${summary.join(' ')}`);
 }
 

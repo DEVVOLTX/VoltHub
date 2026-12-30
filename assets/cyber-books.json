@@ -10,8 +10,15 @@
     "books[].free": "true لو النص متاح مجانًا بشكل قانوني",
     "books[].chapters": "مصفوفة فصول (اختياري)"
   },
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "books": [
+    {
+      "title": "Machine Learning Engineering Open Book",
+      "author": "Stas Bekman",
+      "url": "https://github.com/stas00/ml-engineering",
+      "note": "كتاب مجاني عملي عن هندسة تدريب وتشغيل الموديلات الكبيرة: اختيار السحابة وكروت الشاشة، التخزين والشبكات، إدارة كلاسترز كبيرة، تدريب وتقييم، وتجارب من شغل على موديلات مفتوحة زي BLOOM.",
+      "free": true
+    },
     {
       "title": "Security Engineering (3rd edition)",
       "author": "Ross Anderson",
