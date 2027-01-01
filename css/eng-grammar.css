@@ -1,0 +1,308 @@
+/* ============================================================
+   VoltHub — مسار الجرامر الإنجليزي (css/eng-grammar.css)
+   ------------------------------------------------------------
+   قسم ١  المتغيّرات والأساسيات
+   قسم ٢  الهيدر والهيرو
+   قسم ٣  شريط الأدوات (بحث + فلاتر + تقدّم)
+   قسم ٤  شبكة المحطات
+   قسم ٥  عرض المحطة (الشرح · الصندوق · الجدول · الأمثلة)
+   قسم ٦  سطر «الخطأ اللي بيخسّرك الدرجة»
+   قسم ٧  التمارين والتصحيح الفوري
+   قسم ٨  النتيجة
+   قسم ٩  الفوتر
+   قسم ١٠ الموبايل (٤٣٠px)
+   قسم ١١ تقليل الحركة
+   نفس توكنز الـneo skin: كحلي→بنفسجي، كروت زجاجية، Cairo للنص.
+   ============================================================ */
+
+/* ---------- قسم ١: المتغيّرات ---------- */
+:root{
+  --bg:#06040f;
+  --bg-2:#0b0720;
+  --panel:rgba(255,255,255,.055);
+  --panel-2:rgba(255,255,255,.085);
+  --panel-3:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.12);
+  --line-strong:rgba(255,255,255,.22);
+  --accent:#00d4e8;
+  --purple:#7c3aed;
+  --purple-2:#a78bfa;
+  --text:#f2f0ff;
+  --muted:#b9b2dc;
+  --muted-2:#9a92c4;
+  --ok:#34d399;
+  --bad:#fb7185;
+  --warn:#fbbf24;
+  --radius:20px;
+  --font-ar:'Cairo','Noto Sans Arabic',system-ui,sans-serif;
+  --font-en:'Anton','Cairo',sans-serif;
+  --wrap:1080px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 620px at 78% -8%, rgba(124,58,237,.30), transparent 62%),
+    radial-gradient(900px 520px at 12% 4%, rgba(0,212,232,.14), transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 55%,#05030c 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:var(--font-ar);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 18px 72px}
+
+/* ---------- قسم ٢: الهيدر ---------- */
+.crumb{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted-2);padding:18px 2px 6px;flex-wrap:wrap}
+.crumb a{color:var(--muted)}
+.crumb a:hover{color:var(--accent)}
+.crumb .sep{opacity:.5}
+
+.hero{padding:10px 2px 22px}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:8px;max-width:100%;
+  font-size:12.5px;letter-spacing:.4px;color:var(--accent);
+  background:rgba(0,212,232,.10);border:1px solid rgba(0,212,232,.28);
+  padding:5px 12px;border-radius:999px;margin-bottom:14px;
+}
+.hero .kicker svg{width:15px;height:15px;flex:0 0 auto;stroke:currentColor;fill:none}
+.hero h1{
+  font-size:clamp(26px,5vw,40px);line-height:1.25;margin:0 0 10px;font-weight:800;letter-spacing:-.3px;
+}
+.hero h1 .en{
+  display:block;font-family:var(--font-en);font-weight:400;font-size:.52em;
+  letter-spacing:1px;color:var(--purple-2);margin-top:6px;direction:ltr;text-align:right;
+}
+.hero p{margin:0;color:var(--muted);max-width:70ch;font-size:15.5px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:9px 14px;min-width:96px;backdrop-filter:blur(8px);
+}
+.stat b{display:block;font-size:20px;line-height:1.2;color:#fff}
+.stat span{font-size:12px;color:var(--muted-2)}
+
+/* ---------- قسم ٣: شريط الأدوات ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:20;margin:6px 0 20px;padding:10px 0;
+  background:linear-gradient(180deg,rgba(6,4,15,.96),rgba(6,4,15,.82));
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+}
+.tb-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tb-search{
+  flex:1 1 220px;display:flex;align-items:center;gap:8px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;
+}
+.tb-search input{
+  flex:1;background:none;border:0;outline:none;color:var(--text);font-family:inherit;font-size:14.5px;
+}
+.tb-search input::placeholder{color:var(--muted-2)}
+.tb-search svg{width:16px;height:16px;stroke:var(--muted-2);flex:0 0 auto}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{
+  background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--line-strong);color:var(--text)}
+.chip[aria-pressed="true"]{
+  background:linear-gradient(180deg,rgba(0,212,232,.22),rgba(124,58,237,.22));
+  border-color:rgba(0,212,232,.5);color:#fff;
+}
+.pbar{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:12.5px;color:var(--muted-2)}
+.pbar .track{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.pbar .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--purple-2));transition:width .4s}
+
+/* ---------- قسم ٤: شبكة المحطات ---------- */
+.sec-title{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:14px;color:var(--muted-2)}
+.sec-title:after{content:'';flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{
+  position:relative;display:block;text-align:right;width:100%;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:14px 14px 13px;cursor:pointer;transition:.2s;overflow:hidden;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--line-strong);background:var(--panel-2)}
+.card .top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.card .num{
+  font-family:var(--font-en);font-size:15px;letter-spacing:.5px;color:var(--accent);
+  background:rgba(0,212,232,.10);border:1px solid rgba(0,212,232,.25);
+  border-radius:9px;padding:1px 9px;direction:ltr;
+}
+.card .lvl{
+  font-size:11.5px;color:var(--purple-2);border:1px solid rgba(167,139,250,.32);
+  background:rgba(124,58,237,.12);border-radius:7px;padding:0 7px;line-height:1.9;
+}
+.card h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700}
+.card .en{display:block;font-size:12px;color:var(--muted-2);direction:ltr;text-align:right;margin-top:2px}
+.card .meta{display:flex;gap:8px;align-items:center;margin-top:9px;font-size:12px;color:var(--muted-2)}
+.card.done{border-color:rgba(52,211,153,.42);background:rgba(52,211,153,.07)}
+.card.done:after{
+  content:'✓';position:absolute;top:10px;left:12px;width:22px;height:22px;border-radius:50%;
+  background:rgba(52,211,153,.18);color:var(--ok);font-size:13px;display:grid;place-items:center;
+  border:1px solid rgba(52,211,153,.4);
+}
+.card.review{background:rgba(251,191,36,.06);border-color:rgba(251,191,36,.28)}
+.card.review .num{color:var(--warn);background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3)}
+.card.extra{border-style:dashed}
+
+/* ---------- قسم ٥: عرض المحطة ---------- */
+.st-head{display:flex;align-items:flex-start;gap:12px;margin:20px 0 6px;flex-wrap:wrap}
+.back{
+  display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);
+  color:var(--muted);border-radius:11px;padding:7px 13px;font-size:13.5px;cursor:pointer;
+}
+.back:hover{color:#fff;border-color:var(--line-strong)}
+.st-title{font-size:clamp(21px,4.4vw,29px);margin:12px 0 2px;line-height:1.35;font-weight:800}
+.st-en{font-family:var(--font-en);font-size:14px;letter-spacing:.6px;color:var(--purple-2);direction:ltr;text-align:right;margin-bottom:14px}
+.prose{color:#e7e3f8;font-size:15.5px}
+.prose p{margin:0 0 12px}
+.prose b{color:#fff}
+
+.box{
+  border:1px solid rgba(0,212,232,.34);background:linear-gradient(180deg,rgba(0,212,232,.11),rgba(124,58,237,.10));
+  border-radius:16px;padding:14px 16px;margin:6px 0 18px;
+}
+.box .lbl{font-size:11.5px;letter-spacing:.6px;color:var(--accent);display:block;margin-bottom:6px}
+.box .f{font-size:16px;font-weight:700;color:#fff;direction:ltr;text-align:right;line-height:1.9}
+
+.tbl-wrap{overflow-x:auto;margin:4px 0 18px;border:1px solid var(--line);border-radius:14px}
+table.forms{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+table.forms th{
+  background:rgba(255,255,255,.07);color:var(--muted);font-weight:600;font-size:12.5px;
+  padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+table.forms td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+table.forms tr:last-child td{border-bottom:0}
+table.forms td.en{direction:ltr;text-align:right;color:#dff8ff}
+
+.exs{display:grid;gap:9px;margin:4px 0 18px}
+.ex{
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 14px;
+}
+.ex .e{direction:ltr;text-align:right;color:#e9fbff;font-size:15px;line-height:1.7}
+.ex .a{color:var(--muted);font-size:13.5px;margin-top:3px}
+
+/* ---------- قسم ٦: الخطأ ---------- */
+.trap{
+  display:flex;gap:11px;align-items:flex-start;border-radius:15px;padding:13px 15px;margin:2px 0 20px;
+  background:rgba(251,113,133,.09);border:1px solid rgba(251,113,133,.34);
+}
+.trap .ic{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(251,113,133,.18);color:var(--bad);font-size:14px}
+.trap .t{font-size:14.5px;color:#ffdfe4}
+.trap .t b{color:#fff;display:block;font-size:12.5px;letter-spacing:.4px;margin-bottom:3px;color:var(--bad)}
+
+/* ---------- قسم ٧: التمارين ---------- */
+.quiz{margin-top:6px}
+.qz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px}
+.qz-head h2{font-size:18px;margin:0}
+.qz-count{font-size:13px;color:var(--muted-2)}
+.q{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:14px 15px;margin-bottom:11px;transition:.2s;
+}
+.q .qtext{font-size:15px;line-height:1.85;margin-bottom:11px}
+.q .qtext .n{color:var(--accent);font-family:var(--font-en);margin-left:6px}
+.q .qtext .sent{direction:ltr;display:inline-block;text-align:right;color:#eafcff}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{
+  display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);border-radius:11px;padding:9px 12px;cursor:pointer;
+  font-size:14.5px;color:var(--text);text-align:right;transition:.16s;
+}
+.opt:hover:not(:disabled){border-color:var(--line-strong);background:rgba(255,255,255,.08)}
+.opt .k{
+  flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  background:rgba(255,255,255,.08);font-size:12px;color:var(--muted);
+}
+.opt .v{direction:ltr;text-align:right}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.right{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.55);opacity:1}
+.opt.right .k{background:rgba(52,211,153,.3);color:#c9ffe9}
+.opt.wrong{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.5);opacity:1}
+.opt.wrong .k{background:rgba(251,113,133,.28);color:#ffdde3}
+
+.typed{display:flex;gap:8px;flex-wrap:wrap}
+.typed input{
+  flex:1 1 190px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:11px;
+  padding:9px 12px;color:var(--text);font-family:inherit;font-size:15px;outline:none;direction:ltr;text-align:right;
+}
+.typed input:focus{border-color:rgba(0,212,232,.5)}
+.typed input:disabled{opacity:.9}
+.btn{
+  background:linear-gradient(180deg,rgba(0,212,232,.24),rgba(124,58,237,.28));
+  border:1px solid rgba(0,212,232,.42);color:#fff;border-radius:11px;padding:9px 16px;
+  font-size:14px;cursor:pointer;transition:.18s;
+}
+.btn:hover{filter:brightness(1.15)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:var(--panel);border-color:var(--line);color:var(--muted)}
+.btn.ghost:hover{color:#fff;border-color:var(--line-strong)}
+
+.fb{
+  margin-top:10px;border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.8;display:none;
+}
+.fb.on{display:block}
+.fb.ok{background:rgba(52,211,153,.11);border:1px solid rgba(52,211,153,.35);color:#c9ffe9}
+.fb.no{background:rgba(251,113,133,.10);border:1px solid rgba(251,113,133,.34);color:#ffdde3}
+.fb b{display:block;font-size:12.5px;letter-spacing:.4px;margin-bottom:3px}
+.fb.ok b{color:var(--ok)}
+.fb.no b{color:var(--bad)}
+
+/* ---------- قسم ٨: النتيجة ---------- */
+.result{
+  margin:18px 0 6px;border-radius:18px;padding:18px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(124,58,237,.16),rgba(0,212,232,.08));
+}
+.result h3{margin:0 0 6px;font-size:17px}
+.result .sc{font-family:var(--font-en);font-size:32px;letter-spacing:1px;line-height:1.2}
+.result .sc small{font-size:14px;color:var(--muted-2);font-family:var(--font-ar);letter-spacing:0}
+.result .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pass{color:var(--ok)}
+.fail{color:var(--warn)}
+.nav2{display:flex;gap:10px;justify-content:space-between;margin:22px 0 10px;flex-wrap:wrap}
+
+/* ---------- قسم ٩: الفوتر ---------- */
+.foot{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--muted-2);
+}
+.foot .credit{display:inline-flex;align-items:center;gap:7px}
+.foot svg{width:15px;height:15px;stroke:currentColor}
+
+/* ---------- قسم ١٠: الموبايل ---------- */
+@media (max-width:520px){
+  .wrap{padding:0 13px 60px}
+  body{font-size:15.5px}
+  .hero{padding:6px 0 16px}
+  .hero .kicker svg{width:15px;height:15px;flex:0 0 auto;stroke:currentColor;fill:none}
+.hero h1{font-size:25px}
+  .hero p{font-size:14.5px}
+  .hero-stats{gap:8px}
+  .stat{flex:1 1 30%;min-width:0;padding:8px 10px}
+  .stat b{font-size:17px}
+  .stat span{font-size:11px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .card{padding:12px 13px}
+  .toolbar{padding:8px 0}
+  .tb-search{flex:1 1 100%}
+  .chips{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .chip{flex:0 0 auto}
+  .opts{grid-template-columns:1fr}
+  .st-title{font-size:21px}
+  .prose{font-size:15px}
+  table.forms{min-width:0;font-size:13px}
+  table.forms th,table.forms td{padding:8px 9px}
+  .q{padding:12px 13px}
+  .nav2 .btn{flex:1 1 46%}
+}
+
+/* ---------- قسم ١١: تقليل الحركة ---------- */
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}

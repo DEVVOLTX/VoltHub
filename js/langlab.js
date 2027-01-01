@@ -173,14 +173,133 @@
   function isDone(tab, id) { return !!prog[pkey(tab, id)]; }
   function toggle(tab, id) {
     var k = pkey(tab, id);
-    if (prog[k]) delete prog[k]; else prog[k] = Date.now();
+    var on;
+    if (prog[k]) { delete prog[k]; on = false; } else { prog[k] = Date.now(); on = true; }
     write(LS_PROG, prog);
-    return !!prog[k];
+    /* نفس اللحظة: الكارت بيدخل أو بيطلع من طابور المراجعة المتباعدة */
+    try { srsTouch(st._field && st._field.id, tab, id, on); } catch (e) {}
+    return on;
   }
   function doneCount(tab, ids) {
     var n = 0;
     for (var i = 0; i < ids.length; i++) if (isDone(tab, ids[i])) n++;
     return n;
+  }
+
+  /* ---------------- المراجعة المتباعدة ----------------
+     كل كلمة/جملة محفوظة ليها بيت (box) وموعد مراجعة:
+     ١ يوم ← ٣ ← ٧ ← ٢١ ← ٤٥. الإجابة الصح بتطلّعها بيت لقدام، والغلط
+     بترجّعها لأول بيت. الحالة في مفتاح منفصل تمامًا عن
+     volthub.langlab.progress.v1: التخزين القديم ما بيتلمسش، وبنقراه مرة
+     واحدة بس عشان أي حاجة متعلّم عليها «حفظتها» قبل كده تبدأ مراجعتها
+     النهاردة مش تتصفّر. */
+  var LS_SRS = 'volthub.langlab.srs.v1';
+  var SRS_DAYS = [1, 3, 7, 21, 45];
+  var SRS_TOP = SRS_DAYS.length - 1;
+  var SRS_MAX = 20;                       /* أقصى كروت في الجلسة */
+  var SRS_TABS = ['words', 'sentences'];  /* اللي بيتسأل. الجرامر والشادوينج مراجع مش كروت */
+  var SRS_DAY = 86400000;
+
+  var srs = read(LS_SRS, null);
+  if (!srs || typeof srs !== 'object') srs = {};
+  if (!srs.items || typeof srs.items !== 'object') srs.items = {};
+  if (!srs.seed || typeof srs.seed !== 'object') srs.seed = {};
+  srs.v = 1;
+
+  function dayStart(ts) {
+    var d = new Date(ts == null ? Date.now() : ts);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  }
+  function srsKey(fid, tab, id) { return fid + '|' + tab + '|' + id; }
+  function srsSave() { write(LS_SRS, srs); }
+  function srsGap(box) { return SRS_DAYS[Math.max(0, Math.min(SRS_TOP, box || 0))]; }
+  function srsDueAt(box) { return dayStart() + srsGap(box) * SRS_DAY; }
+  function srsHas(fid) {
+    var pre = String(fid) + '|', k = Object.keys(srs.items);
+    for (var i = 0; i < k.length; i++) if (k[i].indexOf(pre) === 0) return true;
+    return false;
+  }
+  function labItem(lab, tab, id) {
+    var list = (lab && lab[tab]) || [];
+    for (var i = 0; i < list.length; i++) if (list[i] && String(list[i].id) === String(id)) return list[i];
+    return null;
+  }
+  /* بذرة أول مرة لكل مجال: اللي محفوظ قبل النظام ده ياخد due = النهاردة */
+  function srsSeed(fid, lab) {
+    if (!lab || !fid || srs.seed[fid]) return 0;
+    var n = 0, today = dayStart();
+    for (var t = 0; t < SRS_TABS.length; t++) {
+      var tab = SRS_TABS[t], list = lab[tab] || [];
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        if (!it || !it.id) continue;
+        if (!prog[pkey(tab, it.id)]) continue;
+        var k = srsKey(fid, tab, it.id);
+        if (srs.items[k]) continue;
+        srs.items[k] = { b: 0, d: today, n: 0, ok: 0, l: 0 };
+        n++;
+      }
+    }
+    srs.seed[fid] = 1;
+    srsSave();
+    return n;
+  }
+  /* الحفظ/إلغاء الحفظ من التاب بيدخل/بيطلع الكارت من الطابور */
+  function srsTouch(fid, tab, id, on) {
+    if (!fid || !id || SRS_TABS.indexOf(tab) === -1) return;
+    var k = srsKey(fid, tab, id);
+    if (!on) { if (srs.items[k]) { delete srs.items[k]; srsSave(); } return; }
+    if (!srs.items[k]) { srs.items[k] = { b: 0, d: srsDueAt(0), n: 0, ok: 0, l: 0 }; srsSave(); }
+  }
+  function srsList(fid, lab, onlyDue) {
+    var out = [], now = Date.now(), pre = String(fid) + '|';
+    Object.keys(srs.items).forEach(function (k) {
+      if (k.indexOf(pre) !== 0) return;
+      var it = srs.items[k];
+      if (!it) return;
+      if (onlyDue !== false && it.d > now) return;
+      var p = k.split('|');
+      var item = labItem(lab, p[1], p[2]);
+      if (!item) return;                      /* المحتوى اتشال من الحزمة */
+      out.push({ key: k, tab: p[1], id: p[2], box: it.b || 0, due: it.d, item: item });
+    });
+    out.sort(function (a, b) { return (a.box - b.box) || (a.due - b.due); });
+    return out;
+  }
+  function srsGrade(entry, ok) {
+    var it = srs.items[entry.key];
+    if (!it) return null;
+    it.b = ok ? Math.min(SRS_TOP, (it.b || 0) + 1) : 0;
+    it.d = srsDueAt(it.b);
+    it.n = (it.n || 0) + 1;
+    if (ok) it.ok = (it.ok || 0) + 1;
+    it.l = Date.now();
+    srsSave();
+    return it;
+  }
+  /* أسئلة الامتحانات اللي غلط فيها في نفس المجال. exams.js عنده طابور
+     «اختبرني في اللي غلطت فيه» بمواعيده (٣ أيام ← أسبوع)، فبنعرضه في نفس
+     الشريط بدل ما نعمل طابور تاني بيتنافس معاه. */
+  function examDue(fid) {
+    var X = w.VOLTHUB_EXAMS;
+    if (!X || typeof X.wrongDue !== 'function') return [];
+    try { return (X.wrongDue() || []).filter(function (it) { return it && it.f === fid; }); }
+    catch (e) { return []; }
+  }
+  function examAny(fid) {
+    var X = w.VOLTHUB_EXAMS;
+    if (!X || typeof X.wrongQueue !== 'function') return 0;
+    try { return (X.wrongQueue() || []).filter(function (it) { return it && it.f === fid; }).length; }
+    catch (e) { return 0; }
+  }
+  function whenTxt(ts) {
+    if (!ts) return '';
+    var d = Math.round((dayStart(ts) - dayStart()) / SRS_DAY);
+    if (d <= 0) return 'النهاردة';
+    if (d === 1) return 'بكرة';
+    if (d === 2) return 'بعد يومين';
+    if (d <= 10) return 'بعد ' + ar(d) + ' أيام';
+    return 'بعد ' + ar(d) + ' يوم';
   }
 
   /* ---------------- أيقونات ---------------- */
@@ -819,6 +938,315 @@
     });
   }
 
+  /* ---------------- واجهة المراجعة: الشريط + الجلسة ---------------- */
+  function rvCSS() {
+    if (typeof document === 'undefined' || document.getElementById('llrCSS')) return;
+    var el = document.createElement('style');
+    el.id = 'llrCSS';
+    el.textContent = [
+      /* الشريط */
+      '.llr-strip{display:flex !important;opacity:1 !important;animation:none !important;transform:none !important;visibility:visible !important;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 6px;padding:14px 16px;border-radius:20px;border:1px solid rgba(139,92,246,.34);background:linear-gradient(135deg,rgba(139,92,246,.20),rgba(0,212,232,.08) 62%,rgba(255,255,255,.03));box-shadow:0 18px 44px -26px rgba(139,92,246,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}',
+      '.llr-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(139,92,246,.22);border:1px solid rgba(167,139,250,.36);color:#c4b5fd}',
+      '.llr-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+      '.llr-tx{flex:1 1 150px;min-width:0}',
+      '.llr-tx b{display:block;font-size:.95rem;color:var(--text,#f2f0ff);line-height:1.6}',
+      '.llr-tx span{display:block;font-size:.76rem;color:var(--muted,#b9b2dc);line-height:1.75}',
+      '.llr-go{flex:none;font:inherit;font-weight:800;font-size:.86rem;border:0;border-radius:13px;padding:10px 17px;cursor:pointer;color:#120726;background:linear-gradient(135deg,#a78bfa,#8b5cf6);box-shadow:0 12px 26px -14px rgba(139,92,246,.95)}',
+      '.llr-go:active{transform:translateY(1px)}',
+      '.llr-x{flex:none;font:inherit;font-weight:700;font-size:.78rem;border:1px solid rgba(255,107,107,.32);border-radius:12px;padding:9px 13px;cursor:pointer;color:#ffd9d9;background:rgba(255,107,107,.12)}',
+      '@media(max-width:560px){.llr-strip{padding:12px 13px;border-radius:17px;gap:10px;margin:14px 0 4px}.llr-go{flex:1 1 100%;text-align:center;padding:11px 14px}.llr-x{flex:1 1 100%;text-align:center}}',
+      /* الجلسة */
+      '.llr-ov{position:fixed;inset:0;z-index:9990;display:flex;flex-direction:column;background:radial-gradient(120% 85% at 50% 0%,#170d31 0%,#0a0716 58%,#06040f 100%);padding:14px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom));overflow:hidden}',
+      '.llr-in{width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;justify-content:center}',
+      '.llr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}',
+      '.llr-cnt{font-weight:800;font-size:.86rem;color:#e9e3ff}',
+      '.llr-cnt i{font-style:normal;color:#a99fd0;font-weight:600}',
+      '.llr-shut{flex:none;width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#e9e3ff;font-size:15px;line-height:1;cursor:pointer}',
+      '.llr-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:14px}',
+      '.llr-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#00d4e8);transition:width .28s ease}',
+      '.llr-card{flex:0 1 auto;min-height:0;max-height:64vh;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 18px;border-radius:24px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(139,92,246,.09));overflow:auto}',
+      '.llr-kick{font-size:.73rem;color:#b9b2dc}',
+      '.llr-front{font-size:1.55rem;font-weight:800;line-height:1.55;color:#f6f3ff;word-break:break-word}',
+      '.llr-front small{display:block;font-size:.78rem;font-weight:600;color:#a99fd0;margin-top:7px}',
+      '.llr-back{margin-top:4px;padding-top:13px;border-top:1px dashed rgba(255,255,255,.15)}',
+      '.llr-ar{font-size:1.15rem;font-weight:800;color:#eae4ff;line-height:1.6}',
+      '.llr-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}',
+      '.llr-pill{font:inherit;font-size:.75rem;padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.15);color:#cfc7ee;background:rgba(255,255,255,.05);cursor:default}',
+      'button.llr-pill{cursor:pointer}',
+      '.llr-pill b{font-weight:800;color:#c4b5fd}',
+      '.llr-ex{margin-top:11px;font-size:.92rem;line-height:1.95;color:#ded7ff}',
+      '.llr-ex i{display:block;font-style:normal;font-size:.82rem;color:#a99fd0;margin-top:2px}',
+      '.llr-why{margin-top:10px;padding:9px 12px;border-radius:11px;background:rgba(0,212,232,.07);border-right:3px solid rgba(0,212,232,.5);font-size:.84rem;line-height:1.9;color:#cfeaf0}',
+      '.llr-acts{display:flex;gap:10px;margin-top:14px}',
+      '.llr-b{flex:1 1 0;font:inherit;font-weight:800;font-size:.95rem;border:0;border-radius:16px;padding:15px 8px;cursor:pointer}',
+      '.llr-b:active{transform:translateY(1px)}',
+      '.llr-no{color:#ffd9d9;background:rgba(255,107,107,.16);border:1px solid rgba(255,107,107,.34)}',
+      '.llr-yes{color:#07230f;background:linear-gradient(135deg,#7cf0b3,#39e58c)}',
+      '.llr-next{color:#120726;background:linear-gradient(135deg,#a78bfa,#8b5cf6)}',
+      '.llr-hint{margin:10px 2px 0;font-size:.74rem;color:#8d85b3;text-align:center;line-height:1.8}',
+      '.llr-done{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:22px 18px}',
+      '.llr-done h3{margin:0;font-size:1.35rem;color:#f6f3ff}',
+      '.llr-done p{margin:0;font-size:.9rem;color:#b9b2dc;line-height:1.9}',
+      '.llr-ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:#0b2318;background:linear-gradient(135deg,#7cf0b3,#39e58c);box-shadow:0 18px 40px -18px rgba(57,229,140,.8)}'
+    ].join('\n');
+    document.head.appendChild(el);
+  }
+
+  function fieldById(fid) {
+    var F = D().fields || [];
+    for (var i = 0; i < F.length; i++) if (F[i] && F[i].id === fid) return F[i];
+    return null;
+  }
+  function hashField() {
+    var m = /^#\/f\/([^\/?#]+)/.exec(w.location.hash || '');
+    return m ? fieldById(m[1]) : null;
+  }
+
+  /* ---------- الشريط ---------- */
+  function stripHTML(f) {
+    var lab = of(f);
+    if (!lab) return '';
+    srsSeed(f.id, lab);
+    var due = srsList(f.id, lab, true);
+    var all = srsList(f.id, lab, false);
+    var xq = examDue(f.id);
+    var xa = examAny(f.id);
+    if (!all.length && !xq.length && !xa) return '';
+    var n = due.length, take = Math.min(n, SRS_MAX);
+    var nextTs = 0;
+    for (var i = 0; i < all.length; i++) if (!nextTs || all[i].due < nextTs) nextTs = all[i].due;
+    var sub;
+    if (n) {
+      sub = take < n
+        ? 'النهاردة ' + ar(take) + ' كارت من ' + ar(n) + ' مستني'
+        : ar(n) + ' كارت مستني النهاردة';
+      if (all.length > n) sub += ' · الطابور كله ' + ar(all.length);
+    } else {
+      sub = all.length ? 'مفيش كروت مستحقة النهاردة · أقرب مراجعة ' + whenTxt(nextTs) : 'مفيش كروت في الطابور لسه';
+    }
+    var btn = n ? '<button class="llr-go" type="button" data-llr-open>ابدأ المراجعة</button>' : '';
+    var xbtn = xq.length
+      ? '<button class="llr-x" type="button" data-llr-exam>' + ar(xq.length) + ' سؤال غلطت فيه</button>'
+      : (xa ? '<button class="llr-x" type="button" data-llr-exam>' + ar(xa) + ' سؤال في طابور الأخطاء</button>' : '');
+    return '<section class="llr-strip" id="llrStrip" dir="rtl" data-field="' + esc(f.id) + '" data-sig="' + esc(f.id) + ':' + n + ':' + all.length + ':' + xq.length + ':' + xa + '">' +
+      '<div class="llr-ic"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 9a8 8 0 0 1 13.7-4.9L20 6"/><path d="M20 3.6V6h-2.4"/><path d="M20 15a8 8 0 0 1-13.7 4.9L4 18"/><path d="M4 20.4V18h2.4"/></svg></div>' +
+      '<div class="llr-tx"><b>مراجعة النهاردة</b><span>' + esc(sub) + '</span></div>' +
+      xbtn + btn +
+      '</section>';
+  }
+
+  function mountStrip() {
+    rvCSS();
+    var cur = document.getElementById('llrStrip');
+    var f = hashField();
+    if (!f) { if (cur && cur.parentNode) cur.parentNode.removeChild(cur); return; }
+    var html = stripHTML(f);
+    if (!html) { if (cur && cur.parentNode) cur.parentNode.removeChild(cur); return; }
+    if (cur) {
+      if (cur.getAttribute('data-sig') === /data-sig="([^"]*)"/.exec(html)[1]) return;
+      cur.outerHTML = html;
+      return;
+    }
+    var head = document.querySelector('.field-head');
+    if (!head) return;
+    head.insertAdjacentHTML('afterend', html);
+  }
+  function mountSoon() {
+    try {
+      setTimeout(mountStrip, 0);
+      setTimeout(mountStrip, 140);
+      setTimeout(mountStrip, 460);
+      setTimeout(mountStrip, 1100);
+    } catch (e) {}
+  }
+
+  /* ---------- الجلسة ---------- */
+  var SESS = null;
+
+  function cardFront(e) {
+    var it = e.item, isS = e.tab === 'sentences';
+    var kick = (e.tab === 'sentences' ? 'جملة' : 'كلمة') + ' · بيت ' + ar(e.box + 1) + ' من ' + ar(SRS_TOP + 1);
+    var small = [];
+    if (isS) { if (it.topic) small.push(it.topic); if (it.level) small.push(it.level); }
+    else { if (it.pos) small.push(it.pos); if (it.level) small.push(it.level); }
+    return '<span class="llr-kick">' + esc(kick) + '</span>' +
+      '<div class="llr-front">' + fmt(it.en) + (small.length ? '<small>' + esc(small.join(' · ')) + '</small>' : '') + '</div>';
+  }
+  function cardBack(e) {
+    var it = e.item, h = '';
+    if (it.ar) h += '<div class="llr-ar">' + fmt(it.ar) + '</div>';
+    var pills = [];
+    if (it.pos) pills.push('<span class="llr-pill"><b>نوع</b> ' + esc(it.pos) + '</span>');
+    if (it.say) pills.push('<span class="llr-pill"><b>نطق</b> ' + fmt(it.say) + '</span>');
+    if (it.ipa) pills.push('<span class="llr-pill" dir="ltr">' + esc(it.ipa) + '</span>');
+    if (it.plural && !/^[—\-–]$/.test(String(it.plural).trim())) pills.push('<span class="llr-pill"><b>جمع</b> ' + fmt(it.plural) + '</span>');
+    if (it.level) pills.push('<span class="llr-pill">' + esc(it.level) + '</span>');
+    pills.push('<button class="llr-pill" type="button" data-llr-say="' + esc(it.en) + '">🔊 اسمع</button>');
+    h += '<div class="llr-meta">' + pills.join('') + '</div>';
+    if (it.ex && (it.ex.en || it.ex.ar)) {
+      h += '<div class="llr-ex">' + fmt(it.ex.en || '') + (it.ex.ar ? '<i>' + fmt(it.ex.ar) + '</i>' : '') + '</div>';
+    }
+    if (it.why) h += '<div class="llr-why">' + fmt(it.why) + '</div>';
+    if (it.note) h += '<div class="llr-why">' + fmt(it.note) + '</div>';
+    return '<div class="llr-back">' + h + '</div>';
+  }
+
+  function sessPaint() {
+    if (!SESS) return;
+    rvCSS();
+    var ov = document.getElementById('llrOverlay');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.className = 'llr-ov';
+      ov.id = 'llrOverlay';
+      ov.setAttribute('dir', 'rtl');
+      document.body.appendChild(ov);
+    }
+    if (SESS.done) { ov.innerHTML = doneHTML(); return; }
+    var e = SESS.list[SESS.i];
+    if (!e) { SESS.done = true; ov.innerHTML = doneHTML(); return; }
+    var total = SESS.list.length;
+    var pct = Math.round(SESS.i * 100 / total);
+    var body = '<div class="llr-card">' + cardFront(e) + (SESS.revealed ? cardBack(e) : '') + '</div>';
+    var acts = SESS.revealed
+      ? '<div class="llr-acts"><button class="llr-b llr-next" type="button" data-llr-next>' + (SESS.i + 1 >= total ? 'خلّص' : 'التالي') + '</button></div>'
+      : '<div class="llr-acts"><button class="llr-b llr-no" type="button" data-llr-no>مش فاكر</button><button class="llr-b llr-yes" type="button" data-llr-yes>فاكر</button></div>';
+    var hint = SESS.learn
+      ? '<p class="llr-hint">لفة تثبيت — الكروت اللي مش فاكرها بتتعرض تاني، من غير ما تتسجّل.</p>'
+      : '<p class="llr-hint">قولها بصوت عالي الأول، وبعدين احكم على نفسك.</p>';
+    ov.innerHTML = '<div class="llr-in">' +
+      '<div class="llr-top"><span class="llr-cnt">' + ar(SESS.i + 1) + ' من ' + ar(total) + ' <i>· ' + esc(SESS.f.name) + '</i></span>' +
+      '<button class="llr-shut" type="button" data-llr-close aria-label="إغلاق">✕</button></div>' +
+      '<div class="llr-bar"><i style="width:' + pct + '%"></i></div>' +
+      body + acts + hint +
+      '</div>';
+  }
+
+  function doneHTML() {
+    var t = SESS.total || SESS.list.length;
+    var left = srsList(SESS.f.id, SESS.lab, true).length;
+    var nextTs = 0, all = srsList(SESS.f.id, SESS.lab, false);
+    for (var i = 0; i < all.length; i++) if (!nextTs || all[i].due < nextTs) nextTs = all[i].due;
+    var line = left
+      ? 'فاضل ' + ar(left) + ' كارت مستني النهاردة — تقدر تكمّل أو تستنى بكرة'
+      : (all.length ? 'الجاي ' + whenTxt(nextTs) + ' · ' + ar(all.length) + ' كارت في الطابور' : 'الطابور فاضي');
+    return '<div class="llr-in"><div class="llr-top"><span class="llr-cnt"><i>' + esc(SESS.f.name) + '</i></span>' +
+      '<button class="llr-shut" type="button" data-llr-close aria-label="إغلاق">✕</button></div>' +
+      '<div class="llr-done">' +
+      '<div class="llr-ring">' + ar(SESS.ok) + '/' + ar(t) + '</div>' +
+      '<h3>خلصت الجلسة</h3>' +
+      '<p>' + ar(SESS.ok) + ' فاكر · ' + ar(SESS.no) + ' محتاج مراجعة<br>' + line + '</p>' +
+      '<div class="llr-acts" style="max-width:340px;width:100%">' +
+      (left ? '<button class="llr-b llr-yes" type="button" data-llr-more>كمّل ' + ar(Math.min(left, SRS_MAX)) + '</button>' : '') +
+      '<button class="llr-b llr-next" type="button" data-llr-close>تمام</button></div>' +
+      '</div></div>';
+  }
+
+  function openSession(fid) {
+    var f = fieldById(fid), lab = f ? of(f) : null;
+    if (!f || !lab) return;
+    srsSeed(f.id, lab);
+    var due = srsList(f.id, lab, true);
+    if (!due.length) return;
+    SESS = { f: f, lab: lab, list: due.slice(0, SRS_MAX), i: 0, ok: 0, no: 0, revealed: false, done: false, total: Math.min(due.length, SRS_MAX), learn: false, pool: due };
+    sessPaint();
+  }
+  function closeSession() {
+    var ov = document.getElementById('llrOverlay');
+    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    SESS = null;
+    try { stop(); } catch (e) {}
+    mountSoon();
+  }
+  function sessGrade(ok) {
+    if (!SESS || SESS.revealed || SESS.done) return;
+    var e = SESS.list[SESS.i];
+    if (!e) return;
+    if (!SESS.learn) {
+      srsGrade(e, !!ok);
+      if (ok) SESS.ok++; else SESS.no++;
+    }
+    SESS.revealed = true;
+    sessPaint();
+  }
+  function sessNext() {
+    if (!SESS) return;
+    SESS.i++;
+    SESS.revealed = false;
+    if (SESS.i >= SESS.list.length) {
+      if (!SESS.learn && SESS.no > 0) {
+        /* لفة تثبيت واحدة للكروت اللي مش فاكرها — من غير تسجيل جديد */
+        var again = [];
+        for (var i = 0; i < SESS.list.length; i++) {
+          var k = srs.items[SESS.list[i].key];
+          if (k && k.b === 0 && k.n > 0) again.push(SESS.list[i]);
+        }
+        if (again.length) {
+          SESS.learn = true;
+          SESS.list = again.slice(0, 6);
+          SESS.i = 0;
+          SESS.revealed = true;
+          sessPaint();
+          return;
+        }
+      }
+      SESS.done = true;
+      sessPaint();
+      return;
+    }
+    sessPaint();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var sec;
+    if (t.closest('[data-llr-open]')) {
+      e.preventDefault();
+      sec = t.closest('#llrStrip');
+      openSession(sec ? sec.getAttribute('data-field') : (hashField() || {}).id);
+      return;
+    }
+    if (t.closest('[data-llr-exam]')) {
+      e.preventDefault();
+      if (w.VOLTHUB_EXAMS && typeof w.VOLTHUB_EXAMS.openReview === 'function') w.VOLTHUB_EXAMS.openReview();
+      return;
+    }
+    if (t.closest('[data-llr-close]')) { e.preventDefault(); closeSession(); return; }
+    if (t.closest('[data-llr-say]')) {
+      e.preventDefault();
+      var btn = t.closest('[data-llr-say]');
+      speak(btn.getAttribute('data-llr-say'), { rate: ttsRate('line'), lang: ttsLang() });
+      return;
+    }
+    if (t.closest('[data-llr-yes]')) { e.preventDefault(); sessGrade(1); return; }
+    if (t.closest('[data-llr-no]')) { e.preventDefault(); sessGrade(0); return; }
+    if (t.closest('[data-llr-next]')) { e.preventDefault(); sessNext(); return; }
+    if (t.closest('[data-llr-more]')) {
+      e.preventDefault();
+      var fid = SESS && SESS.f.id;
+      closeSession();
+      if (fid) openSession(fid);
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!SESS || !document.getElementById('llrOverlay')) return;
+    if (e.key === 'Escape') { closeSession(); return; }
+    if (e.key === '1') { sessGrade(1); return; }
+    if (e.key === '2') { sessGrade(0); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && SESS.revealed) { e.preventDefault(); sessNext(); }
+  });
+
+  if (typeof w.addEventListener === 'function') {
+    w.addEventListener('hashchange', mountSoon);
+    w.addEventListener('vhexamwrongchange', mountSoon);
+  }
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('DOMContentLoaded', mountSoon);
+  }
+
   function render(root, field, tab) {
     st._lab = of(field);
     st._field = field;
@@ -828,6 +1256,7 @@
     bind(root);
     paint(root);
     ready();
+    mountSoon();
   }
 
   w.VHLangLab = {
@@ -838,6 +1267,15 @@
     speak: speak,
     stop: stop,
     ready: ready,
-    supported: !!synth
+    supported: !!synth,
+    /* المراجعة المتباعدة */
+    review: {
+      due: function (fid) { var f = fieldById(fid); return f ? srsList(fid, of(f), true).length : 0; },
+      queued: function (fid) { var f = fieldById(fid); return f ? srsList(fid, of(f), false).length : 0; },
+      open: function (fid) { openSession(fid); },
+      mount: mountStrip,
+      storageKey: LS_SRS,
+      gaps: SRS_DAYS.slice()
+    }
   };
 })(window);

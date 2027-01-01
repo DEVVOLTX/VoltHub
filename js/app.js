@@ -4682,7 +4682,42 @@ body.sx-focus-on{overflow:hidden}
       '.lf-chip.on{color:#06131a;background:var(--accent);border-color:var(--accent);font-weight:700}',
       '.lf-count{margin-inline-start:auto;padding-inline-end:6px;font-size:11.5px;color:var(--muted-2);font-family:var(--font-mono)}',
       '.phase.lf-off{display:none!important}',
-      '@media(max-width:560px){.lang-filter{border-radius:18px;gap:6px}.lf-chip{padding:7px 12px;font-size:.8rem}.lf-count{width:100%;margin:2px 0 0;text-align:center}}'
+      '@media(max-width:560px){.lang-filter{border-radius:18px;gap:6px}.lf-chip{padding:7px 12px;font-size:.8rem}.lf-count{width:100%;margin:2px 0 0;text-align:center}}',
+      /* ===== كارت جروب لغات البرمجة (المدموج): أيقونة زجاجية + شرائح لغات + شريط تقدم ===== */
+      '.jn-count{margin-inline-start:auto;align-self:center;font-family:var(--font-mono);font-size:11px;color:var(--muted);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);white-space:nowrap}',
+      '.jn-spec{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;padding-top:12px}',
+      '.grp-card{position:relative;display:grid;grid-template-columns:1fr 56px;grid-template-areas:"tx gl" "chips gl" "bar bar";column-gap:11px;row-gap:9px;align-items:center;width:100%;margin:0;padding:13px 15px 12px;border-radius:18px;font:inherit;color:inherit;text-align:start;cursor:pointer;touch-action:manipulation;background:radial-gradient(96% 130% at 0% 0%,color-mix(in srgb,var(--acc) 15%,transparent),transparent 60%),linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid color-mix(in srgb,var(--acc) 32%,rgba(255,255,255,.07));box-shadow:0 18px 40px -28px #000,0 0 26px -14px var(--acc),inset 0 1px 0 rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%);transition:transform .2s,border-color .25s,box-shadow .25s}',
+      '.grp-card:hover,.grp-card:focus-visible{transform:translateY(-2px);outline:none;border-color:color-mix(in srgb,var(--acc) 58%,rgba(255,255,255,.1));background:radial-gradient(96% 130% at 0% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 62%),linear-gradient(170deg,rgba(255,255,255,.075),rgba(255,255,255,.022));box-shadow:0 22px 46px -26px #000,0 0 34px -12px var(--acc),inset 0 1px 0 rgba(255,255,255,.08)}',
+      '.grp-card:active{transform:translateY(0) scale(.995)}',
+      '.gc-tab{position:absolute;top:-12px;inset-inline-start:17px;height:13px;width:44px;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 28%,#0b0819),#0b0819);border:1px solid color-mix(in srgb,var(--acc) 30%,rgba(255,255,255,.07));border-bottom:0}',
+      '.gc-tab svg{width:9px;height:9px;stroke:color-mix(in srgb,var(--acc) 78%,#fff);fill:none;stroke-width:1.7;opacity:.8}',
+      '.gc-tab:after{content:"";position:absolute;inset-inline:1px;bottom:-1px;height:2px;background:color-mix(in srgb,var(--acc) 10%,#0b0819)}',
+      '.gc-tx{grid-area:tx;min-width:0;display:flex;flex-direction:column;gap:2px}',
+      '.gc-t{margin:0;font-size:16px;font-weight:800;line-height:1.3;letter-spacing:.1px;color:var(--text);text-shadow:0 2px 14px color-mix(in srgb,var(--acc) 42%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.gc-meta{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-mono);font-size:10px;color:var(--muted-2)}',
+      '.gc-meta b{color:var(--acc);font-weight:700}',
+      '.gc-note{margin:1px 0 0;font-size:10px;line-height:1.55;color:var(--muted-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.gc-gl{grid-area:gl;width:56px;height:56px;justify-self:center;align-self:center;display:grid;place-items:center}',
+      '.gc-gl svg{width:56px;height:56px;display:block;overflow:visible}',
+      '.gc-chips{grid-area:chips;display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden}',
+      '.grp-card.gc-open .gc-chips{flex-wrap:wrap;overflow:visible}',
+      '.grp-card.gc-open .gc-more{order:-1}',
+      '.gc-chip{display:inline-flex;align-items:center;gap:5px;height:23px;padding:0 8px;border-radius:8px;font-family:var(--font-mono);font-size:9.5px;color:#ded8f2;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);white-space:nowrap;flex:0 0 auto}',
+      '.gc-chip[hidden]{display:none!important}',
+      '.gc-nm{max-width:108px;overflow:hidden;text-overflow:ellipsis}',
+      '.gc-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}',
+      '.gc-logo svg{width:12px;height:12px;display:block;fill:color-mix(in srgb,var(--lc,#fff) 72%,#fff)}',
+      '.gc-mono{min-width:15px;height:15px;padding:0 3px;border-radius:4px;font-family:var(--font-mono);font-size:8px;font-weight:700;line-height:1;letter-spacing:.02em;color:color-mix(in srgb,var(--lc,#fff) 78%,#fff);background:color-mix(in srgb,var(--lc,#fff) 20%,transparent);border:1px solid color-mix(in srgb,var(--lc,#fff) 42%,transparent)}',
+      '.gc-mono.sm{font-size:6.6px;letter-spacing:0}',
+      '.gc-more{color:color-mix(in srgb,var(--acc) 82%,#fff);background:color-mix(in srgb,var(--acc) 13%,transparent);border-color:color-mix(in srgb,var(--acc) 38%,transparent);font-weight:700;cursor:pointer;font-family:var(--font-mono);font-size:10px;padding:0 9px;transition:background .18s,transform .12s,border-color .18s}',
+      '.gc-more:hover{background:color-mix(in srgb,var(--acc) 26%,transparent);border-color:color-mix(in srgb,var(--acc) 62%,transparent)}',
+      '.gc-more:active{transform:scale(.94)}',
+      '.gc-more[aria-expanded="true"]{background:color-mix(in srgb,var(--acc) 32%,transparent)}',
+      '.gc-bar{grid-area:bar;position:relative;height:15px;border-radius:99px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.06);overflow:hidden}',
+      '.gc-fill{position:absolute;top:50%;inset-inline-start:0;transform:translateY(-50%);height:4px;border-radius:99px;background:linear-gradient(270deg,color-mix(in srgb,var(--acc) 40%,transparent),var(--acc));box-shadow:0 0 10px -1px var(--acc);transition:width .45s cubic-bezier(.2,.8,.3,1)}',
+      '.gc-pct{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:9px;font-weight:700;line-height:1;color:var(--acc);letter-spacing:.02em}',
+      '.gc-bar.hi .gc-pct{color:#0b0819}',
+      '@media(max-width:400px){.grp-card{grid-template-columns:1fr 50px;column-gap:9px}.gc-gl,.gc-gl svg{width:50px;height:50px}.gc-t{font-size:14.5px}.gc-nm{max-width:92px}}'
     ].join('\n');
     document.head.appendChild(st);
   }
@@ -5291,19 +5326,152 @@ body.sx-focus-on{overflow:hidden}
   }
 
   /* ---------- الرحلة: ابدأ هنا ← اختار تخصصك ← اختار اللغة ---------- */
+
+  /* كارت جروب لغات البرمجة: أيقونة زجاجية + الاسم والعدّاد والوصف + شرائح اللغات + شريط تقدم.
+     مفيش أي تعديل في الداتا — كل حاجة بتتقرا من المرحلة نفسها (title/note/accent/steps). */
+
+  /* أيقونة كل جروب بتتحدد من عنوانه (مش من ترتيبه) عشان لو اتزود جروب جديد ميتلخبطش.
+     اللي مش لاقي مطابقة بياخد نجمة. */
+  const GRP_ICON_RULES = [
+    [/الشركات/, 'legacy'],
+    [/الأنظمة/, 'systems'],
+    [/البداية/, 'beginner'],
+    [/الويب/, 'web'],
+    [/الموبايل/, 'mobile'],
+    [/البيانات/, 'dataai'],
+    [/وظيفية/, 'logic'],
+    [/السكربتات/, 'script'],
+    [/الألعاب/, 'game'],
+    [/البلوكشين/, 'chain'],
+    [/جديدة/, 'spark'],
+    [/تاريخية/, 'column'],
+    [/غريبة/, 'flask'],
+    [/JVM/, 'layers'],
+    [/HDL/, 'chip'],
+    [/الاستعلام/, 'query'],
+    [/فاتت/, 'inbox'],
+    [/القرار/, 'tree'],
+    [/Rattle/, 'shield'],
+    [/الترميز/, 'markup']
+  ];
+  function groupIconKey(ph) {
+    const t = String(ph.title || '');
+    for (let i = 0; i < GRP_ICON_RULES.length; i++) {
+      if (GRP_ICON_RULES[i][0].test(t)) return GRP_ICON_RULES[i][1];
+    }
+    return 'spark';
+  }
+  function groupIconSVG(ph, size) {
+    const k = groupIconKey(ph);
+    if (window.VoltHubGroupIcons) return window.VoltHubGroupIcons.svg(k, size || 56, 'vhg-ico');
+    return '';
+  }
+  /* تقدّم الجروب = الخطوات المعلّمة في المرحلة / كل خطواتها (نفس مفتاح التقدم المحفوظ) */
+  function groupProgress(ph) {
+    const bag = progress.langs || {};
+    const steps = ph.steps || [];
+    let done = 0;
+    steps.forEach(s => { if (bag[s.id]) done++; });
+    return { done: done, total: steps.length, pct: steps.length ? Math.round(done / steps.length * 100) : 0 };
+  }
+  /* لوجو من data/lang-logos.js (خريطة عنوان اللغة → SVG).
+     بياخد الأولوية على mono. المفتاح عنوان الخطوة، وللاحتياط الـid.
+     أي لغة مش في الماب بترجع '' وبالتالي تفضل على mono زي الأول. */
+  function langLogoOf(st) {
+    const M = window.VOLTHUB_LANG_LOGOS;
+    if (!M || !st) return '';
+    return M[st.title] || M[st.id] || '';
+  }
+  /* شريحة لغة: لوجو حقيقي لو موجود، وإلا الحرفين المختصرين، وإلا نص عادي */
+  function langChipHTML(st) {
+    const col = st.color ? ` style="--lc:${esc(st.color)}"` : '';
+    const lg = st.logo || langLogoOf(st);
+    let ic = '';
+    if (lg) ic = `<span class="gc-ic gc-logo"${col}>${lg}</span>`;
+    else if (st.mono) ic = `<span class="gc-ic gc-mono${String(st.mono).length > 3 ? ' sm' : ''}"${col}>${esc(st.mono)}</span>`;
+    return `<span class="gc-chip" title="${esc(st.title)}">${ic}<span class="gc-nm" dir="auto">${esc(st.title)}</span></span>`;
+  }
+  function groupCardHTML(ph, pi) {
+    const tags = (ph.tags && ph.tags.length) ? ` data-ptags="${esc(ph.tags.join(' '))}"` : '';
+    const st = ph.accent ? ` style="--acc:${ph.accent};--accL:${ph.accent}55;--accBg:${ph.accent}1f;--accGlow:${ph.accent}aa"` : '';
+    const g = groupProgress(ph);
+    const chips = (ph.steps || []).map(langChipHTML).join('');
+    const hasMore = (ph.steps || []).length > 1;
+    return `<article class="spec-card grp-card" role="button" tabindex="0" data-goto="${pi}" data-pi="${pi}"${tags}${st}
+        aria-label="${esc(ph.title)} — ${ph.steps.length} ${stepsWord(ph.steps.length)}">
+        <span class="gc-tab" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.2 7.4a2 2 0 0 1 2-2h4l1.7 2.2h7.9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/></svg></span>
+        <div class="gc-tx">
+          <h3 class="gc-t">${esc(ph.title)}${ph.badge ? ` <span class="sc-badge">${esc(ph.badge)}</span>` : ''}</h3>
+          <span class="gc-meta"><b>${ph.steps.length}</b> ${stepsWord(ph.steps.length)}</span>
+          ${ph.note ? `<p class="gc-note">${esc(ph.note)}</p>` : ''}
+        </div>
+        <span class="gc-gl" aria-hidden="true">${groupIconSVG(ph, 56)}</span>
+        <div class="gc-chips">
+          ${chips}
+          ${hasMore ? `<button class="gc-chip gc-more" type="button" aria-expanded="false" aria-label="اعرض باقي لغات ${esc(ph.title)}">+${Math.max(0, (ph.steps || []).length - 1)}</button>` : ''}
+        </div>
+        <div class="gc-bar${g.pct >= 88 ? ' hi' : ''}" role="img" aria-label="تقدمك في ${esc(ph.title)}: ${g.pct}%">
+          <i class="gc-fill" style="width:${g.pct}%"></i>
+          <span class="gc-pct">${g.pct}%</span>
+        </div>
+      </article>`;
+  }
+
+  /* عدد الشرائح اللي بتظهر = اللي بيدخل فعلًا في عرض الكارت، والباقي في زرار +N */
+  function fitGroupChips(card) {
+    const row = card.querySelector('.gc-chips');
+    if (!row) return;
+    const more = row.querySelector('.gc-more');
+    const chips = Array.prototype.slice.call(row.querySelectorAll('.gc-chip:not(.gc-more)'));
+    if (!chips.length) { if (more) more.hidden = true; return; }
+    chips.forEach(c => { c.hidden = false; });
+    if (card.classList.contains('gc-open')) {
+      if (more) {
+        more.hidden = false;
+        more.textContent = '−';
+        more.setAttribute('aria-expanded', 'true');
+        more.setAttribute('aria-label', 'اقفل باقي اللغات');
+      }
+      return;
+    }
+    if (!more) return;
+    more.hidden = false;
+    more.textContent = '+99';
+    let visible = chips.length;
+    const fits = () => row.scrollWidth <= row.clientWidth + 1;
+    while (visible > 1 && !fits()) { visible--; chips[visible].hidden = true; }
+    const rest = chips.length - visible;
+    if (rest > 0) {
+      more.hidden = false;
+      more.textContent = '+' + rest;
+      more.setAttribute('aria-expanded', 'false');
+      more.setAttribute('aria-label', 'اعرض باقي ' + rest + ' لغات');
+    } else {
+      more.hidden = true;
+    }
+  }
+
+  function refreshGroupBars(root) {
+    const scope = root || document;
+    scope.querySelectorAll('.grp-card').forEach(card => {
+      const pi = parseInt(card.dataset.pi, 10);
+      const f = fieldById('langs');
+      const ph = f && f.phases[pi];
+      if (!ph) return;
+      const g = groupProgress(ph);
+      const fill = card.querySelector('.gc-fill');
+      const pct = card.querySelector('.gc-pct');
+      const bar = card.querySelector('.gc-bar');
+      if (fill) fill.style.width = g.pct + '%';
+      if (pct) pct.textContent = g.pct + '%';
+      if (bar) bar.classList.toggle('hi', g.pct >= 88);
+    });
+  }
+
   function journeyHTML(f) {
     const intro = f.phases.slice(0, 1);
     const stages = f.phases.slice(1);
-    const spec = stages.map((ph, i) => {
-      const pi = i + 1;
-      const tags = (ph.tags && ph.tags.length) ? ` data-ptags="${esc(ph.tags.join(' '))}"` : '';
-      const st = ph.accent ? ` style="--acc:${ph.accent};--accL:${ph.accent}55;--accBg:${ph.accent}1f;--accGlow:${ph.accent}aa"` : '';
-      return `<button class="spec-card" type="button" data-goto="${pi}"${tags}${st}>
-        <span class="sc-dot" aria-hidden="true"></span>
-        <span class="sc-t">${esc(ph.title)}${ph.badge ? ` <span class="sc-badge">${esc(ph.badge)}</span>` : ''}</span>
-        <span class="sc-m">${ph.steps.length} ${stepsWord(ph.steps.length)}</span>
-      </button>`;
-    }).join('');
+    const spec = stages.map((ph, i) => groupCardHTML(ph, i + 1)).join('');
 
     return `
       <div class="jn-strip">
@@ -5326,7 +5494,7 @@ body.sx-focus-on{overflow:hidden}
         <div class="jn-head"><span class="jn-num">2</span><div>
           <h2>اختار تخصصك</h2>
           <p>اختار المجال اللي يخصك الأول — كل مجال مرحلة بلغاته تحتها.</p>
-        </div></div>
+        </div><span class="jn-count">${stages.length} مجموعة</span></div>
         <div class="jn-spec">${spec}</div>
       </section>
 
@@ -5341,16 +5509,46 @@ body.sx-focus-on{overflow:hidden}
   }
 
   function wireJourney(root) {
-    root.querySelectorAll('[data-goto]').forEach(btn => {
-      btn.addEventListener('click', () => {
+    const cards = Array.prototype.slice.call(root.querySelectorAll('.spec-card[data-goto]'));
+    cards.forEach(btn => {
+      const go = () => {
         const target = document.getElementById('stage-' + btn.dataset.goto);
         if (!target) return;
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         target.classList.remove('flash-stage');
         void target.offsetWidth;
         target.classList.add('flash-stage');
+      };
+      btn.addEventListener('click', go);
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); go(); }
       });
     });
+
+    /* +N زرار حقيقي: بيفتح باقي أسماء اللغات جوه الكارت ونفس الضغطة تقفلها،
+       وstopPropagation عشان ما يفتحش المحطة. click بيشتغل باللمس على الموبايل. */
+    root.querySelectorAll('.gc-more').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const card = btn.closest('.grp-card');
+        if (!card) return;
+        const open = !card.classList.contains('gc-open');
+        card.classList.toggle('gc-open', open);
+        fitGroupChips(card);
+      });
+    });
+
+    const fitAll = () => root.querySelectorAll('.grp-card').forEach(card => fitGroupChips(card));
+    fitAll();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+    setTimeout(fitAll, 400);
+
+    /* شريط التقدم بيتحدّث لحظيًا لما حد يعلّم خطوة (نفس الحدث اللي كارت اللاعب بيسمعه) */
+    if (!window.__vhGrpBars) {
+      window.__vhGrpBars = 1;
+      window.addEventListener('vh:progress', () => refreshGroupBars(document));
+    }
   }
 
   /* ---------- فلتر اللغات: الكل / للمبتدئين / ويب / موبايل ---------- */
@@ -5490,14 +5688,15 @@ body.sx-focus-on{overflow:hidden}
     const outLinks = links.filter(l => !(l.url && l.url.charAt(0) === '#'));
     const acc = s.color || '';
     const accStyle = acc ? ` style="--acc:${acc};--accL:${acc}55;--accBg:${acc}1f;--accBg2:${acc}3d;--accGlow:${acc}aa"` : '';
-    const hero = (s.logo || s.mono) ? ' step-hero s-glass' : '';
+    const slogo = s.logo || langLogoOf(s);
+    const hero = (slogo || s.mono) ? ' step-hero s-glass' : '';
     const tagAttr = (s.tags && s.tags.length) ? ` data-tags="${esc(s.tags.join(' '))}"` : '';
-    const chip = s.logo
-      ? `<span class="s-logo">${s.logo}</span>`
+    const chip = slogo
+      ? `<span class="s-logo">${slogo}</span>`
       : (s.mono ? `<span class="s-logo"><span class="mono">${esc(s.mono)}</span></span>` : '');
     return `
       <article class="step ${done ? 'done' : ''}${hero}" id="step-${cssId(s.id)}"${accStyle}${tagAttr}>
-        ${(s.logo || s.mono) ? `<span class="s-hero-mark${s.logo ? '' : ' mono-mark'}" aria-hidden="true">${s.logo || esc(s.mono)}</span>` : ''}
+        ${(slogo || s.mono) ? `<span class="s-hero-mark${slogo ? '' : ' mono-mark'}" aria-hidden="true">${slogo || esc(s.mono)}</span>` : ''}
         <label class="chk">
           <input type="checkbox" data-step="${esc(s.id)}" ${done ? 'checked' : ''} aria-label="تم إنجاز: ${esc(s.title)}">
           <span class="box"></span>
@@ -5521,6 +5720,7 @@ body.sx-focus-on{overflow:hidden}
                 : `<div class="s-lc-row"><span class="pill">📜 شهادة</span><span class="s-lc-note">${esc(s.cert.note)}</span></div>`) : ''}
             </div>` : ''}
             ${s.parts && s.parts.length ? partsHTML(s.parts) : ''}
+            ${(s.lab || s.labs) && window.VHStepLab ? window.VHStepLab.render(s.lab || s.labs) : ''}
             ${s.preview ? previewHTML(s.preview) : ''}
             ${stepImgHTML(s.img)}
             ${s.video ? videoCard(s.video) : ''}
@@ -5604,6 +5804,7 @@ body.sx-focus-on{overflow:hidden}
     converter: 'convert', labs: 'convert',
     cipher: 'code', json: 'code', subnet: 'code',
     flowchart: 'code', jsontree: 'code', erd: 'code', codeimg: 'other',
+    wirecalc: 'calc',
     datetime: 'time',
     refranges: 'refs',
     flashcards: 'study', quiz: 'study', sites: 'study', anatomy: 'refs',

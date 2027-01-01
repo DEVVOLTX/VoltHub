@@ -425,8 +425,10 @@
     var mlab = modeLabel(id, mode);
     shTitle.textContent = t.t;
     shDesc.textContent = t.d + (mlab ? ' · ' + mlab : '');
-    /* أيقونة SVG بتتحط كـHTML، والإيموجي القديم زي ما هو */
-    if (t.g && window.VoltHubIcons && window.VoltHubIcons.has(t.g)) shIco.innerHTML = window.VoltHubIcons.svg(t.g, 24);
+    /* أيقونة SVG بتتحط كـHTML، والإيموجي القديم زي ما هو.
+       لو الوضع المفتوح ليه أيقونة خاصة بيه، بنعرضها بدل أيقونة الأداة المدموجة */
+    var gid = (mode && window.VoltHubIcons && window.VoltHubIcons.has(mode)) ? mode : t.g;
+    if (gid && window.VoltHubIcons && window.VoltHubIcons.has(gid)) shIco.innerHTML = window.VoltHubIcons.svg(gid, 24);
     else if (String(t.i || '').trim().charAt(0) === '<') shIco.innerHTML = t.i; else shIco.textContent = t.i;
     shLoad.hidden = false;
     shLoad.textContent = 'بيفتح…';
@@ -490,6 +492,8 @@
     if (!mt) return;
     var lab = modeLabel(current, d.mode);
     shDesc.textContent = (BY_ID[current] ? BY_ID[current].d : '') + (lab ? ' · ' + lab : '');
+    if (window.VoltHubIcons && window.VoltHubIcons.has(d.mode)) shIco.innerHTML = window.VoltHubIcons.svg(d.mode, 24);
+    else if (BY_ID[current] && BY_ID[current].g && window.VoltHubIcons.has(BY_ID[current].g)) shIco.innerHTML = window.VoltHubIcons.svg(BY_ID[current].g, 24);
     try { history.replaceState(null, '', '#/t/' + current + '?mode=' + encodeURIComponent(d.mode)); } catch (err) {}
   });
   window.addEventListener('message', function (e) {

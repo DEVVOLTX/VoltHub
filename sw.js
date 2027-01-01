@@ -4,7 +4,7 @@
    لما تنزّل نسخة جديدة من الموقع: غيّر VERSION هنا.
    ============================================================ */
 
-const VERSION = '2026-12-30.17';
+const VERSION = '2027-01-02.3';
 const CACHE = 'volthub-' + VERSION;
 const IMG_CACHE = 'volthub-img-' + VERSION;
 
@@ -20,6 +20,7 @@ const SHELL = [
   './css/text-animations.css',
   './js/field-icons.js',
   './js/app.js',
+  './js/step-lab.js',
   './js/game-save.js',
   './data/ref.js',
   './data/langpack-2026-12-23-causative.js',
@@ -48,6 +49,7 @@ const SHELL = [
   './data/fields-pack-2026-12-22-sysdesign.js',
   './libs/fuse.min.js',
   './js/icons.js',
+  './js/group-icons.js',
   './js/orientation.js',
   './js/landscape.js',
   './css/neo.css',
@@ -69,6 +71,7 @@ const SHELL = [
   './fonts/f4.woff2',
   './fonts/f5.woff2',
   './data/data.js',
+  './data/lang-logos.js',
   './data/fields-pack-2026-12-16.js',
   './data/fields-pack-2026-12-21.js',
   './data/fields-pack-2026-12-21-batch2.js',
@@ -79,7 +82,9 @@ const SHELL = [
   './data/fields-pack-2026-12-25-xr.js',
   './data/fields-pack-2026-12-25-gaps.js',
   './data/fields-pack-2026-12-25-nature.js',
+  './data/fields-pack-2027-01-01-dialects.js',
   './data/exams.js',
+  './data/pack-2027-01-02-markup.js',
   './data/proofs.js',
   './data/field-prompts.js',
   './data/langpack-2026-12-23-german-sentences.js',
@@ -516,13 +521,28 @@ const SHELL = [
   './css/reminders.css',
   './fonts/amiri-quran.woff2',
   './data/pack-2026-12-30-reminders.js',
+  './data/pack-2026-12-31-deepweb-leaks.js',
   './pages/infographic.html',
   './pages/parts-drone.html',
   './pages/parts-template.html',
   './css/parts.css',
   './css/infographic.css',
   './assets/infographics/fire-colors.png',
-  './assets/infographics/template-guide.png'
+  './assets/infographics/template-guide.png',
+  './data/summaries-german-b1.js',
+  './data/pack-2027-01-01-de-b1.js',
+  './pages/de-b1-email.html',
+  './pages/eng-grammar.html',
+  './js/eng-grammar.js',
+  './css/eng-grammar.css',
+  './pages/eng-bac-unit1.html',
+  './js/eng-bac-unit1.js',
+  './css/eng-bac-unit1.css',
+  './data/engbac-unit1-2027-01-01.js',
+  './data/langpack-2027-01-01-eng-bac-unit1.js',
+  './data/pack-2027-01-01-eng-bac-unit1.js',
+  './data/enggrammar-2027-01-01.js',
+  './data/enggrammar-pack-2027-01-01.js'
 ];
 
 self.addEventListener('install', (event) => {

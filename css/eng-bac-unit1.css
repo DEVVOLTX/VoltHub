@@ -1,0 +1,33 @@
+/* ============================================================
+   VoltHub — الوحدة الأولى · إنجليزي تانية بكالوريا
+   css/eng-bac-unit1.css
+   ------------------------------------------------------------
+   إضافات صغيرة فوق css/eng-grammar.css (نفس التوكنز والستايل):
+   عناوين الأقسام جوه المحطة، وعدد الأقسام، وظبط الموبايل ٤٣٠px.
+   ============================================================ */
+
+/* قسم جوه المحطة */
+.bsec{position:relative;margin:26px 0 30px;padding:0}
+.bsec + .bsec{padding-top:26px;border-top:1px solid var(--line)}
+.bsec-h{
+  display:flex;align-items:center;gap:10px;
+  font-size:18px;line-height:1.5;font-weight:800;color:#fff;
+  margin:0 0 12px;
+}
+.bsec-n{
+  flex:0 0 auto;display:inline-grid;place-items:center;
+  width:26px;height:26px;border-radius:9px;
+  font-family:var(--font-en);font-size:13px;font-weight:700;
+  color:var(--accent);background:rgba(0,212,232,.12);
+  border:1px solid rgba(0,212,232,.30);
+}
+.bsec .box{margin-top:12px}
+.bsec .trap{margin-top:12px}
+
+/* فاصل أوضح بين الأقسام في الموبايل */
+@media(max-width:520px){
+  .bsec{margin:20px 0 24px}
+  .bsec + .bsec{padding-top:20px}
+  .bsec-h{font-size:16px}
+  .bsec-n{width:24px;height:24px;font-size:12px}
+}

@@ -1,0 +1,48 @@
+cd ~/storage/downloads/Telegram
+unzip -o volthub-exam-d4-2026-12-30-final.zip -d ~/VoltHub
+cd ~/VoltHub && git add -A && git commit -m "exam system d4 + sw .15" && git push
+cd ~/storage/downloads/Telegram
+unzip -o volthub-2026-12-30-073d630d.zip -d ~/VoltHub
+cd ~/VoltHub && git add -A && git commit -m "content 12-30 + news script fixes" && git push
+cd ~/storage/downloads/Telegram
+unzip -o volthub-2026-12-30-v2-2eb434f2.zip -d ~/VoltHub
+cd ~/VoltHub
+git reset --soft HEAD~1
+git add -A -- . ':(exclude).github/workflows/cyber-news.yml'
+git commit -m "content v2 + tools automation"
+git push
+cd ~/VoltHub
+git reset --soft HEAD~1
+git restore --staged .github/workflows/cyber-news.yml
+git commit -m "content v2 + tools automation"
+git push
+	cd ~/VoltHub
+wc -c assets/cyber-news.json
+unzip -o ~/storage/downloads/Telegram/volthub-2026-12-30-v2-2eb434f2.zip assets/cyber-news.json -d ~/VoltHub
+wc -c assets/cyber-news.json
+git add assets/cyber-news.json && git commit -m "news archive uncapped" && git push
+cd ~/storage/downloads/Telegram
+unzip -o volthub-frameworks-2026-12-30-final.zip -d ~/VoltHub
+cd ~/VoltHub && git add -A && git commit -m "frameworks tab 780" && git push
+cd ~/storage/downloads/Telegram
+rm -rf /tmp/v2check && mkdir -p /tmp/v2check
+unzip -o volthub-2026-12-30-v2-2eb434f2.zip -d /tmp/v2check
+ls -l /tmp/v2check/assets/cyber-news.json ~/VoltHub/assets/cyber-news.json
+cp /tmp/v2check/assets/cyber-news.json ~/VoltHub/assets/cyber-news.json
+cd ~/VoltHub && git add -A -- . ':(exclude).github/workflows/cyber-news.yml' && git commit -m "news archive uncapped" && git push
+cd ~/VoltHub && git reset --soft HEAD~1 && git restore --staged .github/workflows/cyber-news.yml && git commit -m "frameworks tab 780" && git push
+Z=$(find ~/storage/downloads -name "volthub-2026-12-30-v2*.zip" | head -1); echo "$Z"
+rm -rf ~/v2check && mkdir -p ~/v2check
+unzip -o "$Z" -d ~/v2check
+ls -l ~/v2check/assets/cyber-news.json
+cp ~/v2check/assets/cyber-news.json ~/VoltHub/assets/cyber-news.json
+cd ~/VoltHub && git add assets/cyber-news.json && git commit -m "news archive uncapped" && git push
+ls -l ~/storage/downloads/Telegram/ | grep -i volthub
+cd ~/storage/downloads/Telegram
+unzip -o volthub-2026-12-30-v2-2eb434f2.zip -d ~/VoltHub
+ls -l ~/VoltHub/assets/cyber-news.json
+cd ~/VoltHub && git add assets/cyber-news.json scripts/cyber-news.mjs && git commit -m "news archive uncapped" && git push
+cd ~/storage/downloads/Telegram
+unzip -o volthub-news-ui-2026-12-30-merged.zip -d ~/VoltHub
+cd ~/VoltHub && git add -A -- . ':(exclude).github/workflows/cyber-news.yml' && git commit -m "news archive UI" && git push
+cd ~/VoltHub && git add .github/workflows/cyber-news.yml && git commit -m "cyber-news workflow fix" && git push

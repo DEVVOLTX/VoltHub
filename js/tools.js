@@ -6440,6 +6440,100 @@
       q('.out').innerHTML = t;
     });
   }
+  /* ============================================================
+     حاسبة مقاس السلك والقاطع — wirecalc
+     واط ← أمبير ← مقطع السلك ← القاطع على ٢٢٠ فولت أحادي الوجه.
+     الأرقام: IEC 60364-5-52 جدول B.52.2 (نحاس، PVC، سلكين محمّلين)
+     طريقة B2 مضروبة في ٠.٨٧ (معامل حرارة ٤٠°م من جدول B.52.14، مصر)،
+     وطريقة C على ٣٠°م للمكشوف. القواطع: المقاسات القياسية IEC 60898.
+     ============================================================ */
+  function wirecalc(root) {
+    var CABLES = {
+      pipe: [[1.5, 14], [2.5, 20], [4, 26], [6, 33], [10, 45], [16, 60]],
+      open: [[1.5, 19.5], [2.5, 27], [4, 36], [6, 46], [10, 63], [16, 85]]
+    };
+    var BRK = [10, 16, 20, 25, 32, 40, 50, 63];
+    var USE = { '1.5': 'إضاءة', '2.5': 'برايز عادية', '4': 'تكييف وسخان', '6': 'تكييف ٣ حصان وفرن', '10': 'لوحة فرعية', '16': 'تغذية شقة' };
+    root.appendChild(el('<div>' +
+      '<p class="hint">واط ← أمبير ← مقطع السلك ← القاطع، على ٢٢٠ فولت أحادي الوجه. الأرقام من جداول IEC 60364-5-52 بعد تعديل حرارة مصر، والشرح الكامل في مجال الكهرباء المنزلية.</p>' +
+      '<div class="field-row">' +
+        '<input class="inp p" type="number" step="any" inputmode="decimal" placeholder="القدرة (واط)">' +
+        '<input class="inp n" type="number" step="any" inputmode="decimal" value="1" aria-label="عدد الأجهزة" placeholder="العدد">' +
+      '</div>' +
+      '<div class="field-row">' +
+        '<select class="inp t" aria-label="نوع الحمل">' +
+          '<option value="25">حمل عادي (+٢٥٪)</option>' +
+          '<option value="0">بدون هامش</option>' +
+          '<option value="100">محرك أو تكييف</option>' +
+        '</select>' +
+        '<select class="inp m" aria-label="طريقة التمديد">' +
+          '<option value="pipe">جوه مواسير في الحيطة</option>' +
+          '<option value="open">مكشوف على الحيطة</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="out">—</div>' +
+      '<div class="tbl"></div>' +
+      '<p class="hint">الهامش: ٢٥٪ للحمل المستمر (سخان أو فرن أو مكواة)، وبدون هامش للأحمال الصغيرة، والمحرك أو التكييف بياخد ضعف التيار في الحساب عشان تيار البدء. و«جوه مواسير في الحيطة» هو الشائع في شقق مصر.</p>' +
+      '<p class="hint">القاعدة: تيار الحمل ≤ أمبير القاطع ≤ قدرة تحمّل السلك. القاطع بيتختار على السلك مش على الجهاز، وقاطع أكبر من السلك بيحمي الجهاز وبيحرق السلك. الأداة بتختار أول مقطع قدرته أكبر من القاطع (مش يساويه) عشان يفضل هامش للمسافة والحرارة، وبتطبّق حد أدنى للتكييف ٤ مم² / ٢٠ أمبير. التكييفات الكبيرة والموتورات: التيار على لوحة بيانات الجهاز هو المرجع. ده دليل تعليمي، والكهربائي المرخّص والكود المحلي هما الكلمة الأخيرة.</p>' +
+      '</div>'));
+    var q = function (x) { return root.querySelector(x); };
+
+    function tableHTML(method) {
+      var rows = CABLES[method].map(function (c) {
+        return '<tr><td style="padding:4px 6px">' + fmt(c[0]) + ' مم²</td>' +
+          '<td style="padding:4px 6px">' + fmt(c[1]) + ' أمبير</td>' +
+          '<td style="padding:4px 6px">' + fmt(Math.round(c[1] * 220)) + ' واط</td>' +
+          '<td style="padding:4px 6px">' + (USE[String(c[0])] || '') + '</td></tr>';
+      }).join('');
+      return '<table dir="rtl" style="width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0">' +
+        '<thead><tr><th style="padding:4px 6px;text-align:right">المقطع</th><th style="padding:4px 6px;text-align:right">بيشيل</th>' +
+        '<th style="padding:4px 6px;text-align:right">يساوي واط</th><th style="padding:4px 6px;text-align:right">الاستخدام</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table>';
+    }
+
+    bind(root, function () {
+      var method = q('.m').value === 'open' ? 'open' : 'pipe';
+      var margin = parseFloat(q('.t').value) || 0;
+      var motor = q('.t').value === '100';
+      q('.tbl').innerHTML = tableHTML(method);
+      var P = nv(root, '.p');
+      var n = Math.round(nv(root, '.n') || 1);
+      if (n < 1) n = 1;
+      if (!isFinite(P) || P <= 0) { q('.out').textContent = '—'; return; }
+      var total = P * n;
+      var I = total / 220;
+      var Id = I * (1 + margin / 100);
+      var br = null, k;
+      for (k = 0; k < BRK.length; k++) { if (BRK[k] >= Id) { br = BRK[k]; break; } }
+      if (br === null) {
+        q('.out').innerHTML = '<b>' + fmt2(Id) + ' أمبير</b> أكبر من ٦٣ أمبير: ده حمل كبير (تغذية لوحة أو معدات)، ومحتاج حساب مهندس وتغذية تلاتة فاز.';
+        return;
+      }
+      var floored = false;
+      if (motor && br < 20) { br = 20; floored = true; }
+      /* السلك لازم يشيل القاطع، ويفضل أعلى منه مش مساوي له */
+      var need = br * (motor ? 1.25 : 1);
+      var cab = null, c;
+      for (k = 0; k < CABLES[method].length; k++) {
+        c = CABLES[method][k];
+        if (c[1] > need && c[0] >= (motor ? 4 : 0)) { cab = c; break; }
+      }
+      if (!cab) {
+        q('.out').innerHTML = '<b>محتاج أكبر من ١٦ مم²</b> عند قاطع ' + br + ' أمبير: ده شغل مهندس، مش شقة.';
+        return;
+      }
+      var mm = cab[0], cap = cab[1];
+      var steps = [], si = 1;
+      steps.push(si + ') التيار = ' + fmt(total) + ' واط ÷ 220 = ' + fmt2(I) + ' أمبير'); si++;
+      if (margin) { steps.push(si + ') بعد هامش ' + margin + '٪ = ' + fmt2(Id) + ' أمبير'); si++; }
+      steps.push(si + ') أصغر قاطع قياسي يغطي التيار = ' + br + ' أمبير'); si++;
+      steps.push(si + ') أصغر سلك قدرته أكبر من ' + br + ' أمبير = ' + fmt(mm) + ' مم² (' + fmt(cap) + ' أمبير)'); si++;
+      if (floored) steps.push(si + ') الحد الأدنى لدايرة تكييف أو محرك = ٤ مم² / ٢٠ أمبير، والحساب أقل من كده');
+      q('.out').innerHTML = '<b>سلك ' + fmt(mm) + ' مم² + قاطع ' + br + ' أمبير</b><br><small>' +
+        steps.join('<br>') + '<br>حد القاطع = ' + br + ' × 220 = ' + fmt(br * 220) + ' واط، وده سقف مش رقم تشغّل عليه دايمًا</small>';
+    });
+  }
+
   function legaldates(root) {
     const today = iso(new Date());
     root.appendChild(el(`<div>
@@ -9685,6 +9779,7 @@ function aiDetect(root) {
     username: { title: 'مولّد يوزر نيم', icon: '✨', desc: '٢٠ اقتراح للإنستجرام والتيك توك — مش متحقَّق منها' },
     million: { title: 'امتى هبقى مليونير؟', icon: '💸', desc: 'حوش كام في الشهر وشوف الميعاد' },
     appliance: { title: 'الجهاز بياكل كهربا بكام؟', icon: '🔌', desc: 'وات × ساعات × مرات = تكلفة الشهر' },
+  wirecalc: { title: 'مقاس السلك والقاطع', icon: '📏', desc: 'واط ← أمبير ← مقطع السلك ← القاطع على ٢٢٠ فولت، بالخطوات والأرقام' },
     walletfee: { title: 'عمولة انستا باي وفودافون كاش', icon: '💳', desc: 'تبعت كام، هيوصله كام بعد العمولة' },
     vat: { title: 'حاسبة ضريبة القيمة المضافة', icon: '🧾', desc: 'قبل الضريبة أو شاملها بالنسبة اللي تكتبها' },
     unitprice: { title: 'أوفر ولا لأ؟', icon: '⚖️', desc: 'قارن سعر الكيلو أو اللتر بين منتجين' },
@@ -9977,7 +10072,7 @@ function aiDetect(root) {
 
   const BUILDERS = { clincalc, refranges, bmi, calories, water, labs, flashcards, quiz, sites, sportapp, skillsapp, calculator, converter, percentage, datetime, subnet, json: jsonTool, cipher: cipherTool, schoolcards, schoolquiz, pwgen, pwstrength, regex: regexTool, color: colorTool, ohm, stress: stressTool, concrete: concreteTool, vocab, wordcount, legaldates, marketing, prayer, zakat, tasbih, exposure, flight, gpa, pomodoro, studyplan, breakeven, margin, projectname, loan, qr, currency, titles, ideas, sizechart, fabric, outfitpalette, palette, contrast, gradient, gramcup, scaler, bodyfat, worktimer, tuner, metronome, notes, cvmaker, wifipass, age };
 
-  Object.assign(BUILDERS, { gradecalc, attendance, weighted, jwt, unixtime, textdiff, jsoncsv, cronexplain, tafqeet, hijri, digits, fuel, aesenc, keygen, uuidgen, hashes, curl2fetch, uaparse, gitignore, pxrem, avatarsvg, favicon, bgsvg, elecbill, splitbill, egunits, sqlgen, mockdata, imgbase64, svgmin, pwastarter, shadowgen, glassneon, blobwave, studytime, examtimer, citytime, lottery, salarycalc, savings, barcode, flatbudget, thanaweya, linkcheck, netspeed, imgzip: imgzip2, goldprice, formalemail, cssgen, fitr, ramadan, eidcard, tripcost, salarynet, invoice, wedding, pricing, mcq, doom, docxconv, nameglyph, caption, whoquiz, fuelmonth, username, million, appliance, walletfee, vat, unitprice, bizcard, sleepcalc, seomap, salaryworth, bannersize });
+  Object.assign(BUILDERS, { gradecalc, attendance, weighted, jwt, unixtime, textdiff, jsoncsv, cronexplain, tafqeet, hijri, digits, fuel, aesenc, keygen, uuidgen, hashes, curl2fetch, uaparse, gitignore, pxrem, avatarsvg, favicon, bgsvg, elecbill, splitbill, egunits, sqlgen, mockdata, imgbase64, svgmin, pwastarter, shadowgen, glassneon, blobwave, studytime, examtimer, citytime, lottery, salarycalc, savings, barcode, flatbudget, thanaweya, linkcheck, netspeed, imgzip: imgzip2, goldprice, formalemail, cssgen, fitr, ramadan, eidcard, tripcost, salarynet, invoice, wedding, pricing, mcq, doom, docxconv, nameglyph, caption, whoquiz, fuelmonth, username, million, appliance, walletfee, vat, unitprice, bizcard, sleepcalc, seomap, salaryworth, bannersize, wirecalc });
 
 
   Object.assign(BUILDERS, { statlab });
