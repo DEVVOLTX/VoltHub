@@ -2644,6 +2644,16 @@
   }
 
   /* ---------- كارت البوابة ---------- */
+  /* بوابة الاختبار بتبدأ مقفولة (عنوان + النجاح + سهم)، والضغط عليها بيفتح التفاصيل.
+     XOPEN بيتفتكر اللي فاتح عشان البوابة تتعاد رسمها بعد أي محاولة من غير ما تقفل. */
+  var XOPEN = {};
+  function gateHeadHTML(title, meta, key, open) {
+    return '<div class="xh-top" role="button" tabindex="0" data-xh-toggle="' + key + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<b>' + title + '</b>' +
+      '<span class="xh-meta">' + meta + '</span>' +
+      '<span class="xh-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>' +
+      '</div>';
+  }
   function stageHTML(fieldId, pi) {
     if (!hasStage(fieldId, pi)) return '';
     var r = stageResult(fieldId, pi);
@@ -2651,14 +2661,16 @@
     var meta = passed
       ? 'أعلى نتيجة ' + ar(r.best) + '/' + ar(STAGE_N)
       : (r && r.tries ? 'آخر محاولة ' + ar(r.last) + '/' + ar(STAGE_N) + ' · النجاح ' + ar(STAGE_PASS) : 'النجاح ' + ar(STAGE_PASS) + ' من ' + ar(STAGE_N));
-    return '<div class="xh-gate' + (passed ? ' done' : '') + '">' +
-      '<div class="xh-top"><b>' + (passed ? 'اختبار المرحلة — نجحت' : 'اختبار المرحلة') + '</b>' +
-      '<span class="xh-meta">' + meta + '</span></div>' +
+    var key = fieldId + ':' + pi;
+    var op = !!XOPEN[key];
+    return '<div class="xh-gate' + (passed ? ' done' : '') + (op ? ' xh-open' : '') + '">' +
+      gateHeadHTML(passed ? 'اختبار المرحلة — نجحت' : 'اختبار المرحلة', meta, key, op) +
+      '<div class="xh-body"' + (op ? '' : ' hidden') + '>' +
       '<p class="xh-note">' + (passed
         ? 'الشهادة مفتوحة: تقدر تطلب شهادة المرحلة من صفحة <a href="/request" style="color:#8fd9e6">اطلب شهادتك</a>.'
         : ar(STAGE_N) + ' أسئلة على محتوى المرحلة دي بالذات. لازم تجيب ' + ar(STAGE_PASS) + ' صح عشان شهادة المرحلة تتفتح.') + '</p>' +
       '<div class="xh-row"><button class="xh-btn' + (passed ? ' ghost' : '') + '" type="button" data-exam-open="' + fieldId + ':' + pi + '">' +
-      (passed ? 'اختبر تاني' : (r && r.tries ? 'جرّب تاني' : 'ابدأ الاختبار')) + '</button></div></div>';
+      (passed ? 'اختبر تاني' : (r && r.tries ? 'جرّب تاني' : 'ابدأ الاختبار')) + '</button></div></div></div>';
   }
 
   function fieldHTML(fieldId) {
@@ -2668,14 +2680,16 @@
     var meta = passed
       ? 'أعلى نتيجة ' + ar(r.best) + '/' + ar(FIELD_N)
       : (r && r.tries ? 'آخر محاولة ' + ar(r.last) + '/' + ar(FIELD_N) + ' · النجاح ' + ar(FIELD_PASS) : 'النجاح ' + ar(FIELD_PASS) + ' من ' + ar(FIELD_N));
-    return '<div class="xh-gate' + (passed ? ' done' : '') + '" style="margin-top:22px">' +
-      '<div class="xh-top"><b>' + (passed ? 'اختبار المجال — نجحت' : 'اختبار المجال كامل') + '</b>' +
-      '<span class="xh-meta">' + meta + '</span></div>' +
+    var key = fieldId + ':f';
+    var op = !!XOPEN[key];
+    return '<div class="xh-gate' + (passed ? ' done' : '') + (op ? ' xh-open' : '') + '" style="margin-top:22px">' +
+      gateHeadHTML(passed ? 'اختبار المجال — نجحت' : 'اختبار المجال كامل', meta, key, op) +
+      '<div class="xh-body"' + (op ? '' : ' hidden') + '>' +
       '<p class="xh-note">' + (passed
         ? 'شهادة المسار الكامل مفتوحة من صفحة <a href="/request" style="color:#8fd9e6">اطلب شهادتك</a>.'
         : ar(FIELD_N) + ' سؤال على كل المجال — مراحل مختلفة عشان يتأكد إنك شايف الصورة كاملة، مش لغة واحدة. لازم ' + ar(FIELD_PASS) + ' صح.') + '</p>' +
       '<div class="xh-row"><button class="xh-btn' + (passed ? ' ghost' : '') + '" type="button" data-exam-open="' + fieldId + ':f">' +
-      (passed ? 'اختبر تاني' : (r && r.tries ? 'جرّب تاني' : 'ابدأ اختبار المجال')) + '</button></div></div>';
+      (passed ? 'اختبر تاني' : (r && r.tries ? 'جرّب تاني' : 'ابدأ اختبار المجال')) + '</button></div></div></div>';
   }
 
   /* ---------- المحرّك ---------- */
@@ -3169,6 +3183,20 @@
     var t = e.target;
     if (!t || !t.closest) return;
 
+    var xhToggle = t.closest('[data-xh-toggle]');
+    if (xhToggle) {
+      var xk = xhToggle.getAttribute('data-xh-toggle');
+      var gate = xhToggle.parentNode;
+      var body = gate ? gate.querySelector('.xh-body') : null;
+      var xop = body ? !!body.hidden : !gate.classList.contains('xh-open');
+      if (body) body.hidden = !xop;
+      if (gate) gate.classList.toggle('xh-open', xop);
+      xhToggle.setAttribute('aria-expanded', xop ? 'true' : 'false');
+      XOPEN[xk] = xop;
+      e.preventDefault();
+      return;
+    }
+
     var openBtn = t.closest('[data-exam-open]');
     if (openBtn) {
       var parts = String(openBtn.getAttribute('data-exam-open')).split(':');
@@ -3244,6 +3272,12 @@
   });
 
   document.addEventListener('keydown', function (e) {
+    var xh = e.target && e.target.closest ? e.target.closest('[data-xh-toggle]') : null;
+    if (xh && (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) {
+      e.preventDefault();
+      xh.click();
+      return;
+    }
     if (!S) return;
     if (e.key === 'Escape') {
       if (S.sheet) { toggleSheet(false); return; }

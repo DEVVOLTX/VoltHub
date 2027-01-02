@@ -4717,6 +4717,29 @@ body.sx-focus-on{overflow:hidden}
       '.gc-fill{position:absolute;top:50%;inset-inline-start:0;transform:translateY(-50%);height:4px;border-radius:99px;background:linear-gradient(270deg,color-mix(in srgb,var(--acc) 40%,transparent),var(--acc));box-shadow:0 0 10px -1px var(--acc);transition:width .45s cubic-bezier(.2,.8,.3,1)}',
       '.gc-pct{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:9px;font-weight:700;line-height:1;color:var(--acc);letter-spacing:.02em}',
       '.gc-bar.hi .gc-pct{color:#0b0819}',
+      /* ===== محطات الجروب اللي بتفتح جوه الكارت نفسه ===== */
+      '.grp-card.gc-st-open{grid-template-areas:"tx gl" "chips gl" "bar bar" "panel panel"}',
+      '.jn-spec.has-open{align-items:start}',
+      '.grp-card.gc-st-open .gc-chips{overflow:visible;flex-wrap:wrap}',
+      '.gc-panel{grid-area:panel;display:flex;flex-direction:column;gap:6px;margin-top:1px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--acc) 26%,rgba(255,255,255,.09))}',
+      '.gc-panel[hidden]{display:none!important}',
+      '.gc-ph{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px}',
+      '.gc-ph b{font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.02em;color:color-mix(in srgb,var(--acc) 82%,#fff)}',
+      '.gc-ph span{font-size:9.5px;color:var(--muted-2)}',
+      '.gc-st{display:flex;align-items:center;gap:9px;width:100%;margin:0;padding:8px 10px;border-radius:12px;font:inherit;color:inherit;text-align:start;cursor:pointer;touch-action:manipulation;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.085);transition:background .18s,border-color .18s,transform .12s}',
+      '.gc-st:hover,.gc-st:focus-visible{outline:none;background:color-mix(in srgb,var(--acc) 13%,rgba(255,255,255,.03));border-color:color-mix(in srgb,var(--acc) 45%,transparent)}',
+      '.gc-st:active{transform:scale(.995)}',
+      '.gc-st-ic{width:26px;height:26px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)}',
+      '.gc-st-ic .gc-logo svg{width:15px;height:15px}',
+      '.gc-st-ic .gc-mono{font-size:8.5px}',
+      '.gc-st-t{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.gc-st.done .gc-st-t{color:color-mix(in srgb,var(--acc) 55%,#fff)}',
+      '.gc-st-tk{width:15px;height:15px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 22%,transparent);border:1px solid color-mix(in srgb,var(--acc) 48%,transparent)}',
+      '.gc-st-tk svg{width:9px;height:9px;fill:none;stroke:color-mix(in srgb,var(--acc) 88%,#fff);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}',
+      '.gc-st:not(.done) .gc-st-tk{display:none}',
+      '.gc-st-go{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:color-mix(in srgb,var(--acc) 88%,#fff);opacity:.85;white-space:nowrap}',
+      '.gc-st-go svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}',
+      '.step.flash-stage{animation:stageFlash 1.1s ease}',
       '@media(max-width:400px){.grp-card{grid-template-columns:1fr 50px;column-gap:9px}.gc-gl,.gc-gl svg{width:50px;height:50px}.gc-t{font-size:14.5px}.gc-nm{max-width:92px}}'
     ].join('\n');
     document.head.appendChild(st);
@@ -5391,13 +5414,30 @@ body.sx-focus-on{overflow:hidden}
     else if (st.mono) ic = `<span class="gc-ic gc-mono${String(st.mono).length > 3 ? ' sm' : ''}"${col}>${esc(st.mono)}</span>`;
     return `<span class="gc-chip" title="${esc(st.title)}">${ic}<span class="gc-nm" dir="auto">${esc(st.title)}</span></span>`;
   }
+  function groupStationHTML(st) {
+    const done = !!(progress.langs && progress.langs[st.id]);
+    const col = st.color ? ` style="--lc:${esc(st.color)}"` : '';
+    const lg = st.logo || langLogoOf(st);
+    let ic = '';
+    if (lg) ic = `<span class="gc-ic gc-logo"${col}>${lg}</span>`;
+    else if (st.mono) ic = `<span class="gc-ic gc-mono${String(st.mono).length > 3 ? ' sm' : ''}"${col}>${esc(st.mono)}</span>`;
+    else ic = `<span class="gc-ic gc-mono"${col}>•</span>`;
+    return `<button class="gc-st${done ? ' done' : ''}" type="button" data-st="${esc(st.id)}">
+        <span class="gc-st-ic"${col}>${ic}</span>
+        <span class="gc-st-t">${esc(st.title)}</span>
+        <span class="gc-st-tk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+        <span class="gc-st-go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></span>
+      </button>`;
+  }
   function groupCardHTML(ph, pi) {
     const tags = (ph.tags && ph.tags.length) ? ` data-ptags="${esc(ph.tags.join(' '))}"` : '';
     const st = ph.accent ? ` style="--acc:${ph.accent};--accL:${ph.accent}55;--accBg:${ph.accent}1f;--accGlow:${ph.accent}aa"` : '';
     const g = groupProgress(ph);
     const chips = (ph.steps || []).map(langChipHTML).join('');
     const hasMore = (ph.steps || []).length > 1;
+    const stations = (ph.steps || []).map(groupStationHTML).join('');
     return `<article class="spec-card grp-card" role="button" tabindex="0" data-goto="${pi}" data-pi="${pi}"${tags}${st}
+        aria-expanded="false" aria-controls="gc-panel-${pi}"
         aria-label="${esc(ph.title)} — ${ph.steps.length} ${stepsWord(ph.steps.length)}">
         <span class="gc-tab" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.2 7.4a2 2 0 0 1 2-2h4l1.7 2.2h7.9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/></svg></span>
         <div class="gc-tx">
@@ -5413,6 +5453,10 @@ body.sx-focus-on{overflow:hidden}
         <div class="gc-bar${g.pct >= 88 ? ' hi' : ''}" role="img" aria-label="تقدمك في ${esc(ph.title)}: ${g.pct}%">
           <i class="gc-fill" style="width:${g.pct}%"></i>
           <span class="gc-pct">${g.pct}%</span>
+        </div>
+        <div class="gc-panel" id="gc-panel-${pi}" hidden>
+          <div class="gc-ph"><b>محطات الجروب</b><span>دوس على أي محطة تفتحها</span></div>
+          ${stations}
         </div>
       </article>`;
   }
@@ -5465,6 +5509,11 @@ body.sx-focus-on{overflow:hidden}
       if (fill) fill.style.width = g.pct + '%';
       if (pct) pct.textContent = g.pct + '%';
       if (bar) bar.classList.toggle('hi', g.pct >= 88);
+      /* علامة الخطوة اللي خلصت جوه بانل محطات الجروب */
+      card.querySelectorAll('.gc-st').forEach(row => {
+        const bag = progress.langs || {};
+        row.classList.toggle('done', !!bag[row.dataset.st]);
+      });
     });
   }
 
@@ -5510,18 +5559,71 @@ body.sx-focus-on{overflow:hidden}
 
   function wireJourney(root) {
     const cards = Array.prototype.slice.call(root.querySelectorAll('.spec-card[data-goto]'));
+
+    /* كارت الجروب بيفتح محطاته جواه في نفس المكان، ونفس الضغطة تقفله. */
+    const closeOthers = (keep) => {
+      root.querySelectorAll('.grp-card.gc-st-open').forEach(c => {
+        if (c === keep) return;
+        c.classList.remove('gc-st-open');
+        c.setAttribute('aria-expanded', 'false');
+        const p = c.querySelector('.gc-panel');
+        if (p) p.hidden = true;
+      });
+    };
+    const syncGrid = () => {
+      const grid = root.querySelector('.jn-spec');
+      if (grid) grid.classList.toggle('has-open', !!grid.querySelector('.grp-card.gc-st-open'));
+    };
+    const toggleCard = (card) => {
+      const open = !card.classList.contains('gc-st-open');
+      closeOthers(card);
+      card.classList.toggle('gc-st-open', open);
+      card.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const panel = card.querySelector('.gc-panel');
+      if (panel) panel.hidden = !open;
+      syncGrid();
+      if (!open) return;
+      /* لو البانل طلع تحت الشاشة، بنزحزح شوية عشان يبان من غير ما نلخبط مكانه */
+      requestAnimationFrame(() => {
+        const r = card.getBoundingClientRect();
+        const over = r.bottom - (window.innerHeight - 96);
+        if (over > 0) window.scrollBy({ top: Math.min(over, 320), behavior: 'smooth' });
+      });
+    };
+
+    /* فتح محطة من جوه الكارت: نفس اللي بيحصل لما تدوس على الخطوة نفسها */
+    const openStation = (sid) => {
+      const el = document.getElementById('step-' + cssId(sid));
+      if (!el) return;
+      const ph = el.closest('.phase');
+      if (ph && ph.classList.contains('lf-off')) {
+        const all = root.querySelector('[data-lf="all"]');
+        if (all) all.click();
+      }
+      toggleStep(el, true);
+      /* بننزل عليها تحت الهيدر والشريط الملتصق، مش تحتهم */
+      const nav = document.querySelector('.vhx-nav');
+      const dock = document.querySelector('.dock');
+      const off = (nav ? nav.offsetHeight : 0) + (dock ? dock.offsetHeight : 0) + 14;
+      const top = el.getBoundingClientRect().top + window.scrollY - off;
+      try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, top)); }
+      el.classList.remove('flash-stage');
+      void el.offsetWidth;
+      el.classList.add('flash-stage');
+      const inp = el.querySelector('.chk input');
+      if (inp && inp.dataset.step) recordOpen(fieldById('langs'), inp.dataset.step);
+    };
+
     cards.forEach(btn => {
-      const go = () => {
-        const target = document.getElementById('stage-' + btn.dataset.goto);
-        if (!target) return;
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        target.classList.remove('flash-stage');
-        void target.offsetWidth;
-        target.classList.add('flash-stage');
-      };
-      btn.addEventListener('click', go);
+      btn.addEventListener('click', (e) => {
+        const row = e.target.closest('.gc-st');
+        if (row) { e.preventDefault(); e.stopPropagation(); openStation(row.dataset.st); return; }
+        if (e.target.closest('.gc-more')) return;   /* زرار +N ليه معالجته لوحده */
+        toggleCard(btn);
+      });
       btn.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); go(); }
+        if (e.target.closest('.gc-more') || e.target.closest('.gc-st')) return;
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggleCard(btn); }
       });
     });
 

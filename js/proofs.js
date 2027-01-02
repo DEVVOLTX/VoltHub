@@ -35,6 +35,9 @@
     catch (e) { return false; }
   }
   var STATE = load();
+  /* الكارت بيبدأ مقفول في كل المراحل. اللي بيفتحه ضغطة المستخدم، وبنفتكرها
+     عشان إعادة الرسم (بعد اختيار طريقة التسجيل) ما تقفلوش في وشّه. */
+  var OPEN = {};
   function rec(fid, pi) { return STATE[fid + ':' + pi] || null; }
   function put(fid, pi, obj) {
     var k = fid + ':' + pi;
@@ -144,6 +147,17 @@
       '.prf-cap .s{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);margin-bottom:5px}',
       '.prf-cap .s svg{width:13px;height:13px;flex:0 0 auto;margin-top:3px;fill:none;stroke:#67e8f9;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}',
       '.prf-cap .s b{font-size:.78rem;font-weight:800;color:#f2f0ff;line-height:1.6}',
+      '.prf-b[hidden],.prf-pend[hidden]{display:none!important}',
+      /* الكارت بيبدأ مقفول — الهيدر هو الزرار */
+      '.prf-h{cursor:pointer;user-select:none;-webkit-user-select:none}',
+      '.prf-h:hover .prf-ht h4{color:#fff}',
+      '.prf-h:focus-visible{outline:2px solid rgba(167,139,250,.55);outline-offset:3px;border-radius:14px}',
+      '.prf:not(.prf-open) .prf-h{padding-bottom:15px}',
+      '.prf-open .prf-h{padding-bottom:0}',
+      '.prf-chev{width:26px;height:26px;flex:0 0 auto;margin-inline-start:auto;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);color:var(--muted,#b9b2dc);transition:transform .22s,background .2s,color .2s}',
+      '.prf-chev svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}',
+      '.prf-h:hover .prf-chev{background:rgba(167,139,250,.18);color:#d8ccff}',
+      '.prf-open .prf-chev{transform:rotate(180deg)}',
       '@media(max-width:560px){.prf{border-radius:16px}.prf-h{padding:13px 13px 0}.prf-b{padding:11px 13px 14px}.prf-row{flex-direction:column}.prf-btn{width:100%}.prf-seg{width:100%;justify-content:space-between}}'
     ].join('');
     document.head.appendChild(st);
@@ -185,7 +199,7 @@
     }).join('');
   }
 
-  function bodyHTML(fid, pi, p, r) {
+  function bodyHTML(fid, pi, p, r, open) {
     var ev = (r && r.ev) || p.ev;
     var link = (r && r.v) || '';
     var seg = [['link', 'لينك'], ['file', 'ملف/صورة'], ['tick', 'عملته على جهازي']].map(function (o) {
@@ -203,7 +217,7 @@
           ? 'ارفع الملف على Drive أو GitHub وحط اللينك هنا — اللي بيترفع على المنصة بيتقرا ويتقيّم.'
           : 'اللينك بيتفحص: لازم يبدأ بـhttps ويفتح. لينك بايظ = الدليل مش متسجّل.') + '</p>';
     }
-    return '<div class="prf-b">' +
+    return '<div class="prf-b"' + (open ? '' : ' hidden') + '>' +
       '<div class="prf-lab">المطلوب منك</div>' +
       '<p class="prf-task">' + esc(p.task) + '</p>' +
       '<div class="prf-meta"><span class="prf-chip">المخرج: ' + esc(p.art) + '</span>' +
@@ -232,26 +246,49 @@
         '<button type="button" class="prf-edit" data-edit="1">' + ICON.pen + ' تعديل</button>' +
         '</div>' + gatesHTML(fid, pi, r) + '</div>';
     }
-    return '<div class="prf" data-proof="' + fid + ':' + pi + '">' +
-      '<div class="prf-h">' +
+    var open = !!OPEN[fid + ':' + pi];
+    return '<div class="prf' + (open ? ' prf-open' : '') + '" data-proof="' + fid + ':' + pi + '">' +
+      headHTML('آخر حاجة في المرحلة — مخرج صغير بإيدك، مش اختيار من متعدد.', '<span class="prf-chip">إجباري للشهادة</span>', open) +
+      bodyHTML(fid, pi, p, r, open) + '</div>';
+  }
+
+  /* هيدر الكارت: هو الزرار اللي بيفتح ويقفل — بيبدأ مقفول */
+  function headHTML(sub, chip, open) {
+    return '<div class="prf-h" role="button" tabindex="0" data-prf-toggle aria-expanded="' + (open ? 'true' : 'false') + '">' +
       '<span class="prf-ic">' + ICON.shield + '</span>' +
-      '<div class="prf-ht"><h4>دليل إنك قادر</h4><p>آخر حاجة في المرحلة — مخرج صغير بإيدك، مش اختيار من متعدد.</p></div>' +
-      '<span class="prf-chip">إجباري للشهادة</span>' +
-      '</div>' + bodyHTML(fid, pi, p, r) + '</div>';
+      '<div class="prf-ht"><h4>دليل إنك قادر</h4><p>' + sub + '</p></div>' +
+      chip +
+      '<span class="prf-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>' +
+      '</div>';
   }
 
   function pendingHTML(fid, pi, pend) {
-    return '<div class="prf" data-proof="' + fid + ':' + pi + '" data-pending="1">' +
-      '<div class="prf-h">' +
-      '<span class="prf-ic">' + ICON.shield + '</span>' +
-      '<div class="prf-ht"><h4>دليل إنك قادر</h4><p>المرحلة دي دليلها بيتكتب بإيد واحد متخصص — مش بيتولّد آليًا.</p></div>' +
-      '<span class="prf-chip mut">لسه بيتكتب</span>' +
-      '</div>' +
-      '<div class="prf-pend"><p>المجال ده فيه خطر حقيقي لو اتعمل غلط، فالدليل هنا مش تمرين على النت. لحد ما يتكتب، المرحلة بتتقفل بالاختبار وبس، ومفيش أي مطلوب منك دلوقتي.</p></div>' +
+    var open = !!OPEN[fid + ':' + pi];
+    return '<div class="prf' + (open ? ' prf-open' : '') + '" data-proof="' + fid + ':' + pi + '" data-pending="1">' +
+      headHTML('المرحلة دي دليلها بيتكتب بإيد واحد متخصص — مش بيتولّد آليًا.', '<span class="prf-chip mut">لسه بيتكتب</span>', open) +
+      '<div class="prf-pend"' + (open ? '' : ' hidden') + '><p>المجال ده فيه خطر حقيقي لو اتعمل غلط، فالدليل هنا مش تمرين على النت. لحد ما يتكتب، المرحلة بتتقفل بالاختبار وبس، ومفيش أي مطلوب منك دلوقتي.</p></div>' +
       '</div>';
   }
 
   /* ---------- التفاعل ---------- */
+  /* فتح وقفل كارت «دليل إنك قادر» */
+  function bindToggle(el, fid, pi) {
+    var h = el.querySelector('[data-prf-toggle]');
+    if (!h) return;
+    function toggle() {
+      var body = el.querySelector('.prf-b') || el.querySelector('.prf-pend');
+      var open = body ? !!body.hidden : !el.classList.contains('prf-open');
+      if (body) body.hidden = !open;
+      el.classList.toggle('prf-open', open);
+      h.setAttribute('aria-expanded', open ? 'true' : 'false');
+      OPEN[fid + ':' + pi] = open;
+    }
+    h.addEventListener('click', function (e) { e.preventDefault(); toggle(); });
+    h.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggle(); }
+    });
+  }
+
   function setErr(el, msg) {
     var e = el.querySelector('[data-err]');
     if (!e) return;
@@ -261,6 +298,7 @@
 
   function bind(el, fid, pi, p) {
     var r = rec(fid, pi);
+    bindToggle(el, fid, pi);
     function rerender() {
       var fresh = document.createElement('div');
       fresh.innerHTML = cardHTML(fid, pi, p, rec(fid, pi));
@@ -371,6 +409,7 @@
       sec.appendChild(wrap);
       SEEN.add(sec);
       if (p) bind(wrap.firstChild, fid, pi, p);
+      else bindToggle(wrap.firstChild, fid, pi);
     }
   }
 
