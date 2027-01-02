@@ -20,7 +20,7 @@
     "items[].kind": "vuln (ثغرة بـCVE) أو news (خبر من غير CVE)",
     "items[].manual": "true للعناصر المضافة بإيدنا — السكربت بيمررها زي ما هي ومبيعدّلهاش"
   },
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "source": "CISA KEV + MSRC + The Hacker News + Trail of Bits + GitHub Advisory Database + NVD",
   "items": [
     {
@@ -504,51 +504,6 @@
       "kind": "vuln"
     },
     {
-      "date": "2026-12-18",
-      "severity": "عالي",
-      "score": 10,
-      "cve": "CVE-2026-155217",
-      "product": "Tenda HG9",
-      "title": "ثغرة حرجة في Tenda HG9",
-      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`حقن أوامر\\` و\\`حقن أوامر نظام\\`. \\",
-      "affected": "المنتجات اللي في بيانات الثغرة: \\`Tenda HG9\\` و\\`Tenda HG10\\`. النسخ المتأثرة: \\`3.3.0-250113\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث Tenda الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-155217",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155217",
-      "manual": true,
-      "kind": "vuln"
-    },
-    {
-      "date": "2026-12-18",
-      "severity": "عالي",
-      "score": 10,
-      "cve": "CVE-2026-155295",
-      "product": "TOTOLINK X6000R",
-      "title": "ثغرة حرجة في TOTOLINK X6000R",
-      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`ضعف في المصادقة\\` و\\`غياب المصادقة\\`. \\",
-      "affected": "المنتجات اللي في بيانات الثغرة: \\`TOTOLINK X6000R\\`. النسخ المتأثرة: \\`9.4.0cu.1640_B20260528\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث TOTOLINK الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-155295",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155295",
-      "manual": true,
-      "kind": "vuln"
-    },
-    {
-      "date": "2026-12-17",
-      "severity": "عالي",
-      "score": 10,
-      "cve": "CVE-2026-154860",
-      "product": "BiJetSoft BIOS Report",
-      "title": "ثغرة حرجة في BiJetSoft BIOS Report",
-      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`ثغرة برمجية\\` و\\`ثغرة برمجية\\`. \\",
-      "affected": "المنتجات اللي في بيانات الثغرة: \\`BiJetSoft BIOS Report\\`. النسخ المتأثرة: \\`6.1 B20240815\\` و\\`7.0 B20260212\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
-      "action": "دوّر على تحديث BiJetSoft الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
-      "source_name": "NVD — CVE-2026-154860",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154860",
-      "manual": true,
-      "kind": "vuln"
-    },
-    {
       "date": "2026-12-30",
       "severity": "عالي",
       "score": 10,
@@ -593,6 +548,20 @@
     {
       "date": "2026-12-30",
       "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2026-160619",
+      "kind": "vuln",
+      "product": "PaperCut MF",
+      "title": "PaperCut MF: ثغرة بتتستغل فعلًا في الهجوم",
+      "problem": "CISA ضافت `CVE-2026-160619` لكتالوج الثغرات المستغلة فعلًا (KEV)، نوع المشكلة: فك تسلسل بيانات غير موثوق. التفاصيل الكاملة في تحذير المورّد وصفحة الثغرة.",
+      "affected": "أي جهاز أو خدمة شغّالة بـPaperCut MF. النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
+      "action": "نزّل تحديث PaperCut الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2027-01-02). اعتمد على تحديث المورّد أو الحل المؤقت اللي بيحدده، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
+      "source_name": "CISA KEV — CVE-2026-160619",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619"
+    },
+    {
+      "date": "2026-12-30",
+      "severity": "عالي",
       "score": 9.1,
       "cve": "CVE-2026-107105",
       "kind": "vuln",
@@ -633,6 +602,20 @@
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616"
     },
     {
+      "date": "2026-12-30",
+      "severity": "متوسط",
+      "score": 4.9,
+      "cve": "CVE-2026-160618",
+      "kind": "vuln",
+      "product": "PaperCut NG/MF",
+      "title": "PaperCut NG/MF: ثغرة بتتستغل فعلًا في الهجوم",
+      "problem": "CISA ضافت `CVE-2026-160618` لكتالوج الثغرات المستغلة فعلًا (KEV)، نوع المشكلة: ثغرة برمجية. التفاصيل الكاملة في تحذير المورّد وصفحة الثغرة.",
+      "affected": "أي جهاز أو خدمة شغّالة بـPaperCut NG/MF. النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
+      "action": "نزّل تحديث PaperCut الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2027-01-13). اعتمد على تحديث المورّد أو الحل المؤقت اللي بيحدده، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
+      "source_name": "CISA KEV — CVE-2026-160618",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618"
+    },
+    {
       "date": "2026-12-29",
       "severity": "عالي",
       "score": 9.8,
@@ -645,6 +628,20 @@
       "action": "نزّل تحديث Validator الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2027-01-01). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
       "source_name": "CISA KEV — CVE-2026-161211",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+    },
+    {
+      "date": "2026-12-29",
+      "severity": "عالي",
+      "score": 9.3,
+      "cve": "CVE-2026-149358",
+      "kind": "vuln",
+      "product": "CAREL boss Supervisors",
+      "title": "CAREL boss Supervisors: ثغرة بتتستغل فعلًا في الهجوم",
+      "problem": "CISA ضافت `CVE-2026-149358` لكتالوج الثغرات المستغلة فعلًا (KEV).",
+      "affected": "أي جهاز أو خدمة شغّالة بـCAREL boss Supervisors (المشكلة من نوع ثغرة برمجية). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
+      "action": "نزّل تحديث CAREL الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2027-01-01). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
+      "source_name": "CISA KEV — CVE-2026-149358",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
     },
     {
       "date": "2026-12-29",
@@ -673,20 +670,6 @@
       "action": "نزّل تحديث pluginsGLPI الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2027-01-01). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
       "source_name": "CISA KEV — CVE-2026-52728",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
-    },
-    {
-      "date": "2026-12-29",
-      "severity": "عالي",
-      "score": null,
-      "cve": "CVE-2026-149358",
-      "kind": "vuln",
-      "product": "CAREL boss Supervisors",
-      "title": "CAREL boss Supervisors: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-149358` لكتالوج الثغرات المستغلة فعلًا (KEV).",
-      "affected": "أي جهاز أو خدمة شغّالة بـCAREL boss Supervisors (المشكلة من نوع ثغرة برمجية). النسخ المتأثرة بالتحديد موجودة في تحذير المورّد الرسمي.",
-      "action": "نزّل تحديث CAREL الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2027-01-01). لو مفيش تحديث لسه، اعتمد على الحل المؤقت اللي بيحدده المورّد، وراجع التحذير الرسمي قبل ما تعتمد عليه.",
-      "source_name": "CISA KEV — CVE-2026-149358",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
     },
     {
       "date": "2026-12-28",
@@ -1321,6 +1304,20 @@
     {
       "date": "2026-12-10",
       "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2026-147577",
+      "kind": "vuln",
+      "product": "Fortinet FortiAnalyzer and FortiManager",
+      "title": "Fortinet FortiAnalyzer and FortiManager: ثغرة بتتستغل فعلًا في الهجوم",
+      "problem": "CISA ضافت `CVE-2026-147577` لكتالوج الثغرات المستغلة فعلًا (KEV).",
+      "affected": "أي جهاز أو خدمة شغّالة بـFortinet FortiAnalyzer and FortiManager (ضعف في المصادقة).",
+      "action": "نزّل تحديث Fortinet الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-13).",
+      "source_name": "CISA KEV — CVE-2026-147577",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577"
+    },
+    {
+      "date": "2026-12-10",
+      "severity": "عالي",
       "score": 9.1,
       "cve": "CVE-2026-136858",
       "kind": "vuln",
@@ -1335,35 +1332,7 @@
     {
       "date": "2026-12-10",
       "severity": "عالي",
-      "score": null,
-      "cve": "CVE-2026-147577",
-      "kind": "vuln",
-      "product": "Fortinet FortiAnalyzer and FortiManager",
-      "title": "Fortinet FortiAnalyzer and FortiManager: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-147577` لكتالوج الثغرات المستغلة فعلًا (KEV).",
-      "affected": "أي جهاز أو خدمة شغّالة بـFortinet FortiAnalyzer and FortiManager (ضعف في المصادقة).",
-      "action": "نزّل تحديث Fortinet الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-13).",
-      "source_name": "CISA KEV — CVE-2026-147577",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577"
-    },
-    {
-      "date": "2026-12-10",
-      "severity": "عالي",
-      "score": null,
-      "cve": "CVE-2026-0342",
-      "kind": "vuln",
-      "product": "Palo Alto Networks PAN-OS",
-      "title": "Palo Alto Networks PAN-OS: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-0342` لكتالوج الثغرات المستغلة فعلًا (KEV).",
-      "affected": "أي جهاز أو خدمة شغّالة بـPalo Alto Networks PAN-OS (ثغرة برمجية).",
-      "action": "نزّل تحديث Palo Alto Networks الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-24).",
-      "source_name": "CISA KEV — CVE-2026-0342",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342"
-    },
-    {
-      "date": "2026-12-10",
-      "severity": "عالي",
-      "score": null,
+      "score": 8.1,
       "cve": "CVE-2026-105519",
       "kind": "vuln",
       "product": "Microsoft Windows",
@@ -1375,37 +1344,23 @@
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "severity": "عالي",
-      "score": null,
-      "cve": "CVE-2026-23871",
+      "score": 7.5,
+      "cve": "CVE-2026-0342",
       "kind": "vuln",
-      "product": "Meta Platforms WhatsApp",
-      "title": "Meta Platforms WhatsApp: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-23871` لكتالوج الثغرات المستغلة فعلًا (KEV).",
-      "affected": "أي جهاز أو خدمة شغّالة بـMeta Platforms WhatsApp (تحقق إدخال ناقص).",
-      "action": "نزّل تحديث Meta Platforms الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-23).",
-      "source_name": "CISA KEV — CVE-2026-23871",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871"
+      "product": "Palo Alto Networks PAN-OS",
+      "title": "Palo Alto Networks PAN-OS: ثغرة بتتستغل فعلًا في الهجوم",
+      "problem": "CISA ضافت `CVE-2026-0342` لكتالوج الثغرات المستغلة فعلًا (KEV).",
+      "affected": "أي جهاز أو خدمة شغّالة بـPalo Alto Networks PAN-OS (ثغرة برمجية).",
+      "action": "نزّل تحديث Palo Alto Networks الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-24).",
+      "source_name": "CISA KEV — CVE-2026-0342",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342"
     },
     {
       "date": "2026-12-09",
       "severity": "عالي",
-      "score": null,
-      "cve": "CVE-2026-52910",
-      "kind": "vuln",
-      "product": "Linux Kernel",
-      "title": "Linux Kernel: ثغرة بتتستغل فعلًا في الهجوم",
-      "problem": "CISA ضافت `CVE-2026-52910` لكتالوج الثغرات المستغلة فعلًا (KEV).",
-      "affected": "أي جهاز أو خدمة شغّالة بـLinux Kernel (ثغرة برمجية).",
-      "action": "نزّل تحديث Linux الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-12).",
-      "source_name": "CISA KEV — CVE-2026-52910",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910"
-    },
-    {
-      "date": "2026-12-09",
-      "severity": "عالي",
-      "score": null,
+      "score": 9.8,
       "cve": "CVE-2026-142748",
       "kind": "vuln",
       "product": "Microsoft .NET Framework",
@@ -1419,7 +1374,7 @@
     {
       "date": "2026-12-09",
       "severity": "عالي",
-      "score": null,
+      "score": 9.8,
       "cve": "CVE-2026-145717",
       "kind": "vuln",
       "product": "F5 BIG-IP APM",
@@ -1429,6 +1384,34 @@
       "action": "نزّل تحديث F5 الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-12).",
       "source_name": "CISA KEV — CVE-2026-145717",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
+    },
+    {
+      "date": "2026-12-09",
+      "severity": "عالي",
+      "score": 7.8,
+      "cve": "CVE-2026-52910",
+      "kind": "vuln",
+      "product": "Linux Kernel",
+      "title": "Linux Kernel: ثغرة بتتستغل فعلًا في الهجوم",
+      "problem": "CISA ضافت `CVE-2026-52910` لكتالوج الثغرات المستغلة فعلًا (KEV).",
+      "affected": "أي جهاز أو خدمة شغّالة بـLinux Kernel (ثغرة برمجية).",
+      "action": "نزّل تحديث Linux الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-12).",
+      "source_name": "CISA KEV — CVE-2026-52910",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910"
+    },
+    {
+      "date": "2026-12-09",
+      "severity": "منخفض",
+      "score": 3.5,
+      "cve": "CVE-2026-23871",
+      "kind": "vuln",
+      "product": "Meta Platforms WhatsApp",
+      "title": "Meta Platforms WhatsApp: ثغرة بتتستغل فعلًا في الهجوم",
+      "problem": "CISA ضافت `CVE-2026-23871` لكتالوج الثغرات المستغلة فعلًا (KEV).",
+      "affected": "أي جهاز أو خدمة شغّالة بـMeta Platforms WhatsApp (تحقق إدخال ناقص).",
+      "action": "نزّل تحديث Meta Platforms الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-23).",
+      "source_name": "CISA KEV — CVE-2026-23871",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871"
     },
     {
       "date": "2026-12-09",
@@ -1499,6 +1482,20 @@
       "action": "نزّل تحديث Acronis الرسمي (CISA حددت آخر ميعاد للجهات الفيدرالية: 2026-12-17).",
       "source_name": "CISA KEV — CVE-2026-87887",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
+    },
+    {
+      "date": "2027-01-01",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-163802",
+      "kind": "vuln",
+      "product": "D-Link DCS 932L",
+      "title": "ثغرة حرجة في D-Link DCS 932L",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: حقن أوامر و حقن أوامر نظام. بتضرب D-Link DCS 932L تحديدًا، والتفاصيل الكاملة على صفحة الثغرة.",
+      "affected": "المنتجات اللي في بيانات الثغرة: `D-Link DCS 932L`. النسخ المتأثرة: `1.14.04`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث D-Link الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-163802",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163802"
     },
     {
       "date": "2026-12-31",
@@ -1695,6 +1692,51 @@
       "action": "دوّر على تحديث D-Link الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
       "source_name": "NVD — CVE-2026-160176",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160176"
+    },
+    {
+      "date": "2026-12-18",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-155217",
+      "product": "Tenda HG9",
+      "title": "ثغرة حرجة في Tenda HG9",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`حقن أوامر\\` و\\`حقن أوامر نظام\\`. \\",
+      "affected": "المنتجات اللي في بيانات الثغرة: \\`Tenda HG9\\` و\\`Tenda HG10\\`. النسخ المتأثرة: \\`3.3.0-250113\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Tenda الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-155217",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155217",
+      "manual": true,
+      "kind": "vuln"
+    },
+    {
+      "date": "2026-12-18",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-155295",
+      "product": "TOTOLINK X6000R",
+      "title": "ثغرة حرجة في TOTOLINK X6000R",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`ضعف في المصادقة\\` و\\`غياب المصادقة\\`. \\",
+      "affected": "المنتجات اللي في بيانات الثغرة: \\`TOTOLINK X6000R\\`. النسخ المتأثرة: \\`9.4.0cu.1640_B20260528\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث TOTOLINK الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-155295",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155295",
+      "manual": true,
+      "kind": "vuln"
+    },
+    {
+      "date": "2026-12-17",
+      "severity": "عالي",
+      "score": 10,
+      "cve": "CVE-2026-154860",
+      "product": "BiJetSoft BIOS Report",
+      "title": "ثغرة حرجة في BiJetSoft BIOS Report",
+      "problem": "NVD سجلتها بدرجة 10 من 10 (CRITICAL)، نوع المشكلة: \\`ثغرة برمجية\\` و\\`ثغرة برمجية\\`. \\",
+      "affected": "المنتجات اللي في بيانات الثغرة: \\`BiJetSoft BIOS Report\\`. النسخ المتأثرة: \\`6.1 B20240815\\` و\\`7.0 B20260212\\`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث BiJetSoft الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-154860",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154860",
+      "manual": true,
+      "kind": "vuln"
     },
     {
       "date": "2026-12-16",
@@ -2181,6 +2223,20 @@
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-6966"
     },
     {
+      "date": "2027-01-01",
+      "severity": "عالي",
+      "score": 9.9,
+      "cve": "CVE-2026-163799",
+      "kind": "vuln",
+      "product": "D-Link DAP 1360",
+      "title": "ثغرة حرجة في D-Link DAP 1360",
+      "problem": "NVD سجلتها بدرجة 9.9 من 10 (CRITICAL)، نوع المشكلة: حقن أوامر و حقن أوامر نظام. بتضرب D-Link DAP 1360 تحديدًا، والتفاصيل الكاملة على صفحة الثغرة.",
+      "affected": "المنتجات اللي في بيانات الثغرة: `D-Link DAP 1360`. النسخ المتأثرة: `6.08b01` و`6.15E.UB01`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث D-Link الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-163799",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163799"
+    },
+    {
       "date": "2026-12-31",
       "severity": "عالي",
       "score": 9.9,
@@ -2515,6 +2571,90 @@
       "action": "نزّل تحديث المورّد الرسمي.",
       "source_name": "NVD — CVE-2020-6103",
       "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-6103"
+    },
+    {
+      "date": "2027-01-01",
+      "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2026-156503",
+      "kind": "vuln",
+      "product": "Cozmoslabs TranslatePress – Translate Multilingual Sites With AI Translation",
+      "title": "ثغرة حرجة في Cozmoslabs TranslatePress – Translate Multilingual Sites With AI Translation",
+      "problem": "NVD سجلتها بدرجة 9.8 من 10 (CRITICAL)، نوع المشكلة: استرجاع كلمة سر غير آمن. بتضرب Cozmoslabs TranslatePress – Translate Multilingual Sites With AI Translation تحديدًا، والتفاصيل الكاملة على صفحة الثغرة.",
+      "affected": "المنتجات اللي في بيانات الثغرة:. النسخ المتأثرة: `لحد 3.4.3`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Cozmoslabs الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-156503",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156503"
+    },
+    {
+      "date": "2027-01-01",
+      "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2027-26760",
+      "kind": "vuln",
+      "product": "Yunusemrejs Drag Drop Content Types Strapi5",
+      "title": "ثغرة حرجة في Yunusemrejs Drag Drop Content Types Strapi5",
+      "problem": "NVD سجلتها بدرجة 9.8 من 10 (CRITICAL)، نوع المشكلة: غياب المصادقة. بتضرب Yunusemrejs Drag Drop Content Types Strapi5 تحديدًا، والتفاصيل الكاملة على صفحة الثغرة.",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Yunusemrejs Drag Drop Content Types Strapi5`. النسخ المتأثرة: `قبل 1.1.1`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Yunusemrejs الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2027-26760",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2027-26760"
+    },
+    {
+      "date": "2027-01-01",
+      "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2026-163973",
+      "kind": "vuln",
+      "product": "Zafer Liu Data Analysis Agent",
+      "title": "ثغرة حرجة في Zafer Liu Data Analysis Agent",
+      "problem": "NVD سجلتها بدرجة 9.8 من 10 (CRITICAL)، نوع المشكلة: غياب المصادقة. بتضرب Zafer Liu Data Analysis Agent تحديدًا، والتفاصيل الكاملة على صفحة الثغرة.",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Zafer Liu Data Analysis Agent`. النسخ المتأثرة: `قبل 1.7.2`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Zafer Liu الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-163973",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163973"
+    },
+    {
+      "date": "2027-01-01",
+      "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2027-26756",
+      "kind": "vuln",
+      "product": "G Grbz Jellyfin MonWUI Plugin",
+      "title": "ثغرة حرجة في G Grbz Jellyfin MonWUI Plugin",
+      "problem": "NVD سجلتها بدرجة 9.8 من 10 (CRITICAL)، نوع المشكلة: غياب المصادقة. بتضرب G Grbz Jellyfin MonWUI Plugin تحديدًا، والتفاصيل الكاملة على صفحة الثغرة.",
+      "affected": "المنتجات اللي في بيانات الثغرة: `G Grbz Jellyfin MonWUI Plugin`. النسخ المتأثرة: `لحد 3.7.0`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث G Grbz الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2027-26756",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2027-26756"
+    },
+    {
+      "date": "2027-01-01",
+      "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2027-26730",
+      "kind": "vuln",
+      "product": "Nevysha Cozy Nest",
+      "title": "ثغرة حرجة في Nevysha Cozy Nest",
+      "problem": "NVD سجلتها بدرجة 9.8 من 10 (CRITICAL)، نوع المشكلة: غياب المصادقة. بتضرب Nevysha Cozy Nest تحديدًا، والتفاصيل الكاملة على صفحة الثغرة.",
+      "affected": "المنتجات اللي في بيانات الثغرة: `Nevysha Cozy Nest`. النسخ المتأثرة: `لحد 2.4.4`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث Nevysha الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2027-26730",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2027-26730"
+    },
+    {
+      "date": "2027-01-01",
+      "severity": "عالي",
+      "score": 9.8,
+      "cve": "CVE-2026-163905",
+      "kind": "vuln",
+      "product": "NocoBase",
+      "title": "ثغرة حرجة في NocoBase",
+      "problem": "NVD سجلتها بدرجة 9.8 من 10 (CRITICAL)، نوع المشكلة: تحقق صلاحية غلط. بتضرب NocoBase تحديدًا، والتفاصيل الكاملة على صفحة الثغرة.",
+      "affected": "المنتجات اللي في بيانات الثغرة: `NocoBase`. النسخ المتأثرة: `قبل 2.2.59`. راجع صفحة الثغرة عشان تشوف التفاصيل الكاملة.",
+      "action": "دوّر على تحديث NocoBase الرسمي ونزّله أول ما ينزل. لحد ساعتها قلّل تعرّض الخدمة للإنترنت، وقفل المسارات اللي مش محتاجها، وراقب السجلات.",
+      "source_name": "NVD — CVE-2026-163905",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163905"
     },
     {
       "date": "2026-12-30",
@@ -28190,8 +28330,12 @@
   ],
   "years": [
     {
+      "year": 2027,
+      "count": 8
+    },
+    {
       "year": 2026,
-      "count": 479
+      "count": 481
     },
     {
       "year": 2025,
